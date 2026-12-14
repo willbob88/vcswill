@@ -1,91 +1,129 @@
 /* ==========================================================================
-   INTERACTIVITY FOR GRADES 6–12 HISTORICAL THINKING HUB
-   You do not need to edit this file to update guides or links.
+   INTERACTIVITY FOR GRADES 6–12 SOCIAL STUDIES SKILLS HUB
+   Handles reference tabs, 4-way filtering, expand/collapse all, and email copy.
    ========================================================================== */
 (function () {
   "use strict";
 
-  /* 1. Automatic footer year */
-  var yearEl = document.getElementById("current-year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  /* 1. Reference Tabs (Skills & Stems | Bloom's Taxonomy | NCSS C3) */
+  var refTabs = document.querySelectorAll("[data-ref-tab]");
+  var refPanels = document.querySelectorAll("[data-ref-panel]");
 
-  /* 2. Grade, Skill & Focus Area Filtering */
-  var activeGrade = "all";
-  var activeSkill = "all";
-  var activeArea = "all";
+  refTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var target = tab.getAttribute("data-ref-tab");
+      refTabs.forEach(function (btn) {
+        var active = btn === tab;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      refPanels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute("data-ref-panel") !== target;
+      });
+    });
+  });
+
+  /* 2. Multi-Filter State (Grade + Domain + Bloom's + Area) */
+  var state = {
+    grade: "all",
+    skill: "all",
+    bloom: "all",
+    area: "all"
+  };
 
   var gradeButtons = document.querySelectorAll("[data-grade-filter]");
   var skillButtons = document.querySelectorAll("[data-skill-filter]");
+  var bloomButtons = document.querySelectorAll("[data-bloom-filter]");
   var areaButtons = document.querySelectorAll("[data-area-filter]");
   var gradeSections = document.querySelectorAll(".grade-section");
   var statusEl = document.getElementById("filter-status");
+  var emptyStateEl = document.getElementById("empty-state");
   var resetBtn = document.getElementById("reset-filters");
+  var toggleAllBtn = document.getElementById("toggle-all-skills");
+  var allExpanded = false;
 
-  var skillLabels = {
-    all: "Reading, Writing & Thinking",
-    reading: "Reading",
-    writing: "Writing",
-    thinking: "Thinking"
+  var labels = {
+    skill: {
+      all: "All domains",
+      reading: "Reading",
+      writing: "Writing",
+      thinking: "Thinking"
+    },
+    bloom: {
+      all: "",
+      remember: "Remember",
+      understand: "Understand",
+      apply: "Apply",
+      analyze: "Analyze",
+      evaluate: "Evaluate",
+      create: "Create"
+    },
+    area: {
+      all: "",
+      causation: "Causation",
+      comparison: "Comparison",
+      ccot: "CCOT",
+      "claim-testing": "Claim Testing",
+      "prompt-stems": "Prompt Stems",
+      inquiry: "Inquiry"
+    }
   };
 
-  var areaLabels = {
-    all: "All focus areas",
-    causation: "Causation",
-    comparison: "Comparison",
-    ccot: "CCOT",
-    "claim-testing": "Claim Testing",
-    "prompt-stems": "Prompt Stems"
-  };
-
-  var areaCues = {
-    causation:
-      "<strong>Causation key words:</strong> Cause, effect, led to, lead to, emergence, resulted, bring about, give rise to, be the cause of, result in, produce, generate, spawn, precipitate, prompt, induce, promote, foster, provoke, trigger.",
-    comparison:
-      "<strong>Comparison key words:</strong> Similarities, differences, compare, contrast, set side-by-side, juxtapose, differentiate, liken, equate.",
-    ccot:
-      "<strong>CCOT key words:</strong> Continuities, changes, continuation, persistence, consistent, over time, two points in time.",
-    "claim-testing":
-      "<strong>Claim Testing key words:</strong> Defend, choose a side, using evidence.",
-    "prompt-stems":
-      "<strong>Prompt Stem cues:</strong> To what extent = weigh, evaluate, assess &middot; Evaluate/assess = how much (needs a value like &ldquo;a little&rdquo; or &ldquo;a lot&rdquo;) &middot; Analyze/develop = describe and explain &middot; Argue/argument = make a claim."
-  };
+  function updateToggleAllLabel() {
+    if (!toggleAllBtn) return;
+    var visibleItems = document.querySelectorAll(".grade-section:not(.is-hidden) .skill-column:not(.is-hidden) .skill-item:not(.is-hidden)");
+    var openCount = 0;
+    visibleItems.forEach(function (item) {
+      if (item.open) openCount += 1;
+    });
+    allExpanded = visibleItems.length > 0 && openCount === visibleItems.length;
+    toggleAllBtn.textContent = allExpanded ? "Collapse all" : "Expand all";
+    toggleAllBtn.hidden = visibleItems.length === 0;
+  }
 
   function applyFilters() {
     gradeButtons.forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-grade-filter") === activeGrade);
+      btn.classList.toggle("is-active", btn.getAttribute("data-grade-filter") === state.grade);
     });
-
     skillButtons.forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-skill-filter") === activeSkill);
+      btn.classList.toggle("is-active", btn.getAttribute("data-skill-filter") === state.skill);
+    });
+    bloomButtons.forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-bloom-filter") === state.bloom);
+    });
+    areaButtons.forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-area-filter") === state.area);
     });
 
-    areaButtons.forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-area-filter") === activeArea);
-    });
+    var totalVisible = 0;
 
     gradeSections.forEach(function (section) {
       var grade = section.getAttribute("data-grade");
-      var gradeMatches = activeGrade === "all" || grade === activeGrade;
-
+      var gradeMatches = state.grade === "all" || grade === state.grade;
       var visibleColumns = 0;
 
       section.querySelectorAll(".skill-column").forEach(function (col) {
         var skill = col.getAttribute("data-skill");
-        var skillMatches = activeSkill === "all" || skill === activeSkill;
-
+        var skillMatches = state.skill === "all" || skill === state.skill;
         var visibleItems = 0;
-        col.querySelectorAll(".resource-list li").forEach(function (item) {
+
+        col.querySelectorAll(".skill-item").forEach(function (item) {
+          var bloom = item.getAttribute("data-bloom");
           var area = item.getAttribute("data-area");
-          var areaMatches = activeArea === "all" || area === activeArea;
-          item.classList.toggle("is-hidden", !areaMatches);
-          if (areaMatches) visibleItems += 1;
+          var matches =
+            (state.bloom === "all" || bloom === state.bloom) &&
+            (state.area === "all" || area === state.area);
+
+          item.classList.toggle("is-hidden", !matches);
+          if (matches) visibleItems += 1;
         });
 
-        var showCol = skillMatches && visibleItems > 0;
+        var showCol = gradeMatches && skillMatches && visibleItems > 0;
         col.classList.toggle("is-hidden", !showCol);
-        if (showCol) visibleColumns += 1;
+        if (showCol) {
+          visibleColumns += 1;
+          totalVisible += visibleItems;
+        }
       });
 
       var grid = section.querySelector(".skill-grid");
@@ -97,132 +135,116 @@
       section.classList.toggle("is-hidden", !(gradeMatches && visibleColumns > 0));
     });
 
+    if (emptyStateEl) {
+      emptyStateEl.hidden = totalVisible > 0;
+    }
+
     if (statusEl) {
-      var gradeText = activeGrade === "all" ? "all grades (6–12)" : "Grade " + activeGrade;
-      var skillText = skillLabels[activeSkill] || skillLabels.all;
-      var areaText = areaLabels[activeArea] || areaLabels.all;
-      statusEl.textContent = "Showing " + gradeText + " · " + skillText + " · " + areaText;
+      var parts = [
+        "Showing " + totalVisible + (totalVisible === 1 ? " skill" : " skills"),
+        state.grade === "all" ? "Grades 6–12" : "Grade " + state.grade
+      ];
+      if (state.skill !== "all") parts.push(labels.skill[state.skill]);
+      if (state.bloom !== "all") parts.push("Bloom's: " + labels.bloom[state.bloom]);
+      if (state.area !== "all") parts.push(labels.area[state.area]);
+      statusEl.textContent = parts.join(" · ");
     }
 
     if (resetBtn) {
-      resetBtn.hidden = activeGrade === "all" && activeSkill === "all" && activeArea === "all";
+      resetBtn.hidden =
+        state.grade === "all" &&
+        state.skill === "all" &&
+        state.bloom === "all" &&
+        state.area === "all";
     }
+
+    updateToggleAllLabel();
   }
 
   gradeButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      activeGrade = btn.getAttribute("data-grade-filter") || "all";
+      state.grade = btn.getAttribute("data-grade-filter") || "all";
       applyFilters();
     });
   });
 
   skillButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      activeSkill = btn.getAttribute("data-skill-filter") || "all";
+      state.skill = btn.getAttribute("data-skill-filter") || "all";
+      applyFilters();
+    });
+  });
+
+  bloomButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.bloom = btn.getAttribute("data-bloom-filter") || "all";
       applyFilters();
     });
   });
 
   areaButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      activeArea = btn.getAttribute("data-area-filter") || "all";
+      state.area = btn.getAttribute("data-area-filter") || "all";
       applyFilters();
     });
   });
 
-  /* Clicking a skill inside the Reference Table filters to that focus area */
+  /* Reference table quick-jump buttons */
   document.querySelectorAll("[data-jump-area]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      activeArea = btn.getAttribute("data-jump-area") || "all";
+      state.area = btn.getAttribute("data-jump-area") || "all";
       applyFilters();
       var gradesEl = document.getElementById("grades");
-      if (gradesEl) {
-        gradesEl.scrollIntoView({ behavior: "smooth" });
-      }
+      if (gradesEl) gradesEl.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  document.querySelectorAll("[data-jump-bloom]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.bloom = btn.getAttribute("data-jump-bloom") || "all";
+      applyFilters();
+      var gradesEl = document.getElementById("grades");
+      if (gradesEl) gradesEl.scrollIntoView({ behavior: "smooth" });
     });
   });
 
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
-      activeGrade = "all";
-      activeSkill = "all";
-      activeArea = "all";
+      state.grade = "all";
+      state.skill = "all";
+      state.bloom = "all";
+      state.area = "all";
       applyFilters();
     });
   }
+
+  /* 3. Expand / Collapse all visible skills */
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener("click", function () {
+      var targetOpen = !allExpanded;
+      document
+        .querySelectorAll(".grade-section:not(.is-hidden) .skill-column:not(.is-hidden) .skill-item:not(.is-hidden)")
+        .forEach(function (item) {
+          item.open = targetOpen;
+        });
+      updateToggleAllLabel();
+    });
+  }
+
+  document.querySelectorAll(".skill-item").forEach(function (item) {
+    item.addEventListener("toggle", updateToggleAllLabel);
+  });
 
   /* Support direct links like #grade-8 */
   function syncFromHash() {
     var match = window.location.hash.match(/^#grade-(6|7|8|9|10|11|12)$/);
     if (match) {
-      activeGrade = match[1];
+      state.grade = match[1];
       applyFilters();
     }
   }
   syncFromHash();
   window.addEventListener("hashchange", syncFromHash);
-
-  /* 3. Starter Study Guide Dialog
-     If a resource link still has href="#", open its quick tip + key words in a clean dialog.
-     Once you replace href="#" with a real URL (like a Google Doc or PDF),
-     clicking it opens your link normally! */
-  var dialog = document.getElementById("guide-dialog");
-  var dialogMeta = document.getElementById("dialog-meta");
-  var dialogTitle = document.getElementById("dialog-title");
-  var dialogBody = document.getElementById("dialog-body");
-  var dialogCues = document.getElementById("dialog-cues");
-  var dialogClose = document.getElementById("dialog-close");
-  var dialogDone = document.getElementById("dialog-done");
-
-  if (dialog && typeof dialog.showModal === "function") {
-    document.querySelectorAll(".resource-link").forEach(function (link) {
-      link.addEventListener("click", function (event) {
-        var href = link.getAttribute("href");
-        var guideText = link.getAttribute("data-guide");
-
-        if (href === "#" && guideText) {
-          event.preventDefault();
-          var section = link.closest(".grade-section");
-          var column = link.closest(".skill-column");
-          var listItem = link.closest("li");
-          var gradeName = section ? "Grade " + section.getAttribute("data-grade") : "";
-          var skillName = column ? column.querySelector(".skill-heading").textContent : "";
-          var areaKey = listItem ? listItem.getAttribute("data-area") : "";
-          var areaName = areaLabels[areaKey] || "";
-          var titleEl = link.querySelector(".resource-title");
-
-          dialogMeta.textContent = [gradeName, skillName, areaName].filter(Boolean).join(" · ");
-          dialogTitle.textContent = titleEl ? titleEl.textContent : "Study Guide";
-          dialogBody.textContent = guideText;
-
-          if (dialogCues) {
-            if (areaKey && areaCues[areaKey]) {
-              dialogCues.innerHTML = areaCues[areaKey];
-              dialogCues.hidden = false;
-            } else {
-              dialogCues.hidden = true;
-            }
-          }
-
-          dialog.showModal();
-        }
-      });
-    });
-
-    [dialogClose, dialogDone].forEach(function (btn) {
-      if (btn) {
-        btn.addEventListener("click", function () {
-          dialog.close();
-        });
-      }
-    });
-
-    dialog.addEventListener("click", function (event) {
-      if (event.target === dialog) {
-        dialog.close();
-      }
-    });
-  }
 
   /* 4. Copy email button */
   var copyBtn = document.getElementById("copy-email-btn");
@@ -235,15 +257,17 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(
           function () {
-            copyStatus.textContent = "Copied " + email + " to your clipboard.";
+            copyStatus.textContent = "Copied!";
           },
           function () {
-            copyStatus.textContent = "Email: " + email;
+            copyStatus.textContent = email;
           }
         );
       } else {
-        copyStatus.textContent = "Email: " + email;
+        copyStatus.textContent = email;
       }
     });
   }
+
+  applyFilters();
 })();

@@ -3,27 +3,26 @@
    Change these color codes to customize your site's look.
    ========================================================================== */
 :root {
-  --color-bg: #faf9f6;          /* Warm paper page background */
-  --color-surface: #ffffff;     /* Clean white panels and controls */
-  --color-subtle: #f2efe9;      /* Soft hover and subtle background tint */
+  --color-bg: #faf9f6;          /* Warm paper background */
+  --color-surface: #ffffff;     /* Clean white panels */
+  --color-subtle: #f2efe9;      /* Soft hover and callout tint */
   --color-ink: #1a1d1b;         /* Primary text and headings */
-  --color-muted: #5b615d;       /* Secondary descriptions and captions */
-  --color-border: #e4e0d8;      /* Thin minimalist dividing lines */
+  --color-muted: #5a605c;       /* Secondary text and metadata */
+  --color-border: #e4e0d8;      /* Thin minimalist borders */
   --color-accent: #1f4e43;      /* Main accent (Deep Pine) */
   --color-accent-hover: #153830;
 
   --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --container-width: 1080px;
+  --container-width: 1100px;
   --radius-sm: 6px;
-  --radius-md: 12px;
-  --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-md: 10px;
+  --transition: 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ==========================================================================
    BASE RESET
-   (You usually do not need to edit below this line.)
    ========================================================================== */
 *,
 *::before,
@@ -39,8 +38,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.55;
   color: var(--color-ink);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
@@ -58,7 +57,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--color-accent);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -69,7 +68,7 @@ button {
   top: 0;
   background: var(--color-accent);
   color: #ffffff;
-  padding: 0.7rem 1.1rem;
+  padding: 0.65rem 1rem;
   font-weight: 600;
   z-index: 1000;
 }
@@ -91,13 +90,13 @@ h3 {
   font-family: var(--font-heading);
   font-weight: 500;
   line-height: 1.18;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   margin-top: 0;
   color: var(--color-ink);
 }
 
 /* ==========================================================================
-   MINIMALIST HEADER
+   HEADER
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -113,13 +112,13 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 4.25rem;
-  gap: 1.5rem;
+  min-height: 3.85rem;
+  gap: 1.25rem;
 }
 
 .brand {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -128,11 +127,11 @@ h3 {
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 1.65rem;
+  gap: 1.5rem;
 }
 
 .header-nav a {
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--color-muted);
   white-space: nowrap;
@@ -144,41 +143,40 @@ h3 {
 }
 
 /* ==========================================================================
-   INTRO / HERO
+   COMPACT INTRO
    ========================================================================== */
 .intro {
-  padding-block: clamp(3rem, 5.5vw, 4.5rem) clamp(2rem, 3.5vw, 2.75rem);
+  padding-block: clamp(2.25rem, 4vw, 3.25rem) clamp(1.5rem, 2.5vw, 2rem);
 }
 
 .intro-label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--color-accent);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.6rem;
 }
 
 .intro h1 {
-  font-size: clamp(2.1rem, 4.1vw, 3.2rem);
-  max-width: 22ch;
-  margin-bottom: 1rem;
+  font-size: clamp(1.95rem, 3.6vw, 2.75rem);
+  margin-bottom: 0.65rem;
 }
 
 .intro-subtitle {
   margin: 0;
-  max-width: 64ch;
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  max-width: 68ch;
+  font-size: 1rem;
   color: var(--color-muted);
 }
 
 /* ==========================================================================
-   CORE FRAMEWORK REFERENCE (Historical Thinking Skills + Prompt Stems)
+   TABBED REFERENCE BOX (Skills & Stems | Bloom's Taxonomy | NCSS C3)
    ========================================================================== */
 .reference-section {
-  padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
-  scroll-margin-top: 5.5rem;
+  padding-bottom: 1.75rem;
+  scroll-margin-top: 4.5rem;
 }
 
 .reference-box {
@@ -194,7 +192,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.15rem 1.5rem;
+  padding: 0.95rem 1.35rem;
   cursor: pointer;
   user-select: none;
   transition: background-color var(--transition);
@@ -212,23 +210,22 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem 0.9rem;
+  gap: 0.25rem 0.85rem;
 }
 
 .reference-summary-title strong {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   font-weight: 500;
-  color: var(--color-ink);
 }
 
 .reference-summary-title span {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--color-muted);
 }
 
 .reference-toggle-hint {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--color-accent);
   white-space: nowrap;
@@ -238,47 +235,85 @@ h3 {
   border-bottom: 1px solid var(--color-border);
 }
 
+.ref-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.65rem 1.35rem;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ref-tab {
+  padding: 0.38rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.ref-tab:hover {
+  background-color: var(--color-subtle);
+  color: var(--color-ink);
+}
+
+.ref-tab.is-active {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.ref-panel[hidden] {
+  display: none;
+}
+
 .reference-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
 }
 
-.reference-panel {
-  padding: 1.35rem 1.5rem 1.5rem;
+.reference-col {
+  padding: 1.15rem 1.35rem 1.3rem;
 }
 
-.reference-panel + .reference-panel {
+.reference-col + .reference-col {
   border-left: 1px solid var(--color-border);
+}
+
+.reference-single {
+  padding: 1.15rem 1.35rem 1.3rem;
 }
 
 .reference-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .reference-table th {
   text-align: left;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-accent);
-  padding: 0 0 0.65rem;
+  padding: 0 0 0.55rem;
   border-bottom: 1.5px solid var(--color-ink);
 }
 
 .reference-table th:first-child {
-  width: 32%;
+  width: 26%;
   padding-right: 1rem;
 }
 
 .reference-table td {
   vertical-align: top;
-  padding: 0.75rem 0;
+  padding: 0.62rem 0;
   border-bottom: 1px solid var(--color-border);
   color: var(--color-muted);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .reference-table tr:last-child td {
@@ -309,23 +344,23 @@ h3 {
 }
 
 /* ==========================================================================
-   GRADE, SKILL & FOCUS AREA FILTER BAR
+   FILTER BAR (Grade | Domain | Bloom's | Focus Area)
    ========================================================================== */
 .controls-bar {
   position: sticky;
-  top: 4.25rem;
+  top: 3.85rem;
   z-index: 90;
   background-color: rgba(250, 249, 246, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
-  padding-block: 0.85rem;
+  padding-block: 0.7rem;
 }
 
 .controls-stack {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.45rem;
 }
 
 .controls-row {
@@ -333,34 +368,34 @@ h3 {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 1.5rem;
+  gap: 0.45rem 1.25rem;
 }
 
 .control-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.22rem;
 }
 
 .control-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-muted);
-  margin-right: 0.45rem;
+  margin-right: 0.35rem;
 }
 
 .filter-btn {
-  padding: 0.36rem 0.74rem;
+  padding: 0.3rem 0.62rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background-color: transparent;
   color: var(--color-muted);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  transition: background-color var(--transition), color var(--transition);
 }
 
 .filter-btn:hover {
@@ -373,42 +408,48 @@ h3 {
   color: #ffffff;
 }
 
-.filter-status-wrap {
-  padding-top: 1.4rem;
-  padding-bottom: 0.25rem;
+.status-bar {
+  padding-top: 1.15rem;
+  padding-bottom: 0.15rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1rem;
-  font-size: 0.875rem;
+  gap: 0.5rem 1rem;
+  font-size: 0.85rem;
   color: var(--color-muted);
 }
 
-.reset-link {
+.status-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.text-action {
   background: none;
   border: none;
   padding: 0;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.reset-link[hidden] {
+.text-action[hidden] {
   display: none;
 }
 
 /* ==========================================================================
-   GRADES 6–12 DIRECTORY
+   GRADES 6–12 DIRECTORY & INLINE EXPANDABLE SKILLS
    ========================================================================== */
 .grades-directory {
-  padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
+  padding-bottom: 3.5rem;
 }
 
 .grade-section {
-  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+  padding-block: clamp(1.85rem, 3.2vw, 2.5rem);
   border-bottom: 1px solid var(--color-border);
   scroll-margin-top: 11.5rem;
 }
@@ -422,34 +463,33 @@ h3 {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
-  margin-bottom: 1.75rem;
+  gap: 0.35rem 1.5rem;
+  margin-bottom: 1.4rem;
 }
 
 .grade-header h2 {
-  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
   margin: 0;
 }
 
 .grade-focus {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--color-muted);
 }
 
-/* Three minimalist columns: Reading | Writing | Thinking */
 .skill-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.skill-grid.is-single-skill {
-  grid-template-columns: minmax(0, 680px);
+  gap: clamp(1.25rem, 2.5vw, 2.15rem);
 }
 
 .skill-grid.is-two-skills {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.skill-grid.is-single-skill {
+  grid-template-columns: minmax(0, 720px);
 }
 
 .skill-column.is-hidden {
@@ -458,134 +498,199 @@ h3 {
 
 .skill-heading {
   font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin: 0 0 0.75rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1.5px solid var(--color-ink);
-}
-
-.resource-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.resource-list li {
-  border-bottom: 1px solid var(--color-border);
-}
-
-.resource-list li:last-child {
-  border-bottom: none;
-}
-
-.resource-list li.is-hidden {
-  display: none;
-}
-
-.resource-link {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.85rem;
-  padding-block: 0.85rem;
-  transition: color var(--transition);
-}
-
-.resource-link:hover .resource-title {
-  color: var(--color-accent);
-}
-
-.resource-link:hover .resource-arrow {
-  color: var(--color-accent);
-  transform: translateX(3px);
-}
-
-.resource-area {
-  display: block;
-  font-size: 0.7rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-muted);
-  margin-bottom: 0.18rem;
+  color: var(--color-accent);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px solid var(--color-ink);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
-.resource-title {
+.skill-subhead {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--color-muted);
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skill-item:last-child {
+  border-bottom: none;
+}
+
+.skill-item.is-hidden {
+  display: none;
+}
+
+.skill-summary {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  cursor: pointer;
+}
+
+.skill-summary::-webkit-details-marker {
+  display: none;
+}
+
+.skill-summary:hover .skill-title {
+  color: var(--color-accent);
+}
+
+.skill-meta {
   display: block;
-  font-size: 0.975rem;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.16rem;
+}
+
+.skill-meta strong {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.skill-title {
+  display: block;
+  font-size: 0.95rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.32;
   color: var(--color-ink);
-  margin-bottom: 0.2rem;
   transition: color var(--transition);
 }
 
-.resource-desc {
-  display: block;
-  font-size: 0.865rem;
-  line-height: 1.45;
-  color: var(--color-muted);
-}
-
-.resource-arrow {
+.skill-plus {
   flex-shrink: 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
   color: var(--color-muted);
-  margin-top: 1rem;
+  margin-top: 0.9rem;
   transition: transform var(--transition), color var(--transition);
 }
 
-/* ==========================================================================
-   MINIMALIST ABOUT / CONTACT BAND
-   ========================================================================== */
-.bottom-section {
-  padding-block: clamp(3rem, 5vw, 4.25rem);
+.skill-item[open] .skill-plus {
+  transform: rotate(45deg);
+  color: var(--color-accent);
+}
+
+.skill-body {
+  padding: 0 0 0.95rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.skill-steps {
+  margin: 0 0 0.65rem;
+  padding-left: 1.1rem;
+}
+
+.skill-steps li {
+  margin-bottom: 0.25rem;
+}
+
+.skill-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.skill-example {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
   background-color: var(--color-surface);
-  border-top: 1px solid var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-size: 0.84rem;
+  line-height: 1.48;
 }
 
-.bottom-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
+.skill-example strong {
+  color: var(--color-accent);
+  font-weight: 700;
 }
 
-.bottom-grid h2 {
-  font-size: 1.45rem;
-  margin-bottom: 0.65rem;
+.skill-c3 {
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--color-muted);
 }
 
-.bottom-grid p {
-  margin: 0 0 1rem;
+.empty-state {
+  padding: 2.5rem 0;
   color: var(--color-muted);
   font-size: 0.95rem;
-  max-width: 48ch;
 }
 
-.contact-meta {
+.empty-state[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   MINIMAL CONTACT & SOURCES FOOTER
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding-block: 2rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+}
+
+.footer-sources {
+  max-width: 58ch;
+  margin: 0;
+}
+
+.footer-sources strong {
+  color: var(--color-ink);
+}
+
+.footer-contact {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.25rem;
-  margin-top: 1rem;
+  gap: 0.65rem 1rem;
 }
 
 .btn-minimal {
   display: inline-flex;
   align-items: center;
-  padding: 0.55rem 1rem;
+  padding: 0.42rem 0.82rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
   background-color: var(--color-bg);
-  font-size: 0.875rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--color-ink);
-  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+  transition: border-color var(--transition), color var(--transition);
 }
 
 .btn-minimal:hover {
@@ -593,162 +698,32 @@ h3 {
   color: var(--color-accent);
 }
 
-.btn-minimal--primary {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #ffffff;
-}
-
-.btn-minimal--primary:hover {
-  background-color: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  color: #ffffff;
-}
-
 .copy-status {
-  font-size: 0.85rem;
-  color: var(--color-accent);
-  min-height: 1.3em;
-  margin-top: 0.5rem;
-}
-
-/* ==========================================================================
-   READING GUIDE MODAL
-   ========================================================================== */
-.guide-dialog {
-  width: min(100% - 2rem, 560px);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 0;
-  background-color: var(--color-surface);
-  color: var(--color-ink);
-  box-shadow: 0 20px 50px rgba(26, 29, 27, 0.16);
-}
-
-.guide-dialog::backdrop {
-  background-color: rgba(26, 29, 27, 0.45);
-  backdrop-filter: blur(3px);
-}
-
-.dialog-inner {
-  padding: 1.85rem;
-}
-
-.dialog-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.85rem;
-}
-
-.dialog-meta {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: 0.3rem;
-}
-
-.dialog-top h3 {
-  font-size: 1.4rem;
-  margin: 0;
-}
-
-.dialog-close {
-  background: var(--color-subtle);
-  border: none;
-  border-radius: 50%;
-  width: 2rem;
-  height: 2rem;
-  display: grid;
-  place-items: center;
-  font-size: 1.15rem;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.dialog-close:hover {
-  background-color: var(--color-border);
-}
-
-.dialog-body {
-  margin: 0 0 1.25rem;
-  color: var(--color-muted);
-  font-size: 0.975rem;
-  line-height: 1.65;
-}
-
-.dialog-cues {
-  margin: 0 0 1.4rem;
-  padding: 0.85rem 1rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  font-size: 0.865rem;
-  color: var(--color-muted);
-}
-
-.dialog-cues strong {
-  color: var(--color-ink);
-}
-
-/* ==========================================================================
-   FOOTER
-   ========================================================================== */
-.site-footer {
-  padding-block: 1.85rem;
-  border-top: 1px solid var(--color-border);
-  font-size: 0.875rem;
-  color: var(--color-muted);
-}
-
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.footer-inner a:hover {
+  font-size: 0.8rem;
   color: var(--color-accent);
 }
 
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 900px) {
-  .reference-grid {
+@media (max-width: 920px) {
+  .reference-grid,
+  .skill-grid,
+  .skill-grid.is-two-skills {
     grid-template-columns: 1fr;
   }
 
-  .reference-panel + .reference-panel {
+  .reference-col + .reference-col {
     border-left: none;
     border-top: 1px solid var(--color-border);
-  }
-
-  .skill-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .bottom-grid {
-    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
   .header-inner {
     flex-wrap: wrap;
-    padding-block: 0.75rem;
-    gap: 0.5rem 1.25rem;
-  }
-
-  .header-nav {
-    gap: 1.1rem;
+    padding-block: 0.65rem;
+    gap: 0.45rem 1.15rem;
   }
 
   .controls-bar {
@@ -756,16 +731,12 @@ h3 {
   }
 
   .grade-section {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 5.5rem;
   }
 
-  .reference-panel {
-    padding: 1.1rem 1.15rem 1.25rem;
-  }
-
-  .reference-table th:first-child,
-  .reference-table td:first-child {
-    width: 36%;
+  .reference-col,
+  .reference-single {
+    padding: 1rem;
   }
 }
 
