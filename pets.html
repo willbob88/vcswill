@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mythic Pet Arena — Social Studies Skills 6–12</title>
+  <meta name="description" content="Raise a mythical companion across the school year by logging grades, completing Grades 6–12 Reading, Writing, and Thinking trials, unlocking skills and looks, and battling bosses or classmates.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316262f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23dfa02c'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="pets/pets.css">
+</head>
+<body>
+  <!-- =======================================================================
+       TOP ARCADE HEADER
+       ======================================================================= -->
+  <header class="arcade-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a class="back-link" href="index.html" id="back-to-hub">&larr; Skills Hub</a>
+        <div class="arcade-title">
+          Mythic Pet Arena
+          <span class="arcade-badge">Grades 6&ndash;12</span>
+        </div>
+      </div>
+
+      <div class="header-hud" id="header-hud">
+        <span class="hud-chip" id="hud-level" hidden>Lv. 1</span>
+        <span class="hud-chip hud-chip--gold" id="hud-coins" hidden>0 Coins</span>
+        <button type="button" class="hud-btn" id="sound-toggle" aria-pressed="false">Sound: Off</button>
+        <button type="button" class="hud-btn" id="open-save-modal">Save / Load Code</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         VIEW 0: FIRST-TIME STARTER PET SELECTION
+         ===================================================================== -->
+    <section class="onboarding" id="onboarding-view" hidden>
+      <div class="container">
+        <div class="onboarding-head">
+          <h1>Choose Your Mythical Companion</h1>
+          <p>
+            Pick a companion to grow across the school year. Earn XP and stats from
+            grades and Reading, Writing, and Thinking trials—then unlock skills,
+            looks, and arena battles.
+          </p>
+        </div>
+
+        <div class="species-grid" id="species-picker"></div>
+
+        <form class="panel onboarding-form" id="onboarding-form">
+          <div class="field">
+            <label for="pet-name-input">Pet Nickname</label>
+            <input type="text" id="pet-name-input" maxlength="18" placeholder="e.g. Ember, Cleo, Zephyr" required>
+          </div>
+          <div class="field">
+            <label for="grade-band-select">Your Grade Band</label>
+            <select id="grade-band-select">
+              <option value="6-8">Grades 6&ndash;8 (Middle School)</option>
+              <option value="9-12">Grades 9&ndash;12 (High School)</option>
+            </select>
+          </div>
+          <button type="submit" class="arcade-btn arcade-btn--primary" id="start-journey-btn">
+            Hatch Companion &rarr;
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MAIN GAME INTERFACE (5 TABS)
+         ===================================================================== -->
+    <div class="container game-shell" id="game-shell" hidden>
+      <nav class="game-tabs" role="tablist" aria-label="Pet Arena sections">
+        <button type="button" class="game-tab is-active" role="tab" aria-selected="true" data-tab="pet" id="tab-btn-pet">My Pet</button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="grades" id="tab-btn-grades">Log Grades &amp; Points</button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="trials" id="tab-btn-trials">Skill Trials</button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="looks" id="tab-btn-looks">Skills &amp; Looks</button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="arena" id="tab-btn-arena">Battle Arena</button>
+      </nav>
+
+      <!-- ===================================================================
+           TAB 1: MY PET DASHBOARD
+           =================================================================== -->
+      <section data-tab-panel="pet" id="panel-pet">
+        <div class="pet-layout">
+          <div class="stage-screen">
+            <div class="stage-top">
+              <div>
+                <div class="stage-name" id="pet-display-name">Companion</div>
+                <div class="stage-meta" id="pet-display-meta">Stage 1 · Hatchling</div>
+              </div>
+              <div class="stage-meta" id="pet-display-band">Grades 6–8</div>
+            </div>
+            <div class="stage-art-wrap" id="pet-stage-art"></div>
+            <div class="xp-wrap">
+              <div class="bar-row">
+                <span id="pet-level-label">Level 1</span>
+                <span id="pet-xp-label">0 / 80 XP</span>
+              </div>
+              <div class="meter" aria-label="Experience progress">
+                <div class="meter-fill" id="pet-xp-bar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Companion Stats</h2>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <div class="stat-label">Max HP</div>
+                <div class="stat-val" id="stat-hp">82</div>
+                <div class="stat-hint">Grows with all work</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Power</div>
+                <div class="stat-val" id="stat-power">16</div>
+                <div class="stat-hint">Boosted by Writing</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Speed</div>
+                <div class="stat-val" id="stat-speed">22</div>
+                <div class="stat-hint">Boosted by Thinking</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Focus</div>
+                <div class="stat-val" id="stat-focus">19</div>
+                <div class="stat-hint">Boosted by Reading</div>
+              </div>
+            </div>
+
+            <h3>Year-Long Evolution Track</h3>
+            <div class="evo-track" id="evo-track"></div>
+
+            <h3>Equipped Battle Skills</h3>
+            <div class="loadout-pills" id="dashboard-skills"></div>
+
+            <h3 style="margin-top: 1.1rem;">Boss Badges Earned</h3>
+            <div class="badge-row" id="dashboard-badges"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 2: LOG GRADES & POINTS
+           =================================================================== -->
+      <section data-tab-panel="grades" id="panel-grades" hidden>
+        <div class="grade-layout">
+          <div class="panel">
+            <h2>Log an Assignment Grade or Points</h2>
+            <p style="margin-top: 0; color: var(--ink-muted); font-size: 0.88rem;">
+              Enter a graded assignment or classroom points to grow your pet's XP, coins, and domain stat.
+            </p>
+
+            <form class="form-grid" id="grade-form">
+              <div class="field">
+                <label for="assignment-name">Assignment / Activity</label>
+                <input type="text" id="assignment-name" maxlength="48" placeholder="e.g. CCOT Essay, Unit 3 Source Check" required>
+              </div>
+
+              <div class="field">
+                <label for="grade-domain">Skill Domain (Sets Stat Bonus)</label>
+                <select id="grade-domain">
+                  <option value="reading">Academic Reading (+Focus &amp; +HP)</option>
+                  <option value="writing">Academic Writing (+Power &amp; +HP)</option>
+                  <option value="thinking">Academic Thinking (+Speed &amp; +HP)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="grade-mode">Score Type</label>
+                <select id="grade-mode">
+                  <option value="letter">Letter Grade (A+ to D)</option>
+                  <option value="rubric">4-Point Rubric (4 to 1)</option>
+                  <option value="points">Class Points (10 to 100)</option>
+                </select>
+              </div>
+
+              <div class="field" id="field-letter">
+                <label for="grade-letter">Letter Grade</label>
+                <select id="grade-letter"></select>
+              </div>
+
+              <div class="field" id="field-rubric" hidden>
+                <label for="grade-rubric">Rubric Score</label>
+                <select id="grade-rubric"></select>
+              </div>
+
+              <div class="field" id="field-points" hidden>
+                <label for="grade-points">Points Earned (10&ndash;100)</label>
+                <input type="number" id="grade-points" min="10" max="100" value="50">
+              </div>
+
+              <div class="reward-preview" id="grade-reward-preview">
+                Reward: +115 XP · +40 Coins · +3 Focus
+              </div>
+
+              <button type="submit" class="arcade-btn arcade-btn--primary" id="log-grade-btn">
+                Record &amp; Train Pet
+              </button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h2>Assignment Log (<span id="grade-log-count">0</span>)</h2>
+            <p style="margin-top: 0; color: var(--ink-muted); font-size: 0.85rem;">
+              Your year-long progress log. Removing an entry cleanly adjusts your XP and stats.
+            </p>
+            <ul class="grade-log" id="grade-log-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 3: BUILT-IN SKILL TRIALS
+           =================================================================== -->
+      <section data-tab-panel="trials" id="panel-trials" hidden>
+        <div class="panel">
+          <h2>Reading, Writing &amp; Thinking Trials</h2>
+          <p style="margin-top: 0; color: var(--ink-muted); font-size: 0.88rem;">
+            Complete a quick 3-question trial based on Causation, Comparison, CCOT, Claim Testing, and Prompt Stems to earn bonus XP, coins, and stats.
+          </p>
+
+          <div class="trial-controls">
+            <div class="field">
+              <label for="trial-band">Grade Band</label>
+              <select id="trial-band">
+                <option value="6-8">Grades 6&ndash;8</option>
+                <option value="9-12">Grades 9&ndash;12</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="trial-domain">Domain Focus</label>
+              <select id="trial-domain">
+                <option value="mixed">Mixed (All Domains)</option>
+                <option value="reading">Academic Reading (+Focus)</option>
+                <option value="writing">Academic Writing (+Power)</option>
+                <option value="thinking">Academic Thinking (+Speed)</option>
+              </select>
+            </div>
+            <button type="button" class="arcade-btn arcade-btn--gold" id="start-trial-btn">Start 3-Question Trial</button>
+          </div>
+
+          <div id="trial-stage" hidden></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 4: SKILLS & COSMETIC LOOKS
+           =================================================================== -->
+      <section data-tab-panel="looks" id="panel-looks" hidden>
+        <div class="customize-layout">
+          <div class="stage-screen">
+            <div class="stage-top">
+              <span class="stage-name" id="preview-pet-name">Preview</span>
+              <span class="stage-meta" id="preview-coins">0 Coins</span>
+            </div>
+            <div class="stage-art-wrap" id="customize-preview-art"></div>
+          </div>
+
+          <div class="panel">
+            <div class="sub-tabs" role="tablist" aria-label="Customization categories">
+              <button type="button" class="sub-tab is-active" data-custom-tab="skills" id="ctab-skills">Battle Skills</button>
+              <button type="button" class="sub-tab" data-custom-tab="palettes" id="ctab-palettes">Colors</button>
+              <button type="button" class="sub-tab" data-custom-tab="headgear" id="ctab-headgear">Headgear</button>
+              <button type="button" class="sub-tab" data-custom-tab="relics" id="ctab-relics">Relics</button>
+              <button type="button" class="sub-tab" data-custom-tab="backdrops" id="ctab-backdrops">Backdrops</button>
+            </div>
+
+            <p id="customize-hint" style="margin-top: 0; font-size: 0.85rem; color: var(--ink-muted);"></p>
+            <div class="catalog-grid" id="customize-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 5: BATTLE ARENA (SOLO BOSSES + CLASSMATE SPARRING)
+           =================================================================== -->
+      <section data-tab-panel="arena" id="panel-arena" hidden>
+        <div class="panel" id="arena-lobby">
+          <div class="arena-mode-bar">
+            <button type="button" class="arcade-btn arcade-btn--primary" id="mode-boss-btn">Solo Mythic Bosses</button>
+            <button type="button" class="arcade-btn" id="mode-spar-btn">Classmate Sparring (Battle Code)</button>
+          </div>
+
+          <!-- Solo Boss Roster -->
+          <div id="boss-lobby">
+            <h2 style="margin-bottom: 0.35rem;">Solo Mythic Boss Challenges</h2>
+            <p style="margin-top: 0; color: var(--ink-muted); font-size: 0.88rem;">
+              Battle bosses matched to your level across the school year. Use the <strong>Scholar Crit</strong> button in battle to answer a quick skill question for a guaranteed Critical Hit!
+            </p>
+            <div class="boss-grid" id="boss-grid"></div>
+          </div>
+
+          <!-- Classmate Sparring Lobby -->
+          <div id="spar-lobby" hidden>
+            <h2 style="margin-bottom: 0.35rem;">Friendly Classmate Sparring</h2>
+            <p style="margin-top: 0; color: var(--ink-muted); font-size: 0.88rem;">
+              Share your Battle Code with a classmate (no personal info included) or load a Practice Rival to spar in a friendly turn-based match. Nobody loses XP!
+            </p>
+
+            <div class="spar-grid">
+              <div>
+                <h3>1. Your Shareable Battle Code</h3>
+                <textarea class="code-box" id="my-battle-code" rows="3" readonly></textarea>
+                <div style="margin-top: 0.6rem; display: flex; gap: 0.5rem;">
+                  <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="copy-battle-code-btn">Copy My Battle Code</button>
+                </div>
+              </div>
+
+              <div>
+                <h3>2. Challenge a Classmate or Rival</h3>
+                <textarea class="code-box" id="rival-battle-code" rows="3" placeholder="Paste a classmate's VCS-PET-... code here"></textarea>
+                <div style="margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                  <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="start-spar-btn">Start Sparring Match</button>
+                  <select id="practice-rival-select" style="padding: 0.4rem 0.6rem; border: 2px solid var(--border); border-radius: 8px; font-size: 0.82rem;"></select>
+                  <button type="button" class="arcade-btn arcade-btn--sm" id="load-practice-rival-btn">Load Preset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Turn-Based Battle View -->
+        <div class="panel" id="battle-active" hidden>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.85rem;">
+            <h2 id="battle-heading" style="margin: 0;">Battle Arena</h2>
+            <button type="button" class="arcade-btn arcade-btn--sm" id="exit-battle-btn">Leave Arena</button>
+          </div>
+
+          <div class="battle-stage">
+            <div class="combatants">
+              <div class="fighter-card" id="player-fighter-card">
+                <div class="fighter-header">
+                  <span class="fighter-name" id="bf-player-name">Your Pet</span>
+                  <span class="fighter-lv" id="bf-player-lv">Lv. 1</span>
+                </div>
+                <div class="bar-row" style="color: #fff;">
+                  <span>HP</span>
+                  <span id="bf-player-hp-text">100 / 100</span>
+                </div>
+                <div class="meter">
+                  <div class="meter-fill meter-fill--hp" id="bf-player-hp-bar" style="width: 100%"></div>
+                </div>
+                <div class="fighter-art" id="bf-player-art"></div>
+              </div>
+
+              <div class="fighter-card" id="enemy-fighter-card">
+                <div class="fighter-header">
+                  <span class="fighter-name" id="bf-enemy-name">Opponent</span>
+                  <span class="fighter-lv" id="bf-enemy-lv">Lv. 2</span>
+                </div>
+                <div class="bar-row" style="color: #fff;">
+                  <span>HP</span>
+                  <span id="bf-enemy-hp-text">100 / 100</span>
+                </div>
+                <div class="meter">
+                  <div class="meter-fill meter-fill--enemy" id="bf-enemy-hp-bar" style="width: 100%"></div>
+                </div>
+                <div class="fighter-art" id="bf-enemy-art"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="crit-banner" id="crit-banner">
+            <span id="crit-status-text">Answer 1 quick Historical Thinking question to charge your next attack into a <strong>1.5x Scholar Crit</strong>!</span>
+            <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="charge-crit-btn">Charge Scholar Crit</button>
+          </div>
+
+          <div class="battle-controls">
+            <div>
+              <h3 style="margin-bottom: 0.55rem;">Choose Move</h3>
+              <div class="action-grid" id="battle-actions"></div>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 0.55rem;">Battle Log</h3>
+              <ul class="battle-log" id="battle-log"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       MODAL 1: PORTABLE SAVE / LOAD CODE (CHROMEBOOK BACKUP)
+       ======================================================================= -->
+  <dialog class="arcade-dialog" id="save-dialog" aria-labelledby="save-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <h3 id="save-dialog-title">Save &amp; Load Your Pet Across Chromebooks</h3>
+        <button type="button" class="arcade-btn arcade-btn--sm" id="close-save-dialog">Close</button>
+      </div>
+      <p style="margin-top: 0; font-size: 0.86rem; color: var(--ink-muted);">
+        Your pet auto-saves on this device. Copy your <strong>Save Code</strong> into a personal Google Doc to keep your progress safe if you switch Chromebooks.
+      </p>
+
+      <div class="field" style="margin-bottom: 0.9rem;">
+        <label for="export-save-code">Your Backup Save Code</label>
+        <textarea class="code-box" id="export-save-code" rows="3" readonly></textarea>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.2rem;">
+        <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="copy-save-code-btn">Copy Save Code</button>
+      </div>
+
+      <hr style="border: none; border-top: 2px solid var(--border-soft); margin: 1rem 0;">
+
+      <div class="field" style="margin-bottom: 0.75rem;">
+        <label for="import-save-code">Restore from a Save Code</label>
+        <textarea class="code-box" id="import-save-code" rows="3" placeholder="Paste VCS-SAVE-... code here"></textarea>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem;">
+        <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="load-save-code-btn">Load Save Code</button>
+        <button type="button" class="arcade-btn arcade-btn--danger arcade-btn--sm" id="reset-pet-btn">Start Over (New Pet)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =======================================================================
+       MODAL 2: SCHOLAR CRIT MINI-QUESTION IN BATTLE
+       ======================================================================= -->
+  <dialog class="arcade-dialog" id="crit-dialog" aria-labelledby="crit-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <h3 id="crit-dialog-title">Scholar Crit Challenge</h3>
+        <button type="button" class="arcade-btn arcade-btn--sm" id="close-crit-dialog">Cancel</button>
+      </div>
+      <div class="trial-meta" id="crit-q-meta">Prompt Stems</div>
+      <p class="trial-question" id="crit-q-prompt" style="font-size: 1rem;"></p>
+      <div class="choice-list" id="crit-q-choices"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="pets/pet-data.js"></script>
+  <script src="pets/pet-art.js"></script>
+  <script src="pets/pet-game.js"></script>
+</body>
+</html>
