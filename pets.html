@@ -46,11 +46,10 @@
     <section class="onboarding" id="onboarding-view" hidden>
       <div class="container">
         <div class="onboarding-head">
-          <h1>Choose Your Mythical Companion</h1>
+          <h1>Choose Your School Subject Companion</h1>
           <p>
-            Pick a companion to grow across the school year. Earn XP and stats from
-            grades and Reading, Writing, and Thinking trials—then unlock skills,
-            looks, and arena battles.
+            Each mythical creature represents a different school topic and its core skills.
+            Grow your companion all year with grades from any class and all-subject Skill Trials!
           </p>
         </div>
 
@@ -166,12 +165,12 @@
               <div class="field">
                 <label for="scholar-goal-select">Weekly Focus (Meaning)</label>
                 <select id="scholar-goal-select">
-                  <option value="Master Causation">Master Causation</option>
-                  <option value="Sharpen Comparisons">Sharpen Comparisons</option>
-                  <option value="Track Continuity & Change">Track Continuity &amp; Change</option>
-                  <option value="Test Claims with Evidence">Test Claims with Evidence</option>
-                  <option value="Decode Prompt Stems">Decode Prompt Stems</option>
-                  <option value="Build Stronger Essays">Build Stronger Essays</option>
+                  <option value="History: Causation &amp; Claims">History: Causation &amp; Claims</option>
+                  <option value="English: Close Reading &amp; Essays">English: Close Reading &amp; Essays</option>
+                  <option value="Math: Equations &amp; Proofs">Math: Equations &amp; Proofs</option>
+                  <option value="Science: Experiments &amp; Data">Science: Experiments &amp; Data</option>
+                  <option value="World Languages: Context &amp; Fluency">World Languages: Context &amp; Fluency</option>
+                  <option value="Arts &amp; Design: Critique &amp; Iteration">Arts &amp; Design: Critique &amp; Iteration</option>
                 </select>
               </div>
               <div class="field">
@@ -191,21 +190,33 @@
           <div class="panel">
             <h2>Log an Assignment Grade or Points</h2>
             <p style="margin-top: 0; color: var(--ink-muted); font-size: 0.88rem;">
-              Enter a graded assignment or classroom points to grow your pet's XP, coins, and domain stat.
+              Log grades from <strong>any school topic</strong> to grow your pet! Work in your companion's home topic earns a <strong>+15% Topic Match XP bonus</strong>.
             </p>
 
             <form class="form-grid" id="grade-form">
               <div class="field">
                 <label for="assignment-name">Assignment / Activity</label>
-                <input type="text" id="assignment-name" maxlength="48" placeholder="e.g. CCOT Essay, Unit 3 Source Check" required>
+                <input type="text" id="assignment-name" maxlength="48" placeholder="e.g. Lab Report, Algebra Quiz, CCOT Essay" required>
               </div>
 
               <div class="field">
-                <label for="grade-domain">Skill Domain (Sets Stat Bonus)</label>
+                <label for="grade-topic">School Topic</label>
+                <select id="grade-topic">
+                  <option value="history">History &amp; Social Studies</option>
+                  <option value="english">English &amp; ELA</option>
+                  <option value="math">Mathematics</option>
+                  <option value="science">Science</option>
+                  <option value="languages">World Languages &amp; Culture</option>
+                  <option value="arts">Arts, Design &amp; Inquiry</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="grade-domain">Skill Type (Sets Stat Bonus)</label>
                 <select id="grade-domain">
-                  <option value="reading">Academic Reading (+Focus &amp; +HP)</option>
-                  <option value="writing">Academic Writing (+Power &amp; +HP)</option>
-                  <option value="thinking">Academic Thinking (+Speed &amp; +HP)</option>
+                  <option value="reading">Reading &amp; Research (+Focus &amp; +HP)</option>
+                  <option value="writing">Writing &amp; Creation (+Power &amp; +HP)</option>
+                  <option value="thinking">Thinking &amp; Problem Solving (+Speed &amp; +HP)</option>
                 </select>
               </div>
 
@@ -246,7 +257,7 @@
           <div class="panel">
             <h2>Assignment Log (<span id="grade-log-count">0</span>)</h2>
             <p style="margin-top: 0; color: var(--ink-muted); font-size: 0.85rem;">
-              Your year-long progress log. Removing an entry cleanly adjusts your XP and stats.
+              Your year-long progress log across all classes. Removing an entry cleanly adjusts XP and stats.
             </p>
             <ul class="grade-log" id="grade-log-list"></ul>
           </div>
@@ -254,13 +265,13 @@
       </section>
 
       <!-- ===================================================================
-           TAB 3: BUILT-IN SKILL TRIALS
+           TAB 3: BUILT-IN ALL-SUBJECT SKILL TRIALS
            =================================================================== -->
       <section data-tab-panel="trials" id="panel-trials" hidden>
         <div class="panel">
-          <h2>Reading, Writing &amp; Thinking Trials</h2>
+          <h2>All-Subject Skill Trials</h2>
           <p style="margin-top: 0; color: var(--ink-muted); font-size: 0.88rem;">
-            Complete a quick 3-question trial based on Causation, Comparison, CCOT, Claim Testing, and Prompt Stems to earn bonus XP, coins, and stats.
+            Complete a 3-question trial in any school topic (History, English, Math, Science, World Languages, or Arts &amp; Design) to earn XP, coins, and stats.
           </p>
 
           <div class="trial-controls">
@@ -272,12 +283,15 @@
               </select>
             </div>
             <div class="field">
-              <label for="trial-domain">Domain Focus</label>
-              <select id="trial-domain">
-                <option value="mixed">Mixed (All Domains)</option>
-                <option value="reading">Academic Reading (+Focus)</option>
-                <option value="writing">Academic Writing (+Power)</option>
-                <option value="thinking">Academic Thinking (+Speed)</option>
+              <label for="trial-topic">School Topic</label>
+              <select id="trial-topic">
+                <option value="mixed">Mixed (All 6 School Topics)</option>
+                <option value="history">History &amp; Social Studies (+Focus)</option>
+                <option value="english">English &amp; ELA (+Power)</option>
+                <option value="math">Mathematics (+Speed)</option>
+                <option value="science">Science (+Focus)</option>
+                <option value="languages">World Languages &amp; Culture (+Speed)</option>
+                <option value="arts">Arts, Design &amp; Inquiry (+Power)</option>
               </select>
             </div>
             <button type="button" class="arcade-btn arcade-btn--gold" id="start-trial-btn">Start 3-Question Trial</button>
@@ -405,7 +419,7 @@
           </div>
 
           <div class="crit-banner" id="crit-banner">
-            <span id="crit-status-text">Answer 1 quick Historical Thinking question to charge your next attack into a <strong>1.5x Scholar Crit</strong>!</span>
+            <span id="crit-status-text">Answer 1 quick school skill question to charge your next attack into a <strong>1.5x Scholar Crit</strong>!</span>
             <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="charge-crit-btn">Charge Scholar Crit</button>
           </div>
 
@@ -467,7 +481,7 @@
         <h3 id="crit-dialog-title">Scholar Crit Challenge</h3>
         <button type="button" class="arcade-btn arcade-btn--sm" id="close-crit-dialog">Cancel</button>
       </div>
-      <div class="trial-meta" id="crit-q-meta">Prompt Stems</div>
+      <div class="trial-meta" id="crit-q-meta">Subject Skill</div>
       <p class="trial-question" id="crit-q-prompt" style="font-size: 1rem;"></p>
       <div class="choice-list" id="crit-q-choices"></div>
     </div>
@@ -497,8 +511,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="feedback.js?v=2"></script>
-  <script src="pets/pet-data.js?v=2"></script>
+  <script src="pets/pet-data.js?v=4"></script>
   <script src="pets/pet-art.js?v=2"></script>
-  <script src="pets/pet-game.js?v=3"></script>
+  <script src="pets/pet-game.js?v=4"></script>
 </body>
 </html>

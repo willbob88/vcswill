@@ -217,7 +217,7 @@
           cosmetics: { palette: sp.defaultPalette, backdrop: "courtyard" }
         }) +
         "</div>" +
-        '<span class="species-tradition">' + sp.tradition + "</span>" +
+        '<span class="species-tradition">' + sp.topicName + " · " + sp.tradition + "</span>" +
         '<div class="species-name">' + sp.name + "</div>" +
         '<p class="species-blurb">' + sp.blurb + "</p>" +
         '<div class="species-spec">' + sp.specialty + "</div>";
@@ -231,11 +231,24 @@
     });
   }
 
+  function defaultGoalForTopic(topicId) {
+    var map = {
+      history: "History: Causation & Claims",
+      english: "English: Close Reading & Essays",
+      math: "Math: Equations & Proofs",
+      science: "Science: Experiments & Data",
+      languages: "World Languages: Context & Fluency",
+      arts: "Arts & Design: Critique & Iteration"
+    };
+    return map[topicId] || "History: Causation & Claims";
+  }
+
   function createStarterPet(name, speciesId, gradeBand) {
     var sp = getSpecies(speciesId);
     var freePalettes = DATA.cosmetics.palettes
       .filter(function (p) { return p.cost === 0; })
       .map(function (p) { return p.id; });
+    var secondSkill = sp.starterSkill === "counterclaim-guard" ? "rhetorical-feint" : "counterclaim-guard";
 
     state = {
       version: 1,
@@ -245,7 +258,7 @@
       xp: 0,
       coins: 40,
       bonusStats: { hp: 0, power: 0, speed: 0, focus: 0 },
-      equippedSkills: [sp.starterSkill, sp.starterSkill === "counterclaim-guard" ? "causal-strike" : "counterclaim-guard"],
+      equippedSkills: [sp.starterSkill, secondSkill],
       cosmetics: {
         palette: sp.defaultPalette,
         headgear: "none",
@@ -262,12 +275,12 @@
       badges: [],
       trialsDone: 0,
       battlesWon: 0,
-      goal: "Master Causation",
+      goal: defaultGoalForTopic(sp.topicId),
       motto: ""
     };
     saveState();
     showMainGame();
-    showToast(state.name + " hatched! Log a grade or run a Skill Trial to earn XP.");
+    showToast(state.name + " hatched (" + sp.topicName + ")! Log grades or run Skill Trials to grow.");
   }
 
   /* Disclosed 25% Variable-Ratio Curiosity Bonus (guaranteed every 5th action) */
@@ -312,7 +325,7 @@
     document.getElementById("hud-coins").hidden = false;
 
     document.getElementById("pet-display-name").textContent = state.name + " the " + sp.name;
-    document.getElementById("pet-display-meta").textContent = "Stage " + info.stage.stage + " · " + info.stage.name;
+    document.getElementById("pet-display-meta").textContent = "Stage " + info.stage.stage + " · " + info.stage.name + " · " + sp.topicName;
     document.getElementById("pet-display-band").textContent = "Grades " + state.gradeBand;
 
     var mottoEl = document.getElementById("pet-display-motto");
@@ -423,9 +436,20 @@
     });
   }
 
+  function getTopicInfo(topicId) {
+    var list = DATA.topics || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === topicId) return list[i];
+    }
+    return { id: "history", name: "History & Social Studies", short: "History", stat: "focus" };
+  }
+
   function calculateGradeReward() {
     var mode = document.getElementById("grade-mode").value;
     var domain = document.getElementById("grade-domain").value;
+    var topicEl = document.getElementById("grade-topic");
+    var topicId = topicEl ? topicEl.value : "history";
+    var topicInfo = getTopicInfo(topicId);
     var xp = 0;
     var coins = 0;
     var statBoost = 1;
@@ -454,8 +478,23 @@
       scoreLabel = pts + " pts";
     }
 
+    var isTopicMatch = Boolean(state && getSpecies(state.species).topicId === topicId);
+    if (isTopicMatch) {
+      xp = Math.round(xp * (DATA.config.topicMatchMultiplier || 1.15));
+    }
+
     var statName = domain === "reading" ? "Focus" : domain === "writing" ? "Power" : "Speed";
-    return { xp: xp, coins: coins, statBoost: statBoost, domain: domain, statName: statName, scoreLabel: scoreLabel };
+    return {
+      xp: xp,
+      coins: coins,
+      statBoost: statBoost,
+      domain: domain,
+      topicId: topicId,
+      topicShort: topicInfo.short,
+      isTopicMatch: isTopicMatch,
+      statName: statName,
+      scoreLabel: scoreLabel
+    };
   }
 
   function updateGradePreview() {
@@ -466,7 +505,8 @@
 
     var r = calculateGradeReward();
     document.getElementById("grade-reward-preview").textContent =
-      "Reward: +" + r.xp + " XP · +" + r.coins + " Coins · +" + r.statBoost + " " + r.statName + " & +" + (r.statBoost * 3) + " HP";
+      "Reward: +" + r.xp + " XP" + (r.isTopicMatch ? " (+15% Topic Match!)" : "") +
+      " · +" + r.coins + " Coins · +" + r.statBoost + " " + r.statName + " & +" + (r.statBoost * 3) + " HP";
   }
 
   function renderGradeLog() {
@@ -489,8 +529,9 @@
         "</div>" +
         '<button type="button" class="arcade-btn arcade-btn--sm" data-del-grade="' + idx + '">Remove</button>';
       li.querySelector(".grade-log-title").textContent = entry.title + " (" + entry.scoreLabel + ")";
+      var topicPrefix = entry.topicShort ? entry.topicShort.toUpperCase() + " · " : "";
       li.querySelector(".grade-log-meta").textContent =
-        entry.domain.toUpperCase() + " · +" + entry.xp + " XP · +" + entry.coins + " Coins · " + entry.date;
+        topicPrefix + entry.domain.toUpperCase() + " · +" + entry.xp + " XP · +" + entry.coins + " Coins · " + entry.date;
       list.appendChild(li);
     });
 
@@ -514,7 +555,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     TAB 3: BUILT-IN SKILL TRIALS
+     TAB 3: BUILT-IN ALL-SUBJECT SKILL TRIALS
      ------------------------------------------------------------------------ */
   function shuffle(arr) {
     var copy = arr.slice();
@@ -527,11 +568,18 @@
     return copy;
   }
 
+  function topicToDomain(topicId) {
+    var info = getTopicInfo(topicId);
+    if (info.stat === "power") return "writing";
+    if (info.stat === "speed") return "thinking";
+    return "reading";
+  }
+
   function startTrial() {
     var band = document.getElementById("trial-band").value;
-    var domain = document.getElementById("trial-domain").value;
+    var topic = document.getElementById("trial-topic").value;
     var pool = DATA.questions.filter(function (q) {
-      return q.band === band && (domain === "mixed" || q.domain === domain);
+      return q.band === band && (topic === "mixed" || q.topic === topic);
     });
     if (pool.length < 3) {
       pool = DATA.questions.filter(function (q) { return q.band === band; });
@@ -539,7 +587,8 @@
 
     trialState = {
       band: band,
-      domain: domain,
+      topic: topic,
+      domain: topic === "mixed" ? "mixed" : topicToDomain(topic),
       questions: shuffle(pool).slice(0, 3),
       index: 0,
       correct: 0,
@@ -1085,8 +1134,8 @@
     var ready = enemy.skills.filter(function (sid) {
       return !(enemy.cooldowns[sid] > 0);
     });
-    if (enemy.hp < enemy.maxHp * 0.4 && ready.indexOf("persistence-ward") !== -1) {
-      return "persistence-ward";
+    if (enemy.hp < enemy.maxHp * 0.4 && ready.indexOf("draft-and-forge") !== -1) {
+      return "draft-and-forge";
     }
     if (ready.length && Math.random() < 0.68) {
       return ready[Math.floor(Math.random() * ready.length)];
@@ -1197,7 +1246,7 @@
         critBtn.disabled = true;
         critBtn.textContent = "Next Turn";
       } else {
-        critStatus.innerHTML = "Answer 1 quick Historical Thinking question to charge your next attack into a <strong>1.5x Scholar Crit</strong>!";
+        critStatus.innerHTML = "Answer 1 quick school skill question to charge your next attack into a <strong>1.5x Scholar Crit</strong>!";
         critBtn.disabled = false;
         critBtn.textContent = "Charge Scholar Crit";
       }
@@ -1312,6 +1361,14 @@
     document.getElementById("onboarding-view").hidden = true;
     document.getElementById("game-shell").hidden = false;
 
+    if (state) {
+      var homeTopic = getSpecies(state.species).topicId || "history";
+      var gradeTopicEl = document.getElementById("grade-topic");
+      if (gradeTopicEl) gradeTopicEl.value = homeTopic;
+      var trialTopicEl = document.getElementById("trial-topic");
+      if (trialTopicEl) trialTopicEl.value = homeTopic;
+    }
+
     if (window.VCS_FEEDBACK && state) {
       var banked = window.VCS_FEEDBACK.claimHubCoins();
       if (banked > 0) {
@@ -1325,6 +1382,7 @@
     }
 
     renderAll();
+    updateGradePreview();
   }
 
   function showOnboarding() {
@@ -1430,9 +1488,11 @@
     }
 
     /* Grade logger form */
-    ["grade-mode", "grade-letter", "grade-rubric", "grade-points", "grade-domain"].forEach(function (id) {
-      document.getElementById(id).addEventListener("change", updateGradePreview);
-      document.getElementById(id).addEventListener("input", updateGradePreview);
+    ["grade-mode", "grade-letter", "grade-rubric", "grade-points", "grade-domain", "grade-topic"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("change", updateGradePreview);
+      el.addEventListener("input", updateGradePreview);
     });
 
     document.getElementById("grade-form").addEventListener("submit", function (e) {
@@ -1447,6 +1507,8 @@
         title: title,
         scoreLabel: r.scoreLabel,
         domain: r.domain,
+        topicId: r.topicId,
+        topicShort: r.topicShort,
         xp: r.xp,
         coins: r.coins,
         statBoost: r.statBoost,
@@ -1468,7 +1530,7 @@
       } else {
         var discovery = triggerCuriosityBonus(document.getElementById("log-grade-btn"));
         if (!discovery) {
-          showToast("Logged " + title + "! +" + r.xp + " XP & +" + r.coins + " Coins.");
+          showToast("Logged " + title + " (" + r.topicShort + ")! +" + r.xp + " XP & +" + r.coins + " Coins.");
         }
       }
     });
@@ -1540,7 +1602,7 @@
       }
       startBattle("spar", {
         name: String(decoded.n).slice(0, 18),
-        species: decoded.sp || "kitsune",
+        species: decoded.sp || "sphinx",
         level: Number(decoded.lv) || 1,
         stage: Number(decoded.st) || 1,
         stats: {
@@ -1549,7 +1611,7 @@
           speed: Math.max(10, Number(decoded.sd) || 16),
           focus: Math.max(10, Number(decoded.fc) || 16)
         },
-        skills: Array.isArray(decoded.sk) && decoded.sk.length ? decoded.sk : ["causal-strike"],
+        skills: Array.isArray(decoded.sk) && decoded.sk.length ? decoded.sk : ["counterclaim-guard"],
         cosmetics: decoded.cs || {}
       });
     });

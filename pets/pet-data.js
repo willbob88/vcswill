@@ -1,14 +1,12 @@
 /* ==========================================================================
-   MYTHIC PET ARENA — GAME DATA & EASY TEACHER TUNING
-   You can adjust XP rewards, add new Skill Trial questions, or tweak bosses
-   here without touching the game engine.
+   MYTHIC PET ARENA — ALL-SUBJECT SCHOOL TOPICS & SKILLS DATA
+   Each creature represents a core school topic and the key skills inside it.
    ========================================================================== */
 window.PET_DATA = (function () {
   "use strict";
 
   /* ------------------------------------------------------------------------
-     1. EASY PACING & GRADE REWARDS CONFIG
-     Tuned for a ~36-week school year (Levels 1 to 20).
+     1. EASY PACING & GRADE REWARDS CONFIG (Levels 1–20 across ~36 weeks)
      ------------------------------------------------------------------------ */
   var GAME_CONFIG = {
     levelThresholds: [
@@ -33,6 +31,7 @@ window.PET_DATA = (function () {
       6000,  // Lv 19
       6700   // Lv 20 (Max)
     ],
+    topicMatchMultiplier: 1.15, // +15% XP when logging work in your pet's home topic
     letterGrades: {
       "A+": { label: "A+ (97–100%)", xp: 130, coins: 45, statBoost: 3 },
       "A":  { label: "A (93–96%)",   xp: 115, coins: 40, statBoost: 3 },
@@ -66,247 +65,284 @@ window.PET_DATA = (function () {
   };
 
   /* ------------------------------------------------------------------------
-     2. FOUR YEAR-LONG EVOLUTION STAGES
+     2. SCHOOL TOPICS DIRECTORY
      ------------------------------------------------------------------------ */
-  var EVOLUTION_STAGES = [
-    { stage: 1, minLevel: 1,  name: "Hatchling",     statMult: 1.0,  maxSkills: 2, summary: "Fresh companion starting the school year." },
-    { stage: 2, minLevel: 5,  name: "Initiate",      statMult: 1.18, maxSkills: 3, summary: "Grows crests, wings, or spirit tails and unlocks a 3rd skill slot." },
-    { stage: 3, minLevel: 10, name: "Awakened",      statMult: 1.38, maxSkills: 4, summary: "Radiates a mystical aura and unlocks all 4 battle skill slots." },
-    { stage: 4, minLevel: 16, name: "Mythic Legend", statMult: 1.62, maxSkills: 4, summary: "Full legendary form with golden halo and ultimate mastery." }
+  var SCHOOL_TOPICS = [
+    { id: "history",   name: "History & Social Studies", short: "History",         stat: "focus" },
+    { id: "english",   name: "English & ELA",            short: "English",         stat: "power" },
+    { id: "math",      name: "Mathematics",              short: "Math",            stat: "speed" },
+    { id: "science",   name: "Science",                  short: "Science",         stat: "focus" },
+    { id: "languages", name: "World Languages & Culture",short: "World Languages", stat: "speed" },
+    { id: "arts",      name: "Arts, Design & Inquiry",   short: "Arts & Design",   stat: "power" }
   ];
 
   /* ------------------------------------------------------------------------
-     3. SIX MYTHICAL / CULTURAL COMPANION SPECIES
+     3. FOUR YEAR-LONG EVOLUTION STAGES
+     ------------------------------------------------------------------------ */
+  var EVOLUTION_STAGES = [
+    { stage: 1, minLevel: 1,  name: "Hatchling",     statMult: 1.0,  maxSkills: 2, summary: "Starting the school year." },
+    { stage: 2, minLevel: 5,  name: "Apprentice",    statMult: 1.18, maxSkills: 3, summary: "Grows wings, crests, or spirit tails and unlocks a 3rd skill slot." },
+    { stage: 3, minLevel: 10, name: "Scholar",       statMult: 1.38, maxSkills: 4, summary: "Radiates a mystical aura and unlocks all 4 battle skill slots." },
+    { stage: 4, minLevel: 16, name: "Mythic Master", statMult: 1.62, maxSkills: 4, summary: "Full legendary form with golden halo and ultimate mastery." }
+  ];
+
+  /* ------------------------------------------------------------------------
+     4. SIX MYTHICAL / CULTURAL CREATURES — ONE PER SCHOOL TOPIC
      ------------------------------------------------------------------------ */
   var PET_SPECIES = [
     {
-      id: "kitsune",
-      name: "Kitsune",
-      tradition: "East Asian Folklore",
-      specialty: "High Speed & Claim Testing",
-      blurb: "A quick-witted spirit fox that grows new tails as it masters evidence.",
-      defaultPalette: "amber-fox",
-      baseStats: { hp: 82, power: 16, speed: 22, focus: 19 },
-      growthPerLevel: { hp: 8, power: 2.2, speed: 3.1, focus: 2.6 },
-      starterSkill: "trigger-spark",
-      ultimateSkill: "nine-tail-verdict"
-    },
-    {
-      id: "quetzal",
-      name: "Quetzal",
-      tradition: "Mesoamerican Myth",
-      specialty: "High Focus & CCOT",
-      blurb: "A plumed sky serpent tuned to patterns across time and change.",
-      defaultPalette: "jade-spirit",
-      baseStats: { hp: 86, power: 15, speed: 19, focus: 23 },
-      growthPerLevel: { hp: 8.5, power: 2.0, speed: 2.6, focus: 3.2 },
-      starterSkill: "time-shift-dash",
-      ultimateSkill: "epoch-tempest"
-    },
-    {
       id: "sphinx",
       name: "Sphinx",
+      topicId: "history",
+      topicName: "History & Social Studies",
       tradition: "Ancient Egyptian Myth",
-      specialty: "High HP & Comparison",
-      blurb: "A gilded riddle-keeper built for steady defense and sharp contrasts.",
+      specialty: "Causation · Comparison · CCOT · Claim Testing",
+      blurb: "Guardian of archives who tests claims, compares eras, and traces cause and effect.",
       defaultPalette: "sunlit-gold",
-      baseStats: { hp: 98, power: 17, speed: 14, focus: 20 },
-      growthPerLevel: { hp: 10.2, power: 2.4, speed: 1.9, focus: 2.7 },
+      baseStats: { hp: 96, power: 17, speed: 15, focus: 21 },
+      growthPerLevel: { hp: 10.0, power: 2.4, speed: 2.0, focus: 2.9 },
       starterSkill: "counterclaim-guard",
-      ultimateSkill: "solar-judgment"
+      ultimateSkill: "epoch-verdict"
+    },
+    {
+      id: "kitsune",
+      name: "Kitsune",
+      topicId: "english",
+      topicName: "English & ELA",
+      tradition: "East Asian Folklore",
+      specialty: "Close Reading · Rhetoric · Thesis · Revision",
+      blurb: "Quick-witted spirit fox that grows new tails by sharpening reading and argument craft.",
+      defaultPalette: "amber-fox",
+      baseStats: { hp: 84, power: 19, speed: 22, focus: 20 },
+      growthPerLevel: { hp: 8.4, power: 2.7, speed: 3.0, focus: 2.7 },
+      starterSkill: "rhetorical-feint",
+      ultimateSkill: "nine-tail-thesis"
     },
     {
       id: "griffin",
       name: "Griffin",
+      topicId: "math",
+      topicName: "Mathematics",
       tradition: "Mediterranean & Persian Myth",
-      specialty: "Balanced Power & Causation",
-      blurb: "An eagle-lion guardian that tracks cause and effect from high above.",
+      specialty: "Equations · Patterns · Proofs · Modeling",
+      blurb: "Sharp-eyed winged guardian built for logical proofs, patterns, and balanced precision.",
       defaultPalette: "royal-ochre",
-      baseStats: { hp: 90, power: 20, speed: 18, focus: 17 },
-      growthPerLevel: { hp: 9.0, power: 2.8, speed: 2.5, focus: 2.3 },
-      starterSkill: "causal-strike",
-      ultimateSkill: "skyward-thesis"
+      baseStats: { hp: 90, power: 20, speed: 19, focus: 18 },
+      growthPerLevel: { hp: 9.0, power: 2.8, speed: 2.7, focus: 2.4 },
+      starterSkill: "proof-strike",
+      ultimateSkill: "golden-ratio-surge"
+    },
+    {
+      id: "quetzal",
+      name: "Quetzal",
+      topicId: "science",
+      topicName: "Science",
+      tradition: "Mesoamerican Myth",
+      specialty: "Hypotheses · Experiments · Data · Systems",
+      blurb: "Plumed sky serpent tuned to living systems, fair tests, and data-backed reasoning.",
+      defaultPalette: "jade-spirit",
+      baseStats: { hp: 86, power: 16, speed: 19, focus: 23 },
+      growthPerLevel: { hp: 8.6, power: 2.2, speed: 2.6, focus: 3.2 },
+      starterSkill: "hypothesis-pulse",
+      ultimateSkill: "ecosystem-tempest"
     },
     {
       id: "thunderbird",
       name: "Thunderbird",
+      topicId: "languages",
+      topicName: "World Languages & Culture",
       tradition: "Indigenous North American Legend",
-      specialty: "High Speed & Inquiry",
-      blurb: "A storm-winged sky spirit whose lightning strikes fast on sharp questions.",
+      specialty: "Context Clues · Register · Translation · Culture",
+      blurb: "Storm-winged traveler bridging voices, idioms, and cultural perspectives at lightning speed.",
       defaultPalette: "cobalt-storm",
-      baseStats: { hp: 84, power: 18, speed: 23, focus: 18 },
-      growthPerLevel: { hp: 8.2, power: 2.5, speed: 3.2, focus: 2.4 },
-      starterSkill: "trigger-spark",
-      ultimateSkill: "storm-corroboration"
+      baseStats: { hp: 84, power: 18, speed: 23, focus: 19 },
+      growthPerLevel: { hp: 8.2, power: 2.5, speed: 3.2, focus: 2.6 },
+      starterSkill: "context-spark",
+      ultimateSkill: "polyglot-gale"
     },
     {
       id: "wyrm",
       name: "Ember Wyrm",
+      topicId: "arts",
+      topicName: "Arts, Design & Inquiry",
       tradition: "Global Arcane Fantasy",
-      specialty: "High Power & Argument",
-      blurb: "An ink-and-ember dragon whose fiery arguments hit with heavy force.",
+      specialty: "Composition · Critique · Iteration · Synthesis",
+      blurb: "Arcane studio dragon that turns rough drafts, critique, and design thinking into bold creations.",
       defaultPalette: "crimson-ember",
-      baseStats: { hp: 92, power: 23, speed: 15, focus: 16 },
-      growthPerLevel: { hp: 9.2, power: 3.2, speed: 2.1, focus: 2.2 },
-      starterSkill: "causal-strike",
-      ultimateSkill: "forge-of-claims"
+      baseStats: { hp: 92, power: 23, speed: 16, focus: 17 },
+      growthPerLevel: { hp: 9.2, power: 3.2, speed: 2.2, focus: 2.3 },
+      starterSkill: "draft-and-forge",
+      ultimateSkill: "capstone-blaze"
     }
   ];
 
   /* ------------------------------------------------------------------------
-     4. UNLOCKABLE BATTLE SKILLS (12 total — mapped to curriculum skills)
+     5. UNLOCKABLE BATTLE SKILLS (12 total — 2 per School Topic!)
      ------------------------------------------------------------------------ */
   var PET_SKILLS = [
     {
-      id: "causal-strike",
-      name: "Causal Strike",
-      area: "Causation",
+      id: "counterclaim-guard",
+      name: "Counterclaim Guard",
+      area: "History · Claim Testing",
+      topicId: "history",
+      unlockLevel: 1,
+      cooldown: 2,
+      type: "shield",
+      shieldPct: 0.45,
+      counterMult: 0.72,
+      desc: "Blocks 45% of incoming damage and reflects an evidence counter-strike."
+    },
+    {
+      id: "rhetorical-feint",
+      name: "Rhetorical Feint",
+      area: "English · Close Reading",
+      topicId: "english",
+      unlockLevel: 1,
+      cooldown: 2,
+      type: "attack",
+      powerMult: 1.24,
+      stat: "focus",
+      pierce: true,
+      desc: "Reads between the lines to bypass shields (1.24x Focus)."
+    },
+    {
+      id: "proof-strike",
+      name: "Proof Strike",
+      area: "Math · Logical Proof",
+      topicId: "math",
       unlockLevel: 1,
       cooldown: 2,
       type: "attack",
       powerMult: 1.35,
       stat: "power",
       effect: "weaken",
-      desc: "Heavy strike (1.35x Power) that cracks enemy defense for 2 turns."
+      desc: "Exact step-by-step strike (1.35x Power) that cracks enemy defense."
     },
     {
-      id: "trigger-spark",
-      name: "Trigger Spark",
-      area: "Causation",
-      unlockLevel: 1,
-      cooldown: 2,
-      type: "attack",
-      powerMult: 1.15,
-      stat: "speed",
-      priority: true,
-      desc: "Always strikes first using Speed (1.15x Speed) with high crit chance."
-    },
-    {
-      id: "counterclaim-guard",
-      name: "Counterclaim Guard",
-      area: "Claim Testing",
-      unlockLevel: 1,
-      cooldown: 2,
-      type: "shield",
-      shieldPct: 0.45,
-      counterMult: 0.7,
-      desc: "Blocks 45% of incoming damage and reflects a sharp counter-strike."
-    },
-    {
-      id: "time-shift-dash",
-      name: "Time-Shift Dash",
-      area: "CCOT",
+      id: "hypothesis-pulse",
+      name: "Hypothesis Pulse",
+      area: "Science · Experiments",
+      topicId: "science",
       unlockLevel: 1,
       cooldown: 3,
       type: "buff-attack",
-      powerMult: 1.05,
+      powerMult: 1.08,
       stat: "focus",
       buff: "speed",
-      desc: "Strikes with Focus (1.05x) and boosts your Speed by 25% for 2 turns."
+      desc: "Tests a variable (1.08x Focus) and boosts Speed by 25% for 2 turns."
     },
     {
-      id: "side-by-side-feint",
-      name: "Side-by-Side Feint",
-      area: "Comparison",
-      unlockLevel: 3,
+      id: "context-spark",
+      name: "Context Spark",
+      area: "Languages · Context",
+      topicId: "languages",
+      unlockLevel: 1,
       cooldown: 2,
       type: "attack",
-      powerMult: 1.25,
-      stat: "focus",
-      pierce: true,
-      desc: "Contrasts enemy stance to bypass shields (1.25x Focus)."
+      powerMult: 1.16,
+      stat: "speed",
+      priority: true,
+      desc: "Always strikes first using Speed (1.16x Speed) by reading context cues."
     },
     {
-      id: "persistence-ward",
-      name: "Persistence Ward",
-      area: "CCOT",
-      unlockLevel: 5,
+      id: "draft-and-forge",
+      name: "Draft & Revise",
+      area: "Arts & Design · Iteration",
+      topicId: "arts",
+      unlockLevel: 1,
       cooldown: 3,
       type: "heal",
       healPct: 0.28,
-      desc: "Restores 28% Max HP and clears enemy debuffs."
+      desc: "Revises your form to restore 28% Max HP and clear debuffs."
     },
     {
-      id: "evidence-barrage",
-      name: "Evidence Barrage",
-      area: "Claim Testing",
-      unlockLevel: 7,
+      id: "data-barrage",
+      name: "Data Barrage",
+      area: "Science · Data & CER",
+      topicId: "science",
+      unlockLevel: 4,
       cooldown: 3,
       type: "multi",
       hits: 3,
       powerMult: 0.52,
       stat: "focus",
-      desc: "Fires 3 corroborated evidence bolts scaled by Focus."
+      desc: "Fires 3 evidence-backed data bolts scaled by Focus."
     },
     {
-      id: "extent-judgment",
-      name: "Extent Judgment",
-      area: "Prompt Stems",
-      unlockLevel: 9,
+      id: "causal-chain",
+      name: "Causal Chain",
+      area: "History · Causation",
+      topicId: "history",
+      unlockLevel: 6,
       cooldown: 3,
       type: "attack",
-      powerMult: 1.65,
+      powerMult: 1.55,
       stat: "hybrid",
-      desc: "Weighs Power + Focus for a massive 1.65x evaluative finisher."
+      effect: "weaken",
+      desc: "Links root cause and trigger (1.55x hybrid) to crack enemy defense."
     },
     {
-      id: "nine-tail-verdict",
-      name: "Nine-Tail Verdict",
-      area: "Mythic Ultimate",
-      unlockLevel: 12,
+      id: "nine-tail-thesis",
+      name: "Nine-Tail Thesis",
+      area: "English · Ultimate",
+      topicId: "english",
+      unlockLevel: 10,
       cooldown: 4,
       type: "attack",
-      powerMult: 1.85,
+      powerMult: 1.82,
       stat: "speed",
       effect: "weaken",
-      desc: "Blinding mystical strike scaled by Speed (1.85x) that lowers defense."
+      desc: "Sharp, persuasive finisher scaled by Speed (1.82x)."
     },
     {
-      id: "epoch-tempest",
-      name: "Epoch Tempest",
-      area: "Mythic Ultimate",
+      id: "golden-ratio-surge",
+      name: "Golden Ratio Surge",
+      area: "Math · Ultimate",
+      topicId: "math",
       unlockLevel: 12,
+      cooldown: 4,
+      type: "drain",
+      powerMult: 1.6,
+      stat: "hybrid",
+      drainPct: 0.35,
+      desc: "Balanced mathematical strike (1.6x) that heals 35% of damage dealt."
+    },
+    {
+      id: "polyglot-gale",
+      name: "Polyglot Gale",
+      area: "Languages · Ultimate",
+      topicId: "languages",
+      unlockLevel: 14,
       cooldown: 4,
       type: "attack",
       powerMult: 1.85,
       stat: "focus",
       pierce: true,
-      desc: "Shield-breaking gale of history scaled by Focus (1.85x)."
+      desc: "Shield-breaking gale of fluency and perspective (1.85x Focus)."
     },
     {
-      id: "solar-judgment",
-      name: "Solar Judgment",
-      area: "Mythic Ultimate",
-      unlockLevel: 14,
-      cooldown: 4,
-      type: "drain",
-      powerMult: 1.55,
-      stat: "focus",
-      drainPct: 0.4,
-      desc: "Radiant beam (1.55x Focus) that heals you for 40% of damage dealt."
-    },
-    {
-      id: "forge-of-claims",
-      name: "Forge of Claims",
-      area: "Mythic Ultimate",
+      id: "capstone-blaze",
+      name: "Capstone Blaze",
+      area: "Arts & Design · Ultimate",
+      topicId: "arts",
       unlockLevel: 16,
       cooldown: 4,
       type: "attack",
       powerMult: 2.0,
       stat: "power",
-      desc: "Legendary 2.0x Power attack forged from corroborated evidence."
+      desc: "Legendary 2.0x Power synthesis combining every skill you mastered."
     }
   ];
 
   /* ------------------------------------------------------------------------
-     5. COSMETIC LOOKS SHOP (Palettes, Headgear, Relics, Backdrops)
+     6. COSMETIC LOOKS SHOP (Palettes, Headgear, Relics, Backdrops)
      ------------------------------------------------------------------------ */
   var COSMETICS = {
     palettes: [
-      { id: "amber-fox",     name: "Amber Spirit",  cost: 0,   primary: "#D97236", secondary: "#FCE9CE", accent: "#2F6F5E" },
-      { id: "jade-spirit",   name: "Jade Plume",    cost: 0,   primary: "#1E8264", secondary: "#E2F4EC", accent: "#E0A42B" },
       { id: "sunlit-gold",   name: "Sunlit Gold",   cost: 0,   primary: "#C9932E", secondary: "#FDF1D2", accent: "#225D7A" },
+      { id: "amber-fox",     name: "Amber Spirit",  cost: 0,   primary: "#D97236", secondary: "#FCE9CE", accent: "#2F6F5E" },
       { id: "royal-ochre",   name: "Bronze & Sky",  cost: 0,   primary: "#B26A32", secondary: "#F6E8D5", accent: "#2B6488" },
+      { id: "jade-spirit",   name: "Jade Plume",    cost: 0,   primary: "#1E8264", secondary: "#E2F4EC", accent: "#E0A42B" },
       { id: "cobalt-storm",  name: "Storm Cobalt",  cost: 0,   primary: "#2C6396", secondary: "#E3EFFA", accent: "#E4A832" },
       { id: "crimson-ember", name: "Crimson Ember", cost: 0,   primary: "#BD3E36", secondary: "#FCE3DF", accent: "#E4A832" },
       { id: "midnight-ink",  name: "Midnight Ink",  cost: 70,  primary: "#273A4A", secondary: "#DCE8F2", accent: "#E6AE42" },
@@ -340,47 +376,50 @@ window.PET_DATA = (function () {
   };
 
   /* ------------------------------------------------------------------------
-     6. SIX SOLO MYTHIC / HISTORICAL BOSSES
+     7. SIX SOLO SUBJECT BOSSES (One per School Topic!)
      ------------------------------------------------------------------------ */
   var BOSSES = [
     {
       id: "rumor-imp",
       name: "The Rumor Gremlin",
-      title: "Stage 1 Boss · Unverified Claims",
+      title: "History Boss · Unverified Claims",
+      topicId: "history",
       level: 2,
-      species: "kitsune",
+      species: "sphinx",
       palette: "crimson-ember",
       headgear: "none",
-      relic: "none",
-      backdrop: "courtyard",
+      relic: "scroll",
+      backdrop: "oasis",
       stage: 1,
       stats: { hp: 90, power: 14, speed: 14, focus: 12 },
-      skills: ["trigger-spark", "causal-strike"],
+      skills: ["counterclaim-guard", "causal-chain"],
       rewardXp: 55,
       rewardCoins: 30,
       badge: "Fact-Checker"
     },
     {
-      id: "surface-sphinx",
-      name: "The Surface Sphinx",
-      title: "Stage 2 Boss · Shallow Comparisons",
+      id: "equation-golem",
+      name: "The Unchecked Equation",
+      title: "Math Boss · Broken Logic & Units",
+      topicId: "math",
       level: 5,
-      species: "sphinx",
+      species: "griffin",
       palette: "midnight-ink",
       headgear: "spectacles",
-      relic: "scroll",
-      backdrop: "oasis",
+      relic: "astrolabe",
+      backdrop: "observatory",
       stage: 2,
       stats: { hp: 145, power: 21, speed: 18, focus: 20 },
-      skills: ["counterclaim-guard", "side-by-side-feint"],
+      skills: ["proof-strike", "counterclaim-guard"],
       rewardXp: 85,
       rewardCoins: 45,
-      badge: "Contrast Keeper"
+      badge: "Proof Solver"
     },
     {
-      id: "fallacy-hydra",
-      name: "The Fallacy Hydra",
-      title: "Stage 2 Boss · Tangled Causation",
+      id: "confound-serpent",
+      name: "The Confounded Variable",
+      title: "Science Boss · Flawed Experiments",
+      topicId: "science",
       level: 8,
       species: "quetzal",
       palette: "lotus-rose",
@@ -389,32 +428,34 @@ window.PET_DATA = (function () {
       backdrop: "shrine",
       stage: 2,
       stats: { hp: 205, power: 28, speed: 25, focus: 26 },
-      skills: ["causal-strike", "time-shift-dash", "persistence-ward"],
+      skills: ["hypothesis-pulse", "data-barrage", "draft-and-forge"],
       rewardXp: 120,
       rewardCoins: 65,
-      badge: "Cause Breaker"
+      badge: "Lab Analyst"
     },
     {
-      id: "bias-chimera",
-      name: "The Bias Chimera",
-      title: "Stage 3 Boss · One-Sided Evidence",
+      id: "summary-fox",
+      name: "The Surface-Summary Fox",
+      title: "English Boss · Summary Without Analysis",
+      topicId: "english",
       level: 11,
-      species: "griffin",
+      species: "kitsune",
       palette: "crimson-ember",
       headgear: "crown",
-      relic: "shield",
+      relic: "quill",
       backdrop: "library",
       stage: 3,
       stats: { hp: 275, power: 36, speed: 32, focus: 33 },
-      skills: ["evidence-barrage", "counterclaim-guard", "extent-judgment"],
+      skills: ["rhetorical-feint", "nine-tail-thesis", "counterclaim-guard"],
       rewardXp: 160,
       rewardCoins: 85,
-      badge: "Source Auditor"
+      badge: "Close Reader"
     },
     {
-      id: "time-leviathan",
-      name: "Time-Rift Leviathan",
-      title: "Stage 3 Boss · Fractured CCOT",
+      id: "literal-storm",
+      name: "The Literal-Translation Storm",
+      title: "Languages Boss · Lost Context & Idioms",
+      topicId: "languages",
       level: 14,
       species: "thunderbird",
       palette: "glacier-frost",
@@ -423,414 +464,345 @@ window.PET_DATA = (function () {
       backdrop: "observatory",
       stage: 3,
       stats: { hp: 350, power: 44, speed: 42, focus: 42 },
-      skills: ["time-shift-dash", "epoch-tempest", "persistence-ward"],
+      skills: ["context-spark", "polyglot-gale", "draft-and-forge"],
       rewardXp: 210,
       rewardCoins: 115,
-      badge: "Chronicle Master"
+      badge: "Cultural Bridge"
     },
     {
-      id: "archive-titan",
-      name: "The Archive Titan",
-      title: "Stage 4 Boss · Final Capstone Trial",
+      id: "blank-canvas-titan",
+      name: "The Blank-Canvas Titan",
+      title: "Arts & Capstone Boss · Final Synthesis",
+      topicId: "arts",
       level: 18,
       species: "wyrm",
       palette: "celestial-jade",
       headgear: "crown",
-      relic: "astrolabe",
-      backdrop: "observatory",
+      relic: "shield",
+      backdrop: "library",
       stage: 4,
       stats: { hp: 460, power: 55, speed: 48, focus: 52 },
-      skills: ["forge-of-claims", "solar-judgment", "extent-judgment", "counterclaim-guard"],
+      skills: ["capstone-blaze", "golden-ratio-surge", "data-barrage", "draft-and-forge"],
       rewardXp: 300,
       rewardCoins: 160,
-      badge: "Mythic Historian"
+      badge: "Master Scholar"
     }
   ];
 
   /* ------------------------------------------------------------------------
-     7. BUILT-IN PRACTICE RIVAL PRESETS FOR CLASSMATE SPARRING
+     8. PRACTICE RIVAL PRESETS FOR CLASSMATE SPARRING
      ------------------------------------------------------------------------ */
   var PRACTICE_RIVALS = [
     {
-      label: "Novice Rival · Sage the Quetzal (Lv. 3)",
+      label: "Science Rival · Quetzal Lv. 3",
       pet: {
-        name: "Sage",
+        name: "Tlaloc",
         species: "quetzal",
         level: 3,
         stage: 1,
         stats: { hp: 105, power: 19, speed: 24, focus: 28 },
-        skills: ["time-shift-dash", "side-by-side-feint"],
+        skills: ["hypothesis-pulse", "rhetorical-feint"],
         cosmetics: { palette: "jade-spirit", headgear: "laurel", relic: "quill", backdrop: "shrine" }
       }
     },
     {
-      label: "Mid-Year Rival · Atlas the Griffin (Lv. 9)",
+      label: "Math Rival · Griffin Lv. 9",
       pet: {
-        name: "Atlas",
+        name: "Euclid",
         species: "griffin",
         level: 9,
         stage: 2,
         stats: { hp: 198, power: 40, speed: 36, focus: 35 },
-        skills: ["causal-strike", "persistence-ward", "evidence-barrage"],
+        skills: ["proof-strike", "draft-and-forge", "data-barrage"],
         cosmetics: { palette: "royal-ochre", headgear: "compass", relic: "shield", backdrop: "library" }
       }
     },
     {
-      label: "Capstone Rival · Sol the Sphinx (Lv. 16)",
+      label: "History Rival · Sphinx Lv. 16",
       pet: {
-        name: "Sol",
+        name: "Cleo",
         species: "sphinx",
         level: 16,
         stage: 4,
         stats: { hp: 385, power: 68, speed: 52, focus: 74 },
-        skills: ["counterclaim-guard", "solar-judgment", "extent-judgment", "persistence-ward"],
+        skills: ["counterclaim-guard", "causal-chain", "golden-ratio-surge", "draft-and-forge"],
         cosmetics: { palette: "sunlit-gold", headgear: "halo", relic: "astrolabe", backdrop: "observatory" }
       }
     }
   ];
 
   /* ------------------------------------------------------------------------
-     8. SKILL TRIAL & SCHOLAR CRIT QUESTION BANK (Grades 6–8 and 9–12)
+     9. ALL-SUBJECT SKILL TRIAL QUESTIONS (36 questions: 6 topics × 2 bands)
      ------------------------------------------------------------------------ */
   var TRIAL_QUESTIONS = [
-    // --- GRADES 6-8 ---
+    // ================= HISTORY & SOCIAL STUDIES =================
     {
-      band: "6-8",
-      domain: "reading",
-      area: "Causation",
-      prompt: "Which set of signal words points to Causation in a reading or prompt?",
-      choices: [
-        "Led to, resulted in, brought about, triggered",
-        "Similarities, juxtapose, differentiate, liken",
-        "Persistence, consistent, two points in time",
-        "Defend, choose a side, using evidence"
-      ],
+      band: "6-8", topic: "history", area: "History · Causation",
+      prompt: "Which signal words point directly to Causation in a history prompt or passage?",
+      choices: ["Led to, resulted in, brought about, triggered", "Similarities, contrast, juxtapose, liken", "Persistence, consistent, two points in time", "Defend, choose a side, evidence"],
       answer: 0,
       explain: "Causation uses cause-and-effect verbs like led to, resulted in, brought about, and triggered."
     },
     {
-      band: "6-8",
-      domain: "reading",
-      area: "CCOT",
-      prompt: "A prompt asks what stayed 'consistent' and what shifted between 1450 and 1650. Which skill is it testing?",
-      choices: ["Comparison", "CCOT (Continuity & Change Over Time)", "Claim Testing", "Causation"],
-      answer: 1,
-      explain: "Key words like consistent, persistence, over time, and two points in time signal CCOT."
-    },
-    {
-      band: "6-8",
-      domain: "reading",
-      area: "Comparison",
-      prompt: "What does it mean when a prompt asks you to 'juxtapose' two historical sources?",
-      choices: [
-        "Put them in chronological order",
-        "Set them side-by-side to compare and contrast",
-        "Pick which author is older",
-        "Count how many facts each source lists"
-      ],
-      answer: 1,
-      explain: "Juxtapose is a Comparison key word meaning to set two items side-by-side to spot similarities and differences."
-    },
-    {
-      band: "6-8",
-      domain: "reading",
-      area: "Claim Testing",
-      prompt: "Before reading the body of a primary source, what should you check first in the citation line?",
-      choices: [
-        "How long the text is",
-        "Author, date, document type, and intended audience",
-        "Only the first vocabulary word",
-        "Whether it has pictures"
-      ],
-      answer: 1,
-      explain: "Recording source metadata first (origin, date, type, audience) helps you judge perspective and reliability."
-    },
-    {
-      band: "6-8",
-      domain: "writing",
-      area: "Prompt Stems",
-      prompt: "When a writing prompt starts with 'Analyze' or 'Develop', what is it asking you to do?",
-      choices: [
-        "Describe and explain",
-        "Give a yes or no answer only",
-        "List dates without explanation",
-        "Copy a quote without comment"
-      ],
+      band: "6-8", topic: "history", area: "History · Prompt Stems",
+      prompt: "A history prompt starts with 'Evaluate' or 'Assess'. What must your answer include?",
+      choices: ["A clear value judgment (such as a little, moderately, or a lot)", "Only a timeline of dates", "A single quote with no comment", "Only a definition"],
       answer: 0,
-      explain: "Analyze and develop ask you to describe and explain clearly."
+      explain: "Evaluate and assess ask 'how much'—so your response needs a clear value judgment backed by evidence."
     },
     {
-      band: "6-8",
-      domain: "writing",
-      area: "Prompt Stems",
-      prompt: "A prompt says: 'Evaluate the impact of the printing press.' What MUST your response include?",
-      choices: [
-        "Only a timeline of books",
-        "A clear value judgment (such as a little, moderately, or a lot)",
-        "A biography of Gutenberg only",
-        "Three unrelated quotes"
-      ],
+      band: "6-8", topic: "history", area: "History · CCOT",
+      prompt: "Tracking what stayed consistent and what shifted between two points in time is which skill?",
+      choices: ["Comparison", "CCOT (Continuity & Change Over Time)", "Claim Testing", "Geography"],
       answer: 1,
-      explain: "Evaluate and assess ask 'how much'—so your answer needs an explicit value like a little or a lot."
+      explain: "CCOT examines both continuities (what persisted) and changes across two points in time."
     },
     {
-      band: "6-8",
-      domain: "writing",
-      area: "Prompt Stems",
-      prompt: "What is the main task when a prompt asks you to 'Argue'?",
-      choices: [
-        "Summarize both sides without deciding",
-        "Make a claim and defend it with evidence",
-        "List vocabulary definitions",
-        "Write only supporting questions"
-      ],
+      band: "9-12", topic: "history", area: "History · Causation",
+      prompt: "How do historians distinguish a structural cause from a catalyst?",
+      choices: ["Structural causes build pressure over decades; a catalyst triggers immediate crisis", "Catalysts always happen first chronologically", "Structural causes are always written laws", "There is no difference"],
+      answer: 0,
+      explain: "Structural roots (like debt or inequality) build long-term pressure, while a catalyst precipitates sudden change."
+    },
+    {
+      band: "9-12", topic: "history", area: "History · Claim Testing",
+      prompt: "When two eyewitness primary sources contradict each other, what is the strongest historical move?",
+      choices: ["Pick whichever sounds more emotional", "Corroborate against independent records and check each author's origin and purpose", "Ignore both sources", "Assume the longer text is true"],
       answer: 1,
-      explain: "Argue / argument means make a clear claim and support it using evidence."
+      explain: "Corroboration checks independent records alongside origin, purpose, and audience to weigh reliability."
     },
     {
-      band: "6-8",
-      domain: "writing",
-      area: "Comparison",
-      prompt: "What is the strongest way to write a side-by-side comparison paragraph?",
-      choices: [
-        "Write one full page on Topic A and never mention Topic B until the end",
-        "Pair Topic A and Topic B on the same category inside the same paragraph",
-        "Only list similarities and skip differences",
-        "Avoid transition words like whereas or in contrast"
-      ],
+      band: "9-12", topic: "history", area: "History · Prompt Stems",
+      prompt: "What makes a strong thesis for 'Evaluate the extent to which...'?",
+      choices: ["Listing three dates without a claim", "Stating a specific degree of extent, a line of reasoning, and clear boundaries/limits", "Saying 'there were good and bad effects'", "Summarizing the prompt word-for-word"],
       answer: 1,
-      explain: "Direct side-by-side comparison pairs both subjects under one shared category (e.g., government or geography)."
-    },
-    {
-      band: "6-8",
-      domain: "thinking",
-      area: "Inquiry",
-      prompt: "Which question is a strong Compelling Inquiry Question (NCSS D1.1)?",
-      choices: [
-        "What year did the Erie Canal open?",
-        "How many miles long was the Erie Canal?",
-        "To what extent did the Erie Canal reshape the U.S. economy?",
-        "Who was governor of New York in 1825?"
-      ],
-      answer: 2,
-      explain: "Compelling questions are open and debatable, requiring multiple sources and reasoning rather than a single lookup fact."
-    },
-    {
-      band: "6-8",
-      domain: "thinking",
-      area: "Claim Testing",
-      prompt: "Claim: 'Roman roads strengthened imperial control.' Which piece of evidence fits this claim best?",
-      choices: [
-        "Rome was built in Italy.",
-        "Stone highways allowed armies and tax collectors to reach distant provinces quickly.",
-        "Romans spoke Latin.",
-        "The Colosseum hosted public games."
-      ],
-      answer: 1,
-      explain: "Strong evidence directly proves the claim—fast troop and tax movement proves stronger imperial control."
-    },
-    {
-      band: "6-8",
-      domain: "thinking",
-      area: "Causation",
-      prompt: "Which statement best shows the difference between a background cause and an immediate trigger?",
-      choices: [
-        "They always happen on the exact same day.",
-        "Background causes build up over years; a trigger is the specific spark that starts immediate action.",
-        "Triggers are always economic and background causes are always military.",
-        "Background causes do not matter once a trigger occurs."
-      ],
-      answer: 1,
-      explain: "Long-term pressures build tension over time, while a trigger sparks immediate action."
-    },
-    {
-      band: "6-8",
-      domain: "thinking",
-      area: "Claim Testing",
-      prompt: "Which statement is a verifiable historical fact rather than an unsupported opinion?",
-      choices: [
-        "Hammurabi was the best ruler in history.",
-        "Hammurabi's Code contained 282 written laws.",
-        "Ancient Mesopotamia was more interesting than Egypt.",
-        "Everyone in Babylon loved the legal code."
-      ],
-      answer: 1,
-      explain: "Facts can be checked directly against historical records; value claims without proof are opinions."
+      explain: "An extent thesis gives a calibrated value judgment, explains why, and acknowledges limits."
     },
 
-    // --- GRADES 9-12 ---
+    // ================= ENGLISH & ELA =================
     {
-      band: "9-12",
-      domain: "reading",
-      area: "Causation",
-      prompt: "In an article, 'fiscal crisis precipitated the collapse while tax inequality fostered resentment.' Which is the catalyst?",
-      choices: [
-        "Long-term tax inequality",
-        "The fiscal crisis that precipitated immediate collapse",
-        "Neither phrase shows causation",
-        "Both are continuities"
-      ],
-      answer: 1,
-      explain: "'Precipitate' signals an immediate catalyst triggering sudden collapse, while 'foster' signals a slower structural root."
+      band: "6-8", topic: "english", area: "English · Theme",
+      prompt: "What is the difference between a story's topic and its theme?",
+      choices: ["A topic is a single word (e.g. courage); a theme is a full statement about life or human nature", "Themes are always one word long", "Topics only appear in nonfiction", "They mean the exact same thing"],
+      answer: 0,
+      explain: "Turn a one-word topic into a complete sentence expressing what the text suggests about people or society."
     },
     {
-      band: "9-12",
-      domain: "reading",
-      area: "Claim Testing",
-      prompt: "When corroborating two conflicting eyewitness accounts of a strike, what is the strongest next step?",
-      choices: [
-        "Pick whichever account uses stronger emotional language",
-        "Check independent records (logs, laws, commissions) and compare each author's origin and purpose",
-        "Ignore both documents completely",
-        "Assume the longer document is always more accurate"
-      ],
+      band: "6-8", topic: "english", area: "English · Text Evidence",
+      prompt: "After dropping a short quote into a body paragraph, what should come next?",
+      choices: ["Start the next paragraph immediately", "Explain in your own words how that specific quote proves your claim", "Paste a second longer quote right away", "Repeat the title of the book"],
       answer: 1,
-      explain: "Corroboration checks independent records alongside each source's origin, purpose, and audience."
+      explain: "Quotes never speak for themselves—strong analytical writing explains how the wording proves your topic sentence."
     },
     {
-      band: "9-12",
-      domain: "reading",
-      area: "Comparison",
-      prompt: "Why do two historians writing 60 years apart often reach different interpretations of the same era?",
-      choices: [
-        "History facts change randomly every decade",
-        "They may rely on different archives, ask different questions, and bring new historical lenses",
-        "Older historians never used primary sources",
-        "Historiography ignores evidence"
-      ],
+      band: "6-8", topic: "english", area: "English · Revision",
+      prompt: "What is the fastest way to catch run-on sentences and awkward phrasing during revision?",
+      choices: ["Change the font size", "Read your draft aloud slowly and mark spots where you pause or stumble", "Delete all adjectives", "Count total words only"],
       answer: 1,
-      explain: "Historiographical differences stem from new archival sources, shifting questions, and differing analytical frameworks."
+      explain: "Reading aloud reveals missing punctuation, run-ons, and repeated words your eyes skim past silently."
     },
     {
-      band: "9-12",
-      domain: "reading",
-      area: "CCOT",
-      prompt: "Which evidence best demonstrates 'structural persistence beneath formal reform'?",
-      choices: [
-        "A new law is passed and immediately changes every outcome overnight",
-        "Written law changes, yet local lending and zoning practices preserve earlier inequality for decades",
-        "Two kings share the same first name",
-        "A newspaper prints a celebration headline"
-      ],
-      answer: 1,
-      explain: "Comparing legal reform against measurable outcomes 10–20 years later reveals where underlying structures persisted."
+      band: "9-12", topic: "english", area: "English · Rhetoric",
+      prompt: "When analyzing a speech's rhetorical choices, what should you map first?",
+      choices: ["Speaker, audience, purpose, context, and exigence (the urgent issue prompting it)", "Only the number of metaphors", "Alphabetical vocabulary", "Only the final sentence"],
+      answer: 0,
+      explain: "Rhetorical choices only make sense once you understand who the speaker is addressing and why."
     },
     {
-      band: "9-12",
-      domain: "writing",
-      area: "Prompt Stems",
-      prompt: "Which thesis best answers: 'Evaluate the extent to which the New Deal transformed federal economic responsibility'?",
-      choices: [
-        "The New Deal had many programs in the 1930s.",
-        "The New Deal transformed federal responsibility to a large extent via Social Security and banking regulation, though racial exclusions limited early reach.",
-        "President Roosevelt created the New Deal during the Great Depression.",
-        "Some people liked the New Deal and some people did not."
-      ],
+      band: "9-12", topic: "english", area: "English · Analysis",
+      prompt: "How do you keep a literary essay focused on analysis instead of plot summary?",
+      choices: ["Skip mentioning characters entirely", "Give brief context in one clause, then spend most of the paragraph unpacking author choices and meaning", "Retell each chapter in order", "Only quote dialogue"],
       answer: 1,
-      explain: "An extent thesis states a clear degree ('to a large extent'), previews a line of reasoning, and sets precise boundaries."
+      explain: "Summary says what happened; analysis explains how language, structure, or contrast creates meaning."
     },
     {
-      band: "9-12",
-      domain: "writing",
-      area: "Claim Testing",
-      prompt: "How does a strong writer qualify an argument using counter-evidence?",
-      choices: [
-        "Hide any document that disagrees with the thesis",
-        "Acknowledge a credible complicating fact and refine the claim's boundaries without abandoning the core judgment",
-        "Switch sides in the final paragraph",
-        "List every document in numerical order"
-      ],
+      band: "9-12", topic: "english", area: "English · Revision",
+      prompt: "How does a 'reverse outline' improve a long essay draft?",
+      choices: ["You read the paper from the last word backward", "You write a 5-word summary next to each finished paragraph to spot drift, repetition, or weak transitions", "You erase your introduction", "You replace nouns with synonyms"],
       answer: 1,
-      explain: "Qualifying an argument addresses nuance and counter-evidence directly while keeping a clear, defensible claim."
+      explain: "Reverse outlining exposes structural gaps and proves whether every paragraph advances your thesis."
+    },
+
+    // ================= MATHEMATICS =================
+    {
+      band: "6-8", topic: "math", area: "Math · Word Problems",
+      prompt: "Before solving a multi-step word problem, what is the smartest first move?",
+      choices: ["Multiply all the numbers in the problem", "Define what the unknown variable represents and note the units needed in the answer", "Guess a round number", "Skip to the last sentence only"],
+      answer: 1,
+      explain: "Naming the unknown and tracking units prevents setting up the wrong operation."
     },
     {
-      band: "9-12",
-      domain: "writing",
-      area: "Comparison",
-      prompt: "In a point-by-point comparative essay, how should body paragraphs be organized?",
-      choices: [
-        "Half the essay on Region A, half on Region B",
-        "One paragraph per analytical theme (e.g., labor, governance), juxtaposing both cases inside each paragraph",
-        "Randomly by quote length",
-        "Only around similarities"
-      ],
-      answer: 1,
-      explain: "Point-by-point structure compares both cases directly within shared themes and explains why they aligned or diverged."
+      band: "6-8", topic: "math", area: "Math · Checking Work",
+      prompt: "You solved 3x + 5 = 20 and got x = 5. How do you verify your solution directly?",
+      choices: ["Substitute 5 back in: 3(5) + 5 = 20, confirming both sides balance", "Divide 20 by 5", "Assume it is right because it's a whole number", "Add 3 + 5 + 20"],
+      answer: 0,
+      explain: "Substitution checks whether your value actually makes the original equation true."
     },
     {
-      band: "9-12",
-      domain: "writing",
-      area: "Prompt Stems",
-      prompt: "A seminar prompt asks you to 'Analyze policy shifts since 1980 and evaluate their impact on inequality.' What must your essay do?",
-      choices: [
-        "Only define the word inequality",
-        "Both describe/explain the policy shifts (Analyze) AND weigh how much impact they had with a clear value judgment (Evaluate)",
-        "Choose only one of the two verbs",
-        "Summarize one textbook chapter"
-      ],
+      band: "6-8", topic: "math", area: "Math · Proportional Reasoning",
+      prompt: "What does the unit rate tell you in a ratio problem (like miles per hour or cost per ounce)?",
+      choices: ["The total sum of both numbers", "How much of the first quantity corresponds to exactly 1 unit of the second", "The largest number in a table", "Only the starting point at zero"],
       answer: 1,
-      explain: "Compound prompts require answering every stem: Analyze = describe and explain; Evaluate = weigh how much."
+      explain: "Unit rate scales a ratio to 'per 1', making comparisons across different sizes immediate."
     },
     {
-      band: "9-12",
-      domain: "thinking",
-      area: "Causation",
-      prompt: "How do you test whether Factor X was a 'necessary cause' rather than just a contributing factor?",
-      choices: [
-        "Check if Factor X appears first alphabetically",
-        "Ask a counterfactual: if Factor X were removed, would the event still have happened in the same way?",
-        "See if Factor X happened within 24 hours",
-        "Count how many times it appears in the index"
-      ],
-      answer: 1,
-      explain: "Counterfactual testing separates indispensable conditions (necessary causes) from accelerators (contributing causes)."
+      band: "9-12", topic: "math", area: "Math · Modeling",
+      prompt: "In a linear model y = mx + b describing savings over months, what do m and b represent?",
+      choices: ["m is the rate of change per month; b is the starting amount at month 0", "m is the final total; b is the number of months", "Both represent averages", "m is always negative"],
+      answer: 0,
+      explain: "Slope (m) captures constant rate of change; the y-intercept (b) captures the initial value."
     },
     {
-      band: "9-12",
-      domain: "thinking",
-      area: "Inquiry",
-      prompt: "When mapping expert agreement and disagreement (NCSS D1.2), what is an important caution?",
-      choices: [
-        "If one expert doesn't mention a topic, assume they disagree",
-        "Silence is not disagreement—and agreeing on a fact can still hide disagreement on what that fact means",
-        "Experts never agree on basic dates",
-        "Only quote the expert you personally like"
-      ],
+      band: "9-12", topic: "math", area: "Math · Proofs & Logic",
+      prompt: "What does it take to disprove a universal mathematical statement like 'All prime numbers are odd'?",
+      choices: ["Testing 100 odd primes", "Finding a single counterexample (the number 2 is prime and even)", "Writing a long paragraph", "Graphing it"],
       answer: 1,
-      explain: "Accurate mapping distinguishes shared facts from competing interpretations and never treats omission as disagreement."
+      explain: "One valid counterexample immediately disproves an 'all' or 'always' claim."
     },
     {
-      band: "9-12",
-      domain: "thinking",
-      area: "CCOT",
-      prompt: "Why do historians sometimes critique standard periodization boundaries (e.g., starting an era in 1941 instead of 1954)?",
-      choices: [
-        "Because dates do not matter in history",
-        "Because different start/end dates highlight different turning points and continuities depending on the evidence",
-        "To make timelines harder to memorize",
-        "Because primary sources never include years"
-      ],
+      band: "9-12", topic: "math", area: "Math · Growth Patterns",
+      prompt: "How can you tell exponential growth apart from linear growth in a data table?",
+      choices: ["Linear adds a constant amount each step; exponential multiplies by a constant factor each step", "Exponential always grows slower", "Linear only uses fractions", "Both have identical differences"],
+      answer: 0,
+      explain: "Check constant differences for linear patterns vs. constant ratios (multipliers) for exponential patterns."
+    },
+
+    // ================= SCIENCE =================
+    {
+      band: "6-8", topic: "science", area: "Science · Variables",
+      prompt: "In an experiment testing how sunlight hours affect plant height, what is the independent variable?",
+      choices: ["The final height of the plant", "The amount of sunlight hours you deliberately change", "The type of soil kept the same", "The ruler used to measure"],
       answer: 1,
-      explain: "Periodization is itself an argument about which turning point most shaped change over time."
+      explain: "The independent variable is the one factor you intentionally change; the dependent variable is what you measure."
     },
     {
-      band: "9-12",
-      domain: "thinking",
-      area: "Comparison",
-      prompt: "What is the best way to test a historical analogy applied to a modern issue?",
-      choices: [
-        "Accept it if the headline sounds persuasive",
-        "Identify both genuine structural parallels AND major differences in context, institutions, or technology",
-        "Reject all historical comparisons automatically",
-        "Check only whether both events happened in the same century"
-      ],
+      band: "6-8", topic: "science", area: "Science · Fair Tests",
+      prompt: "Why do scientists change only ONE variable at a time while keeping other conditions constant?",
+      choices: ["To make the lab shorter", "So they know which specific factor actually caused the measured change", "Because thermometers break easily", "To avoid making graphs"],
       answer: 1,
-      explain: "Testing analogies requires weighing structural parallels alongside crucial contextual differences."
+      explain: "Controlling other variables isolates cause and effect so results are valid and repeatable."
+    },
+    {
+      band: "6-8", topic: "science", area: "Science · CER",
+      prompt: "In a Claim-Evidence-Reasoning (CER) science explanation, what does the Reasoning step do?",
+      choices: ["Repeats the lab directions", "Connects the data (evidence) to a scientific principle explaining WHY it supports the claim", "Lists lab equipment", "States a personal opinion"],
+      answer: 1,
+      explain: "Reasoning bridges raw observations and your claim using established scientific concepts."
+    },
+    {
+      band: "9-12", topic: "science", area: "Science · Data Analysis",
+      prompt: "Ice cream sales and sunburn rates rise in the same months. Why does this NOT prove ice cream causes sunburns?",
+      choices: ["Because graphs cannot show two variables", "Correlation does not prove causation—a third confounding variable (hot sunny weather) drives both", "Because sunburns happen only at night", "Because sample sizes don't matter"],
+      answer: 1,
+      explain: "Always check for confounding variables and mechanisms before turning correlation into causation."
+    },
+    {
+      band: "9-12", topic: "science", area: "Science · Experimental Design",
+      prompt: "Why does a larger sample size and repeated trials strengthen scientific conclusions?",
+      choices: ["It reduces the impact of random outliers and measurement error", "It guarantees your original hypothesis is right", "It eliminates the need for a control group", "It makes data harder to graph"],
+      answer: 0,
+      explain: "Replication and larger samples distinguish real patterns from random noise."
+    },
+    {
+      band: "9-12", topic: "science", area: "Science · Systems",
+      prompt: "What happens in a positive feedback loop inside an ecological or climate system?",
+      choices: ["The system immediately cancels out any change", "An output amplifies the original change, accelerating the shift further", "All variables stay frozen", "Energy disappears completely"],
+      answer: 1,
+      explain: "Positive feedback loops amplify change (e.g., melting bright ice exposes dark water, absorbing more heat and speeding melt)."
+    },
+
+    // ================= WORLD LANGUAGES & CULTURE =================
+    {
+      band: "6-8", topic: "languages", area: "Languages · Context Clues",
+      prompt: "When reading a passage in another language with unfamiliar words, what is the best first strategy?",
+      choices: ["Stop and look up every single word before reading", "Spot cognates, familiar roots, and surrounding sentence clues to grasp the gist first", "Skip the whole paragraph", "Translate only the punctuation"],
+      answer: 1,
+      explain: "Using cognates and context clues builds real reading fluency without losing the meaning of the sentence."
+    },
+    {
+      band: "6-8", topic: "languages", area: "Languages · Register",
+      prompt: "Why do many languages have both a formal and an informal word for 'you'?",
+      choices: ["To make spelling harder", "To signal social relationship, respect, and audience context (e.g. teacher vs. close friend)", "Because one is only for past tense", "They are interchangeable everywhere"],
+      answer: 1,
+      explain: "Choosing the right register matches your language to your audience and cultural norms."
+    },
+    {
+      band: "6-8", topic: "languages", area: "Languages · Speaking",
+      prompt: "When you forget a specific noun while speaking in a new language, what is the strongest communication skill?",
+      choices: ["Stop talking completely", "Circumlocution—describe the object using words you already know (e.g. 'the place where you buy bread')", "Switch immediately to English for the whole conversation", "Repeat the question louder"],
+      answer: 1,
+      explain: "Circumlocution keeps communication flowing and builds real-world fluency."
+    },
+    {
+      band: "9-12", topic: "languages", area: "Languages · Idioms",
+      prompt: "Why does word-for-word literal translation often fail on idioms and proverbs?",
+      choices: ["Idioms carry figurative cultural meaning that differs from the sum of individual words", "Dictionaries omit verbs", "Grammar rules do not apply to idioms", "Idioms only exist in English"],
+      answer: 0,
+      explain: "Effective translation transfers the speaker's intended meaning and tone, not rigid word-for-word swaps."
+    },
+    {
+      band: "9-12", topic: "languages", area: "Languages · Cultural Comparison",
+      prompt: "When comparing a cultural practice in another country to your own community, what avoids stereotyping?",
+      choices: ["Assuming everyone in a country shares one single tradition", "Examining regional diversity, historical context, and values behind the practice", "Labeling unfamiliar customs as strange", "Comparing only food"],
+      answer: 1,
+      explain: "Nuanced cultural comparison looks at underlying perspectives and diversity within each society."
+    },
+    {
+      band: "9-12", topic: "languages", area: "Languages · Nuance",
+      prompt: "Why do skilled readers pay attention to verb mood (like indicative vs. subjunctive) in advanced texts?",
+      choices: ["It signals whether the speaker treats an idea as certain fact, doubt, wish, or recommendation", "It only changes punctuation", "It tells you the author's age", "It has no effect on meaning"],
+      answer: 0,
+      explain: "Grammatical mood encodes attitude, certainty, and perspective directly inside the verb."
+    },
+
+    // ================= ARTS, DESIGN & INQUIRY =================
+    {
+      band: "6-8", topic: "arts", area: "Arts & Design · Composition",
+      prompt: "How does a strong focal point improve a poster, slide, or visual artwork?",
+      choices: ["It fills every inch with text", "It guides the viewer's eye immediately to the most important idea using contrast or placement", "It uses ten clashing fonts", "It removes all whitespace"],
+      answer: 1,
+      explain: "Visual hierarchy and contrast direct attention clearly so your message lands at a glance."
+    },
+    {
+      band: "6-8", topic: "arts", area: "Arts & Design · Critique",
+      prompt: "What makes peer critique genuinely helpful during a creative or design project?",
+      choices: ["Saying only 'looks cool'", "Giving specific observations (what works well + one concrete suggestion tied to the goal)", "Telling them to start over without explaining why", "Fixing their work for them silently"],
+      answer: 1,
+      explain: "Actionable, specific feedback helps creators improve their next draft while keeping creative ownership."
+    },
+    {
+      band: "6-8", topic: "arts", area: "Arts & Design · Iteration",
+      prompt: "Why do designers build quick low-stakes sketches or prototypes before making a final product?",
+      choices: ["To waste paper", "To test ideas fast, spot flaws early, and improve cheaply before investing full effort", "Because first drafts are always perfect", "To avoid getting feedback"],
+      answer: 1,
+      explain: "Rapid prototyping turns mistakes into cheap, fast learning."
+    },
+    {
+      band: "9-12", topic: "arts", area: "Arts & Design · User Focus",
+      prompt: "In human-centered design, what should come BEFORE brainstorming solutions?",
+      choices: ["Picking your favorite color scheme", "Observing and defining the real problem and constraints from the user's perspective", "Building the final version immediately", "Writing a marketing slogan"],
+      answer: 1,
+      explain: "Solving the wrong problem beautifully is still a failure—clear problem framing guides every design choice."
+    },
+    {
+      band: "9-12", topic: "arts", area: "Arts & Design · Synthesis",
+      prompt: "How do you turn research from multiple classes into an original capstone project?",
+      choices: ["Copy-paste paragraphs from different websites", "Combine evidence, methods, and perspective from multiple disciplines to answer one original question", "Pick a topic with no evidence", "Use only one source"],
+      answer: 1,
+      explain: "Original synthesis creates new connections across evidence and disciplines rather than stitching summaries together."
+    },
+    {
+      band: "9-12", topic: "arts", area: "Arts & Design · Craft",
+      prompt: "Why do experienced creators separate 'divergent drafting' from 'convergent editing'?",
+      choices: ["Editing too early censors original ideas, while drafting without editing leaves work unfocused", "They never edit their work", "Divergent thinking means copying existing art", "Convergent editing adds random clutter"],
+      answer: 0,
+      explain: "Generating freely first and refining ruthlessly second produces both stronger originality and cleaner execution."
     }
   ];
 
   return {
     config: GAME_CONFIG,
+    topics: SCHOOL_TOPICS,
     stages: EVOLUTION_STAGES,
     species: PET_SPECIES,
     skills: PET_SKILLS,
