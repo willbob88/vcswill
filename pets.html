@@ -12,7 +12,7 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316262f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23dfa02c'/%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="pets/pets.css">
+  <link rel="stylesheet" href="pets/pets.css?v=3">
 </head>
 <body class="is-arcade">
   <!-- =======================================================================
@@ -46,10 +46,10 @@
     <section class="onboarding" id="onboarding-view" hidden>
       <div class="container">
         <div class="onboarding-head">
-          <h1>Choose Your School Subject Companion</h1>
+          <h1>Choose Your Elemental Starter Companion</h1>
           <p>
-            Each mythical creature represents a different school topic and its core skills.
-            Grow your companion all year with grades from any class and all-subject Skill Trials!
+            Each fantastical creature channels an elemental type and one core school topic.
+            Evolve through 4 forms all year, master type matchups, and collect all 6 Gym Badges!
           </p>
         </div>
 
@@ -57,7 +57,7 @@
 
         <form class="panel onboarding-form" id="onboarding-form">
           <div class="field">
-            <label for="pet-name-input">Pet Nickname</label>
+            <label for="pet-name-input">Companion Nickname</label>
             <input type="text" id="pet-name-input" maxlength="18" placeholder="e.g. Ember, Cleo, Zephyr" required>
           </div>
           <div class="field">
@@ -68,7 +68,7 @@
             </select>
           </div>
           <button type="submit" class="arcade-btn arcade-btn--primary" id="start-journey-btn">
-            Hatch Companion &rarr;
+            Hatch Starter &rarr;
           </button>
         </form>
       </div>
@@ -95,7 +95,8 @@
             <div class="stage-top">
               <div>
                 <div class="stage-name" id="pet-display-name">Companion</div>
-                <div class="stage-meta" id="pet-display-meta">Stage 1 · Hatchling</div>
+                <div class="stage-meta" id="pet-display-meta">Stage 1 · Starter</div>
+                <div class="stage-badges" id="pet-type-row"></div>
                 <div class="stage-motto" id="pet-display-motto" hidden></div>
               </div>
               <div class="stage-meta" id="pet-display-band">Grades 6–8</div>
@@ -339,12 +340,13 @@
             <button type="button" class="arcade-btn" id="mode-spar-btn">Classmate Sparring (Battle Code)</button>
           </div>
 
-          <!-- Solo Boss Roster -->
+          <!-- Solo Gym Boss Roster -->
           <div id="boss-lobby">
-            <h2 style="margin-bottom: 0.35rem;">Solo Mythic Boss Challenges</h2>
+            <h2 style="margin-bottom: 0.35rem;">Elemental Gym Boss Challenges</h2>
             <p style="margin-top: 0; color: var(--ink-muted); font-size: 0.88rem;">
-              Battle bosses matched to your level across the school year. Use the <strong>Scholar Crit</strong> button in battle to answer a quick skill question for a guaranteed Critical Hit!
+              Battle 6 elemental Gym Bosses across the school year! Moves matching your creature's type gain <strong>+15% Affinity (STAB)</strong>, and type-advantage hits deal <strong>1.25x Super Effective</strong> damage.
             </p>
+            <div class="type-matchup-bar" id="type-matchup-bar"></div>
             <div class="boss-grid" id="boss-grid"></div>
           </div>
 
@@ -391,6 +393,10 @@
                   <span class="fighter-name" id="bf-player-name">Your Pet</span>
                   <span class="fighter-lv" id="bf-player-lv">Lv. 1</span>
                 </div>
+                <div class="fighter-sub-row">
+                  <span id="bf-player-type"></span>
+                  <div class="fighter-status-row" id="bf-player-status"></div>
+                </div>
                 <div class="bar-row" style="color: #fff;">
                   <span>HP</span>
                   <span id="bf-player-hp-text">100 / 100</span>
@@ -405,6 +411,10 @@
                 <div class="fighter-header">
                   <span class="fighter-name" id="bf-enemy-name">Opponent</span>
                   <span class="fighter-lv" id="bf-enemy-lv">Lv. 2</span>
+                </div>
+                <div class="fighter-sub-row">
+                  <span id="bf-enemy-type"></span>
+                  <div class="fighter-status-row" id="bf-enemy-status"></div>
                 </div>
                 <div class="bar-row" style="color: #fff;">
                   <span>HP</span>
@@ -511,8 +521,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="feedback.js?v=2"></script>
-  <script src="pets/pet-data.js?v=4"></script>
-  <script src="pets/pet-art.js?v=2"></script>
-  <script src="pets/pet-game.js?v=4"></script>
+  <script src="pets/pet-data.js?v=5"></script>
+  <script src="pets/pet-art.js?v=3"></script>
+  <script src="pets/pet-game.js?v=5"></script>
 </body>
 </html>

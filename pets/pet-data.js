@@ -65,54 +65,135 @@ window.PET_DATA = (function () {
   };
 
   /* ------------------------------------------------------------------------
-     2. SCHOOL TOPICS DIRECTORY
+     2. SCHOOL TOPICS & ELEMENTAL TYPE WHEEL (Pokémon-Style Matchups)
      ------------------------------------------------------------------------ */
   var SCHOOL_TOPICS = [
-    { id: "history",   name: "History & Social Studies", short: "History",         stat: "focus" },
-    { id: "english",   name: "English & ELA",            short: "English",         stat: "power" },
-    { id: "math",      name: "Mathematics",              short: "Math",            stat: "speed" },
-    { id: "science",   name: "Science",                  short: "Science",         stat: "focus" },
-    { id: "languages", name: "World Languages & Culture",short: "World Languages", stat: "speed" },
-    { id: "arts",      name: "Arts, Design & Inquiry",   short: "Arts & Design",   stat: "power" }
+    { id: "history",   name: "History & Social Studies", short: "History",         stat: "focus", element: "chrono" },
+    { id: "english",   name: "English & ELA",            short: "English",         stat: "power", element: "spirit" },
+    { id: "math",      name: "Mathematics",              short: "Math",            stat: "speed", element: "prism"  },
+    { id: "science",   name: "Science",                  short: "Science",         stat: "focus", element: "bio"    },
+    { id: "languages", name: "World Languages & Culture",short: "World Languages", stat: "speed", element: "storm"  },
+    { id: "arts",      name: "Arts, Design & Inquiry",   short: "Arts & Design",   stat: "power", element: "arcane" }
   ];
+
+  /* Balanced 6-type wheel: every element is Super Effective (1.25x) vs 2 types
+     and gently resisted (0.88x) vs 2 types. Same-Type Move Bonus (STAB) = 1.15x. */
+  var ELEMENT_TYPES = {
+    chrono: {
+      id: "chrono",
+      label: "Chrono",
+      badge: "⏳ CHRONO",
+      color: "#D48A1E",
+      ink: "#1A140A",
+      glow: "#FFE08A",
+      topicId: "history",
+      strongAgainst: ["storm", "arcane"],
+      weakAgainst: ["spirit", "bio"]
+    },
+    spirit: {
+      id: "spirit",
+      label: "Spirit",
+      badge: "🔥 SPIRIT",
+      color: "#D94B38",
+      ink: "#FFFFFF",
+      glow: "#FFB094",
+      topicId: "english",
+      strongAgainst: ["chrono", "bio"],
+      weakAgainst: ["prism", "arcane"]
+    },
+    prism: {
+      id: "prism",
+      label: "Prism",
+      badge: "💎 PRISM",
+      color: "#2D77B8",
+      ink: "#FFFFFF",
+      glow: "#9ED8FF",
+      topicId: "math",
+      strongAgainst: ["spirit", "arcane"],
+      weakAgainst: ["bio", "storm"]
+    },
+    bio: {
+      id: "bio",
+      label: "Bio",
+      badge: "🌿 BIO",
+      color: "#1B9468",
+      ink: "#FFFFFF",
+      glow: "#8AF2C8",
+      topicId: "science",
+      strongAgainst: ["prism", "chrono"],
+      weakAgainst: ["spirit", "storm"]
+    },
+    storm: {
+      id: "storm",
+      label: "Storm",
+      badge: "⚡ STORM",
+      color: "#4B56C6",
+      ink: "#FFFFFF",
+      glow: "#C4CCFF",
+      topicId: "languages",
+      strongAgainst: ["bio", "prism"],
+      weakAgainst: ["chrono", "arcane"]
+    },
+    arcane: {
+      id: "arcane",
+      label: "Arcane",
+      badge: "✦ ARCANE",
+      color: "#A9387E",
+      ink: "#FFFFFF",
+      glow: "#FFB3E6",
+      topicId: "arts",
+      strongAgainst: ["spirit", "storm"],
+      weakAgainst: ["chrono", "prism"]
+    }
+  };
 
   /* ------------------------------------------------------------------------
      3. FOUR YEAR-LONG EVOLUTION STAGES
      ------------------------------------------------------------------------ */
   var EVOLUTION_STAGES = [
-    { stage: 1, minLevel: 1,  name: "Hatchling",     statMult: 1.0,  maxSkills: 2, summary: "Starting the school year." },
-    { stage: 2, minLevel: 5,  name: "Apprentice",    statMult: 1.18, maxSkills: 3, summary: "Grows wings, crests, or spirit tails and unlocks a 3rd skill slot." },
-    { stage: 3, minLevel: 10, name: "Scholar",       statMult: 1.38, maxSkills: 4, summary: "Radiates a mystical aura and unlocks all 4 battle skill slots." },
-    { stage: 4, minLevel: 16, name: "Mythic Master", statMult: 1.62, maxSkills: 4, summary: "Full legendary form with golden halo and ultimate mastery." }
+    { stage: 1, minLevel: 1,  name: "Stage 1 · Starter",   statMult: 1.0,  maxSkills: 2, summary: "Freshly hatched partner with budding elemental energy." },
+    { stage: 2, minLevel: 5,  name: "Stage 2 · Evolved",   statMult: 1.18, maxSkills: 3, summary: "Transforms into a sleeker form and unlocks a 3rd battle move." },
+    { stage: 3, minLevel: 10, name: "Stage 3 · Awakened",  statMult: 1.38, maxSkills: 4, summary: "Unleashes radiant wings, spirit flames, and all 4 move slots." },
+    { stage: 4, minLevel: 16, name: "Stage 4 · Legendary", statMult: 1.62, maxSkills: 4, summary: "Ascends into a celestial final evolution with mythic aura." }
   ];
 
   /* ------------------------------------------------------------------------
-     4. SIX MYTHICAL / CULTURAL CREATURES — ONE PER SCHOOL TOPIC
+     4. SIX FANTASTICAL POKÉMON-STYLE CREATURES — ONE PER SCHOOL TOPIC
      ------------------------------------------------------------------------ */
   var PET_SPECIES = [
     {
       id: "sphinx",
-      name: "Sphinx",
+      dexNo: "#001",
+      name: "Chronokit",
+      evolutions: ["Chronokit", "Sandsphinx", "Aeonphinx", "Solarchon"],
+      element: "chrono",
       topicId: "history",
       topicName: "History & Social Studies",
-      tradition: "Ancient Egyptian Myth",
+      tradition: "Chrono-Sand Guardian",
+      ability: { name: "Archive Shield", desc: "Stores echoes of past eras in golden hourglass runes." },
       specialty: "Causation · Comparison · CCOT · Claim Testing",
-      blurb: "Guardian of archives who tests claims, compares eras, and traces cause and effect.",
+      blurb: "A sunlit desert cub whose floating hourglass crystal reveals cause, effect, and hidden historical truth.",
       defaultPalette: "sunlit-gold",
+      defaultBackdrop: "oasis",
       baseStats: { hp: 96, power: 17, speed: 15, focus: 21 },
       growthPerLevel: { hp: 10.0, power: 2.4, speed: 2.0, focus: 2.9 },
       starterSkill: "counterclaim-guard",
-      ultimateSkill: "epoch-verdict"
+      ultimateSkill: "causal-chain"
     },
     {
       id: "kitsune",
-      name: "Kitsune",
+      dexNo: "#002",
+      name: "Fablet",
+      evolutions: ["Fablet", "Quillfox", "Lorekitsu", "Mythotail"],
+      element: "spirit",
       topicId: "english",
       topicName: "English & ELA",
-      tradition: "East Asian Folklore",
+      tradition: "Spirit-Flame Fox",
+      ability: { name: "Inkfire Wisps", desc: "Ignites orbiting spirit embers as its reading and rhetoric sharpen." },
       specialty: "Close Reading · Rhetoric · Thesis · Revision",
-      blurb: "Quick-witted spirit fox that grows new tails by sharpening reading and argument craft.",
+      blurb: "A quick-witted spirit fox that sprouts blazing twin and mythic tails with every strong argument it crafts.",
       defaultPalette: "amber-fox",
+      defaultBackdrop: "shrine",
       baseStats: { hp: 84, power: 19, speed: 22, focus: 20 },
       growthPerLevel: { hp: 8.4, power: 2.7, speed: 3.0, focus: 2.7 },
       starterSkill: "rhetorical-feint",
@@ -120,13 +201,18 @@ window.PET_DATA = (function () {
     },
     {
       id: "griffin",
-      name: "Griffin",
+      dexNo: "#003",
+      name: "Numblet",
+      evolutions: ["Numblet", "Geogryph", "Axigriff", "Aureogryph"],
+      element: "prism",
       topicId: "math",
       topicName: "Mathematics",
-      tradition: "Mediterranean & Persian Myth",
+      tradition: "Prism-Steel Griffin",
+      ability: { name: "Golden Ratio", desc: "Refracts crystalline wing prisms to strike with exact geometric precision." },
       specialty: "Equations · Patterns · Proofs · Modeling",
-      blurb: "Sharp-eyed winged guardian built for logical proofs, patterns, and balanced precision.",
+      blurb: "A crystal-feathered sky griffin whose orbiting rings lock onto patterns, ratios, and airtight proofs.",
       defaultPalette: "royal-ochre",
+      defaultBackdrop: "observatory",
       baseStats: { hp: 90, power: 20, speed: 19, focus: 18 },
       growthPerLevel: { hp: 9.0, power: 2.8, speed: 2.7, focus: 2.4 },
       starterSkill: "proof-strike",
@@ -134,27 +220,37 @@ window.PET_DATA = (function () {
     },
     {
       id: "quetzal",
-      name: "Quetzal",
+      dexNo: "#004",
+      name: "Sproutzel",
+      evolutions: ["Sproutzel", "Plumeling", "Quetzalux", "Astralcoatl"],
+      element: "bio",
       topicId: "science",
       topicName: "Science",
-      tradition: "Mesoamerican Myth",
+      tradition: "Bio-Aether Sky Serpent",
+      ability: { name: "Catalyst Bloom", desc: "Channels bioluminescent spores and planetary rings from living data." },
       specialty: "Hypotheses · Experiments · Data · Systems",
-      blurb: "Plumed sky serpent tuned to living systems, fair tests, and data-backed reasoning.",
+      blurb: "A radiant feathered sky-serpent that thrives on fair experiments, glowing data orbs, and living ecosystems.",
       defaultPalette: "jade-spirit",
+      defaultBackdrop: "courtyard",
       baseStats: { hp: 86, power: 16, speed: 19, focus: 23 },
       growthPerLevel: { hp: 8.6, power: 2.2, speed: 2.6, focus: 3.2 },
       starterSkill: "hypothesis-pulse",
-      ultimateSkill: "ecosystem-tempest"
+      ultimateSkill: "data-barrage"
     },
     {
       id: "thunderbird",
-      name: "Thunderbird",
+      dexNo: "#005",
+      name: "Chirpvolt",
+      evolutions: ["Chirpvolt", "Galewing", "Thundralis", "Tempestrix"],
+      element: "storm",
       topicId: "languages",
       topicName: "World Languages & Culture",
-      tradition: "Indigenous North American Legend",
+      tradition: "Storm-Volt Falcon",
+      ability: { name: "Echo Current", desc: "Crackles with harmonic lightning arcs that bridge voices across continents." },
       specialty: "Context Clues · Register · Translation · Culture",
-      blurb: "Storm-winged traveler bridging voices, idioms, and cultural perspectives at lightning speed.",
+      blurb: "An electric cloud-hawk whose thunderbolt feathers read idioms, tone, and cultural signals at lightning speed.",
       defaultPalette: "cobalt-storm",
+      defaultBackdrop: "aether-rift",
       baseStats: { hp: 84, power: 18, speed: 23, focus: 19 },
       growthPerLevel: { hp: 8.2, power: 2.5, speed: 3.2, focus: 2.6 },
       starterSkill: "context-spark",
@@ -162,13 +258,18 @@ window.PET_DATA = (function () {
     },
     {
       id: "wyrm",
-      name: "Ember Wyrm",
+      dexNo: "#006",
+      name: "Sparkwyrm",
+      evolutions: ["Sparkwyrm", "Cinderdrake", "Prismwyrm", "Aetherdrake"],
+      element: "arcane",
       topicId: "arts",
       topicName: "Arts, Design & Inquiry",
-      tradition: "Global Arcane Fantasy",
+      tradition: "Arcane-Ember Dragon",
+      ability: { name: "Forge of Wonder", desc: "Breathes prismatic starlight embers that turn rough drafts into masterpieces." },
       specialty: "Composition · Critique · Iteration · Synthesis",
-      blurb: "Arcane studio dragon that turns rough drafts, critique, and design thinking into bold creations.",
+      blurb: "A starry-winged ember dragon with a blazing tail flame that reshapes critique and imagination into bold creations.",
       defaultPalette: "crimson-ember",
+      defaultBackdrop: "library",
       baseStats: { hp: 92, power: 23, speed: 16, focus: 17 },
       growthPerLevel: { hp: 9.2, power: 3.2, speed: 2.2, focus: 2.3 },
       starterSkill: "draft-and-forge",
@@ -177,213 +278,230 @@ window.PET_DATA = (function () {
   ];
 
   /* ------------------------------------------------------------------------
-     5. UNLOCKABLE BATTLE SKILLS (12 total — 2 per School Topic!)
+     5. UNLOCKABLE ELEMENTAL BATTLE MOVES (12 total — 2 per School Topic!)
      ------------------------------------------------------------------------ */
   var PET_SKILLS = [
     {
       id: "counterclaim-guard",
-      name: "Counterclaim Guard",
+      name: "Counterclaim Aegis",
       area: "History · Claim Testing",
       topicId: "history",
+      element: "chrono",
       unlockLevel: 1,
       cooldown: 2,
       type: "shield",
       shieldPct: 0.45,
       counterMult: 0.72,
-      desc: "Blocks 45% of incoming damage and reflects an evidence counter-strike."
+      desc: "Raises a Chrono shield (blocks 45% damage) and reflects a sharp evidence counter-strike."
     },
     {
       id: "rhetorical-feint",
-      name: "Rhetorical Feint",
+      name: "Foxfire Rhetoric",
       area: "English · Close Reading",
       topicId: "english",
+      element: "spirit",
       unlockLevel: 1,
       cooldown: 2,
       type: "attack",
       powerMult: 1.24,
       stat: "focus",
       pierce: true,
-      desc: "Reads between the lines to bypass shields (1.24x Focus)."
+      desc: "Sends twin Spirit wisps between the lines to bypass shields (1.24x Focus)."
     },
     {
       id: "proof-strike",
-      name: "Proof Strike",
+      name: "Prism Proof Slash",
       area: "Math · Logical Proof",
       topicId: "math",
+      element: "prism",
       unlockLevel: 1,
       cooldown: 2,
       type: "attack",
       powerMult: 1.35,
       stat: "power",
       effect: "weaken",
-      desc: "Exact step-by-step strike (1.35x Power) that cracks enemy defense."
+      desc: "Crystal-sharp geometric strike (1.35x Power) that cracks enemy defense for 2 turns."
     },
     {
       id: "hypothesis-pulse",
-      name: "Hypothesis Pulse",
+      name: "Bio-Catalyst Pulse",
       area: "Science · Experiments",
       topicId: "science",
+      element: "bio",
       unlockLevel: 1,
       cooldown: 3,
       type: "buff-attack",
       powerMult: 1.08,
       stat: "focus",
       buff: "speed",
-      desc: "Tests a variable (1.08x Focus) and boosts Speed by 25% for 2 turns."
+      desc: "Launches a glowing Bio wave (1.08x Focus) and boosts Speed by 25% for 2 turns."
     },
     {
       id: "context-spark",
-      name: "Context Spark",
+      name: "Volt Context Dash",
       area: "Languages · Context",
       topicId: "languages",
+      element: "storm",
       unlockLevel: 1,
       cooldown: 2,
       type: "attack",
       powerMult: 1.16,
       stat: "speed",
       priority: true,
-      desc: "Always strikes first using Speed (1.16x Speed) by reading context cues."
+      desc: "Always strikes first in a flash of Storm lightning (1.16x Speed)."
     },
     {
       id: "draft-and-forge",
-      name: "Draft & Revise",
+      name: "Arcane Reforge",
       area: "Arts & Design · Iteration",
       topicId: "arts",
+      element: "arcane",
       unlockLevel: 1,
       cooldown: 3,
       type: "heal",
       healPct: 0.28,
-      desc: "Revises your form to restore 28% Max HP and clear debuffs."
+      desc: "Revises your form in prismatic starlight to restore 28% Max HP and clear debuffs."
     },
     {
       id: "data-barrage",
-      name: "Data Barrage",
+      name: "Spore Data Barrage",
       area: "Science · Data & CER",
       topicId: "science",
+      element: "bio",
       unlockLevel: 4,
       cooldown: 3,
       type: "multi",
       hits: 3,
       powerMult: 0.52,
       stat: "focus",
-      desc: "Fires 3 evidence-backed data bolts scaled by Focus."
+      desc: "Fires 3 glowing Bio data-bolts scaled by Focus."
     },
     {
       id: "causal-chain",
-      name: "Causal Chain",
+      name: "Chrono Chain Break",
       area: "History · Causation",
       topicId: "history",
+      element: "chrono",
       unlockLevel: 6,
       cooldown: 3,
       type: "attack",
       powerMult: 1.55,
       stat: "hybrid",
       effect: "weaken",
-      desc: "Links root cause and trigger (1.55x hybrid) to crack enemy defense."
+      desc: "Links root cause and trigger in golden sand-light (1.55x hybrid) to shatter defense."
     },
     {
       id: "nine-tail-thesis",
       name: "Nine-Tail Thesis",
       area: "English · Ultimate",
       topicId: "english",
+      element: "spirit",
       unlockLevel: 10,
       cooldown: 4,
       type: "attack",
       powerMult: 1.82,
       stat: "speed",
       effect: "weaken",
-      desc: "Sharp, persuasive finisher scaled by Speed (1.82x)."
+      desc: "Blazing Spirit-flame finisher scaled by Speed (1.82x) that weakens the foe."
     },
     {
       id: "golden-ratio-surge",
-      name: "Golden Ratio Surge",
+      name: "Golden Ratio Nova",
       area: "Math · Ultimate",
       topicId: "math",
+      element: "prism",
       unlockLevel: 12,
       cooldown: 4,
       type: "drain",
       powerMult: 1.6,
       stat: "hybrid",
       drainPct: 0.35,
-      desc: "Balanced mathematical strike (1.6x) that heals 35% of damage dealt."
+      desc: "Crystalline Prism beam (1.6x) that absorbs 35% of damage dealt as HP."
     },
     {
       id: "polyglot-gale",
-      name: "Polyglot Gale",
+      name: "Polyglot Tempest",
       area: "Languages · Ultimate",
       topicId: "languages",
+      element: "storm",
       unlockLevel: 14,
       cooldown: 4,
       type: "attack",
       powerMult: 1.85,
       stat: "focus",
       pierce: true,
-      desc: "Shield-breaking gale of fluency and perspective (1.85x Focus)."
+      desc: "Shield-piercing cyclone of thunder and voices (1.85x Focus)."
     },
     {
       id: "capstone-blaze",
-      name: "Capstone Blaze",
+      name: "Starforge Capstone",
       area: "Arts & Design · Ultimate",
       topicId: "arts",
+      element: "arcane",
       unlockLevel: 16,
       cooldown: 4,
       type: "attack",
       powerMult: 2.0,
       stat: "power",
-      desc: "Legendary 2.0x Power synthesis combining every skill you mastered."
+      desc: "Legendary 2.0x Power Arcane supernova combining every mastered skill."
     }
   ];
 
   /* ------------------------------------------------------------------------
-     6. COSMETIC LOOKS SHOP (Palettes, Headgear, Relics, Backdrops)
+     6. COSMETIC LOOKS SHOP (Palettes, Shiny Variants, Headgear, Relics, Backdrops)
      ------------------------------------------------------------------------ */
   var COSMETICS = {
     palettes: [
-      { id: "sunlit-gold",   name: "Sunlit Gold",   cost: 0,   primary: "#C9932E", secondary: "#FDF1D2", accent: "#225D7A" },
-      { id: "amber-fox",     name: "Amber Spirit",  cost: 0,   primary: "#D97236", secondary: "#FCE9CE", accent: "#2F6F5E" },
-      { id: "royal-ochre",   name: "Bronze & Sky",  cost: 0,   primary: "#B26A32", secondary: "#F6E8D5", accent: "#2B6488" },
-      { id: "jade-spirit",   name: "Jade Plume",    cost: 0,   primary: "#1E8264", secondary: "#E2F4EC", accent: "#E0A42B" },
-      { id: "cobalt-storm",  name: "Storm Cobalt",  cost: 0,   primary: "#2C6396", secondary: "#E3EFFA", accent: "#E4A832" },
-      { id: "crimson-ember", name: "Crimson Ember", cost: 0,   primary: "#BD3E36", secondary: "#FCE3DF", accent: "#E4A832" },
-      { id: "midnight-ink",  name: "Midnight Ink",  cost: 70,  primary: "#273A4A", secondary: "#DCE8F2", accent: "#E6AE42" },
-      { id: "glacier-frost", name: "Glacier Frost", cost: 85,  primary: "#35859B", secondary: "#E8F8FC", accent: "#F2C14E" },
-      { id: "lotus-rose",    name: "Imperial Lotus",cost: 95,  primary: "#B44969", secondary: "#FDE7EE", accent: "#E0A42B" },
-      { id: "celestial-jade",name: "Celestial Mint",cost: 120, primary: "#186A5B", secondary: "#FFF4D6", accent: "#D9603B" }
+      { id: "sunlit-gold",   name: "Sunlit Gold",     cost: 0,   primary: "#DF9C2C", secondary: "#FFF5D6", accent: "#1F9AB8" },
+      { id: "amber-fox",     name: "Foxfire Ember",   cost: 0,   primary: "#E46233", secondary: "#FFF0D6", accent: "#2ED4B0" },
+      { id: "royal-ochre",   name: "Prism Azure",     cost: 0,   primary: "#3D7FC2", secondary: "#F2F7FF", accent: "#F2C14E" },
+      { id: "jade-spirit",   name: "Bio Emerald",     cost: 0,   primary: "#1D9B6C", secondary: "#E5FFF2", accent: "#F5BE3D" },
+      { id: "cobalt-storm",  name: "Volt Storm",      cost: 0,   primary: "#365FD4", secondary: "#EAF3FF", accent: "#FFD43B" },
+      { id: "crimson-ember", name: "Starforge Ruby",  cost: 0,   primary: "#CC354B", secondary: "#FFE8EE", accent: "#FFA834" },
+      { id: "midnight-ink",  name: "Obsidian Shadow", cost: 70,  primary: "#2F3D58", secondary: "#DCE8FA", accent: "#F2B830" },
+      { id: "glacier-frost", name: "Glacier Crystal", cost: 85,  primary: "#2F9FB8", secondary: "#EBFBFF", accent: "#FFE169" },
+      { id: "lotus-rose",    name: "Sakura Spirit",   cost: 95,  primary: "#CC4B7A", secondary: "#FFEAF3", accent: "#FFD15C" },
+      { id: "celestial-jade",name: "Celestial Mint",  cost: 120, primary: "#177E72", secondary: "#FFF8DC", accent: "#FF6B4A" },
+      { id: "nebula-violet", name: "★ Shiny Nebula",  cost: 145, primary: "#6D44B8", secondary: "#F2E8FF", accent: "#4CF2D4" },
+      { id: "shiny-aurora",  name: "★ Shiny Aurora",  cost: 175, primary: "#22A6B3", secondary: "#FFF7E0", accent: "#FF6FB5" }
     ],
     headgear: [
-      { id: "none",       name: "No Headgear",      cost: 0 },
-      { id: "laurel",     name: "Scholar Laurel",   cost: 55 },
-      { id: "spectacles", name: "Brass Spectacles", cost: 65 },
-      { id: "compass",    name: "Navigator Hat",    cost: 80 },
-      { id: "crest",      name: "Samurai Crest",    cost: 100 },
-      { id: "crown",      name: "Astral Crown",     cost: 130 },
-      { id: "halo",       name: "Solar Halo",       cost: 160 }
+      { id: "none",       name: "No Headgear",       cost: 0 },
+      { id: "laurel",     name: "Verdant Laurel",    cost: 55 },
+      { id: "spectacles", name: "Runic Goggles",     cost: 65 },
+      { id: "compass",    name: "Skyfarer Hat",      cost: 80 },
+      { id: "crest",      name: "Dragon Horn Crest", cost: 100 },
+      { id: "crown",      name: "Astral Crown",      cost: 130 },
+      { id: "halo",       name: "Celestial Halo",    cost: 160 }
     ],
     relics: [
       { id: "none",      name: "No Relic",         cost: 0 },
-      { id: "quill",     name: "Golden Quill",     cost: 60 },
-      { id: "scroll",    name: "Ancient Scroll",   cost: 75 },
-      { id: "shield",    name: "Runestone Shield", cost: 95 },
-      { id: "astrolabe", name: "Brass Astrolabe",  cost: 125 }
+      { id: "quill",     name: "Phoenix Quill",    cost: 60 },
+      { id: "scroll",    name: "Arcane Grimoire",  cost: 75 },
+      { id: "shield",    name: "Aegis Crystal",    cost: 95 },
+      { id: "astrolabe", name: "Celestial Orrery", cost: 125 },
+      { id: "prism-orb", name: "Starlight Prism",  cost: 150 }
     ],
     backdrops: [
-      { id: "courtyard",   name: "Sunlit Courtyard",   cost: 0,   bg1: "#1B343E", bg2: "#29515C", floor: "#14272F" },
-      { id: "library",     name: "Grand Archive",      cost: 60,  bg1: "#2A241E", bg2: "#4A3A2B", floor: "#1D1814" },
-      { id: "observatory", name: "Starlight Dome",     cost: 85,  bg1: "#132238", bg2: "#213E63", floor: "#0D1829" },
-      { id: "shrine",      name: "Mountain Shrine",    cost: 110, bg1: "#1A352C", bg2: "#2F614E", floor: "#12261F" },
-      { id: "oasis",       name: "Golden Dunes",       cost: 120, bg1: "#3C2D1B", bg2: "#6F4E29", floor: "#281E12" }
+      { id: "courtyard",   name: "Bio Sanctuary",     cost: 0,   bg1: "#11393E", bg2: "#1F645D", floor: "#0C272B" },
+      { id: "library",     name: "Starforge Vault",   cost: 60,  bg1: "#2A1B38", bg2: "#582B4C", floor: "#1A1024" },
+      { id: "observatory", name: "Prism Observatory", cost: 85,  bg1: "#111E3C", bg2: "#224678", floor: "#0B1328" },
+      { id: "shrine",      name: "Foxfire Torii",     cost: 110, bg1: "#281D32", bg2: "#5C2E3E", floor: "#191221" },
+      { id: "oasis",       name: "Chrono Dunes",      cost: 120, bg1: "#33221A", bg2: "#704924", floor: "#221610" },
+      { id: "aether-rift", name: "Thunder Spire",     cost: 140, bg1: "#121D42", bg2: "#2C4594", floor: "#0B122C" }
     ]
   };
 
   /* ------------------------------------------------------------------------
-     7. SIX SOLO SUBJECT BOSSES (One per School Topic!)
+     7. SIX SOLO GYM / RAID BOSSES (One per School Topic & Elemental Type!)
      ------------------------------------------------------------------------ */
   var BOSSES = [
     {
       id: "rumor-imp",
-      name: "The Rumor Gremlin",
-      title: "History Boss · Unverified Claims",
+      name: "Mirage Chronokit",
+      title: "History Gym Boss · Unverified Claims",
       topicId: "history",
+      element: "chrono",
       level: 2,
       species: "sphinx",
       palette: "crimson-ember",
@@ -395,13 +513,14 @@ window.PET_DATA = (function () {
       skills: ["counterclaim-guard", "causal-chain"],
       rewardXp: 55,
       rewardCoins: 30,
-      badge: "Fact-Checker"
+      badge: "Chrono Badge"
     },
     {
       id: "equation-golem",
-      name: "The Unchecked Equation",
-      title: "Math Boss · Broken Logic & Units",
+      name: "Apex Geogryph",
+      title: "Math Gym Boss · Broken Logic & Units",
       topicId: "math",
+      element: "prism",
       level: 5,
       species: "griffin",
       palette: "midnight-ink",
@@ -413,79 +532,83 @@ window.PET_DATA = (function () {
       skills: ["proof-strike", "counterclaim-guard"],
       rewardXp: 85,
       rewardCoins: 45,
-      badge: "Proof Solver"
+      badge: "Prism Badge"
     },
     {
       id: "confound-serpent",
-      name: "The Confounded Variable",
-      title: "Science Boss · Flawed Experiments",
+      name: "Venom Plumeling",
+      title: "Science Gym Boss · Flawed Experiments",
       topicId: "science",
+      element: "bio",
       level: 8,
       species: "quetzal",
       palette: "lotus-rose",
       headgear: "crest",
-      relic: "none",
-      backdrop: "shrine",
+      relic: "prism-orb",
+      backdrop: "courtyard",
       stage: 2,
       stats: { hp: 205, power: 28, speed: 25, focus: 26 },
       skills: ["hypothesis-pulse", "data-barrage", "draft-and-forge"],
       rewardXp: 120,
       rewardCoins: 65,
-      badge: "Lab Analyst"
+      badge: "Bio Badge"
     },
     {
       id: "summary-fox",
-      name: "The Surface-Summary Fox",
-      title: "English Boss · Summary Without Analysis",
+      name: "Phantom Lorekitsu",
+      title: "English Gym Boss · Surface Summary",
       topicId: "english",
+      element: "spirit",
       level: 11,
       species: "kitsune",
-      palette: "crimson-ember",
+      palette: "nebula-violet",
       headgear: "crown",
       relic: "quill",
-      backdrop: "library",
+      backdrop: "shrine",
       stage: 3,
       stats: { hp: 275, power: 36, speed: 32, focus: 33 },
       skills: ["rhetorical-feint", "nine-tail-thesis", "counterclaim-guard"],
       rewardXp: 160,
       rewardCoins: 85,
-      badge: "Close Reader"
+      badge: "Spirit Badge"
     },
     {
       id: "literal-storm",
-      name: "The Literal-Translation Storm",
-      title: "Languages Boss · Lost Context & Idioms",
+      name: "Galeforce Thundralis",
+      title: "Languages Gym Boss · Lost Context & Idioms",
       topicId: "languages",
+      element: "storm",
       level: 14,
       species: "thunderbird",
       palette: "glacier-frost",
       headgear: "halo",
       relic: "astrolabe",
-      backdrop: "observatory",
+      backdrop: "aether-rift",
       stage: 3,
       stats: { hp: 350, power: 44, speed: 42, focus: 42 },
       skills: ["context-spark", "polyglot-gale", "draft-and-forge"],
       rewardXp: 210,
       rewardCoins: 115,
-      badge: "Cultural Bridge"
+      badge: "Storm Badge"
     },
     {
       id: "blank-canvas-titan",
-      name: "The Blank-Canvas Titan",
-      title: "Arts & Capstone Boss · Final Synthesis",
+      name: "Nova Aetherdrake",
+      title: "Arts & Capstone Champion · Final Synthesis",
       topicId: "arts",
+      element: "arcane",
       level: 18,
       species: "wyrm",
-      palette: "celestial-jade",
+      palette: "shiny-aurora",
       headgear: "crown",
-      relic: "shield",
+      relic: "prism-orb",
       backdrop: "library",
       stage: 4,
       stats: { hp: 460, power: 55, speed: 48, focus: 52 },
       skills: ["capstone-blaze", "golden-ratio-surge", "data-barrage", "draft-and-forge"],
       rewardXp: 300,
       rewardCoins: 160,
-      badge: "Master Scholar"
+      badge: "Arcane Champion"
     }
   ];
 
@@ -494,7 +617,7 @@ window.PET_DATA = (function () {
      ------------------------------------------------------------------------ */
   var PRACTICE_RIVALS = [
     {
-      label: "Science Rival · Quetzal Lv. 3",
+      label: "Bio Rival · Sproutzel Lv. 3",
       pet: {
         name: "Tlaloc",
         species: "quetzal",
@@ -502,11 +625,11 @@ window.PET_DATA = (function () {
         stage: 1,
         stats: { hp: 105, power: 19, speed: 24, focus: 28 },
         skills: ["hypothesis-pulse", "rhetorical-feint"],
-        cosmetics: { palette: "jade-spirit", headgear: "laurel", relic: "quill", backdrop: "shrine" }
+        cosmetics: { palette: "jade-spirit", headgear: "laurel", relic: "quill", backdrop: "courtyard" }
       }
     },
     {
-      label: "Math Rival · Griffin Lv. 9",
+      label: "Prism Rival · Geogryph Lv. 9",
       pet: {
         name: "Euclid",
         species: "griffin",
@@ -514,11 +637,11 @@ window.PET_DATA = (function () {
         stage: 2,
         stats: { hp: 198, power: 40, speed: 36, focus: 35 },
         skills: ["proof-strike", "draft-and-forge", "data-barrage"],
-        cosmetics: { palette: "royal-ochre", headgear: "compass", relic: "shield", backdrop: "library" }
+        cosmetics: { palette: "royal-ochre", headgear: "compass", relic: "shield", backdrop: "observatory" }
       }
     },
     {
-      label: "History Rival · Sphinx Lv. 16",
+      label: "Chrono Rival · Solarchon Lv. 16",
       pet: {
         name: "Cleo",
         species: "sphinx",
@@ -526,7 +649,7 @@ window.PET_DATA = (function () {
         stage: 4,
         stats: { hp: 385, power: 68, speed: 52, focus: 74 },
         skills: ["counterclaim-guard", "causal-chain", "golden-ratio-surge", "draft-and-forge"],
-        cosmetics: { palette: "sunlit-gold", headgear: "halo", relic: "astrolabe", backdrop: "observatory" }
+        cosmetics: { palette: "shiny-aurora", headgear: "halo", relic: "prism-orb", backdrop: "oasis" }
       }
     }
   ];
@@ -803,6 +926,7 @@ window.PET_DATA = (function () {
   return {
     config: GAME_CONFIG,
     topics: SCHOOL_TOPICS,
+    elements: ELEMENT_TYPES,
     stages: EVOLUTION_STAGES,
     species: PET_SPECIES,
     skills: PET_SKILLS,

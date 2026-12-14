@@ -99,6 +99,40 @@
     return DATA.skills[0];
   }
 
+  function getElement(elemId) {
+    var map = DATA.elements || {};
+    return map[elemId] || map.chrono || { id: "chrono", label: "Chrono", badge: "⏳ CHRONO", color: "#D48A1E", ink: "#1A140A", strongAgainst: [], weakAgainst: [] };
+  }
+
+  function getEvolvedName(sp, stageNum) {
+    if (sp && Array.isArray(sp.evolutions) && sp.evolutions.length) {
+      var idx = Math.max(0, Math.min(sp.evolutions.length - 1, (stageNum || 1) - 1));
+      return sp.evolutions[idx];
+    }
+    return sp ? sp.name : "Companion";
+  }
+
+  function renderTypePill(elemId, small) {
+    var el = getElement(elemId);
+    return (
+      '<span class="type-pill' + (small ? " type-pill--sm" : "") + '" style="background:' + el.color + ";color:" + el.ink + ';">' +
+      el.badge +
+      "</span>"
+    );
+  }
+
+  function getTypeMatchup(moveElemId, targetElemId) {
+    if (!moveElemId || !targetElemId) return { mult: 1, label: "" };
+    var el = getElement(moveElemId);
+    if (el.strongAgainst && el.strongAgainst.indexOf(targetElemId) !== -1) {
+      return { mult: 1.25, label: "Super Effective!" };
+    }
+    if (el.weakAgainst && el.weakAgainst.indexOf(targetElemId) !== -1) {
+      return { mult: 0.88, label: "Not very effective..." };
+    }
+    return { mult: 1, label: "" };
+  }
+
   function computeLevel(xp) {
     var thresholds = DATA.config.levelThresholds;
     var level = 1;
@@ -183,10 +217,11 @@
     renderAll();
 
     if (newStageObj.stage > prevStage) {
+      var evolvedSpecies = getEvolvedName(getSpecies(state.species), newStageObj.stage);
       playTone(660, 0.22, "square");
       setTimeout(function () { playTone(880, 0.3, "square"); }, 140);
-      showToast("EVOLUTION! " + state.name + " reached Stage " + newStageObj.stage + ": " + newStageObj.name + "!");
-      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(document.getElementById("hud-level"), "★ EVOLVED: " + newStageObj.name + "!");
+      showToast("EVOLUTION! " + state.name + " evolved into " + evolvedSpecies + " (Stage " + newStageObj.stage + ")!");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(document.getElementById("hud-level"), "★ EVOLVED: " + evolvedSpecies + "!");
     } else if (newLevel > prevLevel) {
       playTone(587, 0.18, "triangle");
       showToast("LEVEL UP! " + state.name + " reached Level " + newLevel + "!");
@@ -198,7 +233,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     ONBOARDING (CHOOSE STARTER COMPANION)
+     ONBOARDING (CHOOSE ELEMENTAL STARTER COMPANION)
      ------------------------------------------------------------------------ */
   function renderOnboarding() {
     var grid = document.getElementById("species-picker");
@@ -209,16 +244,22 @@
       btn.type = "button";
       btn.className = "species-card" + (sp.id === selectedStarterId ? " is-selected" : "");
       btn.id = "starter-" + sp.id;
+      var evoChain = Array.isArray(sp.evolutions) ? sp.evolutions.join(" → ") : sp.name;
       btn.innerHTML =
+        '<div class="species-top-row">' +
+        '<span class="dex-tag">' + (sp.dexNo || "#000") + " · " + sp.topicName + "</span>" +
+        renderTypePill(sp.element, true) +
+        "</div>" +
         '<div class="species-art">' +
         ART.renderPetSVG({
           species: sp.id,
           stage: 2,
-          cosmetics: { palette: sp.defaultPalette, backdrop: "courtyard" }
+          cosmetics: { palette: sp.defaultPalette, backdrop: sp.defaultBackdrop || "courtyard" }
         }) +
         "</div>" +
-        '<span class="species-tradition">' + sp.topicName + " · " + sp.tradition + "</span>" +
+        '<span class="species-tradition">' + sp.tradition + "</span>" +
         '<div class="species-name">' + sp.name + "</div>" +
+        '<div class="evo-chain-preview">' + evoChain + "</div>" +
         '<p class="species-blurb">' + sp.blurb + "</p>" +
         '<div class="species-spec">' + sp.specialty + "</div>";
 
@@ -248,6 +289,8 @@
     var freePalettes = DATA.cosmetics.palettes
       .filter(function (p) { return p.cost === 0; })
       .map(function (p) { return p.id; });
+    var homeBackdrop = sp.defaultBackdrop || "courtyard";
+    var ownedBackdrops = homeBackdrop === "courtyard" ? ["courtyard"] : ["courtyard", homeBackdrop];
     var secondSkill = sp.starterSkill === "counterclaim-guard" ? "rhetorical-feint" : "counterclaim-guard";
 
     state = {
@@ -263,13 +306,13 @@
         palette: sp.defaultPalette,
         headgear: "none",
         relic: "none",
-        backdrop: "courtyard"
+        backdrop: homeBackdrop
       },
       owned: {
         palettes: freePalettes,
         headgear: ["none"],
         relics: ["none"],
-        backdrops: ["courtyard"]
+        backdrops: ownedBackdrops
       },
       gradeLog: [],
       badges: [],
@@ -280,7 +323,7 @@
     };
     saveState();
     showMainGame();
-    showToast(state.name + " hatched (" + sp.topicName + ")! Log grades or run Skill Trials to grow.");
+    showToast(state.name + " the " + sp.name + " hatched (" + getElement(sp.element).label + " · " + sp.topicName + ")!");
   }
 
   /* Disclosed 25% Variable-Ratio Curiosity Bonus (guaranteed every 5th action) */
@@ -313,6 +356,7 @@
   function renderDashboard() {
     var sp = getSpecies(state.species);
     var info = computeStats(state);
+    var evolvedName = getEvolvedName(sp, info.stage.stage);
     var thresholds = DATA.config.levelThresholds;
     var currentFloor = thresholds[info.level - 1] || 0;
     var nextCeiling = thresholds[info.level] || thresholds[thresholds.length - 1];
@@ -324,9 +368,18 @@
     document.getElementById("hud-level").hidden = false;
     document.getElementById("hud-coins").hidden = false;
 
-    document.getElementById("pet-display-name").textContent = state.name + " the " + sp.name;
-    document.getElementById("pet-display-meta").textContent = "Stage " + info.stage.stage + " · " + info.stage.name + " · " + sp.topicName;
+    document.getElementById("pet-display-name").textContent = state.name + " the " + evolvedName;
+    document.getElementById("pet-display-meta").textContent =
+      (sp.dexNo ? sp.dexNo + " · " : "") + "Stage " + info.stage.stage + " · " + sp.topicName;
     document.getElementById("pet-display-band").textContent = "Grades " + state.gradeBand;
+
+    var typeRow = document.getElementById("pet-type-row");
+    if (typeRow) {
+      var abilHtml = sp.ability
+        ? '<span class="ability-chip" title="' + sp.ability.desc + '">Ability: ' + sp.ability.name + "</span>"
+        : "";
+      typeRow.innerHTML = renderTypePill(sp.element, false) + abilHtml;
+    }
 
     var mottoEl = document.getElementById("pet-display-motto");
     if (mottoEl) {
@@ -385,7 +438,8 @@
     DATA.stages.forEach(function (st) {
       var div = document.createElement("div");
       div.className = "evo-step" + (info.level >= st.minLevel ? " is-reached" : "");
-      div.innerHTML = "<strong>" + st.name + "</strong><span>Lv. " + st.minLevel + "+</span>";
+      var formName = getEvolvedName(sp, st.stage);
+      div.innerHTML = "<strong>" + formName + "</strong><span>Lv. " + st.minLevel + "+</span>";
       evoEl.appendChild(div);
     });
 
@@ -395,14 +449,14 @@
       var sk = getSkill(sid);
       var span = document.createElement("span");
       span.className = "skill-chip";
-      span.textContent = sk.name + " (" + sk.area + ")";
+      span.innerHTML = renderTypePill(sk.element, true) + " " + sk.name;
       skillsEl.appendChild(span);
     });
 
     var badgesEl = document.getElementById("dashboard-badges");
     badgesEl.innerHTML = "";
     if (!state.badges.length) {
-      badgesEl.innerHTML = '<span style="font-size:0.84rem;color:var(--ink-muted);">Defeat bosses in the Battle Arena to collect victory badges.</span>';
+      badgesEl.innerHTML = '<span style="font-size:0.84rem;color:var(--ink-muted);">Defeat Gym Bosses in the Battle Arena to collect all 6 Elemental Badges.</span>';
     } else {
       state.badges.forEach(function (b) {
         var span = document.createElement("span");
@@ -714,19 +768,26 @@
     grid.innerHTML = "";
 
     if (activeCustomTab === "skills") {
+      var myElement = getSpecies(state.species).element;
       hintEl.textContent =
-        "Equip up to " + info.stage.maxSkills + " battle skills (" + state.equippedSkills.length + "/" + info.stage.maxSkills + " equipped). Higher evolution stages unlock more slots.";
+        "Equip up to " + info.stage.maxSkills + " elemental moves (" + state.equippedSkills.length + "/" + info.stage.maxSkills + " equipped). Moves matching your type gain +15% STAB bonus!";
 
       DATA.skills.forEach(function (sk) {
         var unlocked = info.level >= sk.unlockLevel;
         var equipped = state.equippedSkills.indexOf(sk.id) !== -1;
+        var isStab = sk.element === myElement;
 
         var card = document.createElement("div");
         card.className = "catalog-item" + (equipped ? " is-equipped" : "") + (!unlocked ? " is-locked" : "");
         card.innerHTML =
           "<div>" +
-          '<div style="font-family:var(--font-mono);font-size:0.7rem;font-weight:700;color:var(--emerald);">' + sk.area.toUpperCase() + " · LV. " + sk.unlockLevel + "+</div>" +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.35rem;margin-bottom:0.28rem;">' +
+          renderTypePill(sk.element, true) +
+          '<span style="font-family:var(--font-mono);font-size:0.68rem;font-weight:700;color:var(--emerald);">' +
+          (isStab ? "★ STAB +15% · " : "") + "LV. " + sk.unlockLevel + "+</span>" +
+          "</div>" +
           '<div style="font-family:var(--font-display);font-weight:700;font-size:0.96rem;">' + sk.name + "</div>" +
+          '<div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);">' + sk.area + "</div>" +
           '<div style="font-size:0.8rem;color:var(--ink-muted);margin-top:0.2rem;">' + sk.desc + "</div>" +
           "</div>";
 
@@ -740,7 +801,7 @@
           actionBtn.textContent = "Equipped (Unequip)";
           actionBtn.addEventListener("click", function () {
             if (state.equippedSkills.length <= 1) {
-              showToast("Keep at least 1 battle skill equipped.");
+              showToast("Keep at least 1 battle move equipped.");
               return;
             }
             state.equippedSkills = state.equippedSkills.filter(function (id) { return id !== sk.id; });
@@ -748,7 +809,7 @@
             renderAll();
           });
         } else {
-          actionBtn.textContent = "Equip Skill";
+          actionBtn.textContent = "Equip Move";
           actionBtn.addEventListener("click", function () {
             if (state.equippedSkills.length >= info.stage.maxSkills) {
               showToast("All " + info.stage.maxSkills + " slots full! Unequip one first.");
@@ -766,10 +827,10 @@
     }
 
     var slotMap = {
-      palettes: { key: "palette", list: DATA.cosmetics.palettes, hint: "Spend Star Coins to unlock new mythical color palettes." },
-      headgear: { key: "headgear", list: DATA.cosmetics.headgear, hint: "Equip scholarly hats, crowns, spectacles, or mystic halos." },
-      relics: { key: "relic", list: DATA.cosmetics.relics, hint: "Equip historical and magical artifacts beside your pet." },
-      backdrops: { key: "backdrop", list: DATA.cosmetics.backdrops, hint: "Change the scenery behind your pet on the stage and in battle." }
+      palettes: { key: "palette", list: DATA.cosmetics.palettes, hint: "Spend Star Coins to unlock vibrant elemental & ★ Shiny palettes." },
+      headgear: { key: "headgear", list: DATA.cosmetics.headgear, hint: "Equip magical crests, crowns, goggles, or celestial halos." },
+      relics: { key: "relic", list: DATA.cosmetics.relics, hint: "Equip floating arcane artifacts and prisms beside your companion." },
+      backdrops: { key: "backdrop", list: DATA.cosmetics.backdrops, hint: "Switch your companion's elemental realm backdrop." }
     };
 
     var cfg = slotMap[activeCustomTab];
@@ -844,7 +905,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     TAB 5: BATTLE ARENA (SOLO BOSSES + CLASSMATE SPARRING)
+     TAB 5: BATTLE ARENA (ELEMENTAL GYM BOSSES + CLASSMATE SPARRING)
      ------------------------------------------------------------------------ */
   function buildMyBattleCode() {
     var info = computeStats(state);
@@ -863,23 +924,39 @@
   }
 
   function renderArenaLobby() {
+    var matchupBar = document.getElementById("type-matchup-bar");
+    if (matchupBar && DATA.elements) {
+      var keys = Object.keys(DATA.elements);
+      matchupBar.innerHTML =
+        '<strong style="font-family:var(--font-display);font-size:0.8rem;margin-right:0.25rem;">Type Chart (1.25x):</strong>' +
+        keys.map(function (k) {
+          var el = DATA.elements[k];
+          var beats = el.strongAgainst.map(function (t) { return getElement(t).label; }).join(" & ");
+          return '<span class="type-matchup-item">' + renderTypePill(k, true) + " &gt; " + beats + "</span>";
+        }).join("");
+    }
+
     var bossGrid = document.getElementById("boss-grid");
     bossGrid.innerHTML = "";
 
     DATA.bosses.forEach(function (boss) {
       var beaten = state.badges.indexOf(boss.badge) !== -1;
+      var bossElem = boss.element || getSpecies(boss.species).element;
       var card = document.createElement("div");
       card.className = "boss-card" + (beaten ? " is-beaten" : "");
       card.innerHTML =
         "<div>" +
-        '<div style="max-width:140px;margin:0 auto 0.5rem;">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.35rem;margin-bottom:0.45rem;">' +
+        '<span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--crimson);">LV. ' + boss.level + " · " + boss.badge + (beaten ? " ✓" : "") + "</span>" +
+        renderTypePill(bossElem, true) +
+        "</div>" +
+        '<div style="max-width:155px;margin:0 auto 0.5rem;">' +
         ART.renderPetSVG({
           species: boss.species,
           stage: boss.stage,
           cosmetics: { palette: boss.palette, headgear: boss.headgear, relic: boss.relic, backdrop: boss.backdrop }
         }) +
         "</div>" +
-        '<div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--crimson);">LV. ' + boss.level + " · " + boss.badge + (beaten ? " ✓" : "") + "</div>" +
         '<div style="font-family:var(--font-display);font-weight:700;font-size:1.02rem;">' + boss.name + "</div>" +
         '<div style="font-size:0.79rem;color:var(--ink-muted);">' + boss.title + "</div>" +
         '<div style="font-family:var(--font-mono);font-size:0.74rem;margin-top:0.35rem;">Reward: +' + boss.rewardXp + " XP · +" + boss.rewardCoins + " Coins</div>" +
@@ -889,7 +966,7 @@
       btn.type = "button";
       btn.className = "arcade-btn arcade-btn--primary arcade-btn--sm";
       btn.id = "fight-boss-" + boss.id;
-      btn.textContent = beaten ? "Rematch Boss" : "Challenge Boss";
+      btn.textContent = beaten ? "Rematch Gym Boss" : "Challenge Gym Boss";
       btn.addEventListener("click", function () {
         startBattle("boss", boss);
       });
@@ -912,11 +989,14 @@
 
   function startBattle(mode, opponent) {
     var pInfo = computeStats(state);
+    var playerSp = getSpecies(state.species);
+    var enemySp = getSpecies(opponent.species);
     var enemyObj;
     if (mode === "boss") {
       enemyObj = {
         name: opponent.name,
         species: opponent.species,
+        element: opponent.element || enemySp.element,
         level: opponent.level,
         stage: opponent.stage,
         maxHp: opponent.stats.hp,
@@ -939,6 +1019,7 @@
       enemyObj = {
         name: opponent.name,
         species: opponent.species,
+        element: enemySp.element,
         level: opponent.level,
         stage: opponent.stage,
         maxHp: opponent.stats.hp,
@@ -963,6 +1044,7 @@
       player: {
         name: state.name,
         species: state.species,
+        element: playerSp.element,
         level: pInfo.level,
         stage: pInfo.stage.stage,
         maxHp: pInfo.hp,
@@ -985,13 +1067,16 @@
         weakenTurns: 0,
         speedBuffTurns: 0
       }),
-      log: ["Battle started! " + state.name + " faces " + enemyObj.name + "!"]
+      log: [
+        "Wild Arena Battle! " + state.name + " (" + getElement(playerSp.element).label + ") faces " +
+        enemyObj.name + " (" + getElement(enemyObj.element).label + ")!"
+      ]
     };
 
     document.getElementById("arena-lobby").hidden = true;
     document.getElementById("battle-active").hidden = false;
     document.getElementById("battle-heading").textContent =
-      mode === "boss" ? "Boss Battle: " + enemyObj.name : "Classmate Sparring vs. " + enemyObj.name;
+      mode === "boss" ? "Gym Battle: " + enemyObj.name : "Classmate Sparring vs. " + enemyObj.name;
     renderBattleView();
   }
 
@@ -1013,12 +1098,24 @@
     var mult = skill ? skill.powerMult : 0.95;
     var variance = 0.92 + Math.random() * 0.16;
     var raw = baseStat * mult * variance;
+
+    var moveElem = skill ? skill.element : attacker.element;
+    var stab = Boolean(skill && moveElem && moveElem === attacker.element);
+    if (stab) raw *= 1.15;
+
+    var typeMatch = getTypeMatchup(moveElem, defender.element);
+    raw *= typeMatch.mult;
+
     if (defender.weakenTurns > 0) raw *= 1.22;
     if (isCritCharged) raw *= 1.5;
     if (defender.shieldPct > 0 && !(skill && skill.pierce)) {
       raw *= 1 - defender.shieldPct;
     }
-    return Math.max(6, Math.round(raw));
+    return {
+      dmg: Math.max(6, Math.round(raw)),
+      typeMatch: typeMatch,
+      stab: stab
+    };
   }
 
   function executeSingleAction(actor, target, moveId, actorIsPlayer) {
@@ -1043,18 +1140,24 @@
 
     if (moveId === "strike") {
       var crit = actorIsPlayer && battleState.critCharged;
-      var dmg = calcMoveDamage(actor, target, null, crit);
+      var strikeRes = calcMoveDamage(actor, target, null, crit);
+      var dmg = strikeRes.dmg;
       target.hp = Math.max(0, target.hp - dmg);
       animateFighter(actorCard, lungeClass);
       animateFighter(targetCard, "anim-shake");
+      var isSuper = strikeRes.typeMatch.mult > 1;
       if (window.VCS_FEEDBACK) {
-        window.VCS_FEEDBACK.reward(document.getElementById(targetCard), (crit ? "CRIT! -" : "-") + dmg + " HP", crit ? "crit" : "gold");
+        var tag = crit ? "CRIT! -" : isSuper ? "SUPER! -" : "-";
+        window.VCS_FEEDBACK.reward(document.getElementById(targetCard), tag + dmg + " HP", crit || isSuper ? "crit" : "gold");
       }
       battleState.log.unshift(
-        actor.name + " uses Strike" + (crit ? " [SCHOLAR CRIT!]" : "") + " for " + dmg + " damage!"
+        actor.name + " uses " + getElement(actor.element).label + " Strike" +
+        (crit ? " [SCHOLAR CRIT!]" : "") +
+        " for " + dmg + " damage!" +
+        (strikeRes.typeMatch.label ? " " + strikeRes.typeMatch.label : "")
       );
       if (actorIsPlayer) battleState.critCharged = false;
-      playTone(crit ? 620 : 280, 0.12, "square");
+      playTone(crit || isSuper ? 640 : 280, 0.12, "square");
       handleCounter(actor, target, dmg);
       return;
     }
@@ -1083,41 +1186,47 @@
 
     var useCrit = actorIsPlayer && battleState.critCharged;
     var totalDmg = 0;
+    var lastRes = { typeMatch: { mult: 1, label: "" }, stab: false };
     if (sk.type === "multi") {
       for (var h = 0; h < sk.hits; h++) {
-        totalDmg += calcMoveDamage(actor, target, sk, useCrit);
+        lastRes = calcMoveDamage(actor, target, sk, useCrit);
+        totalDmg += lastRes.dmg;
       }
     } else {
-      totalDmg = calcMoveDamage(actor, target, sk, useCrit);
+      lastRes = calcMoveDamage(actor, target, sk, useCrit);
+      totalDmg = lastRes.dmg;
     }
 
     target.hp = Math.max(0, target.hp - totalDmg);
     animateFighter(actorCard, lungeClass);
     animateFighter(targetCard, "anim-shake");
+    var superHit = lastRes.typeMatch.mult > 1;
     if (window.VCS_FEEDBACK) {
-      window.VCS_FEEDBACK.reward(document.getElementById(targetCard), (useCrit ? "CRIT! -" : "-") + totalDmg + " HP", useCrit ? "crit" : "gold");
+      var prefix = useCrit ? "CRIT! -" : superHit ? "SUPER! -" : "-";
+      window.VCS_FEEDBACK.reward(document.getElementById(targetCard), prefix + totalDmg + " HP", useCrit || superHit ? "crit" : "gold");
     }
 
     var extra = "";
+    if (lastRes.typeMatch.label) extra += " " + lastRes.typeMatch.label;
     if (sk.effect === "weaken") {
       target.weakenTurns = 2;
-      extra = " (Defense cracked!)";
+      extra += " (Defense cracked!)";
     }
     if (sk.buff === "speed") {
       actor.speedBuffTurns = 2;
-      extra = " (Speed boosted!)";
+      extra += " (Speed boosted!)";
     }
     if (sk.type === "drain") {
       var drained = Math.max(5, Math.round(totalDmg * sk.drainPct));
       actor.hp = Math.min(actor.maxHp, actor.hp + drained);
-      extra = " (Healed +" + drained + " HP!)";
+      extra += " (Healed +" + drained + " HP!)";
     }
 
     battleState.log.unshift(
       actor.name + " uses " + sk.name + (useCrit ? " [SCHOLAR CRIT!]" : "") + " for " + totalDmg + " damage!" + extra
     );
     if (actorIsPlayer) battleState.critCharged = false;
-    playTone(useCrit ? 680 : 320, 0.15, "square");
+    playTone(useCrit || superHit ? 680 : 320, 0.15, "square");
     handleCounter(actor, target, totalDmg);
   }
 
@@ -1187,7 +1296,7 @@
         var coinReward = e.rewardCoins;
         if (e.badge && state.badges.indexOf(e.badge) === -1) {
           state.badges.push(e.badge);
-          battleState.log.unshift("VICTORY! Earned badge [" + e.badge + "] + " + xpReward + " XP & " + coinReward + " Coins!");
+          battleState.log.unshift("VICTORY! Earned Gym Badge [" + e.badge + "] + " + xpReward + " XP & " + coinReward + " Coins!");
         } else {
           battleState.log.unshift("VICTORY! " + p.name + " earned +" + xpReward + " XP & +" + coinReward + " Coins!");
         }
@@ -1203,14 +1312,38 @@
     renderBattleView();
   }
 
+  function renderStatusChips(fighter, extraCritReady) {
+    var chips = [];
+    if (extraCritReady) chips.push('<span class="status-chip">CRIT 1.5x</span>');
+    if (fighter.shieldPct > 0) chips.push('<span class="status-chip status-chip--buff">SHIELD</span>');
+    if (fighter.speedBuffTurns > 0) chips.push('<span class="status-chip status-chip--buff">SPD ↑</span>');
+    if (fighter.weakenTurns > 0) chips.push('<span class="status-chip status-chip--warn">DEF ↓</span>');
+    return chips.join("");
+  }
+
+  function updateHpBarColor(barEl, pct) {
+    barEl.classList.remove("meter-fill--hp-mid", "meter-fill--hp-low");
+    if (pct <= 22) barEl.classList.add("meter-fill--hp-low");
+    else if (pct <= 52) barEl.classList.add("meter-fill--hp-mid");
+  }
+
   function renderBattleView() {
     var p = battleState.player;
     var e = battleState.enemy;
 
+    var pPct = Math.round((p.hp / p.maxHp) * 100);
+    var ePct = Math.round((e.hp / e.maxHp) * 100);
+
     document.getElementById("bf-player-name").textContent = p.name;
     document.getElementById("bf-player-lv").textContent = "Lv. " + p.level;
+    var pTypeEl = document.getElementById("bf-player-type");
+    if (pTypeEl) pTypeEl.innerHTML = renderTypePill(p.element, true);
+    var pStatusEl = document.getElementById("bf-player-status");
+    if (pStatusEl) pStatusEl.innerHTML = renderStatusChips(p, battleState.critCharged);
     document.getElementById("bf-player-hp-text").textContent = p.hp + " / " + p.maxHp;
-    document.getElementById("bf-player-hp-bar").style.width = Math.round((p.hp / p.maxHp) * 100) + "%";
+    var pBar = document.getElementById("bf-player-hp-bar");
+    pBar.style.width = pPct + "%";
+    updateHpBarColor(pBar, pPct);
     document.getElementById("bf-player-art").innerHTML = ART.renderPetSVG({
       species: p.species,
       stage: p.stage,
@@ -1220,8 +1353,14 @@
 
     document.getElementById("bf-enemy-name").textContent = e.name;
     document.getElementById("bf-enemy-lv").textContent = "Lv. " + e.level;
+    var eTypeEl = document.getElementById("bf-enemy-type");
+    if (eTypeEl) eTypeEl.innerHTML = renderTypePill(e.element, true);
+    var eStatusEl = document.getElementById("bf-enemy-status");
+    if (eStatusEl) eStatusEl.innerHTML = renderStatusChips(e, false);
     document.getElementById("bf-enemy-hp-text").textContent = e.hp + " / " + e.maxHp;
-    document.getElementById("bf-enemy-hp-bar").style.width = Math.round((e.hp / e.maxHp) * 100) + "%";
+    var eBar = document.getElementById("bf-enemy-hp-bar");
+    eBar.style.width = ePct + "%";
+    updateHpBarColor(eBar, ePct);
     document.getElementById("bf-enemy-art").innerHTML = ART.renderPetSVG({
       species: e.species,
       stage: e.stage,
@@ -1264,31 +1403,49 @@
       doneBtn.addEventListener("click", exitBattle);
       actionsEl.appendChild(doneBtn);
     } else {
+      var strikeMatch = getTypeMatchup(p.element, e.element);
       var strikeBtn = document.createElement("button");
       strikeBtn.type = "button";
-      strikeBtn.className = "arcade-btn arcade-btn--primary";
+      strikeBtn.className = "arcade-btn arcade-btn--primary move-btn";
       strikeBtn.id = "move-strike";
-      strikeBtn.textContent = "Strike (Power)";
+      strikeBtn.innerHTML =
+        '<div class="move-btn-top"><span>' + getElement(p.element).label + " Strike</span>" + renderTypePill(p.element, true) + "</div>" +
+        '<div class="move-btn-meta">Basic Attack' + (strikeMatch.mult > 1 ? " · ★ SUPER EFFECTIVE!" : "") + "</div>";
       strikeBtn.addEventListener("click", function () { playerTakeTurn("strike"); });
       actionsEl.appendChild(strikeBtn);
 
       var guardBtn = document.createElement("button");
       guardBtn.type = "button";
-      guardBtn.className = "arcade-btn";
+      guardBtn.className = "arcade-btn move-btn";
       guardBtn.id = "move-guard";
-      guardBtn.textContent = "Guard (+10% HP)";
+      guardBtn.innerHTML =
+        '<div class="move-btn-top"><span>Aegis Guard</span><span class="type-pill type-pill--sm" style="background:#efe8d8;color:#172329;">DEFENSE</span></div>' +
+        '<div class="move-btn-meta">Blocks 50% dmg &amp; +10% HP</div>';
       guardBtn.addEventListener("click", function () { playerTakeTurn("guard"); });
       actionsEl.appendChild(guardBtn);
 
       p.skills.forEach(function (sid) {
         var sk = getSkill(sid);
         var cd = p.cooldowns[sid] || 0;
+        var match = sk.type === "heal" || sk.type === "shield" ? { mult: 1, label: "" } : getTypeMatchup(sk.element, e.element);
+        var stab = sk.element === p.element && sk.type !== "heal" && sk.type !== "shield";
+        var hintParts = [];
+        if (cd > 0) hintParts.push("Cooldown: " + cd + " turns");
+        else {
+          if (match.mult > 1) hintParts.push("★ SUPER EFFECTIVE!");
+          else if (match.mult < 1) hintParts.push("Resisted (0.88x)");
+          if (stab) hintParts.push("STAB +15%");
+          if (!hintParts.length) hintParts.push(sk.type === "heal" ? "Heal +28% HP" : sk.type === "shield" ? "Shield + Counter" : sk.area);
+        }
+
         var sBtn = document.createElement("button");
         sBtn.type = "button";
-        sBtn.className = "arcade-btn arcade-btn--cobalt";
+        sBtn.className = "arcade-btn arcade-btn--cobalt move-btn";
         sBtn.disabled = cd > 0;
-        sBtn.textContent = cd > 0 ? sk.name + " (CD: " + cd + ")" : sk.name;
         sBtn.title = sk.desc;
+        sBtn.innerHTML =
+          '<div class="move-btn-top"><span>' + sk.name + "</span>" + renderTypePill(sk.element, true) + "</div>" +
+          '<div class="move-btn-meta">' + hintParts.join(" · ") + "</div>";
         sBtn.addEventListener("click", function () { playerTakeTurn(sid); });
         actionsEl.appendChild(sBtn);
       });
