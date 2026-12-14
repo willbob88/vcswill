@@ -7,14 +7,14 @@
   <!-- =======================================================================
        EDIT: SITE TITLE & DESCRIPTION
        ======================================================================= -->
-  <title>Reading, Writing &amp; Thinking Help — Grades 6–12</title>
-  <meta name="description" content="A minimalist study and resource hub with Reading, Writing, and Thinking help for Grades 6, 7, 8, 9, 10, 11, and 12.">
+  <title>Historical Reading, Writing &amp; Thinking — Grades 6–12</title>
+  <meta name="description" content="A minimalist Grades 6–12 resource hub for Reading, Writing, and Thinking built around Causation, Comparison, CCOT, Claim Testing, and Prompt Stems.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4e43'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='15' font-weight='600'%3E6-12%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4e43'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='14' font-weight='600'%3E6-12%3C/text%3E%3C/svg%3E">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -28,8 +28,8 @@
     <div class="container header-inner">
       <a class="brand" href="#top" id="brand-link">Mr. Will's Study Guide</a>
       <nav class="header-nav" aria-label="Main navigation">
+        <a href="#reference">Key Words</a>
         <a href="#grades">Grades 6&ndash;12</a>
-        <a href="#about">How to Use</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -41,55 +41,149 @@
          ===================================================================== -->
     <section class="intro">
       <div class="container">
-        <span class="intro-label">Grades 6 &ndash; 12 Resource Hub</span>
-        <h1>Reading, writing, and thinking help.</h1>
+        <span class="intro-label">Grades 6 &ndash; 12 Historical Thinking Hub</span>
+        <h1>Reading, writing, and thinking built on core historical skills.</h1>
         <p class="intro-subtitle">
-          Choose your grade level or skill below to find clear guides,
-          checklists, and practice tools for every step of the process.
+          Every guide from Grade 6 to Grade 12 practices the same core areas:
+          <strong>Causation</strong>, <strong>Comparison</strong>, <strong>CCOT</strong>,
+          <strong>Claim Testing</strong>, and decoding <strong>Prompt Stems</strong>.
         </p>
       </div>
     </section>
 
     <!-- =====================================================================
-         GRADE & SKILL FILTER BAR (Works automatically — no need to edit)
+         CORE FRAMEWORK REFERENCE TABLES
+         (Click any skill name to filter the Grades 6-12 directory below.)
          ===================================================================== -->
-    <div class="controls-bar" role="region" aria-label="Filter by grade and skill">
-      <div class="container controls-inner">
-        <div class="control-group" role="group" aria-label="Filter by grade">
-          <span class="control-label">Grade</span>
-          <button type="button" class="filter-btn is-active" data-grade-filter="all" id="grade-filter-all">All</button>
-          <button type="button" class="filter-btn" data-grade-filter="6" id="grade-filter-6">6</button>
-          <button type="button" class="filter-btn" data-grade-filter="7" id="grade-filter-7">7</button>
-          <button type="button" class="filter-btn" data-grade-filter="8" id="grade-filter-8">8</button>
-          <button type="button" class="filter-btn" data-grade-filter="9" id="grade-filter-9">9</button>
-          <button type="button" class="filter-btn" data-grade-filter="10" id="grade-filter-10">10</button>
-          <button type="button" class="filter-btn" data-grade-filter="11" id="grade-filter-11">11</button>
-          <button type="button" class="filter-btn" data-grade-filter="12" id="grade-filter-12">12</button>
+    <section class="reference-section" id="reference" aria-label="Historical Thinking Skills and Prompt Stems reference">
+      <div class="container">
+        <details class="reference-box" open>
+          <summary class="reference-summary" id="reference-toggle">
+            <span class="reference-summary-title">
+              <strong>Core Skill &amp; Prompt Stem Reference</strong>
+              <span>Key words to spot in readings, prompts, and essays</span>
+            </span>
+            <span class="reference-toggle-hint">Show / Hide</span>
+          </summary>
+
+          <div class="reference-grid">
+            <div class="reference-panel">
+              <table class="reference-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Historical Thinking Skill</th>
+                    <th scope="col">Key Words / Phrases</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><button type="button" class="ref-jump-btn" data-jump-area="causation">Causation</button></td>
+                    <td>Cause, effect, led to, lead to, emergence, resulted, bring about, give rise to, be the cause of, result in, produce, generate, spawn, precipitate, prompt, induce, promote, foster, provoke, trigger</td>
+                  </tr>
+                  <tr>
+                    <td><button type="button" class="ref-jump-btn" data-jump-area="comparison">Comparison</button></td>
+                    <td>Similarities, differences, compare, contrast, set side-by-side, juxtapose, differentiate, liken, equate</td>
+                  </tr>
+                  <tr>
+                    <td><button type="button" class="ref-jump-btn" data-jump-area="ccot">CCOT</button></td>
+                    <td>Continuities, changes, continuation, persistence, consistent, over time, two points in time</td>
+                  </tr>
+                  <tr>
+                    <td><button type="button" class="ref-jump-btn" data-jump-area="claim-testing">Claim Testing</button></td>
+                    <td>Defend, choose a side, using evidence</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="reference-panel">
+              <table class="reference-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Prompt Stem Examples</th>
+                    <th scope="col">What It's Asking</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><button type="button" class="ref-jump-btn" data-jump-area="prompt-stems">To what extent</button></td>
+                    <td>Weigh, evaluate, assess</td>
+                  </tr>
+                  <tr>
+                    <td><button type="button" class="ref-jump-btn" data-jump-area="prompt-stems">Evaluate, assess</button></td>
+                    <td>How much (this response needs a value in its response, such as &ldquo;a little,&rdquo; or &ldquo;a lot&rdquo;)</td>
+                  </tr>
+                  <tr>
+                    <td><button type="button" class="ref-jump-btn" data-jump-area="prompt-stems">Analyze, develop</button></td>
+                    <td>Describe and explain</td>
+                  </tr>
+                  <tr>
+                    <td><button type="button" class="ref-jump-btn" data-jump-area="prompt-stems">Argue, argument</button></td>
+                    <td>Make a claim</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         GRADE, SKILL & FOCUS AREA FILTER BAR (Works automatically)
+         ===================================================================== -->
+    <div class="controls-bar" role="region" aria-label="Filter by grade, skill, and focus area">
+      <div class="container controls-stack">
+        <div class="controls-row">
+          <div class="control-group" role="group" aria-label="Filter by grade">
+            <span class="control-label">Grade</span>
+            <button type="button" class="filter-btn is-active" data-grade-filter="all" id="grade-filter-all">All</button>
+            <button type="button" class="filter-btn" data-grade-filter="6" id="grade-filter-6">6</button>
+            <button type="button" class="filter-btn" data-grade-filter="7" id="grade-filter-7">7</button>
+            <button type="button" class="filter-btn" data-grade-filter="8" id="grade-filter-8">8</button>
+            <button type="button" class="filter-btn" data-grade-filter="9" id="grade-filter-9">9</button>
+            <button type="button" class="filter-btn" data-grade-filter="10" id="grade-filter-10">10</button>
+            <button type="button" class="filter-btn" data-grade-filter="11" id="grade-filter-11">11</button>
+            <button type="button" class="filter-btn" data-grade-filter="12" id="grade-filter-12">12</button>
+          </div>
+
+          <div class="control-group" role="group" aria-label="Filter by skill">
+            <span class="control-label">Skill</span>
+            <button type="button" class="filter-btn is-active" data-skill-filter="all" id="skill-filter-all">All</button>
+            <button type="button" class="filter-btn" data-skill-filter="reading" id="skill-filter-reading">Reading</button>
+            <button type="button" class="filter-btn" data-skill-filter="writing" id="skill-filter-writing">Writing</button>
+            <button type="button" class="filter-btn" data-skill-filter="thinking" id="skill-filter-thinking">Thinking</button>
+          </div>
         </div>
 
-        <div class="control-group" role="group" aria-label="Filter by skill">
-          <span class="control-label">Skill</span>
-          <button type="button" class="filter-btn is-active" data-skill-filter="all" id="skill-filter-all">All</button>
-          <button type="button" class="filter-btn" data-skill-filter="reading" id="skill-filter-reading">Reading</button>
-          <button type="button" class="filter-btn" data-skill-filter="writing" id="skill-filter-writing">Writing</button>
-          <button type="button" class="filter-btn" data-skill-filter="thinking" id="skill-filter-thinking">Thinking</button>
+        <div class="controls-row">
+          <div class="control-group" role="group" aria-label="Filter by historical thinking area">
+            <span class="control-label">Focus Area</span>
+            <button type="button" class="filter-btn is-active" data-area-filter="all" id="area-filter-all">All</button>
+            <button type="button" class="filter-btn" data-area-filter="causation" id="area-filter-causation">Causation</button>
+            <button type="button" class="filter-btn" data-area-filter="comparison" id="area-filter-comparison">Comparison</button>
+            <button type="button" class="filter-btn" data-area-filter="ccot" id="area-filter-ccot">CCOT</button>
+            <button type="button" class="filter-btn" data-area-filter="claim-testing" id="area-filter-claim-testing">Claim Testing</button>
+            <button type="button" class="filter-btn" data-area-filter="prompt-stems" id="area-filter-prompt-stems">Prompt Stems</button>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="container filter-status-wrap">
-      <span id="filter-status" aria-live="polite">Showing all grades (6&ndash;12) &middot; Reading, Writing &amp; Thinking</span>
+      <span id="filter-status" aria-live="polite">Showing all grades (6&ndash;12) &middot; Reading, Writing &amp; Thinking &middot; All focus areas</span>
       <button type="button" class="reset-link" id="reset-filters" hidden>Reset filters</button>
     </div>
 
     <!-- =====================================================================
-         HOW TO EDIT ANY RESOURCE ITEM BELOW:
-         1. Change the title inside <span class="resource-title">...</span>
-         2. Change the short note inside <span class="resource-desc">...</span>
-         3. To link to your own Google Doc, PDF, Slides, or website:
+         HOW TO EDIT ANY GUIDE ITEM BELOW:
+         1. Keep data-area as one of: causation, comparison, ccot, claim-testing, prompt-stems
+         2. Change the title inside <span class="resource-title">...</span>
+         3. Change the short line inside <span class="resource-desc">...</span>
+         4. To link to your own Google Doc, PDF, Slides, or website:
             replace href="#" with href="https://your-link-here.com"
             (If left as href="#", clicking shows the quick guide in data-guide.)
-         4. To add a new item, copy one <li>...</li> block and paste it below.
+         5. To add a new item, copy one <li data-area="...">...</li> block.
          ===================================================================== -->
     <div class="container grades-directory" id="grades">
 
@@ -99,36 +193,49 @@
       <section class="grade-section" id="grade-6" data-grade="6">
         <div class="grade-header">
           <h2>Grade 6</h2>
-          <p class="grade-focus">Building strong foundations in comprehension, clear paragraphs, and curiosity.</p>
+          <p class="grade-focus">Learning to spot signal words, describe causes and comparisons, and choose a side with evidence.</p>
         </div>
 
         <div class="skill-grid">
           <div class="skill-column" data-skill="reading">
             <h3 class="skill-heading">Reading</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Use the Somebody-Wanted-But-So-Then framework to summarize any story in two or three clear sentences without retelling every small detail.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="While reading, highlight signal words like 'led to', 'resulted in', 'caused', and 'brought about'. Draw an arrow from what happened first (the cause) to what happened next (the effect).">
                   <span>
-                    <span class="resource-title">Summarizing Stories &amp; Chapters</span>
-                    <span class="resource-desc">How to find the main idea and key turning points.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Spotting Cause &amp; Effect Words</span>
+                    <span class="resource-desc">Finding 'led to' and 'resulted in' clues inside a passage.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="When you meet an unfamiliar word, read the sentence before and after it. Look for synonyms, examples, or contrast clues like 'however' and 'unlike'.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Read two short descriptions side-by-side. Mark one thing they share (similarity) and one clear way they differ before answering any questions.">
                   <span>
-                    <span class="resource-title">Using Context Clues</span>
-                    <span class="resource-desc">Simple ways to unlock unfamiliar vocabulary while reading.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Reading Two Places Side-by-Side</span>
+                    <span class="resource-desc">Tracking similarities and differences across two texts.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Track what a character says, thinks, does, and how others react to them. Ask: how is this character changing from the start of the story?">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Look for time clues ('earlier', 'later', 'still', 'over time'). Ask two questions as you read: What changed between these two points in time, and what stayed consistent?">
                   <span>
-                    <span class="resource-title">Tracking Character Changes</span>
-                    <span class="resource-desc">Noticing traits, actions, and motivations across a text.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Tracking Before &amp; After</span>
+                    <span class="resource-desc">Noticing what changed and what stayed the same over time.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Underline the author's main claim first, then circle the specific facts or quotes the text uses to defend that claim.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Finding the Claim &amp; Evidence</span>
+                    <span class="resource-desc">Separating what a text argues from the proof behind it.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -139,29 +246,42 @@
           <div class="skill-column" data-skill="writing">
             <h3 class="skill-heading">Writing</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="A strong paragraph has one clear topic sentence, two or three supporting details, an explanation of why they matter, and a wrap-up sentence.">
+              <li data-area="prompt-stems">
+                <a class="resource-link" href="#" data-guide="Check the first verb in your prompt. If it says 'Analyze' or 'Develop', describe and explain clearly. If it says 'Argue', start by making a clear claim.">
                   <span>
-                    <span class="resource-title">Building a Clear Paragraph</span>
-                    <span class="resource-desc">Topic sentences, supporting details, and closing lines.</span>
+                    <span class="resource-area">Prompt Stems</span>
+                    <span class="resource-title">Decoding 'Analyze' vs. 'Argue'</span>
+                    <span class="resource-desc">Knowing when to describe and explain vs. make a claim.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Show instead of only telling by adding one specific sensory detail—what a scene looked, sounded, or felt like in the moment.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Write a cause-and-effect paragraph using a clear link word ('led to', 'resulted in', 'produced'). Name the cause, state the effect, and explain the connection in one extra sentence.">
                   <span>
-                    <span class="resource-title">Personal Narrative Basics</span>
-                    <span class="resource-desc">Zooming in on one moment with vivid, specific details.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Writing a Cause-and-Effect Paragraph</span>
+                    <span class="resource-desc">Connecting an event to its result with clear signal verbs.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Read your draft out loud slowly. Wherever you naturally pause or stumble, check punctuation, missing words, or run-on sentences.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Instead of writing one separate block about A and another about B, pair them in the same sentence: 'Both A and B..., whereas A... while B...'.">
                   <span>
-                    <span class="resource-title">Simple Editing Checklist</span>
-                    <span class="resource-desc">Quick checks for capitals, punctuation, and clear sentences.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Simple Compare &amp; Contrast Sentences</span>
+                    <span class="resource-desc">Setting two topics side-by-side in the same paragraph.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Choose a clear side in sentence one, add one direct piece of evidence from class readings, and finish by explaining how that evidence defends your side.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Choosing a Side with Evidence</span>
+                    <span class="resource-desc">Defending a claim in a structured 4-sentence response.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -172,29 +292,42 @@
           <div class="skill-column" data-skill="thinking">
             <h3 class="skill-heading">Thinking</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Ask: Can this statement be checked and proved true or false (fact), or is it a belief or judgment people might reasonably disagree on (opinion)?">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Just because Event B happened after Event A does not automatically mean A caused B. Ask: how did Event A actually trigger or bring about Event B?">
                   <span>
-                    <span class="resource-title">Fact vs. Opinion</span>
-                    <span class="resource-desc">Spotting verifiable facts versus personal judgments.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Did It Really Cause That?</span>
+                    <span class="resource-desc">Checking real connections instead of simple sequence.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Move beyond 'What happened?' questions. Practice starting questions with 'Why might...', 'How would this change if...', and 'What caused...'.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Pick one category first—such as geography, daily life, or leadership—then compare both groups on that exact same category.">
                   <span>
-                    <span class="resource-title">Asking Deeper Questions</span>
-                    <span class="resource-desc">Moving from quick recall to curious 'why' and 'how' questions.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Choosing Fair Categories to Compare</span>
+                    <span class="resource-desc">Comparing apples to apples when setting topics side-by-side.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Before starting a big assignment, break it into three small steps and estimate how long each step will take.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="When looking at two points in time, people notice big changes first. Slow down and ask: what persisted or stayed consistent underneath the change?">
                   <span>
-                    <span class="resource-title">Breaking Down Big Tasks</span>
-                    <span class="resource-desc">Turning overwhelming assignments into manageable steps.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Noticing What Stayed Consistent</span>
+                    <span class="resource-desc">Finding continuities alongside obvious changes.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="prompt-stems">
+                <a class="resource-link" href="#" data-guide="When a question asks 'Evaluate' or 'Assess', it is asking 'How much?'. Practice answering with a clear value word—such as 'a little', 'somewhat', or 'a lot'—before giving your reason.">
+                  <span>
+                    <span class="resource-area">Prompt Stems</span>
+                    <span class="resource-title">Giving a Value ('A Little' vs. 'A Lot')</span>
+                    <span class="resource-desc">Practicing how to weigh 'how much' when asked to evaluate.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -210,36 +343,49 @@
       <section class="grade-section" id="grade-7" data-grade="7">
         <div class="grade-header">
           <h2>Grade 7</h2>
-          <p class="grade-focus">Supporting ideas with text evidence, smooth essay flow, and multiple perspectives.</p>
+          <p class="grade-focus">Connecting multiple causes, building side-by-side comparisons, and testing claims with two pieces of evidence.</p>
         </div>
 
         <div class="skill-grid">
           <div class="skill-column" data-skill="reading">
             <h3 class="skill-heading">Reading</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="A topic is one word (like 'friendship'). A theme is a full sentence about what the story suggests about life or human nature.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Look for chains where one event triggers a second event, which produces a third. List the chain in order using verbs like 'prompted', 'gave rise to', and 'resulted in'.">
                   <span>
-                    <span class="resource-title">Finding Theme vs. Topic</span>
-                    <span class="resource-desc">Turning one-word topics into thoughtful theme statements.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Mapping Cause-and-Effect Chains</span>
+                    <span class="resource-desc">Tracing how one event prompts a sequence of effects.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Notice who is telling the story and what they can—or cannot—see. Ask how the scene would feel different from another character's eyes.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="When reading two accounts of the same event, set them side-by-side and note where they agree (liken) and where their perspectives differentiate.">
                   <span>
-                    <span class="resource-title">Point of View &amp; Perspective</span>
-                    <span class="resource-desc">How a narrator shapes what readers notice and trust.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Contrasting Two Perspectives</span>
+                    <span class="resource-desc">Juxtaposing two accounts to spot agreements and tensions.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Pick the shortest quote that directly proves your point—not a whole paragraph. Always explain in your own words what the quote shows.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Use a two-column chart labeled 'Point in Time A' and 'Point in Time B' while reading a chapter to capture both continuities and changes accurately.">
                   <span>
-                    <span class="resource-title">Selecting Strong Text Evidence</span>
-                    <span class="resource-desc">Choosing concise quotes that directly back up your answer.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Reading Across Two Points in Time</span>
+                    <span class="resource-desc">Tracking persistence and change across a unit timeline.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Check whether a source's evidence actually supports its claim—or if it only shares an opinion without proof.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Checking If Evidence Fits the Claim</span>
+                    <span class="resource-desc">Verifying whether quotes and facts actually prove the point.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -250,29 +396,42 @@
           <div class="skill-column" data-skill="writing">
             <h3 class="skill-heading">Writing</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Introduce every quote with brief context (who is speaking or what is happening), blend it into your sentence, and follow with two sentences of explanation.">
+              <li data-area="prompt-stems">
+                <a class="resource-link" href="#" data-guide="Before writing, underline the prompt stem and translate it in your margin: 'To what extent' = weigh/evaluate; 'Evaluate/assess' = say how much; 'Analyze/develop' = describe & explain; 'Argue' = make a claim.">
                   <span>
-                    <span class="resource-title">Integrating Quotes Smoothly</span>
-                    <span class="resource-desc">Introducing, embedding, and explaining text evidence.</span>
+                    <span class="resource-area">Prompt Stems</span>
+                    <span class="resource-title">Translating Prompts Before Outlining</span>
+                    <span class="resource-desc">Turning prompt verbs into a clear writing checklist.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Use transitions that show how ideas connect—not just 'First, Second, Third'. Try 'In contrast', 'As a result', or 'Building on this'.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Open each body paragraph with a direct comparative claim ('While both X and Y..., X differed by...'), then give matched evidence for both sides.">
                   <span>
-                    <span class="resource-title">Transitions That Connect Ideas</span>
-                    <span class="resource-desc">Linking paragraphs and sentences so essays flow naturally.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Writing Side-by-Side Comparisons</span>
+                    <span class="resource-desc">Avoiding two separate summaries by linking A and B directly.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Informational essays teach a reader clearly: start with a clear focus statement, group related facts logically, and end by explaining why the topic matters.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Strong CCOT writing includes both sides of the story: explain at least one clear change over time and at least one continuation that persisted.">
                   <span>
-                    <span class="resource-title">Informational Essay Structure</span>
-                    <span class="resource-desc">Organizing facts, explanations, and clear conclusions.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Balancing Continuity &amp; Change</span>
+                    <span class="resource-desc">Writing paragraphs that explain both persistence and shifts.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Choose a side, defend it with two distinct pieces of evidence, and add a sentence explaining why each piece of evidence strengthens your argument.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Defending a Claim with Evidence</span>
+                    <span class="resource-desc">Building an evidence-backed argument paragraph.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -283,29 +442,42 @@
           <div class="skill-column" data-skill="thinking">
             <h3 class="skill-heading">Thinking</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="When two people disagree, write down the strongest reason each side has before deciding where you stand.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Most major events have more than one cause. Practice sorting causes into background conditions (what fostered it) vs. the spark (what triggered it).">
                   <span>
-                    <span class="resource-title">Comparing Multiple Perspectives</span>
-                    <span class="resource-desc">Understanding different viewpoints fairly before judging.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Multiple Causes: Spark vs. Background</span>
+                    <span class="resource-desc">Separating immediate triggers from deeper roots.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="An inference combines what the text literally says plus your background knowledge. Always ask: 'What clues led me to think that?'">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="After listing similarities and differences, circle the single most important difference and ask: why did this difference matter to the people living then?">
                   <span>
-                    <span class="resource-title">Making Grounded Inferences</span>
-                    <span class="resource-desc">Reading between the lines without guessing wildly.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Deciding Which Differences Matter</span>
+                    <span class="resource-desc">Moving from surface lists to meaningful comparisons.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Just because Event B happened after Event A does not prove Event A caused Event B. Look for direct connections and other possible causes.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Ask whether a change happened suddenly (a turning point) or slowly over decades, and notice who experienced the change most.">
                   <span>
-                    <span class="resource-title">Cause vs. Coincidence</span>
-                    <span class="resource-desc">Checking whether one event truly caused another.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Sudden Shifts vs. Gradual Change</span>
+                    <span class="resource-desc">Measuring pace and persistence between two points in time.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Test a claim by looking for evidence on both sides first. Choose the side supported by stronger, more specific facts—not just your first guess.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Weighing Evidence Before Choosing</span>
+                    <span class="resource-desc">Testing claims fairly before taking a stand.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -321,36 +493,49 @@
       <section class="grade-section" id="grade-8" data-grade="8">
         <div class="grade-header">
           <h2>Grade 8</h2>
-          <p class="grade-focus">Analyzing author's craft, crafting fair arguments, and evaluating sources.</p>
+          <p class="grade-focus">Explaining why causes and changes happened, defending claims against counter-evidence, and answering 'to what extent'.</p>
         </div>
 
         <div class="skill-grid">
           <div class="skill-column" data-skill="reading">
             <h3 class="skill-heading">Reading</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Circle three words in a passage that carry strong emotional weight. Ask: why did the author choose this exact word instead of a more neutral one?">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Watch for more academic causation verbs in readings: 'emergence', 'bring about', 'give rise to', 'foster', and 'provoke'. Note both intended and unintended effects.">
                   <span>
-                    <span class="resource-title">Word Choice, Tone &amp; Mood</span>
-                    <span class="resource-desc">How specific language shapes emotion and meaning.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Reading Academic Causation Verbs</span>
+                    <span class="resource-desc">Recognizing verbs like 'foster', 'provoke', and 'give rise to'.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="When reading an article, underline the author's main claim first, then check whether the evidence comes from data, experts, or personal stories.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Juxtapose two primary documents from the same era. Ask how each author's role or goals explain why their descriptions contrast.">
                   <span>
-                    <span class="resource-title">Reading Nonfiction Critically</span>
-                    <span class="resource-desc">Identifying claims, evidence types, and author's purpose.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Juxtaposing Primary Sources</span>
+                    <span class="resource-desc">Reading competing documents side-by-side for contrast.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Use three quick margin marks while reading: a star for key ideas, a question mark for confusing lines, and a brief note when something connects to earlier chapters.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Read speeches, laws, or maps from two different decades to track what transformed and which structures remained consistent over time.">
                   <span>
-                    <span class="resource-title">Active Annotation Guide</span>
-                    <span class="resource-desc">Simple margin habits that make discussion and essays easier.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Spotting Continuity in Documents</span>
+                    <span class="resource-desc">Finding evidence of persistence and change in primary texts.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="When reading an argument, ask two questions: What claim is the writer defending, and what counter-evidence might they be leaving out?">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Evaluating Claims in Nonfiction</span>
+                    <span class="resource-desc">Checking evidence quality and noticing missing facts.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -361,29 +546,42 @@
           <div class="skill-column" data-skill="writing">
             <h3 class="skill-heading">Writing</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="State a clear, arguable claim, support it with credible evidence, address a fair counterclaim, and explain why your reasoning still holds up.">
+              <li data-area="prompt-stems">
+                <a class="resource-link" href="#" data-guide="When a prompt asks 'To what extent' or 'Evaluate/assess', your thesis MUST include a clear value—such as 'to a great extent', 'moderately', or 'only a little'—then defend that rating with evidence.">
                   <span>
-                    <span class="resource-title">Argument Writing &amp; Counterclaims</span>
-                    <span class="resource-desc">Making a clear case and responding fairly to other views.</span>
+                    <span class="resource-area">Prompt Stems</span>
+                    <span class="resource-title">Answering 'To What Extent' Prompts</span>
+                    <span class="resource-desc">Including a clear value judgment ('a little' vs. 'a lot') in your thesis.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Trim filler words like 'very', 'really', and 'in my opinion'. Replace weak verbs with exact ones to make sentences sharper and more confident.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Upgrade repetitive 'caused' sentences by choosing precise verbs: 'triggered' for sudden sparks, 'fostered' for supportive conditions, and 'resulted in' for outcomes.">
                   <span>
-                    <span class="resource-title">Revising for Clarity &amp; Conciseness</span>
-                    <span class="resource-desc">Cutting clutter and tightening sentences during revision.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Using Precise Causation Language</span>
+                    <span class="resource-desc">Explaining how causes led to specific historical outcomes.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Good conclusions do not just repeat the introduction word-for-word. Briefly synthesize your main points and leave the reader with a clear takeaway.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Don't just state that something changed or stayed the same—develop your response by describing the baseline, describing the later point in time, and explaining why.">
                   <span>
-                    <span class="resource-title">Strong Introductions &amp; Conclusions</span>
-                    <span class="resource-desc">Opening with purpose and ending with a lasting point.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Developing a CCOT Explanation</span>
+                    <span class="resource-desc">Describing two points in time and explaining why change occurred.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Choose a clear side, defend it with specific evidence, acknowledge one opposing point fairly, and explain why your evidence outweighs it.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Argument &amp; Counterclaim Paragraphs</span>
+                    <span class="resource-desc">Making a claim and addressing opposing evidence fairly.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -394,29 +592,42 @@
           <div class="skill-column" data-skill="thinking">
             <h3 class="skill-heading">Thinking</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Before trusting a website, check four things: Who wrote it? What is their purpose? What evidence do they cite? Do other reliable sources confirm it?">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Rank three causes of an event from most influential to least influential. Be ready to explain why #1 mattered more than #2 and #3.">
                   <span>
-                    <span class="resource-title">Evaluating Online Sources</span>
-                    <span class="resource-desc">Checking authorship, evidence, and reliability quickly.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Ranking Primary vs. Secondary Causes</span>
+                    <span class="resource-desc">Weighing which cause did the heaviest lifting.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Watch out for hasty generalizations (judging a whole group from one example) and personal attacks that dodge the actual argument.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Go beyond 'both had X'. Ask why two groups developed a similar practice—or what conditions differentiated them.">
                   <span>
-                    <span class="resource-title">Spotting Weak Reasoning</span>
-                    <span class="resource-desc">Recognizing common shortcuts and shaky arguments.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Explaining Why Similarities Exist</span>
+                    <span class="resource-desc">Asking what caused two cases to align or diverge.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="In class discussions, respond to the idea rather than the person. Try: 'I hear your point about X; one question I still have is Y.'">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Ask: Why did a tradition or institution persist even during a period of major upheaval? Understanding persistence deepens every CCOT answer.">
                   <span>
-                    <span class="resource-title">Thoughtful Discussion Habits</span>
-                    <span class="resource-desc">Listening closely and building on classmates' ideas.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Why Continuities Persist</span>
+                    <span class="resource-desc">Thinking about what kept habits and systems consistent.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Before accepting a claim, test it against at least two different sources. Does the evidence confirm, complicate, or contradict the claim?">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Cross-Checking Claims Across Sources</span>
+                    <span class="resource-desc">Testing claims by checking whether multiple sources agree.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -432,36 +643,49 @@
       <section class="grade-section" id="grade-9" data-grade="9">
         <div class="grade-header">
           <h2>Grade 9</h2>
-          <p class="grade-focus">Transitioning to high school close reading, analytical theses, and inquiry.</p>
+          <p class="grade-focus">Building high-school analytical theses across causation, comparison, CCOT, and evidence-based claim testing.</p>
         </div>
 
         <div class="skill-grid">
           <div class="skill-column" data-skill="reading">
             <h3 class="skill-heading">Reading</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Read a short passage three times: first for literal meaning, second for patterns (repetition, imagery, contrast), and third to ask what those choices reveal.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="In complex secondary readings, trace how historians distinguish long-term conditions ('fostered', 'promoted') from immediate crises ('precipitated', 'triggered').">
                   <span>
-                    <span class="resource-title">Close Reading Literature</span>
-                    <span class="resource-desc">Moving from plot summary to analyzing patterns and craft.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Long-Term Roots vs. Triggers in Text</span>
+                    <span class="resource-desc">Identifying layered causes inside dense historical prose.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Look at how an author appeals to trust (ethos), emotion (pathos), and logic (logos)—and ask who the intended audience is.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Annotate two texts using shared categories (political, economic, social) so you can differentiate and equate specific details accurately.">
                   <span>
-                    <span class="resource-title">Intro to Rhetorical Choices</span>
-                    <span class="resource-desc">Understanding audience, purpose, and persuasive appeals.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Comparative Annotation by Theme</span>
+                    <span class="resource-desc">Organizing similarities and differences across complex readings.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="With older or dense texts, break long sentences at commas and semicolons, identify the main subject and verb first, then add back the details.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="When reading across an era, mark clear turning points where old patterns break—and note what quietly continues unchanged.">
                   <span>
-                    <span class="resource-title">Navigating Complex Texts</span>
-                    <span class="resource-desc">Strategies for dense prose, speeches, and classic literature.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Identifying Turning Points in Readings</span>
+                    <span class="resource-desc">Separating genuine breaks from surface-level shifts.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Identify the central thesis of a secondary source and track every piece of primary evidence the author uses to defend it.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Auditing an Author's Evidence</span>
+                    <span class="resource-desc">Checking how well a writer's proof supports their argument.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -472,29 +696,42 @@
           <div class="skill-column" data-skill="writing">
             <h3 class="skill-heading">Writing</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Test your thesis: Could a reasonable reader argue a different interpretation? Does it explain 'how' or 'why' rather than just stating a fact?">
+              <li data-area="prompt-stems">
+                <a class="resource-link" href="#" data-guide="Match your thesis directly to the prompt stem: 'Analyze/develop' requires describing and explaining key factors; 'Evaluate/assess' and 'To what extent' require weighing how much with an explicit value judgment.">
                   <span>
-                    <span class="resource-title">Writing an Analytical Thesis</span>
-                    <span class="resource-desc">Crafting specific, defensible claims that drive an essay.</span>
+                    <span class="resource-area">Prompt Stems</span>
+                    <span class="resource-title">Thesis Templates by Prompt Stem</span>
+                    <span class="resource-desc">Aligning your thesis to Analyze, Argue, Evaluate, or To What Extent.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Keep plot summary brief—just enough context for the reader to follow. Spend at least two-thirds of each body paragraph analyzing how the evidence proves your claim.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Move beyond listing causes: explain the mechanism—how Cause A actually brought about or induced Effect B using concrete historical evidence.">
                   <span>
-                    <span class="resource-title">Analysis Over Summary</span>
-                    <span class="resource-desc">Explaining meaning and significance instead of retelling plot.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Writing Analytical Causation Essays</span>
+                    <span class="resource-desc">Explaining how and why causes produced specific effects.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Vary sentence length deliberately. Pair a detailed complex sentence with a shorter, direct sentence to highlight your key point.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Organize comparison essays by analytical category (one paragraph per theme) rather than writing half the essay on Subject A and half on Subject B.">
                   <span>
-                    <span class="resource-title">Sentence Variety &amp; Rhythm</span>
-                    <span class="resource-desc">Making analytical writing clearer and more engaging to read.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Point-by-Point Comparative Essays</span>
+                    <span class="resource-desc">Structuring paragraphs to juxtapose two cases directly.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Establish the starting point in time, trace the major changes with specific evidence, and dedicate clear analysis to continuities that persisted through the period.">
+                  <span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Structuring a Full CCOT Response</span>
+                    <span class="resource-desc">Anchoring two points in time with evidence of continuity and change.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -505,29 +742,42 @@
           <div class="skill-column" data-skill="thinking">
             <h3 class="skill-heading">Thinking</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Great inquiry questions are open-ended, grounded in evidence, and invite genuine exploration rather than a single yes-or-no answer.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Consider both direct effects and unintended consequences—what an action spawned or provoked that nobody originally planned.">
                   <span>
-                    <span class="resource-title">Forming Inquiry Questions</span>
-                    <span class="resource-desc">Designing strong questions for seminars and research.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Intended vs. Unintended Effects</span>
+                    <span class="resource-desc">Recognizing surprise outcomes spawned by historical choices.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="When comparing two claims, check the quality of the evidence behind each one—not just which argument sounds more emotional or confident.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Avoid false equivalence: two events may look similar on the surface, yet differ dramatically in scale, motive, or outcome.">
                   <span>
-                    <span class="resource-title">Weighing Competing Claims</span>
-                    <span class="resource-desc">Comparing evidence quality across conflicting arguments.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Testing Surface vs. Deep Comparisons</span>
+                    <span class="resource-desc">Checking whether two cases truly equate or only look alike.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Practice noting what you already know, what still feels fuzzy, and one concrete question you want to bring to class or office hours.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Weigh whether the period was defined more by continuity or by change—and prepare a clear value judgment ('changed significantly' vs. 'changed only slightly').">
                   <span>
-                    <span class="resource-title">Self-Checking Understanding</span>
-                    <span class="resource-desc">Spotting gaps in your understanding before tests or essays.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Weighing Degree of Change</span>
+                    <span class="resource-desc">Assessing how much really changed between two eras.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Test a claim using three lenses: Does it fit the primary evidence? Does it account for counter-examples? Does the reasoning hold together logically?">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Three-Step Claim Test</span>
+                    <span class="resource-desc">Testing historical claims against evidence and logic.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -543,36 +793,49 @@
       <section class="grade-section" id="grade-10" data-grade="10">
         <div class="grade-header">
           <h2>Grade 10</h2>
-          <p class="grade-focus">Synthesizing multiple texts, structured research writing, and recognizing nuance.</p>
+          <p class="grade-focus">Synthesizing global patterns, calibrating 'to what extent' judgments, and testing claims across primary sources.</p>
         </div>
 
         <div class="skill-grid">
           <div class="skill-column" data-skill="reading">
             <h3 class="skill-heading">Reading</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Put two texts in conversation: Where do they agree, where do they diverge, and how does reading them side-by-side reveal something neither says alone?">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Track how economic, political, and cultural factors interact in a reading to generate or precipitate global turning points.">
                   <span>
-                    <span class="resource-title">Reading Across Multiple Texts</span>
-                    <span class="resource-desc">Connecting ideas, tensions, and echoes between sources.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Tracing Multi-Factor Causation</span>
+                    <span class="resource-desc">Spotting interacting economic, political, and social causes.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Ask when and where a text was written, what events or debates surrounded it, and how that context shapes the writer's assumptions.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="When reading across regions or empires, juxtapose how different societies responded to the same global pressure (trade, climate, or conflict).">
                   <span>
-                    <span class="resource-title">Historical &amp; Cultural Context</span>
-                    <span class="resource-desc">Situating literature and nonfiction in their time and place.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Cross-Regional Reading Notes</span>
+                    <span class="resource-desc">Setting two regions side-by-side in the same historical era.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Pay attention to pacing, shifts in time, and how an author orders paragraphs or scenes—structure itself communicates meaning.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Read documents spaced a century apart and note what transformed dramatically alongside the institutions or beliefs that persisted.">
                   <span>
-                    <span class="resource-title">Analyzing Structure &amp; Shifts</span>
-                    <span class="resource-desc">Noticing how organization and turning points build meaning.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Reading Long-Arc Transformations</span>
+                    <span class="resource-desc">Spotting deep structural continuities across centuries.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Compare a textbook summary against primary documents from the same period. Where do the primary sources corroborate or complicate the general claim?">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Testing Secondary Claims with Primary Texts</span>
+                    <span class="resource-desc">Using original sources to verify or challenge big claims.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -583,29 +846,42 @@
           <div class="skill-column" data-skill="writing">
             <h3 class="skill-heading">Writing</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Organize research notes by sub-topic rather than by source. That way your paragraphs synthesize multiple voices instead of summarizing one article at a time.">
+              <li data-area="prompt-stems">
+                <a class="resource-link" href="#" data-guide="Avoid vague 'somewhat' answers. When asked 'Evaluate' or 'To what extent', specify both the degree (e.g., 'fundamentally' vs. 'only superficially') and the exact domain where it was strongest or weakest.">
                   <span>
-                    <span class="resource-title">Research Writing &amp; Note Organization</span>
-                    <span class="resource-desc">Moving cleanly from research notes to an organized outline.</span>
+                    <span class="resource-area">Prompt Stems</span>
+                    <span class="resource-title">Calibrating 'Evaluate' &amp; 'To What Extent'</span>
+                    <span class="resource-desc">Writing nuanced value judgments backed by clear boundaries.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Quote when exact wording matters; paraphrase when the idea matters more than the phrasing. Cite both so readers can trace every claim back to its source.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Structure a causation argument by weighing the primary cause first, then explaining how secondary factors amplified or accelerated the emergence of the outcome.">
                   <span>
-                    <span class="resource-title">Paraphrasing &amp; Citations (MLA/APA)</span>
-                    <span class="resource-desc">Giving clear credit and avoiding accidental plagiarism.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Weighing Causes in Body Paragraphs</span>
+                    <span class="resource-desc">Arguing which cause mattered most rather than listing evenly.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Academic voice does not mean stiff or robotic. Aim for clear, precise wording that sounds thoughtful, calm, and fair to opposing evidence.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="In every comparative paragraph, state a direct claim of similarity or difference, prove it with specific evidence from both cases, and explain the reason behind the pattern.">
                   <span>
-                    <span class="resource-title">Developing Clear Academic Voice</span>
-                    <span class="resource-desc">Writing with authority and clarity without sounding stiff.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Explaining Reasons Behind Differences</span>
+                    <span class="resource-desc">Moving from 'what' differed to 'why' it differed.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Integrate at least two sources per body paragraph to defend your chosen side, clearly explaining how the evidence supports your claim rather than dropping quotes alone.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Synthesizing Evidence to Defend a Side</span>
+                    <span class="resource-desc">Weaving multiple pieces of evidence into one cohesive defense.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -616,29 +892,42 @@
           <div class="skill-column" data-skill="thinking">
             <h3 class="skill-heading">Thinking</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Notice your own confirmation bias—the habit of accepting evidence that agrees with you while scrutinizing evidence that challenges you.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Test a cause with a quick counterfactual: if this single factor were removed, would the event still have occurred, occurred later, or unfolded differently?">
                   <span>
-                    <span class="resource-title">Bias &amp; Perspective Checks</span>
-                    <span class="resource-desc">Recognizing framing, omission, and confirmation bias.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Testing Necessary vs. Contributing Causes</span>
+                    <span class="resource-desc">Separating essential drivers from helpful background factors.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Practice spotting straw man arguments, false dilemmas ('either A or B' when other options exist), and slippery-slope claims.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Check how scale and context shape your comparison: comparing a local revolt to a continental revolution requires careful framing.">
                   <span>
-                    <span class="resource-title">Common Logical Fallacies</span>
-                    <span class="resource-desc">A practical guide to errors in reasoning and persuasion.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Contextualizing Comparisons</span>
+                    <span class="resource-desc">Keeping time, place, and scale in view when juxtaposing cases.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Real issues rarely fit into '100% good' or '100% bad'. Practice using qualifying words like 'although', 'primarily', and 'under certain conditions'.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Ask 'Change for whom?': a political shift may transform life dramatically for one group while leaving daily life largely consistent for another.">
                   <span>
-                    <span class="resource-title">Embracing Nuance</span>
-                    <span class="resource-desc">Holding complexity instead of oversimplifying tough topics.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Uneven Change Across Groups</span>
+                    <span class="resource-desc">Examining who experienced change and who saw continuity.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Check for confirmation bias when testing claims: actively search for one piece of evidence that challenges your preferred side before finalizing your argument.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Stress-Testing Your Own Claim</span>
+                    <span class="resource-desc">Searching for counter-evidence to strengthen your position.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -654,36 +943,49 @@
       <section class="grade-section" id="grade-11" data-grade="11">
         <div class="grade-header">
           <h2>Grade 11</h2>
-          <p class="grade-focus">Deep rhetorical analysis, synthesis essays, and defending nuanced positions.</p>
+          <p class="grade-focus">AP-level historical reasoning, document corroboration, and building tight lines of reasoning under timed conditions.</p>
         </div>
 
         <div class="skill-grid">
           <div class="skill-column" data-skill="reading">
             <h3 class="skill-heading">Reading</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Map the rhetorical situation before analyzing devices: Speaker, Purpose, Audience, Context, and Exigence (what urgent problem prompted the text?).">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Read document sets looking for causal links across sources—how policies in Document 1 provoked reactions in Document 3 or precipitated shifts in Document 5.">
                   <span>
-                    <span class="resource-title">Rhetorical Analysis Framework</span>
-                    <span class="resource-desc">Unpacking how speeches and essays persuade specific audiences.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Tracing Causation Across Document Sets</span>
+                    <span class="resource-desc">Connecting causes and effects across multiple primary sources.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="When reading primary documents, separate what the author explicitly states from the unspoken values and tensions of the era.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="When reading conflicting speeches or essays, juxtapose not just what each writer argues, but how their intended audience and historical moment differentiate their rhetoric.">
                   <span>
-                    <span class="resource-title">Reading Primary Sources &amp; Essays</span>
-                    <span class="resource-desc">Interpreting historical documents, manifestos, and essays.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Comparing Arguments &amp; Rhetoric</span>
+                    <span class="resource-desc">Contrasting how speakers frame the same historical issue.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Track subtle shifts in tone—such as irony, concession, or understatement—where a writer's surface words signal a deeper critique.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Track shifts in language, law, and values across a timeline of primary documents to gather concrete proof of both continuation and transformation.">
                   <span>
-                    <span class="resource-title">Irony, Satire &amp; Subtext</span>
-                    <span class="resource-desc">Catching implied meaning when writers mean more than they say.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Documenting Continuities &amp; Shifts</span>
+                    <span class="resource-desc">Pulling textual evidence of persistence and change over time.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Evaluate every source's point of view, purpose, audience, and historical context before using it as evidence to defend or refute a claim.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Sourcing &amp; Corroborating Evidence</span>
+                    <span class="resource-desc">Checking reliability and corroboration across documents.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -694,29 +996,42 @@
           <div class="skill-column" data-skill="writing">
             <h3 class="skill-heading">Writing</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="In a synthesis essay, your argument leads the paragraph. Bring in two or more sources to support, complicate, or sharpen your own line of reasoning.">
+              <li data-area="prompt-stems">
+                <a class="resource-link" href="#" data-guide="For 'Evaluate the extent to which...' essays, establish a clear line of reasoning in your thesis: 'Although X persisted/mattered to a limited extent, Y brought about major change because...'">
                   <span>
-                    <span class="resource-title">Synthesis Essay Strategy</span>
-                    <span class="resource-desc">Weaving multiple sources into one cohesive, original argument.</span>
+                    <span class="resource-area">Prompt Stems</span>
+                    <span class="resource-title">Mastering 'Evaluate the Extent' Essays</span>
+                    <span class="resource-desc">Crafting defensible, value-driven theses with clear reasoning.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Every paragraph should clearly advance your thesis—not merely add another example. Check the first sentence of each paragraph together as a mini-outline.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Build a coherent causal line of reasoning where every paragraph advances your hierarchy of causes—distinguishing root causes from catalysts and short-term vs. long-term effects.">
                   <span>
-                    <span class="resource-title">Building a Line of Reasoning</span>
-                    <span class="resource-desc">Ensuring every claim and paragraph builds logically forward.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Causal Line of Reasoning (LEQ / DBQ)</span>
+                    <span class="resource-desc">Sustaining a weighted causal argument across an entire essay.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Under timed conditions, spend the first 5–7 minutes reading closely and outlining your thesis and topic sentences. A clear plan saves rewriting later.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Avoid writing a generic timeline summary. Group body paragraphs around analytical patterns of continuity and change, explicitly linking back to your 'how much' evaluation.">
                   <span>
-                    <span class="resource-title">Timed Essay Planning</span>
-                    <span class="resource-desc">Pacing, outlining, and revising cleanly under a clock.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">High-Scoring CCOT Architecture</span>
+                    <span class="resource-desc">Organizing continuities, changes, and turning points cleanly.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Demonstrate complexity by qualifying your argument: show where a piece of evidence complicates your claim, then explain why your overall position still stands.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Defending &amp; Qualifying Complex Claims</span>
+                    <span class="resource-desc">Addressing nuance and counter-evidence without losing focus.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -727,29 +1042,42 @@
           <div class="skill-column" data-skill="thinking">
             <h3 class="skill-heading">Thinking</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Ask what underlying belief must be true for an argument to work. Examining hidden premises often unlocks the deepest critique.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Trace feedback loops—moments where an effect loops back to foster or intensify the very condition that generated it.">
                   <span>
-                    <span class="resource-title">Uncovering Hidden Assumptions</span>
-                    <span class="resource-desc">Identifying unspoken premises underneath persuasive claims.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Analyzing Causal Feedback Loops</span>
+                    <span class="resource-desc">Seeing how effects trigger new waves of historical change.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Before defending your position, state the strongest version of the opposing argument (steel-manning). If your view still holds, it is far more persuasive.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Use comparison to test explanations: if two regions shared Cause A yet produced different outcomes, look for the hidden variable that differentiated them.">
                   <span>
-                    <span class="resource-title">Steel-Manning Opposing Views</span>
-                    <span class="resource-desc">Testing your ideas against the strongest possible counterargument.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Using Comparison to Test Explanations</span>
+                    <span class="resource-desc">Isolating key variables by contrasting similar cases.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Look beyond single causes: map how incentives, policies, culture, and individual choices interact inside a larger system.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Question periodization itself: do the textbook's start and end dates accurately reflect the biggest turning point, or did continuity dominate across the boundary?">
                   <span>
-                    <span class="resource-title">Systems &amp; Trade-Off Thinking</span>
-                    <span class="resource-desc">Seeing unintended consequences and competing priorities.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Questioning Turning Points &amp; Eras</span>
+                    <span class="resource-desc">Evaluating whether a famous date truly marks a major shift.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="State the strongest possible version of the competing historical claim before rebutting it with evidence. That is the fastest test of whether your own argument is solid.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Weighing Competing Interpretations</span>
+                    <span class="resource-desc">Testing claims against the strongest opposing evidence.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -765,36 +1093,49 @@
       <section class="grade-section" id="grade-12" data-grade="12">
         <div class="grade-header">
           <h2>Grade 12</h2>
-          <p class="grade-focus">Independent critical reading, college-ready writing, and reflective inquiry.</p>
+          <p class="grade-focus">Independent historical inquiry, historiographical comparison, and college-level evaluative writing.</p>
         </div>
 
         <div class="skill-grid">
           <div class="skill-column" data-skill="reading">
             <h3 class="skill-heading">Reading</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Try viewing the same text through different critical lenses—historical, psychological, structural, or ethical—to uncover richer interpretations.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Read scholarly essays to identify each historian's causal model—whether they emphasize economic structures, ideology, institutions, or individual agency.">
                   <span>
-                    <span class="resource-title">Reading Through Critical Lenses</span>
-                    <span class="resource-desc">Exploring multiple interpretive frameworks in literature.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Reading Competing Causal Models</span>
+                    <span class="resource-desc">Recognizing how scholars weigh structural vs. personal causes.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="When reading academic articles, read the abstract, introduction, headings, and conclusion first to grasp the argument before diving into dense middle sections.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Juxtapose two historians writing about the exact same topic in different eras. Compare their questions, evidence choices, and conclusions.">
                   <span>
-                    <span class="resource-title">Reading College-Level Articles</span>
-                    <span class="resource-desc">Tackling scholarly papers efficiently and accurately.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Comparing Historians (Historiography)</span>
+                    <span class="resource-desc">Setting scholarly interpretations side-by-side to see why they differ.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Prepare for seminar by marking one tension or ambiguity in the text—a spot where two thoughtful readers could reasonably disagree.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Examine how legal, economic, or cultural arguments evolve across decades—identifying subtle continuities hidden beneath modern vocabulary.">
                   <span>
-                    <span class="resource-title">Seminar &amp; Independent Inquiry Prep</span>
-                    <span class="resource-desc">Turning close reading notes into rich seminar questions.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Tracing Deep Institutional Persistence</span>
+                    <span class="resource-desc">Spotting long-running continuities inside modern debates.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Interrogate footnotes, data sources, and silences in the archive. Ask what evidence is present, what is missing, and how strongly the proof justifies the claim.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Testing Scholarly Claims &amp; Silences</span>
+                    <span class="resource-desc">Evaluating source limits, provenance, and evidentiary weight.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -805,29 +1146,42 @@
           <div class="skill-column" data-skill="writing">
             <h3 class="skill-heading">Writing</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="Strong personal statements focus on a specific turning point or quiet curiosity, reflect honestly on what changed, and sound authentically like you.">
+              <li data-area="prompt-stems">
+                <a class="resource-link" href="#" data-guide="In college and capstone prompts, multiple stems often combine (e.g., 'Analyze X and evaluate the extent to which...'). Map each verb to its own section so you both describe/explain AND weigh how much.">
                   <span>
-                    <span class="resource-title">Personal Statements &amp; Reflection</span>
-                    <span class="resource-desc">Drafting authentic college, scholarship, and reflective essays.</span>
+                    <span class="resource-area">Prompt Stems</span>
+                    <span class="resource-title">Unpacking Multi-Part Seminar Prompts</span>
+                    <span class="resource-desc">Handling combined Analyze, Argue, and Evaluate demands cleanly.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="For longer papers, reverse-outline your draft: write a 5-word summary next to each paragraph to check for repetition, drift, or missing transitions.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Frame long-form causal papers around a sharp, falsifiable claim: specify which factor precipitated change, which fostered long-term conditions, and where competing causes fall short.">
                   <span>
-                    <span class="resource-title">Long-Form &amp; Capstone Revision</span>
-                    <span class="resource-desc">Using reverse outlines to sharpen sustained arguments.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Writing Nuanced Causal Arguments</span>
+                    <span class="resource-desc">Sustaining precision across multi-page research papers.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Do two separate final passes: one purely for clarity and flow of ideas, and a second solely for precision of language, citations, and formatting.">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Use comparative structure to generate an original insight—showing how juxtaposing Case A and Case B reveals a pattern invisible when studying either alone.">
                   <span>
-                    <span class="resource-title">Polishing Prose for Clarity</span>
-                    <span class="resource-desc">Editing for precision, economy, and authoritative style.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Analytical Comparative Research Papers</span>
+                    <span class="resource-desc">Turning side-by-side analysis into an original thesis.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Defend an independent claim by integrating primary evidence, engaging directly with rival scholarly views, and explicitly stating the boundaries of your conclusion.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Capstone Argument &amp; Evidence Defense</span>
+                    <span class="resource-desc">Building and defending an evidence-tested capstone thesis.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -838,29 +1192,42 @@
           <div class="skill-column" data-skill="thinking">
             <h3 class="skill-heading">Thinking</h3>
             <ul class="resource-list">
-              <li>
-                <a class="resource-link" href="#" data-guide="When facing an ethical dilemma, identify who is affected, what values are in tension, and what principle you would stand behind consistently.">
+              <li data-area="causation">
+                <a class="resource-link" href="#" data-guide="Balance structural forces (geography, economics, institutions) against human choices and contingency when evaluating why history unfolded the way it did.">
                   <span>
-                    <span class="resource-title">Ethical &amp; Principled Reasoning</span>
-                    <span class="resource-desc">Working carefully through dilemmas with competing values.</span>
+                    <span class="resource-area">Causation</span>
+                    <span class="resource-title">Structure, Agency &amp; Contingency</span>
+                    <span class="resource-desc">Weighing big forces against individual choices and turning points.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="Strong thinkers treat changing their mind when new evidence appears as a strength. Ask: 'What evidence would change my view on this topic?'">
+              <li data-area="comparison">
+                <a class="resource-link" href="#" data-guide="Test historical analogies used in current events: list both the genuine parallels and the critical differences before equating past and present.">
                   <span>
-                    <span class="resource-title">Intellectual Humility &amp; Revision</span>
-                    <span class="resource-desc">Updating beliefs thoughtfully in light of better evidence.</span>
+                    <span class="resource-area">Comparison</span>
+                    <span class="resource-title">Evaluating Historical Analogies</span>
+                    <span class="resource-desc">Checking where past-to-present comparisons hold or break down.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
-              <li>
-                <a class="resource-link" href="#" data-guide="After finishing a major project, take five minutes to record what worked, where you got stuck, and one habit you will carry into college or work.">
+              <li data-area="ccot">
+                <a class="resource-link" href="#" data-guide="Assess whether a celebrated reform or revolution truly altered underlying power structures or mainly preserved continuity in a new form.">
                   <span>
-                    <span class="resource-title">Metacognition &amp; Self-Direction</span>
-                    <span class="resource-desc">Reflecting on how you learn best beyond high school.</span>
+                    <span class="resource-area">CCOT</span>
+                    <span class="resource-title">Revolutionary Change vs. Persistence</span>
+                    <span class="resource-desc">Evaluating how deeply systems actually transform over time.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li data-area="claim-testing">
+                <a class="resource-link" href="#" data-guide="Practice intellectual honesty: state clearly what new evidence would force you to revise your claim, and update your assessment whenever stronger proof emerges.">
+                  <span>
+                    <span class="resource-area">Claim Testing</span>
+                    <span class="resource-title">Revising Claims Under New Evidence</span>
+                    <span class="resource-desc">Treating evidence-based revision as the core of rigorous thinking.</span>
                   </span>
                   <span class="resource-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -880,13 +1247,14 @@
         <div>
           <h2>How to use this site</h2>
           <p>
-            Use the Grade and Skill buttons above to narrow down to exactly what
-            you need—whether that is a quick paragraph checklist in Grade 6 or
-            synthesis essay planning in Grade 11.
+            Start with the <strong>Core Skill &amp; Prompt Stem Reference</strong> at the top
+            whenever you unpack a new prompt. Then filter by your <strong>Grade</strong>,
+            <strong>Skill</strong> (Reading, Writing, Thinking), or <strong>Focus Area</strong>
+            (Causation, Comparison, CCOT, Claim Testing, Prompt Stems).
           </p>
           <p>
-            Need help finding something or want to suggest a guide? Stop by
-            office hours or send a quick message anytime.
+            Need help applying a skill to a current assignment? Stop by office
+            hours or send a quick message anytime.
           </p>
         </div>
 
@@ -924,6 +1292,7 @@
         <button type="button" class="dialog-close" id="dialog-close" aria-label="Close guide">&times;</button>
       </div>
       <p class="dialog-body" id="dialog-body"></p>
+      <div class="dialog-cues" id="dialog-cues"></div>
       <button type="button" class="btn-minimal btn-minimal--primary" id="dialog-done">Close</button>
     </div>
   </dialog>
