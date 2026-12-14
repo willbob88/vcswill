@@ -182,11 +182,14 @@
       playTone(660, 0.22, "square");
       setTimeout(function () { playTone(880, 0.3, "square"); }, 140);
       showToast("EVOLUTION! " + state.name + " reached Stage " + newStageObj.stage + ": " + newStageObj.name + "!");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(document.getElementById("hud-level"), "★ EVOLVED: " + newStageObj.name + "!");
     } else if (newLevel > prevLevel) {
       playTone(587, 0.18, "triangle");
       showToast("LEVEL UP! " + state.name + " reached Level " + newLevel + "!");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(document.getElementById("hud-level"), "★ LEVEL " + newLevel + "!");
     } else if (xpGain > 0) {
       playTone(440, 0.1, "triangle");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(document.getElementById("hud-coins"), "+" + xpGain + " XP · +" + coinGain + " Coins", "gold");
     }
   }
 
@@ -526,6 +529,7 @@
         if (isCorrect) {
           trialState.correct += 1;
           playTone(580, 0.14, "triangle");
+          if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(btn, "✓ Correct!", "success");
         } else {
           playTone(220, 0.16, "sawtooth");
         }
@@ -682,6 +686,7 @@
           state.cosmetics[cfg.key] = item.id;
           saveState();
           renderAll();
+          if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(document.getElementById("customize-preview-art"), "✓ Equipped!", "success");
         });
       } else {
         btn.textContent = "Unlock (" + item.cost + " Coins)";
@@ -695,6 +700,7 @@
           saveState();
           renderAll();
           showToast("Unlocked & equipped " + item.name + "!");
+          if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(document.getElementById("customize-preview-art"), "★ Unlocked " + item.name + "!");
         });
       }
 
@@ -896,6 +902,7 @@
       var heal = Math.round(actor.maxHp * 0.1);
       actor.hp = Math.min(actor.maxHp, actor.hp + heal);
       battleState.log.unshift(actor.name + " raises Guard (blocks 50% damage) and recovers +" + heal + " HP.");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(document.getElementById(actorCard), "+" + heal + " HP · Guard", "success");
       playTone(360, 0.12, "sine");
       return;
     }
@@ -906,6 +913,9 @@
       target.hp = Math.max(0, target.hp - dmg);
       animateFighter(actorCard, lungeClass);
       animateFighter(targetCard, "anim-shake");
+      if (window.VCS_FEEDBACK) {
+        window.VCS_FEEDBACK.reward(document.getElementById(targetCard), (crit ? "CRIT! -" : "-") + dmg + " HP", crit ? "crit" : "gold");
+      }
       battleState.log.unshift(
         actor.name + " uses Strike" + (crit ? " [SCHOLAR CRIT!]" : "") + " for " + dmg + " damage!"
       );
@@ -923,6 +933,7 @@
       actor.hp = Math.min(actor.maxHp, actor.hp + restored);
       actor.weakenTurns = 0;
       battleState.log.unshift(actor.name + " uses " + sk.name + " and restores +" + restored + " HP!");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(document.getElementById(actorCard), "+" + restored + " HP", "success");
       playTone(520, 0.15, "sine");
       return;
     }
@@ -931,6 +942,7 @@
       actor.shieldPct = sk.shieldPct;
       actor.counterMult = sk.counterMult;
       battleState.log.unshift(actor.name + " activates " + sk.name + " (shield + counter ready)!");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(document.getElementById(actorCard), "Shield Ready!", "gold");
       playTone(410, 0.14, "triangle");
       return;
     }
@@ -948,6 +960,9 @@
     target.hp = Math.max(0, target.hp - totalDmg);
     animateFighter(actorCard, lungeClass);
     animateFighter(targetCard, "anim-shake");
+    if (window.VCS_FEEDBACK) {
+      window.VCS_FEEDBACK.reward(document.getElementById(targetCard), (useCrit ? "CRIT! -" : "-") + totalDmg + " HP", useCrit ? "crit" : "gold");
+    }
 
     var extra = "";
     if (sk.effect === "weaken") {

@@ -218,21 +218,46 @@
     });
   }
 
-  /* 3. Expand / Collapse all visible skills */
+  /* 3. Expand / Collapse all visible skills + Operant Reinforcement */
+  var studyCounterEl = document.getElementById("study-counter");
+  var studiedCount = 0;
+  var bulkToggling = false;
+
   if (toggleAllBtn) {
     toggleAllBtn.addEventListener("click", function () {
       var targetOpen = !allExpanded;
+      bulkToggling = true;
       document
         .querySelectorAll(".grade-section:not(.is-hidden) .skill-column:not(.is-hidden) .skill-item:not(.is-hidden)")
         .forEach(function (item) {
           item.open = targetOpen;
         });
+      bulkToggling = false;
       updateToggleAllLabel();
     });
   }
 
   document.querySelectorAll(".skill-item").forEach(function (item) {
-    item.addEventListener("toggle", updateToggleAllLabel);
+    item.addEventListener("toggle", function () {
+      updateToggleAllLabel();
+      if (!bulkToggling && item.open && !item.classList.contains("is-explored")) {
+        item.classList.add("is-explored");
+        studiedCount += 1;
+        if (studyCounterEl) {
+          studyCounterEl.hidden = false;
+          studyCounterEl.textContent = studiedCount + (studiedCount === 1 ? " skill studied" : " skills studied");
+          if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.popElement(studyCounterEl);
+        }
+        if (window.VCS_FEEDBACK) {
+          var summary = item.querySelector(".skill-summary") || item;
+          if (studiedCount === 3 || studiedCount === 5 || studiedCount === 10) {
+            window.VCS_FEEDBACK.celebrate(summary, "★ " + studiedCount + " Skills Studied!");
+          } else {
+            window.VCS_FEEDBACK.reward(summary, "+1 Studied", "success");
+          }
+        }
+      }
+    });
   });
 
   /* Support direct links like #grade-8 */
@@ -258,6 +283,7 @@
         navigator.clipboard.writeText(email).then(
           function () {
             copyStatus.textContent = "Copied!";
+            if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(copyBtn, "✓ Copied!", "success");
           },
           function () {
             copyStatus.textContent = email;
