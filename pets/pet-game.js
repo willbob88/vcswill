@@ -261,11 +261,37 @@
       gradeLog: [],
       badges: [],
       trialsDone: 0,
-      battlesWon: 0
+      battlesWon: 0,
+      goal: "Master Causation",
+      motto: ""
     };
     saveState();
     showMainGame();
     showToast(state.name + " hatched! Log a grade or run a Skill Trial to earn XP.");
+  }
+
+  /* Disclosed 25% Variable-Ratio Curiosity Bonus (guaranteed every 5th action) */
+  function triggerCuriosityBonus(anchorEl) {
+    if (!window.VCS_FEEDBACK || !window.VCS_FEEDBACK.rollCuriosityBonus()) return null;
+    var drops = [
+      { label: "✦ Curiosity Bonus! +25 Coins", coins: 25, xp: 0, allStats: 0 },
+      { label: "✦ Curiosity Bonus! +35 XP", coins: 0, xp: 35, allStats: 0 },
+      { label: "✦ Curiosity Spark! +1 All Stats", coins: 10, xp: 15, allStats: 1 }
+    ];
+    var pick = drops[Math.floor(Math.random() * drops.length)];
+    state.coins += pick.coins;
+    state.xp += pick.xp;
+    if (pick.allStats > 0) {
+      state.bonusStats.hp += 4;
+      state.bonusStats.power += 1;
+      state.bonusStats.speed += 1;
+      state.bonusStats.focus += 1;
+    }
+    saveState();
+    renderAll();
+    window.VCS_FEEDBACK.curiosityBurst(anchorEl || document.getElementById("hud-coins"), pick.label);
+    showToast(pick.label + " (25% Curiosity Discovery)");
+    return pick.label;
   }
 
   /* ------------------------------------------------------------------------
@@ -288,6 +314,16 @@
     document.getElementById("pet-display-name").textContent = state.name + " the " + sp.name;
     document.getElementById("pet-display-meta").textContent = "Stage " + info.stage.stage + " · " + info.stage.name;
     document.getElementById("pet-display-band").textContent = "Grades " + state.gradeBand;
+
+    var mottoEl = document.getElementById("pet-display-motto");
+    if (mottoEl) {
+      var parts = [];
+      if (state.goal) parts.push("Focus: " + state.goal);
+      if (state.motto) parts.push("“" + state.motto + "”");
+      mottoEl.textContent = parts.join(" · ");
+      mottoEl.hidden = !parts.length;
+    }
+
     document.getElementById("pet-stage-art").innerHTML = ART.renderPetSVG({
       species: state.species,
       stage: info.stage.stage,
@@ -304,6 +340,32 @@
     document.getElementById("stat-power").textContent = info.power;
     document.getElementById("stat-speed").textContent = info.speed;
     document.getElementById("stat-focus").textContent = info.focus;
+
+    /* Fixed-Ratio Mastery Milestone bars (every 3 assignments / every 3 trials) */
+    var gradeCount = state.gradeLog ? state.gradeLog.length : 0;
+    var gradeCycle = gradeCount % 3;
+    var gradeLabelEl = document.getElementById("quest-grades-label");
+    var gradeBarEl = document.getElementById("quest-grades-bar");
+    if (gradeLabelEl && gradeBarEl) {
+      gradeLabelEl.textContent = gradeCycle + " / 3 logged · +75 XP & +30 Coins";
+      gradeBarEl.style.width = Math.round((gradeCycle / 3) * 100) + "%";
+    }
+
+    var trialsCount = state.trialsDone || 0;
+    var trialCycle = trialsCount % 3;
+    var trialLabelEl = document.getElementById("quest-trials-label");
+    var trialBarEl = document.getElementById("quest-trials-bar");
+    if (trialLabelEl && trialBarEl) {
+      trialLabelEl.textContent = trialCycle + " / 3 trials · +60 Coins & +2 Stats";
+      trialBarEl.style.width = Math.round((trialCycle / 3) * 100) + "%";
+    }
+
+    var goalSel = document.getElementById("scholar-goal-select");
+    if (goalSel && state.goal) goalSel.value = state.goal;
+    var mottoInput = document.getElementById("pet-motto-input");
+    if (mottoInput && document.activeElement !== mottoInput) {
+      mottoInput.value = state.motto || "";
+    }
 
     var evoEl = document.getElementById("evo-track");
     evoEl.innerHTML = "";
@@ -497,13 +559,31 @@
       var coins = trialState.correct * cfg.coinsPerCorrect + cfg.completionBonusCoins;
       var boost = trialState.correct >= 2 ? 2 : 1;
       state.trialsDone += 1;
+
+      var hitTrialMilestone = state.trialsDone % 3 === 0;
+      if (hitTrialMilestone) {
+        coins += 60;
+        state.bonusStats.power += 2;
+        state.bonusStats.speed += 2;
+        state.bonusStats.focus += 2;
+        state.bonusStats.hp += 6;
+      }
+
       awardProgress(xp, coins, trialState.domain, boost);
+      var bonusMsg = "";
+      if (hitTrialMilestone) {
+        bonusMsg = " · ★ 3-Trial Milestone: +60 Coins & +2 All Stats!";
+        if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(document.getElementById("trial-stage"), "★ 3-Trial Milestone!");
+      } else {
+        var curiosityHit = triggerCuriosityBonus(document.getElementById("trial-stage"));
+        if (curiosityHit) bonusMsg = " · " + curiosityHit;
+      }
 
       stage.innerHTML =
         '<div class="trial-card">' +
         '<div class="trial-meta">Trial Complete</div>' +
         '<p class="trial-question">You got ' + trialState.correct + " out of " + trialState.questions.length + " correct!</p>" +
-        '<div class="reward-preview" style="margin-bottom:1rem;">Earned: +' + xp + " XP · +" + coins + " Coins · Stat Boost Applied!</div>" +
+        '<div class="reward-preview" style="margin-bottom:1rem;">Earned: +' + xp + " XP · +" + coins + " Coins · Stat Boost Applied!" + bonusMsg + "</div>" +
         '<button type="button" class="arcade-btn arcade-btn--primary" id="trial-again-btn">Run Another Trial</button>' +
         "</div>";
       document.getElementById("trial-again-btn").addEventListener("click", startTrial);
@@ -536,6 +616,7 @@
           if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(btn, "✓ Correct!", "success");
         } else {
           playTone(220, 0.16, "sawtooth");
+          if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.gentleMiss(btn);
         }
 
         choicesEl.querySelectorAll(".choice-btn").forEach(function (cBtn, cIdx) {
@@ -1230,6 +1311,19 @@
   function showMainGame() {
     document.getElementById("onboarding-view").hidden = true;
     document.getElementById("game-shell").hidden = false;
+
+    if (window.VCS_FEEDBACK && state) {
+      var banked = window.VCS_FEEDBACK.claimHubCoins();
+      if (banked > 0) {
+        state.coins += banked;
+        saveState();
+        setTimeout(function () {
+          window.VCS_FEEDBACK.celebrate(document.getElementById("hud-coins"), "★ +" + banked + " Coins from Skills Hub!");
+          showToast("Claimed +" + banked + " Scholar Coins earned on the Skills Hub!");
+        }, 250);
+      }
+    }
+
     renderAll();
   }
 
@@ -1284,6 +1378,57 @@
       if (soundEnabled) playTone(520, 0.1, "triangle");
     });
 
+    /* Calm Mode off-ramp toggle (autonomy & distraction-free play) */
+    var calmToggle = document.getElementById("calm-toggle");
+    function syncCalmToggle() {
+      if (!calmToggle || !window.VCS_FEEDBACK) return;
+      var active = window.VCS_FEEDBACK.isCalmMode();
+      calmToggle.textContent = active ? "Calm: On" : "Calm: Off";
+      calmToggle.setAttribute("aria-pressed", String(active));
+    }
+    if (calmToggle && window.VCS_FEEDBACK) {
+      syncCalmToggle();
+      calmToggle.addEventListener("click", function () {
+        window.VCS_FEEDBACK.setCalmMode(!window.VCS_FEEDBACK.isCalmMode());
+        syncCalmToggle();
+      });
+    }
+
+    /* Transparent Odds & Design modal */
+    var oddsDialog = document.getElementById("odds-dialog");
+    var openOddsBtn = document.getElementById("open-odds-modal");
+    var closeOddsBtn = document.getElementById("close-odds-dialog");
+    if (oddsDialog && openOddsBtn) {
+      openOddsBtn.addEventListener("click", function () { oddsDialog.showModal(); });
+    }
+    if (oddsDialog && closeOddsBtn) {
+      closeOddsBtn.addEventListener("click", function () { oddsDialog.close(); });
+    }
+
+    /* White Hat Scholar Goal & Custom Pet Motto */
+    var goalSel = document.getElementById("scholar-goal-select");
+    if (goalSel) {
+      goalSel.addEventListener("change", function () {
+        if (!state) return;
+        state.goal = goalSel.value;
+        saveState();
+        renderDashboard();
+        if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(goalSel, "Goal Updated!", "success");
+      });
+    }
+    var mottoInput = document.getElementById("pet-motto-input");
+    if (mottoInput) {
+      mottoInput.addEventListener("change", function () {
+        if (!state) return;
+        state.motto = mottoInput.value.trim().slice(0, 36);
+        saveState();
+        renderDashboard();
+        if (state.motto && window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.reward(mottoInput, "Motto Saved!", "gold");
+        }
+      });
+    }
+
     /* Grade logger form */
     ["grade-mode", "grade-letter", "grade-rubric", "grade-points", "grade-domain"].forEach(function (id) {
       document.getElementById(id).addEventListener("change", updateGradePreview);
@@ -1309,8 +1454,23 @@
       });
 
       titleInput.value = "";
-      awardProgress(r.xp, r.coins, r.domain, r.statBoost);
-      showToast("Logged " + title + "! +" + r.xp + " XP & +" + r.coins + " Coins.");
+      var hitGradeMilestone = state.gradeLog.length % 3 === 0;
+      var bonusXp = hitGradeMilestone ? 75 : 0;
+      var bonusCoins = hitGradeMilestone ? 30 : 0;
+
+      awardProgress(r.xp + bonusXp, r.coins + bonusCoins, r.domain, r.statBoost);
+
+      if (hitGradeMilestone) {
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.celebrate(document.getElementById("log-grade-btn"), "★ 3-Assignment Milestone! +75 XP & +30 Coins");
+        }
+        showToast("★ 3-Assignment Milestone! Logged " + title + " (+75 Bonus XP & +30 Bonus Coins!)");
+      } else {
+        var discovery = triggerCuriosityBonus(document.getElementById("log-grade-btn"));
+        if (!discovery) {
+          showToast("Logged " + title + "! +" + r.xp + " XP & +" + r.coins + " Coins.");
+        }
+      }
     });
 
     /* Skill trials */

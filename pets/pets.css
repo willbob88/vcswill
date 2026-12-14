@@ -1070,8 +1070,16 @@ button {
   animation: attackLungeLeft 280ms ease;
 }
 
+.fx-pressed {
+  transform: scale(0.97) !important;
+}
+
 .fx-pop {
   animation: fxPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fx-nudge {
+  animation: fxNudge 260ms ease;
 }
 
 .fx-ripple {
@@ -1085,6 +1093,14 @@ button {
   pointer-events: none;
   z-index: 9999;
   animation: fxRipple 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fx-ripple--lg {
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border-width: 3px;
 }
 
 .fx-ripple--success {
@@ -1119,7 +1135,7 @@ button {
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 3px 0 var(--border);
-  animation: fxFloatUp 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fxFloatUp 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .fx-float--gold {
@@ -1132,11 +1148,58 @@ button {
   color: #ffffff;
 }
 
+.quest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.quest-box {
+  background-color: var(--bg-deck);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+}
+
+.quest-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.quest-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.4rem;
+}
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.stage-motto {
+  font-size: 0.8rem;
+  color: rgba(246, 243, 235, 0.82);
+  margin-top: 0.12rem;
+}
+
 @keyframes fxPop {
   0% { transform: scale(1); }
   40% { transform: scale(0.95); }
   75% { transform: scale(1.04); }
   100% { transform: scale(1); }
+}
+
+@keyframes fxNudge {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-5px); }
+  70% { transform: translateX(5px); }
 }
 
 @keyframes fxRipple {
@@ -1155,6 +1218,19 @@ button {
   100% { transform: translate(-50%, -40px) scale(1); opacity: 0; }
 }
 
+body.is-calm-mode .pet-bob,
+body.is-calm-mode .svg-spin,
+body.is-calm-mode .fx-pop,
+body.is-calm-mode .fx-ripple,
+body.is-calm-mode .fx-spark {
+  animation: none !important;
+}
+
+body.is-calm-mode .fx-ripple,
+body.is-calm-mode .fx-spark {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pet-bob,
   .svg-spin,
@@ -1162,6 +1238,7 @@ button {
   .anim-lunge-right,
   .anim-lunge-left,
   .fx-pop,
+  .fx-nudge,
   .fx-ripple,
   .fx-spark,
   .fx-float {
@@ -1192,7 +1269,9 @@ button {
   .boss-grid,
   .catalog-grid,
   .combatants,
-  .action-grid {
+  .action-grid,
+  .quest-grid,
+  .identity-grid {
     grid-template-columns: 1fr;
   }
 

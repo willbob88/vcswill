@@ -741,8 +741,36 @@ h3 {
 }
 
 /* ==========================================================================
-   OPERANT CONDITIONING VISUAL FEEDBACK
+   OPERANT CONDITIONING, HAPTICS & ETHICAL GAMIFICATION FEEDBACK
    ========================================================================== */
+.fr-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.fr-dots {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.fr-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-accent);
+  background-color: transparent;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.fr-dot.is-filled {
+  background-color: var(--color-accent);
+  transform: scale(1.1);
+}
+
 .study-counter {
   font-size: 0.78rem;
   font-weight: 700;
@@ -758,12 +786,105 @@ h3 {
 }
 
 .skill-item.is-explored .skill-meta::after {
-  content: " · ✓ Studied";
+  content: " · ✓ Mastered";
   color: var(--color-accent);
 }
 
+.skill-footer {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.skill-footer .skill-c3 {
+  margin-top: 0;
+}
+
+.mastery-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.mastery-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.mastery-btn.is-done {
+  background-color: #e6f2ec;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.info-dialog {
+  width: min(100% - 2rem, 520px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 20px 48px rgba(26, 29, 27, 0.18);
+}
+
+.info-dialog::backdrop {
+  background-color: rgba(26, 29, 27, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.info-dialog-inner {
+  padding: 1.5rem;
+}
+
+.info-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.info-dialog-top h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.info-dialog ul {
+  margin: 0 0 1rem;
+  padding-left: 1.15rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.info-dialog li {
+  margin-bottom: 0.45rem;
+}
+
+.info-dialog li strong {
+  color: var(--color-ink);
+}
+
+.fx-pressed {
+  transform: scale(0.97) !important;
+}
+
 .fx-pop {
-  animation: fxPop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fxPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fx-nudge {
+  animation: fxNudge 260ms ease;
 }
 
 .fx-ripple {
@@ -777,6 +898,14 @@ h3 {
   pointer-events: none;
   z-index: 9999;
   animation: fxRipple 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fx-ripple--lg {
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
+  border-width: 2.5px;
 }
 
 .fx-ripple--gold {
@@ -801,7 +930,7 @@ h3 {
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, 0);
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 999px;
   background-color: var(--color-accent);
   color: #ffffff;
@@ -810,7 +939,7 @@ h3 {
   letter-spacing: 0.02em;
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(26, 29, 27, 0.16);
-  animation: fxFloatUp 880ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fxFloatUp 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .fx-float--gold {
@@ -825,9 +954,15 @@ h3 {
   100% { transform: scale(1); }
 }
 
+@keyframes fxNudge {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-4px); }
+  70% { transform: translateX(4px); }
+}
+
 @keyframes fxRipple {
   0% { transform: scale(0.6); opacity: 0.85; }
-  100% { transform: scale(3.6); opacity: 0; }
+  100% { transform: scale(3.8); opacity: 0; }
 }
 
 @keyframes fxSpark {
@@ -841,6 +976,13 @@ h3 {
   100% { transform: translate(-50%, -34px) scale(1); opacity: 0; }
 }
 
+body.is-calm-mode .fx-pop,
+body.is-calm-mode .fx-ripple,
+body.is-calm-mode .fx-spark {
+  animation: none !important;
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -849,6 +991,7 @@ h3 {
     transition-duration: 0.01ms !important;
   }
   .fx-pop,
+  .fx-nudge,
   .fx-ripple,
   .fx-spark,
   .fx-float {

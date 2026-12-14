@@ -218,47 +218,124 @@
     });
   }
 
-  /* 3. Expand / Collapse all visible skills + Operant Reinforcement */
+  /* 3. Expand / Collapse all + Ethical Operant Conditioning (FR-3 + Disclosed VR + Calm Mode) */
   var studyCounterEl = document.getElementById("study-counter");
-  var studiedCount = 0;
-  var bulkToggling = false;
+  var frLabelEl = document.getElementById("fr-label");
+  var frDots = [
+    document.getElementById("fr-dot-1"),
+    document.getElementById("fr-dot-2"),
+    document.getElementById("fr-dot-3")
+  ];
+  var masteredCount = 0;
+  var stampsEarned = 0;
+
+  function updateMasteryUI() {
+    var cyclePos = masteredCount % 3;
+    var showFull = masteredCount > 0 && cyclePos === 0;
+    if (frLabelEl) {
+      frLabelEl.textContent = stampsEarned > 0
+        ? "Stamps: " + stampsEarned + " (" + cyclePos + "/3)"
+        : "Next Stamp: " + cyclePos + "/3";
+    }
+    frDots.forEach(function (dot, i) {
+      if (!dot) return;
+      dot.classList.toggle("is-filled", showFull ? true : i < cyclePos);
+    });
+    if (studyCounterEl && masteredCount > 0) {
+      studyCounterEl.hidden = false;
+      studyCounterEl.textContent = masteredCount + (masteredCount === 1 ? " skill mastered" : " skills mastered");
+    }
+  }
+
+  /* Inject an autonomy-supportive "Mark Understood" button into every skill body */
+  document.querySelectorAll(".skill-item").forEach(function (item) {
+    item.addEventListener("toggle", updateToggleAllLabel);
+
+    var body = item.querySelector(".skill-body");
+    var c3 = body ? body.querySelector(".skill-c3") : null;
+    if (!body || !c3) return;
+
+    var footer = document.createElement("div");
+    footer.className = "skill-footer";
+    c3.parentNode.insertBefore(footer, c3);
+    footer.appendChild(c3);
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mastery-btn";
+    btn.textContent = "Mark Understood";
+    btn.addEventListener("click", function () {
+      if (item.classList.contains("is-explored")) return;
+      item.classList.add("is-explored");
+      btn.classList.add("is-done");
+      btn.disabled = true;
+      btn.textContent = "✓ Understood";
+
+      masteredCount += 1;
+      var hitMilestone = masteredCount % 3 === 0;
+      if (hitMilestone) stampsEarned += 1;
+      updateMasteryUI();
+
+      if (window.VCS_FEEDBACK) {
+        if (studyCounterEl) window.VCS_FEEDBACK.popElement(studyCounterEl);
+
+        if (hitMilestone) {
+          window.VCS_FEEDBACK.bankHubCoins(20);
+          window.VCS_FEEDBACK.celebrate(btn, "★ Mastery Stamp #" + stampsEarned + "! +20 Pet Coins");
+        } else if (window.VCS_FEEDBACK.rollCuriosityBonus()) {
+          window.VCS_FEEDBACK.bankHubCoins(15);
+          window.VCS_FEEDBACK.curiosityBurst(btn, "✦ Curiosity Bonus! +15 Pet Coins");
+        } else {
+          window.VCS_FEEDBACK.bankHubCoins(5);
+          window.VCS_FEEDBACK.reward(btn, "✓ Understood · +5 Pet Coins", "success");
+        }
+      }
+    });
+    footer.appendChild(btn);
+  });
 
   if (toggleAllBtn) {
     toggleAllBtn.addEventListener("click", function () {
       var targetOpen = !allExpanded;
-      bulkToggling = true;
       document
         .querySelectorAll(".grade-section:not(.is-hidden) .skill-column:not(.is-hidden) .skill-item:not(.is-hidden)")
         .forEach(function (item) {
           item.open = targetOpen;
         });
-      bulkToggling = false;
       updateToggleAllLabel();
     });
   }
 
-  document.querySelectorAll(".skill-item").forEach(function (item) {
-    item.addEventListener("toggle", function () {
-      updateToggleAllLabel();
-      if (!bulkToggling && item.open && !item.classList.contains("is-explored")) {
-        item.classList.add("is-explored");
-        studiedCount += 1;
-        if (studyCounterEl) {
-          studyCounterEl.hidden = false;
-          studyCounterEl.textContent = studiedCount + (studiedCount === 1 ? " skill studied" : " skills studied");
-          if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.popElement(studyCounterEl);
-        }
-        if (window.VCS_FEEDBACK) {
-          var summary = item.querySelector(".skill-summary") || item;
-          if (studiedCount === 3 || studiedCount === 5 || studiedCount === 10) {
-            window.VCS_FEEDBACK.celebrate(summary, "★ " + studiedCount + " Skills Studied!");
-          } else {
-            window.VCS_FEEDBACK.reward(summary, "+1 Studied", "success");
-          }
-        }
-      }
+  /* Calm Mode off-ramp (autonomy & distraction-free reading) */
+  var calmBtn = document.getElementById("calm-mode-btn");
+  function syncCalmBtn() {
+    if (!calmBtn || !window.VCS_FEEDBACK) return;
+    var active = window.VCS_FEEDBACK.isCalmMode();
+    calmBtn.textContent = active ? "Calm mode: On" : "Calm mode: Off";
+    calmBtn.setAttribute("aria-pressed", String(active));
+  }
+  if (calmBtn && window.VCS_FEEDBACK) {
+    syncCalmBtn();
+    calmBtn.addEventListener("click", function () {
+      window.VCS_FEEDBACK.setCalmMode(!window.VCS_FEEDBACK.isCalmMode());
+      syncCalmBtn();
     });
-  });
+  }
+
+  /* Ethical schedule disclosure modal */
+  var disclosureDialog = document.getElementById("disclosure-dialog");
+  var openDisclosureBtn = document.getElementById("open-disclosure-btn");
+  var closeDisclosureBtn = document.getElementById("close-disclosure-btn");
+  if (disclosureDialog && openDisclosureBtn) {
+    openDisclosureBtn.addEventListener("click", function () {
+      disclosureDialog.showModal();
+    });
+  }
+  if (disclosureDialog && closeDisclosureBtn) {
+    closeDisclosureBtn.addEventListener("click", function () {
+      disclosureDialog.close();
+    });
+  }
 
   /* Support direct links like #grade-8 */
   function syncFromHash() {
@@ -295,5 +372,6 @@
     });
   }
 
+  updateMasteryUI();
   applyFilters();
 })();

@@ -264,7 +264,17 @@
     <div class="container status-bar">
       <span id="filter-status" aria-live="polite">Showing 63 skills &middot; Grades 6&ndash;12</span>
       <div class="status-actions">
-        <span class="study-counter" id="study-counter" aria-live="polite" hidden>0 studied</span>
+        <span class="fr-progress" id="fr-progress" title="Fixed-Ratio Goal: Mark 3 skills understood to earn a Mastery Stamp + 20 Pet Arena Coins">
+          <span id="fr-label">Next Stamp: 0/3</span>
+          <span class="fr-dots" aria-hidden="true">
+            <span class="fr-dot" id="fr-dot-1"></span>
+            <span class="fr-dot" id="fr-dot-2"></span>
+            <span class="fr-dot" id="fr-dot-3"></span>
+          </span>
+        </span>
+        <span class="study-counter" id="study-counter" aria-live="polite" hidden>0 mastered</span>
+        <button type="button" class="text-action" id="calm-mode-btn" aria-pressed="false">Calm mode: Off</button>
+        <button type="button" class="text-action" id="open-disclosure-btn">How feedback works</button>
         <button type="button" class="text-action" id="toggle-all-skills">Expand all</button>
         <button type="button" class="text-action" id="reset-filters" hidden>Reset filters</button>
       </div>
@@ -1625,7 +1635,22 @@
     </div>
   </footer>
 
-  <script src="feedback.js"></script>
-  <script src="script.js"></script>
+  <dialog class="info-dialog" id="disclosure-dialog" aria-labelledby="disclosure-title">
+    <div class="info-dialog-inner">
+      <div class="info-dialog-top">
+        <h3 id="disclosure-title">How Feedback &amp; Rewards Work</h3>
+        <button type="button" class="btn-minimal" id="close-disclosure-btn">Close</button>
+      </div>
+      <ul>
+        <li><strong>Continuous Tactile Feedback:</strong> Every click and selection gives immediate visual + haptic confirmation so interactions feel responsive.</li>
+        <li><strong>Fixed-Ratio Mastery (Every 3 Skills):</strong> Marking 3 skills <em>Understood</em> earns a visible Mastery Stamp and banks <strong>+20 Coins</strong> for your companion in the Pet Arena.</li>
+        <li><strong>Disclosed Curiosity Bonus (25% Chance):</strong> To keep studying fresh without tricks, meaningful study actions have a transparent <strong>25% chance</strong> (guaranteed by your 5th action) to trigger a <strong>+15 Coin Curiosity Bonus</strong>.</li>
+        <li><strong>Zero Punishment &amp; Full Autonomy:</strong> You never lose progress or streaks. Toggle <strong>Calm mode</strong> anytime to study without sparks or haptics.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="feedback.js?v=2"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

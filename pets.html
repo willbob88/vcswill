@@ -32,6 +32,8 @@
         <span class="hud-chip" id="hud-level" hidden>Lv. 1</span>
         <span class="hud-chip hud-chip--gold" id="hud-coins" hidden>0 Coins</span>
         <button type="button" class="hud-btn" id="sound-toggle" aria-pressed="false">Sound: Off</button>
+        <button type="button" class="hud-btn" id="calm-toggle" aria-pressed="false">Calm: Off</button>
+        <button type="button" class="hud-btn" id="open-odds-modal">Odds &amp; Design</button>
         <button type="button" class="hud-btn" id="open-save-modal">Save / Load Code</button>
       </div>
     </div>
@@ -95,6 +97,7 @@
               <div>
                 <div class="stage-name" id="pet-display-name">Companion</div>
                 <div class="stage-meta" id="pet-display-meta">Stage 1 · Hatchling</div>
+                <div class="stage-motto" id="pet-display-motto" hidden></div>
               </div>
               <div class="stage-meta" id="pet-display-band">Grades 6–8</div>
             </div>
@@ -135,6 +138,20 @@
               </div>
             </div>
 
+            <h3>Fixed-Ratio Milestones (Visible Goals)</h3>
+            <div class="quest-grid">
+              <div class="quest-box">
+                <div class="quest-title">Assignment Milestone</div>
+                <div class="quest-sub" id="quest-grades-label">0 / 3 logged · +75 XP &amp; +30 Coins</div>
+                <div class="meter"><div class="meter-fill meter-fill--hp" id="quest-grades-bar" style="width: 0%"></div></div>
+              </div>
+              <div class="quest-box">
+                <div class="quest-title">Skill Trial Milestone</div>
+                <div class="quest-sub" id="quest-trials-label">0 / 3 trials · +60 Coins &amp; +2 Stats</div>
+                <div class="meter"><div class="meter-fill meter-fill--stat" id="quest-trials-bar" style="width: 0%"></div></div>
+              </div>
+            </div>
+
             <h3>Year-Long Evolution Track</h3>
             <div class="evo-track" id="evo-track"></div>
 
@@ -143,6 +160,25 @@
 
             <h3 style="margin-top: 1.1rem;">Boss Badges Earned</h3>
             <div class="badge-row" id="dashboard-badges"></div>
+
+            <h3 style="margin-top: 1.15rem;">My Scholar Goal &amp; Pet Motto</h3>
+            <div class="identity-grid">
+              <div class="field">
+                <label for="scholar-goal-select">Weekly Focus (Meaning)</label>
+                <select id="scholar-goal-select">
+                  <option value="Master Causation">Master Causation</option>
+                  <option value="Sharpen Comparisons">Sharpen Comparisons</option>
+                  <option value="Track Continuity & Change">Track Continuity &amp; Change</option>
+                  <option value="Test Claims with Evidence">Test Claims with Evidence</option>
+                  <option value="Decode Prompt Stems">Decode Prompt Stems</option>
+                  <option value="Build Stronger Essays">Build Stronger Essays</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pet-motto-input">Custom Pet Motto (Ownership)</label>
+                <input type="text" id="pet-motto-input" maxlength="36" placeholder="e.g. Evidence Over Rumor">
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -437,11 +473,32 @@
     </div>
   </dialog>
 
+  <!-- =======================================================================
+       MODAL 3: TRANSPARENT REWARD ODDS & BEHAVIORAL DESIGN DISCLOSURE
+       ======================================================================= -->
+  <dialog class="arcade-dialog" id="odds-dialog" aria-labelledby="odds-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <h3 id="odds-dialog-title">Reward Schedules &amp; Ethical Design</h3>
+        <button type="button" class="arcade-btn arcade-btn--sm" id="close-odds-dialog">Close</button>
+      </div>
+      <p style="margin-top: 0; font-size: 0.86rem; color: var(--ink-muted);">
+        Built on White Hat gamification and transparent operant conditioning—designed for mastery and curiosity, never compulsion:
+      </p>
+      <ul style="margin: 0 0 0.75rem; padding-left: 1.15rem; font-size: 0.86rem; color: var(--ink-muted);">
+        <li style="margin-bottom: 0.45rem;"><strong style="color: var(--ink);">Continuous Haptics &amp; Visual Cues:</strong> Immediate tactile feedback on clicks, selections, and battle turns.</li>
+        <li style="margin-bottom: 0.45rem;"><strong style="color: var(--ink);">Fixed-Ratio Milestones (Visible Finish Line):</strong> Every 3 logged assignments grants <strong>+75 Bonus XP &amp; +30 Coins</strong>; every 3 Skill Trials grants <strong>+60 Bonus Coins &amp; +2 All Stats</strong>.</li>
+        <li style="margin-bottom: 0.45rem;"><strong style="color: var(--ink);">Disclosed Curiosity Bonus (25% Odds):</strong> Completing a grade log, Skill Trial, or battle victory has a transparent <strong>25% chance</strong> (guaranteed by every 5th action) to drop a surprise <strong>+25 Coins</strong>, <strong>+35 XP</strong>, or <strong>+1 All Stats</strong> spark.</li>
+        <li><strong style="color: var(--ink);">Zero Punishment &amp; Calm Mode Off-Ramp:</strong> You never lose XP, coins, or streaks on a missed question or sparring loss. Toggle <strong>Calm: On</strong> anytime to disable particles and haptics.</li>
+      </ul>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="feedback.js"></script>
-  <script src="pets/pet-data.js"></script>
-  <script src="pets/pet-art.js"></script>
-  <script src="pets/pet-game.js?v=2"></script>
+  <script src="feedback.js?v=2"></script>
+  <script src="pets/pet-data.js?v=2"></script>
+  <script src="pets/pet-art.js?v=2"></script>
+  <script src="pets/pet-game.js?v=3"></script>
 </body>
 </html>
