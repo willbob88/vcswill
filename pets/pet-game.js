@@ -5,7 +5,8 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "vcswill_pet_v1";
+  var STORAGE_KEY = "vcswill_pet_v2";
+  var LEGACY_STORAGE_KEYS = ["vcswill_pet_v1"];
   var DATA = window.PET_DATA;
   var ART = window.PET_ART;
 
@@ -143,6 +144,9 @@
 
   function loadState() {
     try {
+      LEGACY_STORAGE_KEYS.forEach(function (oldKey) {
+        localStorage.removeItem(oldKey);
+      });
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
