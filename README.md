@@ -1,80 +1,66 @@
-# Classroom Landing Page & Showcase (`vcswill`)
+# Reading, Writing & Thinking Help — Grades 6–12 (`vcswill`)
 
-Welcome! This website is built with **plain HTML, CSS, and a tiny bit of JavaScript**—meaning **no build tools, no software to install, and nothing complicated to break**. You can edit your site directly in your web browser on GitHub, and your live website updates automatically.
+A clean, minimalist website with dedicated **Reading**, **Writing**, and **Thinking** help sections for **Grades 6, 7, 8, 9, 10, 11, and 12**.
+
+Built with plain HTML, CSS, and a small JavaScript file—**no build tools, no software to install, and easy to edit right inside GitHub**.
 
 ---
 
-## What Is Inside This Repository
+## What Is Inside
 
-| File / Folder | What it does | Do you need to edit it? |
+| File | What it does | Do you need to edit it? |
 | --- | --- | --- |
-| `index.html` | All the text, headings, showcase cards, and links on your website | **Yes** — this is where you customize your content |
-| `images/` | Photos shown on your website | **Yes** — upload your own photos here |
-| `styles.css` | Colors, fonts, and layout (easy color palette at the very top) | **Optional** — change colors in the top section |
-| `script.js` | Makes the mobile menu, showcase filter buttons, and copy-email button work | **No** |
-| `.github/workflows/deploy.yml` | Automatically publishes your website to GitHub Pages whenever you save changes | **No** |
+| `index.html` | All content for Grades 6–12 (Reading, Writing, Thinking) and your contact info | **Yes** — edit guides and paste your links here |
+| `styles.css` | Minimalist design, spacing, and color settings at the top | **Optional** — change colors at the top if desired |
+| `script.js` | Powers the Grade 6–12 & Reading/Writing/Thinking filter buttons and study tip popups | **No** |
+| `.github/workflows/deploy.yml` | Automatically publishes your site to GitHub Pages when you save changes | **No** |
 
 ---
 
 ## Step 1: Turn On Your Free Website (One-Time Setup)
 
-1. Open your repository on GitHub: **https://github.com/willbob88/vcswill**
-2. Click **Settings** (top tab bar) &rarr; **Pages** (left sidebar).
+1. Open your repository: **https://github.com/willbob88/vcswill**
+2. Go to **Settings** &rarr; **Pages**.
 3. Under **Build and deployment** &rarr; **Source**, select **GitHub Actions**.
-4. Wait about 1 minute. Your live website will appear at:
-   **https://willbob88.github.io/vcswill/**
-
-Every time you edit a file and save ("Commit changes"), GitHub automatically republishes your site within ~30–60 seconds!
+4. In about 1 minute, your site will be live at **https://willbob88.github.io/vcswill/**.
 
 ---
 
-## Step 2: How to Edit Your Text (Right on GitHub)
+## Step 2: How to Edit or Link Your Own Guides (Right on GitHub)
 
-You do **not** need to install any coding programs:
-
-1. On GitHub, click **`index.html`**.
-2. Click the **pencil icon** (Edit this file) in the top-right corner.
-3. Look for the clearly labeled sections:
-   - `EDIT 1: PAGE TITLE & DESCRIPTION` — browser tab title
-   - `EDIT 2: TOP NAVIGATION BAR` — your classroom or website name
-   - `EDIT 3: HERO SECTION` — main headline and welcome message
-   - `EDIT 4: AT-A-GLANCE CLASS INFO STRIP` — focus areas, office hours, and updates
-   - `EDIT 5: FEATURED SHOWCASE` — highlighted projects, guides, and student work
-   - `EDIT 6: CLASS RESOURCES & HELPFUL LINKS` — links to your syllabus, Google Docs, Slides, or Classroom
-   - `EDIT 7: ABOUT THE TEACHER` — your bio and classroom values
-   - `EDIT 8: CONTACT & OFFICE HOURS` — your email address, room number, and office hours
-   - `EDIT 9: FOOTER` — copyright line
-4. Change the words between the tags (for example, change `<h1>Old Title</h1>` to `<h1>My New Title</h1>`).
-5. Click the green **Commit changes...** button at the top right, then click **Commit changes**.
-
----
-
-## Step 3: How to Swap Photos
-
-The starter photos live in the `images/` folder:
-- `images/hero-classroom.jpg` — main photo at the top
-- `images/showcase-projects.jpg` — first showcase card
-- `images/showcase-reading.jpg` — second showcase card
-- `images/showcase-gallery.jpg` — third showcase card
-
-**Easiest way to replace a photo:**
-1. Rename your new photo on your computer to match one of the names above (for example, `hero-classroom.jpg`).
-2. On GitHub, open the `images` folder, click **Add file** &rarr; **Upload files**, and drag your photo in.
-3. Click **Commit changes**.
+1. Open **`index.html`** on GitHub and click the **pencil icon** (Edit this file).
+2. Press `Ctrl+F` (or `Cmd+F` on Mac) and search for the grade you want—for example, `GRADE 8`.
+3. Under **Reading**, **Writing**, or **Thinking**, find any item:
+   ```html
+   <li>
+     <a class="resource-link" href="#" data-guide="Short study tip shown in a popup.">
+       <span>
+         <span class="resource-title">Guide Title Here</span>
+         <span class="resource-desc">Short one-line description.</span>
+       </span>
+       <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+     </a>
+   </li>
+   ```
+4. **Two easy ways to use each item:**
+   - **Link to a Google Doc, PDF, Slides, or webpage:** Replace `href="#"` with your real link, like `href="https://docs.google.com/..."`. Clicking it will open your link directly!
+   - **Keep it as a quick built-in study tip:** Leave `href="#"` and simply edit the sentence inside `data-guide="..."`. Clicking it opens a clean reading popup on the page.
+5. **To add another item**, copy one `<li>...</li>` block and paste it right below the previous one.
+6. Click **Commit changes**—your live website updates automatically in ~30–60 seconds!
 
 ---
 
-## Step 4: How to Change Colors
+## Step 3: Update Your Name & Contact Info
 
-1. On GitHub, open **`styles.css`** and click the **pencil icon**.
-2. At the very top under `EASY THEME SETTINGS`, change any color code:
-   - `--color-primary` controls buttons and main accents (currently forest green `#245946`).
-   - `--color-accent` controls small section labels (currently warm terracotta `#b85d38`).
-   - `--color-bg` controls the page background (currently warm paper `#faf7f2`).
-3. Click **Commit changes**.
+In **`index.html`**, update:
+- Your site name near the top (`Mr. Will's Study Guide`)
+- Your room number, office hours, and email (`teacher@example.edu`) near the bottom under `EDIT: HOW TO USE & CONTACT DETAILS`.
 
 ---
 
-## Previewing on Your Computer (Optional)
+## Direct Grade Links
 
-If you download this repository to your computer, simply **double-click `index.html`** to open and preview your website in Chrome, Safari, Firefox, or Edge—no server required!
+You can share a direct link to any grade level—for example:
+- `https://willbob88.github.io/vcswill/#grade-6`
+- `https://willbob88.github.io/vcswill/#grade-9`
+- `https://willbob88.github.io/vcswill/#grade-12`

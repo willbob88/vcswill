@@ -5,416 +5,926 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- =======================================================================
-       EDIT 1: PAGE TITLE & DESCRIPTION
-       This appears in the browser tab and when you share your link.
+       EDIT: SITE TITLE & DESCRIPTION
        ======================================================================= -->
-  <title>Mr. Will's Classroom — Projects, Resources & Showcase</title>
-  <meta name="description" content="Welcome to our classroom website: explore featured student projects, helpful study guides, weekly resources, and office hours.">
+  <title>Reading, Writing &amp; Thinking Help — Grades 6–12</title>
+  <meta name="description" content="A minimalist study and resource hub with Reading, Writing, and Thinking help for Grades 6, 7, 8, 9, 10, 11, and 12.">
 
-  <!-- Fonts: Fraunces (warm editorial serif) + Plus Jakarta Sans (clean body font) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Simple bookmark icon (favicon) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245946'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='18' font-weight='600'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4e43'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='15' font-weight='600'%3E6-12%3C/text%3E%3C/svg%3E">
 
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#grades">Skip to grade resources</a>
 
   <!-- =======================================================================
-       EDIT 2: TOP NAVIGATION BAR
-       Change the site name ("Mr. Will's Classroom") and initials ("W") below.
+       EDIT: SITE NAME IN THE TOP BAR
        ======================================================================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" id="brand-link">
-        <span class="brand-mark" aria-hidden="true">W</span>
-        <span>Mr. Will's Classroom</span>
-      </a>
-
-      <button
-        type="button"
-        class="nav-toggle"
-        id="nav-toggle"
-        aria-expanded="false"
-        aria-controls="site-nav"
-        aria-label="Open navigation menu"
-      >
-        Menu
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <ul class="nav-links">
-          <li><a href="#showcase">Showcase</a></li>
-          <li><a href="#resources">Resources</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <a class="btn btn--primary btn--sm" href="#contact" id="nav-contact-cta">Get in Touch</a>
+      <a class="brand" href="#top" id="brand-link">Mr. Will's Study Guide</a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#grades">Grades 6&ndash;12</a>
+        <a href="#about">How to Use</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="top">
     <!-- =====================================================================
-         EDIT 3: HERO SECTION (The first thing visitors see)
-         Change the headline, welcome message, and photo caption below.
-         To replace the photo, upload your own photo to images/hero-classroom.jpg
+         EDIT: INTRO HEADLINE & SUBTITLE
          ===================================================================== -->
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="eyebrow">Welcome to Our Learning Space</span>
-          <h1>Curiosity, craft, and projects built to share.</h1>
-          <p class="hero-lead">
-            A home for our classroom showcase, weekly learning guides, and helpful
-            resources for students and families—all organized in one easy place.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="#showcase" id="hero-showcase-btn">Explore the Showcase</a>
-            <a class="btn btn--secondary" href="#resources" id="hero-resources-btn">Browse Class Resources</a>
-          </div>
-        </div>
-
-        <div class="hero-media">
-          <div class="hero-frame">
-            <img
-              src="images/hero-classroom.jpg"
-              alt="Sunlit classroom desk with open lesson planner, books, and eucalyptus plant"
-              width="1200"
-              height="900"
-            >
-          </div>
-          <div class="hero-caption">
-            <span>Room 204 &middot; Spring &amp; Fall Semesters</span>
-            <span>Updated Weekly</span>
-          </div>
-        </div>
+    <section class="intro">
+      <div class="container">
+        <span class="intro-label">Grades 6 &ndash; 12 Resource Hub</span>
+        <h1>Reading, writing, and thinking help.</h1>
+        <p class="intro-subtitle">
+          Choose your grade level or skill below to find clear guides,
+          checklists, and practice tools for every step of the process.
+        </p>
       </div>
     </section>
 
     <!-- =====================================================================
-         EDIT 4: AT-A-GLANCE CLASS INFO STRIP
-         Update these three quick facts for students and parents.
+         GRADE & SKILL FILTER BAR (Works automatically — no need to edit)
          ===================================================================== -->
-    <section class="info-strip" aria-label="Classroom quick facts">
-      <div class="container">
-        <div class="info-grid reveal">
-          <div class="info-item">
-            <div class="info-label">Focus Areas</div>
-            <p class="info-value">Inquiry, Design &amp; Writing</p>
-            <p class="info-note">Hands-on projects that connect classroom ideas to the real world.</p>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Office Hours</div>
-            <p class="info-value">Tue &amp; Thu, 3:15 &ndash; 4:00 PM</p>
-            <p class="info-note">Drop by Room 204 for extra help, feedback, or study tips.</p>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Weekly Updates</div>
-            <p class="info-value">Posted Every Monday</p>
-            <p class="info-note">Find new study guides, slides, and project milestones below.</p>
-          </div>
+    <div class="controls-bar" role="region" aria-label="Filter by grade and skill">
+      <div class="container controls-inner">
+        <div class="control-group" role="group" aria-label="Filter by grade">
+          <span class="control-label">Grade</span>
+          <button type="button" class="filter-btn is-active" data-grade-filter="all" id="grade-filter-all">All</button>
+          <button type="button" class="filter-btn" data-grade-filter="6" id="grade-filter-6">6</button>
+          <button type="button" class="filter-btn" data-grade-filter="7" id="grade-filter-7">7</button>
+          <button type="button" class="filter-btn" data-grade-filter="8" id="grade-filter-8">8</button>
+          <button type="button" class="filter-btn" data-grade-filter="9" id="grade-filter-9">9</button>
+          <button type="button" class="filter-btn" data-grade-filter="10" id="grade-filter-10">10</button>
+          <button type="button" class="filter-btn" data-grade-filter="11" id="grade-filter-11">11</button>
+          <button type="button" class="filter-btn" data-grade-filter="12" id="grade-filter-12">12</button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Filter by skill">
+          <span class="control-label">Skill</span>
+          <button type="button" class="filter-btn is-active" data-skill-filter="all" id="skill-filter-all">All</button>
+          <button type="button" class="filter-btn" data-skill-filter="reading" id="skill-filter-reading">Reading</button>
+          <button type="button" class="filter-btn" data-skill-filter="writing" id="skill-filter-writing">Writing</button>
+          <button type="button" class="filter-btn" data-skill-filter="thinking" id="skill-filter-thinking">Thinking</button>
         </div>
       </div>
-    </section>
+    </div>
+
+    <div class="container filter-status-wrap">
+      <span id="filter-status" aria-live="polite">Showing all grades (6&ndash;12) &middot; Reading, Writing &amp; Thinking</span>
+      <button type="button" class="reset-link" id="reset-filters" hidden>Reset filters</button>
+    </div>
 
     <!-- =====================================================================
-         EDIT 5: FEATURED SHOWCASE
-         Add, remove, or edit the cards below to highlight student work,
-         favorite units, or creative projects.
-         Tip: Change data-category to "projects", "guides", or "student-work"
-         so the filter buttons match each card!
+         HOW TO EDIT ANY RESOURCE ITEM BELOW:
+         1. Change the title inside <span class="resource-title">...</span>
+         2. Change the short note inside <span class="resource-desc">...</span>
+         3. To link to your own Google Doc, PDF, Slides, or website:
+            replace href="#" with href="https://your-link-here.com"
+            (If left as href="#", clicking shows the quick guide in data-guide.)
+         4. To add a new item, copy one <li>...</li> block and paste it below.
          ===================================================================== -->
-    <section class="section section--alt" id="showcase">
-      <div class="container">
-        <div class="showcase-top">
-          <div class="section-header">
-            <span class="eyebrow">Featured Showcase</span>
-            <h2>Highlights from recent units</h2>
-            <p>
-              Explore a rotating collection of classroom projects, reading guides,
-              and student work from across the school year.
-            </p>
-          </div>
+    <div class="container grades-directory" id="grades">
 
-          <div class="filter-bar" role="group" aria-label="Filter showcase items">
-            <button type="button" class="filter-btn is-active" data-filter="all" id="filter-all">All</button>
-            <button type="button" class="filter-btn" data-filter="projects" id="filter-projects">Projects</button>
-            <button type="button" class="filter-btn" data-filter="guides" id="filter-guides">Guides</button>
-            <button type="button" class="filter-btn" data-filter="student-work" id="filter-student-work">Student Work</button>
-          </div>
+      <!-- ===================================================================
+           GRADE 6
+           =================================================================== -->
+      <section class="grade-section" id="grade-6" data-grade="6">
+        <div class="grade-header">
+          <h2>Grade 6</h2>
+          <p class="grade-focus">Building strong foundations in comprehension, clear paragraphs, and curiosity.</p>
         </div>
 
-        <div class="showcase-grid" id="showcase-grid">
-          <!-- Card 1 -->
-          <article class="showcase-card reveal" data-category="projects">
-            <div class="showcase-thumb">
-              <img
-                src="images/showcase-projects.jpg"
-                alt="Wooden geometric models, drafting pencils, and graph paper sketches on a wooden table"
-                width="1200"
-                height="900"
-                loading="lazy"
-              >
-            </div>
-            <div class="showcase-body">
-              <div class="showcase-meta">Hands-On Project</div>
-              <h3>Everyday Engineering Studio</h3>
-              <p>
-                Students sketch, prototype, and test simple structures using everyday
-                materials while documenting each iteration in a lab notebook.
-              </p>
-              <button
-                type="button"
-                class="showcase-link"
-                data-modal-title="Everyday Engineering Studio"
-                data-modal-category="Hands-On Project"
-                data-modal-body="During this 3-week unit, students explore geometry, balance, and iteration. Each group begins with paper sketches, tests a small-scale model, records measurements, and presents what they improved in their final build. Replace this text (or swap this button for a Google Slides link) with your own unit overview!"
-              >
-                Read project notes <span aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
-          </article>
+        <div class="skill-grid">
+          <div class="skill-column" data-skill="reading">
+            <h3 class="skill-heading">Reading</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Use the Somebody-Wanted-But-So-Then framework to summarize any story in two or three clear sentences without retelling every small detail.">
+                  <span>
+                    <span class="resource-title">Summarizing Stories &amp; Chapters</span>
+                    <span class="resource-desc">How to find the main idea and key turning points.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="When you meet an unfamiliar word, read the sentence before and after it. Look for synonyms, examples, or contrast clues like 'however' and 'unlike'.">
+                  <span>
+                    <span class="resource-title">Using Context Clues</span>
+                    <span class="resource-desc">Simple ways to unlock unfamiliar vocabulary while reading.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Track what a character says, thinks, does, and how others react to them. Ask: how is this character changing from the start of the story?">
+                  <span>
+                    <span class="resource-title">Tracking Character Changes</span>
+                    <span class="resource-desc">Noticing traits, actions, and motivations across a text.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
-          <!-- Card 2 -->
-          <article class="showcase-card reveal" data-category="guides">
-            <div class="showcase-thumb">
-              <img
-                src="images/showcase-reading.jpg"
-                alt="Open illustrated reference book, clothbound books, and fountain pen on warm linen"
-                width="1200"
-                height="900"
-                loading="lazy"
-              >
-            </div>
-            <div class="showcase-body">
-              <div class="showcase-meta">Reading &amp; Writing Guide</div>
-              <h3>Field Notes &amp; Reading List</h3>
-              <p>
-                A curated seasonal book list paired with our one-page annotation
-                guide to help students read closely and build strong arguments.
-              </p>
-              <button
-                type="button"
-                class="showcase-link"
-                data-modal-title="Field Notes & Reading List"
-                data-modal-category="Reading & Writing Guide"
-                data-modal-body="Our reading guide breaks close reading into three friendly steps: Notice, Question, and Connect. Students use simple margin symbols and weekly reflection prompts to prepare for class discussions. You can link this directly to a PDF or Google Doc in your Drive."
-              >
-                Read guide notes <span aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
-          </article>
+          <div class="skill-column" data-skill="writing">
+            <h3 class="skill-heading">Writing</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="A strong paragraph has one clear topic sentence, two or three supporting details, an explanation of why they matter, and a wrap-up sentence.">
+                  <span>
+                    <span class="resource-title">Building a Clear Paragraph</span>
+                    <span class="resource-desc">Topic sentences, supporting details, and closing lines.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Show instead of only telling by adding one specific sensory detail—what a scene looked, sounded, or felt like in the moment.">
+                  <span>
+                    <span class="resource-title">Personal Narrative Basics</span>
+                    <span class="resource-desc">Zooming in on one moment with vivid, specific details.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Read your draft out loud slowly. Wherever you naturally pause or stumble, check punctuation, missing words, or run-on sentences.">
+                  <span>
+                    <span class="resource-title">Simple Editing Checklist</span>
+                    <span class="resource-desc">Quick checks for capitals, punctuation, and clear sentences.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
-          <!-- Card 3 -->
-          <article class="showcase-card reveal" data-category="student-work">
-            <div class="showcase-thumb">
-              <img
-                src="images/showcase-gallery.jpg"
-                alt="Bright school studio wall showcasing framed student watercolor and botanical drawings"
-                width="1200"
-                height="900"
-                loading="lazy"
-              >
-            </div>
-            <div class="showcase-body">
-              <div class="showcase-meta">Student Exhibition</div>
-              <h3>Spring Gallery Walk</h3>
-              <p>
-                Highlights from our end-of-term showcase featuring illustrated
-                research posters, reflection essays, and creative studio studies.
-              </p>
-              <button
-                type="button"
-                class="showcase-link"
-                data-modal-title="Spring Gallery Walk"
-                data-modal-category="Student Exhibition"
-                data-modal-body="At the close of each term, students curate their proudest piece of work alongside a short artist or researcher statement explaining their process. Families and fellow classes are invited to walk the gallery and leave encouraging feedback notes."
-              >
-                Read gallery notes <span aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
-          </article>
+          <div class="skill-column" data-skill="thinking">
+            <h3 class="skill-heading">Thinking</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Ask: Can this statement be checked and proved true or false (fact), or is it a belief or judgment people might reasonably disagree on (opinion)?">
+                  <span>
+                    <span class="resource-title">Fact vs. Opinion</span>
+                    <span class="resource-desc">Spotting verifiable facts versus personal judgments.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Move beyond 'What happened?' questions. Practice starting questions with 'Why might...', 'How would this change if...', and 'What caused...'.">
+                  <span>
+                    <span class="resource-title">Asking Deeper Questions</span>
+                    <span class="resource-desc">Moving from quick recall to curious 'why' and 'how' questions.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Before starting a big assignment, break it into three small steps and estimate how long each step will take.">
+                  <span>
+                    <span class="resource-title">Breaking Down Big Tasks</span>
+                    <span class="resource-desc">Turning overwhelming assignments into manageable steps.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- ===================================================================
+           GRADE 7
+           =================================================================== -->
+      <section class="grade-section" id="grade-7" data-grade="7">
+        <div class="grade-header">
+          <h2>Grade 7</h2>
+          <p class="grade-focus">Supporting ideas with text evidence, smooth essay flow, and multiple perspectives.</p>
+        </div>
+
+        <div class="skill-grid">
+          <div class="skill-column" data-skill="reading">
+            <h3 class="skill-heading">Reading</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="A topic is one word (like 'friendship'). A theme is a full sentence about what the story suggests about life or human nature.">
+                  <span>
+                    <span class="resource-title">Finding Theme vs. Topic</span>
+                    <span class="resource-desc">Turning one-word topics into thoughtful theme statements.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Notice who is telling the story and what they can—or cannot—see. Ask how the scene would feel different from another character's eyes.">
+                  <span>
+                    <span class="resource-title">Point of View &amp; Perspective</span>
+                    <span class="resource-desc">How a narrator shapes what readers notice and trust.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Pick the shortest quote that directly proves your point—not a whole paragraph. Always explain in your own words what the quote shows.">
+                  <span>
+                    <span class="resource-title">Selecting Strong Text Evidence</span>
+                    <span class="resource-desc">Choosing concise quotes that directly back up your answer.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="writing">
+            <h3 class="skill-heading">Writing</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Introduce every quote with brief context (who is speaking or what is happening), blend it into your sentence, and follow with two sentences of explanation.">
+                  <span>
+                    <span class="resource-title">Integrating Quotes Smoothly</span>
+                    <span class="resource-desc">Introducing, embedding, and explaining text evidence.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Use transitions that show how ideas connect—not just 'First, Second, Third'. Try 'In contrast', 'As a result', or 'Building on this'.">
+                  <span>
+                    <span class="resource-title">Transitions That Connect Ideas</span>
+                    <span class="resource-desc">Linking paragraphs and sentences so essays flow naturally.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Informational essays teach a reader clearly: start with a clear focus statement, group related facts logically, and end by explaining why the topic matters.">
+                  <span>
+                    <span class="resource-title">Informational Essay Structure</span>
+                    <span class="resource-desc">Organizing facts, explanations, and clear conclusions.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="thinking">
+            <h3 class="skill-heading">Thinking</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="When two people disagree, write down the strongest reason each side has before deciding where you stand.">
+                  <span>
+                    <span class="resource-title">Comparing Multiple Perspectives</span>
+                    <span class="resource-desc">Understanding different viewpoints fairly before judging.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="An inference combines what the text literally says plus your background knowledge. Always ask: 'What clues led me to think that?'">
+                  <span>
+                    <span class="resource-title">Making Grounded Inferences</span>
+                    <span class="resource-desc">Reading between the lines without guessing wildly.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Just because Event B happened after Event A does not prove Event A caused Event B. Look for direct connections and other possible causes.">
+                  <span>
+                    <span class="resource-title">Cause vs. Coincidence</span>
+                    <span class="resource-desc">Checking whether one event truly caused another.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           GRADE 8
+           =================================================================== -->
+      <section class="grade-section" id="grade-8" data-grade="8">
+        <div class="grade-header">
+          <h2>Grade 8</h2>
+          <p class="grade-focus">Analyzing author's craft, crafting fair arguments, and evaluating sources.</p>
+        </div>
+
+        <div class="skill-grid">
+          <div class="skill-column" data-skill="reading">
+            <h3 class="skill-heading">Reading</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Circle three words in a passage that carry strong emotional weight. Ask: why did the author choose this exact word instead of a more neutral one?">
+                  <span>
+                    <span class="resource-title">Word Choice, Tone &amp; Mood</span>
+                    <span class="resource-desc">How specific language shapes emotion and meaning.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="When reading an article, underline the author's main claim first, then check whether the evidence comes from data, experts, or personal stories.">
+                  <span>
+                    <span class="resource-title">Reading Nonfiction Critically</span>
+                    <span class="resource-desc">Identifying claims, evidence types, and author's purpose.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Use three quick margin marks while reading: a star for key ideas, a question mark for confusing lines, and a brief note when something connects to earlier chapters.">
+                  <span>
+                    <span class="resource-title">Active Annotation Guide</span>
+                    <span class="resource-desc">Simple margin habits that make discussion and essays easier.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="writing">
+            <h3 class="skill-heading">Writing</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="State a clear, arguable claim, support it with credible evidence, address a fair counterclaim, and explain why your reasoning still holds up.">
+                  <span>
+                    <span class="resource-title">Argument Writing &amp; Counterclaims</span>
+                    <span class="resource-desc">Making a clear case and responding fairly to other views.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Trim filler words like 'very', 'really', and 'in my opinion'. Replace weak verbs with exact ones to make sentences sharper and more confident.">
+                  <span>
+                    <span class="resource-title">Revising for Clarity &amp; Conciseness</span>
+                    <span class="resource-desc">Cutting clutter and tightening sentences during revision.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Good conclusions do not just repeat the introduction word-for-word. Briefly synthesize your main points and leave the reader with a clear takeaway.">
+                  <span>
+                    <span class="resource-title">Strong Introductions &amp; Conclusions</span>
+                    <span class="resource-desc">Opening with purpose and ending with a lasting point.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="thinking">
+            <h3 class="skill-heading">Thinking</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Before trusting a website, check four things: Who wrote it? What is their purpose? What evidence do they cite? Do other reliable sources confirm it?">
+                  <span>
+                    <span class="resource-title">Evaluating Online Sources</span>
+                    <span class="resource-desc">Checking authorship, evidence, and reliability quickly.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Watch out for hasty generalizations (judging a whole group from one example) and personal attacks that dodge the actual argument.">
+                  <span>
+                    <span class="resource-title">Spotting Weak Reasoning</span>
+                    <span class="resource-desc">Recognizing common shortcuts and shaky arguments.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="In class discussions, respond to the idea rather than the person. Try: 'I hear your point about X; one question I still have is Y.'">
+                  <span>
+                    <span class="resource-title">Thoughtful Discussion Habits</span>
+                    <span class="resource-desc">Listening closely and building on classmates' ideas.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           GRADE 9
+           =================================================================== -->
+      <section class="grade-section" id="grade-9" data-grade="9">
+        <div class="grade-header">
+          <h2>Grade 9</h2>
+          <p class="grade-focus">Transitioning to high school close reading, analytical theses, and inquiry.</p>
+        </div>
+
+        <div class="skill-grid">
+          <div class="skill-column" data-skill="reading">
+            <h3 class="skill-heading">Reading</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Read a short passage three times: first for literal meaning, second for patterns (repetition, imagery, contrast), and third to ask what those choices reveal.">
+                  <span>
+                    <span class="resource-title">Close Reading Literature</span>
+                    <span class="resource-desc">Moving from plot summary to analyzing patterns and craft.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Look at how an author appeals to trust (ethos), emotion (pathos), and logic (logos)—and ask who the intended audience is.">
+                  <span>
+                    <span class="resource-title">Intro to Rhetorical Choices</span>
+                    <span class="resource-desc">Understanding audience, purpose, and persuasive appeals.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="With older or dense texts, break long sentences at commas and semicolons, identify the main subject and verb first, then add back the details.">
+                  <span>
+                    <span class="resource-title">Navigating Complex Texts</span>
+                    <span class="resource-desc">Strategies for dense prose, speeches, and classic literature.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="writing">
+            <h3 class="skill-heading">Writing</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Test your thesis: Could a reasonable reader argue a different interpretation? Does it explain 'how' or 'why' rather than just stating a fact?">
+                  <span>
+                    <span class="resource-title">Writing an Analytical Thesis</span>
+                    <span class="resource-desc">Crafting specific, defensible claims that drive an essay.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Keep plot summary brief—just enough context for the reader to follow. Spend at least two-thirds of each body paragraph analyzing how the evidence proves your claim.">
+                  <span>
+                    <span class="resource-title">Analysis Over Summary</span>
+                    <span class="resource-desc">Explaining meaning and significance instead of retelling plot.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Vary sentence length deliberately. Pair a detailed complex sentence with a shorter, direct sentence to highlight your key point.">
+                  <span>
+                    <span class="resource-title">Sentence Variety &amp; Rhythm</span>
+                    <span class="resource-desc">Making analytical writing clearer and more engaging to read.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="thinking">
+            <h3 class="skill-heading">Thinking</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Great inquiry questions are open-ended, grounded in evidence, and invite genuine exploration rather than a single yes-or-no answer.">
+                  <span>
+                    <span class="resource-title">Forming Inquiry Questions</span>
+                    <span class="resource-desc">Designing strong questions for seminars and research.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="When comparing two claims, check the quality of the evidence behind each one—not just which argument sounds more emotional or confident.">
+                  <span>
+                    <span class="resource-title">Weighing Competing Claims</span>
+                    <span class="resource-desc">Comparing evidence quality across conflicting arguments.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Practice noting what you already know, what still feels fuzzy, and one concrete question you want to bring to class or office hours.">
+                  <span>
+                    <span class="resource-title">Self-Checking Understanding</span>
+                    <span class="resource-desc">Spotting gaps in your understanding before tests or essays.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           GRADE 10
+           =================================================================== -->
+      <section class="grade-section" id="grade-10" data-grade="10">
+        <div class="grade-header">
+          <h2>Grade 10</h2>
+          <p class="grade-focus">Synthesizing multiple texts, structured research writing, and recognizing nuance.</p>
+        </div>
+
+        <div class="skill-grid">
+          <div class="skill-column" data-skill="reading">
+            <h3 class="skill-heading">Reading</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Put two texts in conversation: Where do they agree, where do they diverge, and how does reading them side-by-side reveal something neither says alone?">
+                  <span>
+                    <span class="resource-title">Reading Across Multiple Texts</span>
+                    <span class="resource-desc">Connecting ideas, tensions, and echoes between sources.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Ask when and where a text was written, what events or debates surrounded it, and how that context shapes the writer's assumptions.">
+                  <span>
+                    <span class="resource-title">Historical &amp; Cultural Context</span>
+                    <span class="resource-desc">Situating literature and nonfiction in their time and place.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Pay attention to pacing, shifts in time, and how an author orders paragraphs or scenes—structure itself communicates meaning.">
+                  <span>
+                    <span class="resource-title">Analyzing Structure &amp; Shifts</span>
+                    <span class="resource-desc">Noticing how organization and turning points build meaning.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="writing">
+            <h3 class="skill-heading">Writing</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Organize research notes by sub-topic rather than by source. That way your paragraphs synthesize multiple voices instead of summarizing one article at a time.">
+                  <span>
+                    <span class="resource-title">Research Writing &amp; Note Organization</span>
+                    <span class="resource-desc">Moving cleanly from research notes to an organized outline.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Quote when exact wording matters; paraphrase when the idea matters more than the phrasing. Cite both so readers can trace every claim back to its source.">
+                  <span>
+                    <span class="resource-title">Paraphrasing &amp; Citations (MLA/APA)</span>
+                    <span class="resource-desc">Giving clear credit and avoiding accidental plagiarism.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Academic voice does not mean stiff or robotic. Aim for clear, precise wording that sounds thoughtful, calm, and fair to opposing evidence.">
+                  <span>
+                    <span class="resource-title">Developing Clear Academic Voice</span>
+                    <span class="resource-desc">Writing with authority and clarity without sounding stiff.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="thinking">
+            <h3 class="skill-heading">Thinking</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Notice your own confirmation bias—the habit of accepting evidence that agrees with you while scrutinizing evidence that challenges you.">
+                  <span>
+                    <span class="resource-title">Bias &amp; Perspective Checks</span>
+                    <span class="resource-desc">Recognizing framing, omission, and confirmation bias.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Practice spotting straw man arguments, false dilemmas ('either A or B' when other options exist), and slippery-slope claims.">
+                  <span>
+                    <span class="resource-title">Common Logical Fallacies</span>
+                    <span class="resource-desc">A practical guide to errors in reasoning and persuasion.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Real issues rarely fit into '100% good' or '100% bad'. Practice using qualifying words like 'although', 'primarily', and 'under certain conditions'.">
+                  <span>
+                    <span class="resource-title">Embracing Nuance</span>
+                    <span class="resource-desc">Holding complexity instead of oversimplifying tough topics.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           GRADE 11
+           =================================================================== -->
+      <section class="grade-section" id="grade-11" data-grade="11">
+        <div class="grade-header">
+          <h2>Grade 11</h2>
+          <p class="grade-focus">Deep rhetorical analysis, synthesis essays, and defending nuanced positions.</p>
+        </div>
+
+        <div class="skill-grid">
+          <div class="skill-column" data-skill="reading">
+            <h3 class="skill-heading">Reading</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Map the rhetorical situation before analyzing devices: Speaker, Purpose, Audience, Context, and Exigence (what urgent problem prompted the text?).">
+                  <span>
+                    <span class="resource-title">Rhetorical Analysis Framework</span>
+                    <span class="resource-desc">Unpacking how speeches and essays persuade specific audiences.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="When reading primary documents, separate what the author explicitly states from the unspoken values and tensions of the era.">
+                  <span>
+                    <span class="resource-title">Reading Primary Sources &amp; Essays</span>
+                    <span class="resource-desc">Interpreting historical documents, manifestos, and essays.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Track subtle shifts in tone—such as irony, concession, or understatement—where a writer's surface words signal a deeper critique.">
+                  <span>
+                    <span class="resource-title">Irony, Satire &amp; Subtext</span>
+                    <span class="resource-desc">Catching implied meaning when writers mean more than they say.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="writing">
+            <h3 class="skill-heading">Writing</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="In a synthesis essay, your argument leads the paragraph. Bring in two or more sources to support, complicate, or sharpen your own line of reasoning.">
+                  <span>
+                    <span class="resource-title">Synthesis Essay Strategy</span>
+                    <span class="resource-desc">Weaving multiple sources into one cohesive, original argument.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Every paragraph should clearly advance your thesis—not merely add another example. Check the first sentence of each paragraph together as a mini-outline.">
+                  <span>
+                    <span class="resource-title">Building a Line of Reasoning</span>
+                    <span class="resource-desc">Ensuring every claim and paragraph builds logically forward.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Under timed conditions, spend the first 5–7 minutes reading closely and outlining your thesis and topic sentences. A clear plan saves rewriting later.">
+                  <span>
+                    <span class="resource-title">Timed Essay Planning</span>
+                    <span class="resource-desc">Pacing, outlining, and revising cleanly under a clock.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="thinking">
+            <h3 class="skill-heading">Thinking</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Ask what underlying belief must be true for an argument to work. Examining hidden premises often unlocks the deepest critique.">
+                  <span>
+                    <span class="resource-title">Uncovering Hidden Assumptions</span>
+                    <span class="resource-desc">Identifying unspoken premises underneath persuasive claims.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Before defending your position, state the strongest version of the opposing argument (steel-manning). If your view still holds, it is far more persuasive.">
+                  <span>
+                    <span class="resource-title">Steel-Manning Opposing Views</span>
+                    <span class="resource-desc">Testing your ideas against the strongest possible counterargument.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Look beyond single causes: map how incentives, policies, culture, and individual choices interact inside a larger system.">
+                  <span>
+                    <span class="resource-title">Systems &amp; Trade-Off Thinking</span>
+                    <span class="resource-desc">Seeing unintended consequences and competing priorities.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           GRADE 12
+           =================================================================== -->
+      <section class="grade-section" id="grade-12" data-grade="12">
+        <div class="grade-header">
+          <h2>Grade 12</h2>
+          <p class="grade-focus">Independent critical reading, college-ready writing, and reflective inquiry.</p>
+        </div>
+
+        <div class="skill-grid">
+          <div class="skill-column" data-skill="reading">
+            <h3 class="skill-heading">Reading</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Try viewing the same text through different critical lenses—historical, psychological, structural, or ethical—to uncover richer interpretations.">
+                  <span>
+                    <span class="resource-title">Reading Through Critical Lenses</span>
+                    <span class="resource-desc">Exploring multiple interpretive frameworks in literature.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="When reading academic articles, read the abstract, introduction, headings, and conclusion first to grasp the argument before diving into dense middle sections.">
+                  <span>
+                    <span class="resource-title">Reading College-Level Articles</span>
+                    <span class="resource-desc">Tackling scholarly papers efficiently and accurately.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Prepare for seminar by marking one tension or ambiguity in the text—a spot where two thoughtful readers could reasonably disagree.">
+                  <span>
+                    <span class="resource-title">Seminar &amp; Independent Inquiry Prep</span>
+                    <span class="resource-desc">Turning close reading notes into rich seminar questions.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="writing">
+            <h3 class="skill-heading">Writing</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="Strong personal statements focus on a specific turning point or quiet curiosity, reflect honestly on what changed, and sound authentically like you.">
+                  <span>
+                    <span class="resource-title">Personal Statements &amp; Reflection</span>
+                    <span class="resource-desc">Drafting authentic college, scholarship, and reflective essays.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="For longer papers, reverse-outline your draft: write a 5-word summary next to each paragraph to check for repetition, drift, or missing transitions.">
+                  <span>
+                    <span class="resource-title">Long-Form &amp; Capstone Revision</span>
+                    <span class="resource-desc">Using reverse outlines to sharpen sustained arguments.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Do two separate final passes: one purely for clarity and flow of ideas, and a second solely for precision of language, citations, and formatting.">
+                  <span>
+                    <span class="resource-title">Polishing Prose for Clarity</span>
+                    <span class="resource-desc">Editing for precision, economy, and authoritative style.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-column" data-skill="thinking">
+            <h3 class="skill-heading">Thinking</h3>
+            <ul class="resource-list">
+              <li>
+                <a class="resource-link" href="#" data-guide="When facing an ethical dilemma, identify who is affected, what values are in tension, and what principle you would stand behind consistently.">
+                  <span>
+                    <span class="resource-title">Ethical &amp; Principled Reasoning</span>
+                    <span class="resource-desc">Working carefully through dilemmas with competing values.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="Strong thinkers treat changing their mind when new evidence appears as a strength. Ask: 'What evidence would change my view on this topic?'">
+                  <span>
+                    <span class="resource-title">Intellectual Humility &amp; Revision</span>
+                    <span class="resource-desc">Updating beliefs thoughtfully in light of better evidence.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a class="resource-link" href="#" data-guide="After finishing a major project, take five minutes to record what worked, where you got stuck, and one habit you will carry into college or work.">
+                  <span>
+                    <span class="resource-title">Metacognition &amp; Self-Direction</span>
+                    <span class="resource-desc">Reflecting on how you learn best beyond high school.</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- =====================================================================
-         EDIT 6: CLASS RESOURCES & HELPFUL LINKS
-         Replace href="#contact" with links to your Google Docs, Slides,
-         Google Classroom, Canvas, or PDF files!
+         EDIT: HOW TO USE & CONTACT DETAILS
+         Replace teacher@example.edu in both places below with your real email.
          ===================================================================== -->
-    <section class="section" id="resources">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Helpful Links</span>
-          <h2>Class resources &amp; materials</h2>
+    <section class="bottom-section" id="about">
+      <div class="container bottom-grid">
+        <div>
+          <h2>How to use this site</h2>
           <p>
-            Everything students and families need to stay organized. Click any
-            item below to open the guide (replace each link with your own URL).
-          </p>
-        </div>
-
-        <div class="resource-list">
-          <a class="resource-item reveal" href="#contact" id="resource-syllabus">
-            <div>
-              <h3>Course Syllabus &amp; Expectations</h3>
-              <p>Grading overview, classroom norms, and key dates for the semester.</p>
-            </div>
-            <span class="resource-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-
-          <a class="resource-item reveal" href="#contact" id="resource-calendar">
-            <div>
-              <h3>Weekly Pacing &amp; Assignment Calendar</h3>
-              <p>See what we are covering this week and what is coming up next.</p>
-            </div>
-            <span class="resource-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-
-          <a class="resource-item reveal" href="#contact" id="resource-study-guides">
-            <div>
-              <h3>Study Guides &amp; Practice Sheets</h3>
-              <p>Downloadable review packets and vocabulary checklists for each unit.</p>
-            </div>
-            <span class="resource-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-
-          <a class="resource-item reveal" href="#contact" id="resource-families">
-            <div>
-              <h3>Family Welcome Packet</h3>
-              <p>How to support learning at home and the best ways to reach me.</p>
-            </div>
-            <span class="resource-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         EDIT 7: ABOUT THE TEACHER
-         Tell visitors a bit about yourself and how your classroom works.
-         ===================================================================== -->
-    <section class="section section--alt" id="about">
-      <div class="container about-grid">
-        <div class="about-copy reveal">
-          <span class="eyebrow">About the Teacher</span>
-          <h2>Building confident, curious learners every day.</h2>
-          <p>
-            Hello! Welcome to my classroom page. I believe the best learning
-            happens when students feel safe asking big questions, trying new
-            ideas, and revising their work with pride.
+            Use the Grade and Skill buttons above to narrow down to exactly what
+            you need—whether that is a quick paragraph checklist in Grade 6 or
+            synthesis essay planning in Grade 11.
           </p>
           <p>
-            Use this website to see what we are creating in class, grab extra
-            copies of handouts, or check upcoming office hours. Feel free to
-            replace this paragraph with your own background, favorite books, or
-            a fun fact your students will enjoy!
+            Need help finding something or want to suggest a guide? Stop by
+            office hours or send a quick message anytime.
           </p>
         </div>
 
-        <aside class="about-values reveal" aria-label="Classroom values">
-          <h3>How our classroom works</h3>
-          <ul class="value-list">
-            <li>
-              <strong>Questions come first</strong>
-              <span>Every great project starts with noticing something interesting and asking why.</span>
-            </li>
-            <li>
-              <strong>Progress over perfection</strong>
-              <span>Drafts, mistakes, and revisions are celebrated as part of real learning.</span>
-            </li>
-            <li>
-              <strong>Clear communication</strong>
-              <span>Students and families always know what is expected and where to find support.</span>
-            </li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         EDIT 8: CONTACT & OFFICE HOURS
-         Replace "teacher@example.edu" in BOTH places below with your real email.
-         ===================================================================== -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-card reveal">
-          <div>
-            <span class="eyebrow">Get in Touch</span>
-            <h2>Have a question? Reach out anytime.</h2>
-            <p>
-              Whether you are a student needing help on an assignment or a
-              family member with a quick question, email is the fastest way to
-              reach me. I aim to reply within one school day.
-            </p>
-            <div class="contact-actions">
-              <a class="btn btn--light" href="mailto:teacher@example.edu" id="email-link">
-                Send an Email
-              </a>
-              <button
-                type="button"
-                class="btn btn--ghost-light"
-                id="copy-email-btn"
-                data-email="teacher@example.edu"
-              >
-                Copy Email Address
-              </button>
-            </div>
-            <div class="copy-status" id="copy-status" role="status" aria-live="polite"></div>
+        <div id="contact">
+          <h2>Questions &amp; office hours</h2>
+          <p>
+            Room 204 &middot; Tuesdays &amp; Thursdays, 3:15 &ndash; 4:00 PM.<br>
+            Email: <strong>teacher@example.edu</strong>
+          </p>
+          <div class="contact-meta">
+            <a class="btn-minimal btn-minimal--primary" href="mailto:teacher@example.edu" id="email-link">Send an Email</a>
+            <button type="button" class="btn-minimal" id="copy-email-btn" data-email="teacher@example.edu">Copy Email</button>
           </div>
-
-          <dl class="contact-details">
-            <div class="contact-row">
-              <dt>Email</dt>
-              <dd>teacher@example.edu</dd>
-            </div>
-            <div class="contact-row">
-              <dt>Classroom</dt>
-              <dd>Building B, Room 204</dd>
-            </div>
-            <div class="contact-row">
-              <dt>Office Hours</dt>
-              <dd>Tuesdays &amp; Thursdays, 3:15 &ndash; 4:00 PM</dd>
-            </div>
-          </dl>
+          <div class="copy-status" id="copy-status" role="status" aria-live="polite"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =======================================================================
-       EDIT 9: FOOTER
-       Update your name in the copyright line below.
-       ======================================================================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="current-year">2026</span> Mr. Will's Classroom. Built for easy sharing.</p>
-      <div class="footer-links">
-        <a href="#top">Back to top</a>
-        <a href="#showcase">Showcase</a>
-        <a href="#resources">Resources</a>
-        <a href="#contact">Contact</a>
-      </div>
+      <span>&copy; <span id="current-year">2026</span> Mr. Will's Study Guide</span>
+      <a href="#top">Back to top &uarr;</a>
     </div>
   </footer>
 
-  <!-- Interactive dialog for reading showcase project notes -->
-  <dialog class="detail-dialog" id="project-dialog" aria-labelledby="dialog-title">
+  <!-- Quick study guide modal for starter items (until you swap href="#" for a URL) -->
+  <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="dialog-title">
     <div class="dialog-inner">
-      <div class="dialog-header">
+      <div class="dialog-top">
         <div>
-          <span class="eyebrow" id="dialog-category">Project</span>
-          <h3 id="dialog-title">Project Title</h3>
+          <span class="dialog-meta" id="dialog-meta">Guide</span>
+          <h3 id="dialog-title">Topic</h3>
         </div>
-        <button type="button" class="dialog-close" id="dialog-close" aria-label="Close dialog">&times;</button>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Close guide">&times;</button>
       </div>
       <p class="dialog-body" id="dialog-body"></p>
-      <button type="button" class="btn btn--primary btn--sm" id="dialog-done">Close</button>
+      <button type="button" class="btn-minimal btn-minimal--primary" id="dialog-done">Close</button>
     </div>
   </dialog>
 

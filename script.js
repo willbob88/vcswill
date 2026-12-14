@@ -1,11 +1,9 @@
 /* ==========================================================================
-   SIMPLE INTERACTIVITY FOR THE CLASSROOM WEBSITE
-   You do not need to edit this file to update your website text or photos.
+   SIMPLE INTERACTIVITY FOR GRADES 6–12 STUDY HUB
+   You do not need to edit this file to update guides or links.
    ========================================================================== */
 (function () {
   "use strict";
-
-  document.documentElement.classList.add("js-ready");
 
   /* 1. Automatic footer year */
   var yearEl = document.getElementById("current-year");
@@ -13,66 +11,129 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  /* 2. Mobile navigation toggle */
-  var navToggle = document.getElementById("nav-toggle");
-  var siteNav = document.getElementById("site-nav");
-  if (navToggle && siteNav) {
-    navToggle.addEventListener("click", function () {
-      var isOpen = siteNav.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-      navToggle.textContent = isOpen ? "Close" : "Menu";
+  /* 2. Grade & Skill Filtering */
+  var activeGrade = "all";
+  var activeSkill = "all";
+
+  var gradeButtons = document.querySelectorAll("[data-grade-filter]");
+  var skillButtons = document.querySelectorAll("[data-skill-filter]");
+  var gradeSections = document.querySelectorAll(".grade-section");
+  var statusEl = document.getElementById("filter-status");
+  var resetBtn = document.getElementById("reset-filters");
+
+  var skillLabels = {
+    all: "Reading, Writing & Thinking",
+    reading: "Reading",
+    writing: "Writing",
+    thinking: "Thinking"
+  };
+
+  function applyFilters() {
+    gradeButtons.forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-grade-filter") === activeGrade);
     });
 
-    siteNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        siteNav.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
-        navToggle.textContent = "Menu";
+    skillButtons.forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-skill-filter") === activeSkill);
+    });
+
+    gradeSections.forEach(function (section) {
+      var grade = section.getAttribute("data-grade");
+      var gradeMatches = activeGrade === "all" || grade === activeGrade;
+      section.classList.toggle("is-hidden", !gradeMatches);
+
+      var grid = section.querySelector(".skill-grid");
+      if (grid) {
+        grid.classList.toggle("is-single-skill", activeSkill !== "all");
+      }
+
+      section.querySelectorAll(".skill-column").forEach(function (col) {
+        var skill = col.getAttribute("data-skill");
+        var skillMatches = activeSkill === "all" || skill === activeSkill;
+        col.classList.toggle("is-hidden", !skillMatches);
       });
     });
+
+    if (statusEl) {
+      var gradeText = activeGrade === "all" ? "all grades (6–12)" : "Grade " + activeGrade;
+      var skillText = skillLabels[activeSkill] || skillLabels.all;
+      statusEl.textContent = "Showing " + gradeText + " · " + skillText;
+    }
+
+    if (resetBtn) {
+      resetBtn.hidden = activeGrade === "all" && activeSkill === "all";
+    }
   }
 
-  /* 3. Showcase category filter buttons */
-  var filterButtons = document.querySelectorAll(".filter-btn");
-  var showcaseCards = document.querySelectorAll(".showcase-card");
-
-  filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      var filter = button.getAttribute("data-filter");
-
-      filterButtons.forEach(function (btn) {
-        btn.classList.toggle("is-active", btn === button);
-      });
-
-      showcaseCards.forEach(function (card) {
-        var category = card.getAttribute("data-category");
-        var shouldShow = filter === "all" || category === filter;
-        card.classList.toggle("is-hidden", !shouldShow);
-      });
+  gradeButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeGrade = btn.getAttribute("data-grade-filter") || "all";
+      applyFilters();
     });
   });
 
-  /* 4. Showcase project notes modal */
-  var dialog = document.getElementById("project-dialog");
+  skillButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeSkill = btn.getAttribute("data-skill-filter") || "all";
+      applyFilters();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      activeGrade = "all";
+      activeSkill = "all";
+      applyFilters();
+    });
+  }
+
+  /* Support direct links like #grade-8 */
+  function syncFromHash() {
+    var match = window.location.hash.match(/^#grade-(6|7|8|9|10|11|12)$/);
+    if (match) {
+      activeGrade = match[1];
+      applyFilters();
+    }
+  }
+  syncFromHash();
+  window.addEventListener("hashchange", syncFromHash);
+
+  /* 3. Starter Study Guide Dialog
+     If a resource link still has href="#", open its quick tip in a clean dialog.
+     Once you replace href="#" with a real URL (like a Google Doc or PDF),
+     clicking it opens your link normally! */
+  var dialog = document.getElementById("guide-dialog");
+  var dialogMeta = document.getElementById("dialog-meta");
   var dialogTitle = document.getElementById("dialog-title");
-  var dialogCategory = document.getElementById("dialog-category");
   var dialogBody = document.getElementById("dialog-body");
   var dialogClose = document.getElementById("dialog-close");
   var dialogDone = document.getElementById("dialog-done");
 
   if (dialog && typeof dialog.showModal === "function") {
-    document.querySelectorAll("[data-modal-title]").forEach(function (trigger) {
-      trigger.addEventListener("click", function () {
-        dialogTitle.textContent = trigger.getAttribute("data-modal-title") || "";
-        dialogCategory.textContent = trigger.getAttribute("data-modal-category") || "";
-        dialogBody.textContent = trigger.getAttribute("data-modal-body") || "";
-        dialog.showModal();
+    document.querySelectorAll(".resource-link").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        var href = link.getAttribute("href");
+        var guideText = link.getAttribute("data-guide");
+
+        if (href === "#" && guideText) {
+          event.preventDefault();
+          var section = link.closest(".grade-section");
+          var column = link.closest(".skill-column");
+          var gradeName = section ? "Grade " + section.getAttribute("data-grade") : "";
+          var skillName = column ? column.querySelector(".skill-heading").textContent : "";
+          var titleEl = link.querySelector(".resource-title");
+
+          dialogMeta.textContent = [gradeName, skillName].filter(Boolean).join(" · ");
+          dialogTitle.textContent = titleEl ? titleEl.textContent : "Study Guide";
+          dialogBody.textContent = guideText;
+          dialog.showModal();
+        }
       });
     });
 
-    [dialogClose, dialogDone].forEach(function (closeBtn) {
-      if (closeBtn) {
-        closeBtn.addEventListener("click", function () {
+    [dialogClose, dialogDone].forEach(function (btn) {
+      if (btn) {
+        btn.addEventListener("click", function () {
           dialog.close();
         });
       }
@@ -85,7 +146,7 @@
     });
   }
 
-  /* 5. Copy email button */
+  /* 4. Copy email button */
   var copyBtn = document.getElementById("copy-email-btn");
   var copyStatus = document.getElementById("copy-status");
   if (copyBtn && copyStatus) {
@@ -99,36 +160,12 @@
             copyStatus.textContent = "Copied " + email + " to your clipboard.";
           },
           function () {
-            copyStatus.textContent = "Email address: " + email;
+            copyStatus.textContent = "Email: " + email;
           }
         );
       } else {
-        copyStatus.textContent = "Email address: " + email;
+        copyStatus.textContent = "Email: " + email;
       }
-    });
-  }
-
-  /* 6. Subtle scroll-in animations */
-  var revealItems = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealItems.length) {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealItems.forEach(function (el) {
-      observer.observe(el);
-    });
-  } else {
-    revealItems.forEach(function (el) {
-      el.classList.add("is-visible");
     });
   }
 })();
