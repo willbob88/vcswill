@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- =======================================================================
+       EDIT 1: PAGE TITLE & DESCRIPTION
+       This appears in the browser tab and when you share your link.
+       ======================================================================= -->
+  <title>Mr. Will's Classroom — Projects, Resources & Showcase</title>
+  <meta name="description" content="Welcome to our classroom website: explore featured student projects, helpful study guides, weekly resources, and office hours.">
+
+  <!-- Fonts: Fraunces (warm editorial serif) + Plus Jakarta Sans (clean body font) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Simple bookmark icon (favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245946'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='18' font-weight='600'%3EW%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =======================================================================
+       EDIT 2: TOP NAVIGATION BAR
+       Change the site name ("Mr. Will's Classroom") and initials ("W") below.
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="brand-link">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>Mr. Will's Classroom</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open navigation menu"
+      >
+        Menu
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#showcase">Showcase</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="#contact" id="nav-contact-cta">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         EDIT 3: HERO SECTION (The first thing visitors see)
+         Change the headline, welcome message, and photo caption below.
+         To replace the photo, upload your own photo to images/hero-classroom.jpg
+         ===================================================================== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Welcome to Our Learning Space</span>
+          <h1>Curiosity, craft, and projects built to share.</h1>
+          <p class="hero-lead">
+            A home for our classroom showcase, weekly learning guides, and helpful
+            resources for students and families—all organized in one easy place.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#showcase" id="hero-showcase-btn">Explore the Showcase</a>
+            <a class="btn btn--secondary" href="#resources" id="hero-resources-btn">Browse Class Resources</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img
+              src="images/hero-classroom.jpg"
+              alt="Sunlit classroom desk with open lesson planner, books, and eucalyptus plant"
+              width="1200"
+              height="900"
+            >
+          </div>
+          <div class="hero-caption">
+            <span>Room 204 &middot; Spring &amp; Fall Semesters</span>
+            <span>Updated Weekly</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EDIT 4: AT-A-GLANCE CLASS INFO STRIP
+         Update these three quick facts for students and parents.
+         ===================================================================== -->
+    <section class="info-strip" aria-label="Classroom quick facts">
+      <div class="container">
+        <div class="info-grid reveal">
+          <div class="info-item">
+            <div class="info-label">Focus Areas</div>
+            <p class="info-value">Inquiry, Design &amp; Writing</p>
+            <p class="info-note">Hands-on projects that connect classroom ideas to the real world.</p>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Office Hours</div>
+            <p class="info-value">Tue &amp; Thu, 3:15 &ndash; 4:00 PM</p>
+            <p class="info-note">Drop by Room 204 for extra help, feedback, or study tips.</p>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Weekly Updates</div>
+            <p class="info-value">Posted Every Monday</p>
+            <p class="info-note">Find new study guides, slides, and project milestones below.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EDIT 5: FEATURED SHOWCASE
+         Add, remove, or edit the cards below to highlight student work,
+         favorite units, or creative projects.
+         Tip: Change data-category to "projects", "guides", or "student-work"
+         so the filter buttons match each card!
+         ===================================================================== -->
+    <section class="section section--alt" id="showcase">
+      <div class="container">
+        <div class="showcase-top">
+          <div class="section-header">
+            <span class="eyebrow">Featured Showcase</span>
+            <h2>Highlights from recent units</h2>
+            <p>
+              Explore a rotating collection of classroom projects, reading guides,
+              and student work from across the school year.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter showcase items">
+            <button type="button" class="filter-btn is-active" data-filter="all" id="filter-all">All</button>
+            <button type="button" class="filter-btn" data-filter="projects" id="filter-projects">Projects</button>
+            <button type="button" class="filter-btn" data-filter="guides" id="filter-guides">Guides</button>
+            <button type="button" class="filter-btn" data-filter="student-work" id="filter-student-work">Student Work</button>
+          </div>
+        </div>
+
+        <div class="showcase-grid" id="showcase-grid">
+          <!-- Card 1 -->
+          <article class="showcase-card reveal" data-category="projects">
+            <div class="showcase-thumb">
+              <img
+                src="images/showcase-projects.jpg"
+                alt="Wooden geometric models, drafting pencils, and graph paper sketches on a wooden table"
+                width="1200"
+                height="900"
+                loading="lazy"
+              >
+            </div>
+            <div class="showcase-body">
+              <div class="showcase-meta">Hands-On Project</div>
+              <h3>Everyday Engineering Studio</h3>
+              <p>
+                Students sketch, prototype, and test simple structures using everyday
+                materials while documenting each iteration in a lab notebook.
+              </p>
+              <button
+                type="button"
+                class="showcase-link"
+                data-modal-title="Everyday Engineering Studio"
+                data-modal-category="Hands-On Project"
+                data-modal-body="During this 3-week unit, students explore geometry, balance, and iteration. Each group begins with paper sketches, tests a small-scale model, records measurements, and presents what they improved in their final build. Replace this text (or swap this button for a Google Slides link) with your own unit overview!"
+              >
+                Read project notes <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="showcase-card reveal" data-category="guides">
+            <div class="showcase-thumb">
+              <img
+                src="images/showcase-reading.jpg"
+                alt="Open illustrated reference book, clothbound books, and fountain pen on warm linen"
+                width="1200"
+                height="900"
+                loading="lazy"
+              >
+            </div>
+            <div class="showcase-body">
+              <div class="showcase-meta">Reading &amp; Writing Guide</div>
+              <h3>Field Notes &amp; Reading List</h3>
+              <p>
+                A curated seasonal book list paired with our one-page annotation
+                guide to help students read closely and build strong arguments.
+              </p>
+              <button
+                type="button"
+                class="showcase-link"
+                data-modal-title="Field Notes & Reading List"
+                data-modal-category="Reading & Writing Guide"
+                data-modal-body="Our reading guide breaks close reading into three friendly steps: Notice, Question, and Connect. Students use simple margin symbols and weekly reflection prompts to prepare for class discussions. You can link this directly to a PDF or Google Doc in your Drive."
+              >
+                Read guide notes <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="showcase-card reveal" data-category="student-work">
+            <div class="showcase-thumb">
+              <img
+                src="images/showcase-gallery.jpg"
+                alt="Bright school studio wall showcasing framed student watercolor and botanical drawings"
+                width="1200"
+                height="900"
+                loading="lazy"
+              >
+            </div>
+            <div class="showcase-body">
+              <div class="showcase-meta">Student Exhibition</div>
+              <h3>Spring Gallery Walk</h3>
+              <p>
+                Highlights from our end-of-term showcase featuring illustrated
+                research posters, reflection essays, and creative studio studies.
+              </p>
+              <button
+                type="button"
+                class="showcase-link"
+                data-modal-title="Spring Gallery Walk"
+                data-modal-category="Student Exhibition"
+                data-modal-body="At the close of each term, students curate their proudest piece of work alongside a short artist or researcher statement explaining their process. Families and fellow classes are invited to walk the gallery and leave encouraging feedback notes."
+              >
+                Read gallery notes <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EDIT 6: CLASS RESOURCES & HELPFUL LINKS
+         Replace href="#contact" with links to your Google Docs, Slides,
+         Google Classroom, Canvas, or PDF files!
+         ===================================================================== -->
+    <section class="section" id="resources">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Helpful Links</span>
+          <h2>Class resources &amp; materials</h2>
+          <p>
+            Everything students and families need to stay organized. Click any
+            item below to open the guide (replace each link with your own URL).
+          </p>
+        </div>
+
+        <div class="resource-list">
+          <a class="resource-item reveal" href="#contact" id="resource-syllabus">
+            <div>
+              <h3>Course Syllabus &amp; Expectations</h3>
+              <p>Grading overview, classroom norms, and key dates for the semester.</p>
+            </div>
+            <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="resource-item reveal" href="#contact" id="resource-calendar">
+            <div>
+              <h3>Weekly Pacing &amp; Assignment Calendar</h3>
+              <p>See what we are covering this week and what is coming up next.</p>
+            </div>
+            <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="resource-item reveal" href="#contact" id="resource-study-guides">
+            <div>
+              <h3>Study Guides &amp; Practice Sheets</h3>
+              <p>Downloadable review packets and vocabulary checklists for each unit.</p>
+            </div>
+            <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="resource-item reveal" href="#contact" id="resource-families">
+            <div>
+              <h3>Family Welcome Packet</h3>
+              <p>How to support learning at home and the best ways to reach me.</p>
+            </div>
+            <span class="resource-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EDIT 7: ABOUT THE TEACHER
+         Tell visitors a bit about yourself and how your classroom works.
+         ===================================================================== -->
+    <section class="section section--alt" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow">About the Teacher</span>
+          <h2>Building confident, curious learners every day.</h2>
+          <p>
+            Hello! Welcome to my classroom page. I believe the best learning
+            happens when students feel safe asking big questions, trying new
+            ideas, and revising their work with pride.
+          </p>
+          <p>
+            Use this website to see what we are creating in class, grab extra
+            copies of handouts, or check upcoming office hours. Feel free to
+            replace this paragraph with your own background, favorite books, or
+            a fun fact your students will enjoy!
+          </p>
+        </div>
+
+        <aside class="about-values reveal" aria-label="Classroom values">
+          <h3>How our classroom works</h3>
+          <ul class="value-list">
+            <li>
+              <strong>Questions come first</strong>
+              <span>Every great project starts with noticing something interesting and asking why.</span>
+            </li>
+            <li>
+              <strong>Progress over perfection</strong>
+              <span>Drafts, mistakes, and revisions are celebrated as part of real learning.</span>
+            </li>
+            <li>
+              <strong>Clear communication</strong>
+              <span>Students and families always know what is expected and where to find support.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EDIT 8: CONTACT & OFFICE HOURS
+         Replace "teacher@example.edu" in BOTH places below with your real email.
+         ===================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <span class="eyebrow">Get in Touch</span>
+            <h2>Have a question? Reach out anytime.</h2>
+            <p>
+              Whether you are a student needing help on an assignment or a
+              family member with a quick question, email is the fastest way to
+              reach me. I aim to reply within one school day.
+            </p>
+            <div class="contact-actions">
+              <a class="btn btn--light" href="mailto:teacher@example.edu" id="email-link">
+                Send an Email
+              </a>
+              <button
+                type="button"
+                class="btn btn--ghost-light"
+                id="copy-email-btn"
+                data-email="teacher@example.edu"
+              >
+                Copy Email Address
+              </button>
+            </div>
+            <div class="copy-status" id="copy-status" role="status" aria-live="polite"></div>
+          </div>
+
+          <dl class="contact-details">
+            <div class="contact-row">
+              <dt>Email</dt>
+              <dd>teacher@example.edu</dd>
+            </div>
+            <div class="contact-row">
+              <dt>Classroom</dt>
+              <dd>Building B, Room 204</dd>
+            </div>
+            <div class="contact-row">
+              <dt>Office Hours</dt>
+              <dd>Tuesdays &amp; Thursdays, 3:15 &ndash; 4:00 PM</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       EDIT 9: FOOTER
+       Update your name in the copyright line below.
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Mr. Will's Classroom. Built for easy sharing.</p>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#resources">Resources</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive dialog for reading showcase project notes -->
+  <dialog class="detail-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <span class="eyebrow" id="dialog-category">Project</span>
+          <h3 id="dialog-title">Project Title</h3>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <p class="dialog-body" id="dialog-body"></p>
+      <button type="button" class="btn btn--primary btn--sm" id="dialog-done">Close</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
