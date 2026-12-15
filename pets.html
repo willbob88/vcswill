@@ -12,7 +12,7 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316262f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f59e0b'/%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="pets/pets.css?v=11">
+  <link rel="stylesheet" href="pets/pets.css?v=12">
 </head>
 <body class="is-arcade">
   <!-- =======================================================================
@@ -150,6 +150,9 @@
         <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="quiz" id="tab-btn-quiz">
           ⚡ Grow (Quiz)
         </button>
+        <button type="button" class="game-tab game-tab--exp" role="tab" aria-selected="false" data-tab="exp" id="tab-btn-exp">
+          🔮 EXP Zone <span class="tab-ping tab-ping--exp" id="ping-exp" hidden>★</span>
+        </button>
         <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="arena" id="tab-btn-arena">
           ⚔ VCS Bosses
         </button>
@@ -255,8 +258,9 @@
                 <div class="meter-fill" id="pet-xp-bar" style="width: 0%"></div>
               </div>
               <div class="quick-cta-row">
-                <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="quick-go-quiz">⚡ Quiz to Grow</button>
-                <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="quick-go-arena">⚔ Battle Boss</button>
+                <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="quick-go-quiz">⚡ Quiz</button>
+                <button type="button" class="arcade-btn arcade-btn--exp arcade-btn--sm" id="quick-go-exp">🔮 EXP Zone</button>
+                <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="quick-go-arena">⚔ Boss</button>
                 <button type="button" class="arcade-btn arcade-btn--sm" id="quick-go-shop">✨ Looks</button>
               </div>
             </div>
@@ -507,6 +511,128 @@
             <div style="margin-top:0.75rem;display:grid;gap:0.45rem;">
               <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="quiz-buy-shield-btn">🛡 Buy Streak Shield (45c)</button>
               <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="quiz-open-chest-btn" hidden>🎁 Open Ready Chest!</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 2B: EXP ZONE — GROWING MULTI-COLOR ORB & SPEED-BONUS XP GAUNTLET
+           =================================================================== -->
+      <section data-tab-panel="exp" id="panel-exp" hidden>
+        <div class="exp-zone-wrap">
+          <!-- Cosmic Glowing Multi-Color Orb Chamber (Above the Questions!) -->
+          <div class="exp-orb-chamber" id="exp-orb-chamber" data-orb-level="3">
+            <div class="exp-chamber-top">
+              <div>
+                <span class="exp-kicker">🔮 EXP ZONE · SPEED-POWERED PET XP</span>
+                <h2 class="exp-stage-title" id="exp-orb-stage-name">Emerald Glow · 1.0x Orb XP</h2>
+              </div>
+              <div class="exp-chamber-pills">
+                <span class="exp-pill exp-pill--energy" id="exp-orb-energy-pill">Orb Energy: 3 / 10</span>
+                <span class="exp-pill exp-pill--xp" id="exp-today-xp-pill">+0 Pet XP Today</span>
+              </div>
+            </div>
+
+            <!-- The Giant Multi-Color Expanding/Shrinking Orb -->
+            <div class="exp-orb-stage" id="exp-orb-stage" aria-live="polite">
+              <div class="exp-orb-halo" aria-hidden="true"></div>
+              <div class="exp-orb-ring exp-orb-ring--a" aria-hidden="true"></div>
+              <div class="exp-orb-ring exp-orb-ring--b" aria-hidden="true"></div>
+              <div class="exp-orb-core" id="exp-orb-core">
+                <span class="exp-orb-glint" aria-hidden="true"></span>
+                <span class="exp-orb-mult" id="exp-orb-mult-label">1.0x</span>
+                <span class="exp-orb-sub" id="exp-orb-sub-label">ENERGY 3</span>
+              </div>
+            </div>
+
+            <!-- Orb Energy Gauge Pips (0 = Collapsed until tomorrow, 10 = Supernova!) -->
+            <div class="exp-orb-pips" id="exp-orb-pips" aria-label="Orb energy segments"></div>
+
+            <!-- Live Urgency / Negative Reinforcement Banner -->
+            <div class="exp-orb-status" id="exp-orb-status">
+              Answer fast for up to <strong>2.5x Speed XP</strong>! Every right answer expands the Orb &amp; grows your pet — if it shrinks to 0, it locks until tomorrow!
+            </div>
+          </div>
+
+          <!-- Live Pet XP Feed + Resonance Strip -->
+          <div class="panel exp-pet-feed-bar">
+            <div class="exp-pet-mini">
+              <div class="exp-pet-avatar" id="exp-pet-avatar"></div>
+              <div style="flex:1;min-width:0;">
+                <div class="bar-row" style="margin-bottom:0.2rem;">
+                  <strong id="exp-pet-name-lv">Companion · Lv. 1</strong>
+                  <span id="exp-pet-xp-text">0 / 60 XP</span>
+                </div>
+                <div class="meter"><div class="meter-fill" id="exp-pet-xp-bar" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <div class="exp-resonance-box">
+              <div class="bar-row" style="margin-bottom:0.18rem;">
+                <span>🌈 Resonance Burst (5)</span>
+                <span id="exp-res-label">0/5 · +50 XP</span>
+              </div>
+              <div class="pip-row" id="exp-res-pips"></div>
+            </div>
+          </div>
+
+          <!-- Active EXP Zone Quiz Area (Hidden if Orb Collapsed to 0 Today) -->
+          <div class="panel exp-quiz-panel" id="exp-active-area">
+            <div class="exp-controls-row">
+              <div class="field">
+                <label for="exp-band">Quiz Level</label>
+                <select id="exp-band">
+                  <option value="6-8">Grades 6&ndash;8</option>
+                  <option value="9-12">Grades 9&ndash;12</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exp-subject">Subject</label>
+                <select id="exp-subject"></select>
+              </div>
+              <div class="exp-stats-inline">
+                <div><strong id="exp-streak-val">0</strong><span>Streak</span></div>
+                <div><strong id="exp-best-orb-val">3</strong><span>Peak Orb</span></div>
+                <div><strong id="exp-fastest-val">—</strong><span>Fastest</span></div>
+              </div>
+            </div>
+
+            <!-- Live 15-Second Speed-Tier Decay Meter -->
+            <div class="exp-speed-strip" id="exp-speed-strip">
+              <div class="exp-speed-head">
+                <span class="exp-speed-tier" id="exp-speed-tier">⚡ LIGHTNING 2.5x</span>
+                <span class="exp-speed-proj" id="exp-speed-proj">Next Right Answer: +55 Pet XP</span>
+                <span class="exp-speed-sec" id="exp-speed-sec">15.0s</span>
+              </div>
+              <div class="meter meter--thin">
+                <div class="meter-fill meter-fill--exp-speed" id="exp-speed-bar" style="width:100%"></div>
+              </div>
+            </div>
+
+            <div id="exp-quiz-stage" class="trial-card"></div>
+          </div>
+
+          <!-- Daily Lockout Panel (Shown when Orb shrinks to 0 until midnight!) -->
+          <div class="panel exp-locked-panel" id="exp-locked-area" hidden>
+            <div class="exp-locked-icon" aria-hidden="true">🌑</div>
+            <h2>Your EXP Orb Collapsed for Today!</h2>
+            <p class="exp-locked-copy">
+              The Prismatic Orb shrank to zero energy and needs overnight rest to recharge. Come back tomorrow for a fresh glowing Orb!
+            </p>
+            <div class="exp-midnight-box">
+              <span>⏳ Next Orb Recharge In</span>
+              <strong id="exp-midnight-clock">00:00:00</strong>
+            </div>
+            <div class="exp-summary-grid">
+              <div><strong id="exp-sum-xp">0</strong><span>Pet XP Won Today</span></div>
+              <div><strong id="exp-sum-correct">0</strong><span>Right Answers</span></div>
+              <div><strong id="exp-sum-peak">3</strong><span>Peak Orb Level</span></div>
+              <div><strong id="exp-sum-fast">—</strong><span>Fastest Answer</span></div>
+            </div>
+            <div class="exp-locked-actions">
+              <button type="button" class="arcade-btn arcade-btn--primary" id="exp-go-pet-btn">✦ Visit My Pet</button>
+              <button type="button" class="arcade-btn arcade-btn--gold" id="exp-go-boss-btn">⚔ Battle VCS Bosses</button>
             </div>
           </div>
         </div>
@@ -838,6 +964,6 @@
   <script src="feedback.js?v=9"></script>
   <script src="pets/pet-data.js?v=9"></script>
   <script src="pets/pet-art.js?v=6"></script>
-  <script src="pets/pet-game.js?v=12"></script>
+  <script src="pets/pet-game.js?v=13"></script>
 </body>
 </html>
