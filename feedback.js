@@ -67,6 +67,8 @@ window.VCS_FEEDBACK = (function () {
   var visitorXp = 0;
   var visitedAreas = {};
   var clickCombo = 0;
+  var rapidClickCount = 0;
+  var lastRapidClickAt = 0;
   var bannerTimer = null;
 
   try {
@@ -80,6 +82,89 @@ window.VCS_FEEDBACK = (function () {
 
   function isQuiet() { return systemReducedMotion || calmMode; }
   function isArcadePage() { return document.body && document.body.classList.contains("is-arcade"); }
+
+  function injectJuiceStyles() {
+    if (document.getElementById("vcs-juice-styles")) return;
+    var st = document.createElement("style");
+    st.id = "vcs-juice-styles";
+    st.textContent =
+      /* 1. Physicality & Motion: Zero-Latency Compression + Shadow Collapse */
+      ".fx-pressed{" +
+        "transform:translateY(2.5px) scale(0.95) !important;" +
+        "filter:brightness(0.92) !important;" +
+        "box-shadow:0 1px 0 rgba(15,23,42,0.38), inset 0 2px 5px rgba(0,0,0,0.18) !important;" +
+        "transition:transform 50ms ease-out, box-shadow 50ms ease-out, filter 50ms ease-out !important;" +
+      "}" +
+      /* Spring Overshoot + Organic Squash & Stretch + Shadow Rebound */
+      ".fx-pop{" +
+        "animation:fxSpringSquash 240ms cubic-bezier(0.34,1.56,0.64,1) !important;" +
+      "}" +
+      ".fx-pop--hot{" +
+        "animation:fxSpringHot 255ms cubic-bezier(0.34,1.56,0.64,1) !important;" +
+      "}" +
+      "@keyframes fxSpringSquash{" +
+        "0%{transform:translateY(2px) scale(0.94,1.05);}" +
+        "46%{transform:translateY(-1.5px) scale(1.038,0.972);box-shadow:0 7px 16px rgba(15,23,42,0.18);}" +
+        "78%{transform:translateY(0) scale(0.992,1.008);}" +
+        "100%{transform:translateY(0) scale(1,1);}" +
+      "}" +
+      "@keyframes fxSpringHot{" +
+        "0%{transform:translateY(2.5px) scale(0.92,1.07);}" +
+        "42%{transform:translateY(-2px) scale(1.055,0.96);box-shadow:0 0 0 3px rgba(245,158,11,0.48), 0 8px 18px rgba(245,158,11,0.28);}" +
+        "74%{transform:translateY(0) scale(0.985,1.015);}" +
+        "100%{transform:translateY(0) scale(1,1);}" +
+      "}" +
+      /* 2. Specular Highlight Glint Sweep & High-Contrast State Flash */
+      ".fx-glint{" +
+        "position:absolute;top:-20%;left:-60%;width:45%;height:140%;pointer-events:none;z-index:4;" +
+        "background:linear-gradient(108deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.58) 50%, rgba(255,255,255,0) 100%);" +
+        "transform:skewX(-22deg);" +
+        "animation:fxGlintSweep 240ms cubic-bezier(0.22,1,0.36,1) forwards;" +
+      "}" +
+      "@keyframes fxGlintSweep{0%{left:-60%;opacity:0.95;}100%{left:135%;opacity:0;}}" +
+      ".fx-state-flash{" +
+        "animation:fxStateShift 165ms ease-out !important;" +
+      "}" +
+      "@keyframes fxStateShift{" +
+        "0%{filter:brightness(1.16);box-shadow:0 0 0 3px var(--fx-flash-color, rgba(250,204,21,0.65));}" +
+        "100%{filter:brightness(1);}" +
+      "}" +
+      /* 4. Spatial Neighbor Displacement */
+      ".fx-neighbor-push{" +
+        "animation:fxNeighborPush 220ms cubic-bezier(0.22,1,0.36,1);" +
+      "}" +
+      "@keyframes fxNeighborPush{" +
+        "0%{transform:translate(0,0);}" +
+        "38%{transform:translate(var(--fx-nx,0px), var(--fx-ny,0px));}" +
+        "100%{transform:translate(0,0);}" +
+      "}" +
+      /* 5. Radial Click Charge Progress Ring */
+      ".fx-click-ring{" +
+        "position:fixed;width:36px;height:36px;margin-left:-18px;margin-top:-18px;" +
+        "pointer-events:none;z-index:9998;transform:rotate(-90deg);" +
+        "animation:fxRingFade 275ms cubic-bezier(0.16,1,0.3,1) forwards;" +
+      "}" +
+      "@keyframes fxRingFade{" +
+        "0%{opacity:0.96;transform:rotate(-90deg) scale(0.76);}" +
+        "55%{opacity:0.92;transform:rotate(-90deg) scale(1.06);}" +
+        "100%{opacity:0;transform:rotate(-90deg) scale(1.26);}" +
+      "}" +
+      /* 3. Varied Geometric Sparks (Dots, Stars, Diamonds, Hollow Rings) */
+      ".fx-spark--diamond{border-radius:1px;transform:translate(-50%,-50%) rotate(45deg);}" +
+      ".fx-spark--ring{border-radius:50%;background:transparent !important;border:2px solid var(--fx-sp-col,#f59e0b);}" +
+      /* Snappy Material Wave & Ripple Overrides (240ms-320ms snappy decay) */
+      ".fx-mat-wave{animation-duration:300ms !important;}" +
+      ".fx-ripple{animation-duration:290ms !important;}" +
+      ".fx-spark{animation-duration:340ms !important;}" +
+      /* Calm Mode & Reduced Motion Full Respect */
+      "body.is-calm-mode .fx-pressed, body.is-calm-mode .fx-pop, body.is-calm-mode .fx-pop--hot," +
+      "body.is-calm-mode .fx-glint, body.is-calm-mode .fx-state-flash, body.is-calm-mode .fx-neighbor-push," +
+      "body.is-calm-mode .fx-click-ring{animation:none !important;transition:none !important;}" +
+      "@media (prefers-reduced-motion:reduce){" +
+        ".fx-pressed,.fx-pop,.fx-pop--hot,.fx-glint,.fx-state-flash,.fx-neighbor-push,.fx-click-ring{animation:none !important;transition:none !important;}" +
+      "}";
+    (document.head || document.documentElement).appendChild(st);
+  }
 
   function syncCalmBodyClass() {
     if (document.body) document.body.classList.toggle("is-calm-mode", calmMode);
@@ -118,18 +203,21 @@ window.VCS_FEEDBACK = (function () {
     return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   }
 
+  function ensureClipHost(el) {
+    var style = window.getComputedStyle(el);
+    if (style.position === "static") el.style.position = "relative";
+    if (style.overflow === "visible") el.style.overflow = "hidden";
+  }
+
   /* Material Design Ink Wave inside clicked controls */
   function spawnMaterialWave(el, event, colorHex) {
     if (isQuiet() || !el || !el.getBoundingClientRect) return;
     var rect = el.getBoundingClientRect();
     if (rect.width < 8 || rect.height < 8) return;
-
-    var style = window.getComputedStyle(el);
-    if (style.position === "static") el.style.position = "relative";
-    if (style.overflow === "visible") el.style.overflow = "hidden";
+    ensureClipHost(el);
 
     var pt = getCoords(event, el);
-    var size = Math.max(rect.width, rect.height) * 2.1;
+    var size = Math.max(rect.width, rect.height) * 2.05;
     var wave = document.createElement("span");
     wave.className = "fx-mat-wave";
     wave.style.width = size + "px";
@@ -138,7 +226,102 @@ window.VCS_FEEDBACK = (function () {
     wave.style.top = (pt.y - rect.top - size / 2) + "px";
     if (colorHex) wave.style.backgroundColor = colorHex;
     el.appendChild(wave);
-    setTimeout(function () { if (wave.parentNode) wave.parentNode.removeChild(wave); }, 560);
+    setTimeout(function () { if (wave.parentNode) wave.parentNode.removeChild(wave); }, 320);
+  }
+
+  /* Specular Highlight & Glint Sweep across clicked button/card */
+  function spawnGlint(el) {
+    if (isQuiet() || !el || !el.getBoundingClientRect) return;
+    var rect = el.getBoundingClientRect();
+    if (rect.width < 24 || rect.height < 14) return;
+    ensureClipHost(el);
+    var glint = document.createElement("span");
+    glint.className = "fx-glint";
+    glint.setAttribute("aria-hidden", "true");
+    el.appendChild(glint);
+    setTimeout(function () { if (glint.parentNode) glint.parentNode.removeChild(glint); }, 260);
+  }
+
+  /* High-Contrast Instant State Shift Flash */
+  function flashState(el, colorHex) {
+    if (isQuiet() || !el || !el.classList) return;
+    if (colorHex) el.style.setProperty("--fx-flash-color", colorHex);
+    el.classList.remove("fx-state-flash");
+    void el.offsetWidth;
+    el.classList.add("fx-state-flash");
+    setTimeout(function () { el.classList.remove("fx-state-flash"); }, 180);
+  }
+
+  /* Spatial Neighbor Displacement: adjacent sibling controls nudge outward slightly */
+  function displaceNeighbors(el, impactPt) {
+    if (isQuiet() || !el || !el.parentElement) return;
+    var siblings = el.parentElement.children;
+    if (!siblings || siblings.length < 2 || siblings.length > 18) return;
+    var srcRect = el.getBoundingClientRect();
+    var cx = impactPt ? impactPt.x : srcRect.left + srcRect.width / 2;
+    var cy = impactPt ? impactPt.y : srcRect.top + srcRect.height / 2;
+
+    for (var i = 0; i < siblings.length; i++) {
+      var sib = siblings[i];
+      if (sib === el || !sib.getBoundingClientRect || sib.hidden) continue;
+      if (!sib.matches || !sib.matches("button, a, summary, .grade-card, .species-card, .daily-day, .sanctuary-pill, .sub-tab, .care-btn, .choice-btn")) continue;
+      var r = sib.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      var sx = r.left + r.width / 2;
+      var sy = r.top + r.height / 2;
+      var dx = sx - cx;
+      var dy = sy - cy;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 1 || dist > 260) continue;
+      var force = Math.max(1.8, (1 - dist / 260) * 4.8);
+      sib.style.setProperty("--fx-nx", ((dx / dist) * force).toFixed(1) + "px");
+      sib.style.setProperty("--fx-ny", ((dy / dist) * force).toFixed(1) + "px");
+      sib.classList.remove("fx-neighbor-push");
+      void sib.offsetWidth;
+      sib.classList.add("fx-neighbor-push");
+      (function (node) {
+        setTimeout(function () { node.classList.remove("fx-neighbor-push"); }, 230);
+      })(sib);
+    }
+  }
+
+  /* Subtle Radial Progress Ring that fills up across rapid clicks (20% -> 100%) */
+  function spawnClickRing(x, y, progressPct, colorHex) {
+    if (isQuiet()) return;
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 36 36");
+    svg.setAttribute("class", "fx-click-ring");
+    svg.style.left = x + "px";
+    svg.style.top = y + "px";
+
+    var r = 13;
+    var circ = 2 * Math.PI * r;
+    var offset = circ * (1 - Math.max(0.15, Math.min(1, progressPct)));
+
+    var track = document.createElementNS(ns, "circle");
+    track.setAttribute("cx", "18");
+    track.setAttribute("cy", "18");
+    track.setAttribute("r", String(r));
+    track.setAttribute("fill", "none");
+    track.setAttribute("stroke", "rgba(15,23,42,0.14)");
+    track.setAttribute("stroke-width", "3");
+    svg.appendChild(track);
+
+    var arc = document.createElementNS(ns, "circle");
+    arc.setAttribute("cx", "18");
+    arc.setAttribute("cy", "18");
+    arc.setAttribute("r", String(r));
+    arc.setAttribute("fill", "none");
+    arc.setAttribute("stroke", colorHex || "#10b981");
+    arc.setAttribute("stroke-width", "3.2");
+    arc.setAttribute("stroke-linecap", "round");
+    arc.setAttribute("stroke-dasharray", circ.toFixed(1));
+    arc.setAttribute("stroke-dashoffset", offset.toFixed(1));
+    svg.appendChild(arc);
+
+    document.body.appendChild(svg);
+    setTimeout(function () { if (svg.parentNode) svg.parentNode.removeChild(svg); }, 285);
   }
 
   function spawnRipple(x, y, tone, large) {
@@ -148,34 +331,39 @@ window.VCS_FEEDBACK = (function () {
     ring.style.left = x + "px";
     ring.style.top = y + "px";
     document.body.appendChild(ring);
-    setTimeout(function () { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 540);
+    setTimeout(function () { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 310);
   }
 
   function spawnSparks(x, y, count, paletteName) {
     if (isQuiet()) return;
     var colors = PALETTES[paletteName] || (isArcadePage() ? PALETTES.arcade : PALETTES.hub);
     var total = count || 10;
+    var shapeVariants = ["", " fx-spark--star", " fx-spark--diamond", " fx-spark--ring"];
+    var angleOffset = Math.random() * Math.PI * 2; // Micro-variation every click!
 
     for (var i = 0; i < total; i++) {
       var dot = document.createElement("span");
-      dot.className = "fx-spark" + (i % 2 === 0 ? " fx-spark--star" : "");
-      var angle = (Math.PI * 2 * i) / total + (Math.random() * 0.45 - 0.22);
-      var dist = 26 + Math.random() * (total > 12 ? 64 : 28);
+      var shapeCls = shapeVariants[(i + Math.floor(Math.random() * 2)) % shapeVariants.length];
+      dot.className = "fx-spark" + shapeCls;
+      var angle = angleOffset + (Math.PI * 2 * i) / total + (Math.random() * 0.52 - 0.26);
+      var dist = 24 + Math.random() * (total > 12 ? 62 : 30);
       var dx = Math.round(Math.cos(angle) * dist);
-      var dy = Math.round(Math.sin(angle) * dist - 10);
-      var size = total > 12 ? 6 + Math.round(Math.random() * 5) : 5 + Math.round(Math.random() * 3);
+      var dy = Math.round(Math.sin(angle) * dist - 8);
+      var size = total > 12 ? 6 + Math.round(Math.random() * 5) : 5 + Math.round(Math.random() * 3.5);
+      var col = colors[(i + toneIdx) % colors.length];
 
       dot.style.left = x + "px";
       dot.style.top = y + "px";
       dot.style.width = size + "px";
       dot.style.height = size + "px";
-      dot.style.backgroundColor = colors[i % colors.length];
+      dot.style.backgroundColor = col;
+      dot.style.setProperty("--fx-sp-col", col);
       dot.style.setProperty("--fx-dx", dx + "px");
       dot.style.setProperty("--fx-dy", dy + "px");
       document.body.appendChild(dot);
 
       (function (node) {
-        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 580);
+        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 370);
       })(dot);
     }
   }
@@ -218,12 +406,13 @@ window.VCS_FEEDBACK = (function () {
     spawnConfetti({ x: w * 0.78, y: h }, 26, "success");
   }
 
-  function popElement(el) {
+  function popElement(el, hot) {
     if (!el || !el.classList || isQuiet()) return;
-    el.classList.remove("fx-pop");
+    var cls = hot ? "fx-pop--hot" : "fx-pop";
+    el.classList.remove("fx-pop", "fx-pop--hot");
     void el.offsetWidth;
-    el.classList.add("fx-pop");
-    setTimeout(function () { el.classList.remove("fx-pop"); }, 260);
+    el.classList.add(cls);
+    setTimeout(function () { el.classList.remove(cls); }, 265);
   }
 
   function floatText(targetOrCoords, text, tone) {
@@ -415,12 +604,16 @@ window.VCS_FEEDBACK = (function () {
     return { progress: after, leveledUp: leveledUp, isNewArea: isNewArea };
   }
 
-  /* Global Continuous Tactile & Material Reinforcement */
+  /* Global Continuous Tactile & 6-Pillar "Game Juice" Reinforcement */
   function attachGlobalListeners() {
+    injectJuiceStyles();
     syncCalmBodyClass();
 
+    var INTERACTIVE_SEL = "a, button, summary, .stage-art-wrap--interactive, .species-card";
+
+    /* 1. Zero-Latency Anticipation & Compression + Shadow Collapse on pointerdown (< 16ms) */
     document.addEventListener("pointerdown", function (event) {
-      var target = event.target && event.target.closest ? event.target.closest("a, button, summary") : null;
+      var target = event.target && event.target.closest ? event.target.closest(INTERACTIVE_SEL) : null;
       if (!target || target.disabled || isQuiet()) return;
       target.classList.add("fx-pressed");
     });
@@ -431,20 +624,37 @@ window.VCS_FEEDBACK = (function () {
     document.addEventListener("pointerup", clearPressed);
     document.addEventListener("pointercancel", clearPressed);
 
+    /* 2-6. Layered Spring Overshoot, Glint, State Shift, Neighbor Ripple, Particles & Combo Ring */
     document.addEventListener("click", function (event) {
-      var target = event.target && event.target.closest ? event.target.closest("a, button, summary") : null;
+      var target = event.target && event.target.closest ? event.target.closest(INTERACTIVE_SEL) : null;
       if (!target || target.disabled) return;
+
+      var now = Date.now();
+      rapidClickCount = (now - lastRapidClickAt <= 1350) ? rapidClickCount + 1 : 1;
+      lastRapidClickAt = now;
+
+      var chargeStep = ((rapidClickCount - 1) % 5) + 1; // 1..5 -> 20%..100% radial ring
+      var chargePct = chargeStep / 5;
+      var isHotCombo = rapidClickCount >= 3;
+      var isFullCharge = chargeStep === 5;
 
       var pt = getCoords(event, target);
       var tone = nextTone();
       var paletteColors = isArcadePage() ? PALETTES.arcade : PALETTES.hub;
       var waveColor = paletteColors[toneIdx % paletteColors.length];
 
-      vibrate("tap");
-      popElement(target);
+      vibrate(isFullCharge ? "select" : "tap");
+      popElement(target, isHotCombo);
+      spawnGlint(target);
+      flashState(target, waveColor);
       spawnMaterialWave(target, event, waveColor);
-      spawnRipple(pt.x, pt.y, tone, false);
-      spawnSparks(pt.x, pt.y, isArcadePage() ? 9 : 6, isArcadePage() ? "arcade" : "hub");
+      spawnRipple(pt.x, pt.y, tone, isFullCharge);
+      spawnClickRing(pt.x, pt.y, chargePct, isFullCharge ? "#f59e0b" : waveColor);
+      displaceNeighbors(target, pt);
+
+      var baseCount = isArcadePage() ? 9 : 6;
+      var sparkCount = isFullCharge ? baseCount + 6 : isHotCombo ? baseCount + 3 : baseCount;
+      spawnSparks(pt.x, pt.y, sparkCount, isFullCharge ? "curiosity" : isArcadePage() ? "arcade" : "hub");
     });
 
     document.addEventListener("change", function (event) {
@@ -452,7 +662,8 @@ window.VCS_FEEDBACK = (function () {
       if (!sel) return;
       var pt = getCoords(null, sel);
       vibrate("select");
-      popElement(sel);
+      popElement(sel, false);
+      flashState(sel, "#38bdf8");
       spawnRipple(pt.x, pt.y, nextTone(), false);
       spawnSparks(pt.x, pt.y, 6, isArcadePage() ? "arcade" : "hub");
     });
@@ -467,6 +678,10 @@ window.VCS_FEEDBACK = (function () {
   return {
     vibrate: vibrate,
     spawnMaterialWave: spawnMaterialWave,
+    spawnGlint: spawnGlint,
+    flashState: flashState,
+    displaceNeighbors: displaceNeighbors,
+    spawnClickRing: spawnClickRing,
     spawnRipple: spawnRipple,
     spawnSparks: spawnSparks,
     spawnConfetti: spawnConfetti,
