@@ -190,12 +190,72 @@
     } catch (e) { /* ignore */ }
   }
 
+  function getDateKey(offsetDays) {
+    var d = new Date();
+    if (offsetDays) d.setDate(d.getDate() + offsetDays);
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function ensureDailyFields(s) {
+    if (!s) return;
+    var today = getDateKey(0);
+    var yesterday = getDateKey(-1);
+
+    if (!s.daily) {
+      s.daily = { visitStreak: 1, lastVisitDate: today, lastClaimDate: "", cycleDay: 1 };
+    } else if (s.daily.lastVisitDate !== today) {
+      if (s.daily.lastVisitDate === yesterday) {
+        s.daily.visitStreak = (s.daily.visitStreak || 0) + 1;
+      } else if (s.daily.lastVisitDate) {
+        if ((s.shields || 0) > 0 && (s.daily.visitStreak || 0) >= 2) {
+          s.shields -= 1;
+          s.daily.visitStreak += 1;
+          setTimeout(function () {
+            showToast("🛡 Streak Shield saved your " + s.daily.visitStreak + "-Day Daily Streak!");
+          }, 500);
+        } else {
+          s.daily.visitStreak = 1;
+        }
+      }
+      s.daily.lastVisitDate = today;
+    }
+
+    if (!s.dailyQuests || s.dailyQuests.date !== today) {
+      s.dailyQuests = {
+        date: today,
+        progress: { quiz3: 0, boss1: 0, bond5: 0 },
+        claimed: { quiz3: false, boss1: false, bond5: false },
+        grandClaimed: false
+      };
+    }
+  }
+
+  function bumpDailyQuest(questId, amount) {
+    if (!state) return;
+    ensureDailyFields(state);
+    var q = DATA.dailyQuests.filter(function (x) { return x.id === questId; })[0];
+    if (!q) return;
+    var prev = state.dailyQuests.progress[questId] || 0;
+    var next = Math.min(q.target, prev + (amount || 1));
+    state.dailyQuests.progress[questId] = next;
+    saveState();
+    if (prev < q.target && next >= q.target && window.VCS_FEEDBACK) {
+      window.VCS_FEEDBACK.showMotivationBanner("🎯 Daily Quest Complete!", q.icon + " " + q.title + " — Claim your reward on My Pet!", "gold");
+    }
+  }
+
   function loadState() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.pets) && parsed.pets.length > 0) return parsed;
+      if (parsed && Array.isArray(parsed.pets) && parsed.pets.length > 0) {
+        ensureDailyFields(parsed);
+        return parsed;
+      }
     } catch (e) { return null; }
     return null;
   }
@@ -247,6 +307,7 @@
       pets: [],
       activePetId: ""
     };
+    ensureDailyFields(state);
   }
 
   function awardProgress(xpGain, coinGain, statHint, statBoost, anchorEl) {
@@ -394,19 +455,134 @@
     var pct = isMax ? 100 : Math.min(100, Math.round(((pet.xp - currentFloor) / (nextCeiling - currentFloor)) * 100));
 
     /* Top HUD */
+    ensureDailyFields(state);
+    var hudDaily = document.getElementById("hud-daily-streak");
     var hudLv = document.getElementById("hud-level");
     var hudCoins = document.getElementById("hud-coins");
     var hudStreak = document.getElementById("hud-streak");
     var hudShields = document.getElementById("hud-shields");
+    if (hudDaily) {
+      hudDaily.textContent = "🗓 " + state.daily.visitStreak + "-Day";
+      hudDaily.hidden = false;
+    }
     hudLv.textContent = "Lv. " + info.level;
-    hudCoins.textContent = "★ " + state.coins + " Coins";
+    hudCoins.textContent = "★ " + state.coins;
     hudShields.textContent = "🛡 " + state.shields;
     var mult = getStreakMultiplier();
     hudStreak.textContent = state.feverRemaining > 0
-      ? "🔥 FEVER 2.0x (" + state.feverRemaining + ")"
-      : "🔥 " + state.streak + " Streak (" + mult + "x)";
+      ? "🔥 FEVER 2x"
+      : "🔥 " + state.streak;
     hudStreak.classList.toggle("is-fever", state.feverRemaining > 0);
     hudLv.hidden = hudCoins.hidden = hudStreak.hidden = hudShields.hidden = false;
+
+    /* 7-Day Daily Check-In Banner */
+    var today = getDateKey(0);
+    var dailyClaimedToday = state.daily.lastClaimDate === today;
+    var curDay = state.daily.cycleDay || 1;
+    var claimedDay = curDay === 1 ? 7 : curDay - 1;
+    var dailyBanner = document.getElementById("daily-checkin-card");
+    if (dailyBanner) dailyBanner.classList.toggle("is-claimed", dailyClaimedToday);
+    var dailyKicker = document.getElementById("daily-streak-kicker");
+    if (dailyKicker) {
+      dailyKicker.textContent = "🗓 " + state.daily.visitStreak + "-DAY VISIT STREAK · COME BACK DAILY FOR MYTHIC CHESTS!";
+    }
+    var claimDailyBtn = document.getElementById("claim-daily-btn");
+    if (claimDailyBtn) {
+      claimDailyBtn.disabled = dailyClaimedToday;
+      claimDailyBtn.textContent = dailyClaimedToday
+        ? "✓ Checked In Today! (Day " + curDay + " Tomorrow)"
+        : "🎁 Claim Day " + curDay + " Gift!";
+    }
+
+    var calEl = document.getElementById("daily-calendar");
+    if (calEl && DATA.dailyRewards) {
+      calEl.innerHTML = "";
+      DATA.dailyRewards.forEach(function (dr) {
+        var isDone = dailyClaimedToday ? dr.day <= claimedDay : dr.day < curDay;
+        var isToday = !dailyClaimedToday && dr.day === curDay;
+        var cell = document.createElement("div");
+        cell.className = "daily-day" + (isDone ? " is-done" : "") + (isToday ? " is-today" : "") + (dr.day === 7 ? " is-day7" : "");
+        cell.innerHTML =
+          '<span class="daily-day-num">Day ' + dr.day + (isDone ? " ✓" : "") + "</span>" +
+          '<span class="daily-day-icon">' + dr.icon + "</span>" +
+          '<span class="daily-day-lbl">' + dr.label + "</span>";
+        calEl.appendChild(cell);
+      });
+    }
+
+    /* Today's 3 Daily Quests */
+    var questsWrap = document.getElementById("daily-quests-list");
+    var readyQuestCount = 0;
+    var claimedQuestCount = 0;
+    if (questsWrap && DATA.dailyQuests) {
+      questsWrap.innerHTML = "";
+      DATA.dailyQuests.forEach(function (dq) {
+        var prog = Math.min(dq.target, state.dailyQuests.progress[dq.id] || 0);
+        var claimed = Boolean(state.dailyQuests.claimed[dq.id]);
+        var ready = !claimed && prog >= dq.target;
+        if (ready) readyQuestCount += 1;
+        if (claimed) claimedQuestCount += 1;
+        var qPct = Math.round((prog / dq.target) * 100);
+
+        var row = document.createElement("div");
+        row.className = "quest-row" + (ready ? " is-ready" : "") + (claimed ? " is-claimed" : "");
+        row.innerHTML =
+          "<div>" +
+            '<div class="quest-row-title">' + dq.icon + " " + dq.title + " (" + prog + "/" + dq.target + ")</div>" +
+            '<div class="quest-row-meta">Reward: +' + dq.coins + " Coins · +" + dq.xp + " XP" + (dq.shields ? " · +1 🛡" : "") + "</div>" +
+            '<div class="meter meter--thin"><div class="meter-fill meter-fill--hp" style="width:' + qPct + '%"></div></div>' +
+          "</div>";
+
+        var qBtn = document.createElement("button");
+        qBtn.type = "button";
+        qBtn.className = "arcade-btn arcade-btn--sm " + (ready ? "arcade-btn--gold" : claimed ? "" : "arcade-btn--primary");
+        if (claimed) {
+          qBtn.disabled = true;
+          qBtn.textContent = "Claimed ✓";
+        } else if (ready) {
+          qBtn.textContent = "🎁 Claim!";
+          qBtn.addEventListener("click", function () {
+            state.dailyQuests.claimed[dq.id] = true;
+            if (dq.shields) state.shields += dq.shields;
+            awardProgress(dq.xp, dq.coins, "mixed", 1, qBtn);
+            if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(qBtn, "🎯 Quest Claimed!");
+            showToast("Quest Complete: +" + dq.coins + " Coins & +" + dq.xp + " XP!");
+          });
+        } else {
+          qBtn.textContent = dq.cta;
+          qBtn.addEventListener("click", function () {
+            if (dq.actionTab === "pet") {
+              var artEl = document.getElementById("pet-stage-art");
+              if (artEl) artEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+              switchTab(dq.actionTab);
+            }
+          });
+        }
+        row.appendChild(qBtn);
+        questsWrap.appendChild(row);
+      });
+    }
+
+    var qSummary = document.getElementById("daily-quests-summary");
+    if (qSummary) qSummary.textContent = claimedQuestCount + " / 3 Done";
+
+    var grandReady = claimedQuestCount === 3 && !state.dailyQuests.grandClaimed;
+    var grandBtn = document.getElementById("claim-all-quests-btn");
+    if (grandBtn) grandBtn.hidden = !grandReady;
+
+    /* Tab Notification Pings */
+    var pingPet = document.getElementById("ping-pet");
+    if (pingPet) {
+      var petAlerts = (dailyClaimedToday ? 0 : 1) + readyQuestCount + (grandReady ? 1 : 0);
+      pingPet.hidden = petAlerts === 0;
+      pingPet.textContent = String(petAlerts);
+    }
+    var pingShop = document.getElementById("ping-shop");
+    if (pingShop) {
+      pingShop.hidden = state.freeChests <= 0;
+      pingShop.textContent = String(state.freeChests);
+    }
 
     /* Pet Stage Card */
     document.getElementById("pet-display-name").textContent = pet.name + " the " + evolvedName;
@@ -651,6 +827,31 @@
     var openChestBtn = document.getElementById("quiz-open-chest-btn");
     openChestBtn.hidden = state.freeChests <= 0;
     if (state.freeChests > 0) openChestBtn.textContent = "🎁 Open Ready Mystery Chest (" + state.freeChests + ")!";
+
+    /* Triple Live Pips inside Quiz Dojo */
+    var qfCount = document.getElementById("quiz-fever-count");
+    var qfPips = document.getElementById("quiz-fever-pips");
+    var litF = state.feverRemaining > 0 ? 5 : Math.min(5, state.streak);
+    if (qfCount) qfCount.textContent = state.feverRemaining > 0 ? "FEVER!" : litF + "/5";
+    if (qfPips) {
+      qfPips.innerHTML = "";
+      for (var fi = 0; fi < 5; fi++) {
+        var fpip = document.createElement("span");
+        fpip.className = "pip" + (fi < litF ? " is-lit" : "");
+        qfPips.appendChild(fpip);
+      }
+    }
+    var qcCount = document.getElementById("quiz-chest-count");
+    var qcPips = document.getElementById("quiz-chest-pips");
+    if (qcCount) qcCount.textContent = state.freeChests > 0 ? "READY!" : state.chestProgress + "/5";
+    if (qcPips) {
+      qcPips.innerHTML = "";
+      for (var ci = 0; ci < 5; ci++) {
+        var cpip = document.createElement("span");
+        cpip.className = "pip" + (ci < state.chestProgress || state.freeChests > 0 ? " is-chest" : "");
+        qcPips.appendChild(cpip);
+      }
+    }
   }
 
   function loadNextQuizQuestion() {
@@ -729,6 +930,7 @@
           var statHint = q.group === "writing" || q.group === "arts" ? "power"
             : q.group === "thinking" || q.group === "math" || q.group === "spanish" ? "speed" : "focus";
 
+          bumpDailyQuest("quiz3", 1);
           awardProgress(xp, coins, statHint, 1, btn);
           var jackpot = rollLuckyJackpot(btn);
 
@@ -793,6 +995,38 @@
   }
 
   function renderArenaLobby() {
+    var spotlightEl = document.getElementById("next-boss-spotlight");
+    var badgeCount = state.badges.length;
+    if (spotlightEl) {
+      var nextBoss = null;
+      for (var bi = 0; bi < DATA.bosses.length; bi++) {
+        var b = DATA.bosses[bi];
+        var tObj = DATA.bossTiers.filter(function (t) { return t.tier === b.tier; })[0];
+        if (tObj && badgeCount >= tObj.badgesRequired && state.badges.indexOf(b.badge) === -1) {
+          nextBoss = b;
+          break;
+        }
+      }
+      if (!nextBoss) nextBoss = DATA.bosses[DATA.bosses.length - 1];
+      spotlightEl.innerHTML =
+        '<div class="spotlight-left">' +
+          '<div class="spotlight-avatar">' +
+            ART.renderPetSVG({ species: nextBoss.species, stage: nextBoss.stage, cosmetics: nextBoss.cosmetics }) +
+          "</div>" +
+          "<div>" +
+            '<div class="spotlight-kicker">🎯 YOUR NEXT VCS BOSS CHALLENGE (LV. ' + nextBoss.level + ")</div>" +
+            '<div style="font-family:var(--font-display);font-size:1.12rem;font-weight:700;">' + nextBoss.staffName + " — " + nextBoss.bossTitle + "</div>" +
+            '<div style="font-size:0.8rem;color:var(--ink-muted);">Quiz Subject: <strong>' + nextBoss.subjectLabel + "</strong> · +" + nextBoss.rewardXp + " XP &amp; +" + nextBoss.rewardCoins + " Coins + 🎁 Chest</div>" +
+          "</div>" +
+        "</div>" +
+        '<button type="button" class="arcade-btn arcade-btn--primary" id="spotlight-fight-btn">⚔ Battle ' + nextBoss.staffName.split(" ")[0] + " Now!</button>";
+
+      var spotBtn = document.getElementById("spotlight-fight-btn");
+      if (spotBtn) {
+        spotBtn.addEventListener("click", function () { startBattle("boss", nextBoss); });
+      }
+    }
+
     var matchupBar = document.getElementById("type-matchup-bar");
     if (matchupBar) {
       matchupBar.innerHTML =
@@ -806,7 +1040,6 @@
 
     var container = document.getElementById("boss-tiers-container");
     container.innerHTML = "";
-    var badgeCount = state.badges.length;
 
     DATA.bossTiers.forEach(function (tierObj) {
       var tierUnlocked = badgeCount >= tierObj.badgesRequired;
@@ -876,6 +1109,10 @@
   }
 
   function startBattle(mode, opponent) {
+    if (mode === "boss") {
+      bumpDailyQuest("boss1", 1);
+      renderDashboard();
+    }
     var pet = getActivePet();
     var pInfo = computeStats(pet);
     var playerSp = getSpecies(pet.species);
@@ -1471,12 +1708,14 @@
 
   function openMysteryChest(tier) {
     var isFree = tier === "free";
-    var cost = isFree ? 0 : tier === "mythic" ? DATA.config.mythicChestCost : DATA.config.starlightChestCost;
+    var isMythicFree = tier === "mythic_free";
+    var isMythicTier = tier === "mythic" || isMythicFree;
+    var cost = isFree || isMythicFree ? 0 : tier === "mythic" ? DATA.config.mythicChestCost : DATA.config.starlightChestCost;
 
     if (isFree) {
       if (state.freeChests <= 0) return;
       state.freeChests -= 1;
-    } else {
+    } else if (!isMythicFree) {
       if (state.coins < cost) {
         showToast("Need " + cost + " Coins! Answer a few quizzes in the Dojo!");
         return;
@@ -1484,8 +1723,8 @@
       state.coins -= cost;
     }
 
-    var allowedRarities = tier === "mythic" ? ["rare", "epic", "mythic"] : ["common", "rare", "epic"];
-    if (tier !== "mythic" && Math.random() < 0.14) allowedRarities.push("mythic");
+    var allowedRarities = isMythicTier ? ["rare", "epic", "mythic"] : ["common", "rare", "epic"];
+    if (!isMythicTier && Math.random() < 0.14) allowedRarities.push("mythic");
 
     var unowned = [];
     Object.keys(COSMETIC_META).forEach(function (cat) {
@@ -1507,7 +1746,7 @@
     if (unowned.length > 0) {
       /* Weight higher rarities nicely in Mythic Chest */
       var pick = unowned[Math.floor(Math.random() * unowned.length)];
-      if (tier === "mythic") {
+      if (isMythicTier) {
         var epics = unowned.filter(function (u) { return u.item.rarity === "mythic" || u.item.rarity === "epic"; });
         if (epics.length && Math.random() < 0.65) pick = epics[Math.floor(Math.random() * epics.length)];
       }
@@ -1523,8 +1762,8 @@
       equipBtn.hidden = false;
     } else {
       /* All cosmetics owned — Coin & XP Jackpot! */
-      var bonusCoins = tier === "mythic" ? 200 : 95;
-      var bonusXp = tier === "mythic" ? 150 : 75;
+      var bonusCoins = isMythicTier ? 200 : 95;
+      var bonusXp = isMythicTier ? 150 : 75;
       state.coins += bonusCoins;
       var pet = getActivePet();
       if (pet) pet.xp += bonusXp;
@@ -1760,6 +1999,8 @@
     onboardingMode = mode || "first";
     stopQuizTimer();
     document.getElementById("game-shell").hidden = true;
+    var hudDaily = document.getElementById("hud-daily-streak");
+    if (hudDaily) hudDaily.hidden = true;
     document.getElementById("hud-level").hidden = true;
     document.getElementById("hud-coins").hidden = true;
     document.getElementById("hud-streak").hidden = true;
@@ -1793,6 +2034,22 @@
   function init() {
     initQuizControls();
 
+    /* Random Name Picker in Onboarding */
+    var randNameBtn = document.getElementById("random-name-btn");
+    if (randNameBtn && DATA.randomNames && DATA.randomNames.length) {
+      randNameBtn.addEventListener("click", function () {
+        var input = document.getElementById("pet-name-input");
+        var pool = DATA.randomNames.filter(function (n) { return n !== input.value; });
+        var pick = pool[Math.floor(Math.random() * pool.length)] || DATA.randomNames[0];
+        input.value = pick;
+        playTone(580, 0.08, "triangle");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.vibrate("tap");
+          window.VCS_FEEDBACK.popElement(input);
+        }
+      });
+    }
+
     /* Onboarding / Adopt submit */
     document.getElementById("onboarding-form").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -1821,7 +2078,7 @@
         showMainGame();
         switchTab("pet");
         if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(document.getElementById("pet-stage-art"), "✨ Hatched " + starter.name + "!");
-        showToast(starter.name + " hatched! Try Quiz Training or challenge your first VCS Staff Boss!");
+        showToast(starter.name + " hatched! Claim your Day 1 Gift or jump into Quiz Dojo!");
       }
     });
 
@@ -1838,6 +2095,68 @@
     document.getElementById("quick-go-arena").addEventListener("click", function () { switchTab("arena"); });
     document.getElementById("quick-go-shop").addEventListener("click", function () { switchTab("shop"); });
 
+    /* 7-Day Daily Check-In Gift Claim */
+    var claimDailyBtn = document.getElementById("claim-daily-btn");
+    if (claimDailyBtn) {
+      claimDailyBtn.addEventListener("click", function () {
+        if (!state) return;
+        ensureDailyFields(state);
+        var today = getDateKey(0);
+        if (state.daily.lastClaimDate === today) return;
+
+        var curDay = state.daily.cycleDay || 1;
+        var dr = DATA.dailyRewards[curDay - 1] || DATA.dailyRewards[0];
+        state.daily.lastClaimDate = today;
+        state.daily.cycleDay = curDay >= 7 ? 1 : curDay + 1;
+
+        if (dr.shields) state.shields += dr.shields;
+        if (dr.chests) state.freeChests += dr.chests;
+        awardProgress(dr.xp || 0, dr.coins || 0, "mixed", 1, claimDailyBtn);
+
+        playTone(780, 0.22, "triangle");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.vibrate("levelup");
+          window.VCS_FEEDBACK.levelUpShower();
+          window.VCS_FEEDBACK.celebrate(claimDailyBtn, dr.icon + " Day " + curDay + " Claimed!");
+          window.VCS_FEEDBACK.showMotivationBanner(
+            "🎁 Day " + curDay + " Daily Gift Claimed!",
+            dr.label + (dr.xp ? " & +" + dr.xp + " XP" : "") + " — Come back tomorrow for Day " + state.daily.cycleDay + "!",
+            "gold"
+          );
+        }
+        showToast("Day " + curDay + " Gift Claimed: " + dr.label + "!");
+
+        if (dr.mythicChest) {
+          setTimeout(function () { openMysteryChest("mythic_free"); }, 480);
+        }
+      });
+    }
+
+    /* All-3 Daily Quests Grand Bonus */
+    var claimAllQuestsBtn = document.getElementById("claim-all-quests-btn");
+    if (claimAllQuestsBtn) {
+      claimAllQuestsBtn.addEventListener("click", function () {
+        if (!state) return;
+        ensureDailyFields(state);
+        var allDone = DATA.dailyQuests.every(function (dq) { return Boolean(state.dailyQuests.claimed[dq.id]); });
+        if (!allDone || state.dailyQuests.grandClaimed) return;
+        state.dailyQuests.grandClaimed = true;
+        state.freeChests += 1;
+        awardProgress(0, 100, "mixed", 1, claimAllQuestsBtn);
+        playTone(840, 0.24, "triangle");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.vibrate("levelup");
+          window.VCS_FEEDBACK.levelUpShower();
+          window.VCS_FEEDBACK.showMotivationBanner(
+            "👑 ALL 3 DAILY QUESTS COMPLETE!",
+            "Grand Bonus unlocked: +1 Free Mystery Chest & +100 Star Coins!",
+            "gold"
+          );
+        }
+        showToast("Grand Bonus Claimed: +1 Free Mystery Chest & +100 Coins!");
+      });
+    }
+
     /* Interactive Pet Tap-to-Bond (+1 ♥ Bond!) */
     document.getElementById("pet-stage-art").addEventListener("click", function (ev) {
       var pet = getActivePet();
@@ -1845,6 +2164,7 @@
       var prevBondLv = Math.floor((pet.bond || 0) / 10) + 1;
       pet.bond = (pet.bond || 0) + 1;
       var newBondLv = Math.floor(pet.bond / 10) + 1;
+      bumpDailyQuest("bond5", 1);
       saveState();
       renderDashboard();
       playTone(620 + (pet.bond % 5) * 45, 0.08, "sine");
@@ -1923,6 +2243,33 @@
       awardProgress(80, 0, "mixed", 1, e.currentTarget);
       showToast("Drank Starlight XP Elixir! +80 XP & +1 All Stats!");
     });
+
+    /* Randomize Owned Look in Chests & Looks */
+    var randLookBtn = document.getElementById("randomize-look-btn");
+    if (randLookBtn) {
+      randLookBtn.addEventListener("click", function () {
+        var pet = getActivePet();
+        if (!pet || !state) return;
+        Object.keys(COSMETIC_META).forEach(function (cat) {
+          var meta = COSMETIC_META[cat];
+          var ownedIds = (DATA.cosmetics[cat] || [])
+            .filter(function (item) {
+              return item.cost === 0 || (state.owned[cat] && state.owned[cat].indexOf(item.id) !== -1);
+            })
+            .map(function (item) { return item.id; });
+          if (ownedIds.length) {
+            pet.cosmetics[meta.key] = ownedIds[Math.floor(Math.random() * ownedIds.length)];
+          }
+        });
+        playTone(660, 0.14, "triangle");
+        saveState();
+        renderAll();
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.curiosityBurst(document.getElementById("customize-preview-art"), "🎲 Fresh Look!");
+        }
+        showToast("Randomized " + pet.name + "'s style from your owned collection!");
+      });
+    }
 
     /* Mystery Chests */
     document.getElementById("buy-starlight-chest").addEventListener("click", function () {
@@ -2009,7 +2356,7 @@
     function syncCalm() {
       if (!calmToggle || !window.VCS_FEEDBACK) return;
       var active = window.VCS_FEEDBACK.isCalmMode();
-      calmToggle.textContent = active ? "Calm: On" : "Calm: Off";
+      calmToggle.textContent = active ? "Motion: Calm" : "Motion: Full";
       calmToggle.setAttribute("aria-pressed", String(active));
     }
     if (calmToggle && window.VCS_FEEDBACK) {
@@ -2042,6 +2389,7 @@
         return;
       }
       state = decoded;
+      ensureDailyFields(state);
       saveState();
       saveDialog.close();
       showMainGame();

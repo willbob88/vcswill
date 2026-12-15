@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VCS Mythic Pet Arena — Quiz Growth &amp; Staff Boss Battles</title>
-  <meta name="description" content="Hatch and customize adorable mystical pets with holographic card effects, grow them through rapid-fire VCS quizzes, unlock rare chests and traits, and battle 18 real Vermont Commons School faculty bosses!">
+  <title>VCS Mythic Pet Arena — Daily Streaks, Quiz Growth &amp; Boss Battles</title>
+  <meta name="description" content="Hatch and customize cute mystical pets with holographic card effects, claim 7-day daily rewards and quests, grow through quick quizzes, and battle 18 real Vermont Commons School staff bosses!">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,11 +12,11 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316262f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f59e0b'/%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="pets/pets.css?v=5">
+  <link rel="stylesheet" href="pets/pets.css?v=7">
 </head>
 <body class="is-arcade">
   <!-- =======================================================================
-       TOP ARCADE HEADER & LIVE DOPAMINE HUD
+       CLEAN TOP ARCADE HEADER & STREAK HUD
        ======================================================================= -->
   <header class="arcade-header">
     <div class="container header-inner">
@@ -24,32 +24,32 @@
         <a class="back-link" href="index.html" id="back-to-hub">&larr; Skills Hub</a>
         <div class="arcade-title">
           Mythic Pet Arena
-          <span class="arcade-badge">VCS 6&ndash;12</span>
+          <span class="arcade-badge">VCS</span>
         </div>
       </div>
 
       <div class="header-hud" id="header-hud">
+        <span class="hud-chip hud-chip--daily" id="hud-daily-streak" hidden>🗓 1-Day</span>
+        <span class="hud-chip hud-chip--streak" id="hud-streak" hidden>🔥 0</span>
         <span class="hud-chip" id="hud-level" hidden>Lv. 1</span>
-        <span class="hud-chip hud-chip--streak" id="hud-streak" hidden>🔥 0 Streak</span>
-        <span class="hud-chip hud-chip--gold" id="hud-coins" hidden>0 Coins</span>
+        <span class="hud-chip hud-chip--gold" id="hud-coins" hidden>★ 0</span>
         <span class="hud-chip hud-chip--shield" id="hud-shields" hidden>🛡 0</span>
         <button type="button" class="hud-btn" id="sound-toggle" aria-pressed="false">Sound: Off</button>
-        <button type="button" class="hud-btn" id="calm-toggle" aria-pressed="false">Calm: Off</button>
-        <button type="button" class="hud-btn" id="open-save-modal">Save / Load</button>
+        <button type="button" class="hud-btn" id="open-save-modal">Save</button>
       </div>
     </div>
   </header>
 
   <main>
     <!-- =====================================================================
-         VIEW 0: HATCH / ADOPT MYSTICAL COMPANION
+         VIEW 0: FAST 2-SECOND STARTER PICKER / ADOPT PET
          ===================================================================== -->
     <section class="onboarding" id="onboarding-view" hidden>
       <div class="container">
         <div class="onboarding-head">
-          <h1 id="onboarding-title">Hatch Your Mystical Companion</h1>
+          <h1 id="onboarding-title">Pick Your Mystical Pet</h1>
           <p id="onboarding-sub">
-            Answer VCS subject quizzes to evolve your pet across 5 mystical forms, unlock holographic card effects and rare chests, and challenge 18 real Vermont Commons School faculty bosses!
+            Answer quick quizzes to evolve across 5 forms, claim daily streak rewards &amp; chests, and challenge 18 real VCS staff bosses!
           </p>
         </div>
 
@@ -57,11 +57,14 @@
 
         <form class="panel onboarding-form" id="onboarding-form">
           <div class="field">
-            <label for="pet-name-input">Companion Nickname</label>
-            <input type="text" id="pet-name-input" maxlength="18" placeholder="e.g. Mochi, Nova, Luna, Pip" required>
+            <label for="pet-name-input">Pet Nickname</label>
+            <div class="name-input-row">
+              <input type="text" id="pet-name-input" maxlength="18" placeholder="e.g. Mochi, Nova, Luna" required>
+              <button type="button" class="arcade-btn arcade-btn--sm" id="random-name-btn" title="Pick a random cute name">🎲 Random</button>
+            </div>
           </div>
           <div class="field">
-            <label for="grade-band-select">Your Grade Band</label>
+            <label for="grade-band-select">Quiz Level</label>
             <select id="grade-band-select">
               <option value="6-8">Grades 6&ndash;8 (Middle School)</option>
               <option value="9-12">Grades 9&ndash;12 (High School)</option>
@@ -69,32 +72,51 @@
           </div>
           <div style="display:flex;gap:0.55rem;align-items:center;">
             <button type="submit" class="arcade-btn arcade-btn--primary" id="start-journey-btn">
-              Hatch Companion &rarr;
+              Hatch &amp; Play &rarr;
             </button>
-            <button type="button" class="arcade-btn" id="cancel-adopt-btn" hidden>
-              Cancel
-            </button>
+            <button type="button" class="arcade-btn" id="cancel-adopt-btn" hidden>Cancel</button>
           </div>
         </form>
       </div>
     </section>
 
     <!-- =====================================================================
-         MAIN GAME SHELL (4 STREAMLINED TABS)
+         MAIN GAME SHELL (4 SIMPLE, CRYSTAL-CLEAR TABS)
          ===================================================================== -->
     <div class="container game-shell" id="game-shell" hidden>
       <nav class="game-tabs" role="tablist" aria-label="Pet Arena sections">
-        <button type="button" class="game-tab is-active" role="tab" aria-selected="true" data-tab="pet" id="tab-btn-pet">✦ My Pet &amp; Sanctuary</button>
-        <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="quiz" id="tab-btn-quiz">⚡ Grow Pet (Quiz)</button>
-        <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="arena" id="tab-btn-arena">⚔ VCS Staff Bosses</button>
-        <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="shop" id="tab-btn-shop">🎁 Chests &amp; Customize</button>
+        <button type="button" class="game-tab is-active" role="tab" aria-selected="true" data-tab="pet" id="tab-btn-pet">
+          ✦ My Pet <span class="tab-ping" id="ping-pet" hidden>!</span>
+        </button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="quiz" id="tab-btn-quiz">
+          ⚡ Grow (Quiz)
+        </button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="arena" id="tab-btn-arena">
+          ⚔ VCS Bosses
+        </button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" data-tab="shop" id="tab-btn-shop">
+          🎁 Chests &amp; Looks <span class="tab-ping" id="ping-shop" hidden>1</span>
+        </button>
       </nav>
 
       <!-- ===================================================================
-           TAB 1: MY PET & SANCTUARY
+           TAB 1: MY PET, DAILY REWARDS & DAILY QUESTS
            =================================================================== -->
       <section data-tab-panel="pet" id="panel-pet">
+        <!-- 7-Day Daily Check-In Strip (Constant Return Engine!) -->
+        <div class="panel daily-banner" id="daily-checkin-card">
+          <div class="daily-banner-top">
+            <div>
+              <div class="daily-kicker" id="daily-streak-kicker">🗓 1-DAY VISIT STREAK</div>
+              <h2 style="margin:0.1rem 0 0;font-size:1.15rem;" id="daily-banner-heading">7-Day Daily Rewards</h2>
+            </div>
+            <button type="button" class="arcade-btn arcade-btn--gold" id="claim-daily-btn">🎁 Claim Day 1 Gift!</button>
+          </div>
+          <div class="daily-calendar" id="daily-calendar"></div>
+        </div>
+
         <div class="pet-layout">
+          <!-- Left: Interactive Mystical Pet Card -->
           <div class="stage-screen" id="dashboard-stage-screen">
             <div class="stage-top">
               <div>
@@ -108,8 +130,8 @@
               </div>
             </div>
 
-            <div class="stage-art-wrap stage-art-wrap--interactive" id="pet-stage-art" title="Click to pet your companion for +1 Bond!"></div>
-            <div class="pet-tap-hint">Tap your pet to bond &amp; sparkle!</div>
+            <div class="stage-art-wrap stage-art-wrap--interactive" id="pet-stage-art" title="Tap your pet for hearts, haptics & Daily Bond quest!"></div>
+            <div class="pet-tap-hint">👆 Tap your pet to bond, sparkle &amp; earn daily quest progress!</div>
 
             <div class="xp-wrap">
               <div class="bar-row">
@@ -120,89 +142,88 @@
                 <div class="meter-fill" id="pet-xp-bar" style="width: 0%"></div>
               </div>
               <div class="quick-cta-row">
-                <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="quick-go-quiz">⚡ Quiz to Level Up</button>
-                <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="quick-go-arena">⚔ Challenge VCS Boss</button>
-                <button type="button" class="arcade-btn arcade-btn--sm" id="quick-go-shop">✨ Customize Card</button>
+                <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="quick-go-quiz">⚡ Quiz to Grow</button>
+                <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="quick-go-arena">⚔ Next VCS Boss</button>
+                <button type="button" class="arcade-btn arcade-btn--sm" id="quick-go-shop">✨ Card &amp; Chests</button>
               </div>
             </div>
           </div>
 
+          <!-- Right: Daily Quests, Live Gauges, Growth & Sanctuary -->
           <div class="panel">
-            <!-- Operant Dopamine Gauges (Streak Fever + Free Mystery Chest) -->
-            <div class="dopamine-strip">
+            <!-- Today's 3 Daily Quests -->
+            <div class="quests-section">
+              <div class="section-row-head">
+                <h2 style="margin:0;font-size:1.05rem;">Today's 3 Daily Quests</h2>
+                <span class="mono-pill" id="daily-quests-summary">0 / 3 Done</span>
+              </div>
+              <div class="daily-quests-list" id="daily-quests-list"></div>
+              <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="claim-all-quests-btn" style="width:100%;margin-top:0.55rem;" hidden>
+                🌟 Claim All-3 Daily Grand Bonus (+1 Free Chest &amp; +100 Coins!)
+              </button>
+            </div>
+
+            <!-- Live Streak Fever + Free Chest Charge -->
+            <div class="dopamine-strip" style="margin-top:1rem;">
               <div class="dopa-box" id="fever-box">
                 <div class="dopa-head">
-                  <strong>🔥 Streak Fever</strong>
+                  <strong>🔥 Quiz Fever</strong>
                   <span id="fever-mult-label">1.0x</span>
                 </div>
                 <div class="pip-row" id="fever-pips"></div>
-                <div class="dopa-sub" id="fever-sub">5 streak = FEVER MODE (2x Coins!)</div>
+                <div class="dopa-sub" id="fever-sub">5 streak = 2x Coins FEVER!</div>
               </div>
 
               <div class="dopa-box" id="chest-charge-box">
                 <div class="dopa-head">
-                  <strong>🎁 Free Chest Charge</strong>
+                  <strong>🎁 Free Chest</strong>
                   <span id="chest-ready-count">0 Ready</span>
                 </div>
                 <div class="pip-row" id="chest-pips"></div>
-                <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--xs" id="open-free-chest-btn" disabled>Answer 5 Quizzes</button>
+                <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--xs" id="open-free-chest-btn" disabled>5 Quizzes = Free Chest</button>
               </div>
             </div>
 
-            <h2 style="margin-top:1rem;">Companion Stats</h2>
+            <!-- Stats & 5-Stage Evolution -->
+            <h3 style="margin-top:1rem;">Stats &amp; 5-Stage Evolution</h3>
             <div class="stat-grid">
-              <div class="stat-box">
-                <div class="stat-label">Max HP</div>
-                <div class="stat-val" id="stat-hp">88</div>
-                <div class="stat-hint">All quizzes &amp; bond</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Power</div>
-                <div class="stat-val" id="stat-power">19</div>
-                <div class="stat-hint">Writing &amp; Arts quizzes</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Speed</div>
-                <div class="stat-val" id="stat-speed">22</div>
-                <div class="stat-hint">Thinking, Math &amp; Spanish</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Focus</div>
-                <div class="stat-val" id="stat-focus">20</div>
-                <div class="stat-hint">Reading, History &amp; Science</div>
-              </div>
+              <div class="stat-box"><div class="stat-label">HP</div><div class="stat-val" id="stat-hp">88</div></div>
+              <div class="stat-box"><div class="stat-label">Power</div><div class="stat-val" id="stat-power">19</div></div>
+              <div class="stat-box"><div class="stat-label">Speed</div><div class="stat-val" id="stat-speed">22</div></div>
+              <div class="stat-box"><div class="stat-label">Focus</div><div class="stat-val" id="stat-focus">20</div></div>
             </div>
-
-            <h3>5-Stage Mystical Evolution</h3>
             <div class="evo-track" id="evo-track"></div>
 
-            <h3>Mystic Ascension Path <span style="font-size:0.74rem;font-weight:600;color:var(--ink-muted);">(Unlocks Lv. 8)</span></h3>
+            <!-- Mystic Ascension Path -->
+            <h3>Mystic Path <span style="font-size:0.72rem;font-weight:600;color:var(--ink-muted);">(Unlocks at Lv. 8)</span></h3>
             <div class="path-grid" id="mystic-path-grid"></div>
 
-            <h3 style="margin-top:1rem;">My Sanctuary (<span id="sanctuary-count">1</span>/4 Pets)</h3>
+            <!-- My Sanctuary (Multi-Pet + Delete) -->
+            <h3 style="margin-top:1rem;">My Pets (<span id="sanctuary-count">1</span>/4)</h3>
             <div class="sanctuary-row" id="sanctuary-list"></div>
             <div class="sanctuary-actions">
               <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="adopt-new-pet-btn">+ Adopt New Pet (110 Coins)</button>
-              <button type="button" class="arcade-btn arcade-btn--danger arcade-btn--sm" id="delete-active-pet-btn">Delete Active Pet</button>
+              <button type="button" class="arcade-btn arcade-btn--danger arcade-btn--sm" id="delete-active-pet-btn">Delete Pet</button>
             </div>
 
-            <h3 style="margin-top:1.05rem;">VCS Faculty Badges (<span id="badge-progress-count">0</span>/18)</h3>
+            <!-- VCS Faculty Badges -->
+            <h3 style="margin-top:1rem;">VCS Boss Badges (<span id="badge-progress-count">0</span>/18)</h3>
             <div class="badge-row" id="dashboard-badges"></div>
           </div>
         </div>
       </section>
 
       <!-- ===================================================================
-           TAB 2: GROW PET (RAPID-FIRE DOPAMINE QUIZ TRAINING)
+           TAB 2: GROW PET (FAST, CLEAR QUIZ DOJO)
            =================================================================== -->
       <section data-tab-panel="quiz" id="panel-quiz" hidden>
         <div class="quiz-layout">
           <div class="panel">
             <div class="quiz-header-bar">
               <div>
-                <h2 style="margin-bottom:0.2rem;">Quiz Training Dojo</h2>
-                <p style="margin:0;color:var(--ink-muted);font-size:0.86rem;">
-                  Answer questions to instantly grow XP, Coins, Stats, Streak Fever, and Free Mystery Chests!
+                <h2 style="margin-bottom:0.15rem;">Quiz to Grow Your Pet</h2>
+                <p style="margin:0;color:var(--ink-muted);font-size:0.85rem;">
+                  Every right answer grows XP, Coins, Fever Streak &amp; Free Mystery Chests!
                 </p>
               </div>
               <div class="quiz-streak-pill" id="quiz-fever-pill">🔥 Streak 0 · 1.0x</div>
@@ -210,27 +231,37 @@
 
             <div class="trial-controls">
               <div class="field">
-                <label for="quiz-band">Grade Band</label>
+                <label for="quiz-band">Quiz Level</label>
                 <select id="quiz-band">
-                  <option value="6-8">Grades 6&ndash;8 (Middle School)</option>
-                  <option value="9-12">Grades 9&ndash;12 (High School)</option>
+                  <option value="6-8">Grades 6&ndash;8</option>
+                  <option value="9-12">Grades 9&ndash;12</option>
                 </select>
               </div>
               <div class="field">
-                <label for="quiz-subject">Subject / Skill Focus</label>
+                <label for="quiz-subject">Subject</label>
                 <select id="quiz-subject"></select>
               </div>
-              <button type="button" class="arcade-btn arcade-btn--gold" id="next-quiz-btn">New Question &rarr;</button>
+              <button type="button" class="arcade-btn arcade-btn--gold" id="next-quiz-btn">Skip / New &rarr;</button>
             </div>
 
-            <!-- Speed Bonus Countdown Bar (Urgency Dopamine Loop) -->
-            <div class="speed-timer-wrap" id="quiz-timer-wrap">
-              <div class="bar-row" style="margin-bottom:0.2rem;">
-                <span id="quiz-timer-label">⚡ Speed Bonus Window (+8 Coins &amp; +10 XP)</span>
-                <span id="quiz-timer-sec">12s</span>
+            <!-- Triple Visual Dopamine Gauges (Speed + Fever + Free Chest) -->
+            <div class="quiz-meters-strip">
+              <div>
+                <div class="bar-row" style="margin-bottom:0.2rem;">
+                  <span id="quiz-timer-label">⚡ Speed Bonus (+8c &amp; +10 XP)</span>
+                  <span id="quiz-timer-sec">12s</span>
+                </div>
+                <div class="meter meter--thin"><div class="meter-fill meter-fill--speed" id="quiz-timer-bar" style="width:100%"></div></div>
               </div>
-              <div class="meter meter--thin">
-                <div class="meter-fill meter-fill--speed" id="quiz-timer-bar" style="width:100%"></div>
+              <div class="quiz-mini-pips-grid">
+                <div>
+                  <div class="bar-row" style="margin-bottom:0.18rem;"><span>🔥 Fever (5)</span><span id="quiz-fever-count">0/5</span></div>
+                  <div class="pip-row" id="quiz-fever-pips"></div>
+                </div>
+                <div>
+                  <div class="bar-row" style="margin-bottom:0.18rem;"><span>🎁 Chest (5)</span><span id="quiz-chest-count">0/5</span></div>
+                  <div class="pip-row" id="quiz-chest-pips"></div>
+                </div>
               </div>
             </div>
 
@@ -249,72 +280,68 @@
                   <span id="quiz-xp-label">0 / 60 XP</span>
                   <span id="quiz-chest-mini">Chest: 0/5</span>
                 </div>
-                <div class="meter">
-                  <div class="meter-fill" id="quiz-xp-bar" style="width:0%"></div>
-                </div>
+                <div class="meter"><div class="meter-fill" id="quiz-xp-bar" style="width:0%"></div></div>
               </div>
             </div>
 
-            <h3>Session Rewards</h3>
             <div class="mini-stat-row">
               <div><strong id="session-correct">0</strong><span>Correct</span></div>
               <div><strong id="session-best-streak">0</strong><span>Best Streak</span></div>
               <div><strong id="session-coins">0</strong><span>Coins Won</span></div>
             </div>
             <div style="margin-top:0.85rem;display:grid;gap:0.5rem;">
-              <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="quiz-buy-shield-btn">🛡 Buy Streak Shield (45 Coins)</button>
-              <button type="button" class="arcade-btn arcade-btn--sm" id="quiz-open-chest-btn" hidden>🎁 Open Ready Mystery Chest!</button>
+              <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="quiz-buy-shield-btn">🛡 Buy Streak Shield (45c)</button>
+              <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="quiz-open-chest-btn" hidden>🎁 Open Ready Chest!</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ===================================================================
-           TAB 3: VCS STAFF BOSS ARENA (QUIZ-TO-ATTACK COMBAT)
+           TAB 3: VCS STAFF BOSSES (SPOTLIGHT + 5-TIER LADDER + QUIZ COMBAT)
            =================================================================== -->
       <section data-tab-panel="arena" id="panel-arena" hidden>
         <div class="panel" id="arena-lobby">
           <div class="arena-mode-bar">
-            <button type="button" class="arcade-btn arcade-btn--primary" id="mode-boss-btn">⚔ VCS Staff Boss Gauntlet (18)</button>
+            <button type="button" class="arcade-btn arcade-btn--primary" id="mode-boss-btn">⚔ VCS Staff Bosses (18)</button>
             <button type="button" class="arcade-btn" id="mode-spar-btn">🤝 Classmate Sparring</button>
           </div>
 
           <div id="boss-lobby">
-            <h2 style="margin-bottom:0.3rem;">Vermont Commons School Staff Boss Gauntlet</h2>
-            <p style="margin-top:0;color:var(--ink-muted);font-size:0.88rem;">
-              Every move in battle requires answering a <strong>subject-specific quiz question</strong> from that VCS educator's field! Answer fast for a <strong>⚡ 1.45x Lightning Crit</strong>, earn badges to unlock higher tiers, and challenge Head of School Dr. Dexter Mahaffey!
-            </p>
+            <!-- Next Recommended Boss Spotlight (Zero Confusion!) -->
+            <div class="next-boss-spotlight" id="next-boss-spotlight"></div>
+
             <div class="type-matchup-bar" id="type-matchup-bar"></div>
             <div id="boss-tiers-container"></div>
           </div>
 
           <div id="spar-lobby" hidden>
-            <h2 style="margin-bottom:0.35rem;">Friendly Classmate Sparring</h2>
-            <p style="margin-top:0;color:var(--ink-muted);font-size:0.88rem;">
-              Share your Battle Code with a classmate or battle a Practice Rival! Every attack still powers up via quick VCS quiz questions.
+            <h2 style="margin-bottom:0.3rem;">Classmate Sparring</h2>
+            <p style="margin-top:0;color:var(--ink-muted);font-size:0.86rem;">
+              Share your Battle Code with a classmate or try a Practice Rival! Every move is powered by a quick quiz question.
             </p>
             <div class="spar-grid">
               <div>
-                <h3>1. Your Shareable Battle Code</h3>
+                <h3>1. Your Battle Code</h3>
                 <textarea class="code-box" id="my-battle-code" rows="3" readonly></textarea>
-                <div style="margin-top:0.6rem;">
-                  <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="copy-battle-code-btn">Copy My Battle Code</button>
+                <div style="margin-top:0.55rem;">
+                  <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="copy-battle-code-btn">Copy My Code</button>
                 </div>
               </div>
               <div>
-                <h3>2. Challenge a Classmate or Rival</h3>
-                <textarea class="code-box" id="rival-battle-code" rows="3" placeholder="Paste a classmate's VCS-PET-... code here"></textarea>
-                <div style="margin-top:0.6rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
-                  <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="start-spar-btn">Start Sparring Match</button>
-                  <select id="practice-rival-select" style="padding:0.4rem 0.6rem;border:2px solid var(--border);border-radius:8px;font-size:0.82rem;"></select>
-                  <button type="button" class="arcade-btn arcade-btn--sm" id="load-practice-rival-btn">Load Preset</button>
+                <h3>2. Challenge a Friend</h3>
+                <textarea class="code-box" id="rival-battle-code" rows="3" placeholder="Paste a VCS-PET-... code here"></textarea>
+                <div style="margin-top:0.55rem;display:flex;flex-wrap:wrap;gap:0.45rem;">
+                  <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="start-spar-btn">Start Battle</button>
+                  <select id="practice-rival-select" style="padding:0.4rem 0.6rem;border:2px solid var(--border);border-radius:8px;font-size:0.8rem;"></select>
+                  <button type="button" class="arcade-btn arcade-btn--sm" id="load-practice-rival-btn">Load Rival</button>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Active Quiz-to-Attack Turn-Based Battle View -->
+        <!-- Active Quiz-to-Attack Battle Stage -->
         <div class="panel" id="battle-active" hidden>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.8rem;">
             <div>
@@ -335,10 +362,7 @@
                   <span id="bf-player-type"></span>
                   <div class="fighter-status-row" id="bf-player-status"></div>
                 </div>
-                <div class="bar-row" style="color:#fff;">
-                  <span>HP</span>
-                  <span id="bf-player-hp-text">100 / 100</span>
-                </div>
+                <div class="bar-row" style="color:#fff;"><span>HP</span><span id="bf-player-hp-text">100 / 100</span></div>
                 <div class="meter"><div class="meter-fill meter-fill--hp" id="bf-player-hp-bar" style="width:100%"></div></div>
                 <div class="fighter-art" id="bf-player-art"></div>
               </div>
@@ -352,10 +376,7 @@
                   <span id="bf-enemy-type"></span>
                   <div class="fighter-status-row" id="bf-enemy-status"></div>
                 </div>
-                <div class="bar-row" style="color:#fff;">
-                  <span>HP</span>
-                  <span id="bf-enemy-hp-text">100 / 100</span>
-                </div>
+                <div class="bar-row" style="color:#fff;"><span>HP</span><span id="bf-enemy-hp-text">100 / 100</span></div>
                 <div class="meter"><div class="meter-fill meter-fill--enemy" id="bf-enemy-hp-bar" style="width:100%"></div></div>
                 <div class="fighter-art" id="bf-enemy-art"></div>
               </div>
@@ -363,12 +384,12 @@
           </div>
 
           <div class="battle-quiz-hint" id="battle-quiz-hint">
-            ⚡ Pick any attack or defensive move below &rarr; answer a <strong id="battle-subject-callout">Subject</strong> question to unleash it! Fast answers deal <strong>1.45x Lightning Crit</strong>!
+            ⚡ Pick any move below &rarr; answer a <strong id="battle-subject-callout">Subject</strong> question to unleash it! Fast answers deal <strong>1.45x Lightning Crit</strong>!
           </div>
 
           <div class="battle-controls">
             <div>
-              <h3 style="margin-bottom:0.55rem;">Choose Action (Quiz-Powered)</h3>
+              <h3 style="margin-bottom:0.55rem;">Choose Action</h3>
               <div class="action-grid" id="battle-actions"></div>
             </div>
             <div>
@@ -380,7 +401,7 @@
       </section>
 
       <!-- ===================================================================
-           TAB 4: MYSTERY CHESTS, FLASH VAULT & DEEP CUSTOMIZATION
+           TAB 4: CHESTS, FLASH VAULT & CUSTOMIZE
            =================================================================== -->
       <section data-tab-panel="shop" id="panel-shop" hidden>
         <div class="customize-layout">
@@ -392,40 +413,34 @@
               </div>
               <div class="stage-art-wrap" id="customize-preview-art"></div>
               <div class="xp-wrap">
-                <div class="bar-row">
-                  <span>Collection Unlocked</span>
-                  <span id="collection-pct-label">0%</span>
-                </div>
+                <div class="bar-row"><span>Collection Unlocked</span><span id="collection-pct-label">0%</span></div>
                 <div class="meter"><div class="meter-fill" id="collection-pct-bar" style="width:0%"></div></div>
+                <button type="button" class="arcade-btn arcade-btn--sm" id="randomize-look-btn" style="width:100%;margin-top:0.65rem;">🎲 Randomize Owned Look</button>
               </div>
             </div>
 
             <div class="panel" style="margin-top:1rem;">
-              <h3 style="margin-bottom:0.55rem;">Power-Ups &amp; Boosts</h3>
-              <div style="display:grid;gap:0.55rem;">
-                <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="shop-buy-shield">🛡 Streak Shield · 45 Coins</button>
-                <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="shop-buy-elixir">✨ Starlight XP Elixir (+80 XP) · 55 Coins</button>
+              <h3 style="margin-bottom:0.5rem;">Quick Boosts</h3>
+              <div style="display:grid;gap:0.5rem;">
+                <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="shop-buy-shield">🛡 Streak Shield · 45c</button>
+                <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="shop-buy-elixir">✨ XP Elixir (+80 XP) · 55c</button>
               </div>
-              <p style="margin:0.55rem 0 0;font-size:0.76rem;color:var(--ink-muted);">
-                Streak Shields auto-protect your Fever Combo on a missed question!
-              </p>
             </div>
           </div>
 
           <div class="panel">
-            <!-- Mystery Chests & Scarcity Flash Vault -->
             <div class="chest-vault-grid">
               <div class="chest-card chest-card--star">
-                <div class="chest-badge">VARIABLE DROP</div>
+                <div class="chest-badge">SURPRISE DROP</div>
                 <h3>🎁 Starlight Chest</h3>
-                <p>Unlocks a random unowned cosmetic (Common–Epic) or Coin/XP jackpot!</p>
-                <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="buy-starlight-chest">Open (65 Coins)</button>
+                <p>Random unowned look (Common–Epic) or jackpot!</p>
+                <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="buy-starlight-chest">Open (65c)</button>
               </div>
               <div class="chest-card chest-card--mythic">
-                <div class="chest-badge chest-badge--mythic">HIGH MYTHIC ODDS</div>
+                <div class="chest-badge chest-badge--mythic">RARE–MYTHIC</div>
                 <h3>👑 Mythic Vault</h3>
-                <p>Guaranteed Rare, Epic, or ★ Mythic Card FX, Shiny Skin, or Halo!</p>
-                <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="buy-mythic-chest">Open (145 Coins)</button>
+                <p>Guaranteed Rare, Epic, or ★ Mythic Card FX / Shiny!</p>
+                <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="buy-mythic-chest">Open (145c)</button>
               </div>
               <div class="chest-card chest-card--flash">
                 <div class="chest-badge chest-badge--flash" id="flash-timer-badge">⏳ FLASH 05:00</div>
@@ -443,10 +458,10 @@
               <button type="button" class="sub-tab" data-custom-tab="headgear">Headgear</button>
               <button type="button" class="sub-tab" data-custom-tab="relics">Relics</button>
               <button type="button" class="sub-tab" data-custom-tab="backdrops">Realms</button>
-              <button type="button" class="sub-tab" data-custom-tab="skills">Battle Moves</button>
+              <button type="button" class="sub-tab" data-custom-tab="skills">Moves</button>
             </div>
 
-            <p id="customize-hint" style="margin-top:0;font-size:0.84rem;color:var(--ink-muted);"></p>
+            <p id="customize-hint" style="margin-top:0;font-size:0.83rem;color:var(--ink-muted);"></p>
             <div class="catalog-grid" id="customize-grid"></div>
           </div>
         </div>
@@ -454,9 +469,7 @@
     </div>
   </main>
 
-  <!-- =======================================================================
-       MODAL 1: QUIZ-TO-ATTACK BATTLE ACTION CHALLENGE
-       ======================================================================= -->
+  <!-- MODAL 1: QUIZ-TO-ATTACK BATTLE ACTION CHALLENGE -->
   <dialog class="arcade-dialog" id="battle-quiz-dialog" aria-labelledby="bq-title">
     <div class="dialog-inner">
       <div class="dialog-top">
@@ -473,9 +486,7 @@
     </div>
   </dialog>
 
-  <!-- =======================================================================
-       MODAL 2: MYSTERY CHEST DRAMATIC REVEAL
-       ======================================================================= -->
+  <!-- MODAL 2: MYSTERY CHEST REVEAL -->
   <dialog class="arcade-dialog" id="chest-dialog" aria-labelledby="chest-dialog-title">
     <div class="dialog-inner" style="text-align:center;">
       <div class="chest-reveal-icon" id="chest-reveal-icon">🎁</div>
@@ -489,9 +500,7 @@
     </div>
   </dialog>
 
-  <!-- =======================================================================
-       MODAL 3: SAFE DELETE PET CONFIRMATION
-       ======================================================================= -->
+  <!-- MODAL 3: DELETE PET CONFIRMATION -->
   <dialog class="arcade-dialog" id="delete-pet-dialog" aria-labelledby="delete-pet-title">
     <div class="dialog-inner">
       <div class="dialog-top">
@@ -506,30 +515,31 @@
     </div>
   </dialog>
 
-  <!-- =======================================================================
-       MODAL 4: SAVE / LOAD CODE (CHROMEBOOK BACKUP)
-       ======================================================================= -->
+  <!-- MODAL 4: SAVE / LOAD & MOTION PREFERENCE -->
   <dialog class="arcade-dialog" id="save-dialog" aria-labelledby="save-dialog-title">
     <div class="dialog-inner">
       <div class="dialog-top">
-        <h3 id="save-dialog-title">Save &amp; Load Sanctuary Code</h3>
+        <h3 id="save-dialog-title">Save, Load &amp; Settings</h3>
         <button type="button" class="arcade-btn arcade-btn--sm" id="close-save-dialog">Close</button>
       </div>
-      <p style="margin-top:0;font-size:0.85rem;color:var(--ink-muted);">
-        Your pets, coins, badges, and cosmetics auto-save on this device. Copy your <strong>Save Code</strong> into a Google Doc to move between Chromebooks!
+      <p style="margin-top:0;font-size:0.84rem;color:var(--ink-muted);">
+        Your pets, daily streak, coins, and looks auto-save here. Copy your Save Code to switch devices!
       </p>
-      <div class="field" style="margin-bottom:0.75rem;">
-        <label for="export-save-code">Your Backup Save Code</label>
-        <textarea class="code-box" id="export-save-code" rows="3" readonly></textarea>
+      <div class="field" style="margin-bottom:0.65rem;">
+        <label for="export-save-code">Backup Save Code</label>
+        <textarea class="code-box" id="export-save-code" rows="2" readonly></textarea>
       </div>
-      <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="copy-save-code-btn" style="margin-bottom:1rem;">Copy Save Code</button>
-      <hr style="border:none;border-top:2px solid var(--border-soft);margin:0.85rem 0;">
-      <div class="field" style="margin-bottom:0.75rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.95rem;">
+        <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="copy-save-code-btn">Copy Save Code</button>
+        <button type="button" class="arcade-btn arcade-btn--sm" id="calm-toggle" aria-pressed="false">Motion: Full</button>
+      </div>
+      <hr style="border:none;border-top:2px solid var(--border-soft);margin:0.8rem 0;">
+      <div class="field" style="margin-bottom:0.65rem;">
         <label for="import-save-code">Restore from Save Code</label>
-        <textarea class="code-box" id="import-save-code" rows="3" placeholder="Paste VCS-SAVE-... code here"></textarea>
+        <textarea class="code-box" id="import-save-code" rows="2" placeholder="Paste VCS-SAVE-... code here"></textarea>
       </div>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.55rem;">
-        <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="load-save-code-btn">Load Save Code</button>
+        <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="load-save-code-btn">Load Code</button>
         <button type="button" class="arcade-btn arcade-btn--danger arcade-btn--sm" id="reset-all-btn">Wipe Entire Save</button>
       </div>
     </div>
@@ -538,8 +548,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="feedback.js?v=6"></script>
-  <script src="pets/pet-data.js?v=6"></script>
+  <script src="pets/pet-data.js?v=7"></script>
   <script src="pets/pet-art.js?v=4"></script>
-  <script src="pets/pet-game.js?v=6"></script>
+  <script src="pets/pet-game.js?v=7"></script>
 </body>
 </html>

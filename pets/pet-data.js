@@ -1018,6 +1018,31 @@ window.PET_DATA = (function () {
       answer: 1, explain: "Mastery in both strategy and scholarship means reading the whole system, anticipating counterarguments, and synthesizing clearly!" }
   ];
 
+  /* ------------------------------------------------------------------------
+     10. 7-DAY DAILY CHECK-IN REWARDS, DAILY QUESTS & RANDOM NAMES
+     ------------------------------------------------------------------------ */
+  var DAILY_REWARDS = [
+    { day: 1, icon: "🪙", label: "+50 Coins",              coins: 50,  xp: 20,  shields: 0, chests: 0, mythicChest: false },
+    { day: 2, icon: "🛡", label: "+75 Coins & Shield",     coins: 75,  xp: 30,  shields: 1, chests: 0, mythicChest: false },
+    { day: 3, icon: "✨", label: "+100 Coins & 60 XP",     coins: 100, xp: 60,  shields: 0, chests: 0, mythicChest: false },
+    { day: 4, icon: "🎁", label: "Free Chest + 50c",       coins: 50,  xp: 40,  shields: 0, chests: 1, mythicChest: false },
+    { day: 5, icon: "⚡", label: "+150 Coins & 100 XP",    coins: 150, xp: 100, shields: 0, chests: 0, mythicChest: false },
+    { day: 6, icon: "🎁", label: "Free Chest + 2 Shields", coins: 75,  xp: 60,  shields: 2, chests: 1, mythicChest: false },
+    { day: 7, icon: "👑", label: "MYTHIC CHEST + 250c!",   coins: 250, xp: 150, shields: 1, chests: 0, mythicChest: true  }
+  ];
+
+  var DAILY_QUESTS = [
+    { id: "quiz3",  icon: "⚡", title: "Answer 3 Quiz Questions", target: 3, coins: 60, xp: 45, shields: 0, actionTab: "quiz",  cta: "Go to Quiz" },
+    { id: "boss1",  icon: "⚔",  title: "Battle 1 VCS Staff Boss", target: 1, coins: 85, xp: 55, shields: 0, actionTab: "arena", cta: "Go to Arena" },
+    { id: "bond5",  icon: "♥",  title: "Pet Your Companion 5x",   target: 5, coins: 45, xp: 25, shields: 1, actionTab: "pet",   cta: "Tap Pet" }
+  ];
+
+  var RANDOM_NAMES = [
+    "Mochi", "Luna", "Nova", "Pip", "Kiri", "Ember", "Boba", "Starry",
+    "Zephyr", "Clover", "Pebble", "Auri", "Maple", "Lumi", "Sora", "Nori",
+    "Echo", "Sunny", "Wisp", "Yuzu"
+  ];
+
   return {
     config: GAME_CONFIG,
     elements: ELEMENT_TYPES,
@@ -1030,6 +1055,10 @@ window.PET_DATA = (function () {
     bossTiers: BOSS_TIERS,
     bosses: BOSSES,
     practiceRivals: PRACTICE_RIVALS,
-    questions: TRIAL_QUESTIONS
+    questions: TRIAL_QUESTIONS,
+    dailyRewards: DAILY_REWARDS,
+    dailyQuests: DAILY_QUESTS,
+    randomNames: RANDOM_NAMES
   };
 })();
+
