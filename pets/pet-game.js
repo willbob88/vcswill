@@ -34,6 +34,8 @@
   var flashClockHandle = null;
   var toastTimer = null;
   var lastChestUnlock = null;
+  var pendingHatchPet = null;
+  var quizWearCounter = 0;
 
   /* ------------------------------------------------------------------------
      HELPERS: ENCODING, AUDIO, TOASTS & LOOKUPS
@@ -89,6 +91,13 @@
     toastTimer = setTimeout(function () { toast.hidden = true; }, 3400);
   }
 
+  function formatCountdown(ms) {
+    var sec = Math.max(0, Math.ceil(ms / 1000));
+    var mm = String(Math.floor(sec / 60)).padStart(2, "0");
+    var ss = String(sec % 60).padStart(2, "0");
+    return mm + ":" + ss;
+  }
+
   function getSpecies(id) {
     for (var i = 0; i < DATA.species.length; i++) {
       if (DATA.species[i].id === id) return DATA.species[i];
@@ -124,7 +133,7 @@
     if (!moveElemId || !targetElemId) return { mult: 1, label: "" };
     var el = getElement(moveElemId);
     if (el.strongAgainst && el.strongAgainst.indexOf(targetElemId) !== -1) return { mult: 1.25, label: "Super Effective!" };
-    if (el.weakAgainst && el.weakAgainst.indexOf(targetElemId) !== -1) return { mult: 0.88, label: "Resisted" };
+    if (el.weakAgainst && el.weakAgainst.indexOf(targetElemId) !== -1) return { mult: 0.72, label: "Resisted" };
     return { mult: 1, label: "" };
   }
 
@@ -154,24 +163,130 @@
     return state.pets[0];
   }
 
+  /* Operant Care, Genetics (IVs) & Neglect Decay Helpers */
+  function rollSingleIv(parentAvg) {
+    var base = Math.floor(Math.random() * 15) + 1; // 1..15
+    if (typeof parentAvg === "number" && Math.random() < 0.55) {
+      var drift = Math.floor(Math.random() * 5) - 2;
+      return Math.max(1, Math.min(15, Math.round(parentAvg + drift)));
+    }
+    return base;
+  }
+
+  function rollGenetics(ivsA, ivsB) {
+    var keys = ["hp", "power", "speed", "focus"];
+    var out = {};
+    keys.forEach(function (k) {
+      var avg = ivsA && ivsB ? (ivsA[k] + ivsB[k]) / 2 : ivsA ? ivsA[k] : null;
+      out[k] = rollSingleIv(avg);
+    });
+    return out;
+  }
+
+  function getIvSummary(ivs) {
+    var v = ivs || { hp: 10, power: 10, speed: 10, focus: 10 };
+    var sum = (v.hp || 0) + (v.power || 0) + (v.speed || 0) + (v.focus || 0);
+    var pct = Math.round((sum / 60) * 100);
+    var starsCount = pct >= 92 ? 5 : pct >= 76 ? 4 : pct >= 58 ? 3 : pct >= 38 ? 2 : 1;
+    var stars = "";
+    for (var i = 0; i < 5; i++) stars += i < starsCount ? "★" : "☆";
+    return { pct: pct, stars: stars, starsCount: starsCount };
+  }
+
+  function ensurePetCare(pet) {
+    if (!pet) return;
+    if (!pet.care) {
+      pet.care = { fullness: 82, cleanliness: 88, mood: 88, sick: false, runaway: false, lastTickAt: Date.now() };
+    }
+    if (!pet.ivs) {
+      pet.ivs = { hp: 10, power: 10, speed: 10, focus: 10 };
+    }
+    if (typeof pet.shiny !== "boolean") pet.shiny = false;
+  }
+
+  function tickPetCare(pet) {
+    if (!pet) return;
+    ensurePetCare(pet);
+    var now = Date.now();
+    var elapsedMin = Math.max(0, (now - (pet.care.lastTickAt || now)) / 60000);
+    if (elapsedMin >= 5) {
+      var ticks = Math.floor(elapsedMin / 10);
+      if (ticks > 0) {
+        pet.care.fullness = Math.max(0, Math.round(pet.care.fullness - ticks * 2));
+        pet.care.cleanliness = Math.max(0, Math.round(pet.care.cleanliness - ticks * 1.5));
+        if (pet.care.fullness < 25 || pet.care.cleanliness < 25) {
+          pet.care.mood = Math.max(0, Math.round(pet.care.mood - ticks * 2));
+        }
+        /* Extreme neglect (> 48 hours elapsed & 0 care) => Negative Punishment Runaway! */
+        if (elapsedMin >= 2880 && pet.care.fullness === 0 && pet.care.cleanliness === 0) {
+          pet.care.runaway = true;
+        }
+        pet.care.lastTickAt = now;
+      }
+    }
+  }
+
+  function applyCareWear(pet, fullLoss, cleanLoss) {
+    if (!pet) return;
+    ensurePetCare(pet);
+    if (pet.care.runaway) return;
+    pet.care.fullness = Math.max(0, Math.round(pet.care.fullness - (fullLoss || 0)));
+    pet.care.cleanliness = Math.max(0, Math.round(pet.care.cleanliness - (cleanLoss || 0)));
+    if (pet.care.fullness < 30 || pet.care.cleanliness < 30) {
+      pet.care.mood = Math.max(0, Math.round(pet.care.mood - 4));
+    }
+    pet.care.lastTickAt = Date.now();
+  }
+
+  function getPetStatusFlags(pet) {
+    if (!pet) return { shiny: false, messy: false, sick: false, hungry: false, runaway: false };
+    ensurePetCare(pet);
+    return {
+      shiny: Boolean(pet.shiny),
+      messy: pet.care.cleanliness < 40,
+      sick: Boolean(pet.care.sick),
+      hungry: pet.care.fullness < 40,
+      runaway: Boolean(pet.care.runaway)
+    };
+  }
+
   function computeStats(pet) {
+    ensurePetCare(pet);
     var sp = getSpecies(pet.species);
     var level = computeLevel(pet.xp || 0);
     var stage = computeStage(level);
     var bonus = pet.bonusStats || { hp: 0, power: 0, speed: 0, focus: 0 };
+    var ivs = pet.ivs || { hp: 10, power: 10, speed: 10, focus: 10 };
     var bondLv = Math.floor((pet.bond || 0) / 10) + 1;
     var mult = stage.statMult;
 
-    var hp = Math.round((sp.baseStats.hp + (level - 1) * sp.growthPerLevel.hp) * mult) + (bonus.hp || 0) + (bondLv - 1) * 3;
-    var power = Math.round((sp.baseStats.power + (level - 1) * sp.growthPerLevel.power) * mult) + (bonus.power || 0);
-    var speed = Math.round((sp.baseStats.speed + (level - 1) * sp.growthPerLevel.speed) * mult) + (bonus.speed || 0);
-    var focus = Math.round((sp.baseStats.focus + (level - 1) * sp.growthPerLevel.focus) * mult) + (bonus.focus || 0);
+    var hp = Math.round((sp.baseStats.hp + (level - 1) * sp.growthPerLevel.hp) * mult * (1 + (ivs.hp || 0) * 0.01)) + (bonus.hp || 0) + (bondLv - 1) * 3;
+    var power = Math.round((sp.baseStats.power + (level - 1) * sp.growthPerLevel.power) * mult * (1 + (ivs.power || 0) * 0.01)) + (bonus.power || 0);
+    var speed = Math.round((sp.baseStats.speed + (level - 1) * sp.growthPerLevel.speed) * mult * (1 + (ivs.speed || 0) * 0.01)) + (bonus.speed || 0);
+    var focus = Math.round((sp.baseStats.focus + (level - 1) * sp.growthPerLevel.focus) * mult * (1 + (ivs.focus || 0) * 0.01)) + (bonus.focus || 0);
 
     if (pet.mysticPath === "solar") power = Math.round(power * 1.14);
     else if (pet.mysticPath === "lunar") focus = Math.round(focus * 1.14);
     else if (pet.mysticPath === "astral") speed = Math.round(speed * 1.14);
 
-    return { level: level, stage: stage, bondLv: bondLv, hp: hp, power: power, speed: speed, focus: focus };
+    /* Operant Care Modifiers: Neglect/Sickness penalties vs Happy Synergy boost */
+    var care = pet.care;
+    if (care.fullness < 15 && care.cleanliness < 15) {
+      hp = Math.round(hp * 0.88);
+      power = Math.round(power * 0.85);
+      speed = Math.round(speed * 0.85);
+      focus = Math.round(focus * 0.85);
+    } else {
+      if (care.fullness < 40) power = Math.round(power * 0.90);
+      if (care.cleanliness < 40) focus = Math.round(focus * 0.90);
+      if (care.sick) speed = Math.round(speed * 0.85);
+      if (care.mood >= 85 && !care.sick && care.fullness >= 50 && care.cleanliness >= 50) {
+        power = Math.round(power * 1.05);
+        focus = Math.round(focus * 1.05);
+      }
+    }
+
+    return { level: level, stage: stage, bondLv: bondLv, hp: hp, power: power, speed: speed, focus: focus, ivSummary: getIvSummary(ivs) };
   }
 
   function getStreakMultiplier() {
@@ -231,6 +346,39 @@
         grandClaimed: false
       };
     }
+
+    /* Operant Care Inventory, Fixed-Interval Farm, Breeding Hatchery & Battle Mastery */
+    if (typeof s.berries !== "number") s.berries = 2;
+    if (typeof s.remedies !== "number") s.remedies = 2;
+    if (!s.farm) s.farm = { readyAt: 0 };
+    if (typeof s.egg === "undefined") s.egg = null;
+    if (typeof s.breedCooldownUntil !== "number") s.breedCooldownUntil = 0;
+    if (typeof s.hasBredBefore !== "boolean") s.hasBredBefore = false;
+    if (typeof s.battleWins !== "number") s.battleWins = 0;
+    if (typeof s.battleWinStreak !== "number") s.battleWinStreak = 0;
+    if (typeof s.battleCrateProgress !== "number") s.battleCrateProgress = 0;
+    if (typeof s.nuzlockeMode !== "boolean") s.nuzlockeMode = false;
+
+    if (Array.isArray(s.pets)) {
+      s.pets.forEach(function (p) {
+        ensurePetCare(p);
+        tickPetCare(p);
+      });
+    }
+  }
+
+  function advanceEggIncubation() {
+    if (!state || !state.egg) return;
+    if (state.egg.steps >= state.egg.target) return;
+    state.egg.steps += 1;
+    saveState();
+    if (state.egg.steps >= state.egg.target && window.VCS_FEEDBACK) {
+      window.VCS_FEEDBACK.showMotivationBanner(
+        "🐣 MYSTIC EGG READY TO HATCH!",
+        "5/5 Quiz Steps complete! Go to My Pet to hatch & roll Genetic IVs + Shiny odds!",
+        "violet"
+      );
+    }
   }
 
   function bumpDailyQuest(questId, amount) {
@@ -260,8 +408,9 @@
     return null;
   }
 
-  function makePetObj(name, speciesId) {
+  function makePetObj(name, speciesId, opts) {
     var sp = getSpecies(speciesId);
+    var o = opts || {};
     var secondSkill = sp.starterSkill === "foxfire-lens" ? "chicago-aegis" : "foxfire-lens";
     return {
       id: "pet_" + Date.now() + "_" + Math.floor(Math.random() * 9999),
@@ -270,16 +419,24 @@
       xp: 0,
       bond: 0,
       mysticPath: "none",
+      shiny: Boolean(o.shiny),
+      ivs: o.ivs || {
+        hp: 8 + Math.floor(Math.random() * 5),
+        power: 8 + Math.floor(Math.random() * 5),
+        speed: 8 + Math.floor(Math.random() * 5),
+        focus: 8 + Math.floor(Math.random() * 5)
+      },
+      care: { fullness: 82, cleanliness: 88, mood: 88, sick: false, runaway: false, lastTickAt: Date.now() },
       bonusStats: { hp: 0, power: 0, speed: 0, focus: 0 },
       equippedSkills: [sp.starterSkill, secondSkill],
       cosmetics: {
-        palette: sp.defaultPalette,
+        palette: o.palette || sp.defaultPalette,
         backdrop: sp.defaultBackdrop,
         headgear: "none",
         relic: "none",
-        cardFx: "none",
-        frame: "classic",
-        aura: "soft",
+        cardFx: o.shiny ? "holo-prism" : "none",
+        frame: o.shiny ? "celestial" : "classic",
+        aura: o.shiny ? "starlight-halo" : "soft",
         eyes: "starry"
       }
     };
@@ -296,6 +453,8 @@
       gradeBand: gradeBand || "6-8",
       coins: 80,
       shields: 1,
+      berries: 2,
+      remedies: 2,
       streak: 0,
       bestStreak: 0,
       feverRemaining: 0,
@@ -571,10 +730,15 @@
     var grandBtn = document.getElementById("claim-all-quests-btn");
     if (grandBtn) grandBtn.hidden = !grandReady;
 
+    var farmReady = Date.now() >= (state.farm.readyAt || 0);
+    var eggReady = Boolean(state.egg && state.egg.steps >= state.egg.target);
+    var statusFlags = getPetStatusFlags(pet);
+    var hasCareUrgent = statusFlags.hungry || statusFlags.messy || statusFlags.sick || statusFlags.runaway;
+
     /* Tab Notification Pings */
     var pingPet = document.getElementById("ping-pet");
     if (pingPet) {
-      var petAlerts = (dailyClaimedToday ? 0 : 1) + readyQuestCount + (grandReady ? 1 : 0);
+      var petAlerts = (dailyClaimedToday ? 0 : 1) + readyQuestCount + (grandReady ? 1 : 0) + (farmReady ? 1 : 0) + (eggReady ? 1 : 0) + (hasCareUrgent ? 1 : 0);
       pingPet.hidden = petAlerts === 0;
       pingPet.textContent = String(petAlerts);
     }
@@ -584,30 +748,103 @@
       pingShop.textContent = String(state.freeChests);
     }
 
-    /* Pet Stage Card */
-    document.getElementById("pet-display-name").textContent = pet.name + " the " + evolvedName;
+    /* Pet Stage Card + Care Alerts + IV & Shiny Metadata */
+    document.getElementById("pet-display-name").textContent = (pet.shiny ? "★ " : "") + pet.name + " the " + evolvedName;
     document.getElementById("pet-display-meta").textContent = "Stage " + info.stage.stage + " · " + info.stage.name;
     document.getElementById("pet-display-band").textContent = "Grades " + state.gradeBand;
     document.getElementById("pet-bond-label").textContent = "♥ Bond Lv. " + info.bondLv;
+    var ivLbl = document.getElementById("pet-iv-label");
+    if (ivLbl && info.ivSummary) {
+      ivLbl.textContent = "🧬 " + info.ivSummary.stars + " (" + info.ivSummary.pct + "% IV)";
+    }
 
     var pathObj = DATA.mysticPaths.filter(function (p) { return p.id === pet.mysticPath; })[0];
     document.getElementById("pet-type-row").innerHTML =
       renderTypePill(sp.element, false) +
       '<span class="ability-chip">' + sp.ability.name + "</span>" +
+      (pet.shiny ? '<span class="ability-chip" style="border-color:#facc15;color:#fde047;">✨ SHINY</span>' : "") +
       (pet.mysticPath && pet.mysticPath !== "none" && pathObj ? '<span class="ability-chip" style="border-color:' + pathObj.color + ';color:#fde68a;">' + pathObj.name + "</span>" : "");
+
+    /* Negative Reinforcement / Neglect Alert Strip */
+    var alertBanner = document.getElementById("pet-alert-banner");
+    var alertText = document.getElementById("pet-alert-text");
+    var rescueBtn = document.getElementById("rescue-pet-btn");
+    if (alertBanner && alertText) {
+      var alertMsgs = [];
+      if (statusFlags.runaway) alertMsgs.push("💨 " + pet.name + " wandered off from neglect!");
+      else {
+        if (statusFlags.sick) alertMsgs.push("🤢 Overfed & Sluggish (-15% Spd) — Give 💊 Remedy!");
+        if (statusFlags.messy) alertMsgs.push("🧹 Dusty & Messy (-10% Foc) — Click 🫧 Wash!");
+        if (statusFlags.hungry) alertMsgs.push("🍽 Hungry (-10% Pwr) — Click 🍎 Feed!");
+      }
+      alertBanner.hidden = alertMsgs.length === 0;
+      if (alertMsgs.length) alertText.textContent = alertMsgs[0];
+      if (rescueBtn) {
+        rescueBtn.hidden = !statusFlags.runaway;
+        rescueBtn.textContent = state.coins >= DATA.config.rescueRunawayCost ? "Bring Back (" + DATA.config.rescueRunawayCost + "c)" : "Bring Back (Free)";
+      }
+    }
 
     document.getElementById("pet-stage-art").innerHTML = ART.renderPetSVG({
       species: pet.species,
       stage: info.stage.stage,
       mysticPath: pet.mysticPath,
-      cosmetics: pet.cosmetics
+      cosmetics: pet.cosmetics,
+      status: statusFlags
     });
+
+    /* Live Care Meters & 4-Button Care Bar */
+    var care = pet.care;
+    var fVal = document.getElementById("care-fullness-val");
+    var fBar = document.getElementById("care-fullness-bar");
+    var cVal = document.getElementById("care-clean-val");
+    var cBar = document.getElementById("care-clean-bar");
+    var mVal = document.getElementById("care-mood-val");
+    var mBar = document.getElementById("care-mood-bar");
+    if (fVal && fBar) {
+      fVal.textContent = care.fullness + "%";
+      fBar.style.width = care.fullness + "%";
+      fBar.classList.toggle("meter-fill--warn", care.fullness < 40 || care.fullness >= 95);
+    }
+    if (cVal && cBar) {
+      cVal.textContent = care.cleanliness + "%";
+      cBar.style.width = care.cleanliness + "%";
+      cBar.classList.toggle("meter-fill--warn", care.cleanliness < 40);
+    }
+    if (mVal && mBar) {
+      mVal.textContent = care.mood + "%";
+      mBar.style.width = care.mood + "%";
+      mBar.classList.toggle("meter-fill--warn", care.mood < 40);
+    }
+
+    var berryPill = document.getElementById("berry-count-pill");
+    if (berryPill) berryPill.textContent = String(state.berries || 0);
+    var remedyPill = document.getElementById("remedy-count-pill");
+    if (remedyPill) remedyPill.textContent = String(state.remedies || 0);
+
+    var feedBtn = document.getElementById("care-feed-btn");
+    var washBtn = document.getElementById("care-wash-btn");
+    var petBtn = document.getElementById("care-pet-btn");
+    var remBtn = document.getElementById("care-remedy-btn");
+    if (feedBtn) {
+      feedBtn.classList.toggle("is-urgent", statusFlags.hungry && !statusFlags.runaway);
+      feedBtn.disabled = statusFlags.runaway;
+    }
+    if (washBtn) {
+      washBtn.classList.toggle("is-urgent", statusFlags.messy && !statusFlags.runaway);
+      washBtn.disabled = statusFlags.runaway;
+    }
+    if (petBtn) petBtn.disabled = statusFlags.runaway;
+    if (remBtn) {
+      remBtn.classList.toggle("is-urgent", statusFlags.sick && !statusFlags.runaway);
+      remBtn.disabled = statusFlags.runaway || state.remedies <= 0;
+    }
 
     document.getElementById("pet-level-label").textContent = "Level " + info.level;
     document.getElementById("pet-xp-label").textContent = isMax ? pet.xp + " XP (MAX)" : pet.xp + " / " + nextCeiling + " XP";
     document.getElementById("pet-xp-bar").style.width = pct + "%";
 
-    /* Operant Dopamine Gauges */
+    /* Operant Dopamine Gauges: Streak Fever, Fixed-Ratio Chest, Fixed-Interval Berry Farm, Fixed-Ratio Battle Crate */
     var feverBox = document.getElementById("fever-box");
     feverBox.classList.toggle("is-fever", state.feverRemaining > 0);
     document.getElementById("fever-mult-label").textContent = state.feverRemaining > 0 ? "🔥 2.0x FEVER!" : mult + "x";
@@ -636,6 +873,22 @@
     freeChestBtn.textContent = state.freeChests > 0
       ? "🎁 Open Free Chest (" + state.freeChests + ")"
       : (5 - state.chestProgress) + " more quizzes for Free Chest";
+
+    /* Fixed-Interval Starlight Berry Farm */
+    renderFarmAndHatcheryClocks();
+
+    /* Fixed-Ratio Battle Crate (Every 3 Wins) */
+    var wsLbl = document.getElementById("win-streak-label");
+    if (wsLbl) wsLbl.textContent = "Streak: " + (state.battleWinStreak || 0);
+    var bcPips = document.getElementById("battle-crate-pips");
+    if (bcPips) {
+      bcPips.innerHTML = "";
+      for (var bw = 0; bw < DATA.config.battleWinsPerCrate; bw++) {
+        var bpip = document.createElement("span");
+        bpip.className = "pip" + (bw < (state.battleCrateProgress || 0) ? " is-lit" : "");
+        bcPips.appendChild(bpip);
+      }
+    }
 
     /* Stats */
     document.getElementById("stat-hp").textContent = info.hp;
@@ -673,6 +926,55 @@
       pathGrid.appendChild(btn);
     });
 
+    /* Breeding & Egg Hatchery */
+    var hatchIdle = document.getElementById("hatchery-idle");
+    var hatchActive = document.getElementById("hatchery-active");
+    var partnerSel = document.getElementById("breed-partner-select");
+    if (hatchIdle && hatchActive) {
+      if (state.egg) {
+        hatchIdle.hidden = true;
+        hatchActive.hidden = false;
+        var eDone = state.egg.steps >= state.egg.target;
+        document.getElementById("egg-title").textContent = eDone
+          ? "✨ Mystic Egg is Cracking Open!"
+          : state.egg.parentAName + " × " + state.egg.parentBName + " Egg";
+        document.getElementById("egg-steps-label").textContent = eDone
+          ? "Ready! Click Hatch Now to roll Genetics IVs & Shiny odds!"
+          : "Answer " + (state.egg.target - state.egg.steps) + " more Quiz Questions to Hatch (" + state.egg.steps + "/" + state.egg.target + ")";
+        var eggPips = document.getElementById("egg-pips");
+        eggPips.innerHTML = "";
+        for (var ep = 0; ep < state.egg.target; ep++) {
+          var eSpan = document.createElement("span");
+          eSpan.className = "pip" + (ep < state.egg.steps ? " is-chest" : "");
+          eggPips.appendChild(eSpan);
+        }
+        var hatchBtn = document.getElementById("hatch-egg-btn");
+        if (hatchBtn) hatchBtn.hidden = !eDone;
+        var eggBubble = document.getElementById("egg-icon-bubble");
+        if (eggBubble) eggBubble.textContent = eDone ? "🐣" : "🥚";
+      } else {
+        hatchIdle.hidden = false;
+        hatchActive.hidden = true;
+        if (partnerSel) {
+          var prevVal = partnerSel.value;
+          partnerSel.innerHTML = "";
+          var spiritOpt = document.createElement("option");
+          spiritOpt.value = "spirit";
+          spiritOpt.textContent = "✨ Sanctuary Spirit Partner (Mystery Species)";
+          partnerSel.appendChild(spiritOpt);
+          state.pets.forEach(function (other) {
+            if (other.id === pet.id) return;
+            var opt = document.createElement("option");
+            opt.value = other.id;
+            opt.textContent = other.name + " (" + getSpecies(other.species).name + ")";
+            partnerSel.appendChild(opt);
+          });
+          if (prevVal) partnerSel.value = prevVal;
+          if (!partnerSel.value) partnerSel.value = "spirit";
+        }
+      }
+    }
+
     /* Multi-Pet Sanctuary Switcher */
     document.getElementById("sanctuary-count").textContent = String(state.pets.length);
     var sancList = document.getElementById("sanctuary-list");
@@ -683,7 +985,7 @@
       var pill = document.createElement("button");
       pill.type = "button";
       pill.className = "sanctuary-pill" + (pObj.id === pet.id ? " is-active" : "");
-      pill.innerHTML = "<strong>" + pObj.name + "</strong><span>Lv. " + pInfo.level + " · " + getEvolvedName(pSp, pInfo.stage.stage) + "</span>";
+      pill.innerHTML = "<strong>" + (pObj.shiny ? "★ " : "") + pObj.name + "</strong><span>Lv. " + pInfo.level + " · " + getEvolvedName(pSp, pInfo.stage.stage) + " · " + pInfo.ivSummary.pct + "% IV</span>";
       pill.addEventListener("click", function () {
         state.activePetId = pObj.id;
         saveState();
@@ -698,6 +1000,8 @@
     adoptBtn.textContent = state.pets.length >= DATA.config.maxPets
       ? "Sanctuary Full (4/4)"
       : "+ Adopt New Pet (" + DATA.config.adoptSlotCost + " Coins)";
+
+    syncNuzlockeUI();
 
     /* VCS Faculty Badges */
     document.getElementById("badge-progress-count").textContent = String(state.badges.length);
@@ -805,7 +1109,8 @@
       species: pet.species,
       stage: info.stage.stage,
       mysticPath: pet.mysticPath,
-      cosmetics: pet.cosmetics
+      cosmetics: pet.cosmetics,
+      status: getPetStatusFlags(pet)
     });
     document.getElementById("quiz-xp-label").textContent = info.level >= thresholds.length ? pet.xp + " XP (MAX)" : pet.xp + " / " + ceil + " XP";
     document.getElementById("quiz-xp-bar").style.width = pct + "%";
@@ -927,6 +1232,12 @@
             earnedChest = true;
           }
 
+          /* Fixed-Ratio Egg Incubation + Gentle Care Wear */
+          var hadEgg = Boolean(state.egg && state.egg.steps < state.egg.target);
+          advanceEggIncubation();
+          quizWearCounter += 1;
+          if (quizWearCounter % 2 === 0) applyCareWear(getActivePet(), 5, 4);
+
           var statHint = q.group === "writing" || q.group === "arts" ? "power"
             : q.group === "thinking" || q.group === "math" || q.group === "spanish" ? "speed" : "focus";
 
@@ -946,6 +1257,7 @@
           if (mult > 1) tags.push("🔥 " + mult + "x");
           if (jackpot) tags.push(jackpot);
           if (earnedChest) tags.push("🎁 +1 Free Chest!");
+          if (hadEgg && state.egg) tags.push("🥚 Egg " + state.egg.steps + "/" + state.egg.target);
 
           fb.innerHTML =
             '<strong style="color:var(--emerald);">✓ Correct! ' + tags.join(" · ") + "</strong> " +
@@ -1109,11 +1421,18 @@
   }
 
   function startBattle(mode, opponent) {
+    var pet = getActivePet();
+    if (!pet) return;
+    ensurePetCare(pet);
+    if (pet.care.runaway) {
+      showToast(pet.name + " wandered off from neglect! Bring them back on My Pet first.");
+      switchTab("pet");
+      return;
+    }
     if (mode === "boss") {
       bumpDailyQuest("boss1", 1);
       renderDashboard();
     }
-    var pet = getActivePet();
     var pInfo = computeStats(pet);
     var playerSp = getSpecies(pet.species);
     var enemySp = getSpecies(opponent.species);
@@ -1166,6 +1485,7 @@
       over: false,
       pendingMove: null,
       player: {
+        petId: pet.id,
         name: pet.name,
         species: pet.species,
         element: playerSp.element,
@@ -1183,13 +1503,15 @@
         shieldPct: 0,
         counterMult: 0,
         weakenTurns: 0,
-        speedBuffTurns: 0
+        speedBuffTurns: 0,
+        poisonTurns: 0,
+        paralyzeTurns: 0
       },
       enemy: Object.assign(enemyObj, {
-        cooldowns: {}, shieldPct: 0, counterMult: 0, weakenTurns: 0, speedBuffTurns: 0
+        cooldowns: {}, shieldPct: 0, counterMult: 0, weakenTurns: 0, speedBuffTurns: 0, poisonTurns: 0, paralyzeTurns: 0
       }),
       log: [
-        "⚔ Battle Begins! " + pet.name + " faces " + enemyObj.name + " — " + enemyObj.sub + "!"
+        "⚔ Battle Begins! " + pet.name + " faces " + enemyObj.name + " — " + enemyObj.sub + (state.nuzlockeMode ? " [💀 NUZLOCKE 2x COINS!]" : "!")
       ]
     };
 
@@ -1276,6 +1598,7 @@
             state.chestProgress = 0;
             state.freeChests += 1;
           }
+          advanceEggIncubation();
           saveState();
           playTone(isFast ? 720 : 580, 0.14, "triangle");
           if (window.VCS_FEEDBACK) {
@@ -1350,6 +1673,40 @@
     return { dmg: Math.max(7, Math.round(raw)), typeMatch: typeMatch, stab: stab };
   }
 
+  function triggerTypeBackfire(actor, target, actorCard) {
+    if (target.hp <= 0 || actor.hp <= 0) return;
+    var backfireDmg = Math.max(6, Math.round(target.power * 0.55));
+    actor.hp = Math.max(0, actor.hp - backfireDmg);
+    animateFighter(actorCard, "anim-shake");
+    playTone(170, 0.18, "sawtooth");
+    if (window.VCS_FEEDBACK) {
+      window.VCS_FEEDBACK.gentleMiss(document.getElementById(actorCard));
+      window.VCS_FEEDBACK.floatText(
+        { x: window.innerWidth * 0.35, y: window.innerHeight * 0.4 },
+        "⚠ BACKFIRE -" + backfireDmg + " HP!",
+        "coral"
+      );
+    }
+    battleState.log.unshift(
+      "⚠ TYPE BACKFIRE! Poor matchup left " + actor.name + " wide open — " + target.name + " counter-strikes for " + backfireDmg + " dmg!"
+    );
+  }
+
+  function maybeInflictBossAilment(target, targetCard) {
+    if (target.hp <= 0) return;
+    if (target.poisonTurns > 0 && target.paralyzeTurns > 0) return;
+    if (Math.random() > 0.30) return;
+    if (target.poisonTurns <= 0 && Math.random() < 0.55) {
+      target.poisonTurns = 3;
+      battleState.log.unshift("☠️ " + target.name + " was POISONED! (Drains HP each turn — use 💊 Remedy to cure!)");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.gentleMiss(document.getElementById(targetCard));
+    } else if (target.paralyzeTurns <= 0) {
+      target.paralyzeTurns = 2;
+      battleState.log.unshift("⚡ " + target.name + " was PARALYZED! (Slowed & may stutter — use 💊 Remedy to cure!)");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.gentleMiss(document.getElementById(targetCard));
+    }
+  }
+
   function executeSingleAction(actor, target, moveId, actorIsPlayer, isLightningCrit) {
     if (actor.hp <= 0 || target.hp <= 0) return;
 
@@ -1357,6 +1714,31 @@
     var targetCard = actorIsPlayer ? "enemy-fighter-card" : "player-fighter-card";
     var lungeClass = actorIsPlayer ? "anim-lunge-right" : "anim-lunge-left";
     var comboMult = actorIsPlayer ? getStreakMultiplier() : 1;
+
+    /* Negative Reinforcement: Instant Remedy Action (Cures Poison & Paralysis!) */
+    if (moveId === "remedy" && actorIsPlayer) {
+      var hadStatus = actor.poisonTurns > 0 || actor.paralyzeTurns > 0 || actor.weakenTurns > 0;
+      actor.poisonTurns = 0;
+      actor.paralyzeTurns = 0;
+      actor.weakenTurns = 0;
+      var remHeal = Math.max(8, Math.round(actor.maxHp * 0.12));
+      actor.hp = Math.min(actor.maxHp, actor.hp + remHeal);
+      battleState.log.unshift(
+        "💊 " + actor.name + " drank a Remedy! " +
+        (hadStatus ? "Cleared Poison/Paralysis & restored +" : "Refreshed +") + remHeal + " HP!"
+      );
+      playTone(680, 0.18, "triangle");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(document.getElementById(actorCard), "💊 CURED! +" + remHeal + " HP");
+      return;
+    }
+
+    /* Paralysis Stutter Check */
+    if (actor.paralyzeTurns > 0 && Math.random() < 0.25) {
+      animateFighter(actorCard, "anim-shake");
+      battleState.log.unshift("⚡ " + actor.name + " is paralyzed and couldn't move! (Use 💊 Remedy to cure!)");
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.gentleMiss(document.getElementById(actorCard));
+      return;
+    }
 
     actor.shieldPct = 0;
     actor.counterMult = 0;
@@ -1388,6 +1770,7 @@
       );
       playTone(isLightningCrit ? 680 : 300, 0.13, "square");
       handleCounter(actor, target, res.dmg);
+      if (actorIsPlayer && res.typeMatch.mult < 1) triggerTypeBackfire(actor, target, actorCard);
       return;
     }
 
@@ -1450,6 +1833,8 @@
     );
     playTone(isLightningCrit ? 720 : 340, 0.15, "square");
     handleCounter(actor, target, totalDmg);
+    if (actorIsPlayer && lastRes.typeMatch.mult < 1) triggerTypeBackfire(actor, target, actorCard);
+    if (!actorIsPlayer) maybeInflictBossAilment(target, targetCard);
   }
 
   function handleCounter(attacker, defender, incomingDmg) {
@@ -1468,10 +1853,37 @@
     return Math.random() < 0.16 ? "guard" : "strike";
   }
 
-  function tickStatus(f) {
+  function tickStatus(f, cardId) {
     Object.keys(f.cooldowns).forEach(function (k) { if (f.cooldowns[k] > 0) f.cooldowns[k] -= 1; });
     if (f.weakenTurns > 0) f.weakenTurns -= 1;
     if (f.speedBuffTurns > 0) f.speedBuffTurns -= 1;
+    if (f.paralyzeTurns > 0) f.paralyzeTurns -= 1;
+    if (f.poisonTurns > 0 && f.hp > 0) {
+      var pDmg = Math.max(5, Math.round(f.maxHp * 0.08));
+      f.hp = Math.max(0, f.hp - pDmg);
+      f.poisonTurns -= 1;
+      animateFighter(cardId, "anim-shake");
+      battleState.log.unshift("☠️ Poison drained -" + pDmg + " HP from " + f.name + "!");
+    }
+  }
+
+  function rollBattleLootDrop() {
+    if (Math.random() > 0.50) return null;
+    var r = Math.random();
+    if (r < 0.12) {
+      state.freeChests += 1;
+      return "🎁 RARE LOOT DROP: +1 Free Mystery Chest!";
+    }
+    if (r < 0.42) {
+      state.remedies += 1;
+      return "💊 LOOT DROP: +1 Remedy Cure!";
+    }
+    if (r < 0.72) {
+      state.berries += 1;
+      return "🍎 LOOT DROP: +1 Starlight Berry!";
+    }
+    state.coins += 35;
+    return "🪙 LOOT DROP: +35 Coin Treasure Pouch!";
   }
 
   function resolveBattleTurn(moveId, answeredCorrectly, isLightningCrit) {
@@ -1480,12 +1892,15 @@
     var e = battleState.enemy;
     var eMove = chooseEnemyMove();
 
-    if (!answeredCorrectly) {
+    if (moveId === "remedy") {
+      executeSingleAction(p, e, "remedy", true, false);
+      if (e.hp > 0) executeSingleAction(e, p, eMove, false, false);
+    } else if (!answeredCorrectly) {
       battleState.log.unshift(p.name + "'s move fizzled after the missed question! " + e.name + " seizes the opening!");
       executeSingleAction(e, p, eMove, false, false);
     } else {
-      var pSpeed = p.speed * (p.speedBuffTurns > 0 ? 1.25 : 1);
-      var eSpeed = e.speed * (e.speedBuffTurns > 0 ? 1.25 : 1);
+      var pSpeed = p.speed * (p.speedBuffTurns > 0 ? 1.25 : 1) * (p.paralyzeTurns > 0 ? 0.55 : 1);
+      var eSpeed = e.speed * (e.speedBuffTurns > 0 ? 1.25 : 1) * (e.paralyzeTurns > 0 ? 0.55 : 1);
       var pPrio = moveId !== "strike" && moveId !== "guard" && getSkill(moveId).priority;
       var ePrio = eMove !== "strike" && eMove !== "guard" && getSkill(eMove).priority;
       var playerFirst = pPrio && !ePrio ? true : ePrio && !pPrio ? false : pSpeed >= eSpeed;
@@ -1499,14 +1914,24 @@
       }
     }
 
-    tickStatus(p);
-    tickStatus(e);
+    if (p.hp > 0 && e.hp > 0) {
+      tickStatus(p, "player-fighter-card");
+      tickStatus(e, "enemy-fighter-card");
+    }
     battleState.turn += 1;
 
     if (e.hp <= 0 || p.hp <= 0) {
       battleState.over = true;
+      var activePet = getActivePet();
+      applyCareWear(activePet, 12, 10);
+
       var won = e.hp <= 0;
       if (won) {
+        state.battleWins = (state.battleWins || 0) + 1;
+        state.battleWinStreak = (state.battleWinStreak || 0) + 1;
+        state.battleCrateProgress = (state.battleCrateProgress || 0) + 1;
+
+        var winCoins = state.nuzlockeMode ? e.rewardCoins * 2 : e.rewardCoins;
         var firstTimeBadge = Boolean(e.badge && state.badges.indexOf(e.badge) === -1);
         if (firstTimeBadge) {
           state.badges.push(e.badge);
@@ -1517,14 +1942,48 @@
             window.VCS_FEEDBACK.showMotivationBanner("🏆 VCS Staff Boss Defeated!", "You earned " + e.badge + " + a Free Starlight Mystery Chest!", "gold");
           }
         } else {
-          battleState.log.unshift("🏆 VICTORY! Earned +" + e.rewardXp + " XP & +" + e.rewardCoins + " Coins!");
+          battleState.log.unshift("🏆 VICTORY! Earned +" + e.rewardXp + " XP & +" + winCoins + " Coins" + (state.nuzlockeMode ? " (2x Nuzlocke!)" : "!") );
         }
-        awardProgress(e.rewardXp, e.rewardCoins, "mixed", 2, document.getElementById("battle-heading"));
+
+        /* Fixed Ratio (FR-3): Every 3 Wins => Victory Crate! */
+        if (state.battleCrateProgress >= DATA.config.battleWinsPerCrate) {
+          state.battleCrateProgress = 0;
+          winCoins += 65;
+          state.remedies += 1;
+          battleState.log.unshift("🏆 3-WIN VICTORY CRATE! Bonus +65 Coins & +1 💊 Remedy!");
+          if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.levelUpShower();
+        }
+
+        /* Variable Ratio: Surprise Battle Loot Drop! */
+        var dropMsg = rollBattleLootDrop();
+        if (dropMsg) battleState.log.unshift(dropMsg);
+
+        awardProgress(e.rewardXp, winCoins, "mixed", 2, document.getElementById("battle-heading"));
       } else {
+        /* Negative Punishment: Defeat Costs Coins & Resets Battle Win Streak (+ Nuzlocke Permadeath if enabled!) */
+        var lostCoins = Math.min(state.coins, DATA.config.battleLossCoinPenalty);
+        state.coins = Math.max(0, state.coins - lostCoins);
+        var prevStreak = state.battleWinStreak || 0;
+        state.battleWinStreak = 0;
         var consXp = DATA.config.sparRewards.lossXp;
-        var consCoins = DATA.config.sparRewards.lossCoins;
-        battleState.log.unshift(p.name + " battled bravely! Earned +" + consXp + " XP & +" + consCoins + " Coins — train in Quiz Dojo & rematch!");
-        awardProgress(consXp, consCoins, "mixed", 0);
+
+        if (state.nuzlockeMode && activePet) {
+          var fallenName = activePet.name;
+          state.pets = state.pets.filter(function (pt) { return pt.id !== activePet.id; });
+          battleState.log.unshift("💀 NUZLOCKE LOSS! " + fallenName + " fainted and permanently left your Sanctuary! (-" + lostCoins + " Coins)");
+          if (window.VCS_FEEDBACK) {
+            window.VCS_FEEDBACK.showMotivationBanner("💀 Nuzlocke Loss", fallenName + " fell in Hardcore Nuzlocke Mode and left your Sanctuary.", "coral");
+          }
+          state.activePetId = state.pets.length ? state.pets[0].id : "";
+          saveState();
+        } else {
+          battleState.log.unshift(
+            "💸 DEFEAT PENALTY: Lost -" + lostCoins + " Coins" +
+            (prevStreak > 0 ? " & " + prevStreak + "-Win Streak reset!" : "!") +
+            " (+" + consXp + " training XP — heal/care & rematch!)"
+          );
+          awardProgress(consXp, 0, "mixed", 0);
+        }
       }
     }
 
@@ -1536,6 +1995,8 @@
     if (fighter.shieldPct > 0) chips.push('<span class="status-chip status-chip--buff">SHIELD</span>');
     if (fighter.speedBuffTurns > 0) chips.push('<span class="status-chip status-chip--buff">SPD ↑</span>');
     if (fighter.weakenTurns > 0) chips.push('<span class="status-chip status-chip--warn">DEF ↓</span>');
+    if (fighter.poisonTurns > 0) chips.push('<span class="status-chip status-chip--poison">☠️ POISON (' + fighter.poisonTurns + ")</span>");
+    if (fighter.paralyzeTurns > 0) chips.push('<span class="status-chip status-chip--paralyze">⚡ PARALYZED (' + fighter.paralyzeTurns + ")</span>");
     return chips.join("");
   }
 
@@ -1583,7 +2044,7 @@
       var doneBtn = document.createElement("button");
       doneBtn.type = "button";
       doneBtn.className = "arcade-btn arcade-btn--primary";
-      doneBtn.textContent = "Return to VCS Boss Gauntlet";
+      doneBtn.textContent = state.pets.length ? "Return to VCS Boss Gauntlet" : "Hatch New Companion";
       doneBtn.addEventListener("click", exitBattle);
       actionsEl.appendChild(doneBtn);
     } else {
@@ -1594,7 +2055,7 @@
       strikeBtn.id = "move-strike";
       strikeBtn.innerHTML =
         '<div class="move-btn-top"><span>' + getElement(p.element).label + " Strike</span>" + renderTypePill(p.element, true) + "</div>" +
-        '<div class="move-btn-meta">Quiz Attack' + (strikeMatch.mult > 1 ? " · ★ SUPER EFFECTIVE!" : "") + "</div>";
+        '<div class="move-btn-meta">Quiz Attack' + (strikeMatch.mult > 1 ? " · ★ SUPER EFFECTIVE!" : strikeMatch.mult < 1 ? " · ⚠ RESISTED (Backfire!)" : "") + "</div>";
       strikeBtn.addEventListener("click", function () { promptMoveQuiz("strike"); });
       actionsEl.appendChild(strikeBtn);
 
@@ -1608,6 +2069,24 @@
       guardBtn.addEventListener("click", function () { promptMoveQuiz("guard"); });
       actionsEl.appendChild(guardBtn);
 
+      /* Instant Negative-Reinforcement Remedy Action (Cures Poison / Paralysis without a quiz!) */
+      var hasAilment = p.poisonTurns > 0 || p.paralyzeTurns > 0;
+      var remBattleBtn = document.createElement("button");
+      remBattleBtn.type = "button";
+      remBattleBtn.className = "arcade-btn " + (hasAilment ? "arcade-btn--gold" : "") + " move-btn";
+      remBattleBtn.id = "move-remedy";
+      remBattleBtn.disabled = (state.remedies || 0) <= 0;
+      remBattleBtn.innerHTML =
+        '<div class="move-btn-top"><span>💊 Use Remedy (' + (state.remedies || 0) + ')</span><span class="type-pill type-pill--sm" style="background:#dcfce7;color:#14532d;">INSTANT</span></div>' +
+        '<div class="move-btn-meta">' + (hasAilment ? "⚡ Cures Poison/Paralysis Now!" : "Cures status + heals 12% HP") + "</div>";
+      remBattleBtn.addEventListener("click", function () {
+        if ((state.remedies || 0) <= 0) return;
+        state.remedies -= 1;
+        saveState();
+        resolveBattleTurn("remedy", true, false);
+      });
+      actionsEl.appendChild(remBattleBtn);
+
       p.skills.forEach(function (sid) {
         var sk = getSkill(sid);
         var cd = p.cooldowns[sid] || 0;
@@ -1616,6 +2095,7 @@
         if (cd > 0) hintParts.push("Cooldown: " + cd + " turns");
         else {
           if (match.mult > 1) hintParts.push("★ SUPER EFFECTIVE!");
+          if (match.mult < 1) hintParts.push("⚠ RESISTED (Backfire!)");
           if (sk.element === p.element && sk.type !== "heal" && sk.type !== "shield") hintParts.push("STAB +15%");
           if (!hintParts.length) hintParts.push(sk.type === "heal" ? "Heal +30% HP" : sk.type === "shield" ? "Shield + Counter" : sk.area);
         }
@@ -1646,6 +2126,10 @@
     battleState = null;
     document.getElementById("battle-active").hidden = true;
     document.getElementById("arena-lobby").hidden = false;
+    if (!state.pets || !state.pets.length) {
+      showOnboarding("first");
+      return;
+    }
     renderAll();
   }
 
@@ -1692,6 +2176,60 @@
     return [candidates[idx1], candidates[idx2]];
   }
 
+  function syncNuzlockeUI() {
+    if (!state) return;
+    var on = Boolean(state.nuzlockeMode);
+    var label = on ? "💀 Nuzlocke: ON (2x)" : "💀 Nuzlocke: Off";
+    ["nuzlocke-toggle-btn", "save-nuzlocke-toggle"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = label;
+      el.setAttribute("aria-pressed", String(on));
+      el.classList.toggle("is-on", on);
+    });
+  }
+
+  function renderFarmAndHatcheryClocks() {
+    if (!state) return;
+    ensureDailyFields(state);
+    var now = Date.now();
+
+    /* Fixed-Interval Starlight Berry Farm (Every 15 min) */
+    var farmRem = (state.farm.readyAt || 0) - now;
+    var farmReady = farmRem <= 0;
+    var farmBox = document.getElementById("berry-farm-box");
+    var farmTimerLbl = document.getElementById("farm-timer-label");
+    var farmBtn = document.getElementById("harvest-farm-btn");
+    if (farmBox) farmBox.classList.toggle("is-ready", farmReady);
+    if (farmTimerLbl) farmTimerLbl.textContent = farmReady ? "READY!" : "⏳ " + formatCountdown(farmRem);
+    if (farmBtn) {
+      farmBtn.disabled = !farmReady;
+      farmBtn.textContent = farmReady ? "🌾 Harvest Now!" : "Growing... (" + formatCountdown(farmRem) + ")";
+    }
+
+    /* Fixed-Interval Breeding Nest Cooldown (5 min) */
+    var breedRem = (state.breedCooldownUntil || 0) - now;
+    var breedReady = breedRem <= 0;
+    var hatchPill = document.getElementById("hatchery-status-pill");
+    var startBreedBtn = document.getElementById("start-breed-btn");
+    if (hatchPill) {
+      if (state.egg) {
+        hatchPill.textContent = state.egg.steps >= state.egg.target ? "🐣 Ready to Hatch!" : "🥚 " + state.egg.steps + "/" + state.egg.target + " Quizzes";
+      } else {
+        hatchPill.textContent = breedReady ? "Ready to Breed" : "⏳ Nest " + formatCountdown(breedRem);
+      }
+    }
+    if (startBreedBtn && !state.egg) {
+      var cost = state.hasBredBefore ? DATA.config.breedCost : 0;
+      startBreedBtn.disabled = !breedReady || (cost > 0 && state.coins < cost);
+      startBreedBtn.textContent = !breedReady
+        ? "⏳ Nest Cooling (" + formatCountdown(breedRem) + ")"
+        : cost === 0
+        ? "🥚 Breed Egg (Free 1st!)"
+        : "🥚 Breed Egg (" + cost + "c)";
+    }
+  }
+
   function updateFlashClock() {
     var now = Date.now();
     var newSeed = Math.floor(now / 300000);
@@ -1700,6 +2238,7 @@
     var ss = String(remSec % 60).padStart(2, "0");
     var badge = document.getElementById("flash-timer-badge");
     if (badge) badge.textContent = "⏳ FLASH " + mm + ":" + ss;
+    renderFarmAndHatcheryClocks();
     if (newSeed !== flashSeed) {
       flashSeed = newSeed;
       if (state) renderShop();
@@ -1793,7 +2332,7 @@
     document.getElementById("preview-pet-name").textContent = pet.name + " (Lv. " + info.level + ")";
     document.getElementById("preview-coins").textContent = "★ " + state.coins + " Coins";
     document.getElementById("customize-preview-art").innerHTML = ART.renderPetSVG({
-      species: pet.species, stage: info.stage.stage, mysticPath: pet.mysticPath, cosmetics: pet.cosmetics
+      species: pet.species, stage: info.stage.stage, mysticPath: pet.mysticPath, cosmetics: pet.cosmetics, status: getPetStatusFlags(pet)
     });
     document.getElementById("collection-pct-label").textContent = colStats.owned + "/" + colStats.total + " (" + colStats.pct + "%)";
     document.getElementById("collection-pct-bar").style.width = colStats.pct + "%";
@@ -2157,12 +2696,19 @@
       });
     }
 
-    /* Interactive Pet Tap-to-Bond (+1 ♥ Bond!) */
-    document.getElementById("pet-stage-art").addEventListener("click", function (ev) {
+    /* Interactive Pet Tap-to-Bond (+1 ♥ Bond & +Mood!) */
+    function handlePetBondTap(anchorEl) {
       var pet = getActivePet();
       if (!pet) return;
+      ensurePetCare(pet);
+      if (pet.care.runaway) {
+        showToast(pet.name + " wandered off! Click 'Bring Back' to reunite.");
+        return;
+      }
       var prevBondLv = Math.floor((pet.bond || 0) / 10) + 1;
       pet.bond = (pet.bond || 0) + 1;
+      pet.care.mood = Math.min(100, pet.care.mood + 6);
+      pet.care.lastTickAt = Date.now();
       var newBondLv = Math.floor(pet.bond / 10) + 1;
       bumpDailyQuest("bond5", 1);
       saveState();
@@ -2170,13 +2716,313 @@
       playTone(620 + (pet.bond % 5) * 45, 0.08, "sine");
       if (window.VCS_FEEDBACK) {
         if (newBondLv > prevBondLv) {
-          window.VCS_FEEDBACK.celebrate(ev.currentTarget, "♥ Bond Level " + newBondLv + "! +3 Max HP!");
+          window.VCS_FEEDBACK.celebrate(anchorEl, "♥ Bond Level " + newBondLv + "! +3 Max HP!");
           showToast(pet.name + "'s Bond reached Level " + newBondLv + "! (+3 Max HP)");
         } else {
-          window.VCS_FEEDBACK.reward(ev.currentTarget, "♥ +1 Bond!", "coral");
+          window.VCS_FEEDBACK.reward(anchorEl, "♥ +1 Bond & +Mood!", "coral");
         }
       }
-    });
+    }
+    document.getElementById("pet-stage-art").addEventListener("click", function (ev) { handlePetBondTap(ev.currentTarget); });
+    var carePetBtn = document.getElementById("care-pet-btn");
+    if (carePetBtn) carePetBtn.addEventListener("click", function (ev) { handlePetBondTap(ev.currentTarget); });
+
+    /* Pet Care: 🍎 Feed (Positive + Negative Reinforcement + Positive Punishment Overfeed!) */
+    var careFeedBtn = document.getElementById("care-feed-btn");
+    if (careFeedBtn) {
+      careFeedBtn.addEventListener("click", function () {
+        var pet = getActivePet();
+        if (!pet) return;
+        ensurePetCare(pet);
+        if (pet.care.runaway) return;
+
+        /* Positive Punishment: Overfeeding when already >= 95% full causes Sluggishness! */
+        if (pet.care.fullness >= 95) {
+          pet.care.sick = true;
+          pet.care.mood = Math.max(0, pet.care.mood - 12);
+          pet.care.lastTickAt = Date.now();
+          saveState();
+          renderDashboard();
+          playTone(180, 0.22, "sawtooth");
+          if (window.VCS_FEEDBACK) {
+            window.VCS_FEEDBACK.gentleMiss(document.getElementById("pet-stage-art"));
+            window.VCS_FEEDBACK.showMotivationBanner(
+              "🤢 Overfed & Sluggish!",
+              pet.name + " was already full (95%+) and got a tummy ache (-15% Speed). Give 💊 Remedy to cure!",
+              "coral"
+            );
+          }
+          showToast("🤢 Overfed! " + pet.name + " feels sluggish — use 💊 Remedy to cure!");
+          return;
+        }
+
+        var wasHungry = pet.care.fullness < 40;
+        var usedBerry = false;
+        if ((state.berries || 0) > 0) {
+          state.berries -= 1;
+          usedBerry = true;
+        }
+        pet.care.fullness = Math.min(100, pet.care.fullness + (usedBerry ? 38 : 28));
+        pet.care.mood = Math.min(100, pet.care.mood + 8);
+        pet.bond = (pet.bond || 0) + 1;
+        pet.care.lastTickAt = Date.now();
+        if (usedBerry) {
+          awardProgress(15, 0, "power", 0, careFeedBtn);
+        } else {
+          saveState();
+          renderDashboard();
+        }
+        playTone(540, 0.12, "triangle");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.reward(
+            document.getElementById("pet-stage-art"),
+            wasHungry ? "✨ Hunger Relieved!" : usedBerry ? "🍎 Berry Fed! +15 XP" : "🍎 Yummy! +Fullness",
+            "success"
+          );
+        }
+        showToast(
+          wasHungry
+            ? "✨ Hunger alert cleared! " + pet.name + "'s Power is restored!"
+            : usedBerry
+            ? "Fed a Starlight Berry! +38% Fullness & +15 XP!"
+            : "Fed " + pet.name + "! (+28% Fullness & +1 Bond)"
+        );
+      });
+    }
+
+    /* Pet Care: 🫧 Wash (Positive + Negative Reinforcement Relief!) */
+    var careWashBtn = document.getElementById("care-wash-btn");
+    if (careWashBtn) {
+      careWashBtn.addEventListener("click", function () {
+        var pet = getActivePet();
+        if (!pet) return;
+        ensurePetCare(pet);
+        if (pet.care.runaway) return;
+
+        var wasMessy = pet.care.cleanliness < 40;
+        pet.care.cleanliness = Math.min(100, pet.care.cleanliness + 45);
+        pet.care.mood = Math.min(100, pet.care.mood + 10);
+        pet.bond = (pet.bond || 0) + 1;
+        pet.care.lastTickAt = Date.now();
+        saveState();
+        renderDashboard();
+        playTone(680, 0.14, "sine");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.reward(
+            document.getElementById("pet-stage-art"),
+            wasMessy ? "🫧 Mess Cleared! Focus Restored!" : "🫧 Sparkling Clean! +Mood",
+            "cobalt"
+          );
+        }
+        showToast(
+          wasMessy
+            ? "🫧 Squeaky clean! Messy dust alert cleared & Focus restored!"
+            : "Washed " + pet.name + "! Sparkling clean (+45% Clean & +1 Bond)"
+        );
+      });
+    }
+
+    /* Pet Care: 💊 Remedy (Negative Reinforcement — Cures Sluggish / Sickness!) */
+    var careRemedyBtn = document.getElementById("care-remedy-btn");
+    if (careRemedyBtn) {
+      careRemedyBtn.addEventListener("click", function () {
+        var pet = getActivePet();
+        if (!pet) return;
+        ensurePetCare(pet);
+        if (pet.care.runaway) return;
+        if ((state.remedies || 0) <= 0) {
+          showToast("No Remedies left! Harvest Starlight Farm or buy in Chests & Looks (25c).");
+          return;
+        }
+        var wasSick = pet.care.sick;
+        state.remedies -= 1;
+        pet.care.sick = false;
+        pet.care.mood = Math.min(100, pet.care.mood + 20);
+        if (pet.care.fullness < 50) pet.care.fullness = 55;
+        if (pet.care.cleanliness < 50) pet.care.cleanliness = 55;
+        pet.care.lastTickAt = Date.now();
+        saveState();
+        renderDashboard();
+        playTone(760, 0.18, "triangle");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.celebrate(
+            document.getElementById("pet-stage-art"),
+            wasSick ? "💊 Cured! Alert Cleared!" : "💊 Vitality Restored!"
+          );
+        }
+        showToast(wasSick ? "💊 Cured " + pet.name + "! Sluggish alert removed & Speed restored!" : "Gave " + pet.name + " a refreshing Remedy!");
+      });
+    }
+
+    /* Rescue Runaway Pet (Recover from Negative Punishment neglect!) */
+    var rescuePetBtn = document.getElementById("rescue-pet-btn");
+    if (rescuePetBtn) {
+      rescuePetBtn.addEventListener("click", function () {
+        var pet = getActivePet();
+        if (!pet) return;
+        ensurePetCare(pet);
+        var cost = state.coins >= DATA.config.rescueRunawayCost ? DATA.config.rescueRunawayCost : 0;
+        state.coins = Math.max(0, state.coins - cost);
+        pet.care.runaway = false;
+        pet.care.sick = false;
+        pet.care.fullness = 65;
+        pet.care.cleanliness = 65;
+        pet.care.mood = 70;
+        pet.care.lastTickAt = Date.now();
+        saveState();
+        renderAll();
+        if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(document.getElementById("pet-stage-art"), "💛 Welcome Back, " + pet.name + "!");
+        showToast("Reunited with " + pet.name + "! Keep them fed & clean!");
+      });
+    }
+
+    /* Fixed-Interval Starlight Berry Farm Harvest (Every 15 Minutes) */
+    var harvestFarmBtn = document.getElementById("harvest-farm-btn");
+    if (harvestFarmBtn) {
+      harvestFarmBtn.addEventListener("click", function () {
+        if (!state) return;
+        ensureDailyFields(state);
+        if (Date.now() < (state.farm.readyAt || 0)) return;
+        state.farm.readyAt = Date.now() + DATA.config.farmIntervalMs;
+        state.berries = (state.berries || 0) + DATA.config.farmRewardBerries;
+        state.remedies = (state.remedies || 0) + DATA.config.farmRewardRemedies;
+        awardProgress(10, DATA.config.farmRewardCoins, "mixed", 0, harvestFarmBtn);
+        playTone(720, 0.2, "triangle");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.vibrate("levelup");
+          window.VCS_FEEDBACK.celebrate(harvestFarmBtn, "🌾 +" + DATA.config.farmRewardCoins + "c · +2 🍎 · +1 💊!");
+        }
+        showToast("Harvested Starlight Farm: +" + DATA.config.farmRewardCoins + " Coins, +2 Berries & +1 Remedy! Next harvest in 15 min.");
+      });
+    }
+
+    /* Breeding & Egg Hatchery (Fixed Interval Cooldown + Fixed Ratio 5 Quizzes + Variable Ratio IVs & Shiny!) */
+    var startBreedBtn = document.getElementById("start-breed-btn");
+    if (startBreedBtn) {
+      startBreedBtn.addEventListener("click", function () {
+        var pet = getActivePet();
+        if (!pet || !state || state.egg) return;
+        ensureDailyFields(state);
+        if (Date.now() < (state.breedCooldownUntil || 0)) {
+          showToast("Breeding Nest is still cooling down!");
+          return;
+        }
+        var cost = state.hasBredBefore ? DATA.config.breedCost : 0;
+        if (state.coins < cost) {
+          showToast("Need " + cost + " Coins to breed an Egg!");
+          return;
+        }
+        state.coins -= cost;
+        state.hasBredBefore = true;
+        state.breedCooldownUntil = Date.now() + DATA.config.breedCooldownMs;
+
+        var partnerId = document.getElementById("breed-partner-select").value;
+        var partnerPet = state.pets.filter(function (p) { return p.id === partnerId; })[0];
+        var chosenSpecies = partnerPet
+          ? (Math.random() < 0.5 ? pet.species : partnerPet.species)
+          : (Math.random() < 0.55 ? pet.species : DATA.species[Math.floor(Math.random() * DATA.species.length)].id);
+
+        state.egg = {
+          speciesId: chosenSpecies,
+          parentAName: pet.name,
+          parentBName: partnerPet ? partnerPet.name : "Spirit Partner",
+          parentAIvs: pet.ivs || { hp: 10, power: 10, speed: 10, focus: 10 },
+          parentBIvs: partnerPet ? partnerPet.ivs : null,
+          steps: 0,
+          target: DATA.config.eggHatchQuizzes,
+          createdAt: Date.now()
+        };
+        saveState();
+        renderAll();
+        playTone(620, 0.16, "triangle");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.celebrate(startBreedBtn, "🥚 Mystic Egg Laid!");
+          window.VCS_FEEDBACK.showMotivationBanner("🥚 Mystic Egg Incubating!", "Answer 5 Quiz Questions in Quiz Dojo or Battles to hatch & roll Genetic IVs + Shiny odds!", "violet");
+        }
+        showToast("Mystic Egg placed in Incubator! Answer 5 Quiz Questions to hatch!");
+      });
+    }
+
+    var hatchDialog = document.getElementById("hatch-dialog");
+    var hatchEggBtn = document.getElementById("hatch-egg-btn");
+    if (hatchEggBtn && hatchDialog) {
+      hatchEggBtn.addEventListener("click", function () {
+        if (!state || !state.egg || state.egg.steps < state.egg.target) return;
+        var egg = state.egg;
+        var ivs = rollGenetics(egg.parentAIvs, egg.parentBIvs);
+        var ivInfo = getIvSummary(ivs);
+        var shinyOdds = state.nuzlockeMode ? DATA.config.shinyNuzlockeChance : DATA.config.shinyBaseChance;
+        var isShiny = Math.random() < shinyOdds;
+
+        var randomName = DATA.randomNames[Math.floor(Math.random() * DATA.randomNames.length)] || "Starry";
+        var shinyPalettes = ["starlight-gold", "eclipse-violet", "aurora-mint"];
+        var hatchPalette = isShiny ? shinyPalettes[Math.floor(Math.random() * shinyPalettes.length)] : null;
+        pendingHatchPet = makePetObj(randomName, egg.speciesId, { ivs: ivs, shiny: isShiny, palette: hatchPalette });
+        state.egg = null;
+        saveState();
+
+        var sp = getSpecies(pendingHatchPet.species);
+        var rarPill = document.getElementById("hatch-rarity-pill");
+        rarPill.className = "rarity-pill rarity-pill--" + (isShiny ? "mythic" : ivInfo.starsCount >= 4 ? "epic" : "rare");
+        rarPill.textContent = isShiny ? "✨ ULTRA-RARE SHINY VARIANT!" : ivInfo.starsCount >= 4 ? "🌟 HIGH-IV GENETICS!" : "🥚 NEW HATCHLING";
+        document.getElementById("hatch-dialog-title").textContent = (isShiny ? "★ SHINY " : "🐣 ") + sp.name + " Hatched!";
+        document.getElementById("hatch-pet-art").innerHTML = ART.renderPetSVG({
+          species: pendingHatchPet.species,
+          stage: 1,
+          cosmetics: pendingHatchPet.cosmetics,
+          status: { shiny: isShiny }
+        });
+        document.getElementById("hatch-iv-box").innerHTML =
+          '<div><strong>Genetics Rating:</strong> ' + ivInfo.stars + " (" + ivInfo.pct + "% Perfect IV)</div>" +
+          '<div class="hatch-iv-grid">' +
+            '<div class="hatch-iv-cell">HP<br><strong>' + ivs.hp + '/15</strong></div>' +
+            '<div class="hatch-iv-cell">PWR<br><strong>' + ivs.power + '/15</strong></div>' +
+            '<div class="hatch-iv-cell">SPD<br><strong>' + ivs.speed + '/15</strong></div>' +
+            '<div class="hatch-iv-cell">FOC<br><strong>' + ivs.focus + '/15</strong></div>' +
+          "</div>";
+
+        var nameIn = document.getElementById("hatch-name-input");
+        nameIn.value = pendingHatchPet.name;
+        var keepBtn = document.getElementById("hatch-keep-btn");
+        keepBtn.disabled = state.pets.length >= DATA.config.maxPets;
+        keepBtn.textContent = state.pets.length >= DATA.config.maxPets ? "Sanctuary Full (4/4)" : "✦ Keep in Sanctuary!";
+
+        playTone(isShiny ? 880 : 680, 0.24, "triangle");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.vibrate("levelup");
+          if (isShiny || ivInfo.starsCount >= 4) window.VCS_FEEDBACK.levelUpShower();
+        }
+        renderAll();
+        hatchDialog.showModal();
+      });
+    }
+
+    var hatchKeepBtn = document.getElementById("hatch-keep-btn");
+    if (hatchKeepBtn && hatchDialog) {
+      hatchKeepBtn.addEventListener("click", function () {
+        if (!pendingHatchPet || state.pets.length >= DATA.config.maxPets) return;
+        var customName = (document.getElementById("hatch-name-input").value || "").trim().slice(0, 18);
+        if (customName) pendingHatchPet.name = customName;
+        state.pets.push(pendingHatchPet);
+        state.activePetId = pendingHatchPet.id;
+        var keptName = pendingHatchPet.name;
+        pendingHatchPet = null;
+        hatchDialog.close();
+        saveState();
+        renderAll();
+        showToast("Welcome " + keptName + " to your Sanctuary!");
+      });
+    }
+
+    var hatchReleaseBtn = document.getElementById("hatch-release-btn");
+    if (hatchReleaseBtn && hatchDialog) {
+      hatchReleaseBtn.addEventListener("click", function () {
+        pendingHatchPet = null;
+        hatchDialog.close();
+        awardProgress(80, 120, "mixed", 1, document.getElementById("hud-coins"));
+        showToast("Shared hatchling with Sanctuary Guild: +120 Coins & +80 XP!");
+      });
+    }
 
     /* Adopt & Delete Pet Buttons */
     document.getElementById("adopt-new-pet-btn").addEventListener("click", function () {
@@ -2237,11 +3083,54 @@
     document.getElementById("quiz-buy-shield-btn").addEventListener("click", function (e) { buyStreakShield(e.currentTarget); });
     document.getElementById("shop-buy-shield").addEventListener("click", function (e) { buyStreakShield(e.currentTarget); });
 
+    var shopRemBtn = document.getElementById("shop-buy-remedy");
+    if (shopRemBtn) {
+      shopRemBtn.addEventListener("click", function (e) {
+        if (state.coins < DATA.config.remedyCost) { showToast("Need " + DATA.config.remedyCost + " Coins!"); return; }
+        state.coins -= DATA.config.remedyCost;
+        state.remedies = (state.remedies || 0) + 1;
+        saveState();
+        renderAll();
+        if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(e.currentTarget, "💊 +1 Remedy!", "success");
+        showToast("Bought 1 Remedy Cure (cures Poison/Paralysis in battle & Overfed Sluggishness)!");
+      });
+    }
+
+    var shopBerryBtn = document.getElementById("shop-buy-berries");
+    if (shopBerryBtn) {
+      shopBerryBtn.addEventListener("click", function (e) {
+        if (state.coins < DATA.config.berryCost) { showToast("Need " + DATA.config.berryCost + " Coins!"); return; }
+        state.coins -= DATA.config.berryCost;
+        state.berries = (state.berries || 0) + 1;
+        saveState();
+        renderAll();
+        if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(e.currentTarget, "🍎 +1 Star Berry!", "gold");
+        showToast("Bought 1 Starlight Berry (+38% Fullness & +15 XP when feeding)!");
+      });
+    }
+
     document.getElementById("shop-buy-elixir").addEventListener("click", function (e) {
       if (state.coins < DATA.config.xpElixirCost) { showToast("Need " + DATA.config.xpElixirCost + " Coins!"); return; }
       state.coins -= DATA.config.xpElixirCost;
       awardProgress(80, 0, "mixed", 1, e.currentTarget);
       showToast("Drank Starlight XP Elixir! +80 XP & +1 All Stats!");
+    });
+
+    /* Hardcore Nuzlocke Mode Toggle (Both Arena & Settings buttons) */
+    function toggleNuzlocke() {
+      if (!state) return;
+      state.nuzlockeMode = !state.nuzlockeMode;
+      saveState();
+      syncNuzlockeUI();
+      showToast(
+        state.nuzlockeMode
+          ? "💀 Nuzlocke Mode ON! 2x Battle Coins & 25% Shiny Egg odds — WARNING: fainted pets are permanently lost!"
+          : "Nuzlocke Mode OFF. Standard safe battle rules active."
+      );
+    }
+    ["nuzlocke-toggle-btn", "save-nuzlocke-toggle"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("click", toggleNuzlocke);
     });
 
     /* Randomize Owned Look in Chests & Looks */

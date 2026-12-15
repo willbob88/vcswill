@@ -43,9 +43,23 @@ window.PET_DATA = (function () {
     chestEveryCorrect: 5,
     streakShieldCost: 45,
     xpElixirCost: 55,
+    remedyCost: 25,
+    berryCost: 15,
     starlightChestCost: 65,
     mythicChestCost: 145,
-    sparRewards: { winXp: 55, winCoins: 35, lossXp: 20, lossCoins: 12 }
+    farmIntervalMs: 15 * 60 * 1000,
+    farmRewardCoins: 35,
+    farmRewardBerries: 2,
+    farmRewardRemedies: 1,
+    breedCost: 35,
+    breedCooldownMs: 5 * 60 * 1000,
+    eggHatchQuizzes: 5,
+    shinyBaseChance: 0.15,
+    shinyNuzlockeChance: 0.25,
+    battleWinsPerCrate: 3,
+    battleLossCoinPenalty: 15,
+    rescueRunawayCost: 40,
+    sparRewards: { winXp: 55, winCoins: 35, lossXp: 20, lossCoins: 0 }
   };
 
   /* ------------------------------------------------------------------------

@@ -12,7 +12,7 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316262f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f59e0b'/%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="pets/pets.css?v=7">
+  <link rel="stylesheet" href="pets/pets.css?v=8">
 </head>
 <body class="is-arcade">
   <!-- =======================================================================
@@ -49,7 +49,7 @@
         <div class="onboarding-head">
           <h1 id="onboarding-title">Pick Your Mystical Pet</h1>
           <p id="onboarding-sub">
-            Answer quick quizzes to evolve across 5 forms, claim daily streak rewards &amp; chests, and challenge 18 real VCS staff bosses!
+            Care for your companion, breed rare Shiny &amp; high-IV eggs, harvest Starlight Berries, grow through quizzes, and battle 18 real VCS staff bosses!
           </p>
         </div>
 
@@ -100,7 +100,7 @@
       </nav>
 
       <!-- ===================================================================
-           TAB 1: MY PET, DAILY REWARDS & DAILY QUESTS
+           TAB 1: MY PET, CARE, DAILY REWARDS, FARM & EGG HATCHERY
            =================================================================== -->
       <section data-tab-panel="pet" id="panel-pet">
         <!-- 7-Day Daily Check-In Strip (Constant Return Engine!) -->
@@ -116,7 +116,7 @@
         </div>
 
         <div class="pet-layout">
-          <!-- Left: Interactive Mystical Pet Card -->
+          <!-- Left: Interactive Mystical Pet Card + Live Care Loop -->
           <div class="stage-screen" id="dashboard-stage-screen">
             <div class="stage-top">
               <div>
@@ -127,11 +127,41 @@
               <div style="text-align:right;">
                 <div class="stage-meta" id="pet-display-band">Grades 6–8</div>
                 <div class="stage-meta" id="pet-bond-label" style="color:#f9a8d4;">♥ Bond Lv. 1</div>
+                <div class="stage-meta" id="pet-iv-label" style="color:#93c5fd;">🧬 IV ★★★</div>
               </div>
             </div>
 
+            <!-- Negative Reinforcement / Neglect Alert Strip -->
+            <div class="pet-alert-banner" id="pet-alert-banner" hidden>
+              <span id="pet-alert-text">⚠ Your pet needs care!</span>
+              <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--xs" id="rescue-pet-btn" hidden>Bring Back (40c)</button>
+            </div>
+
             <div class="stage-art-wrap stage-art-wrap--interactive" id="pet-stage-art" title="Tap your pet for hearts, haptics & Daily Bond quest!"></div>
-            <div class="pet-tap-hint">👆 Tap your pet to bond, sparkle &amp; earn daily quest progress!</div>
+
+            <!-- Live Pet Care Meters (Fullness · Cleanliness · Mood) -->
+            <div class="care-meters-grid" id="care-meters-grid">
+              <div class="care-meter-item">
+                <div class="care-meter-head"><span>🍎 Fullness</span><span id="care-fullness-val">85%</span></div>
+                <div class="meter meter--thin"><div class="meter-fill meter-fill--full" id="care-fullness-bar" style="width:85%"></div></div>
+              </div>
+              <div class="care-meter-item">
+                <div class="care-meter-head"><span>🫧 Clean</span><span id="care-clean-val">90%</span></div>
+                <div class="meter meter--thin"><div class="meter-fill meter-fill--clean" id="care-clean-bar" style="width:90%"></div></div>
+              </div>
+              <div class="care-meter-item">
+                <div class="care-meter-head"><span>💖 Mood</span><span id="care-mood-val">90%</span></div>
+                <div class="meter meter--thin"><div class="meter-fill meter-fill--mood" id="care-mood-bar" style="width:90%"></div></div>
+              </div>
+            </div>
+
+            <!-- Tactile 4-Button Care Bar (Positive + Negative Reinforcement + Overfeed Warning) -->
+            <div class="care-actions-row" id="pet-care-actions">
+              <button type="button" class="care-btn" id="care-feed-btn" title="Feed your pet (+Fullness & Bond). Warning: feeding at 95%+ causes Overfed Sluggishness!">🍎 Feed <span class="care-count" id="berry-count-pill">2</span></button>
+              <button type="button" class="care-btn" id="care-wash-btn" title="Wash away dust & mess to clear alerts and boost Focus!">🫧 Wash</button>
+              <button type="button" class="care-btn" id="care-pet-btn" title="Pet for instant hearts, Bond XP & Mood!">♥ Pet</button>
+              <button type="button" class="care-btn care-btn--remedy" id="care-remedy-btn" title="Cure Sluggishness or Neglect immediately!">💊 Remedy <span class="care-count" id="remedy-count-pill">2</span></button>
+            </div>
 
             <div class="xp-wrap">
               <div class="bar-row">
@@ -149,7 +179,7 @@
             </div>
           </div>
 
-          <!-- Right: Daily Quests, Live Gauges, Growth & Sanctuary -->
+          <!-- Right: Daily Quests, Schedules (FR/FI/VR), Growth, Hatchery & Sanctuary -->
           <div class="panel">
             <!-- Today's 3 Daily Quests -->
             <div class="quests-section">
@@ -163,7 +193,7 @@
               </button>
             </div>
 
-            <!-- Live Streak Fever + Free Chest Charge -->
+            <!-- 2x2 Reinforcement Loops: Streak Fever, Fixed-Ratio Chest, Fixed-Interval Berry Farm, Fixed-Ratio Battle Crate -->
             <div class="dopamine-strip" style="margin-top:1rem;">
               <div class="dopa-box" id="fever-box">
                 <div class="dopa-head">
@@ -182,6 +212,24 @@
                 <div class="pip-row" id="chest-pips"></div>
                 <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--xs" id="open-free-chest-btn" disabled>5 Quizzes = Free Chest</button>
               </div>
+
+              <div class="dopa-box dopa-box--farm" id="berry-farm-box">
+                <div class="dopa-head">
+                  <strong>🌱 Starlight Farm</strong>
+                  <span id="farm-timer-label">READY!</span>
+                </div>
+                <div class="dopa-sub" id="farm-sub">Every 15m: +35c, +2 🍎, +1 💊</div>
+                <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--xs" id="harvest-farm-btn">🌾 Harvest Now!</button>
+              </div>
+
+              <div class="dopa-box" id="battle-crate-box">
+                <div class="dopa-head">
+                  <strong>🏆 Battle Crate</strong>
+                  <span id="win-streak-label">Streak: 0</span>
+                </div>
+                <div class="pip-row" id="battle-crate-pips"></div>
+                <div class="dopa-sub" id="battle-crate-sub">Every 3 wins: +65c &amp; +1 💊!</div>
+              </div>
             </div>
 
             <!-- Stats & 5-Stage Evolution -->
@@ -197,6 +245,34 @@
             <!-- Mystic Ascension Path -->
             <h3>Mystic Path <span style="font-size:0.72rem;font-weight:600;color:var(--ink-muted);">(Unlocks at Lv. 8)</span></h3>
             <div class="path-grid" id="mystic-path-grid"></div>
+
+            <!-- Egg Hatchery & Breeding (Fixed Interval Cooldown + Fixed Ratio 5-Quiz Hatch + Variable Ratio Shiny & IVs!) -->
+            <div class="hatchery-card" id="hatchery-card">
+              <div class="section-row-head">
+                <h3 style="margin:0;">🥚 Breeding &amp; Egg Hatchery</h3>
+                <span class="mono-pill" id="hatchery-status-pill">Ready to Breed</span>
+              </div>
+              <div id="hatchery-idle">
+                <p class="hatchery-copy">
+                  Breed your active pet to roll <strong>Genetic IV Stars (★–★★★★★)</strong> and hunt ultra-rare <strong>✨ Shiny Variants</strong>! Answer 5 quizzes to hatch.
+                </p>
+                <div class="hatchery-controls">
+                  <select id="breed-partner-select" aria-label="Choose breeding partner"></select>
+                  <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="start-breed-btn">🥚 Breed Egg (Free 1st!)</button>
+                </div>
+              </div>
+              <div id="hatchery-active" hidden>
+                <div class="egg-incubate-row">
+                  <div class="egg-icon-bubble" id="egg-icon-bubble">🥚</div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-family:var(--font-display);font-weight:700;font-size:0.9rem;" id="egg-title">Mystic Egg Incubating...</div>
+                    <div style="font-size:0.76rem;color:var(--ink-muted);margin-bottom:0.35rem;" id="egg-steps-label">Answer 5 Quiz Questions to Hatch (0/5)</div>
+                    <div class="pip-row" id="egg-pips"></div>
+                  </div>
+                  <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="hatch-egg-btn" hidden>🐣 Hatch Now!</button>
+                </div>
+              </div>
+            </div>
 
             <!-- My Sanctuary (Multi-Pet + Delete) -->
             <h3 style="margin-top:1rem;">My Pets (<span id="sanctuary-count">1</span>/4)</h3>
@@ -305,6 +381,7 @@
           <div class="arena-mode-bar">
             <button type="button" class="arcade-btn arcade-btn--primary" id="mode-boss-btn">⚔ VCS Staff Bosses (18)</button>
             <button type="button" class="arcade-btn" id="mode-spar-btn">🤝 Classmate Sparring</button>
+            <button type="button" class="arcade-btn arcade-btn--sm nuzlocke-btn" id="nuzlocke-toggle-btn" aria-pressed="false" title="High-stakes mode: 2x Battle Coins & 25% Shiny Egg odds, but if your pet faints it is permanently lost!">💀 Nuzlocke: Off</button>
           </div>
 
           <div id="boss-lobby">
@@ -384,7 +461,7 @@
           </div>
 
           <div class="battle-quiz-hint" id="battle-quiz-hint">
-            ⚡ Pick any move below &rarr; answer a <strong id="battle-subject-callout">Subject</strong> question to unleash it! Fast answers deal <strong>1.45x Lightning Crit</strong>!
+            ⚡ Pick any move &rarr; answer a <strong id="battle-subject-callout">Subject</strong> question! Watch the Type Chart: <strong>Resisted moves backfire</strong>, and use <strong>💊 Remedy</strong> to cure Poison/Paralysis!
           </div>
 
           <div class="battle-controls">
@@ -420,8 +497,10 @@
             </div>
 
             <div class="panel" style="margin-top:1rem;">
-              <h3 style="margin-bottom:0.5rem;">Quick Boosts</h3>
+              <h3 style="margin-bottom:0.5rem;">Care Items &amp; Boosts</h3>
               <div style="display:grid;gap:0.5rem;">
+                <button type="button" class="arcade-btn arcade-btn--sm" id="shop-buy-remedy">💊 Remedy Cure (Cures Poison/Sick) · 25c</button>
+                <button type="button" class="arcade-btn arcade-btn--sm" id="shop-buy-berries">🍎 Starlight Berry (+15 XP Feed) · 15c</button>
                 <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="shop-buy-shield">🛡 Streak Shield · 45c</button>
                 <button type="button" class="arcade-btn arcade-btn--primary arcade-btn--sm" id="shop-buy-elixir">✨ XP Elixir (+80 XP) · 55c</button>
               </div>
@@ -500,6 +579,24 @@
     </div>
   </dialog>
 
+  <!-- MODAL 2B: EGG HATCH REVEAL (GENETICS IVs + SHINY ROLL!) -->
+  <dialog class="arcade-dialog" id="hatch-dialog" aria-labelledby="hatch-dialog-title">
+    <div class="dialog-inner" style="text-align:center;">
+      <div class="rarity-pill" id="hatch-rarity-pill">GENETIC ROLL</div>
+      <h3 id="hatch-dialog-title" style="margin:0.35rem 0 0.5rem;">🐣 Your Egg Hatched!</h3>
+      <div id="hatch-pet-art" style="max-width:210px;margin:0 auto 0.65rem;"></div>
+      <div class="hatch-iv-box" id="hatch-iv-box"></div>
+      <div class="field" style="margin:0.75rem 0;text-align:left;">
+        <label for="hatch-name-input">Name Your Hatchling</label>
+        <input type="text" id="hatch-name-input" maxlength="18" placeholder="Hatchling name">
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.55rem;">
+        <button type="button" class="arcade-btn arcade-btn--primary" id="hatch-keep-btn">✦ Keep in Sanctuary!</button>
+        <button type="button" class="arcade-btn arcade-btn--gold" id="hatch-release-btn">Release (+120c &amp; +80 XP)</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- MODAL 3: DELETE PET CONFIRMATION -->
   <dialog class="arcade-dialog" id="delete-pet-dialog" aria-labelledby="delete-pet-title">
     <div class="dialog-inner">
@@ -532,6 +629,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.95rem;">
         <button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="copy-save-code-btn">Copy Save Code</button>
         <button type="button" class="arcade-btn arcade-btn--sm" id="calm-toggle" aria-pressed="false">Motion: Full</button>
+        <button type="button" class="arcade-btn arcade-btn--sm nuzlocke-btn" id="save-nuzlocke-toggle" aria-pressed="false">💀 Nuzlocke: Off</button>
       </div>
       <hr style="border:none;border-top:2px solid var(--border-soft);margin:0.8rem 0;">
       <div class="field" style="margin-bottom:0.65rem;">
@@ -548,8 +646,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="feedback.js?v=6"></script>
-  <script src="pets/pet-data.js?v=7"></script>
-  <script src="pets/pet-art.js?v=4"></script>
-  <script src="pets/pet-game.js?v=7"></script>
+  <script src="pets/pet-data.js?v=8"></script>
+  <script src="pets/pet-art.js?v=5"></script>
+  <script src="pets/pet-game.js?v=8"></script>
 </body>
 </html>

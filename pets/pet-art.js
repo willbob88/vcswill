@@ -812,12 +812,57 @@ window.PET_ART = (function () {
         ? '<ellipse cx="100" cy="22" rx="24" ry="5.5" fill="none" stroke="#FDE047" stroke-width="3" opacity="0.95"/>'
         : "";
 
+    var status = options.status || {};
+    var statusSvg = "";
+    if (status.shiny) {
+      statusSvg +=
+        '<g class="fx-svg-layer">' +
+        sparkle(26, 22, 6.2, "#FEF08A", 0.98, "svg-twinkle") +
+        sparkle(174, 24, 5.8, "#F9A8D4", 0.96, "svg-twinkle") +
+        sparkle(34, 140, 5.2, "#67E8F9", 0.95, "svg-twinkle") +
+        sparkle(168, 136, 5.6, "#FDE047", 0.98, "svg-twinkle") +
+        "</g>";
+    }
+    if (status.messy) {
+      statusSvg +=
+        '<g class="fx-svg-layer" opacity="0.92">' +
+        '<circle cx="42" cy="136" r="8" fill="#8B6F4E" stroke="#4A3728" stroke-width="1.5"/>' +
+        '<circle cx="50" cy="141" r="6" fill="#A0825E" stroke="#4A3728" stroke-width="1.3"/>' +
+        '<path d="M44 124 Q40 116 45 109" stroke="#9CA3AF" stroke-width="2" fill="none" stroke-linecap="round" class="svg-float-slow"/>' +
+        '<path d="M156 128 Q161 119 155 112" stroke="#9CA3AF" stroke-width="2" fill="none" stroke-linecap="round" class="svg-float-slow"/>' +
+        '<circle cx="158" cy="138" r="7" fill="#8B6F4E" stroke="#4A3728" stroke-width="1.5"/>' +
+        "</g>";
+    }
+    if (status.sick) {
+      statusSvg +=
+        '<g class="fx-svg-layer">' +
+        '<ellipse cx="100" cy="34" rx="22" ry="6" fill="none" stroke="#84CC16" stroke-width="2.4" stroke-dasharray="5 4" class="svg-float-slow"/>' +
+        '<circle cx="144" cy="54" r="5.5" fill="#A3E635" stroke="#1C1A2E" stroke-width="1.4" class="svg-float-slow"/>' +
+        '<text x="132" y="42" font-size="14">🤢</text>' +
+        "</g>";
+    }
+    if (status.hungry && !status.runaway) {
+      statusSvg +=
+        '<g class="fx-svg-layer svg-float-slow">' +
+        '<rect x="134" y="18" width="46" height="24" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>' +
+        '<text x="157" y="34" text-anchor="middle" font-size="13">🍎?</text>' +
+        "</g>";
+    }
+    if (status.runaway) {
+      statusSvg +=
+        '<g class="fx-svg-layer">' +
+        '<rect x="18" y="64" width="164" height="40" rx="12" fill="rgba(15,23,42,0.84)" stroke="#F59E0B" stroke-width="2"/>' +
+        '<text x="100" y="88" text-anchor="middle" fill="#FEF3C7" font-family="sans-serif" font-weight="700" font-size="12">💨 WANDERED OFF!</text>' +
+        "</g>";
+    }
+
+    var bodyOpacity = status.runaway ? ' opacity="0.22"' : "";
     var svg =
       '<svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' +
       speciesId + " stage " + stage + '" class="pet-svg">' +
       defs +
       renderBackdropLayer(backdrop, showBackdrop, uid, elemGlow) +
-      "<g" + flip + ">" +
+      "<g" + flip + bodyOpacity + ">" +
       renderAuraLayer(stage, palette, uid, elemGlow, cosmetics.aura || "soft", mysticPath) +
       '<g class="pet-bob">' +
       body +
@@ -826,13 +871,16 @@ window.PET_ART = (function () {
       renderRelic(cosmetics.relic) +
       "</g></g>" +
       renderCardFxSvg(cosmetics.cardFx) +
+      statusSvg +
       "</svg>";
 
     if (options.wrapCard === false) return svg;
 
     var fxClass = cosmetics.cardFx && cosmetics.cardFx !== "none" ? " card-fx--" + cosmetics.cardFx : "";
     var frameClass = cosmetics.frame && cosmetics.frame !== "classic" ? " card-frame--" + cosmetics.frame : "";
-    return '<div class="pet-card-surface' + fxClass + frameClass + '">' + svg + '<div class="card-holo-sheen" aria-hidden="true"></div></div>';
+    var shinyClass = status.shiny ? " card-is-shiny" : "";
+    var shinyPill = status.shiny ? '<span class="card-shiny-tag">★ SHINY</span>' : "";
+    return '<div class="pet-card-surface' + fxClass + frameClass + shinyClass + '">' + svg + shinyPill + '<div class="card-holo-sheen" aria-hidden="true"></div></div>';
   }
 
   return {
