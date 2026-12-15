@@ -1,8 +1,8 @@
 /* ==========================================================================
-   VCS MATERIAL FEEDBACK, DOPAMINE & OPERANT CONDITIONING ENGINE
-   Powers vibrant Material ripples, colorful "+1" floating feedback, starburst
-   confetti, multi-area motivational milestones, haptics, and White+Black Hat
-   operant conditioning schedules across both Skills Hub and Pet Arena.
+   VCS MATERIAL FEEDBACK, HAPTICS & VISITOR EXPLORER LEVEL ENGINE
+   Powers crisp haptic feedback, Material ink ripples, colorful floating XP/+1
+   pills, full-screen confetti celebrations, and a persistent Visitor Level Bar
+   that grows and levels up as students explore skills.
    ========================================================================== */
 window.VCS_FEEDBACK = (function () {
   "use strict";
@@ -10,25 +10,29 @@ window.VCS_FEEDBACK = (function () {
   var CALM_KEY = "vcswill_calm_mode_v1";
   var VR_MISS_KEY = "vcswill_vr_misses_v2";
   var HUB_BANK_KEY = "vcswill_hub_coins_v1";
-  var HUB_EXPLORE_KEY = "vcswill_hub_explored_v2";
+  var VISITOR_XP_KEY = "vcswill_visitor_xp_v1";
+  var VISITOR_AREAS_KEY = "vcswill_visitor_areas_v1";
 
-  var systemReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var calmMode = false;
-
-  try {
-    calmMode = localStorage.getItem(CALM_KEY) === "1";
-  } catch (e) {
-    calmMode = false;
-  }
+  var EXPLORER_LEVELS = [
+    { level: 1, minXp: 0,   title: "Curious Spark",    icon: "✨" },
+    { level: 2, minXp: 25,  title: "Skill Seeker",     icon: "🧭" },
+    { level: 3, minXp: 60,  title: "Sharp Reader",     icon: "📖" },
+    { level: 4, minXp: 110, title: "Craft Builder",    icon: "✍️" },
+    { level: 5, minXp: 175, title: "Critical Thinker", icon: "🧠" },
+    { level: 6, minXp: 260, title: "Commons Scholar",  icon: "🌿" },
+    { level: 7, minXp: 365, title: "Master Analyst",   icon: "⚡" },
+    { level: 8, minXp: 500, title: "VCS Legend",       icon: "👑" }
+  ];
 
   var HAPTICS = {
-    tap: [10],
-    select: [12],
-    reward: [14, 24, 20],
-    milestone: [16, 22, 18, 22, 34],
-    curiosity: [18, 20, 18, 20, 38],
-    crit: [24, 18, 36],
+    tap: [14],
+    select: [18],
+    expand: [16, 24, 24],
+    reward: [18, 28, 30],
+    milestone: [20, 26, 24, 26, 44],
+    levelup: [22, 32, 26, 32, 48, 28, 65],
+    curiosity: [18, 22, 20, 22, 42],
+    crit: [26, 18, 40],
     gentleMiss: [12, 24, 10]
   };
 
@@ -47,69 +51,48 @@ window.VCS_FEEDBACK = (function () {
   var TONE_CYCLE = ["emerald", "amber", "cobalt", "coral", "violet", "teal"];
   var toneIdx = 0;
 
-  var CLICK_ENCOURAGEMENTS = [
-    "+1 Spark!",
-    "+1 Focus!",
-    "+1 Curious!",
-    "+1 Insight!",
-    "+1 Sharp!",
-    "+1 Power!",
-    "+1 Explorer!",
-    "+1 Genius!"
+  var CHEERS = [
+    "Nice find!",
+    "Keep going!",
+    "Sharp move!",
+    "Great curiosity!",
+    "You're leveling up!",
+    "Awesome focus!",
+    "Skills growing!"
   ];
 
-  var MULTI_AREA_MILESTONES = [
-    { count: 3,  coins: 8,  title: "Warm-Up Spark!",      msg: "3 areas explored! Keep clicking to build momentum (+8 Pet Coins)" },
-    { count: 6,  coins: 12, title: "Curiosity Explorer!", msg: "6 different areas opened! Your scholar toolkit is growing (+12 Pet Coins)" },
-    { count: 10, coins: 18, title: "Momentum Builder!",   msg: "10 areas unlocked! You're connecting reading, writing & thinking (+18 Pet Coins)" },
-    { count: 15, coins: 25, title: "VCS Scholar Streak!", msg: "15 areas explored! Unstoppable curiosity — treat your pet (+25 Pet Coins)" },
-    { count: 22, coins: 35, title: "Deep Diver!",         msg: "22 areas! You're mastering the whole toolkit (+35 Pet Coins)" },
-    { count: 30, coins: 50, title: "Commons Legend!",     msg: "30+ areas explored! Legendary focus & drive (+50 Pet Coins)" }
-  ];
-
-  var sessionAreas = {};
-  var sessionAreaCount = 0;
-  var sessionClickStreak = 0;
+  var systemReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var calmMode = false;
+  var visitorXp = 0;
+  var visitedAreas = {};
+  var clickCombo = 0;
   var bannerTimer = null;
 
   try {
-    var savedAreas = JSON.parse(sessionStorage.getItem(HUB_EXPLORE_KEY) || "[]");
-    if (Array.isArray(savedAreas)) {
-      savedAreas.forEach(function (k) { sessionAreas[k] = true; });
-      sessionAreaCount = savedAreas.length;
+    calmMode = localStorage.getItem(CALM_KEY) === "1";
+    visitorXp = parseInt(localStorage.getItem(VISITOR_XP_KEY), 10) || 0;
+    var savedArr = JSON.parse(localStorage.getItem(VISITOR_AREAS_KEY) || "[]");
+    if (Array.isArray(savedArr)) {
+      savedArr.forEach(function (k) { visitedAreas[k] = true; });
     }
-  } catch (e) {
-    /* ignore */
-  }
+  } catch (e) { /* ignore */ }
 
-  function isQuiet() {
-    return systemReducedMotion || calmMode;
-  }
-
-  function isArcadePage() {
-    return document.body && document.body.classList.contains("is-arcade");
-  }
+  function isQuiet() { return systemReducedMotion || calmMode; }
+  function isArcadePage() { return document.body && document.body.classList.contains("is-arcade"); }
 
   function syncCalmBodyClass() {
-    if (document.body) {
-      document.body.classList.toggle("is-calm-mode", calmMode);
-    }
+    if (document.body) document.body.classList.toggle("is-calm-mode", calmMode);
   }
 
   function setCalmMode(enabled) {
     calmMode = Boolean(enabled);
-    try {
-      localStorage.setItem(CALM_KEY, calmMode ? "1" : "0");
-    } catch (e) {
-      /* ignore */
-    }
+    try { localStorage.setItem(CALM_KEY, calmMode ? "1" : "0"); } catch (e) { /* ignore */ }
     syncCalmBodyClass();
     return calmMode;
   }
 
-  function isCalmMode() {
-    return calmMode;
-  }
+  function isCalmMode() { return calmMode; }
 
   function nextTone() {
     var t = TONE_CYCLE[toneIdx % TONE_CYCLE.length];
@@ -120,11 +103,7 @@ window.VCS_FEEDBACK = (function () {
   function vibrate(patternName) {
     if (isQuiet()) return;
     if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-      try {
-        navigator.vibrate(HAPTICS[patternName] || HAPTICS.tap);
-      } catch (e) {
-        /* ignore */
-      }
+      try { navigator.vibrate(HAPTICS[patternName] || HAPTICS.tap); } catch (e) { /* ignore */ }
     }
   }
 
@@ -139,35 +118,27 @@ window.VCS_FEEDBACK = (function () {
     return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   }
 
-  /* Material Design Ink Ripple clipped inside the clicked element */
+  /* Material Design Ink Wave inside clicked controls */
   function spawnMaterialWave(el, event, colorHex) {
     if (isQuiet() || !el || !el.getBoundingClientRect) return;
     var rect = el.getBoundingClientRect();
     if (rect.width < 8 || rect.height < 8) return;
 
-    var pos = window.getComputedStyle(el).position;
-    if (pos === "static") {
-      el.style.position = "relative";
-    }
-    if (window.getComputedStyle(el).overflow === "visible") {
-      el.style.overflow = "hidden";
-    }
+    var style = window.getComputedStyle(el);
+    if (style.position === "static") el.style.position = "relative";
+    if (style.overflow === "visible") el.style.overflow = "hidden";
 
     var pt = getCoords(event, el);
-    var size = Math.max(rect.width, rect.height) * 1.9;
+    var size = Math.max(rect.width, rect.height) * 2.1;
     var wave = document.createElement("span");
     wave.className = "fx-mat-wave";
     wave.style.width = size + "px";
     wave.style.height = size + "px";
     wave.style.left = (pt.x - rect.left - size / 2) + "px";
     wave.style.top = (pt.y - rect.top - size / 2) + "px";
-    if (colorHex) {
-      wave.style.backgroundColor = colorHex;
-    }
+    if (colorHex) wave.style.backgroundColor = colorHex;
     el.appendChild(wave);
-    setTimeout(function () {
-      if (wave.parentNode) wave.parentNode.removeChild(wave);
-    }, 560);
+    setTimeout(function () { if (wave.parentNode) wave.parentNode.removeChild(wave); }, 560);
   }
 
   function spawnRipple(x, y, tone, large) {
@@ -177,23 +148,21 @@ window.VCS_FEEDBACK = (function () {
     ring.style.left = x + "px";
     ring.style.top = y + "px";
     document.body.appendChild(ring);
-    setTimeout(function () {
-      if (ring.parentNode) ring.parentNode.removeChild(ring);
-    }, 540);
+    setTimeout(function () { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 540);
   }
 
   function spawnSparks(x, y, count, paletteName) {
     if (isQuiet()) return;
     var colors = PALETTES[paletteName] || (isArcadePage() ? PALETTES.arcade : PALETTES.hub);
-    var total = count || (isArcadePage() ? 10 : 7);
+    var total = count || 10;
 
     for (var i = 0; i < total; i++) {
       var dot = document.createElement("span");
-      dot.className = "fx-spark" + (i % 3 === 0 ? " fx-spark--star" : "");
+      dot.className = "fx-spark" + (i % 2 === 0 ? " fx-spark--star" : "");
       var angle = (Math.PI * 2 * i) / total + (Math.random() * 0.45 - 0.22);
-      var dist = (isArcadePage() ? 28 : 22) + Math.random() * (total > 12 ? 56 : 24);
+      var dist = 26 + Math.random() * (total > 12 ? 64 : 28);
       var dx = Math.round(Math.cos(angle) * dist);
-      var dy = Math.round(Math.sin(angle) * dist - 8);
+      var dy = Math.round(Math.sin(angle) * dist - 10);
       var size = total > 12 ? 6 + Math.round(Math.random() * 5) : 5 + Math.round(Math.random() * 3);
 
       dot.style.left = x + "px";
@@ -206,9 +175,7 @@ window.VCS_FEEDBACK = (function () {
       document.body.appendChild(dot);
 
       (function (node) {
-        setTimeout(function () {
-          if (node.parentNode) node.parentNode.removeChild(node);
-        }, 580);
+        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 580);
       })(dot);
     }
   }
@@ -219,16 +186,16 @@ window.VCS_FEEDBACK = (function () {
       ? targetOrCoords
       : getCoords(null, targetOrCoords);
     var colors = PALETTES[paletteName] || PALETTES.mythic;
-    var total = count || 24;
+    var total = count || 28;
 
     for (var i = 0; i < total; i++) {
       var piece = document.createElement("span");
       piece.className = "fx-confetti";
-      var angle = -Math.PI / 2 + (Math.random() * Math.PI * 1.4 - Math.PI * 0.7);
-      var dist = 42 + Math.random() * 88;
+      var angle = -Math.PI / 2 + (Math.random() * Math.PI * 1.5 - Math.PI * 0.75);
+      var dist = 48 + Math.random() * 110;
       var dx = Math.round(Math.cos(angle) * dist);
-      var dy = Math.round(Math.sin(angle) * dist - 18);
-      var rot = Math.round(Math.random() * 520 - 260);
+      var dy = Math.round(Math.sin(angle) * dist - 22);
+      var rot = Math.round(Math.random() * 540 - 270);
       piece.style.left = pt.x + "px";
       piece.style.top = pt.y + "px";
       piece.style.backgroundColor = colors[i % colors.length];
@@ -237,11 +204,18 @@ window.VCS_FEEDBACK = (function () {
       piece.style.setProperty("--fx-rot", rot + "deg");
       document.body.appendChild(piece);
       (function (node) {
-        setTimeout(function () {
-          if (node.parentNode) node.parentNode.removeChild(node);
-        }, 900);
+        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 950);
       })(piece);
     }
+  }
+
+  function levelUpShower() {
+    if (isQuiet()) return;
+    var w = window.innerWidth;
+    var h = Math.min(window.innerHeight * 0.32, 220);
+    spawnConfetti({ x: w * 0.22, y: h }, 26, "mythic");
+    spawnConfetti({ x: w * 0.50, y: h * 0.75 }, 30, "curiosity");
+    spawnConfetti({ x: w * 0.78, y: h }, 26, "success");
   }
 
   function popElement(el) {
@@ -249,9 +223,7 @@ window.VCS_FEEDBACK = (function () {
     el.classList.remove("fx-pop");
     void el.offsetWidth;
     el.classList.add("fx-pop");
-    setTimeout(function () {
-      el.classList.remove("fx-pop");
-    }, 260);
+    setTimeout(function () { el.classList.remove("fx-pop"); }, 260);
   }
 
   function floatText(targetOrCoords, text, tone) {
@@ -264,14 +236,11 @@ window.VCS_FEEDBACK = (function () {
     var chosenTone = tone || nextTone();
     badge.className = "fx-float fx-float--" + chosenTone;
     badge.textContent = text;
-    var jitterX = Math.round(Math.random() * 18 - 9);
-    badge.style.left = Math.max(72, Math.min(window.innerWidth - 72, pt.x + jitterX)) + "px";
-    badge.style.top = Math.max(28, pt.y - 12) + "px";
+    var jitterX = Math.round(Math.random() * 20 - 10);
+    badge.style.left = Math.max(76, Math.min(window.innerWidth - 76, pt.x + jitterX)) + "px";
+    badge.style.top = Math.max(28, pt.y - 14) + "px";
     document.body.appendChild(badge);
-
-    setTimeout(function () {
-      if (badge.parentNode) badge.parentNode.removeChild(badge);
-    }, isQuiet() ? 700 : 1050);
+    setTimeout(function () { if (badge.parentNode) badge.parentNode.removeChild(badge); }, isQuiet() ? 700 : 1080);
   }
 
   function showMotivationBanner(title, message, tone) {
@@ -290,16 +259,14 @@ window.VCS_FEEDBACK = (function () {
       '<div class="fx-motive-msg">' + message + "</div>";
 
     clearTimeout(bannerTimer);
-    bannerTimer = setTimeout(function () {
-      existing.classList.remove("is-visible");
-    }, 3800);
+    bannerTimer = setTimeout(function () { existing.classList.remove("is-visible"); }, 4000);
   }
 
   function reward(targetEl, label, tone) {
     var pt = getCoords(null, targetEl);
     vibrate(tone === "crit" ? "crit" : "reward");
     spawnRipple(pt.x, pt.y, tone || "emerald", false);
-    spawnSparks(pt.x, pt.y, isArcadePage() ? 12 : 9, tone === "crit" ? "crit" : "success");
+    spawnSparks(pt.x, pt.y, 12, tone === "crit" ? "crit" : "success");
     if (label) floatText(pt, label, tone || "emerald");
   }
 
@@ -308,7 +275,7 @@ window.VCS_FEEDBACK = (function () {
     vibrate("milestone");
     spawnRipple(pt.x, pt.y, "gold", true);
     spawnSparks(pt.x, pt.y, 18, "mythic");
-    spawnConfetti(pt, 22, "mythic");
+    spawnConfetti(pt, 26, "mythic");
     if (label) floatText(pt, label, "gold");
   }
 
@@ -317,7 +284,7 @@ window.VCS_FEEDBACK = (function () {
     vibrate("curiosity");
     spawnRipple(pt.x, pt.y, "violet", true);
     spawnSparks(pt.x, pt.y, 20, "curiosity");
-    spawnConfetti(pt, 18, "curiosity");
+    spawnConfetti(pt, 22, "curiosity");
     if (label) floatText(pt, label, "violet");
   }
 
@@ -327,141 +294,145 @@ window.VCS_FEEDBACK = (function () {
       targetEl.classList.remove("fx-nudge");
       void targetEl.offsetWidth;
       targetEl.classList.add("fx-nudge");
-      setTimeout(function () {
-        targetEl.classList.remove("fx-nudge");
-      }, 300);
+      setTimeout(function () { targetEl.classList.remove("fx-nudge"); }, 300);
     }
   }
 
-  /* Variable-Ratio Schedule: 30% surprise jackpot chance, pity guarantee on 4th */
   function rollCuriosityBonus() {
     var misses = 0;
-    try {
-      misses = parseInt(localStorage.getItem(VR_MISS_KEY), 10) || 0;
-    } catch (e) {
-      misses = 0;
-    }
-
+    try { misses = parseInt(localStorage.getItem(VR_MISS_KEY), 10) || 0; } catch (e) { misses = 0; }
     var hit = misses >= 3 || Math.random() < 0.30;
-    try {
-      localStorage.setItem(VR_MISS_KEY, hit ? "0" : String(misses + 1));
-    } catch (e) {
-      /* ignore */
-    }
+    try { localStorage.setItem(VR_MISS_KEY, hit ? "0" : String(misses + 1)); } catch (e) { /* ignore */ }
     return hit;
   }
 
-  /* Bank Scholar Coins earned on Skills Hub for immediate claim in Pet Arena */
+  function getBankedHubCoins() {
+    try { return parseInt(localStorage.getItem(HUB_BANK_KEY), 10) || 0; } catch (e) { return 0; }
+  }
+
   function bankHubCoins(amount) {
     if (!amount || amount <= 0) return getBankedHubCoins();
     var current = getBankedHubCoins() + amount;
-    try {
-      localStorage.setItem(HUB_BANK_KEY, String(current));
-    } catch (e) {
-      return current;
-    }
+    try { localStorage.setItem(HUB_BANK_KEY, String(current)); } catch (e) { return current; }
     document.dispatchEvent(new CustomEvent("vcs:hubcoins", { detail: { total: current, added: amount } }));
     return current;
   }
 
-  function getBankedHubCoins() {
-    try {
-      return parseInt(localStorage.getItem(HUB_BANK_KEY), 10) || 0;
-    } catch (e) {
-      return 0;
-    }
-  }
-
   function claimHubCoins() {
     var current = getBankedHubCoins();
-    try {
-      if (current > 0) localStorage.removeItem(HUB_BANK_KEY);
-    } catch (e) {
-      return 0;
-    }
+    try { if (current > 0) localStorage.removeItem(HUB_BANK_KEY); } catch (e) { return 0; }
     return current;
   }
 
-  /* Multi-Area Exploration Tracker for Skills Hub */
-  function trackAreaInteraction(areaKey, anchorEl, domainHint, customLabel) {
-    sessionClickStreak += 1;
-    var isNewArea = false;
-    if (areaKey && !sessionAreas[areaKey]) {
-      sessionAreas[areaKey] = true;
-      sessionAreaCount += 1;
-      isNewArea = true;
-      try {
-        sessionStorage.setItem(HUB_EXPLORE_KEY, JSON.stringify(Object.keys(sessionAreas)));
-      } catch (e) {
-        /* ignore */
+  /* ------------------------------------------------------------------------
+     PERSISTENT VISITOR EXPLORER LEVEL BAR ENGINE
+     ------------------------------------------------------------------------ */
+  function getVisitorProgress() {
+    var cur = EXPLORER_LEVELS[0];
+    var next = EXPLORER_LEVELS[1];
+    for (var i = 0; i < EXPLORER_LEVELS.length; i++) {
+      if (visitorXp >= EXPLORER_LEVELS[i].minXp) {
+        cur = EXPLORER_LEVELS[i];
+        next = EXPLORER_LEVELS[i + 1] || null;
       }
-      bankHubCoins(2);
+    }
+    var pct = 100;
+    var xpToNext = 0;
+    if (next) {
+      var span = next.minXp - cur.minXp;
+      pct = Math.min(100, Math.round(((visitorXp - cur.minXp) / span) * 100));
+      xpToNext = Math.max(0, next.minXp - visitorXp);
+    }
+    return {
+      xp: visitorXp,
+      level: cur.level,
+      title: cur.title,
+      icon: cur.icon,
+      next: next,
+      pct: pct,
+      xpToNext: xpToNext,
+      areasCount: Object.keys(visitedAreas).length
+    };
+  }
+
+  function awardVisitorXp(amount, areaKey, anchorEl, domainTone, customLabel) {
+    var before = getVisitorProgress();
+    var isNewArea = false;
+    clickCombo += 1;
+
+    if (areaKey && !visitedAreas[areaKey]) {
+      visitedAreas[areaKey] = true;
+      isNewArea = true;
+      try { localStorage.setItem(VISITOR_AREAS_KEY, JSON.stringify(Object.keys(visitedAreas))); } catch (e) { /* ignore */ }
     }
 
-    var tone = domainHint === "reading" ? "emerald"
-      : domainHint === "writing" ? "coral"
-      : domainHint === "thinking" ? "cobalt"
+    var gain = amount || 5;
+    visitorXp += gain;
+    try { localStorage.setItem(VISITOR_XP_KEY, String(visitorXp)); } catch (e) { /* ignore */ }
+
+    var after = getVisitorProgress();
+    var leveledUp = after.level > before.level;
+
+    var tone = domainTone === "reading" ? "emerald"
+      : domainTone === "writing" ? "coral"
+      : domainTone === "thinking" ? "cobalt"
       : nextTone();
 
     var pt = getCoords(null, anchorEl);
-    var label = customLabel || (isNewArea ? "+1 Explore · +2 Coins" : CLICK_ENCOURAGEMENTS[sessionClickStreak % CLICK_ENCOURAGEMENTS.length]);
-    floatText(pt, label, tone);
-    spawnSparks(pt.x, pt.y, isNewArea ? 10 : 6, domainHint || "hub");
 
-    if (isNewArea) {
-      for (var i = 0; i < MULTI_AREA_MILESTONES.length; i++) {
-        var m = MULTI_AREA_MILESTONES[i];
-        if (sessionAreaCount === m.count) {
-          bankHubCoins(m.coins);
-          celebrate(anchorEl, "★ " + m.title + " +" + m.coins + " Coins!");
-          showMotivationBanner("★ " + m.title, m.msg, tone);
-          break;
-        }
+    if (leveledUp) {
+      vibrate("levelup");
+      bankHubCoins(25);
+      levelUpShower();
+      spawnRipple(pt.x, pt.y, "gold", true);
+      floatText(pt, "🎉 LEVEL " + after.level + "!", "gold");
+      showMotivationBanner(
+        after.icon + " LEVEL UP! Lv. " + after.level + " · " + after.title,
+        "Awesome exploring! +25 Star Coins banked for Pet Arena" + (after.next ? " — keep going for " + after.next.title + "!" : " — You hit Max Legend!"),
+        "gold"
+      );
+    } else {
+      vibrate(gain >= 12 ? "expand" : "tap");
+      spawnRipple(pt.x, pt.y, tone, gain >= 12);
+      spawnSparks(pt.x, pt.y, gain >= 12 ? 14 : 8, domainTone || "hub");
+      var msg = customLabel || ("+" + gain + " XP" + (isNewArea ? " · " + CHEERS[clickCombo % CHEERS.length] : ""));
+      floatText(pt, msg, tone);
+
+      if (clickCombo > 0 && clickCombo % 5 === 0) {
+        bankHubCoins(5);
+        showMotivationBanner(
+          "🔥 Explorer Streak (" + clickCombo + " actions)!",
+          "You're finding the exact tools you need! +5 Bonus Pet Coins" + (after.next ? " · Only " + after.xpToNext + " XP to Lv. " + after.next.level + "!" : "!"),
+          tone
+        );
       }
-    } else if (sessionClickStreak > 0 && sessionClickStreak % 7 === 0) {
-      var pep = [
-        "Great curiosity! Keep exploring different lenses and formulas.",
-        "Nice momentum! Clicking across domains builds stronger essays.",
-        "Active scholar energy! Every tool you check sharpens your thinking."
-      ];
-      showMotivationBanner("✨ Scholar Momentum (" + sessionClickStreak + " taps)", pep[(sessionClickStreak / 7) % pep.length | 0], tone);
     }
 
-    document.dispatchEvent(new CustomEvent("vcs:explore", {
-      detail: { areas: sessionAreaCount, streak: sessionClickStreak, isNewArea: isNewArea }
+    document.dispatchEvent(new CustomEvent("vcs:visitorxp", {
+      detail: { progress: after, leveledUp: leveledUp, gain: gain, isNewArea: isNewArea }
     }));
 
-    return { areas: sessionAreaCount, streak: sessionClickStreak, isNewArea: isNewArea };
+    return { progress: after, leveledUp: leveledUp, isNewArea: isNewArea };
   }
 
-  function getExploreStats() {
-    return { areas: sessionAreaCount, streak: sessionClickStreak };
-  }
-
-  /* Global Continuous Material Reinforcement on EVERY button, link, select & summary */
+  /* Global Continuous Tactile & Material Reinforcement */
   function attachGlobalListeners() {
     syncCalmBodyClass();
 
     document.addEventListener("pointerdown", function (event) {
-      var target = event.target && event.target.closest
-        ? event.target.closest("a, button, summary")
-        : null;
+      var target = event.target && event.target.closest ? event.target.closest("a, button, summary") : null;
       if (!target || target.disabled || isQuiet()) return;
       target.classList.add("fx-pressed");
     });
 
     function clearPressed() {
-      document.querySelectorAll(".fx-pressed").forEach(function (el) {
-        el.classList.remove("fx-pressed");
-      });
+      document.querySelectorAll(".fx-pressed").forEach(function (el) { el.classList.remove("fx-pressed"); });
     }
     document.addEventListener("pointerup", clearPressed);
     document.addEventListener("pointercancel", clearPressed);
 
     document.addEventListener("click", function (event) {
-      var target = event.target && event.target.closest
-        ? event.target.closest("a, button, summary")
-        : null;
+      var target = event.target && event.target.closest ? event.target.closest("a, button, summary") : null;
       if (!target || target.disabled) return;
 
       var pt = getCoords(event, target);
@@ -473,29 +444,16 @@ window.VCS_FEEDBACK = (function () {
       popElement(target);
       spawnMaterialWave(target, event, waveColor);
       spawnRipple(pt.x, pt.y, tone, false);
-      spawnSparks(pt.x, pt.y, isArcadePage() ? 8 : 6, isArcadePage() ? "arcade" : "hub");
-
-      /* Automatic "+1" tactile pop on interactive buttons that don't opt out */
-      if (!isArcadePage() && !target.hasAttribute("data-no-auto-plus")) {
-        var customPlus = target.getAttribute("data-plus-label");
-        if (customPlus) {
-          floatText(pt, customPlus, tone);
-        } else if (target.matches(".filter-btn, .ref-tab, .ref-jump-btn, .text-action, .btn-minimal, .reference-summary")) {
-          floatText(pt, "+1", tone);
-        }
-      }
+      spawnSparks(pt.x, pt.y, isArcadePage() ? 9 : 6, isArcadePage() ? "arcade" : "hub");
     });
 
     document.addEventListener("change", function (event) {
-      var sel = event.target && event.target.closest
-        ? event.target.closest("select")
-        : null;
+      var sel = event.target && event.target.closest ? event.target.closest("select") : null;
       if (!sel) return;
       var pt = getCoords(null, sel);
-      var tone = nextTone();
       vibrate("select");
       popElement(sel);
-      spawnRipple(pt.x, pt.y, tone, false);
+      spawnRipple(pt.x, pt.y, nextTone(), false);
       spawnSparks(pt.x, pt.y, 6, isArcadePage() ? "arcade" : "hub");
     });
   }
@@ -512,6 +470,7 @@ window.VCS_FEEDBACK = (function () {
     spawnRipple: spawnRipple,
     spawnSparks: spawnSparks,
     spawnConfetti: spawnConfetti,
+    levelUpShower: levelUpShower,
     popElement: popElement,
     floatText: floatText,
     showMotivationBanner: showMotivationBanner,
@@ -523,8 +482,8 @@ window.VCS_FEEDBACK = (function () {
     bankHubCoins: bankHubCoins,
     getBankedHubCoins: getBankedHubCoins,
     claimHubCoins: claimHubCoins,
-    trackAreaInteraction: trackAreaInteraction,
-    getExploreStats: getExploreStats,
+    getVisitorProgress: getVisitorProgress,
+    awardVisitorXp: awardVisitorXp,
     setCalmMode: setCalmMode,
     isCalmMode: isCalmMode
   };

@@ -4,519 +4,153 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>VCS Grades 6–12 Skills Hub — Reading, Writing &amp; Thinking</title>
-  <meta name="description" content="Vermont Commons School Grades 6–12 Social Studies & ELA Skills Hub: Main Idea, Thesis, Critical Lenses, CER, RACE, Comparative C-E-A-B-E-A-S, Chicago Style, 5-Paragraph Essays, Logical Fallacies, Discussion & Debate Questions, Executive Functioning, and Thinking Routines.">
+  <title>VCS Skills Help — Grades 6, 8, 9 &amp; 11/12 Reading, Writing &amp; Thinking</title>
+  <meta name="description" content="Simple, clear Social Studies & ELA skill help for Vermont Commons School Grades 6, 8, 9, and 11/12 Elective: Main Idea, Thesis, Critical Lenses, RACE, CER, Comparative Writing, Chicago Style, 5-Paragraph Essays, Fallacies, Debate Questions, Executive Functioning & Thinking Routines.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e43'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fde047' font-family='Georgia,serif' font-size='13' font-weight='700'%3EVCS%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23185746'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fde047' font-family='Georgia,serif' font-size='13' font-weight='700'%3EVCS%3C/text%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
-  <a class="skip-link" href="#skills-directory">Skip to skills</a>
+  <a class="skip-link" href="#grade-sections">Skip to skill help</a>
 
   <!-- =======================================================================
-       TOP NAVIGATION HEADER
+       CLEAN TOP BAR + STICKY GROWING VISITOR LEVEL BAR
        ======================================================================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" id="brand-link">VCS Social Studies &amp; ELA Skills</a>
+      <a class="brand" href="#top" id="brand-link">VCS Skills Help</a>
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="#reference">Cheat Sheets</a>
-        <a href="#skills-directory">Skills Toolkit</a>
+        <a href="#finder">Find a Skill</a>
         <a href="pets.html" class="nav-pet-pill" id="header-pet-link">
-          <span>✦ Pet Arena</span>
+          <span>✦ Mythic Pet Arena</span>
           <span class="nav-coin-badge" id="hub-coin-badge" hidden>+0 Coins</span>
         </a>
-        <a href="#contact">Contact</a>
       </nav>
+    </div>
+
+    <!-- Per-Visitor Growing Explorer Level Bar -->
+    <div class="visitor-bar" id="visitor-bar" aria-label="Your Explorer Level progress">
+      <div class="container visitor-bar-inner">
+        <div class="visitor-level-badge" id="visitor-level-badge">
+          <span id="visitor-icon">✨</span>
+          <strong id="visitor-level-text">Lv. 1 · Curious Spark</strong>
+        </div>
+
+        <div class="visitor-meter-wrap">
+          <div class="visitor-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="visitor-progressbar">
+            <div class="visitor-meter-fill" id="visitor-meter-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="visitor-bar-meta">
+          <span id="visitor-xp-next">25 XP to Lv. 2</span>
+          <span class="visitor-coins-chip" id="visitor-coins-chip">★ 0 Pet Coins</span>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <!-- =====================================================================
-         HERO INTRO & LIVE EXPLORER MOMENTUM STRIP
+         SIMPLE, FOCUSED SKILL FINDER (GRADES 6, 8, 9 & 11/12 ELECTIVE)
          ===================================================================== -->
-    <section class="intro">
-      <div class="container intro-grid">
-        <div>
-          <span class="intro-label">Vermont Commons School &middot; Grades 6&ndash;12 Social Studies &amp; ELA</span>
-          <h1>Reading, Writing &amp; Thinking Toolkit</h1>
-          <p class="intro-subtitle">
-            Master main ideas, thesis statements, critical lenses, CER &amp; RACE, comparative writing, VCS Chicago footnotes, 5-paragraph essays, logical fallacies, seminar questions, executive functioning, and visible thinking routines. Every skill you explore banks <strong>Star Coins</strong> for your companion in the <a href="pets.html" class="inline-link">Mythic Pet Arena</a>!
-          </p>
+    <section class="finder-section" id="finder">
+      <div class="container">
+        <span class="intro-label">Vermont Commons School &middot; Reading, Writing &amp; Thinking</span>
+        <h1>Find the Skill Help You Need</h1>
+        <p class="intro-subtitle">
+          Pick your grade below, choose Reading, Writing, or Thinking, or search any skill. Every skill you explore grows your <strong>Explorer Level</strong> and banks <strong>Star Coins</strong> for <a href="pets.html" class="inline-link">Pet Arena</a>!
+        </p>
+
+        <!-- Step 1: Pick Your Grade -->
+        <div class="grade-picker" role="group" aria-label="Choose your grade">
+          <button type="button" class="grade-card is-active" data-grade-filter="all" id="grade-btn-all">
+            <span class="grade-card-kicker">All Classes</span>
+            <strong>All 4 Grades</strong>
+            <span class="grade-card-sub">Grades 6, 8, 9 &amp; 11/12</span>
+          </button>
+          <button type="button" class="grade-card" data-grade-filter="6" id="grade-btn-6">
+            <span class="grade-card-kicker">Foundations</span>
+            <strong>Grade 6</strong>
+            <span class="grade-card-sub">Main Idea, RACE, CER, Chicago I</span>
+          </button>
+          <button type="button" class="grade-card" data-grade-filter="8" id="grade-btn-8">
+            <span class="grade-card-kicker">Middle School</span>
+            <strong>Grade 8</strong>
+            <span class="grade-card-sub">Thesis, 5-Para, C-E-A-B-E-A-S, Fallacies</span>
+          </button>
+          <button type="button" class="grade-card" data-grade-filter="9" id="grade-btn-9">
+            <span class="grade-card-kicker">High School</span>
+            <strong>Grade 9</strong>
+            <span class="grade-card-sub">Critical Lenses, Analysis, Debate</span>
+          </button>
+          <button type="button" class="grade-card" data-grade-filter="11-12" id="grade-btn-11-12">
+            <span class="grade-card-kicker">Combined Elective</span>
+            <strong>Grades 11/12</strong>
+            <span class="grade-card-sub">Synthesis, Chicago III, 4 C's</span>
+          </button>
         </div>
 
-        <aside class="momentum-card" aria-label="Explorer progress">
-          <div class="momentum-top">
-            <span class="momentum-title">Scholar Momentum</span>
-            <span class="momentum-coins" id="momentum-coins-pill">0 Banked Coins</span>
-          </div>
-          <div class="momentum-stats">
-            <div class="momentum-stat">
-              <strong id="momentum-areas">0</strong>
-              <span>Areas Explored</span>
-            </div>
-            <div class="momentum-stat">
-              <strong id="momentum-mastered">0</strong>
-              <span>Mastered</span>
-            </div>
-            <div class="momentum-stat">
-              <strong id="momentum-stamps">0</strong>
-              <span>Stamps</span>
-            </div>
-          </div>
-          <div class="momentum-next" id="momentum-next-msg">Explore 3 different areas to unlock your first +8 Coin spark!</div>
-          <div class="momentum-meter"><div class="momentum-meter-fill" id="momentum-meter-fill" style="width: 0%"></div></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         QUICK CHEAT SHEETS: 4 INTERACTIVE REFERENCE TABS
-         ===================================================================== -->
-    <section class="reference-section" id="reference" aria-label="Quick reference cheat sheets">
-      <div class="container">
-        <details class="reference-box" open>
-          <summary class="reference-summary" id="reference-toggle" data-plus-label="+1 Cheat Sheets">
-            <span class="reference-summary-title">
-              <strong>Quick Reference Cheat Sheets</strong>
-              <span>Critical Lenses &middot; Writing &amp; VCS Chicago Style &middot; Logical Fallacies &middot; Discussion, Exec-Functioning &amp; Routines</span>
-            </span>
-            <span class="reference-toggle-hint">Show / Hide</span>
-          </summary>
-
-          <div class="ref-tabs" role="tablist" aria-label="Cheat sheet categories">
-            <button type="button" class="ref-tab is-active" role="tab" aria-selected="true" data-ref-tab="reading-ref" id="tab-reading-ref" data-plus-label="+1 Reading Guide">Reading &amp; Critical Lenses</button>
-            <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="writing-ref" id="tab-writing-ref" data-plus-label="+1 Writing Guide">Writing Formulas &amp; Chicago Style</button>
-            <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="fallacies-ref" id="tab-fallacies-ref" data-plus-label="+1 Fallacies Guide">Logical Fallacies</button>
-            <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="thinking-ref" id="tab-thinking-ref" data-plus-label="+1 Thinking Guide">Discussion, Org &amp; Routines</button>
-          </div>
-
-          <!-- Tab 1: Reading Lenses & Main Idea/Thesis -->
-          <div class="ref-panel" data-ref-panel="reading-ref">
-            <div class="reference-grid">
-              <div class="reference-col">
-                <table class="reference-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Critical Lens</th>
-                      <th scope="col">Core Question to Ask the Text</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Historical / Contextual</button></td>
-                      <td>How did the era's events, crises, laws, and beliefs shape why this text was created?</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Economic / Class (Marxist)</button></td>
-                      <td>Who controls wealth, land, and labor? Whose economic interests does the system protect?</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Gender / Feminist</button></td>
-                      <td>What gender roles are rewarded or punished? Who holds voice, property, and agency?</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Race, Identity &amp; Power</button></td>
-                      <td>Whose perspective is treated as "default," how do laws/norms create hierarchy, and how do people resist?</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Psychological</button></td>
-                      <td>What hidden fears, trauma, guilt, or defense mechanisms drive choices beneath the surface?</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Postcolonial / Global</button></td>
-                      <td>Who holds power to map, name, and narrate a people—and how do colonized voices write back?</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="reference-col">
-                <table class="reference-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Reading Anchor</th>
-                      <th scope="col">Fast Diagnostic Test</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="main-idea-thesis">Main Idea</button></td>
-                      <td><strong>Topic + Specific Point</strong> in 1 full sentence proven by 2&ndash;3 supporting details.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="main-idea-thesis">Author's Thesis</button></td>
-                      <td><strong>Debatable Claim + Because</strong> — usually at the end of the intro or conclusion.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="close-source">SOAPSTone</button></td>
-                      <td><strong>S</strong>peaker &middot; <strong>O</strong>ccasion &middot; <strong>A</strong>udience &middot; <strong>P</strong>urpose &middot; <strong>S</strong>ubject &middot; <strong>Tone</strong>.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="close-source">OPTIC (Visuals)</button></td>
-                      <td><strong>O</strong>verview &middot; <strong>P</strong>arts &middot; <strong>T</strong>itle &middot; <strong>I</strong>nterrelationships &middot; <strong>C</strong>onclusion.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="close-source">Lateral Reading</button></td>
-                      <td>Leave the page! Open a new tab to check who funds it and what independent sources say.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tab 2: Writing Formulas & VCS Chicago Style -->
-          <div class="ref-panel" data-ref-panel="writing-ref" hidden>
-            <div class="reference-grid">
-              <div class="reference-col">
-                <table class="reference-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Writing Formula</th>
-                      <th scope="col">Exact Blueprint</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="cer-race">RACE</button></td>
-                      <td><strong>R</strong>estate prompt &rarr; <strong>A</strong>nswer fully &rarr; <strong>C</strong>ite specific proof &rarr; <strong>E</strong>xplain how it proves your answer.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="cer-race">CER</button></td>
-                      <td><strong>C</strong>laim (arguable point) &rarr; <strong>E</strong>vidence (quote/fact/data) &rarr; <strong>R</strong>easoning (logical bridge).</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="comparative-essays">C-E-A-B-E-A-S</button></td>
-                      <td><strong>C</strong>omparative Claim &rarr; <strong>E</strong>vid A &rarr; <strong>A</strong>nalysis A &rarr; <strong>B</strong>ridge pivot &rarr; <strong>E</strong>vid B &rarr; <strong>A</strong>nalysis B &rarr; <strong>S</strong>ynthesis.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="comparative-essays">5-Paragraph Essays</button></td>
-                      <td><strong>Informative</strong> (3 factors) &middot; <strong>Persuasive</strong> (stakes + call to action) &middot; <strong>Comparative</strong> (point-by-point) &middot; <strong>Argumentative</strong> (2 pillars + counterclaim/rebuttal).</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="evidence-summary">Summary vs. Analysis</button></td>
-                      <td>Summary = <em>what happened</em> (15&ndash;25% objective). Analysis = <em>how/why it proves your thesis</em> (70%+ of body!).</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="reference-col">
-                <table class="reference-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">VCS Chicago Style</th>
-                      <th scope="col">Exact Format &amp; School Rules</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="chicago-format">Google Docs Footnote</button></td>
-                      <td>Place cursor <strong>after</strong> the period, press <code>Ctrl+Alt+F</code> (or <code>Cmd+Option+F</code>). Never hand-number!</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="chicago-format">Book Footnote</button></td>
-                      <td>First Last, <em>Book Title</em> (City: Publisher, Year), page.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="chicago-format">Online Article / Web</button></td>
-                      <td>First Last, &ldquo;Article Title,&rdquo; <em>Publication or Website</em>, Date, URL.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="chicago-format">Repeat / Short Note</button></td>
-                      <td>Last, <em>Shortened Title</em>, page. (e.g., Foner, <em>Give Me Liberty!</em>, 124.)</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="chicago-format">Footnotes vs. Bib</button></td>
-                      <td>Footnotes tie to exact lines. If every source appears in footnotes on a short assignment, no Bibliography is required unless assigned.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tab 3: Logical Fallacies Field Guide -->
-          <div class="ref-panel" data-ref-panel="fallacies-ref" hidden>
-            <div class="reference-grid">
-              <div class="reference-col">
-                <table class="reference-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Fallacy</th>
-                      <th scope="col">What It Does (Red Flag)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Ad Hominem</button></td>
-                      <td>Attacks the speaker's character, age, or motives instead of their evidence.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Straw Man</button></td>
-                      <td>Twists an opponent's reasonable point into an extreme caricature to knock it down easily.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">False Dilemma</button></td>
-                      <td>Forces an artificial "either A or B" when realistic middle options exist.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Slippery Slope</button></td>
-                      <td>Claims one step will inevitably cause catastrophe without proving the middle links.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Bandwagon</button></td>
-                      <td>Assumes an idea is right simply because it is popular or trending.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="reference-col">
-                <table class="reference-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Fallacy</th>
-                      <th scope="col">What It Does (Red Flag)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Hasty Generalization</button></td>
-                      <td>Makes a sweeping "all/always" claim from a tiny or unrepresentative sample.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Post Hoc</button></td>
-                      <td>Assumes Event A caused Event B purely because A happened first (correlation &ne; causation).</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Red Herring</button></td>
-                      <td>Drops an unrelated dramatic topic to distract away from the actual argument.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Circular Reasoning</button></td>
-                      <td>Uses the conclusion as its own proof ("It's true because it says it's true").</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Tu Quoque / False Auth.</button></td>
-                      <td>Dodges criticism with "you do it too!" or cites an unqualified celebrity as proof.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tab 4: Discussion, Executive Functioning & Thinking Routines -->
-          <div class="ref-panel" data-ref-panel="thinking-ref" hidden>
-            <div class="reference-grid">
-              <div class="reference-col">
-                <table class="reference-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Discussion &amp; Exec Skills</th>
-                      <th scope="col">High-Impact Move</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="discussion-debate">Costa's Levels</button></td>
-                      <td>Move past Level 1 recall to <strong>Level 2 (Compare/Infer)</strong> and <strong>Level 3 (Evaluate/Apply)</strong>.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="discussion-debate">Socratic / Harkness</button></td>
-                      <td>Anchor in lines ("Where in the text..."), bridge peers, and invite quiet voices in.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="discussion-debate">Debate Cross-Ex</button></td>
-                      <td>Ask 1-sentence clarifying, assumption-testing, and trade-off weighing questions.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="exec-functioning">Task Chunking &amp; 5-Min</button></td>
-                      <td>Break big projects into 10&ndash;15 min physical micro-steps and launch for just 5 minutes.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="exec-functioning">Cornell &amp; Backward Plan</button></td>
-                      <td>Quiz yourself aloud from left-margin cues; schedule projects backward from a buffer day.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="reference-col">
-                <table class="reference-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Thinking Routine</th>
-                      <th scope="col">When to Use It</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="thinking-routines">See &ndash; Think &ndash; Wonder</button></td>
-                      <td>Primary sources, artifacts, art, maps &amp; opening hooks (observe before judging).</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="thinking-routines">Claim &ndash; Support &ndash; Question</button></td>
-                      <td>Testing historical claims, news headlines, and thesis drafts.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="thinking-routines">Circle of Viewpoints</button></td>
-                      <td>Exploring multiple stakeholders in conflicts, novels, or policy debates.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="thinking-routines">Connect &ndash; Extend &ndash; Challenge</button></td>
-                      <td>Post-reading synthesis connecting new ideas to prior units.</td>
-                    </tr>
-                    <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-cat="thinking-routines">Tug-of-War &amp; 4 C's</button></td>
-                      <td>Weighing complex ethical/historical dilemmas and seminar texts.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         STICKY INTERACTIVE FILTER BAR
-         ===================================================================== -->
-    <div class="controls-bar" role="region" aria-label="Filter skills">
-      <div class="container controls-stack">
-        <div class="controls-row">
-          <div class="control-group" role="group" aria-label="Filter by domain">
-            <span class="control-label">Domain</span>
-            <button type="button" class="filter-btn is-active" data-skill-filter="all" id="skill-filter-all" data-plus-label="+1 All">All</button>
-            <button type="button" class="filter-btn filter-btn--reading" data-skill-filter="reading" id="skill-filter-reading" data-plus-label="+1 Reading">Reading</button>
-            <button type="button" class="filter-btn filter-btn--writing" data-skill-filter="writing" id="skill-filter-writing" data-plus-label="+1 Writing">Writing</button>
-            <button type="button" class="filter-btn filter-btn--thinking" data-skill-filter="thinking" id="skill-filter-thinking" data-plus-label="+1 Thinking">Thinking</button>
-          </div>
-
-          <div class="control-group" role="group" aria-label="Filter by grade">
-            <span class="control-label">Grade</span>
-            <button type="button" class="filter-btn is-active" data-grade-filter="all" id="grade-filter-all">All</button>
-            <button type="button" class="filter-btn" data-grade-filter="6" id="grade-filter-6">6</button>
-            <button type="button" class="filter-btn" data-grade-filter="7" id="grade-filter-7">7</button>
-            <button type="button" class="filter-btn" data-grade-filter="8" id="grade-filter-8">8</button>
-            <button type="button" class="filter-btn" data-grade-filter="9" id="grade-filter-9">9</button>
-            <button type="button" class="filter-btn" data-grade-filter="10" id="grade-filter-10">10</button>
-            <button type="button" class="filter-btn" data-grade-filter="11" id="grade-filter-11">11</button>
-            <button type="button" class="filter-btn" data-grade-filter="12" id="grade-filter-12">12</button>
+        <!-- Step 2: Domain + Instant Search -->
+        <div class="finder-toolbar">
+          <div class="domain-group" role="group" aria-label="Choose skill domain">
+            <button type="button" class="domain-btn is-active" data-skill-filter="all" id="domain-btn-all">All Skills</button>
+            <button type="button" class="domain-btn domain-btn--reading" data-skill-filter="reading" id="domain-btn-reading">📖 Reading</button>
+            <button type="button" class="domain-btn domain-btn--writing" data-skill-filter="writing" id="domain-btn-writing">✍️ Writing</button>
+            <button type="button" class="domain-btn domain-btn--thinking" data-skill-filter="thinking" id="domain-btn-thinking">🧠 Thinking</button>
           </div>
 
           <div class="search-wrap">
-            <label class="sr-only" for="skill-search">Search skills</label>
-            <input type="search" id="skill-search" class="skill-search-input" placeholder="Search Chicago, RACE, lenses, fallacies...">
+            <label class="sr-only" for="skill-search">Search for any skill</label>
+            <input type="search" id="skill-search" class="skill-search-input" placeholder="Search Chicago, RACE, thesis, lenses, fallacies...">
           </div>
         </div>
 
-        <div class="controls-row controls-row--cats">
-          <div class="control-group" role="group" aria-label="Filter by skill focus" id="category-filter-group">
-            <span class="control-label">Focus</span>
-            <button type="button" class="filter-btn is-active" data-cat-filter="all" id="cat-filter-all">All Topics</button>
-            <button type="button" class="filter-btn" data-cat-filter="main-idea-thesis">Main Idea &amp; Thesis</button>
-            <button type="button" class="filter-btn" data-cat-filter="critical-lenses">Critical Lenses</button>
-            <button type="button" class="filter-btn" data-cat-filter="close-source">Close &amp; Source</button>
-            <button type="button" class="filter-btn" data-cat-filter="cer-race">CER &amp; RACE</button>
-            <button type="button" class="filter-btn" data-cat-filter="evidence-summary">Evidence &amp; Summary</button>
-            <button type="button" class="filter-btn" data-cat-filter="comparative-essays">Comparative &amp; 5-Para</button>
-            <button type="button" class="filter-btn" data-cat-filter="chicago-format">Chicago Format</button>
-            <button type="button" class="filter-btn" data-cat-filter="logical-fallacies">Logical Fallacies</button>
-            <button type="button" class="filter-btn" data-cat-filter="discussion-debate">Discussion &amp; Debate</button>
-            <button type="button" class="filter-btn" data-cat-filter="exec-functioning">Exec Functioning</button>
-            <button type="button" class="filter-btn" data-cat-filter="thinking-routines">Thinking Routines</button>
+        <div class="results-bar">
+          <span id="filter-status" aria-live="polite">Showing 48 skills across Grades 6, 8, 9 &amp; 11/12</span>
+          <div class="results-actions">
+            <button type="button" class="text-action" id="toggle-all-skills">Expand all</button>
+            <button type="button" class="text-action" id="reset-filters" hidden>Show all</button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- =====================================================================
-         STATUS & MASTERY PROGRESS BAR
+         GRADE-BY-GRADE SKILL SECTIONS (RENDERED FROM skills-data.js)
          ===================================================================== -->
-    <div class="container status-bar">
-      <span id="filter-status" aria-live="polite">Showing 55 skills &middot; Grades 6&ndash;12</span>
-      <div class="status-actions">
-        <span class="fr-progress" id="fr-progress" title="Mark 3 skills Understood to earn a Mastery Stamp + 25 Pet Arena Coins">
-          <span id="fr-label">Next Stamp: 0/3</span>
-          <span class="fr-dots" aria-hidden="true">
-            <span class="fr-dot" id="fr-dot-1"></span>
-            <span class="fr-dot" id="fr-dot-2"></span>
-            <span class="fr-dot" id="fr-dot-3"></span>
-          </span>
-        </span>
-        <span class="study-counter" id="study-counter" aria-live="polite" hidden>0 mastered</span>
-        <button type="button" class="text-action" id="calm-mode-btn" aria-pressed="false" data-no-auto-plus>Calm mode: Off</button>
-        <button type="button" class="text-action" id="toggle-all-skills" data-plus-label="+1 Toggle">Expand all</button>
-        <button type="button" class="text-action" id="reset-filters" hidden data-plus-label="Reset!">Reset filters</button>
-      </div>
-    </div>
-
-    <!-- =====================================================================
-         3-DOMAIN SKILLS DIRECTORY (DYNAMICALLY RENDERED FROM skills-data.js)
-         ===================================================================== -->
-    <div class="container skills-directory" id="skills-directory">
+    <div class="container grade-sections" id="grade-sections">
       <p class="empty-state" id="empty-state" hidden>
-        No skills match that exact combination. Click <strong>Reset filters</strong> to see the full toolkit.
+        No skills matched that search. Click <strong>Show all</strong> to see every skill.
       </p>
-
-      <div class="skill-grid" id="skill-grid">
-        <section class="skill-column skill-column--reading" data-skill="reading" aria-labelledby="heading-reading">
-          <h2 class="skill-heading skill-heading--reading" id="heading-reading">
-            <span>Reading Skills</span>
-            <span class="skill-count-pill" id="count-reading">16</span>
-          </h2>
-          <p class="skill-column-sub">Main idea, author's thesis, 6 critical lenses, primary source SOAPSTone, OPTIC visuals, rhetoric &amp; synthesis.</p>
-          <div class="skill-list" id="list-reading"></div>
-        </section>
-
-        <section class="skill-column skill-column--writing" data-skill="writing" aria-labelledby="heading-writing">
-          <h2 class="skill-heading skill-heading--writing" id="heading-writing">
-            <span>Writing Skills</span>
-            <span class="skill-count-pill" id="count-writing">18</span>
-          </h2>
-          <p class="skill-column-sub">RACE, CER, comparative C-E-A-B-E-A-S, evidence &amp; analysis, summary, VCS Chicago Style &amp; 5-paragraph essays.</p>
-          <div class="skill-list" id="list-writing"></div>
-        </section>
-
-        <section class="skill-column skill-column--thinking" data-skill="thinking" aria-labelledby="heading-thinking">
-          <h2 class="skill-heading skill-heading--thinking" id="heading-thinking">
-            <span>Thinking Skills</span>
-            <span class="skill-count-pill" id="count-thinking">21</span>
-          </h2>
-          <p class="skill-column-sub">Logical fallacies, Socratic/Harkness/Debate questions, executive functioning organization &amp; Project Zero routines.</p>
-          <div class="skill-list" id="list-thinking"></div>
-        </section>
-      </div>
+      <div id="grade-sections-host"></div>
     </div>
   </main>
 
   <!-- =======================================================================
-       FOOTER
+       MINIMAL FOOTER
        ======================================================================= -->
   <footer class="site-footer" id="contact">
     <div class="container footer-grid">
-      <p class="footer-sources">
-        <strong>Vermont Commons School &middot; Grades 6&ndash;12 Social Studies &amp; ELA:</strong> Built around VCS Chicago Style footnote standards, C-E-A-B-E-A-S comparative writing, CER &amp; RACE frameworks, Harvard Project Zero Visible Thinking Routines, and executive functioning best practices.
+      <p class="footer-note">
+        <strong>Vermont Commons School</strong> &middot; Grades 6, 8, 9 &amp; 11/12 Social Studies &amp; ELA Skills Toolkit.
       </p>
-
-      <div class="footer-contact">
-        <a class="btn-minimal btn-minimal--accent" href="pets.html" id="footer-pet-btn">Launch Mythic Pet Arena &rarr;</a>
-        <button type="button" class="btn-minimal" id="copy-email-btn" data-email="wshield@vermontcommons.org" data-plus-label="+1 Copied!">Copy VCS Contact</button>
+      <div class="footer-actions">
+        <a class="btn-minimal btn-minimal--accent" href="pets.html" id="footer-pet-btn">Open Mythic Pet Arena &rarr;</a>
+        <button type="button" class="btn-minimal" id="calm-mode-btn" aria-pressed="false">Motion: Full</button>
+        <button type="button" class="btn-minimal" id="copy-email-btn" data-email="wshield@vermontcommons.org">Copy Teacher Email</button>
         <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
       </div>
     </div>
   </footer>
 
-  <script src="feedback.js?v=4"></script>
-  <script src="skills-data.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <script src="feedback.js?v=5"></script>
+  <script src="skills-data.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

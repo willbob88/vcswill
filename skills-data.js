@@ -1,1058 +1,842 @@
 /* ==========================================================================
-   VCS GRADES 6–12 SOCIAL STUDIES & ELA SKILLS DIRECTORY DATA
-   Covers Reading (Main Idea, Thesis, Critical Lenses, Close/Source Reading),
-   Writing (CER, RACE, Comparative C-E-A-B-E-A-S, Evidence & Analysis, Summary,
-   Chicago Format, 5-Paragraph Essays), and Thinking (Logical Fallacies,
-   Discussion & Debate Questions, Executive Functioning, Thinking Routines).
+   VCS SOCIAL STUDIES & ELA SKILLS DIRECTORY — GRADES 6, 8, 9 & 11/12 ELECTIVE
+   Cleanly structured by the 4 exact grade areas taught at VCS.
+   Every grade area includes 4 Reading, 4 Writing, and 4 Thinking skills (48 total).
    ========================================================================== */
 window.VCS_SKILLS_DATA = (function () {
   "use strict";
 
-  var CATEGORIES = {
-    "main-idea-thesis":   { label: "Main Idea & Thesis", domain: "reading" },
-    "critical-lenses":    { label: "Critical Lenses",    domain: "reading" },
-    "close-source":       { label: "Close & Source Reading", domain: "reading" },
-    "cer-race":           { label: "CER & RACE",         domain: "writing" },
-    "evidence-summary":   { label: "Evidence, Analysis & Summary", domain: "writing" },
-    "comparative-essays": { label: "Comparative & 5-Para Essays",  domain: "writing" },
-    "chicago-format":     { label: "Chicago Format",     domain: "writing" },
-    "logical-fallacies":  { label: "Logical Fallacies",  domain: "thinking" },
-    "discussion-debate":  { label: "Discussion & Debate", domain: "thinking" },
-    "exec-functioning":   { label: "Executive Functioning", domain: "thinking" },
-    "thinking-routines":  { label: "Thinking Routines",  domain: "thinking" }
-  };
+  var GRADE_AREAS = [
+    {
+      id: "6",
+      label: "Grade 6",
+      shortLabel: "Grade 6",
+      focus: "Core foundations: Main Idea, RACE & CER paragraphs, Chicago footnote basics, organization, and See–Think–Wonder."
+    },
+    {
+      id: "8",
+      label: "Grade 8",
+      shortLabel: "Grade 8",
+      focus: "Middle school inquiry: Author's Thesis, Historical Lens, 5-paragraph essays, comparative C-E-A-B-E-A-S, Chicago notes, Socratic seminars & core fallacies."
+    },
+    {
+      id: "9",
+      label: "Grade 9",
+      shortLabel: "Grade 9",
+      focus: "High school analysis: Critical Lenses (Economic, Gender, Race), deep commentary, comparative & argumentative essays, debate cross-examination & backward planning."
+    },
+    {
+      id: "11-12",
+      label: "Grades 11/12 (Combined Elective)",
+      shortLabel: "Grades 11/12",
+      focus: "Upper seminar mastery: Psychological & Postcolonial lenses, multi-source synthesis, Chicago research polish, advanced fallacies, Devil's Advocate & the 4 C's."
+    }
+  ];
 
   var SKILLS = [
     /* ====================================================================
-       DOMAIN 1: READING SKILLS (16 Skills across Grades 6–12)
+       GRADE 6 (4 Reading · 4 Writing · 4 Thinking)
        ==================================================================== */
     {
-      id: "r-main-idea",
+      id: "g6-r-main-idea",
+      gradeGroup: "6",
       domain: "reading",
-      category: "main-idea-thesis",
-      grades: [6, 7],
-      band: "6-8",
-      level: "Foundations · Gr 6–7",
+      tag: "Main Idea",
       title: "Finding the Main Idea (Topic + Point Test)",
-      summary: "Separate a broad topic from the specific point the author is making about it.",
+      summary: "Turn a broad topic into the exact point the author wants you to learn.",
       steps: [
-        "Ask: 'Who or what is this whole section mostly about?' That 1–3 word answer is the Topic.",
-        "Ask: 'What is the single most important thing the author wants me to know about that topic?' Turn it into one complete sentence—that is the Main Idea.",
-        "Check the first sentence, last sentence, headings, and repeated ideas; then confirm that at least 2–3 supporting details directly prove your sentence."
+        "Ask: 'Who or what is this section mostly about?' That 1–3 word answer is the Topic.",
+        "Ask: 'What is the #1 point the author proves about that topic?' Write it as one full sentence—that is the Main Idea.",
+        "Double-check the title, headings, first/last sentences, and make sure 2–3 details directly prove your sentence."
       ],
-      template: "Topic: [who/what] → Main Idea: The author shows that [topic] [specific point/action/effect].",
-      example: "Topic: Ancient Nile flooding. Main Idea: Predictable annual flooding of the Nile allowed Egyptian farmers to produce reliable surpluses that supported stable cities.",
-      tip: "If your sentence only names a subject ('The Nile River'), it's a topic, not a main idea yet!"
+      template: "Topic: [who/what] → Main Idea: The author shows that [topic] [specific point/effect].",
+      example: "Topic: Nile flooding. Main Idea: Predictable Nile flooding let ancient Egyptian farmers grow surpluses that supported stable cities.",
+      tip: "If it's only 2–3 words ('The Nile River'), it's still a topic—add what the author SAYS about it!"
     },
     {
-      id: "r-topic-detail-theme",
+      id: "g6-r-theme-details",
+      gradeGroup: "6",
       domain: "reading",
-      category: "main-idea-thesis",
-      grades: [6, 7, 8],
-      band: "6-8",
-      level: "Core ELA/SS · Gr 6–8",
+      tag: "Main Idea & Theme",
       title: "Main Idea vs. Supporting Details vs. Theme",
-      summary: "Keep central claims, concrete evidence, and universal literary themes distinct.",
+      summary: "Keep central claims, text facts, and universal life lessons clearly separated.",
       steps: [
-        "Main Idea (Informational): A specific, text-bound summary of what the passage proves about its topic.",
-        "Supporting Details: Facts, dates, statistics, anecdotes, or quotes that explain or prove the main idea.",
-        "Theme (Literature): A universal insight about human nature or society—never a one-word topic and never tied to just one character's name."
+        "Main Idea (Nonfiction): One text-specific sentence summarizing the passage's big point.",
+        "Supporting Details: Concrete facts, dates, examples, or quotes that prove the main idea.",
+        "Theme (Literature): A universal insight about life or people—always a complete sentence, never just one word."
       ],
-      template: "Main Idea = text-specific point · Detail = specific proof · Theme = universal statement about life.",
-      example: "Topic: Courage. Detail: The narrator speaks up at the town meeting despite threats. Theme: Standing up to injustice often requires risking personal comfort for community dignity.",
-      tip: "Test any theme by asking: 'Could this sentence also apply to another book or real-life situation?'"
+      template: "Main Idea = text-specific point · Detail = concrete proof · Theme = universal statement about people/life.",
+      example: "Topic: Courage. Detail: The narrator speaks up at the town meeting despite threats. Theme: Standing up to unfairness often means risking comfort to protect others.",
+      tip: "Theme check: Could this exact sentence also apply to a completely different story or real life?"
     },
     {
-      id: "r-find-thesis",
+      id: "g6-r-annotation",
+      gradeGroup: "6",
       domain: "reading",
-      category: "main-idea-thesis",
-      grades: [7, 8, 9, 10],
-      band: "6-8",
-      level: "Argument Reading · Gr 7–10",
-      title: "Locating & Testing an Author's Thesis",
-      summary: "Find the central arguable claim in essays, op-eds, speeches, and historical arguments.",
+      tag: "Close Reading",
+      title: "Active Annotation & Margin Marks",
+      summary: "Read with a pen so key claims, proof, and questions jump right off the page.",
       steps: [
-        "Scan the end of the introduction and the conclusion first—authors usually anchor their thesis there.",
-        "Look for 'claim signals': therefore, argues that, must, ultimately, reveals that, although X, Y.",
-        "Apply the Debatable Test: Could a reasonable person disagree with this sentence? If yes, you found the thesis rather than background context.",
-        "Underline the 'Because / Line of Reasoning' clauses to map how the rest of the text will be organized."
+        "Read for the gist first—avoid highlighting more than 20% of any page.",
+        "Use 4 simple margin marks: [★] Main Idea/Claim · [E] Strong Evidence · [?] Question or Confusing Part · [!] Big Surprise or Shift.",
+        "Write a 5-word margin summary every 2–3 paragraphs in your own words."
       ],
-      template: "Author's Thesis: [Author] argues that [debatable claim] because [key reasons/mechanisms].",
-      example: "In an article on Roman roads, 'Rome built over 50,000 miles of roads' is a fact; 'Roman roads unified the empire more effectively than military garrisons because they accelerated trade, taxation, and law' is the thesis.",
-      tip: "Some complex essays use an implied thesis—combine the topic sentences of each body section to reconstruct it."
+      template: "Margin Code: ★ = Claim | E = Evidence | ? = Question | ! = Shift + 5-word gist.",
+      example: "Beside a paragraph on the Printing Press: 'E: book prices drop 80%' + margin gist: 'Cheaper books spread ideas fast.'",
+      tip: "A highlight without a quick margin note is easy to forget—always jot 2–3 words explaining WHY you marked it."
     },
     {
-      id: "r-close-annotation",
+      id: "g6-r-optic",
+      gradeGroup: "6",
       domain: "reading",
-      category: "close-source",
-      grades: [6, 7, 8],
-      band: "6-8",
-      level: "Active Reading · Gr 6–8",
-      title: "Purposeful Annotation & Close Reading Marks",
-      summary: "Read with a pen in hand so you remember claims, evidence, shifts, and questions without over-highlighting.",
-      steps: [
-        "Read once for gist, then mark sparingly—never highlight more than 20% of a page.",
-        "Use a consistent margin code: [★] Main Claim/Thesis · [E] Key Evidence · [?] Confusing Point or Question · [!] Surprising Shift or Turning Point · [C] Connection to another text.",
-        "At the end of every 2–3 paragraphs, write a 5-word margin summary in your own words."
-      ],
-      template: "Margin Code: ★ = Claim | E = Evidence | ? = Question | ! = Shift | 5-word gist every section.",
-      example: "Next to a paragraph on the Printing Press, a student writes 'E: book prices drop 80%' and margins '5-word gist: cheaper books spread new ideas fast.'",
-      tip: "Highlighting without a margin note makes you forget WHY you highlighted it five minutes later."
-    },
-    {
-      id: "r-soapstone",
-      domain: "reading",
-      category: "close-source",
-      grades: [7, 8, 9, 10],
-      band: "6-8",
-      level: "Primary Sources · Gr 7–10",
-      title: "Sourcing Primary Texts with SOAPSTone",
-      summary: "Interrogate a document's origin, audience, and purpose before trusting its claims.",
-      steps: [
-        "S — Speaker: Who created this? What is their social position, role, or stake?",
-        "O — Occasion: When and where was it written, and what event triggered it?",
-        "A — Audience: Who was meant to read or hear this (private diary vs. public speech)?",
-        "P — Purpose & S — Subject: What action or belief does the author want to cause?",
-        "Tone: What attitude (urgent, mocking, defensive, formal) shows through word choice?"
-      ],
-      template: "Because [Speaker] wrote to [Audience] during [Occasion] in order to [Purpose], the text emphasizes [X] and leaves out [Y].",
-      example: "A 1776 pamphlet by Thomas Paine targets everyday colonists (Audience) to rally independence (Purpose), so its tone is urgent and plainspoken rather than neutral.",
-      tip: "Always read the source attribution line at the top or bottom BEFORE reading paragraph one."
-    },
-    {
-      id: "r-optic-visuals",
-      domain: "reading",
-      category: "close-source",
-      grades: [6, 7, 8, 9],
-      band: "6-8",
-      level: "Visual Literacy · Gr 6–9",
-      title: "Analyzing Political Cartoons, Art & Maps (OPTIC)",
+      tag: "Visual Reading",
+      title: "Reading Maps, Cartoons & Visuals (OPTIC)",
       summary: "Decode visual primary sources, charts, and political cartoons step-by-step.",
       steps: [
-        "O — Overview: Write one quick sentence describing the whole visual at a glance.",
-        "P — Parts: List specific symbols, labels, exaggerations, facial expressions, captions, and foreground/background details.",
-        "T — Title: Read the title, date, publication, and legend to anchor the historical moment.",
-        "I — Interrelationships: Connect how the parts interact (who looks huge/small, active/trapped?).",
-        "C — Conclusion: State the creator's overall message or argument about the issue."
+        "O — Overview: Describe the whole image in one quick sentence.",
+        "P — Parts: List specific symbols, labels, sizes, colors, and expressions.",
+        "T — Title: Check the title, date, legend, or caption for context.",
+        "I — Interrelationships: Notice how the parts interact (who looks huge, small, trapped, or powerful?).",
+        "C — Conclusion: State the creator's main message in one clear sentence."
       ],
-      template: "By portraying [symbol A] as [visual detail] next to [symbol B], the artist argues that [message].",
-      example: "In a Gilded Age cartoon showing corporate trusts towering over senators, scale (Parts + Interrelationships) argues that monopolies overpowered democratic lawmakers.",
-      tip: "In cartoons, nothing is accidental—check labels on pockets, hats, doors, and background signs."
+      template: "By showing [symbol A] as [visual detail] next to [symbol B], the creator suggests that [message].",
+      example: "In an industrial cartoon showing giant factories towering over tiny homes, scale argues that factory power overshadowed everyday families.",
+      tip: "In political cartoons, check small labels on hats, bags, doors, and signs—nothing is accidental!"
     },
     {
-      id: "r-lens-historical",
-      domain: "reading",
-      category: "critical-lenses",
-      grades: [8, 9, 10],
-      band: "6-8",
-      level: "Critical Lens · Gr 8–10",
-      title: "Critical Lens: Historical & Contextual Lens",
-      summary: "Examine how the era's events, laws, values, and crises shaped what a text says and assumes.",
-      steps: [
-        "Identify the exact year, region, and historical backdrop of the text's creation (and its setting, if different).",
-        "Ask: What fears, conflicts, technologies, or debates dominated society when the author wrote this?",
-        "Avoid 'presentism'—explain how audiences of that era would have understood the text, then evaluate its lasting significance."
-      ],
-      template: "Viewed through a historical lens, [text/detail] reflects [era's condition/conflict] by showing how people grappled with [issue].",
-      example: "Reading Arthur Miller's 'The Crucible' through a 1953 historical lens reveals that its Salem witch trials directly critique McCarthy-era Red Scare loyalty hearings.",
-      tip: "Separate TWO dates: when the story is SET vs. when the author WROTE it."
-    },
-    {
-      id: "r-lens-economic",
-      domain: "reading",
-      category: "critical-lenses",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "Critical Lens · Gr 9–12",
-      title: "Critical Lens: Economic & Class (Marxist) Lens",
-      summary: "Analyze who owns resources, who performs labor, and how wealth shapes power and choices in a text.",
-      steps: [
-        "Map the socioeconomic classes in the text: Who controls land, capital, jobs, or goods? Who depends on wages or labor?",
-        "Ask: How does money or class status expand some characters' freedom while limiting others?",
-        "Examine whether the text challenges class inequality or makes it appear 'natural' or inevitable."
-      ],
-      template: "Through an economic/class lens, [character/group]'s conflict stems from unequal access to [resource/wealth], exposing how [system] rewards [group A] over [group B].",
-      example: "In 'The Great Gatsby', an economic lens highlights how 'old money' (East Egg) insulates Tom and Daisy from consequences while working-class George and Myrtle Wilson bear the fatal cost.",
-      tip: "Follow the money, property, and labor—even in texts that never explicitly mention 'economics'."
-    },
-    {
-      id: "r-lens-gender",
-      domain: "reading",
-      category: "critical-lenses",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "Critical Lens · Gr 9–12",
-      title: "Critical Lens: Gender & Feminist Lens",
-      summary: "Investigate gender roles, expectations, voice, and power dynamics within historical and literary texts.",
-      steps: [
-        "Track who gets to speak, make decisions, own property, or drive the plot—and who is silenced or judged by appearance/domestic roles.",
-        "Ask: What unwritten rules define 'proper' masculinity or femininity in this society, and what happens when someone breaks them?",
-        "Notice whether the text reinforces stereotypes, subtly critiques them, or offers counter-models of agency."
-      ],
-      template: "Through a gender lens, [text] exposes how expectations of [gender norm] restrict [group/character] while granting authority to [other group].",
-      example: "Examining Abigail Adams's 1776 'Remember the Ladies' letter through a gender lens shows early revolutionary rhetoric promised universal liberty while legally excluding women under coverture.",
-      tip: "Gender lenses examine expectations placed on ALL genders—including pressures on men and boys."
-    },
-    {
-      id: "r-lens-race-power",
-      domain: "reading",
-      category: "critical-lenses",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "Critical Lens · Gr 9–12",
-      title: "Critical Lens: Race, Identity & Power Lens",
-      summary: "Analyze how racial categories, legal structures, representation, and resistance operate in a text.",
-      steps: [
-        "Ask: Whose perspective is treated as the 'default' or universal experience, and whose is treated as 'other'?",
-        "Look for structural forces (laws, housing, citizenship, schooling, media framing) alongside individual prejudice.",
-        "Highlight moments of agency, dignity, solidarity, and counter-storytelling by marginalized communities."
-      ],
-      template: "Applying a race and power lens reveals that [policy/narrative] relies on [assumption/structure], while [voice/source] reclaims agency by [action].",
-      example: "Comparing mainstream 1950s news coverage with Black press accounts of the Montgomery Bus Boycott shows how framing either minimizes or centers disciplined grassroots organizing.",
-      tip: "Connect individual attitudes to larger institutions and historical laws rather than treating bias as purely personal."
-    },
-    {
-      id: "r-lens-psychological",
-      domain: "reading",
-      category: "critical-lenses",
-      grades: [10, 11, 12],
-      band: "9-12",
-      level: "Critical Lens · Gr 10–12",
-      title: "Critical Lens: Psychological Lens",
-      summary: "Unpack hidden fears, desires, defense mechanisms, trauma, and internal conflict driving choices.",
-      steps: [
-        "Look past stated excuses to ask: What unspoken fear, guilt, insecurity, or desire is actually motivating this person or character?",
-        "Spot defense mechanisms: denial, projection (blaming others for your own flaw), rationalization, or repression.",
-        "Track recurring dreams, symbols, slips, or contradictions between what a narrator claims and what they actually do."
-      ],
-      template: "Through a psychological lens, [character/figure]'s insistence on [behavior] masks an underlying fear of [fear/trauma], revealed when [evidence].",
-      example: "In 'Macbeth', Lady Macbeth's obsessive sleepwalking hand-washing exposes repressed guilt that directly contradicts her earlier rationalizations.",
-      tip: "Always anchor psychological claims in observable text evidence—never invent backstory the text doesn't support."
-    },
-    {
-      id: "r-lens-postcolonial",
-      domain: "reading",
-      category: "critical-lenses",
-      grades: [10, 11, 12],
-      band: "9-12",
-      level: "Critical Lens · Gr 10–12",
-      title: "Critical Lens: Postcolonial & Global Lens",
-      summary: "Question how empire, borders, language, and cultural dominance shape narratives and resistance.",
-      steps: [
-        "Ask: Who has the power to map, name, or tell the history of a land and its people?",
-        "Examine how colonial narratives portray colonized peoples (e.g., 'civilizing mission' myths) vs. how indigenous and postcolonial voices write back.",
-        "Track cultural hybridity, language loss or preservation, and lasting economic/political legacies after independence."
-      ],
-      template: "Through a postcolonial lens, [text] challenges/reflects imperial hierarchy by showing how [language/law/representation] reshapes identity in [region].",
-      example: "Reading Chinua Achebe's 'Things Fall Apart' through a postcolonial lens shows how shifting to the District Commissioner's cold summary at the end exposes the erasure inside colonial history-writing.",
-      tip: "Ask: 'Whose map and whose vocabulary are we using to describe this event?'"
-    },
-    {
-      id: "r-rhetoric-analysis",
-      domain: "reading",
-      category: "close-source",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "Rhetoric · Gr 9–12",
-      title: "Rhetorical Analysis (Exigence, Ethos, Pathos, Logos)",
-      summary: "Move beyond WHAT a speaker argues to analyze HOW language choices persuade a specific audience.",
-      steps: [
-        "Identify the Exigence: What urgent problem or moment forced the speaker to write right now?",
-        "Track appeals: Ethos (credibility/shared values), Pathos (emotion/imagery), and Logos (data/reasoning/structure).",
-        "Zoom in on specific craft moves—anaphora (repetition), contrast, concession, loaded diction—and tie each move directly to its effect on the audience."
-      ],
-      template: "By using [rhetorical choice], [Speaker] appeals to the audience's [value/emotion/logic], moving them toward [purpose].",
-      example: "In 'Letter from Birmingham Jail', MLK Jr. establishes ethos with moderate clergy by citing Augustine, Aquinas, and biblical precedent before calling inaction unjust.",
-      tip: "Never just say 'the author uses pathos'—name the exact emotion (urgency, pride, empathy) and WHY it works on that audience."
-    },
-    {
-      id: "r-lateral-corroborate",
-      domain: "reading",
-      category: "close-source",
-      grades: [8, 9, 10, 11, 12],
-      band: "9-12",
-      level: "Media & History · Gr 8–12",
-      title: "Corroboration & Lateral Reading (Fact-Checking)",
-      summary: "Verify credibility by leaving a single page and cross-checking independent sources.",
-      steps: [
-        "Lateral Reading (Digital): Don't just scroll an unfamiliar site's 'About' page—open a new tab to search who funds it, what experts say about it, and whether reputable outlets confirm the claim.",
-        "Corroboration (History): Place 2–3 sources side by side and ask where they agree, where they clash, and which account is closer to the event with less incentive to distort.",
-        "Weight reliability based on expertise, transparency of evidence, and independent confirmation."
-      ],
-      template: "Source A's claim is strengthened/weakened because independent Source B [confirms/contradicts] [specific detail].",
-      example: "An anonymous viral graph about inflation loses credibility when lateral reading traces it to a partisan ad firm and Bureau of Labor Statistics data shows a different y-axis scale.",
-      tip: "Professional fact-checkers spend LESS time reading a sketchy site closely and MORE time checking what other trusted sources say about it."
-    },
-    {
-      id: "r-subtext-silences",
-      domain: "reading",
-      category: "critical-lenses",
-      grades: [11, 12],
-      band: "9-12",
-      level: "Advanced Reading · Gr 11–12",
-      title: "Reading Against the Grain: Subtext & Archival Silences",
-      summary: "Detect what a text leaves unsaid, who is missing from the record, and what assumptions hide beneath the surface.",
-      steps: [
-        "Identify every group affected by the event or story—then circle who actually gets to speak in the document.",
-        "Notice euphemisms, passive voice ('mistakes were made'), or sudden topic changes that hide accountability.",
-        "Ask: What other types of evidence (oral history, census rolls, artifacts, letters) would recover the missing perspective?"
-      ],
-      template: "While the document foregrounds [stated focus], its silence on [omitted group/fact] exposes [assumption or power imbalance].",
-      example: "A 19th-century factory owner's ledger celebrates record output per loom while omitting worker injury rates—a silence historians fill using hospital logs and union testimonies.",
-      tip: "What is ABSENT from a primary source is often as revealing as what is printed."
-    },
-    {
-      id: "r-synthesize-theses",
-      domain: "reading",
-      category: "main-idea-thesis",
-      grades: [11, 12],
-      band: "9-12",
-      level: "Seminar Synthesis · Gr 11–12",
-      title: "Synthesizing Competing Theses Across Multiple Texts",
-      summary: "Put 3+ authors in conversation to map consensus, tension, and your own original position.",
-      steps: [
-        "Create a 3-column Conversation Matrix: Author/Source · Core Thesis · Strongest Evidence or Blind Spot.",
-        "Group sources by perspective rather than summarizing them one by one.",
-        "Identify the exact 'hinge point' where authors disagree (e.g., disagreeing over causes vs. disagreeing over values), then position your own thesis in relation to them."
-      ],
-      template: "While [Author A] emphasizes [factor X] and [Author B] attributes the outcome to [factor Y], combining their evidence reveals that [synthesized claim].",
-      example: "Historian A credits economic pressure for the fall of the Berlin Wall while Historian B credits grassroots civic protest; synthesizing both shows economic crisis created the opening that civic courage turned into collapse.",
-      tip: "Synthesis is a dinner-table conversation among sources, NOT a grocery list of separate summaries."
-    },
-
-    /* ====================================================================
-       DOMAIN 2: WRITING SKILLS (18 Skills across Grades 6–12)
-       ==================================================================== */
-    {
-      id: "w-race",
+      id: "g6-w-race",
+      gradeGroup: "6",
       domain: "writing",
-      category: "cer-race",
-      grades: [6, 7, 8],
-      band: "6-8",
-      level: "Core Paragraph · Gr 6–8",
+      tag: "RACE Formula",
       title: "RACE Short-Response Formula",
       summary: "Build complete, evidence-backed reading and social studies responses every time.",
       steps: [
-        "R — Restate: Turn the prompt question into the opening of your topic sentence.",
-        "A — Answer: Directly answer ALL parts of the prompt clearly and specifically.",
-        "C — Cite: Bring in a specific quote, fact, or detail from the text with attribution ('According to...').",
-        "E — Explain: Spend 2+ sentences explaining HOW your cited evidence proves your answer."
+        "R — Restate: Turn the prompt question into the start of your first sentence.",
+        "A — Answer: Directly answer EVERY part of the prompt clearly.",
+        "C — Cite: Include a specific quote or fact from the text ('According to...').",
+        "E — Explain: Write 2+ sentences explaining HOW your evidence proves your answer."
       ],
-      template: "[R+A] [Restated prompt + direct answer]. [C] According to [Source], \"[short quote/fact].\" [E] This demonstrates that [explanation tying back to answer].",
-      example: "Prompt: Why did early cities form near rivers? → Early cities formed near rivers because waterways supplied fertile soil and fast transport. According to the Mesopotamia reading, annual river silt 'doubled grain harvests compared to dry plains.' This reliable food surplus meant fewer people had to farm, freeing residents to specialize as builders, scribes, and leaders.",
-      tip: "The 'E' (Explain) should always be LONGER than the 'C' (Cite)!"
+      template: "[R+A] [Restated prompt + direct answer]. [C] According to [Source], \"[short quote/fact].\" [E] This shows that [explanation].",
+      example: "Early cities formed near rivers because waterways gave fertile soil and easy travel. According to the Mesopotamia reading, river silt 'doubled grain harvests.' This surplus freed residents to specialize as builders, scribes, and leaders.",
+      tip: "Make your 'E' (Explain) LONGER than your 'C' (Cite)!"
     },
     {
-      id: "w-cer",
+      id: "g6-w-cer",
+      gradeGroup: "6",
       domain: "writing",
-      category: "cer-race",
-      grades: [6, 7, 8, 9, 10],
-      band: "6-8",
-      level: "Evidence Writing · Gr 6–10",
-      title: "CER Argument Structure (Claim–Evidence–Reasoning)",
-      summary: "Construct airtight analytical paragraphs across Social Studies, ELA, and Science.",
+      tag: "CER Writing",
+      title: "CER Paragraphs (Claim–Evidence–Reasoning)",
+      summary: "Write clear, persuasive proof paragraphs across Social Studies, ELA, and Science.",
       steps: [
-        "C — Claim: Make one clear, defensible assertion that answers the prompt (no 'I think' or vague fluff).",
-        "E — Evidence: Provide concrete, verifiable proof—specific quotes, historical facts, or data points.",
-        "R — Reasoning: Build the logical bridge explaining WHY that evidence proves your claim and what principle or cause links them."
+        "C — Claim: Make one clear, specific point that answers the question (skip 'I think').",
+        "E — Evidence: Give concrete proof—a quote, historical fact, or statistic.",
+        "R — Reasoning: Explain the logical bridge—HOW and WHY that proof supports your claim."
       ],
-      template: "Claim: [Assertion]. Evidence: For example, [specific fact/quote]. Reasoning: This proves [claim] because [logical link/significance].",
-      example: "Claim: The trans-Saharan salt-gold trade transformed West African empires into centers of global scholarship. Evidence: Under Mansa Musa, tax revenue from trade routes funded Timbuktu's Sankore University, housing hundreds of thousands of manuscripts. Reasoning: Commercial wealth directly paid for scholars, libraries, and international intellectual exchange.",
-      tip: "If you can replace your Reasoning sentence with 'This proves my claim,' rewrite it—explain the MECHANISM!"
+      template: "Claim: [Assertion]. Evidence: For example, [specific proof]. Reasoning: This proves [claim] because [how/why link].",
+      example: "Claim: Salt-gold trade made Mali a hub of scholarship. Evidence: Trade taxes funded Timbuktu's Sankore University and hundreds of thousands of manuscripts. Reasoning: Commercial wealth directly paid for libraries and scholars.",
+      tip: "Never stop at 'This proves my claim'—explain the exact WHY!"
     },
     {
-      id: "w-objective-summary",
+      id: "g6-w-summary",
+      gradeGroup: "6",
       domain: "writing",
-      category: "evidence-summary",
-      grades: [6, 7, 8],
-      band: "6-8",
-      level: "Summary Skill · Gr 6–8",
+      tag: "Summarizing",
       title: "How to Summarize Text Accurately & Concisely",
-      summary: "Distill a long article, chapter, or speech into its core meaning in your own words without bias.",
+      summary: "Shrink an article or chapter into its core ideas in your own words without opinions.",
       steps: [
-        "Identify the text's title, author, and central main idea/thesis in your very first sentence.",
-        "For narratives/history events, use SWBST (Somebody · Wanted · But · So · Then); for informational texts, pull one key point per major section.",
-        "Cut minor examples, direct long quotes, and personal opinions ('I liked', 'this was unfair').",
-        "Keep your summary around 15–25% of the original length—strictly in your own phrasing."
+        "Start with the title, author, and central main idea in sentence one.",
+        "Use SWBST (Somebody · Wanted · But · So · Then) for stories/events, or 1 key point per heading for articles.",
+        "Leave out tiny examples, long quotes, and personal opinions ('I liked this').",
+        "Keep it short—about 15–25% of the original length in your own phrasing."
       ],
-      template: "In [Title], [Author] explains/argues that [central idea]. First, [key point 1]. Next, [key point 2]. Ultimately, [key outcome/conclusion].",
-      example: "In her 1962 book 'Silent Spring', Rachel Carson documents how indiscriminate synthetic pesticide spraying harmed bird populations, water systems, and human health, urging stricter ecological regulation.",
-      tip: "Good summary answers 'What did the text say?'—save 'What do I think about it?' for analysis."
+      template: "In [Title], [Author] explains that [central idea]. First, [key point 1]. Next, [key point 2]. Finally, [outcome].",
+      example: "In 'Silent Spring', Rachel Carson documents how unregulated chemical pesticides harmed birds, water, and people, urging stronger environmental safeguards.",
+      tip: "Summary answers 'What did the text say?'—save your own opinions for analysis."
     },
     {
-      id: "w-summary-vs-analysis",
+      id: "g6-w-chicago-basics",
+      gradeGroup: "6",
       domain: "writing",
-      category: "evidence-summary",
-      grades: [8, 9, 10, 11],
-      band: "9-12",
-      level: "Essay Upgrade · Gr 8–11",
-      title: "Summary vs. Analysis: Breaking Out of Plot Retelling",
-      summary: "Shift your paragraphs from retelling what happened to explaining HOW and WHY it matters.",
+      tag: "Chicago Format",
+      title: "VCS Chicago Format I: Google Docs Footnotes",
+      summary: "Use Vermont Commons School's official footnote system cleanly in every assignment.",
       steps: [
-        "Limit context/summary to ONE quick clause ('When the truce collapses...'), then pivot immediately to an analytical verb: reveals, exposes, underscores, challenges, intensifies, illustrates.",
-        "Ask the '3 Whys' about any quote or event: Why this exact word/decision? Why at this moment? What larger consequence does it prove?",
-        "Color-code your draft: highlight summary in yellow and analysis in green—aim for at least 70% green!"
+        "Cite every quote, specific fact/stat, image, or borrowed idea that isn't common knowledge.",
+        "Put your cursor right AFTER the period at the end of the sentence, then click Insert → Footnote (Ctrl+Alt+F / Cmd+Option+F). Never hand-number!",
+        "Tie each footnote to the exact line where you used that source.",
+        "VCS Rule: On shorter assignments, if every source you used is in a footnote, you do NOT need a Bibliography unless your teacher asks for one."
       ],
-      template: "Instead of 'Then X happened...' → Write: 'By [brief context], [Author/Figure] reveals [deeper meaning/cause], demonstrating that [impact on thesis].'",
-      example: "Summary: 'Frederick Douglass learned to read from Mrs. Auld and then traded bread with boys for lessons.' → Analysis: 'Douglass's decision to trade scarce bread for reading lessons reveals that he prized literacy as the mental foundation of liberation—even above immediate physical comfort.'",
-      tip: "Watch out for 'Then...', 'Next...', and 'After that...'—they usually signal you slipped back into summary."
+      template: "Borrowed fact or quote ends with a period.¹  ← Footnote number sits AFTER the period or closing quote.",
+      example: "Correct: The ancient city reached 100,000 residents by 1200 CE.¹  |  Incorrect: ...by 1200 CE¹.",
+      tip: "Always check citation generators—'EasyBib did it wrong' isn't an excuse, and Google's built-in tool isn't Chicago Style!"
     },
     {
-      id: "w-strong-evidence",
-      domain: "writing",
-      category: "evidence-summary",
-      grades: [7, 8, 9, 10],
-      band: "6-8",
-      level: "Evidence Craft · Gr 7–10",
-      title: "Selecting & Weaving Strong Evidence (No Quote Bombs)",
-      summary: "Choose precision micro-quotes and embed them smoothly into your own grammar.",
+      id: "g6-t-chunking",
+      gradeGroup: "6",
+      domain: "thinking",
+      tag: "Exec Functioning",
+      title: "Task Chunking & The 5-Minute Launch",
+      summary: "Beat overwhelm by shrinking big projects into tiny, easy-to-start micro-steps.",
       steps: [
-        "Choose 'gold nugget' phrases (3–12 words) that carry strong wording, data, or proof—skip long 4-line quotes when a crisp phrase hits harder.",
-        "Never drop a 'quote bomb' (a quote standing alone as its own sentence). Always introduce who spoke/wrote it and weave it into your sentence.",
-        "Pair every quote with immediate unpacking of 1–2 specific words or numbers inside it."
+        "Replace scary tasks ('Write Essay') with 10-minute physical actions: (1) Open doc & title it → (2) Pick 3 facts → (3) Draft 1 topic sentence.",
+        "Use the 5-Minute Launch: commit to just 5 focused minutes. Starting breaks friction; momentum usually takes over.",
+        "Check off each micro-step so you can literally see your progress!"
       ],
-      template: "Contextual lead-in + [Author] notes that \"[short micro-quote]\" (or footnote¹), highlighting [specific word/detail].",
-      example: "Weak (Quote Bomb): 'Food was scarce. \"We boiled shoe leather for broth.\"' → Strong (Woven): Describing the winter siege, Private Martin recalled that soldiers 'boiled shoe leather for broth,'¹ an image that underscores how supply collapse pushed troops to the edge of starvation.",
-      tip: "Read the sentence aloud without saying 'quote/unquote'—it should sound like one smooth, grammatical sentence."
+      template: "Big Project → Step 1 (5 min) → Step 2 (10 min) → Step 3 (10 min) → Quick break!",
+      example: "Instead of 'Study for Civics Quiz': '1. Quiz 6 vocab terms aloud (5 min). 2. Draw the 3 branches from memory (5 min).'",
+      tip: "Write an 'ugly first draft'—you can always polish a messy draft, you can't polish a blank screen!"
     },
     {
-      id: "w-deep-analysis",
-      domain: "writing",
-      category: "evidence-summary",
-      grades: [8, 9, 10, 11, 12],
-      band: "9-12",
-      level: "Commentary Craft · Gr 8–12",
-      title: "Writing Strong Analysis (The 3-Step Commentary Ladder)",
-      summary: "Turn one piece of evidence into compelling, college-ready analytical commentary.",
+      id: "g6-t-drive-org",
+      gradeGroup: "6",
+      domain: "thinking",
+      tag: "Exec Functioning",
+      title: "Google Drive, Binder & File-Naming Organization",
+      summary: "Never lose a draft, rubric, or handout right before class again.",
       steps: [
-        "Rung 1 — Decode: Explain what the specific evidence shows or implies beneath the surface.",
-        "Rung 2 — Mechanism (How/Why): Explain the cause-and-effect or rhetorical logic connecting this proof to your paragraph's claim.",
-        "Rung 3 — Significance (So What?): Zoom out one notch to link back to your overarching thesis or broader historical/human pattern."
+        "Make one main school-year folder in Google Drive → one folder inside it for each class.",
+        "Name every doc immediately: `Class_Topic_YourName` (e.g., `6SS_CivicsProfile_Sam`). Zero 'Untitled documents'!",
+        "Do a 3-minute 'Friday Reset': file loose papers, clear backpack clutter, and star next week's active docs."
       ],
-      template: "1) This wording/fact reveals... → 2) Because [mechanism], it forced/caused... → 3) Ultimately, this confirms [thesis idea].",
-      example: "Evidence: After 1919, German war reparations totaled 132 billion gold marks. Rung 1: This debt crushed Weimar fiscal recovery. Rung 2: Printing money to pay obligations triggered hyperinflation that wiped out middle-class savings. Rung 3: Economic despair directly eroded trust in democratic parties, supporting the thesis that treaty design destabilized interwar Europe.",
-      tip: "Never end a body paragraph on a quote—your own analytical voice must always have the final word."
+      template: "Folder: 2026-27 → [Class] → [Unit]  |  Doc Name: 6SS_[Topic]_[YourName]",
+      example: "`6SS_TypesOfGov_Jordan` pops up in 2 seconds; `Untitled document (12)` wastes 10 minutes of class.",
+      tip: "A 3-minute Friday Reset saves tons of stress before due dates."
     },
     {
-      id: "w-comparative-ceabeas",
-      domain: "writing",
-      category: "comparative-essays",
-      grades: [8, 9, 10, 11],
-      band: "9-12",
-      level: "VCS Signature Formula · Gr 8–11",
-      title: "Comparative Writing: The C-E-A-B-E-A-S Formula",
-      summary: "Master VCS's signature comparative paragraph structure so both subjects stay in direct conversation.",
+      id: "g6-t-stw",
+      gradeGroup: "6",
+      domain: "thinking",
+      tag: "Thinking Routine",
+      title: "See – Think – Wonder (Observation to Inquiry)",
+      summary: "Slow down on primary sources, photos, and artifacts so you spot clues others miss.",
       steps: [
-        "C — Comparative Claim (Topic Sentence): Name BOTH subjects AND the shared analytical lens/category you're comparing.",
-        "E — Evidence A: Give one specific, concrete fact or quote for Subject A.",
-        "A — Analysis A: Explain HOW Evidence A proves your lens for Subject A.",
-        "B — Bridge (The Pivot): Use a sharp comparative transition (Similarly, Conversely, While X relied on..., Y adapted...) linking Subject A directly to Subject B.",
-        "E — Evidence B & A — Analysis B: Provide concrete proof and analysis for Subject B.",
-        "S — Synthesis (The 'So What?'): Zoom out—what larger pattern or difference does comparing A and B reveal?"
+        "SEE: List 5+ purely observable details (objects, colors, words, faces) WITHOUT guessing yet.",
+        "THINK: Form 2–3 tentative ideas grounded in what you saw ('Because I see X, I think...').",
+        "WONDER: Write 2–3 open curiosity questions you'd need to investigate further."
       ],
-      template: "[C] Both A and B [shared/contrasting lens]. [E-A] + [A-A]. [B] While A..., B... [E-B] + [A-B]. [S] Ultimately, comparing A and B reveals that...",
-      example: "[C] Both Stalin in the 1930s and modern authoritarian regimes consolidate power by controlling information. [E/A] Stalin's Glavlit agency pre-approved all print and radio, blocking citizens from verifying dissent. [B] While Stalin relied on print monopolies, modern regimes adapt censorship to digital platforms. [E/A] Blocking independent outlets and social platforms similarly isolates public opinion. [S] Across eras, technology shifts, yet information control remains central to authoritarian survival.",
-      tip: "The Bridge (B) and Synthesis (S) are what separate true comparative writing from two disconnected mini-summaries!"
+      template: "I SEE [concrete detail]... That makes me THINK [inference]... Now I WONDER [question]...",
+      example: "Dust Bowl photo: SEE = cracked soil, cloth masks. THINK = dust storms made breathing outdoors dangerous. WONDER = How did families protect crops and water?",
+      tip: "Spend extra time in 'SEE'—sharp observations unlock much smarter 'THINK' and 'WONDER' ideas."
     },
     {
-      id: "w-chicago-basics",
-      domain: "writing",
-      category: "chicago-format",
-      grades: [6, 7, 8],
-      band: "6-8",
-      level: "VCS School Format · Gr 6–8",
-      title: "Chicago Format I: VCS Footnotes in Google Docs",
-      summary: "Use Vermont Commons School's official Chicago Style footnote system cleanly in every paper.",
+      id: "g6-t-costas",
+      gradeGroup: "6",
+      domain: "thinking",
+      tag: "Discussion Questions",
+      title: "Costa's 3 Levels of Discussion Questions",
+      summary: "Upgrade basic recall questions into open questions that spark great class discussions.",
       steps: [
-        "When to Cite: Cite every direct quote, specific statistic, image, or paraphrased idea that isn't common knowledge.",
-        "Insert Automatically: Place your cursor right AFTER the period at the end of the sentence, then press Ctrl+Alt+F (Cmd+Option+F on Mac) or Insert → Footnote in Google Docs. Never type superscript numbers by hand!",
-        "Tied to Specific Lines: Footnotes point to the exact moment in your paper where you used a source.",
-        "VCS Rule on Bibliographies: For shorter assignments, if EVERY source you used appears in a footnote, you do NOT need a separate Bibliography unless your teacher asks for one."
+        "Level 1 (On the Page): Facts stated right in the text (Who, What, When). Quick warm-up, short answer.",
+        "Level 2 (Between the Lines): Compare, infer motives, or trace cause/effect (Why did..., How does X compare to Y?).",
+        "Level 3 (Beyond the Page): Judge fairness, predict 'What if...', or connect to today (Should..., To what extent...?).",
+        "Bring at least ONE Level 2 and ONE Level 3 question to every class discussion!"
       ],
-      template: "Sentence with borrowed fact or quote ends with period.¹   ← Footnote number goes AFTER the period/quotation mark.",
-      example: "Correct: Historians estimate the city's population reached 100,000 by 1200 CE.¹  |  Incorrect: ...100,000 by 1200 CE¹.",
-      tip: "Always check citation generators—'EasyBib did it wrong' is never an excuse, and Google's built-in citation tool uses the wrong style!"
-    },
-    {
-      id: "w-chicago-books-web",
-      domain: "writing",
-      category: "chicago-format",
-      grades: [7, 8, 9, 10],
-      band: "6-8",
-      level: "VCS School Format · Gr 7–10",
-      title: "Chicago Format II: Footnotes for Books & Online Articles",
-      summary: "Format exact Chicago Style notes for books, articles, and websites using VCS conventions.",
-      steps: [
-        "Book Footnote Pattern: Author First Last, *Title of Book* (Publication City: Publisher, Year), page number.",
-        "Online Article / Website Pattern: Author First Last, \"Article Title,\" *Newspaper, Magazine, or Website Name*, Publication Date, URL.",
-        "Notice key punctuation: Footnotes use First Name LAST Name (not reversed!) and separate parts with COMMAS, ending with a single period.",
-        "Italics vs. Quotes: Book titles and website/newspaper names are *italicized*; article and chapter titles go in \"quotation marks.\""
-      ],
-      template: "Book: First Last, *Book Title* (City: Publisher, Year), 42.  |  Web: First Last, \"Article Title,\" *Site Name*, Month Day, Year, https://...",
-      example: "Book: Eric Foner, *Give Me Liberty!* (New York: W. W. Norton, 2020), 118.  |  Web: Jill Lepore, \"The Meaning of the Constitution,\" *The New Yorker*, October 12, 2022, https://www.newyorker.com/...",
-      tip: "If no author is listed on a reputable site, start the footnote with the \"Article Title\" or sponsoring organization."
-    },
-    {
-      id: "w-chicago-advanced",
-      domain: "writing",
-      category: "chicago-format",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "VCS School Format · Gr 9–12",
-      title: "Chicago Format III: Shortened Notes, Bibliography & Layout",
-      summary: "Polish upper-school essays and research papers with proper Chicago page setup, shortened notes, and bibliography entries.",
-      steps: [
-        "Shortened Repeat Notes: After citing a source in full once, subsequent footnotes only need: Last Name, *Shortened Title*, page. (e.g., Foner, *Give Me Liberty!*, 124.)",
-        "Footnotes vs. Bibliography Differences: Footnotes use First Last + commas + specific page. Bibliography entries are alphabetized by Last, First + periods + hanging indent (0.5 in), covering ALL sources that informed your thinking.",
-        "Standard Chicago Layout: 12 pt Times New Roman (or clean serif), double-spaced body text, 1-inch margins, single-spaced 10 pt footnotes, page numbers in top right (starting page 2 if using a title page)."
-      ],
-      template: "1st Note: Eric Foner, *Give Me Liberty!* (New York: Norton, 2020), 118.  |  2nd Note: Foner, *Give Me Liberty!*, 124.  |  Bib: Foner, Eric. *Give Me Liberty!* New York: Norton, 2020.",
-      example: "Long quotes (5+ lines or 100+ words) become a single-spaced block quote indented 0.5 inches from the left with NO quotation marks and the footnote right at the end.",
-      tip: "Remember the philosophical difference: Footnotes = specific evidence points; Bibliography = every source that shaped your research."
-    },
-    {
-      id: "w-5para-informative",
-      domain: "writing",
-      category: "comparative-essays",
-      grades: [6, 7, 8],
-      band: "6-8",
-      level: "5-Paragraph Essay · Gr 6–8",
-      title: "5-Paragraph Informative / Explanatory Essay Blueprint",
-      summary: "Organize clear, objective essays that teach a reader how or why something works.",
-      steps: [
-        "Paragraph 1 (Introduction): Engaging Hook → 2–3 sentences of essential background → Clear Explanatory Thesis Previewing your 3 main subtopics.",
-        "Paragraphs 2, 3 & 4 (Body Paragraphs): One focused subtopic per paragraph using Topic Sentence → 2 pieces of concrete factual Evidence → Clear Explanation → Transition.",
-        "Paragraph 5 (Conclusion): Revisit thesis in fresh words → Synthesize how all 3 subtopics fit together → End with lasting relevance (no brand-new facts!)."
-      ],
-      template: "Intro (Hook + Context + 3-Part Thesis) → Body 1 (Factor A) → Body 2 (Factor B) → Body 3 (Factor C) → Conclusion (Synthesis + Bigger Picture).",
-      example: "Thesis: The Silk Road reshaped Afro-Eurasia by accelerating luxury trade, spreading major religions, and transmitting transformative technologies like papermaking.",
-      tip: "Keep tone objective and precise—informative essays explain and illuminate rather than taking a partisan side."
-    },
-    {
-      id: "w-5para-persuasive",
-      domain: "writing",
-      category: "comparative-essays",
-      grades: [7, 8, 9],
-      band: "6-8",
-      level: "5-Paragraph Essay · Gr 7–9",
-      title: "5-Paragraph Persuasive Essay Blueprint",
-      summary: "Convince a specific audience to adopt a viewpoint or take action using logic and resonant appeals.",
-      steps: [
-        "Paragraph 1 (Intro): Vivid real-world hook or question → Why this issue matters NOW (urgency) → Bold Persuasive Thesis stating your position + call to action.",
-        "Paragraphs 2 & 3 (Core Reasons): Present your two strongest supporting reasons backed by facts, relatable examples, and audience-focused appeals (logos + ethical pathos).",
-        "Paragraph 4 (Address the Skeptic / Strongest Reason): Acknowledge a common concern your reader might have, resolve it fairly, and reinforce your best proof.",
-        "Paragraph 5 (Conclusion): Restate your stance powerfully → Paint the positive future if acted upon → End with a memorable call to action."
-      ],
-      template: "Hook → Stakes → Persuasive Thesis → Reason 1 → Reason 2 → Anticipate Skeptic + Reason 3 → Call to Action.",
-      example: "Thesis: Middle and high schools should start after 8:30 AM because later bells align with adolescent sleep biology, raise academic focus, and reduce morning commute accidents.",
-      tip: "Respect your reader—persuasive writing wins people over through clear stakes and fairness, never insults."
-    },
-    {
-      id: "w-5para-comparative",
-      domain: "writing",
-      category: "comparative-essays",
-      grades: [8, 9, 10, 11],
-      band: "9-12",
-      level: "5-Paragraph Essay · Gr 8–11",
-      title: "5-Paragraph Comparative Essay (Point-by-Point vs. Block)",
-      summary: "Structure high-scoring comparative essays that weigh similarities and differences analytically.",
-      steps: [
-        "Introduction: Introduce BOTH subjects + shared historical/literary context → Write a Comparative Thesis stating BOTH a key similarity AND a key difference (with the 'why').",
-        "Point-by-Point Structure (Recommended!): Body 1 = Lens/Theme 1 (Subject A vs. B via C-E-A-B-E-A-S) · Body 2 = Lens/Theme 2 (A vs. B) · Body 3 = Lens/Theme 3 or Turning-Point Contrast (A vs. B).",
-        "Alternative Block Structure: Body 1 = Subject A · Body 2 = Subject B (explicitly referencing A) · Body 3 = Direct Synthesis weighing WHY they diverged.",
-        "Conclusion: Explain the bigger takeaway—what does juxtaposing A and B teach us that studying just one never could?"
-      ],
-      template: "Thesis: Although [A] and [B] both [meaningful similarity], they differed sharply in [key contrast] because [underlying cause].",
-      example: "Point-by-Point comparing Athenian and Roman governance: Body 1 = Citizenship & Exclusion · Body 2 = Direct vs. Representative Institutions · Body 3 = Response to Crisis.",
-      tip: "Avoid the 'two separate mini-essays stapled together' trap—Point-by-Point forces real comparison in every body paragraph!"
-    },
-    {
-      id: "w-5para-argumentative",
-      domain: "writing",
-      category: "comparative-essays",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "5-Paragraph Essay · Gr 9–12",
-      title: "5-Paragraph Argumentative Essay (with Counterclaim)",
-      summary: "Defend an evidence-driven academic claim while directly testing and refuting opposing evidence.",
-      steps: [
-        "Paragraph 1 (Introduction): Context & scholarly debate → Complex, Debatable Thesis with a clear line of reasoning ('Although X, Y because A and B').",
-        "Paragraphs 2 & 3 (Proof Pillars): Each paragraph proves one pillar of your line of reasoning using multiple cited sources (CER + Chicago footnotes) and deep commentary.",
-        "Paragraph 4 (Counterclaim & Rebuttal): Present the strongest rival argument fairly ('Critics contend that...'), concede any valid grain of truth, then refute it with stronger evidence.",
-        "Paragraph 5 (Synthesis Conclusion): Re-anchor your thesis without copy-pasting it, then explore broader implications or unresolved questions."
-      ],
-      template: "Intro (Debate + 'Although X, Y' Thesis) → Pillar 1 → Pillar 2 → Counterclaim + Concession + Rebuttal → Implications Conclusion.",
-      example: "Thesis: Although New Deal work programs did not immediately end unemployment in 1933, they fundamentally transformed American democracy by establishing federal social safety nets and restoring public faith in civic institutions.",
-      tip: "Argumentative essays rely primarily on verifiable evidence and counter-evidence—not emotional persuasion alone."
-    },
-    {
-      id: "w-thesis-craft",
-      domain: "writing",
-      category: "comparative-essays",
-      grades: [8, 9, 10, 11, 12],
-      band: "9-12",
-      level: "Thesis Workshop · Gr 8–12",
-      title: "Crafting Defensible, Nuanced Thesis Statements",
-      summary: "Upgrade vague 'list theses' into sharp, arguable claims with tension and line of reasoning.",
-      steps: [
-        "Pass the 3-Part Thesis Test: (1) Specific & Debatable? (2) Answers ALL parts of the prompt? (3) Gives a 'Because / How' Line of Reasoning?",
-        "Use the 'Although X, Y because Z' complex formula to build built-in nuance and counter-argument tension.",
-        "Cut weak filler words: 'many ways', 'good and bad', 'throughout history', 'I believe'."
-      ],
-      template: "Although [counter-factor / qualification], [main defensible claim] because [analytical reason 1] and [analytical reason 2].",
-      example: "Weak: 'Social media has both good and bad effects on teens.' → Strong: 'Although social platforms help teens build niche communities, algorithmic engagement feeds undermine focus and mental health by rewarding social comparison and constant notification checking.'",
-      tip: "Your thesis is a promise to the reader—every body paragraph must keep a piece of that promise."
-    },
-    {
-      id: "w-counterclaim-rebuttal",
-      domain: "writing",
-      category: "cer-race",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "Advanced Argument · Gr 9–12",
-      title: "Steel-Manning Counterclaims, Concessions & Rebuttals",
-      summary: "Strengthen your own credibility by engaging the strongest version of the opposing argument.",
-      steps: [
-        "Steel-Man (Don't Straw-Man): State the opposing side's BEST evidence accurately and respectfully.",
-        "Concede Narrowly: Acknowledge where their point has merit ('Admittedly, ...' or 'While it is true that...').",
-        "Pivot & Refute: Use a sharp turn ('However, this view overlooks...') and outweigh their point with broader scope, stronger data, or long-term impact."
-      ],
-      template: "Skeptics rightly note that [strong counterclaim]. While [narrow concession], this argument overlooks [decisive evidence], proving instead that [rebuttal].",
-      example: "Critics rightly point out that building bike lanes reduces street parking along commercial blocks. While merchants worry about short-term convenience, city retail studies show protected bike lanes increase foot traffic and local spending over time.",
-      tip: "Conceding a small valid point makes you sound like a fair expert rather than a biased salesperson."
-    },
-    {
-      id: "w-transitions-flow",
-      domain: "writing",
-      category: "evidence-summary",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "Cohesion · Gr 9–12",
-      title: "Idea-Based Transitions & Line of Reasoning",
-      summary: "Replace mechanical 'First / Second / Third' transitions with logical bridges between ideas.",
-      steps: [
-        "Echo a key concept from the previous paragraph in the opening clause of your new topic sentence.",
-        "Signal the exact logical relationship: Cause (Consequently), Escalation (Even more decisively), Contrast (Yet this progress stalled when...), Comparison (A parallel pattern emerged in...).",
-        "Read ONLY your thesis and the first sentence of each body paragraph in a row—they should read like a mini-story of your argument."
-      ],
-      template: "Beyond [concept from previous paragraph], [new claim] further demonstrates that [link to thesis].",
-      example: "Weak: 'Secondly, propaganda also helped control citizens.' → Strong: 'Beyond censoring independent news, the regime actively manufactured loyalty through youth organizations and state cinema.'",
-      tip: "If your essay works just as well if you shuffle Paragraphs 2, 3, and 4 randomly, tighten your line of reasoning!"
-    },
-    {
-      id: "w-reverse-outline",
-      domain: "writing",
-      category: "comparative-essays",
-      grades: [10, 11, 12],
-      band: "9-12",
-      level: "Revision Lab · Gr 10–12",
-      title: "Reverse Outlining & Precision Revision",
-      summary: "Diagnose hidden structural drift, repetition, and weak evidence in finished drafts.",
-      steps: [
-        "Read your completed draft and write a 1-sentence summary in the margin of what each paragraph ACTUALLY proves (not what you meant it to prove).",
-        "Check every paragraph against your thesis: Cut tangents, merge duplicate paragraphs, and split any overloaded paragraph trying to make two different claims.",
-        "Do a final 'Read Aloud Pass' to catch run-ons, clunky phrasing, missing Chicago footnotes, and passive verbs."
-      ],
-      template: "Margin Check per Paragraph: (1) What is its real main point? (2) How does it prove my thesis? (3) Where is the analysis?",
-      example: "A senior's reverse outline reveals Paragraphs 2 and 4 both argue economic causes; merging them opens room for a sharper counterclaim paragraph.",
-      tip: "Revision means 're-seeing' structure and logic—proofreading commas comes LAST."
+      template: "L1: What happened...? → L2: Why/How does [X] show...? → L3: Should / What if [big idea] today?",
+      example: "L1: What rule did the town pass? → L2: How did different groups react to the rule? → L3: When is it fair for a community to limit individual choices?",
+      tip: "If your question gets a 2-word answer and instant silence, level it up to Level 2 or 3!"
     },
 
     /* ====================================================================
-       DOMAIN 3: THINKING SKILLS (21 Skills across Grades 6–12)
+       GRADE 8 (4 Reading · 4 Writing · 4 Thinking)
        ==================================================================== */
     {
-      id: "t-fallacies-1",
-      domain: "thinking",
-      category: "logical-fallacies",
-      grades: [6, 7, 8],
-      band: "6-8",
-      level: "Logical Fallacies I · Gr 6–8",
-      title: "Fallacies of Distraction: Ad Hominem, Bandwagon & Emotion",
-      summary: "Spot arguments that attack people or push feelings instead of proving the actual claim.",
+      id: "g8-r-thesis",
+      gradeGroup: "8",
+      domain: "reading",
+      tag: "Finding a Thesis",
+      title: "Locating & Testing an Author's Thesis",
+      summary: "Spot the central debatable argument in articles, speeches, and historical readings.",
       steps: [
-        "Ad Hominem ('To the Person'): Attacking someone's character, age, or identity instead of refuting their evidence.",
-        "Bandwagon (Ad Populum): Claiming an idea must be true or right solely because 'everyone does it' or it's popular.",
-        "Appeal to Emotion (Fear/Pity): Manipulating feelings to force agreement without offering real proof.",
-        "How to Counter: Calmly ask, 'Putting personalities and popularity aside, what evidence proves the claim itself?'"
+        "Check the end of the introduction and the conclusion first—authors usually anchor their thesis there.",
+        "Watch for claim signals: argues that, therefore, must, reveals that, although X, Y.",
+        "Apply the Debatable Test: Could a reasonable person argue the opposite? If yes, it's a thesis—not just background fact.",
+        "Underline the 'because / how' reasons to preview the author's roadmap."
       ],
-      template: "Spot it → Name it → Refocus: 'That attacks the speaker (Ad Hominem) rather than addressing their evidence about [topic].'",
-      example: "'You can't trust Maya's climate presentation—she's only in 7th grade!' (Ad Hominem — age doesn't change whether her NASA data is accurate.)",
-      tip: "Emotions matter in ethics, but an emotion by itself is not proof of a factual claim."
+      template: "Author's Thesis: [Author] argues that [debatable claim] because [key reasons].",
+      example: "Fact: 'Rome built 50,000 miles of roads.' Thesis: 'Roman roads held the empire together more effectively than legions because they sped up trade, taxes, and law.'",
+      tip: "If an author implies their thesis instead of stating it in one line, combine the main points of each body section."
     },
     {
-      id: "t-fallacies-2",
-      domain: "thinking",
-      category: "logical-fallacies",
-      grades: [7, 8, 9, 10],
-      band: "6-8",
-      level: "Logical Fallacies II · Gr 7–10",
-      title: "Fallacies of Distortion: Straw Man, False Dilemma & Slippery Slope",
-      summary: "Catch exaggerated caricatures, artificial two-choice traps, and unproven chain-reaction fears.",
+      id: "g8-r-soapstone",
+      gradeGroup: "8",
+      domain: "reading",
+      tag: "Primary Sources",
+      title: "Sourcing Primary Documents (SOAPSTone)",
+      summary: "Investigate who created a document, for whom, and why before trusting its claims.",
       steps: [
-        "Straw Man: Twisting an opponent's reasonable position into an extreme, easy-to-knock-down caricature.",
-        "False Dilemma (Either/Or): Pretending only two extreme options exist when practical middle paths exist.",
-        "Slippery Slope: Claiming Step A will inevitably snowball into Disaster Z without proving each intermediate link.",
-        "How to Counter: Restate the real nuanced position, name a 3rd option, or ask for proof of each causal step."
+        "S — Speaker: Who wrote/created this, and what is their role or stake?",
+        "O — Occasion: When and where was it made, and what event triggered it?",
+        "A — Audience: Who was meant to read or hear it (private diary vs. public rally)?",
+        "P — Purpose & S — Subject: What belief or action is the creator trying to spark?",
+        "Tone: What attitude (urgent, proud, angry, cautious) comes through word choice?"
       ],
-      template: "Counter Straw Man: 'My actual claim is [nuanced view], not [extreme caricature].'  |  Counter False Dilemma: 'A third option is...'",
-      example: "'If we move school start times back 20 minutes, soon kids will never wake up before noon and society will collapse!' (Slippery Slope)",
-      tip: "In debates, catching a Straw Man politely earns massive credibility with judges and peers."
+      template: "Because [Speaker] addressed [Audience] during [Occasion] to [Purpose], the source highlights [X] and omits [Y].",
+      example: "Thomas Paine's 1776 'Common Sense' spoke directly to everyday colonists (Audience) to spark independence (Purpose), explaining its urgent, plainspoken tone.",
+      tip: "Read the source attribution line BEFORE reading paragraph one!"
     },
     {
-      id: "t-fallacies-3",
-      domain: "thinking",
-      category: "logical-fallacies",
-      grades: [8, 9, 10, 11],
-      band: "9-12",
-      level: "Logical Fallacies III · Gr 8–11",
-      title: "Fallacies of Evidence: Hasty Generalization, Red Herring & Post Hoc",
-      summary: "Test whether claims actually follow from representative evidence and real causation.",
+      id: "g8-r-historical-lens",
+      gradeGroup: "8",
+      domain: "reading",
+      tag: "Critical Lens",
+      title: "Critical Lens: Historical & Contextual Lens",
+      summary: "See how an era's real events, laws, and fears shape what a text says and assumes.",
       steps: [
-        "Hasty Generalization: Jumping to a sweeping conclusion ('all', 'always') from a tiny or unrepresentative sample.",
-        "Red Herring: Dropping an unrelated dramatic topic to distract attention away from the real question.",
-        "Post Hoc ('After This, Therefore Because of This'): Assuming that because Event B happened after Event A, A caused B (confusing correlation with causation).",
-        "How to Counter: Ask for sample size, steer back to the main question, or check for confounding third factors."
+        "Pin down TWO dates: when the story/event is SET vs. when the author WROTE it.",
+        "Ask: What debates, technologies, crises, or norms dominated society at that exact time?",
+        "Explain how original audiences would have read it before judging it with modern hindsight."
       ],
-      template: "Check: (1) Is the sample big & fair? (2) Does this stay on topic? (3) Did A truly cause B, or just happen first?",
-      example: "'Ice cream sales rise in July and shark attacks rise in July, so ice cream causes shark attacks!' (Post Hoc / Correlation ≠ Causation — hot weather drives both.)",
-      tip: "Watch out for 'sweeping generalizations' using words like 'every', 'never', or 'always' without data."
+      template: "Through a historical lens, [text/detail] reflects [era's conflict/norm] by showing how people navigated [issue].",
+      example: "Reading 'The Crucible' through a 1953 historical lens reveals its 1692 Salem trials directly critique 1950s Red Scare loyalty hearings.",
+      tip: "Context turns puzzling details in older texts into crystal-clear clues!"
     },
     {
-      id: "t-fallacies-4",
-      domain: "thinking",
-      category: "logical-fallacies",
-      grades: [10, 11, 12],
-      band: "9-12",
-      level: "Logical Fallacies IV · Gr 10–12",
-      title: "Advanced Fallacies: Circular Reasoning, False Analogy, Tu Quoque & False Authority",
-      summary: "Dissect subtle reasoning errors in editorials, political speeches, and complex debates.",
+      id: "g8-r-corroborate",
+      gradeGroup: "8",
+      domain: "reading",
+      tag: "Source Verification",
+      title: "Corroboration & Lateral Reading",
+      summary: "Check credibility by comparing multiple accounts and verifying unfamiliar sites.",
       steps: [
-        "Circular Reasoning (Begging the Question): Using your conclusion as your own proof ('This law is fair because it treats everyone fairly').",
-        "False Analogy: Comparing two things that differ in the exact way that matters most.",
-        "Tu Quoque ('You Too' / Whataboutism): Dodging criticism by accusing the critic of hypocrisy instead of answering the claim.",
-        "Appeal to False Authority: Citing a celebrity or expert from an unrelated field as decisive proof."
+        "Corroborate (History): Place 2–3 accounts side-by-side—where do they agree, where do they clash, and who had less reason to distort?",
+        "Lateral Reading (Online): Don't just trust a website's 'About' page—open a new tab to check who funds it and what trusted sources say about it.",
+        "Weigh reliability using expertise, transparent evidence, and independent confirmation."
       ],
-      template: "Expose the hidden gap: 'Comparing X to Y breaks down because [critical structural difference].'",
-      example: "'A famous actor says this new economic tariff will fix inflation, so it must work.' (Appeal to False Authority — acting fame is not economic expertise.)",
-      tip: "Remember the 'Fallacy Fallacy': even if someone commits a fallacy, their conclusion isn't automatically false—it just hasn't been PROVEN yet!"
+      template: "Source A's claim is stronger/weaker because independent Source B [confirms/contradicts] [specific detail].",
+      example: "A viral climate graph loses credibility when lateral reading traces it to a lobbyist blog and NOAA records show a truncated y-axis.",
+      tip: "Fact-checkers spend LESS time staring at one sketchy page and MORE time checking outside sources in a new tab."
     },
     {
-      id: "t-q-costas",
-      domain: "thinking",
-      category: "discussion-debate",
-      grades: [6, 7, 8],
-      band: "6-8",
-      level: "Question Craft · Gr 6–8",
-      title: "Costa's 3 Levels of Discussion Questions",
-      summary: "Level up from basic recall questions to open-ended seminar questions that spark real dialogue.",
+      id: "g8-w-evidence",
+      gradeGroup: "8",
+      domain: "writing",
+      tag: "Evidence Craft",
+      title: "Weaving Strong Evidence (No Quote Bombs)",
+      summary: "Pick crisp micro-quotes and blend them smoothly into your own sentences.",
       steps: [
-        "Level 1 — Gathering (On the Page): Facts directly stated in the text (Who, What, When, Define). Great for quick warm-ups, weak for long discussions.",
-        "Level 2 — Processing (Between the Lines): Compare, infer, analyze motives, or trace cause and effect (Why did..., How does X contrast with Y?).",
-        "Level 3 — Applying & Evaluating (Beyond the Page): Judge ethics, imagine alternatives, or connect to today (To what extent..., What if..., Should...?).",
-        "Bring at least ONE Level 2 and ONE Level 3 question to every seminar!"
+        "Select 'gold nugget' phrases (3–12 words) packed with vivid language or proof instead of copying 4-line blocks.",
+        "Never drop a 'quote bomb' (a quote standing alone as its own sentence). Always give brief speaker/context lead-in.",
+        "Immediately unpack 1–2 exact words or numbers from your quote in the next sentence."
       ],
-      template: "L1: What happened when...? → L2: How does [detail] reveal...? → L3: To what extent should [principle] apply today?",
-      example: "L1: What law did Antigone break? → L2: How does Creon's language show fear of losing authority? → L3: When, if ever, is breaking an unjust law a civic duty?",
-      tip: "If a question can be answered in 3 words and then the room goes silent, upgrade it to Level 2 or 3!"
+      template: "Lead-in + [Author] notes that \"[short micro-quote],\"¹ emphasizing [specific detail].",
+      example: "Weak: 'Winter was harsh. \"We boiled shoe leather.\"' → Strong: Describing the winter siege, Private Martin recalled troops 'boiled shoe leather for broth,'¹ showing supply collapse pushed soldiers to desperation.",
+      tip: "Read your sentence out loud—it should flow like one smooth, grammatical sentence!"
     },
     {
-      id: "t-q-socratic-harkness",
-      domain: "thinking",
-      category: "discussion-debate",
-      grades: [7, 8, 9, 10],
-      band: "6-8",
-      level: "Seminar Skills · Gr 7–10",
-      title: "Effective Questions for Socratic Seminars & Harkness Tables",
-      summary: "Keep student-led discussions text-anchored, collaborative, and inclusive.",
+      id: "g8-w-5para-inf-pers",
+      gradeGroup: "8",
+      domain: "writing",
+      tag: "5-Paragraph Essays",
+      title: "5-Paragraph Informative & Persuasive Essays",
+      summary: "Organize rock-solid 5-paragraph essays that clearly inform or convincingly persuade.",
       steps: [
-        "Opening Launchers: 'Which specific line in the text challenged your thinking most, and why?'",
-        "Text-Anchoring Probes: 'Where in the document do you see evidence for that interpretation?'",
-        "Building & Bridging: 'How does [Name]'s point connect to—or complicate—what [Name 2] said earlier?'",
-        "Inviting Quiet Voices: 'We haven't heard from this side of the table yet—what stood out to you in paragraph 3?'"
+        "Intro (Para 1): Engaging Hook → 2–3 sentences of background/stakes → Clear 3-part Thesis (Informative = 3 key factors; Persuasive = clear stance + why it matters).",
+        "Body Paragraphs (Paras 2–4): One focused point per paragraph using Topic Sentence → 2 pieces of Evidence → Reasoning/Analysis → Transition. (In Persuasive, address a skeptic's concern in Para 4!)",
+        "Conclusion (Para 5): Revisit thesis in fresh words → Synthesize all 3 points → Bigger takeaway or persuasive Call to Action (no brand-new evidence!)."
       ],
-      template: "Build: 'Building on [Name]'s point about [X], look at line [Y]...'  |  Challenge: 'I see why you say [X], yet how do we account for [Y]?'",
-      example: "Instead of 'I disagree with Sam,' try: 'Sam makes a strong point about economic motives, yet on page 4 the author emphasizes religious fear—how might both factors be interacting?'",
-      tip: "In Harkness/Socratic seminars, the goal is deeper shared understanding, NOT 'winning' the conversation."
+      template: "Intro (Hook + Context + Thesis) → Body 1 → Body 2 → Body 3 (or Skeptic Response) → Synthesis Conclusion.",
+      example: "Informative Thesis: The Silk Road reshaped Afro-Eurasia by expanding trade, spreading religions, and sharing new technologies. | Persuasive Thesis: Later school start times improve teen sleep, focus, and morning safety.",
+      tip: "Informative essays explain objectively; Persuasive essays win readers with clear stakes, fairness, and a call to action."
     },
     {
-      id: "t-q-debate-crossex",
-      domain: "thinking",
-      category: "discussion-debate",
-      grades: [8, 9, 10, 11, 12],
-      band: "9-12",
-      level: "Debate Strategy · Gr 8–12",
-      title: "Debate & Cross-Examination Questioning",
-      summary: "Ask crisp, strategic questions in formal debates to expose assumptions, trade-offs, and evidence gaps.",
+      id: "g8-w-ceabeas",
+      gradeGroup: "8",
+      domain: "writing",
+      tag: "Comparative Writing",
+      title: "Comparative Writing: VCS C-E-A-B-E-A-S Formula",
+      summary: "Use Vermont Commons School's signature comparative paragraph formula.",
       steps: [
-        "Clarifying Definitions: 'When your team says \"effective,\" what exact metric are you using to measure success?'",
-        "Testing Evidence & Scope: 'Does your study apply to small rural communities as well as major cities, or only one?'",
-        "Exposing Trade-Offs (Weighing): 'If your policy achieves Goal A, what cost does it impose on Group B, and why is that trade-off worth it?'",
-        "Keep cross-ex questions SHORT (1 sentence)—never give a mini-speech disguised as a question."
+        "C — Comparative Claim: Name BOTH subjects AND the shared lens you're comparing.",
+        "E + A (Subject A): Give 1 concrete fact/quote for Subject A + explain HOW it proves the lens.",
+        "B — Bridge (The Pivot): Link A directly to B (Similarly, Conversely, While X relied on..., Y adapted...).",
+        "E + A (Subject B): Give concrete proof + analysis for Subject B.",
+        "S — Synthesis ('So What?'): Zoom out—what bigger insight does comparing A and B reveal?"
       ],
-      template: "Assumption Check: 'Doesn't your argument assume that [hidden premise]?'  |  Weighing: 'Even if [X] is true, why does it outweigh [Y]?'",
-      example: "In a Younger Dryas or historical policy debate: 'Your team cited climate shift as the sole cause—how do you account for sites where settlement began centuries before the cooling event?'",
-      tip: "Listen closely to your opponent's actual answer; your best follow-up question comes from what they just conceded!"
+      template: "[C] Both A & B [lens]. [E-A]+[A-A]. [B] While A..., B... [E-B]+[A-B]. [S] Ultimately, comparing A & B shows...",
+      example: "Comparing Younger Dryas climate impact vs. social choices—or Stalin's print censorship bridged to modern digital censorship—ends with Synthesis on the lasting human pattern.",
+      tip: "The Bridge (B) and Synthesis (S) turn two separate mini-summaries into true comparative analysis!"
     },
     {
-      id: "t-q-fishbowl-synthesis",
-      domain: "thinking",
-      category: "discussion-debate",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "Advanced Dialogue · Gr 9–12",
-      title: "Fishbowl, Devil's Advocate & Synthesis Prompts",
-      summary: "Break groupthink and elevate high-school discussions toward genuine synthesis.",
+      id: "g8-w-chicago-cite",
+      gradeGroup: "8",
+      domain: "writing",
+      tag: "Chicago Format",
+      title: "VCS Chicago Format II: Books & Online Articles",
+      summary: "Format exact Chicago Style footnotes for books, articles, and websites.",
       steps: [
-        "Devil's Advocate (When everyone agrees too fast): 'What would the strongest thoughtful critic of our consensus argue right now?'",
-        "Perspective Shift: 'How would this policy look to someone with zero political power in that era?'",
-        "Fishbowl Observation Prompts (Outer Circle): Track which claims had evidence, which voices bridged ideas, and what question remains unanswered.",
-        "Closing Synthesis: 'What single idea shifted your mind today, and what new question are we leaving with?'"
+        "Book Footnote: Author First Last, *Title of Book* (City: Publisher, Year), page.",
+        "Online Article / Website: Author First Last, \"Article Title,\" *Website or Publication Name*, Publication Date, URL.",
+        "Key Rules: Use First Name LAST Name (not reversed), separate parts with COMMAS, and end with one period.",
+        "Italics vs. Quotes: Book titles and website/newspaper names are *italicized*; article titles go in \"quotes.\""
       ],
-      template: "Devil's Advocate: 'To test our agreement, how would [opposing perspective] push back?'  |  Synthesis: 'It sounds like we agree on [A], while our core tension is [B].'",
-      example: "When a class unanimously agrees a treaty failed, asking 'What constraints forced the negotiators to sign it anyway?' unlocks richer historical empathy.",
-      tip: "Naming the exact 'core tension' in the final 5 minutes transforms a scattered chat into real insight."
+      template: "Book: First Last, *Book Title* (City: Publisher, Year), 42.  |  Web: First Last, \"Article,\" *Site*, Date, URL.",
+      example: "Eric Foner, *Give Me Liberty!* (New York: Norton, 2020), 118.  |  Jill Lepore, \"The Meaning of the Constitution,\" *The New Yorker*, October 12, 2022, https://...",
+      tip: "No author listed on a trustworthy site? Start the footnote directly with the \"Article Title\" or organization name."
     },
     {
-      id: "t-ef-chunking",
+      id: "g8-t-fallacies-1",
+      gradeGroup: "8",
       domain: "thinking",
-      category: "exec-functioning",
-      grades: [6, 7, 8, 9],
-      band: "6-8",
-      level: "Executive Functioning · Gr 6–9",
-      title: "Task Chunking & The 5-Minute Launch",
-      summary: "Beat overwhelm and procrastination by shrinking giant assignments into tiny, concrete first actions.",
+      tag: "Logical Fallacies",
+      title: "Logical Fallacies I: Ad Hominem, Bandwagon, Emotion & Straw Man",
+      summary: "Spot the 4 most common logical fallacy traps in debates, ads, and social media.",
       steps: [
-        "Never write 'Write Essay' on a to-do list—your brain sees a wall and stalls. Break it into 15-minute physical micro-steps.",
-        "Example micro-steps: (1) Open doc & paste prompt (2 min) → (2) Highlight 3 quotes (10 min) → (3) Draft rough thesis (5 min) → (4) Outline 3 bullet topic sentences (10 min).",
-        "Use the 5-Minute Launch: Tell yourself you only have to work for 5 focused minutes. Starting breaks friction; momentum usually carries you forward."
+        "Ad Hominem: Attacking the speaker's character or age instead of refuting their evidence.",
+        "Bandwagon: Claiming something is right/true just because 'everyone' likes or does it.",
+        "Appeal to Emotion: Pushing fear or guilt to force agreement without real proof.",
+        "Straw Man: Twisting someone's reasonable view into an extreme cartoon version to knock it down easily."
       ],
-      template: "Big Task → Micro-Step 1 (5 min) → Micro-Step 2 (10 min) → Micro-Step 3 (15 min). Check off each tiny win!",
-      example: "Instead of 'Study for History Test', write: '1. Quiz myself on 8 vocab flashcards (7 min). 2. Explain 2 causes aloud without notes (5 min).'",
-      tip: "Start with an 'ugly rough draft'—you can always edit a messy page, you can't edit a blank screen!"
+      template: "Counter politely: 'My actual argument is [nuanced view], not [extreme Straw Man]—let's check the evidence.'",
+      example: "'You can't trust Maya's climate chart—she's in 8th grade!' (Ad Hominem — age doesn't change whether NASA data is accurate.)",
+      tip: "Catching a Straw Man calmly in debate earns instant credibility with listeners!"
     },
     {
-      id: "t-ef-digital-org",
+      id: "g8-t-socratic",
+      gradeGroup: "8",
       domain: "thinking",
-      category: "exec-functioning",
-      grades: [6, 7, 8, 9, 10],
-      band: "6-8",
-      level: "Executive Functioning · Gr 6–10",
-      title: "Google Drive, Binder & File-Naming Organization",
-      summary: "Build a frictionless system so you never lose a draft, rubric, or handout before a deadline.",
+      tag: "Discussion Questions",
+      title: "Socratic Seminar & Harkness Question Stems",
+      summary: "Keep student-led discussions text-anchored, respectful, and inclusive.",
       steps: [
-        "Create one master Google Drive folder per year → inside it, one folder per class (Social Studies, English, Math, Science, Languages, Arts).",
-        "Use a consistent file-naming pattern: `Class_Unit_Assignment_Name` (e.g., `8SS_Debate_YoungerDryas_Alex`). Never leave files named 'Untitled document'!",
-        "Do a 3-minute 'Friday Reset': file loose papers, clear your downloads/backpack trash, star active current-week docs, and check next week's planner."
+        "Launch: 'Which exact line or claim in the reading challenged you most, and why?'",
+        "Anchor to Text: 'Where in the text do you see evidence supporting that point?'",
+        "Bridge Peers: 'How does [Name]'s point connect to—or complicate—what [Name 2] noticed?'",
+        "Invite Voices: 'We haven't heard from this side yet—what stood out to you in paragraph 3?'"
       ],
-      template: "Folder Tree: 2026-27 → [Class] → [Unit]  |  File Name: [GradeClass]_[Topic]_[YourName]",
-      example: "`9SS_ComparativeEssay_StalinPutin_Jordan` can be found in 2 seconds via Drive search—'Untitled document (14)' wastes 15 minutes.",
-      tip: "A 3-minute Friday Reset saves hours of panic before exams and parent conferences."
+      template: "Build: 'Building on [Name], look at line [X]...'  |  Push back kindly: 'I see [X], yet how do we explain [Y]?'",
+      example: "Instead of 'I disagree with Sam,' try: 'Sam makes a strong case about economic motives, yet page 4 stresses fear—could both be working together?'",
+      tip: "Seminars are about deeper shared understanding, NOT 'winning' over classmates."
     },
     {
-      id: "t-ef-cornell-recall",
+      id: "g8-t-cornell",
+      gradeGroup: "8",
       domain: "thinking",
-      category: "exec-functioning",
-      grades: [7, 8, 9, 10, 11],
-      band: "6-8",
-      level: "Executive Functioning · Gr 7–11",
+      tag: "Exec Functioning",
       title: "Cornell Notes & Active Recall Study System",
-      summary: "Turn class notes into a built-in self-quizzing engine that sticks in long-term memory.",
+      summary: "Turn daily class notes into a fast self-quizzing machine before tests and debates.",
       steps: [
-        "Divide your page into 3 zones: Wide Right Column (class notes & key facts), Narrow Left Column (study questions & vocab cues added after class), Bottom Strip (2-sentence summary).",
-        "Within 24 hours, write 3–5 quiz questions in the left margin that match your right-side notes.",
-        "Study via Active Recall: Cover the right column, answer the left-column questions OUT LOUD from memory, then uncover to check gaps."
+        "Split your page into 3 zones: Wide Right (class notes), Left Margin (quiz questions added after class), Bottom (2-sentence summary).",
+        "Write 3–5 test questions in the left margin matching your right-side notes.",
+        "Study by Active Recall: Cover the right column, answer left questions OUT LOUD from memory, then uncover to check!"
       ],
-      template: "Left (Cue Questions) | Right (Concise Notes & Diagrams) | Bottom (2-Sentence Takeaway Summary).",
-      example: "Left cue: 'How do footnotes differ from a bibliography in Chicago style?' → Cover right side, answer aloud, verify!",
-      tip: "Re-reading highlighted notes feels easy (illusion of mastery); testing yourself with the right side covered actually builds memory."
+      template: "Left (Quiz Questions) | Right (Class Notes) | Bottom (2-Sentence Big Picture Summary).",
+      example: "Left question: 'What does B stand for in C-E-A-B-E-A-S?' → Cover right side, answer aloud, verify!",
+      tip: "Rereading highlighted notes feels easy but fades fast—quizzing yourself aloud locks ideas into memory."
     },
     {
-      id: "t-ef-backward-planning",
+      id: "g8-t-csq-cov",
+      gradeGroup: "8",
       domain: "thinking",
-      category: "exec-functioning",
-      grades: [8, 9, 10, 11, 12],
-      band: "9-12",
-      level: "Executive Functioning · Gr 8–12",
-      title: "Backward Planning & Project Calendars",
-      summary: "Map long essays, debates, and research projects backward from the due date to avoid midnight crunches.",
+      tag: "Thinking Routines",
+      title: "Claim–Support–Question & Circle of Viewpoints",
+      summary: "Test historical claims carefully and step inside multiple perspectives before judging.",
       steps: [
-        "Start on the Due Date in your planner/calendar and build a 1-day 'Buffer Day' right before it for printing, footnotes, or surprises.",
-        "Work backward assigning mini-deadlines: Day -2 Revise & Chicago Check → Day -4 Full Rough Draft → Day -6 Outline & Thesis → Day -8 Sources & Notes.",
-        "Block specific 25-minute work appointments into your real week (around sports, music, and rest) rather than hoping for 'free time'."
+        "Claim–Support–Question: State a Claim → list concrete Support → ask a genuine Question about what's missing or uncertain.",
+        "Circle of Viewpoints: List 4+ stakeholders → step into one ('From the viewpoint of [Role], I notice/fear/want...') → ask one question from their shoes."
       ],
-      template: "Due Date (D) ← D-1 Buffer/Polish ← D-3 Complete Draft ← D-5 Outline/Thesis ← D-7 Research Notes.",
-      example: "For a paper due Friday the 18th: Research done Mon 11th, Outline Wed 13th, Rough Draft Sat 15th, Revision & Footnotes Tue 16th, Buffer Wed 17th.",
-      tip: "Always multiply your first time estimate by 1.5x—most humans underestimate how long writing and citing take!"
+      template: "CSQ: Claim + Support + Question  |  CoV: 'From the viewpoint of [Role], [event] looks like [X] because [stakes].'",
+      example: "Examining the Transcontinental Railroad through the viewpoints of Chinese workers, Plains Indigenous nations, and railroad owners reveals totally different stakes.",
+      tip: "Historical empathy helps you analyze perspectives accurately—it does NOT mean agreeing with harm."
+    },
+
+    /* ====================================================================
+       GRADE 9 (4 Reading · 4 Writing · 4 Thinking)
+       ==================================================================== */
+    {
+      id: "g9-r-economic-lens",
+      gradeGroup: "9",
+      domain: "reading",
+      tag: "Critical Lens",
+      title: "Critical Lens: Economic & Class (Marxist) Lens",
+      summary: "Analyze who owns wealth and resources, who does the labor, and how class shapes power.",
+      steps: [
+        "Map the classes in the text: Who controls land, money, or institutions? Who relies on wages or labor?",
+        "Ask: How does economic status expand freedom for some while trapping others?",
+        "Notice whether the text challenges inequality or presents class hierarchy as 'natural.'"
+      ],
+      template: "Through an economic/class lens, [conflict] stems from unequal control of [resource], showing how [system] protects [group A] over [group B].",
+      example: "In 'The Great Gatsby', old money insulates Tom and Daisy from fallout while working-class George and Myrtle Wilson pay the ultimate price.",
+      tip: "Follow the money, property, and labor—even in texts that never mention the word 'economics'!"
     },
     {
-      id: "t-ef-focus-blocks",
-      domain: "thinking",
-      category: "exec-functioning",
-      grades: [8, 9, 10, 11, 12],
-      band: "9-12",
-      level: "Executive Functioning · Gr 8–12",
-      title: "Focus Blocks (Pomodoro) & Distraction Shields",
-      summary: "Protect deep attention during homework and reading with intentional sprints and environmental design.",
+      id: "g9-r-gender-lens",
+      gradeGroup: "9",
+      domain: "reading",
+      tag: "Critical Lens",
+      title: "Critical Lens: Gender & Feminist Lens",
+      summary: "Examine gender expectations, voice, property, and agency in literature and history.",
       steps: [
-        "Clear the friction zone BEFORE starting: close unrelated browser tabs, put your phone in another room or face-down on Do Not Disturb, keep only 1 task open.",
-        "Run a 20–25 minute Focus Sprint on ONE defined micro-goal, followed by a real 5-minute movement/water break (not endless doomscrolling).",
-        "Keep a 'Parking Lot' sticky note beside you: whenever a random thought pops up ('check soccer schedule'), jot it down in 3 seconds and stay in the sprint."
+        "Track who speaks, leads, owns property, or drives decisions—and who is silenced or judged by appearance/domestic roles.",
+        "Ask: What unwritten rules define 'proper' masculinity or femininity here, and what happens when someone breaks them?",
+        "Decide whether the text reinforces stereotypes, critiques them, or shows resistance."
       ],
-      template: "1 Clear Goal + Phone Away + 25 Min Timer → 5 Min Walk/Stretch → Repeat 2–3x.",
-      example: "Sprint 1: Annotate pages 1–3 of primary source packet. Break: stretch + water. Sprint 2: Draft C-E-A-B-E-A-S paragraph.",
-      tip: "Switching tabs 'just for 10 seconds' costs minutes of mental refocus time—one tab at a time is a superpower."
+      template: "Through a gender lens, [text] reveals how expectations of [norm] restrict [group/character] while granting authority to [other group].",
+      example: "Abigail Adams's 1776 'Remember the Ladies' letter highlights how revolutionary liberty rhetoric coexisted with legal coverture excluding women.",
+      tip: "A gender lens examines pressures placed on ALL genders—including expectations on men and boys."
     },
     {
-      id: "t-ef-metacognition",
+      id: "g9-r-race-lens",
+      gradeGroup: "9",
+      domain: "reading",
+      tag: "Critical Lens",
+      title: "Critical Lens: Race, Identity & Power Lens",
+      summary: "Analyze how racial categories, laws, representation, and grassroots resistance operate.",
+      steps: [
+        "Ask: Whose experience is treated as 'default' or universal, and whose is framed as 'other'?",
+        "Connect individual attitudes to structural forces (laws, citizenship, housing, media framing).",
+        "Highlight moments of agency, dignity, solidarity, and counter-narratives."
+      ],
+      template: "Applying a race and power lens shows that [policy/narrative] relies on [structure/assumption], while [voice] asserts agency by [action].",
+      example: "Comparing mainstream 1950s press vs. Black newspapers covering the Montgomery Bus Boycott reveals radically different framing of grassroots organizing.",
+      tip: "Look at institutions and laws alongside individual beliefs."
+    },
+    {
+      id: "g9-r-rhetoric",
+      gradeGroup: "9",
+      domain: "reading",
+      tag: "Rhetorical Analysis",
+      title: "Rhetorical Analysis (Exigence, Ethos, Pathos, Logos)",
+      summary: "Analyze HOW a speaker's craft choices move a specific audience to think or act.",
+      steps: [
+        "Find the Exigence: What urgent crisis or moment prompted the speech/essay right then?",
+        "Map Ethos (credibility/shared values), Pathos (specific emotion/imagery), and Logos (evidence/reasoning).",
+        "Tie exact craft moves (repetition, contrast, concession, loaded diction) directly to their effect on the audience."
+      ],
+      template: "Using [rhetorical move], [Speaker] appeals to the audience's [value/emotion/logic] in order to [purpose].",
+      example: "In 'Letter from Birmingham Jail', MLK Jr. builds ethos with moderate clergy by citing Augustine and Aquinas before challenging inaction.",
+      tip: "Never just write 'uses pathos'—name the exact emotion (urgency, pride, empathy) and WHY it works!"
+    },
+    {
+      id: "g9-w-summary-vs-analysis",
+      gradeGroup: "9",
+      domain: "writing",
+      tag: "Analysis Craft",
+      title: "Summary vs. Analysis: Breaking Out of Plot Retelling",
+      summary: "Shift body paragraphs from 'what happened next' to 'HOW and WHY it proves your thesis.'",
+      steps: [
+        "Keep plot/historical context to ONE quick clause ('When the treaty collapses...'), then pivot to analytical verbs: reveals, exposes, underscores, challenges, intensifies.",
+        "Ask the '3 Whys' about any quote or event: Why this exact wording/choice? Why at this moment? What bigger consequence does it prove?",
+        "Highlight summary in yellow and analysis in green—aim for at least 70% green!"
+      ],
+      template: "Instead of 'Then X happened...' → Write: 'By [brief context], [Author/Figure] exposes [deeper meaning], proving [thesis point].'",
+      example: "Summary: 'Douglass traded bread for reading lessons.' → Analysis: 'Trading scarce bread for reading lessons proves Douglass prized literacy as the foundation of mental freedom over physical comfort.'",
+      tip: "Watch for 'Then...', 'Next...', and 'After that...'—they usually warn you slipped back into summary."
+    },
+    {
+      id: "g9-w-commentary",
+      gradeGroup: "9",
+      domain: "writing",
+      tag: "Evidence & Analysis",
+      title: "Writing Strong Analysis (3-Step Commentary Ladder)",
+      summary: "Turn one sharp piece of evidence into high-school-ready analytical commentary.",
+      steps: [
+        "Rung 1 — Decode: Explain what the specific quote, number, or fact reveals beneath the surface.",
+        "Rung 2 — Mechanism (How/Why): Explain the cause-and-effect or logic connecting it to your paragraph claim.",
+        "Rung 3 — Significance (So What?): Connect upward to your overarching thesis or larger pattern."
+      ],
+      template: "1) This wording/data reveals... → 2) Because [mechanism], it caused... → 3) Ultimately, this confirms [thesis].",
+      example: "Evidence: 132B gold marks in 1919 reparations. Rung 1: Crushed Weimar recovery. Rung 2: Printing currency sparked hyperinflation wiping out savings. Rung 3: Economic panic eroded trust in democracy.",
+      tip: "Never end a body paragraph on a quote—your own analytical voice always gets the last word!"
+    },
+    {
+      id: "g9-w-5para-comp-arg",
+      gradeGroup: "9",
+      domain: "writing",
+      tag: "5-Paragraph Essays",
+      title: "5-Paragraph Comparative & Argumentative Essays",
+      summary: "Structure high-scoring comparative (point-by-point) and argumentative (with counterclaim) essays.",
+      steps: [
+        "Comparative 5-Para (Point-by-Point): Intro + Comparative Thesis → Body 1 (Lens 1: A vs. B via C-E-A-B-E-A-S) → Body 2 (Lens 2: A vs. B) → Body 3 (Key Contrast: A vs. B) → Synthesis Conclusion.",
+        "Argumentative 5-Para: Intro + 'Although X, Y' Thesis → Body 1 (Proof Pillar 1) → Body 2 (Proof Pillar 2) → Body 3 (Strong Counterclaim + Concession + Rebuttal) → Implications Conclusion.",
+        "Use VCS Chicago footnotes on every cited source across all body paragraphs."
+      ],
+      template: "Comparative: 3 Shared Lenses (A ↔ B each para)  |  Argumentative: 2 Proof Pillars + 1 Counterclaim/Rebuttal Para.",
+      example: "Point-by-Point comparing Athens & Rome: Body 1 = Citizenship · Body 2 = Institutions · Body 3 = Crisis Response (never two disconnected mini-essays!).",
+      tip: "Point-by-Point structure forces real comparison in every single paragraph!"
+    },
+    {
+      id: "g9-w-thesis-craft",
+      gradeGroup: "9",
+      domain: "writing",
+      tag: "Thesis Workshop",
+      title: "Crafting Nuanced Thesis Statements ('Although X, Y')",
+      summary: "Upgrade basic 'list theses' into complex, arguable claims with built-in tension.",
+      steps: [
+        "Check 3 boxes: (1) Debatable & Specific? (2) Answers ALL parts of the prompt? (3) Gives a clear 'Because / How' line of reasoning?",
+        "Use the 'Although X, Y because Z' pattern to show nuance and anticipate counter-evidence.",
+        "Cut vague fillers: 'many ways', 'good and bad', 'throughout history', 'I believe'."
+      ],
+      template: "Although [counter-factor/qualification], [defensible main claim] because [reason 1] and [reason 2].",
+      example: "Weak: 'Social media has good and bad effects.' → Strong: 'Although social media builds niche communities, engagement algorithms erode teen focus by rewarding constant social comparison and notification checking.'",
+      tip: "Your thesis is a promise—make sure every body paragraph keeps one part of that promise."
+    },
+    {
+      id: "g9-t-fallacies-2",
+      gradeGroup: "9",
       domain: "thinking",
-      category: "exec-functioning",
-      grades: [10, 11, 12],
-      band: "9-12",
-      level: "Executive Functioning · Gr 10–12",
+      tag: "Logical Fallacies",
+      title: "Logical Fallacies II: False Dilemma, Slippery Slope, Hasty Gen., Red Herring & Post Hoc",
+      summary: "Spot distorted choices, bad samples, distractions, and fake cause-and-effect.",
+      steps: [
+        "False Dilemma: Pretending only 2 extreme options exist when middle paths exist.",
+        "Slippery Slope: Claiming Step A inevitably causes Disaster Z without proving the middle links.",
+        "Hasty Generalization: Sweeping 'all/always' claim from a tiny or biased sample.",
+        "Red Herring: Dropping a dramatic unrelated side-topic to distract from the real issue.",
+        "Post Hoc: Assuming A caused B just because A happened before B (correlation ≠ causation)."
+      ],
+      template: "Challenge: 'Is there a 3rd option?' · 'How big is your sample?' · 'Did A cause B, or just happen first?'",
+      example: "'Ice cream sales and shark attacks both spike in July, so ice cream causes shark attacks!' (Post Hoc — hot summer weather drives both.)",
+      tip: "Whenever you hear 'always', 'never', or 'either/or', pause and test for a fallacy!"
+    },
+    {
+      id: "g9-t-debate-crossex",
+      gradeGroup: "9",
+      domain: "thinking",
+      tag: "Debate Questions",
+      title: "Debate Cross-Examination & Probing Questions",
+      summary: "Ask sharp 1-sentence debate questions that test definitions, assumptions, and trade-offs.",
+      steps: [
+        "Test Definitions: 'When you say \"successful,\" what exact evidence measures success?'",
+        "Test Scope: 'Does your data hold in rural communities as well as major cities?'",
+        "Force Trade-Off Weighing: 'If your plan helps Group A at a cost to Group B, why is that trade-off justified?'",
+        "Keep every cross-ex question to ONE crisp sentence—never give a speech disguised as a question."
+      ],
+      template: "Assumption Check: 'Doesn't your claim assume [hidden premise]?'  |  Weighing: 'Why does [X] outweigh [Y]?'",
+      example: "'Your team credited climate shift as the sole cause—how do you explain sites where farming began before the cooling started?'",
+      tip: "Listen intently to their actual answer; your best follow-up comes straight from what they just admitted!"
+    },
+    {
+      id: "g9-t-backward-pomodoro",
+      gradeGroup: "9",
+      domain: "thinking",
+      tag: "Exec Functioning",
+      title: "Backward Planning & Focus Blocks (Pomodoro)",
+      summary: "Beat midnight essay crunches with calendar milestones and distraction-free 25-min sprints.",
+      steps: [
+        "Backward Plan: Put the Due Date on your calendar → add a 1-day Buffer Day before it → work backward for Revision (-2d), Full Draft (-4d), Outline/Thesis (-6d), Notes (-8d).",
+        "Focus Block: Phone in another room/face-down, 1 tab open, 25-min timer on ONE micro-goal → real 5-min stretch/water break.",
+        "Keep a 'Parking Lot' sticky note to jot random distracting thoughts in 3 seconds without breaking flow."
+      ],
+      template: "Due Date ← Buffer (-1d) ← Revise (-2d) ← Draft (-4d) ← Outline (-6d)  |  25 min sprint → 5 min break.",
+      example: "Sprint 1: Draft comparative thesis + topic sentences. Break: walk & water. Sprint 2: Write Body 1 with Chicago footnotes.",
+      tip: "Multiply your first time estimate by 1.5x—writing and citing always take a bit longer than we guess!"
+    },
+    {
+      id: "g9-t-cec-tug",
+      gradeGroup: "9",
+      domain: "thinking",
+      tag: "Thinking Routines",
+      title: "Connect–Extend–Challenge & Tug-of-War",
+      summary: "Link readings to prior units and visually rank competing forces in tough dilemmas.",
+      steps: [
+        "Connect–Extend–Challenge (Post-Reading): How does this CONNECT to past units? How did it EXTEND your thinking? What still CHALLENGES or puzzles you?",
+        "Tug-of-War (Dilemmas): Draw a rope between Side A ↔ Side B → place strongest evidence 'tugs' at the ends, weaker ones near the middle → add 'What If?' nuance flags."
+      ],
+      template: "CEC: Connect · Extend · Challenge  |  Tug-of-War: Side A Tugs ◄══ ROPE ══► Side B Tugs + 'What If?'",
+      example: "Mapping Reconstruction's Tug-of-War (rapid unity vs. full civil rights enforcement) shows why 1877 had century-long effects.",
+      tip: "Strongest essays directly tackle the biggest 'tug' on the opposing side of the rope!"
+    },
+
+    /* ====================================================================
+       GRADES 11/12 COMBINED ELECTIVE (4 Reading · 4 Writing · 4 Thinking)
+       ==================================================================== */
+    {
+      id: "g1112-r-psych-lens",
+      gradeGroup: "11-12",
+      domain: "reading",
+      tag: "Critical Lens",
+      title: "Critical Lens: Psychological Lens",
+      summary: "Unpack unspoken fears, desires, trauma, and defense mechanisms shaping behavior.",
+      steps: [
+        "Look past surface excuses: What unspoken fear, guilt, insecurity, or desire drives this character or historical actor?",
+        "Spot defense mechanisms: denial, projection (blaming others for your own flaw), rationalization, or repression.",
+        "Anchor every psychological claim in observable text clues—recurring symbols, slips, or contradictions."
+      ],
+      template: "Through a psychological lens, [figure]'s insistence on [behavior] masks an underlying fear of [fear], exposed when [evidence].",
+      example: "Lady Macbeth's obsessive sleepwalking hand-washing exposes repressed guilt contradicting her earlier rationalizations.",
+      tip: "Always ground psychological interpretation in textual proof—never invent unsupported backstory."
+    },
+    {
+      id: "g1112-r-postcolonial-lens",
+      gradeGroup: "11-12",
+      domain: "reading",
+      tag: "Critical Lens",
+      title: "Critical Lens: Postcolonial & Global Lens",
+      summary: "Interrogate how empire, language, borders, and representation shape narratives and resistance.",
+      steps: [
+        "Ask: Who holds the power to map, name, and tell the story of a land and its people?",
+        "Contrast imperial framing ('civilizing mission' myths) with indigenous and postcolonial voices writing back.",
+        "Trace cultural hybridity, language preservation, and enduring political/economic legacies after independence."
+      ],
+      template: "Through a postcolonial lens, [text] critiques/reflects imperial power by showing how [language/law/framing] reshapes identity in [region].",
+      example: "In Achebe's 'Things Fall Apart', shifting to the British District Commissioner's cold summary exposes the erasure inside colonial history-writing.",
+      tip: "Ask: 'Whose map and whose vocabulary are we using to tell this history?'"
+    },
+    {
+      id: "g1112-r-silences",
+      gradeGroup: "11-12",
+      domain: "reading",
+      tag: "Advanced Reading",
+      title: "Reading Against the Grain: Subtext & Archival Silences",
+      summary: "Detect who is missing from the record and what hidden assumptions sit beneath the text.",
+      steps: [
+        "List every group affected by the event—then circle who actually gets to speak in the document.",
+        "Spot euphemisms or passive voice ('mistakes were made') that blur responsibility.",
+        "Identify alternative sources (oral histories, letters, census data, artifacts) needed to recover missing voices."
+      ],
+      template: "While the document foregrounds [stated topic], its silence regarding [omitted group/fact] reveals [hidden bias or power dynamic].",
+      example: "A 19th-century mill ledger celebrates record output per loom while omitting worker injury logs—a silence historians fill using hospital and union records.",
+      tip: "What a source leaves OUT is often just as telling as what it prints."
+    },
+    {
+      id: "g1112-r-synthesis",
+      gradeGroup: "11-12",
+      domain: "reading",
+      tag: "Synthesis Reading",
+      title: "Synthesizing Competing Theses Across Texts",
+      summary: "Put 3+ scholars or sources in direct conversation to carve out your own original claim.",
+      steps: [
+        "Build a 3-column Conversation Matrix: Author · Core Thesis · Key Evidence or Blind Spot.",
+        "Group sources by perspective/lens rather than summarizing them one by one.",
+        "Pinpoint the exact 'hinge point' where authors clash, then stake out your synthesized thesis."
+      ],
+      template: "While [Author A] attributes [event] to [X] and [Author B] emphasizes [Y], synthesizing their evidence shows [original claim].",
+      example: "Combining economic historians and grassroots protest scholars shows economic crisis created the opening that civic courage turned into political transformation.",
+      tip: "Synthesis is a roundtable debate among sources—never a grocery list of isolated summaries."
+    },
+    {
+      id: "g1112-w-chicago-mastery",
+      gradeGroup: "11-12",
+      domain: "writing",
+      tag: "Chicago Format",
+      title: "VCS Chicago Format III: Shortened Notes, Bibliography & Layout",
+      summary: "Polish upper-school seminar and research papers to publication-grade Chicago Style.",
+      steps: [
+        "Shortened Repeat Notes: After citing a source in full once, use: Last Name, *Short Title*, page. (e.g., Foner, *Give Me Liberty!*, 124.)",
+        "Footnotes vs. Bibliography: Footnotes = First Last + commas + specific page (exact evidence). Bibliography = alphabetized Last, First + periods + 0.5\" hanging indent (ALL sources that informed your thinking).",
+        "Paper Setup: 12 pt serif font, double-spaced body, 1\" margins, single-spaced 10 pt footnotes, page numbers top right; block-quote 5+ lines single-spaced, indented 0.5\", NO quote marks."
+      ],
+      template: "Repeat Note: Last, *Short Title*, 124.  |  Bib: Last, First. *Book Title*. City: Publisher, Year.",
+      example: "Note 1: Eric Foner, *Give Me Liberty!* (New York: Norton, 2020), 118.  |  Note 2: Foner, *Give Me Liberty!*, 124.",
+      tip: "Footnotes point to exact lines of proof; your Bibliography credits the full intellectual trail behind your research."
+    },
+    {
+      id: "g1112-w-counterclaim",
+      gradeGroup: "11-12",
+      domain: "writing",
+      tag: "Advanced Argument",
+      title: "Steel-Manning Counterclaims, Concessions & Rebuttals",
+      summary: "Engage the strongest version of rival arguments so your own thesis becomes airtight.",
+      steps: [
+        "Steel-Man: Present the opposing side's BEST evidence accurately and fairly.",
+        "Concede Narrowly: Grant any valid kernel ('Admittedly...' / 'While it is true that...').",
+        "Refute & Outweigh: Pivot ('However, this overlooks...') using broader scope, stronger data, or deeper long-term impact."
+      ],
+      template: "Critics rightly observe that [strong counterclaim]. While [narrow concession], this view overlooks [decisive evidence], proving [rebuttal].",
+      example: "While critics note protected bike lanes remove curb parking, longitudinal city retail data shows increased foot traffic and local sales outweigh parking loss.",
+      tip: "A fair concession makes you sound like an authoritative scholar rather than a partisan debater."
+    },
+    {
+      id: "g1112-w-transitions",
+      gradeGroup: "11-12",
+      domain: "writing",
+      tag: "Essay Cohesion",
+      title: "Idea-Based Transitions & Line of Reasoning",
+      summary: "Replace mechanical 'First / Second / Third' signposts with logical bridges between ideas.",
+      steps: [
+        "Echo a core idea from the previous paragraph in the opening clause of your next topic sentence.",
+        "Signal exact logic: Escalation ('Even more decisively...'), Cause ('Consequently...'), Tension ('Yet this reform stalled when...').",
+        "Read ONLY your thesis + topic sentences back-to-back—they should tell a tight logical story."
+      ],
+      template: "Beyond [previous paragraph's concept], [new claim] further reveals that [link to thesis].",
+      example: "Weak: 'Secondly, cinema also spread propaganda.' → Strong: 'Beyond censoring independent news, the regime actively engineered loyalty through state cinema and youth leagues.'",
+      tip: "If shuffling your body paragraphs randomly doesn't break the essay, tighten your line of reasoning!"
+    },
+    {
+      id: "g1112-w-reverse-outline",
+      gradeGroup: "11-12",
+      domain: "writing",
+      tag: "Revision Lab",
+      title: "Reverse Outlining & Precision Revision",
+      summary: "Diagnose hidden structural drift, repetition, and weak spots in long drafts.",
+      steps: [
+        "Read your finished draft and jot a 1-sentence margin note of what each paragraph ACTUALLY proves.",
+        "Audit every paragraph against your thesis: cut tangents, merge duplicates, and split overloaded paragraphs.",
+        "Finish with a slow Read-Aloud Pass to catch clunky rhythm, weak verbs, and missing Chicago footnotes."
+      ],
+      template: "Check per Paragraph: (1) Real claim? (2) Serves thesis? (3) 70%+ analysis? (4) Smooth Chicago notes?",
+      example: "A senior's reverse outline spots Paragraphs 2 and 4 repeating economic causes; merging them creates room for a sharp counterclaim.",
+      tip: "Revision = re-seeing structure and argument; proofreading punctuation comes LAST."
+    },
+    {
+      id: "g1112-t-fallacies-3",
+      gradeGroup: "11-12",
+      domain: "thinking",
+      tag: "Logical Fallacies",
+      title: "Logical Fallacies III: Circular Reasoning, False Analogy, Tu Quoque & False Authority",
+      summary: "Dissect subtle reasoning errors in editorials, policy speeches, and seminar debates.",
+      steps: [
+        "Circular Reasoning: Using your conclusion as its own proof ('It's fair because it treats people fairly').",
+        "False Analogy: Comparing two things that differ in the exact trait that matters most.",
+        "Tu Quoque ('Whataboutism'): Dodging critique by accusing the critic of hypocrisy instead of answering the claim.",
+        "False Authority: Citing an expert from an unrelated field (or a celebrity) as decisive proof."
+      ],
+      template: "Expose the gap: 'Comparing X to Y breaks down because [critical structural difference].'",
+      example: "'A movie star says this trade tariff will end inflation, so it must work.' (False Authority — acting fame isn't economic expertise.)",
+      tip: "Beware the 'Fallacy Fallacy': spotting a bad argument doesn't automatically prove the opposite—it just means the claim still needs real proof!"
+    },
+    {
+      id: "g1112-t-fishbowl-devil",
+      gradeGroup: "11-12",
+      domain: "thinking",
+      tag: "Seminar Leadership",
+      title: "Fishbowl, Devil's Advocate & Synthesis Prompts",
+      summary: "Break groupthink and drive seminar conversations toward real intellectual depth.",
+      steps: [
+        "Devil's Advocate: 'Everyone agrees quickly—what would the strongest thoughtful critic argue using evidence from the text?'",
+        "Perspective Shift: 'How does this policy look to someone holding zero institutional power?'",
+        "Fishbowl Coaching (Outer Circle): Track who cited text, who bridged voices, and what tension remains unresolved.",
+        "Closing Synthesis: 'It sounds like we agree on [A], while our core unresolved tension is [B].'"
+      ],
+      template: "Devil's Advocate: 'To pressure-test our view, how would [opposing perspective] respond?'",
+      example: "When a class quickly labels a treaty a total failure, asking 'What constraints forced negotiators to sign it anyway?' unlocks nuanced seminar insight.",
+      tip: "Naming the room's 'core unresolved tension' in the final 5 minutes elevates any seminar!"
+    },
+    {
+      id: "g1112-t-metacognition",
+      gradeGroup: "11-12",
+      domain: "thinking",
+      tag: "Exec Functioning",
       title: "Metacognitive Self-Monitoring & Rubric Auditing",
-      summary: "Think about your own thinking before, during, and after major papers or exams.",
+      summary: "Manage complex upper-school projects independently from rubric launch to error log.",
       steps: [
-        "Before Starting: Read the grading rubric FIRST and translate the top column into a 4-item personal checklist.",
-        "Mid-Check: Pause halfway through and ask, 'Am I actually answering the prompt, or drifting into a side story?'",
-        "After Feedback (Error Log): Whenever you get an essay or quiz back, write 1 strength to repeat and 1 concrete habit to fix next time."
+        "Before Starting: Read the top column of the grading rubric and convert it into a 4-item personal checklist.",
+        "Halfway Audit: Pause mid-draft and verify: 'Am I directly answering the prompt, or drifting into background summary?'",
+        "After Feedback (Error Log): Record 1 strength to keep and 1 concrete habit to target on your very next paper."
       ],
-      template: "Plan (Rubric Checklist) → Monitor (Halfway Prompt Check) → Reflect (1 Keep + 1 Fix for Next Assignment).",
-      example: "After losing points for 'dropped quotes' on Essay 1, a student puts 'Highlight every quote & check lead-in' at the top of Essay 2's checklist.",
-      tip: "Treating feedback as data rather than a personal label is the fastest way to level up from B to A writing."
+      template: "Plan (Rubric Checklist) → Monitor (Halfway Prompt Check) → Reflect (1 Keep + 1 Fix).",
+      example: "After feedback notes 'dropped quotes' on Paper 1, placing 'Check quote weave on every paragraph' atop Paper 2's checklist eliminates the habit permanently.",
+      tip: "Treating feedback as neutral data—not a label—is the fastest route to college-level independence."
     },
     {
-      id: "t-routine-stw",
+      id: "g1112-t-compass-4cs",
+      gradeGroup: "11-12",
       domain: "thinking",
-      category: "thinking-routines",
-      grades: [6, 7, 8],
-      band: "6-8",
-      level: "Thinking Routine · Gr 6–8",
-      title: "See – Think – Wonder (Observation Before Interpretation)",
-      summary: "Slow down judgment on primary sources, artifacts, photos, and opening scenes to build sharp inquiry.",
+      tag: "Thinking Routines",
+      title: "Compass Points (E–W–N–S) & The 4 C's Routine",
+      summary: "Analyze complex readings, policies, and big seminar texts from balanced angles.",
       steps: [
-        "SEE: List 5+ purely concrete, observable details (colors, objects, words, expressions) WITHOUT guessing what they mean yet.",
-        "THINK: Based strictly on what you observed, form 2–3 tentative hypotheses ('Because I see X, I think...').",
-        "WONDER: Ask 2–3 genuine curiosity questions that would require research or reading further to answer."
+        "Compass Points: E = Excited (promise) · W = Worrisome (risks) · N = Need to Know (missing data) · S = Stance / Next Step.",
+        "The 4 C's: Connections (links to history/world) · Challenge (claims to push back on) · Concepts (big ideas worth keeping) · Changes (shifts in thinking or action)."
       ],
-      template: "I SEE [concrete detail]... That makes me THINK [inference]... And now I WONDER [open inquiry question]...",
-      example: "Analyzing a Dust Bowl photograph: SEE = cracked soil, covered faces, leaning porch. THINK = prolonged drought forced families to adapt indoors. WONDER = What federal aid reached rural tenants vs. landowners?",
-      tip: "Resist jumping straight to 'Think'—careful 'See' observations uncover clues everyone else misses."
-    },
-    {
-      id: "t-routine-csq",
-      domain: "thinking",
-      category: "thinking-routines",
-      grades: [6, 7, 8, 9],
-      band: "6-8",
-      level: "Thinking Routine · Gr 6–9",
-      title: "Claim – Support – Question (Testing Truth)",
-      summary: "Evaluate any historical interpretation, literary claim, or news headline systematically.",
-      steps: [
-        "CLAIM: State a clear claim or interpretation about the topic or text.",
-        "SUPPORT: Gather specific observations, facts, quotes, or data that back up the claim.",
-        "QUESTION: Ask what isn't fully explained yet—what counter-evidence, edge case, or doubt challenges this claim?"
-      ],
-      template: "Claim: [Statement] → Support: [Evidence backing it] → Question: [What makes me hesitate or wonder what's missing?]",
-      example: "Claim: The invention of the cotton gin reduced enslaved labor. Support: It cleaned cotton 50x faster. Question: Wait—did faster cleaning actually make cotton MORE profitable and expand slavery instead? (Checking data proves yes!)",
-      tip: "Always push yourself to generate a real 'Question' even for claims you already agree with."
-    },
-    {
-      id: "t-routine-cov",
-      domain: "thinking",
-      category: "thinking-routines",
-      grades: [7, 8, 9, 10],
-      band: "6-8",
-      level: "Thinking Routine · Gr 7–10",
-      title: "Circle of Viewpoints (Perspective-Taking)",
-      summary: "Explore multiple stakeholders in a historical dilemma, novel, or civic debate before judging.",
-      steps: [
-        "Brainstorm 4–6 distinct perspectives involved (including bystanders, marginalized groups, or future generations).",
-        "Pick one viewpoint and step into it: 'I am thinking of [topic] from the viewpoint of [role]...'",
-        "Describe what this person notices, values, fears, and wants—then write one question they would ask from their perspective."
-      ],
-      template: "From the viewpoint of [Role], I think [topic] looks like [perspective] because [stakes]. A question from this viewpoint is: [question]?",
-      example: "Examining the Transcontinental Railroad from the viewpoints of Chinese laborers, Plains Indigenous nations, railroad financiers, and homesteaders reveals radically different stakes.",
-      tip: "Understanding a historical viewpoint is empathy for analysis—it does NOT mean excusing harm."
-    },
-    {
-      id: "t-routine-cec",
-      domain: "thinking",
-      category: "thinking-routines",
-      grades: [8, 9, 10, 11],
-      band: "9-12",
-      level: "Thinking Routine · Gr 8–11",
-      title: "Connect – Extend – Challenge (Deep Reading Reflection)",
-      summary: "Link new readings, lectures, or films directly to prior knowledge and unresolved puzzles.",
-      steps: [
-        "CONNECT: How do the ideas in this text connect to something we already studied or something in the world today?",
-        "EXTEND: What new idea, detail, or perspective pushed your thinking in a fresh direction?",
-        "CHALLENGE: What still feels puzzling, controversial, or difficult to reconcile with what you thought before?"
-      ],
-      template: "Connect: This links to... | Extend: This broadened my view by... | Challenge: I'm still wrestling with...",
-      example: "After reading about medieval guilds: Connect = modern labor unions. Extend = guilds also regulated product quality and apprenticeships. Challenge = how did exclusion from guilds affect women and outsiders?",
-      tip: "Use Connect–Extend–Challenge for 3 minutes right after reading to generate effortless seminar talking points!"
-    },
-    {
-      id: "t-routine-tug",
-      domain: "thinking",
-      category: "thinking-routines",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "Thinking Routine · Gr 9–12",
-      title: "Tug-of-War (Mapping Complex Dilemmas)",
-      summary: "Visualize competing forces on an ethical, historical, or policy dilemma—and weigh which 'tugs' pull hardest.",
-      steps: [
-        "Draw a horizontal rope representing a real dilemma (e.g., Free Speech Protections ↔ Preventing Online Harm).",
-        "Brainstorm specific 'tugs' (reasons/evidence) pulling toward Side A and Side B.",
-        "Rank the tugs by strength—place strongest tugs at the far ends, weaker ones near the middle—and add 'What If?' flags above the rope."
-      ],
-      template: "Side A Tugs (Strongest → Moderate) ◄═══ ROPE ═══► Side B Tugs (Moderate → Strongest) + 'What If?' nuance flags.",
-      example: "Mapping Reconstruction's dilemma between rapid national reconciliation vs. full enforcement of civil rights clarifies why federal withdrawal in 1877 had lasting consequences.",
-      tip: "Strongest essays acknowledge the biggest tug on the OTHER side of the rope before making their judgment."
-    },
-    {
-      id: "t-routine-compass-step",
-      domain: "thinking",
-      category: "thinking-routines",
-      grades: [9, 10, 11, 12],
-      band: "9-12",
-      level: "Thinking Routine · Gr 9–12",
-      title: "Compass Points (E–W–N–S) & Step Inside",
-      summary: "Evaluate big proposals, civic decisions, or characters' choices from four balanced angles.",
-      steps: [
-        "E — Excited: What is promising or positive about this idea/event?",
-        "W — Worrisome: What risks, downsides, or unintended harms concern you?",
-        "N — Need to Know: What missing facts, voices, or data do you need before deciding?",
-        "S — Stance / Suggestion: Based on E–W–N, what is your current informed stance or next move?"
-      ],
-      template: "E (Excited) · W (Worrisome) · N (Need to Know) · S (Stance/Next Step).",
-      example: "Evaluating AI tools in classrooms via Compass Points prevents knee-jerk 'ban it / love it' reactions and surfaces concrete Need-to-Know questions about learning and attribution.",
-      tip: "Never skip 'N (Need to Know)'—it turns snap opinions into genuine research questions."
-    },
-    {
-      id: "t-routine-4cs",
-      domain: "thinking",
-      category: "thinking-routines",
-      grades: [10, 11, 12],
-      band: "9-12",
-      level: "Thinking Routine · Gr 10–12",
-      title: "The 4 C's Routine (Connections, Challenges, Concepts, Changes)",
-      summary: "Structure high-level nonfiction and literature discussions around four analytical pillars.",
-      steps: [
-        "Connections: What links do you draw between the text and other history, literature, or personal experience?",
-        "Challenge: Which claims, assumptions, or positions in the text do you want to push back on?",
-        "Concepts: Which 1–2 key concepts or big ideas from the text are worth holding onto permanently?",
-        "Changes: What shifts in attitude, thinking, or action does the text suggest for you or society?"
-      ],
-      template: "1) Connection · 2) Challenge · 3) Key Concept · 4) Change in thinking or action.",
-      example: "Discussing 'The New Jim Crow' or an essay on climate policy through the 4 C's ensures students don't only summarize—they interrogate concepts and implications.",
-      tip: "Assign each table member one 'C' to kick off a fast, energetic small-group discussion."
+      template: "E–W–N–S (Proposals/Dilemmas)  |  4 C's: Connections · Challenges · Concepts · Changes (Seminar Texts).",
+      example: "Running Compass Points on classroom AI or urban zoning stops knee-jerk reactions and surfaces sharp Need-to-Know research questions.",
+      tip: "Assign each person at your table one 'C' to launch a lively, zero-awkward-silence discussion!"
     }
   ];
 
   return {
-    categories: CATEGORIES,
+    gradeAreas: GRADE_AREAS,
     skills: SKILLS
   };
 })();

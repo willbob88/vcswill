@@ -1,7 +1,7 @@
 /* ==========================================================================
-   VCS GRADES 6–12 SOCIAL STUDIES & ELA SKILLS HUB — INTERACTIVITY ENGINE
-   Renders all Reading, Writing & Thinking skills from skills-data.js, drives
-   live multi-filtering + search, colorful Material feedback, and Pet Coins.
+   VCS SKILLS HELP — INTERACTIVITY & VISITOR LEVEL-UP BAR CONTROLLER
+   Cleanly renders Grades 6, 8, 9 & 11/12 Combined Elective, drives effortless
+   filtering & search, and rewards every exploration with haptics, visuals & XP.
    ========================================================================== */
 (function () {
   "use strict";
@@ -9,30 +9,21 @@
   var DATA = window.VCS_SKILLS_DATA;
   if (!DATA) return;
 
-  var MASTERED_STORAGE_KEY = "vcswill_hub_mastered_v2";
+  var MASTERED_KEY = "vcswill_hub_mastered_v3";
   var masteredMap = {};
   try {
-    var saved = JSON.parse(localStorage.getItem(MASTERED_STORAGE_KEY) || "[]");
-    if (Array.isArray(saved)) {
-      saved.forEach(function (id) { masteredMap[id] = true; });
-    }
-  } catch (e) {
-    /* ignore */
-  }
+    var saved = JSON.parse(localStorage.getItem(MASTERED_KEY) || "[]");
+    if (Array.isArray(saved)) saved.forEach(function (id) { masteredMap[id] = true; });
+  } catch (e) { /* ignore */ }
 
   var state = {
-    skill: "all",
     grade: "all",
-    category: "all",
+    skill: "all",
     query: ""
   };
 
   function saveMastered() {
-    try {
-      localStorage.setItem(MASTERED_STORAGE_KEY, JSON.stringify(Object.keys(masteredMap)));
-    } catch (e) {
-      /* ignore */
-    }
+    try { localStorage.setItem(MASTERED_KEY, JSON.stringify(Object.keys(masteredMap))); } catch (e) { /* ignore */ }
   }
 
   function escapeHtml(str) {
@@ -44,30 +35,24 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. RENDER SKILLS INTO READING, WRITING, AND THINKING COLUMNS
+     1. BUILD GRADE-BY-GRADE SECTIONS (6, 8, 9, 11/12 ELECTIVE)
      ------------------------------------------------------------------------ */
   function buildSkillCard(sk) {
-    var catInfo = DATA.categories[sk.category] || { label: sk.category };
     var isDone = Boolean(masteredMap[sk.id]);
-
     var details = document.createElement("details");
-    details.className = "skill-item" + (isDone ? " is-explored" : "");
+    details.className = "skill-item" + (isDone ? " is-done-card" : "");
     details.setAttribute("data-id", sk.id);
     details.setAttribute("data-domain", sk.domain);
-    details.setAttribute("data-cat", sk.category);
-    details.setAttribute("data-grades", sk.grades.join(","));
+    details.setAttribute("data-grade", sk.gradeGroup);
 
     var stepsHtml = sk.steps.map(function (st) {
       return "<li>" + escapeHtml(st) + "</li>";
     }).join("");
 
     details.innerHTML =
-      '<summary class="skill-summary" data-no-auto-plus>' +
+      '<summary class="skill-summary">' +
         "<span>" +
-          '<span class="skill-meta">' +
-            '<span class="skill-cat-tag">' + escapeHtml(catInfo.label) + "</span>" +
-            "<span>" + escapeHtml(sk.level) + "</span>" +
-          "</span>" +
+          '<span class="skill-meta"><span class="skill-cat-tag">' + escapeHtml(sk.tag) + "</span></span>" +
           '<span class="skill-title">' + escapeHtml(sk.title) + "</span>" +
           '<span class="skill-tagline">' + escapeHtml(sk.summary) + "</span>" +
         "</span>" +
@@ -77,24 +62,27 @@
         '<ol class="skill-steps">' + stepsHtml + "</ol>" +
         '<div class="skill-template"><strong>Formula / Frame:</strong> ' + escapeHtml(sk.template) + "</div>" +
         '<p class="skill-example"><strong>Example:</strong> ' + escapeHtml(sk.example) + "</p>" +
-        '<p class="skill-tip"><strong>Pro Tip:</strong> ' + escapeHtml(sk.tip) + "</p>" +
-        '<div class="skill-footer">' +
-          '<span class="skill-grade-label">Grades ' + sk.grades[0] + (sk.grades.length > 1 ? "–" + sk.grades[sk.grades.length - 1] : "") + "</span>" +
-          '<div class="skill-btn-row">' +
-            '<button type="button" class="copy-tpl-btn" data-no-auto-plus>Copy Frame</button>' +
-            '<button type="button" class="mastery-btn' + (isDone ? " is-done" : "") + '" data-no-auto-plus' + (isDone ? " disabled" : "") + ">" +
-              (isDone ? "✓ Mastered" : "Mark Understood (+10 Coins)") +
-            "</button>" +
-          "</div>" +
+        '<p class="skill-tip"><strong>Tip:</strong> ' + escapeHtml(sk.tip) + "</p>" +
+        '<div class="skill-btn-row">' +
+          '<button type="button" class="copy-tpl-btn">Copy Frame (+8 XP)</button>' +
+          '<button type="button" class="mastery-btn' + (isDone ? " is-done" : "") + '"' + (isDone ? " disabled" : "") + ">" +
+            (isDone ? "✓ Got It!" : "✓ Got It! (+20 XP & +10 Coins)") +
+          "</button>" +
         "</div>" +
       "</div>";
 
-    /* Expanding any skill card gives colorful Material "+1" & multi-area motivation! */
+    /* Expanding any skill gives strong haptic + XP growth + Pet Coins */
+    var openedOnce = false;
     details.addEventListener("toggle", function () {
       updateToggleAllLabel();
       if (details.open && window.VCS_FEEDBACK) {
         var summaryEl = details.querySelector(".skill-summary");
-        window.VCS_FEEDBACK.trackAreaInteraction("skill:" + sk.id, summaryEl, sk.domain);
+        var xpAmt = openedOnce ? 3 : 12;
+        if (!openedOnce) {
+          openedOnce = true;
+          window.VCS_FEEDBACK.bankHubCoins(2);
+        }
+        window.VCS_FEEDBACK.awardVisitorXp(xpAmt, "skill:" + sk.id, summaryEl, sk.domain);
       }
     });
 
@@ -103,11 +91,11 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(sk.template).then(function () {
           copyBtn.textContent = "✓ Copied!";
-          setTimeout(function () { copyBtn.textContent = "Copy Frame"; }, 1800);
+          setTimeout(function () { copyBtn.textContent = "Copy Frame (+8 XP)"; }, 1800);
         });
       }
       if (window.VCS_FEEDBACK) {
-        window.VCS_FEEDBACK.reward(copyBtn, "+1 Frame Copied!", "cobalt");
+        window.VCS_FEEDBACK.awardVisitorXp(8, "copy:" + sk.id, copyBtn, "thinking", "✓ Frame Copied! +8 XP");
       }
     });
 
@@ -117,101 +105,67 @@
       masteredMap[sk.id] = true;
       saveMastered();
 
-      details.classList.add("is-explored");
+      details.classList.add("is-done-card");
       masteryBtn.classList.add("is-done");
       masteryBtn.disabled = true;
-      masteryBtn.textContent = "✓ Mastered";
-
-      var count = Object.keys(masteredMap).length;
-      var hitMilestone = count % 3 === 0;
-      var stamps = Math.floor(count / 3);
-      updateProgressUI();
+      masteryBtn.textContent = "✓ Got It!";
 
       if (window.VCS_FEEDBACK) {
-        if (hitMilestone) {
-          window.VCS_FEEDBACK.bankHubCoins(25);
-          window.VCS_FEEDBACK.celebrate(masteryBtn, "★ Stamp #" + stamps + "! +25 Pet Coins");
-          window.VCS_FEEDBACK.showMotivationBanner(
-            "★ Mastery Stamp #" + stamps + " Unlocked!",
-            "3 more skills mastered! +25 Star Coins banked for your Mythic Pet Arena companion.",
-            "gold"
-          );
-        } else if (window.VCS_FEEDBACK.rollCuriosityBonus()) {
-          window.VCS_FEEDBACK.bankHubCoins(20);
-          window.VCS_FEEDBACK.curiosityBurst(masteryBtn, "✦ Lucky Spark! +20 Pet Coins");
-        } else {
-          window.VCS_FEEDBACK.bankHubCoins(10);
-          window.VCS_FEEDBACK.reward(masteryBtn, "✓ +1 Mastered · +10 Coins", "emerald");
-        }
-        syncCoinBadges();
+        window.VCS_FEEDBACK.bankHubCoins(10);
+        window.VCS_FEEDBACK.spawnConfetti(masteryBtn, 22, sk.domain);
+        window.VCS_FEEDBACK.awardVisitorXp(20, "done:" + sk.id, masteryBtn, sk.domain, "★ Got It! +20 XP · +10 Coins");
       }
     });
 
     return details;
   }
 
-  function renderAllSkills() {
-    var containers = {
-      reading: document.getElementById("list-reading"),
-      writing: document.getElementById("list-writing"),
-      thinking: document.getElementById("list-thinking")
-    };
-    Object.keys(containers).forEach(function (k) {
-      if (containers[k]) containers[k].innerHTML = "";
-    });
+  function renderGradeSections() {
+    var host = document.getElementById("grade-sections-host");
+    if (!host) return;
+    host.innerHTML = "";
 
-    DATA.skills.forEach(function (sk) {
-      var target = containers[sk.domain];
-      if (target) {
-        target.appendChild(buildSkillCard(sk));
-      }
+    DATA.gradeAreas.forEach(function (ga) {
+      var section = document.createElement("section");
+      section.className = "grade-block";
+      section.id = "grade-" + ga.id;
+      section.setAttribute("data-grade", ga.id);
+
+      section.innerHTML =
+        '<div class="grade-block-header">' +
+          "<h2>" + escapeHtml(ga.label) + "</h2>" +
+          '<p class="grade-block-focus">' + escapeHtml(ga.focus) + "</p>" +
+        "</div>" +
+        '<div class="skill-grid">' +
+          '<div class="skill-column skill-column--reading" data-skill="reading">' +
+            '<h3 class="skill-heading skill-heading--reading"><span>📖 Reading</span><span class="skill-count-pill">4</span></h3>' +
+            '<div class="skill-list"></div>' +
+          "</div>" +
+          '<div class="skill-column skill-column--writing" data-skill="writing">' +
+            '<h3 class="skill-heading skill-heading--writing"><span>✍️ Writing</span><span class="skill-count-pill">4</span></h3>' +
+            '<div class="skill-list"></div>' +
+          "</div>" +
+          '<div class="skill-column skill-column--thinking" data-skill="thinking">' +
+            '<h3 class="skill-heading skill-heading--thinking"><span>🧠 Thinking</span><span class="skill-count-pill">4</span></h3>' +
+            '<div class="skill-list"></div>' +
+          "</div>" +
+        "</div>";
+
+      var gradeSkills = DATA.skills.filter(function (s) { return s.gradeGroup === ga.id; });
+      gradeSkills.forEach(function (sk) {
+        var list = section.querySelector('.skill-column[data-skill="' + sk.domain + '"] .skill-list');
+        if (list) list.appendChild(buildSkillCard(sk));
+      });
+
+      host.appendChild(section);
     });
   }
 
   /* ------------------------------------------------------------------------
-     2. REFERENCE TABS & QUICK-JUMP BUTTONS
+     2. SIMPLE FILTERING & INSTANT SEARCH
      ------------------------------------------------------------------------ */
-  var refTabs = document.querySelectorAll("[data-ref-tab]");
-  var refPanels = document.querySelectorAll("[data-ref-panel]");
-
-  refTabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      var target = tab.getAttribute("data-ref-tab");
-      refTabs.forEach(function (btn) {
-        var active = btn === tab;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", String(active));
-      });
-      refPanels.forEach(function (panel) {
-        panel.hidden = panel.getAttribute("data-ref-panel") !== target;
-      });
-      if (window.VCS_FEEDBACK) {
-        var dom = target === "reading-ref" ? "reading" : target === "writing-ref" ? "writing" : "thinking";
-        window.VCS_FEEDBACK.trackAreaInteraction("reftab:" + target, tab, dom, "+1 Cheat Sheet");
-      }
-    });
-  });
-
-  document.querySelectorAll("[data-jump-cat]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var cat = btn.getAttribute("data-jump-cat") || "all";
-      state.category = cat;
-      state.skill = (DATA.categories[cat] && DATA.categories[cat].domain) || "all";
-      applyFilters();
-      var dir = document.getElementById("skills-directory");
-      if (dir) dir.scrollIntoView({ behavior: "smooth" });
-      if (window.VCS_FEEDBACK) {
-        window.VCS_FEEDBACK.trackAreaInteraction("jump:" + cat, btn, state.skill, "+1 Jump!");
-      }
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     3. LIVE MULTI-FILTERING & SEARCH
-     ------------------------------------------------------------------------ */
-  var skillButtons = document.querySelectorAll("[data-skill-filter]");
   var gradeButtons = document.querySelectorAll("[data-grade-filter]");
-  var catButtons = document.querySelectorAll("[data-cat-filter]");
+  var skillButtons = document.querySelectorAll("[data-skill-filter]");
   var searchInput = document.getElementById("skill-search");
   var statusEl = document.getElementById("filter-status");
   var emptyStateEl = document.getElementById("empty-state");
@@ -221,132 +175,98 @@
 
   function updateToggleAllLabel() {
     if (!toggleAllBtn) return;
-    var visibleItems = document.querySelectorAll(".skill-column:not(.is-hidden) .skill-item:not(.is-hidden)");
+    var visible = document.querySelectorAll(".grade-block:not(.is-hidden) .skill-column:not(.is-hidden) .skill-item:not(.is-hidden)");
     var openCount = 0;
-    visibleItems.forEach(function (item) {
-      if (item.open) openCount += 1;
-    });
-    allExpanded = visibleItems.length > 0 && openCount === visibleItems.length;
+    visible.forEach(function (item) { if (item.open) openCount += 1; });
+    allExpanded = visible.length > 0 && openCount === visible.length;
     toggleAllBtn.textContent = allExpanded ? "Collapse all" : "Expand all";
-    toggleAllBtn.hidden = visibleItems.length === 0;
+    toggleAllBtn.hidden = visible.length === 0;
   }
 
   function applyFilters() {
-    skillButtons.forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-skill-filter") === state.skill);
-    });
     gradeButtons.forEach(function (btn) {
       btn.classList.toggle("is-active", btn.getAttribute("data-grade-filter") === state.grade);
     });
-    catButtons.forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-cat-filter") === state.category);
+    skillButtons.forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-skill-filter") === state.skill);
     });
 
     var q = state.query.trim().toLowerCase();
     var totalVisible = 0;
-    var visibleCols = 0;
 
-    document.querySelectorAll(".skill-column").forEach(function (col) {
-      var dom = col.getAttribute("data-skill");
-      var domMatches = state.skill === "all" || dom === state.skill;
-      var colVisible = 0;
+    document.querySelectorAll(".grade-block").forEach(function (block) {
+      var gradeId = block.getAttribute("data-grade");
+      var gradeMatches = state.grade === "all" || gradeId === state.grade;
+      var visibleCols = 0;
 
-      col.querySelectorAll(".skill-item").forEach(function (item) {
-        var cat = item.getAttribute("data-cat");
-        var grades = (item.getAttribute("data-grades") || "").split(",");
-        var text = item.textContent.toLowerCase();
+      block.querySelectorAll(".skill-column").forEach(function (col) {
+        var dom = col.getAttribute("data-skill");
+        var domMatches = state.skill === "all" || dom === state.skill;
+        var colCount = 0;
 
-        var matches =
-          domMatches &&
-          (state.grade === "all" || grades.indexOf(state.grade) !== -1) &&
-          (state.category === "all" || cat === state.category) &&
-          (!q || text.indexOf(q) !== -1);
+        col.querySelectorAll(".skill-item").forEach(function (item) {
+          var matches = gradeMatches && domMatches && (!q || item.textContent.toLowerCase().indexOf(q) !== -1);
+          item.classList.toggle("is-hidden", !matches);
+          if (matches) colCount += 1;
+        });
 
-        item.classList.toggle("is-hidden", !matches);
-        if (matches) colVisible += 1;
+        var showCol = gradeMatches && domMatches && colCount > 0;
+        col.classList.toggle("is-hidden", !showCol);
+        var pill = col.querySelector(".skill-count-pill");
+        if (pill) pill.textContent = String(colCount);
+
+        if (showCol) {
+          visibleCols += 1;
+          totalVisible += colCount;
+        }
       });
 
-      var showCol = domMatches && colVisible > 0;
-      col.classList.toggle("is-hidden", !showCol);
-      var countPill = document.getElementById("count-" + dom);
-      if (countPill) countPill.textContent = String(colVisible);
-
-      if (showCol) {
-        visibleCols += 1;
-        totalVisible += colVisible;
+      var grid = block.querySelector(".skill-grid");
+      if (grid) {
+        grid.classList.toggle("is-single-skill", visibleCols === 1);
+        grid.classList.toggle("is-two-skills", visibleCols === 2);
       }
+
+      block.classList.toggle("is-hidden", !(gradeMatches && visibleCols > 0));
     });
 
-    var grid = document.getElementById("skill-grid");
-    if (grid) {
-      grid.classList.toggle("is-single-skill", visibleCols === 1);
-      grid.classList.toggle("is-two-skills", visibleCols === 2);
-    }
-
-    if (emptyStateEl) {
-      emptyStateEl.hidden = totalVisible > 0;
-    }
+    if (emptyStateEl) emptyStateEl.hidden = totalVisible > 0;
 
     if (statusEl) {
+      var gradeNames = { all: "Grades 6, 8, 9 & 11/12", "6": "Grade 6", "8": "Grade 8", "9": "Grade 9", "11-12": "Grades 11/12 Elective" };
       var parts = [
         "Showing " + totalVisible + (totalVisible === 1 ? " skill" : " skills"),
-        state.grade === "all" ? "Grades 6–12" : "Grade " + state.grade
+        gradeNames[state.grade] || "All Grades"
       ];
-      if (state.skill !== "all") {
-        parts.push(state.skill.charAt(0).toUpperCase() + state.skill.slice(1));
-      }
-      if (state.category !== "all" && DATA.categories[state.category]) {
-        parts.push(DATA.categories[state.category].label);
-      }
+      if (state.skill !== "all") parts.push(state.skill.charAt(0).toUpperCase() + state.skill.slice(1));
       if (q) parts.push("“" + state.query.trim() + "”");
       statusEl.textContent = parts.join(" · ");
     }
 
     if (resetBtn) {
-      resetBtn.hidden =
-        state.skill === "all" &&
-        state.grade === "all" &&
-        state.category === "all" &&
-        !q;
+      resetBtn.hidden = state.grade === "all" && state.skill === "all" && !q;
     }
 
     updateToggleAllLabel();
   }
-
-  skillButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      state.skill = btn.getAttribute("data-skill-filter") || "all";
-      if (state.category !== "all" && DATA.categories[state.category] && state.skill !== "all" && DATA.categories[state.category].domain !== state.skill) {
-        state.category = "all";
-      }
-      applyFilters();
-      if (window.VCS_FEEDBACK) {
-        window.VCS_FEEDBACK.trackAreaInteraction("domain:" + state.skill, btn, state.skill === "all" ? "hub" : state.skill, "+1 " + btn.textContent);
-      }
-    });
-  });
 
   gradeButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       state.grade = btn.getAttribute("data-grade-filter") || "all";
       applyFilters();
       if (window.VCS_FEEDBACK) {
-        window.VCS_FEEDBACK.trackAreaInteraction("grade:" + state.grade, btn, "hub", state.grade === "all" ? "+1 All Grades" : "+1 Grade " + state.grade);
+        var label = state.grade === "all" ? "All Grades" : state.grade === "11-12" ? "Grades 11/12" : "Grade " + state.grade;
+        window.VCS_FEEDBACK.awardVisitorXp(4, "grade:" + state.grade, btn, "hub", "+4 XP · " + label);
       }
     });
   });
 
-  catButtons.forEach(function (btn) {
+  skillButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var cat = btn.getAttribute("data-cat-filter") || "all";
-      state.category = cat;
-      if (cat !== "all" && DATA.categories[cat]) {
-        state.skill = DATA.categories[cat].domain;
-      }
+      state.skill = btn.getAttribute("data-skill-filter") || "all";
       applyFilters();
       if (window.VCS_FEEDBACK) {
-        var dom = (DATA.categories[cat] && DATA.categories[cat].domain) || "hub";
-        window.VCS_FEEDBACK.trackAreaInteraction("cat:" + cat, btn, dom, "+1 " + btn.textContent);
+        window.VCS_FEEDBACK.awardVisitorXp(4, "domain:" + state.skill, btn, state.skill === "all" ? "hub" : state.skill, "+4 XP · " + btn.textContent);
       }
     });
   });
@@ -360,9 +280,8 @@
 
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
-      state.skill = "all";
       state.grade = "all";
-      state.category = "all";
+      state.skill = "all";
       state.query = "";
       if (searchInput) searchInput.value = "";
       applyFilters();
@@ -373,99 +292,62 @@
     toggleAllBtn.addEventListener("click", function () {
       var targetOpen = !allExpanded;
       document
-        .querySelectorAll(".skill-column:not(.is-hidden) .skill-item:not(.is-hidden)")
-        .forEach(function (item) {
-          item.open = targetOpen;
-        });
+        .querySelectorAll(".grade-block:not(.is-hidden) .skill-column:not(.is-hidden) .skill-item:not(.is-hidden)")
+        .forEach(function (item) { item.open = targetOpen; });
       updateToggleAllLabel();
     });
   }
 
   /* ------------------------------------------------------------------------
-     4. SCHOLAR MOMENTUM WIDGET, BANKED COINS & CALM MODE
+     3. LIVE VISITOR EXPLORER LEVEL BAR & PET COIN SYNC
      ------------------------------------------------------------------------ */
-  function syncCoinBadges() {
+  function syncVisitorBar(leveledUp) {
     if (!window.VCS_FEEDBACK) return;
+    var prog = window.VCS_FEEDBACK.getVisitorProgress();
     var coins = window.VCS_FEEDBACK.getBankedHubCoins();
+
+    var iconEl = document.getElementById("visitor-icon");
+    var levelTextEl = document.getElementById("visitor-level-text");
+    var fillEl = document.getElementById("visitor-meter-fill");
+    var barEl = document.getElementById("visitor-progressbar");
+    var nextEl = document.getElementById("visitor-xp-next");
+    var coinsChip = document.getElementById("visitor-coins-chip");
     var navBadge = document.getElementById("hub-coin-badge");
+    var barWrap = document.getElementById("visitor-bar");
+
+    if (iconEl) iconEl.textContent = prog.icon;
+    if (levelTextEl) levelTextEl.textContent = "Lv. " + prog.level + " · " + prog.title;
+    if (fillEl) fillEl.style.width = prog.pct + "%";
+    if (barEl) barEl.setAttribute("aria-valuenow", String(prog.pct));
+    if (nextEl) {
+      nextEl.textContent = prog.next
+        ? prog.xpToNext + " XP to Lv. " + prog.next.level
+        : "MAX LEGEND (" + prog.xp + " XP)";
+    }
+    if (coinsChip) coinsChip.textContent = "★ " + coins + " Pet Coins";
     if (navBadge) {
       navBadge.hidden = coins <= 0;
       navBadge.textContent = "+" + coins + " Coins";
     }
-    var momCoins = document.getElementById("momentum-coins-pill");
-    if (momCoins) {
-      momCoins.textContent = coins + " Banked Coins";
+
+    if (leveledUp && barWrap) {
+      barWrap.classList.remove("is-levelup-flash");
+      void barWrap.offsetWidth;
+      barWrap.classList.add("is-levelup-flash");
     }
   }
 
-  function updateProgressUI() {
-    var masteredCount = Object.keys(masteredMap).length;
-    var stampsEarned = Math.floor(masteredCount / 3);
-    var cyclePos = masteredCount % 3;
-    var showFull = masteredCount > 0 && cyclePos === 0;
+  document.addEventListener("vcs:visitorxp", function (ev) {
+    syncVisitorBar(Boolean(ev.detail && ev.detail.leveledUp));
+  });
+  document.addEventListener("vcs:hubcoins", function () { syncVisitorBar(false); });
 
-    var frLabelEl = document.getElementById("fr-label");
-    if (frLabelEl) {
-      frLabelEl.textContent = stampsEarned > 0
-        ? "Stamps: " + stampsEarned + " (" + cyclePos + "/3)"
-        : "Next Stamp: " + cyclePos + "/3";
-    }
-    [1, 2, 3].forEach(function (n, i) {
-      var dot = document.getElementById("fr-dot-" + n);
-      if (dot) dot.classList.toggle("is-filled", showFull ? true : i < cyclePos);
-    });
-
-    var studyCounterEl = document.getElementById("study-counter");
-    if (studyCounterEl && masteredCount > 0) {
-      studyCounterEl.hidden = false;
-      studyCounterEl.textContent = masteredCount + " mastered";
-    }
-
-    var exploreStats = window.VCS_FEEDBACK ? window.VCS_FEEDBACK.getExploreStats() : { areas: 0 };
-    var areasEl = document.getElementById("momentum-areas");
-    var mastEl = document.getElementById("momentum-mastered");
-    var stampsEl = document.getElementById("momentum-stamps");
-    if (areasEl) areasEl.textContent = String(exploreStats.areas);
-    if (mastEl) mastEl.textContent = String(masteredCount);
-    if (stampsEl) stampsEl.textContent = String(stampsEarned);
-
-    var thresholds = [3, 6, 10, 15, 22, 30];
-    var nextGoal = 30;
-    var prevGoal = 0;
-    for (var t = 0; t < thresholds.length; t++) {
-      if (exploreStats.areas < thresholds[t]) {
-        nextGoal = thresholds[t];
-        prevGoal = t > 0 ? thresholds[t - 1] : 0;
-        break;
-      }
-    }
-    var pct = exploreStats.areas >= 30
-      ? 100
-      : Math.min(100, Math.round(((exploreStats.areas - prevGoal) / (nextGoal - prevGoal)) * 100));
-    var fillEl = document.getElementById("momentum-meter-fill");
-    if (fillEl) fillEl.style.width = pct + "%";
-
-    var nextMsgEl = document.getElementById("momentum-next-msg");
-    if (nextMsgEl) {
-      if (exploreStats.areas >= 30) {
-        nextMsgEl.textContent = "👑 Commons Legend! Visit Pet Arena to spend your Star Coins!";
-      } else {
-        var remaining = nextGoal - exploreStats.areas;
-        nextMsgEl.textContent = "Explore " + remaining + " more " + (remaining === 1 ? "area" : "areas") + " to trigger your next motivational bonus!";
-      }
-    }
-
-    syncCoinBadges();
-  }
-
-  document.addEventListener("vcs:explore", updateProgressUI);
-  document.addEventListener("vcs:hubcoins", syncCoinBadges);
-
+  /* Motion / Calm Toggle + Copy Teacher Email */
   var calmBtn = document.getElementById("calm-mode-btn");
   function syncCalmBtn() {
     if (!calmBtn || !window.VCS_FEEDBACK) return;
     var active = window.VCS_FEEDBACK.isCalmMode();
-    calmBtn.textContent = active ? "Calm mode: On" : "Calm mode: Off";
+    calmBtn.textContent = active ? "Motion: Calm" : "Motion: Full";
     calmBtn.setAttribute("aria-pressed", String(active));
   }
   if (calmBtn && window.VCS_FEEDBACK) {
@@ -484,20 +366,17 @@
       if (!email) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(
-          function () {
-            copyStatus.textContent = "Copied " + email + "!";
-          },
-          function () {
-            copyStatus.textContent = email;
-          }
+          function () { copyStatus.textContent = "Copied!"; },
+          function () { copyStatus.textContent = email; }
         );
       } else {
         copyStatus.textContent = email;
       }
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(copyBtn, "✓ Email Copied!", "emerald");
     });
   }
 
-  renderAllSkills();
-  updateProgressUI();
+  renderGradeSections();
   applyFilters();
+  syncVisitorBar(false);
 })();
