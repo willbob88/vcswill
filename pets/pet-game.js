@@ -202,6 +202,8 @@
       pet.ivs = { hp: 10, power: 10, speed: 10, focus: 10 };
     }
     if (typeof pet.shiny !== "boolean") pet.shiny = false;
+    if (typeof pet.radiance !== "number") pet.radiance = 0;
+    if (typeof pet.prismEvolved !== "boolean") pet.prismEvolved = false;
   }
 
   function tickPetCare(pet) {
@@ -239,10 +241,11 @@
   }
 
   function getPetStatusFlags(pet) {
-    if (!pet) return { shiny: false, messy: false, sick: false, hungry: false, runaway: false };
+    if (!pet) return { shiny: false, prism: false, messy: false, sick: false, hungry: false, runaway: false };
     ensurePetCare(pet);
     return {
       shiny: Boolean(pet.shiny),
+      prism: Boolean(pet.prismEvolved),
       messy: pet.care.cleanliness < 40,
       sick: Boolean(pet.care.sick),
       hungry: pet.care.fullness < 40,
@@ -268,6 +271,14 @@
     if (pet.mysticPath === "solar") power = Math.round(power * 1.14);
     else if (pet.mysticPath === "lunar") focus = Math.round(focus * 1.14);
     else if (pet.mysticPath === "astral") speed = Math.round(speed * 1.14);
+
+    /* Chaining Payoff: Prism Evolution Permanent +12% All-Stat Ascension! */
+    if (pet.prismEvolved) {
+      hp = Math.round(hp * 1.12);
+      power = Math.round(power * 1.12);
+      speed = Math.round(speed * 1.12);
+      focus = Math.round(focus * 1.12);
+    }
 
     /* Operant Care Modifiers: Neglect/Sickness penalties vs Happy Synergy boost */
     var care = pet.care;
@@ -350,6 +361,17 @@
     /* Operant Care Inventory, Fixed-Interval Farm, Breeding Hatchery & Battle Mastery */
     if (typeof s.berries !== "number") s.berries = 2;
     if (typeof s.remedies !== "number") s.remedies = 2;
+    if (typeof s.poffins !== "number") s.poffins = 0;
+    if (!s.tokens) s.tokens = { hearts: 0, stardust: 0, bp: 0 };
+    if (typeof s.tokens.hearts !== "number") s.tokens.hearts = 0;
+    if (typeof s.tokens.stardust !== "number") s.tokens.stardust = 0;
+    if (typeof s.tokens.bp !== "number") s.tokens.bp = 0;
+    if (typeof s.shinyCharmActive !== "boolean") s.shinyCharmActive = false;
+    if (!s.shaping) s.shaping = { claimed: [], completed: { hatch_first: true } };
+    if (!Array.isArray(s.shaping.claimed)) s.shaping.claimed = [];
+    if (!s.shaping.completed) s.shaping.completed = { hatch_first: true };
+    s.shaping.completed.hatch_first = true;
+
     if (!s.farm) s.farm = { readyAt: 0 };
     if (typeof s.egg === "undefined") s.egg = null;
     if (typeof s.breedCooldownUntil !== "number") s.breedCooldownUntil = 0;
@@ -364,6 +386,40 @@
         ensurePetCare(p);
         tickPetCare(p);
       });
+    }
+  }
+
+  function addTokens(hearts, stardust, bp) {
+    if (!state) return;
+    ensureDailyFields(state);
+    if (hearts) state.tokens.hearts += hearts;
+    if (stardust) state.tokens.stardust += stardust;
+    if (bp) state.tokens.bp += bp;
+  }
+
+  function getActiveShapingStep() {
+    if (!state || !DATA.shapingSteps) return null;
+    ensureDailyFields(state);
+    for (var i = 0; i < DATA.shapingSteps.length; i++) {
+      var st = DATA.shapingSteps[i];
+      if (state.shaping.claimed.indexOf(st.id) === -1) return st;
+    }
+    return null;
+  }
+
+  function markShapingDone(stepId) {
+    if (!state || !stepId) return;
+    ensureDailyFields(state);
+    if (state.shaping.completed[stepId]) return;
+    state.shaping.completed[stepId] = true;
+    saveState();
+    var active = getActiveShapingStep();
+    if (active && active.id === stepId && window.VCS_FEEDBACK) {
+      window.VCS_FEEDBACK.showMotivationBanner(
+        "🎓 Trainer Journey Step " + active.step + " Ready!",
+        active.icon + " " + active.title + " — Claim your reward on My Pet!",
+        "gold"
+      );
     }
   }
 
@@ -492,6 +548,7 @@
 
     var newLevel = computeLevel(pet.xp);
     var newStage = computeStage(newLevel).stage;
+    if (newStage >= 2) markShapingDone("master_evolve");
 
     saveState();
     renderAll();
@@ -730,15 +787,107 @@
     var grandBtn = document.getElementById("claim-all-quests-btn");
     if (grandBtn) grandBtn.hidden = !grandReady;
 
+    /* Shaping: 6-Step Trainer Journey (Successive Approximations) */
+    var activeShape = getActiveShapingStep();
+    var shapingReady = Boolean(activeShape && state.shaping.completed[activeShape.id]);
+    var shapingCard = document.getElementById("shaping-card");
+    if (shapingCard && DATA.shapingSteps) {
+      var claimedCount = state.shaping.claimed.length;
+      var totalSteps = DATA.shapingSteps.length;
+      var shPill = document.getElementById("shaping-progress-pill");
+      var shPips = document.getElementById("shaping-pips");
+      var shTitle = document.getElementById("shaping-title");
+      var shHint = document.getElementById("shaping-hint");
+      var shReward = document.getElementById("shaping-reward");
+      var shBtn = document.getElementById("shaping-action-btn");
+
+      if (shPips) {
+        shPips.innerHTML = "";
+        for (var si = 0; si < totalSteps; si++) {
+          var spip = document.createElement("span");
+          spip.className = "pip" + (si < claimedCount ? " is-chest" : si === claimedCount && shapingReady ? " is-lit" : "");
+          shPips.appendChild(spip);
+        }
+      }
+
+      if (!activeShape) {
+        shapingCard.classList.remove("is-ready");
+        shapingCard.classList.add("is-complete");
+        if (shPill) shPill.textContent = "🎓 Mastered (6/6) ✓";
+        if (shTitle) shTitle.textContent = "👑 Trainer Journey Complete!";
+        if (shHint) shHint.textContent = "You mastered Care, Quizzes, Bosses, Chaining, Token Exchange & Evolution!";
+        if (shReward) shReward.textContent = "";
+        if (shBtn) shBtn.hidden = true;
+      } else {
+        shapingCard.classList.toggle("is-ready", shapingReady);
+        shapingCard.classList.remove("is-complete");
+        if (shPill) shPill.textContent = "🎓 Step " + activeShape.step + " / " + totalSteps;
+        if (shTitle) shTitle.textContent = activeShape.icon + " " + activeShape.title;
+        if (shHint) shHint.textContent = activeShape.hint;
+        if (shReward) shReward.textContent = "Reward: " + activeShape.rewardLabel;
+        if (shBtn) {
+          shBtn.hidden = false;
+          shBtn.className = "arcade-btn " + (shapingReady ? "arcade-btn--gold" : "arcade-btn--primary arcade-btn--sm");
+          shBtn.textContent = shapingReady ? "🎁 Claim Step " + activeShape.step + "!" : activeShape.cta + " →";
+        }
+      }
+    }
+
+    /* Token Economy Secondary Wallet */
+    var tokHeartsEl = document.getElementById("tok-hearts");
+    var tokDustEl = document.getElementById("tok-stardust");
+    var tokBpEl = document.getElementById("tok-bp");
+    if (tokHeartsEl) tokHeartsEl.textContent = String(state.tokens.hearts || 0);
+    if (tokDustEl) tokDustEl.textContent = String(state.tokens.stardust || 0);
+    if (tokBpEl) tokBpEl.textContent = String(state.tokens.bp || 0);
+
+    /* Chaining: Starlight Kitchen -> Radiance -> Prism Evolution */
+    var radVal = Math.min(100, pet.radiance || 0);
+    var poffinPill = document.getElementById("poffin-stock-pill");
+    if (poffinPill) poffinPill.textContent = "🧁 " + (state.poffins || 0) + " Poffin" + (state.poffins === 1 ? "" : "s");
+    var radValEl = document.getElementById("pet-radiance-val");
+    var radBarEl = document.getElementById("pet-radiance-bar");
+    if (radValEl) radValEl.textContent = pet.prismEvolved ? "100 / 100 · 👑 PRISM ASCENDED!" : radVal + " / 100";
+    if (radBarEl) radBarEl.style.width = (pet.prismEvolved ? 100 : radVal) + "%";
+
+    var link1 = document.getElementById("chain-link-1");
+    var link2 = document.getElementById("chain-link-2");
+    var link3 = document.getElementById("chain-link-3");
+    var link4 = document.getElementById("chain-link-4");
+    var hasBerries = (state.berries || 0) >= 2 || (state.poffins || 0) > 0 || radVal > 0 || pet.prismEvolved;
+    var hasPoffin = (state.poffins || 0) > 0 || radVal > 0 || pet.prismEvolved;
+    var hasRad100 = radVal >= 100 || pet.prismEvolved;
+    if (link1) { link1.classList.toggle("is-done", hasBerries); link1.classList.toggle("is-active", !hasBerries); }
+    if (link2) { link2.classList.toggle("is-done", hasPoffin); link2.classList.toggle("is-active", hasBerries && !hasPoffin); }
+    if (link3) { link3.classList.toggle("is-done", hasRad100); link3.classList.toggle("is-active", hasPoffin && !hasRad100); }
+    if (link4) { link4.classList.toggle("is-done", Boolean(pet.prismEvolved)); link4.classList.toggle("is-active", hasRad100 && !pet.prismEvolved); }
+
+    var craftBtn = document.getElementById("craft-poffin-btn");
+    if (craftBtn) {
+      var canCraft = (state.berries || 0) >= 2 && (state.tokens.stardust || 0) >= 2;
+      craftBtn.disabled = !canCraft;
+      craftBtn.textContent = "🧁 Craft Poffin (2 🍎 + 2 ✨)";
+    }
+    var feedPofBtn = document.getElementById("feed-poffin-btn");
+    if (feedPofBtn) {
+      feedPofBtn.disabled = (state.poffins || 0) <= 0 || pet.prismEvolved || radVal >= 100;
+      feedPofBtn.textContent = pet.prismEvolved ? "👑 Prism Ascended!" : "✨ Feed Poffin (+25 Radiance)";
+    }
+    var prismBtn = document.getElementById("trigger-prism-btn");
+    if (prismBtn) {
+      prismBtn.hidden = pet.prismEvolved || radVal < 100;
+    }
+
     var farmReady = Date.now() >= (state.farm.readyAt || 0);
     var eggReady = Boolean(state.egg && state.egg.steps >= state.egg.target);
+    var prismReady = !pet.prismEvolved && radVal >= 100;
     var statusFlags = getPetStatusFlags(pet);
     var hasCareUrgent = statusFlags.hungry || statusFlags.messy || statusFlags.sick || statusFlags.runaway;
 
     /* Tab Notification Pings */
     var pingPet = document.getElementById("ping-pet");
     if (pingPet) {
-      var petAlerts = (dailyClaimedToday ? 0 : 1) + readyQuestCount + (grandReady ? 1 : 0) + (farmReady ? 1 : 0) + (eggReady ? 1 : 0) + (hasCareUrgent ? 1 : 0);
+      var petAlerts = (dailyClaimedToday ? 0 : 1) + (shapingReady ? 1 : 0) + readyQuestCount + (grandReady ? 1 : 0) + (farmReady ? 1 : 0) + (eggReady ? 1 : 0) + (prismReady ? 1 : 0) + (hasCareUrgent ? 1 : 0);
       pingPet.hidden = petAlerts === 0;
       pingPet.textContent = String(petAlerts);
     }
@@ -750,7 +899,7 @@
 
     /* Pet Stage Card + Care Alerts + IV & Shiny Metadata */
     document.getElementById("pet-display-name").textContent = (pet.shiny ? "★ " : "") + pet.name + " the " + evolvedName;
-    document.getElementById("pet-display-meta").textContent = "Stage " + info.stage.stage + " · " + info.stage.name;
+    document.getElementById("pet-display-meta").textContent = "Stage " + info.stage.stage + " · " + info.stage.name + (pet.prismEvolved ? " · 👑 Prism Radiant" : "");
     document.getElementById("pet-display-band").textContent = "Grades " + state.gradeBand;
     document.getElementById("pet-bond-label").textContent = "♥ Bond Lv. " + info.bondLv;
     var ivLbl = document.getElementById("pet-iv-label");
@@ -763,6 +912,7 @@
       renderTypePill(sp.element, false) +
       '<span class="ability-chip">' + sp.ability.name + "</span>" +
       (pet.shiny ? '<span class="ability-chip" style="border-color:#facc15;color:#fde047;">✨ SHINY</span>' : "") +
+      (pet.prismEvolved ? '<span class="ability-chip" style="border-color:#38bdf8;color:#bae6fd;">👑 PRISM +12%</span>' : "") +
       (pet.mysticPath && pet.mysticPath !== "none" && pathObj ? '<span class="ability-chip" style="border-color:' + pathObj.color + ';color:#fde68a;">' + pathObj.name + "</span>" : "");
 
     /* Negative Reinforcement / Neglect Alert Strip */
@@ -1232,7 +1382,10 @@
             earnedChest = true;
           }
 
-          /* Fixed-Ratio Egg Incubation + Gentle Care Wear */
+          /* Fixed-Ratio Egg Incubation + Gentle Care Wear + Token Economy Stardust */
+          var dustGain = mult >= 2 ? 3 : 2;
+          addTokens(0, dustGain, 0);
+          markShapingDone("first_quiz");
           var hadEgg = Boolean(state.egg && state.egg.steps < state.egg.target);
           advanceEggIncubation();
           quizWearCounter += 1;
@@ -1252,7 +1405,7 @@
             window.VCS_FEEDBACK.celebrate(btn, "🎁 FREE MYSTERY CHEST UNLOCKED!");
           }
 
-          var tags = ["+" + xp + " XP", "+" + coins + " Coins"];
+          var tags = ["+" + xp + " XP", "+" + coins + " Coins", "+" + dustGain + " ✨"];
           if (isFast) tags.push("⚡ FAST BONUS!");
           if (mult > 1) tags.push("🔥 " + mult + "x");
           if (jackpot) tags.push(jackpot);
@@ -1431,6 +1584,7 @@
     }
     if (mode === "boss") {
       bumpDailyQuest("boss1", 1);
+      markShapingDone("first_boss");
       renderDashboard();
     }
     var pInfo = computeStats(pet);
@@ -1598,6 +1752,8 @@
             state.chestProgress = 0;
             state.freeChests += 1;
           }
+          addTokens(0, 2, 0);
+          markShapingDone("first_quiz");
           advanceEggIncubation();
           saveState();
           playTone(isFast ? 720 : 580, 0.14, "triangle");
@@ -1930,19 +2086,20 @@
         state.battleWins = (state.battleWins || 0) + 1;
         state.battleWinStreak = (state.battleWinStreak || 0) + 1;
         state.battleCrateProgress = (state.battleCrateProgress || 0) + 1;
+        addTokens(0, 0, 5);
 
         var winCoins = state.nuzlockeMode ? e.rewardCoins * 2 : e.rewardCoins;
         var firstTimeBadge = Boolean(e.badge && state.badges.indexOf(e.badge) === -1);
         if (firstTimeBadge) {
           state.badges.push(e.badge);
           state.freeChests += 1;
-          battleState.log.unshift("🏆 VICTORY! Defeated " + e.name + " & earned [" + e.badge + "] + 🎁 Free Mystery Chest!");
+          battleState.log.unshift("🏆 VICTORY! Defeated " + e.name + " & earned [" + e.badge + "] + 🎁 Free Mystery Chest + 5 ⚔ BP!");
           if (window.VCS_FEEDBACK) {
             window.VCS_FEEDBACK.celebrate(document.getElementById("battle-heading"), "🏆 " + e.badge + "!");
-            window.VCS_FEEDBACK.showMotivationBanner("🏆 VCS Staff Boss Defeated!", "You earned " + e.badge + " + a Free Starlight Mystery Chest!", "gold");
+            window.VCS_FEEDBACK.showMotivationBanner("🏆 VCS Staff Boss Defeated!", "You earned " + e.badge + " + a Free Mystery Chest + 5 ⚔ BP!", "gold");
           }
         } else {
-          battleState.log.unshift("🏆 VICTORY! Earned +" + e.rewardXp + " XP & +" + winCoins + " Coins" + (state.nuzlockeMode ? " (2x Nuzlocke!)" : "!") );
+          battleState.log.unshift("🏆 VICTORY! Earned +" + e.rewardXp + " XP, +" + winCoins + " Coins & +5 ⚔ BP" + (state.nuzlockeMode ? " (2x Nuzlocke!)" : "!"));
         }
 
         /* Fixed Ratio (FR-3): Every 3 Wins => Victory Crate! */
@@ -1950,7 +2107,8 @@
           state.battleCrateProgress = 0;
           winCoins += 65;
           state.remedies += 1;
-          battleState.log.unshift("🏆 3-WIN VICTORY CRATE! Bonus +65 Coins & +1 💊 Remedy!");
+          addTokens(0, 0, 5);
+          battleState.log.unshift("🏆 3-WIN VICTORY CRATE! Bonus +65 Coins, +1 💊 Remedy & +5 ⚔ BP!");
           if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.levelUpShower();
         }
 
@@ -1965,6 +2123,7 @@
         state.coins = Math.max(0, state.coins - lostCoins);
         var prevStreak = state.battleWinStreak || 0;
         state.battleWinStreak = 0;
+        addTokens(0, 0, 2);
         var consXp = DATA.config.sparRewards.lossXp;
 
         if (state.nuzlockeMode && activePet) {
@@ -1980,7 +2139,7 @@
           battleState.log.unshift(
             "💸 DEFEAT PENALTY: Lost -" + lostCoins + " Coins" +
             (prevStreak > 0 ? " & " + prevStreak + "-Win Streak reset!" : "!") +
-            " (+" + consXp + " training XP — heal/care & rematch!)"
+            " (+" + consXp + " XP & +2 ⚔ BP — heal/care & rematch!)"
           );
           awardProgress(consXp, 0, "mixed", 0);
         }
@@ -2375,9 +2534,104 @@
       btn.classList.toggle("is-active", btn.getAttribute("data-custom-tab") === activeCustomTab);
     });
 
+    var tokStrip = document.getElementById("shop-token-strip");
+    if (tokStrip) {
+      tokStrip.hidden = activeCustomTab !== "tokens";
+      var stH = document.getElementById("shop-tok-hearts");
+      var stD = document.getElementById("shop-tok-stardust");
+      var stB = document.getElementById("shop-tok-bp");
+      var stC = document.getElementById("shop-charm-status");
+      if (stH) stH.textContent = String(state.tokens.hearts || 0);
+      if (stD) stD.textContent = String(state.tokens.stardust || 0);
+      if (stB) stB.textContent = String(state.tokens.bp || 0);
+      if (stC) stC.hidden = !state.shinyCharmActive;
+    }
+
     var hintEl = document.getElementById("customize-hint");
     var grid = document.getElementById("customize-grid");
     grid.innerHTML = "";
+
+    if (activeCustomTab === "tokens") {
+      hintEl.textContent = "Exchange secondary tokens earned from Care (♥ Hearts), Quizzes/Farm (✨ Stardust), and Boss Battles (⚔ BP) for Vitamins, Breeding Items & Mythic Looks!";
+      var curMeta = {
+        hearts:   { icon: "♥", label: "Hearts" },
+        stardust: { icon: "✨", label: "Stardust" },
+        bp:       { icon: "⚔", label: "BP" }
+      };
+
+      (DATA.tokenShop || []).forEach(function (tItem) {
+        var cm = curMeta[tItem.currency] || curMeta.hearts;
+        var bal = state.tokens[tItem.currency] || 0;
+        var alreadyOwnedCosm = tItem.type === "cosmetic" && state.owned[tItem.cosmeticCat] && state.owned[tItem.cosmeticCat].indexOf(tItem.cosmeticId) !== -1;
+        var charmActive = tItem.type === "shinyCharm" && state.shinyCharmActive;
+
+        var card = document.createElement("div");
+        card.className = "catalog-item" + (alreadyOwnedCosm || charmActive ? " is-equipped" : "");
+        card.innerHTML =
+          "<div>" +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">' +
+              '<span class="rarity-pill rarity-pill--epic">' + tItem.badge + "</span>" +
+              '<span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:800;">' + cm.icon + " " + tItem.cost + " " + cm.label + "</span>" +
+            "</div>" +
+            '<div style="font-family:var(--font-display);font-weight:700;font-size:0.93rem;">' + tItem.name + "</div>" +
+            '<div style="font-size:0.76rem;color:var(--ink-muted);margin-top:0.18rem;">' + tItem.desc + "</div>" +
+          "</div>";
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "buy-token-" + tItem.id;
+        btn.className = "arcade-btn arcade-btn--sm " + (alreadyOwnedCosm || charmActive ? "" : "arcade-btn--gold");
+        if (alreadyOwnedCosm) {
+          btn.disabled = true;
+          btn.textContent = "Owned ✓";
+        } else if (charmActive) {
+          btn.disabled = true;
+          btn.textContent = "Active on Next Egg ✓";
+        } else {
+          btn.disabled = bal < tItem.cost;
+          btn.textContent = "Exchange (" + tItem.cost + " " + cm.icon + ")";
+          btn.addEventListener("click", function () {
+            if ((state.tokens[tItem.currency] || 0) < tItem.cost) return;
+            state.tokens[tItem.currency] -= tItem.cost;
+
+            if (tItem.type === "vitamin") {
+              pet.bonusStats.hp += 12;
+              pet.bonusStats.power += 4;
+              pet.bonusStats.speed += 4;
+              pet.bonusStats.focus += 4;
+              showToast("💊 Vitamin Tonic used! " + pet.name + " gained +12 HP & +4 Power/Speed/Focus!");
+            } else if (tItem.type === "shinyCharm") {
+              state.shinyCharmActive = true;
+              showToast("✨ Shiny Prism Charm activated! Next hatched Egg has 50% Shiny odds & Min ★★★★ IVs!");
+            } else if (tItem.type === "incubatorCore") {
+              state.breedCooldownUntil = 0;
+              if (state.egg) {
+                state.egg.steps = Math.min(state.egg.target, state.egg.steps + 3);
+                showToast("🥚 Incubator Core surged +3 Quiz Steps into your Egg!");
+              } else {
+                showToast("🥚 Incubator Core cleared your Breeding Nest Cooldown!");
+              }
+            } else if (tItem.type === "poffinPack") {
+              state.poffins = (state.poffins || 0) + 2;
+              showToast("🧁 Gourmet Pack! Added +2 Starlight Poffins to your Kitchen!");
+            } else if (tItem.type === "cosmetic") {
+              if (!state.owned[tItem.cosmeticCat]) state.owned[tItem.cosmeticCat] = [];
+              state.owned[tItem.cosmeticCat].push(tItem.cosmeticId);
+              pet.cosmetics[COSMETIC_META[tItem.cosmeticCat].key] = tItem.cosmeticId;
+              showToast("Unlocked & equipped " + tItem.name + " from Token Vault!");
+            }
+
+            playTone(720, 0.18, "triangle");
+            saveState();
+            renderAll();
+            if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.celebrate(btn, "💎 " + tItem.name + "!");
+          });
+        }
+        card.appendChild(btn);
+        grid.appendChild(card);
+      });
+      return;
+    }
 
     if (activeCustomTab === "skills") {
       var myElem = getSpecies(pet.species).element;
@@ -2696,7 +2950,124 @@
       });
     }
 
-    /* Interactive Pet Tap-to-Bond (+1 ♥ Bond & +Mood!) */
+    /* Shaping: Claim Step or Jump to Target Action */
+    var shapingBtn = document.getElementById("shaping-action-btn");
+    if (shapingBtn) {
+      shapingBtn.addEventListener("click", function () {
+        var step = getActiveShapingStep();
+        if (!step) return;
+        if (state.shaping.completed[step.id]) {
+          state.shaping.claimed.push(step.id);
+          addTokens(step.hearts || 0, step.stardust || 0, step.bp || 0);
+          if (step.chests) state.freeChests += step.chests;
+          if (step.berries) state.berries = (state.berries || 0) + step.berries;
+          awardProgress(step.xp || 0, step.coins || 0, "mixed", 1, shapingBtn);
+          playTone(780, 0.22, "triangle");
+          if (window.VCS_FEEDBACK) {
+            window.VCS_FEEDBACK.vibrate("levelup");
+            window.VCS_FEEDBACK.levelUpShower();
+            window.VCS_FEEDBACK.celebrate(shapingBtn, "🎓 Step " + step.step + " Complete!");
+          }
+          showToast("🎓 Claimed Step " + step.step + ": " + step.rewardLabel + "!");
+        } else {
+          if (step.id === "first_care") {
+            var careEl = document.getElementById("pet-care-actions");
+            if (careEl) careEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else if (step.id === "first_poffin") {
+            var kitEl = document.getElementById("kitchen-chain-card");
+            if (kitEl) kitEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            switchTab(step.actionTab || "quiz");
+          }
+        }
+      });
+    }
+
+    /* Token Economy Quick Vault Jump */
+    var openTokenVaultBtn = document.getElementById("open-token-vault-btn");
+    if (openTokenVaultBtn) {
+      openTokenVaultBtn.addEventListener("click", function () {
+        activeCustomTab = "tokens";
+        switchTab("shop");
+        renderShop();
+      });
+    }
+
+    /* Chaining: Starlight Kitchen -> Craft Poffin -> Raise Radiance -> Prism Evolution! */
+    var craftPoffinBtn = document.getElementById("craft-poffin-btn");
+    if (craftPoffinBtn) {
+      craftPoffinBtn.addEventListener("click", function () {
+        if (!state) return;
+        ensureDailyFields(state);
+        if ((state.berries || 0) < 2 || (state.tokens.stardust || 0) < 2) {
+          showToast("Need 2 🍎 Berries & 2 ✨ Stardust to craft a Starlight Poffin!");
+          return;
+        }
+        state.berries -= 2;
+        state.tokens.stardust -= 2;
+        state.poffins = (state.poffins || 0) + 1;
+        saveState();
+        renderAll();
+        playTone(660, 0.16, "triangle");
+        if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(craftPoffinBtn, "🧁 Crafted +1 Poffin!", "violet");
+        showToast("Baked 1 Starlight Poffin! Feed it to your pet to raise Radiance (+25)!");
+      });
+    }
+
+    var feedPoffinBtn = document.getElementById("feed-poffin-btn");
+    if (feedPoffinBtn) {
+      feedPoffinBtn.addEventListener("click", function () {
+        var pet = getActivePet();
+        if (!pet || !state || (state.poffins || 0) <= 0 || pet.prismEvolved) return;
+        ensurePetCare(pet);
+        if ((pet.radiance || 0) >= 100) return;
+        state.poffins -= 1;
+        pet.radiance = Math.min(100, (pet.radiance || 0) + 25);
+        pet.care.mood = Math.min(100, pet.care.mood + 15);
+        pet.bond = (pet.bond || 0) + 2;
+        addTokens(1, 0, 0);
+        markShapingDone("first_poffin");
+        awardProgress(20, 0, "focus", 1, feedPoffinBtn);
+        playTone(720, 0.18, "triangle");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.celebrate(document.getElementById("pet-stage-art"), "✨ +25 Radiance (" + pet.radiance + "/100)!");
+          if (pet.radiance >= 100) {
+            window.VCS_FEEDBACK.showMotivationBanner(
+              "👑 100 RADIANCE REACHED!",
+              pet.name + " is glowing! Click 'Trigger Prism Evolution!' in Starlight Kitchen for +12% ALL Stats!",
+              "violet"
+            );
+          }
+        }
+        showToast(pet.name + " loved the Starlight Poffin! Radiance is now " + pet.radiance + "/100!");
+      });
+    }
+
+    var triggerPrismBtn = document.getElementById("trigger-prism-btn");
+    if (triggerPrismBtn) {
+      triggerPrismBtn.addEventListener("click", function () {
+        var pet = getActivePet();
+        if (!pet || pet.prismEvolved || (pet.radiance || 0) < 100) return;
+        pet.prismEvolved = true;
+        markShapingDone("master_evolve");
+        saveState();
+        renderAll();
+        playTone(880, 0.28, "triangle");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.vibrate("levelup");
+          window.VCS_FEEDBACK.levelUpShower();
+          window.VCS_FEEDBACK.celebrate(document.getElementById("pet-stage-art"), "👑 PRISM EVOLUTION!");
+          window.VCS_FEEDBACK.showMotivationBanner(
+            "👑 PRISM RADIANT EVOLUTION!",
+            "Behavioral Chain Complete! " + pet.name + " permanently gained +12% to ALL stats & the Prismatic Halo!",
+            "violet"
+          );
+        }
+        showToast("👑 " + pet.name + " triggered Prism Evolution! Permanent +12% ALL Stats!");
+      });
+    }
+
+    /* Interactive Pet Tap-to-Bond (+1 ♥ Bond, +Mood & +1 ♥ Love Heart!) */
     function handlePetBondTap(anchorEl) {
       var pet = getActivePet();
       if (!pet) return;
@@ -2709,6 +3080,7 @@
       pet.bond = (pet.bond || 0) + 1;
       pet.care.mood = Math.min(100, pet.care.mood + 6);
       pet.care.lastTickAt = Date.now();
+      addTokens(1, 0, 0);
       var newBondLv = Math.floor(pet.bond / 10) + 1;
       bumpDailyQuest("bond5", 1);
       saveState();
@@ -2719,7 +3091,7 @@
           window.VCS_FEEDBACK.celebrate(anchorEl, "♥ Bond Level " + newBondLv + "! +3 Max HP!");
           showToast(pet.name + "'s Bond reached Level " + newBondLv + "! (+3 Max HP)");
         } else {
-          window.VCS_FEEDBACK.reward(anchorEl, "♥ +1 Bond & +Mood!", "coral");
+          window.VCS_FEEDBACK.reward(anchorEl, "♥ +1 Bond & +1 Heart!", "coral");
         }
       }
     }
@@ -2766,6 +3138,8 @@
         pet.care.mood = Math.min(100, pet.care.mood + 8);
         pet.bond = (pet.bond || 0) + 1;
         pet.care.lastTickAt = Date.now();
+        addTokens(1, 0, 0);
+        markShapingDone("first_care");
         if (usedBerry) {
           awardProgress(15, 0, "power", 0, careFeedBtn);
         } else {
@@ -2776,16 +3150,16 @@
         if (window.VCS_FEEDBACK) {
           window.VCS_FEEDBACK.reward(
             document.getElementById("pet-stage-art"),
-            wasHungry ? "✨ Hunger Relieved!" : usedBerry ? "🍎 Berry Fed! +15 XP" : "🍎 Yummy! +Fullness",
+            wasHungry ? "✨ Hunger Relieved! +1 ♥" : usedBerry ? "🍎 Berry Fed! +15 XP · +1 ♥" : "🍎 Yummy! +1 ♥ Heart",
             "success"
           );
         }
         showToast(
           wasHungry
-            ? "✨ Hunger alert cleared! " + pet.name + "'s Power is restored!"
+            ? "✨ Hunger alert cleared! " + pet.name + "'s Power is restored (+1 ♥ Heart)!"
             : usedBerry
-            ? "Fed a Starlight Berry! +38% Fullness & +15 XP!"
-            : "Fed " + pet.name + "! (+28% Fullness & +1 Bond)"
+            ? "Fed a Starlight Berry! +38% Fullness, +15 XP & +1 ♥ Heart!"
+            : "Fed " + pet.name + "! (+28% Fullness, +1 Bond & +1 ♥ Heart)"
         );
       });
     }
@@ -2804,20 +3178,22 @@
         pet.care.mood = Math.min(100, pet.care.mood + 10);
         pet.bond = (pet.bond || 0) + 1;
         pet.care.lastTickAt = Date.now();
+        addTokens(1, 0, 0);
+        markShapingDone("first_care");
         saveState();
         renderDashboard();
         playTone(680, 0.14, "sine");
         if (window.VCS_FEEDBACK) {
           window.VCS_FEEDBACK.reward(
             document.getElementById("pet-stage-art"),
-            wasMessy ? "🫧 Mess Cleared! Focus Restored!" : "🫧 Sparkling Clean! +Mood",
+            wasMessy ? "🫧 Mess Cleared! +1 ♥" : "🫧 Sparkling Clean! +1 ♥",
             "cobalt"
           );
         }
         showToast(
           wasMessy
-            ? "🫧 Squeaky clean! Messy dust alert cleared & Focus restored!"
-            : "Washed " + pet.name + "! Sparkling clean (+45% Clean & +1 Bond)"
+            ? "🫧 Squeaky clean! Messy dust alert cleared & Focus restored (+1 ♥ Heart)!"
+            : "Washed " + pet.name + "! Sparkling clean (+45% Clean & +1 ♥ Heart)"
         );
       });
     }
@@ -2841,6 +3217,7 @@
         if (pet.care.fullness < 50) pet.care.fullness = 55;
         if (pet.care.cleanliness < 50) pet.care.cleanliness = 55;
         pet.care.lastTickAt = Date.now();
+        addTokens(1, 0, 0);
         saveState();
         renderDashboard();
         playTone(760, 0.18, "triangle");
@@ -2886,13 +3263,14 @@
         state.farm.readyAt = Date.now() + DATA.config.farmIntervalMs;
         state.berries = (state.berries || 0) + DATA.config.farmRewardBerries;
         state.remedies = (state.remedies || 0) + DATA.config.farmRewardRemedies;
+        addTokens(0, 3, 0);
         awardProgress(10, DATA.config.farmRewardCoins, "mixed", 0, harvestFarmBtn);
         playTone(720, 0.2, "triangle");
         if (window.VCS_FEEDBACK) {
           window.VCS_FEEDBACK.vibrate("levelup");
-          window.VCS_FEEDBACK.celebrate(harvestFarmBtn, "🌾 +" + DATA.config.farmRewardCoins + "c · +2 🍎 · +1 💊!");
+          window.VCS_FEEDBACK.celebrate(harvestFarmBtn, "🌾 +" + DATA.config.farmRewardCoins + "c · +2 🍎 · +1 💊 · +3 ✨!");
         }
-        showToast("Harvested Starlight Farm: +" + DATA.config.farmRewardCoins + " Coins, +2 Berries & +1 Remedy! Next harvest in 15 min.");
+        showToast("Harvested Starlight Farm: +" + DATA.config.farmRewardCoins + " Coins, +2 Berries, +1 Remedy & +3 ✨ Stardust!");
       });
     }
 
@@ -2949,16 +3327,25 @@
       hatchEggBtn.addEventListener("click", function () {
         if (!state || !state.egg || state.egg.steps < state.egg.target) return;
         var egg = state.egg;
+        var usedCharm = Boolean(state.shinyCharmActive);
+        state.shinyCharmActive = false;
         var ivs = rollGenetics(egg.parentAIvs, egg.parentBIvs);
+        if (usedCharm) {
+          ivs.hp = Math.max(12, ivs.hp);
+          ivs.power = Math.max(12, ivs.power);
+          ivs.speed = Math.max(12, ivs.speed);
+          ivs.focus = Math.max(12, ivs.focus);
+        }
         var ivInfo = getIvSummary(ivs);
-        var shinyOdds = state.nuzlockeMode ? DATA.config.shinyNuzlockeChance : DATA.config.shinyBaseChance;
+        var shinyOdds = usedCharm ? 0.50 : state.nuzlockeMode ? DATA.config.shinyNuzlockeChance : DATA.config.shinyBaseChance;
         var isShiny = Math.random() < shinyOdds;
 
         var randomName = DATA.randomNames[Math.floor(Math.random() * DATA.randomNames.length)] || "Starry";
-        var shinyPalettes = ["starlight-gold", "eclipse-violet", "aurora-mint"];
+        var shinyPalettes = ["shiny-nebula", "shiny-aurora", "shiny-solar"];
         var hatchPalette = isShiny ? shinyPalettes[Math.floor(Math.random() * shinyPalettes.length)] : null;
         pendingHatchPet = makePetObj(randomName, egg.speciesId, { ivs: ivs, shiny: isShiny, palette: hatchPalette });
         state.egg = null;
+        markShapingDone("master_evolve");
         saveState();
 
         var sp = getSpecies(pendingHatchPet.species);
@@ -2973,7 +3360,7 @@
           status: { shiny: isShiny }
         });
         document.getElementById("hatch-iv-box").innerHTML =
-          '<div><strong>Genetics Rating:</strong> ' + ivInfo.stars + " (" + ivInfo.pct + "% Perfect IV)</div>" +
+          '<div><strong>Genetics Rating:</strong> ' + ivInfo.stars + " (" + ivInfo.pct + "% Perfect IV)" + (usedCharm ? " · ✨ Charm Boosted!" : "") + "</div>" +
           '<div class="hatch-iv-grid">' +
             '<div class="hatch-iv-cell">HP<br><strong>' + ivs.hp + '/15</strong></div>' +
             '<div class="hatch-iv-cell">PWR<br><strong>' + ivs.power + '/15</strong></div>' +

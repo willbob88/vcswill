@@ -848,6 +848,16 @@ window.PET_ART = (function () {
         '<text x="157" y="34" text-anchor="middle" font-size="13">🍎?</text>' +
         "</g>";
     }
+    if (status.prism) {
+      statusSvg +=
+        '<g class="fx-svg-layer">' +
+        '<ellipse cx="100" cy="24" rx="34" ry="8" fill="none" stroke="#38BDF8" stroke-width="2.4" opacity="0.9"/>' +
+        '<ellipse cx="100" cy="24" rx="26" ry="5.5" fill="none" stroke="#F472B6" stroke-width="2.2" opacity="0.95"/>' +
+        sparkle(100, 14, 6.5, "#FEF08A", 0.99, "svg-twinkle") +
+        sparkle(56, 30, 4.4, "#67E8F9", 0.94, "svg-twinkle") +
+        sparkle(144, 30, 4.4, "#F9A8D4", 0.94, "svg-twinkle") +
+        "</g>";
+    }
     if (status.runaway) {
       statusSvg +=
         '<g class="fx-svg-layer">' +
@@ -879,8 +889,10 @@ window.PET_ART = (function () {
     var fxClass = cosmetics.cardFx && cosmetics.cardFx !== "none" ? " card-fx--" + cosmetics.cardFx : "";
     var frameClass = cosmetics.frame && cosmetics.frame !== "classic" ? " card-frame--" + cosmetics.frame : "";
     var shinyClass = status.shiny ? " card-is-shiny" : "";
+    var prismClass = status.prism ? " card-is-prism" : "";
     var shinyPill = status.shiny ? '<span class="card-shiny-tag">★ SHINY</span>' : "";
-    return '<div class="pet-card-surface' + fxClass + frameClass + shinyClass + '">' + svg + shinyPill + '<div class="card-holo-sheen" aria-hidden="true"></div></div>';
+    var prismPill = status.prism ? '<span class="card-prism-tag">👑 PRISM</span>' : "";
+    return '<div class="pet-card-surface' + fxClass + frameClass + shinyClass + prismClass + '">' + svg + shinyPill + prismPill + '<div class="card-holo-sheen" aria-hidden="true"></div></div>';
   }
 
   return {

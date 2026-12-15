@@ -1212,6 +1212,143 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti { animation: none !i
 }
 
 /* ==========================================================================
+   ADVANCED BEHAVIORAL MECHANICS: SHAPING, CHAINING & TOKEN ECONOMIES
+   ========================================================================== */
+.shaping-banner {
+  margin-bottom: 1.05rem;
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.15rem;
+  background: linear-gradient(135deg, #eef2ff, #fef9c3);
+  border-color: var(--cobalt);
+}
+.shaping-banner.is-ready {
+  background: linear-gradient(135deg, #fef3c7, #dcfce7);
+  border-color: var(--emerald);
+}
+.shaping-banner.is-complete {
+  background: #ecfdf5;
+  border-color: var(--emerald);
+  padding: 0.65rem 1rem;
+}
+.shaping-left { flex: 1 1 320px; min-width: 0; }
+.shaping-top-row { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.3rem; flex-wrap: wrap; }
+.shaping-pips { width: 168px; grid-template-columns: repeat(6, 1fr); }
+.shaping-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--ink); }
+.shaping-hint { font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.1rem; }
+.shaping-reward { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--emerald); margin-top: 0.2rem; }
+
+.token-wallet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  margin-bottom: 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: linear-gradient(90deg, #fff1f2, #f5f3ff, #eff6ff);
+}
+.token-wallet-bar .arcade-btn { width: auto; flex-shrink: 0; }
+.token-chips-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.token-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+}
+.token-chip--hearts { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+.token-chip--dust { background: #f3e8ff; border-color: #9333ea; color: #581c87; }
+.token-chip--bp { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+
+.shop-token-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.72rem;
+  margin-bottom: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--violet);
+  background: linear-gradient(90deg, #fdf2f8, #f5f3ff, #eff6ff);
+}
+.shop-token-strip[hidden] { display: none; }
+.sub-tab--tokens {
+  border-color: var(--violet);
+  color: #5b21b6;
+  font-weight: 800;
+}
+
+.kitchen-card {
+  margin-top: 1rem;
+  padding: 0.82rem 0.92rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: linear-gradient(135deg, #fff7ed, #fdf2f8);
+}
+.chain-steps-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+  margin-top: 0.35rem;
+}
+.chain-link {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-soft);
+  background: #fff;
+  color: var(--ink-muted);
+}
+.chain-link.is-done {
+  background: #dcfce7;
+  border-color: var(--emerald);
+  color: #14532d;
+}
+.chain-link.is-active {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #78350f;
+}
+.chain-arrow { font-weight: 800; color: var(--ink-muted); font-size: 0.74rem; }
+.meter-fill--radiance { background: linear-gradient(90deg, #ec4899, #a855f7, #38bdf8); }
+.kitchen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.card-is-prism {
+  box-shadow: 0 0 0 3px #38bdf8, 0 0 24px rgba(168, 85, 247, 0.55) !important;
+}
+.card-prism-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  border: 1.5px solid #172329;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 960px) {

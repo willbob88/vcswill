@@ -1057,6 +1057,144 @@ window.PET_DATA = (function () {
     "Echo", "Sunny", "Wisp", "Yuzu"
   ];
 
+  /* ------------------------------------------------------------------------
+     11. ADVANCED BEHAVIORAL MECHANICS: SHAPING & TOKEN ECONOMY CATALOG
+     ------------------------------------------------------------------------ */
+  var SHAPING_STEPS = [
+    {
+      id: "hatch_first",
+      step: 1,
+      icon: "🐣",
+      title: "Step 1: Hatch Your First Companion",
+      hint: "Every journey begins with a single step — claim your welcome starter reward!",
+      rewardLabel: "+25 Coins · +3 ✨ Stardust",
+      coins: 25, xp: 15, hearts: 0, stardust: 3, bp: 0, chests: 0,
+      actionTab: "pet", cta: "Ready!"
+    },
+    {
+      id: "first_care",
+      step: 2,
+      icon: "🍎",
+      title: "Step 2: Care Basics (Feed or Wash)",
+      hint: "Use 🍎 Feed or 🫧 Wash under your pet to boost Mood and earn ♥ Love Hearts!",
+      rewardLabel: "+30 Coins · +3 ♥ Love Hearts",
+      coins: 30, xp: 20, hearts: 3, stardust: 0, bp: 0, chests: 0,
+      actionTab: "pet", cta: "Care for Pet"
+    },
+    {
+      id: "first_quiz",
+      step: 3,
+      icon: "⚡",
+      title: "Step 3: Quiz Warm-Up (1 Correct)",
+      hint: "Answer 1 quick question in Grow (Quiz) to grow XP and earn ✨ Stardust!",
+      rewardLabel: "+40 Coins · +4 ✨ Stardust",
+      coins: 40, xp: 25, hearts: 0, stardust: 4, bp: 0, chests: 0,
+      actionTab: "quiz", cta: "Go to Quiz"
+    },
+    {
+      id: "first_boss",
+      step: 4,
+      icon: "⚔",
+      title: "Step 4: Enter the VCS Boss Arena",
+      hint: "Challenge your first VCS Staff Boss to earn ⚔ Battle Points (BP)!",
+      rewardLabel: "+50 Coins · +5 ⚔ Battle Points",
+      coins: 50, xp: 30, hearts: 0, stardust: 0, bp: 5, chests: 0,
+      actionTab: "arena", cta: "Go to Bosses"
+    },
+    {
+      id: "first_poffin",
+      step: 5,
+      icon: "🧁",
+      title: "Step 5: Craft & Feed a Starlight Poffin",
+      hint: "Chain Berries + Stardust in Starlight Kitchen to bake a Poffin and raise Radiance!",
+      rewardLabel: "+60 Coins · +4 ♥ Love Hearts · +2 🍎 Berries",
+      coins: 60, xp: 35, hearts: 4, stardust: 0, bp: 0, chests: 0, berries: 2,
+      actionTab: "pet", cta: "Open Kitchen"
+    },
+    {
+      id: "master_evolve",
+      step: 6,
+      icon: "👑",
+      title: "Step 6: Master Evolution or Breed an Egg",
+      hint: "Reach Stage 2 Evolution (Lv. 4+), trigger Prism Evolution, OR hatch a bred Egg!",
+      rewardLabel: "+150 Coins · +1 🎁 Free Chest · +6 ⚔ BP",
+      coins: 150, xp: 60, hearts: 3, stardust: 3, bp: 6, chests: 1,
+      actionTab: "quiz", cta: "Grow & Evolve"
+    }
+  ];
+
+  var TOKEN_SHOP = [
+    {
+      id: "vitamin-tonic",
+      name: "💊 Stat Vitamin Tonic",
+      type: "vitamin",
+      currency: "bp",
+      cost: 6,
+      badge: "VITAMIN",
+      desc: "Permanent +12 HP, +4 Power, +4 Speed & +4 Focus on your active pet!"
+    },
+    {
+      id: "shiny-charm",
+      name: "✨ Shiny Prism Charm",
+      type: "shinyCharm",
+      currency: "stardust",
+      cost: 6,
+      badge: "BREEDING ITEM",
+      desc: "Guarantees 50% Shiny Odds & Min ★★★★ High-IVs on your next hatched Egg!"
+    },
+    {
+      id: "incubator-core",
+      name: "🥚 Egg Incubator Core",
+      type: "incubatorCore",
+      currency: "hearts",
+      cost: 5,
+      badge: "BREEDING ITEM",
+      desc: "Instantly adds +3 Quiz Steps to your active Egg & clears Nest Cooldown!"
+    },
+    {
+      id: "poffin-pack",
+      name: "🧁 Gourmet Poffin Pack (2x)",
+      type: "poffinPack",
+      currency: "hearts",
+      cost: 4,
+      badge: "RADIANCE CHAIN",
+      desc: "Adds +2 Starlight Poffins immediately (+50 total Radiance toward Prism Evolution)!"
+    },
+    {
+      id: "tok-halo",
+      name: "★ Celestial Halo",
+      type: "cosmetic",
+      cosmeticCat: "headgear",
+      cosmeticId: "halo",
+      currency: "bp",
+      cost: 10,
+      badge: "MYTHIC LOOK",
+      desc: "Exchange Battle Points for the Mythic Celestial Halo headgear!"
+    },
+    {
+      id: "tok-galaxy-eyes",
+      name: "★ Galaxy Swirl Eyes",
+      type: "cosmetic",
+      cosmeticCat: "eyes",
+      cosmeticId: "galaxy",
+      currency: "stardust",
+      cost: 10,
+      badge: "MYTHIC LOOK",
+      desc: "Exchange Stardust for the Mythic Galaxy Swirl eye style!"
+    },
+    {
+      id: "tok-star-sprite",
+      name: "★ Mini Star Sprite",
+      type: "cosmetic",
+      cosmeticCat: "relics",
+      cosmeticId: "star-sprite",
+      currency: "hearts",
+      cost: 10,
+      badge: "MYTHIC LOOK",
+      desc: "Exchange Love Hearts for the Mythic floating Mini Star Sprite companion!"
+    }
+  ];
+
   return {
     config: GAME_CONFIG,
     elements: ELEMENT_TYPES,
@@ -1072,7 +1210,9 @@ window.PET_DATA = (function () {
     questions: TRIAL_QUESTIONS,
     dailyRewards: DAILY_REWARDS,
     dailyQuests: DAILY_QUESTS,
-    randomNames: RANDOM_NAMES
+    randomNames: RANDOM_NAMES,
+    shapingSteps: SHAPING_STEPS,
+    tokenShop: TOKEN_SHOP
   };
 })();
 
