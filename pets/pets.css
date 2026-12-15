@@ -1844,6 +1844,22 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti { animation: none !i
 .boss-card.is-beaten { border-color: var(--emerald); }
 .catalog-item.is-equipped { border-color: var(--emerald); }
 
+body.is-calm-mode .welcome-egg-hero, body.is-calm-mode .egg-icon-bubble,
+body.is-calm-mode .pet-alert-banner, body.is-calm-mode .tab-ping,
+body.is-calm-mode .subtab-dot, body.is-calm-mode .hud-chip--streak.is-fever,
+body.is-calm-mode .quiz-streak-pill.is-fever, body.is-calm-mode .care-btn.is-urgent {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-bob, .svg-spin, .svg-spin-rev, .svg-float-slow, .svg-twinkle, .card-holo-sheen,
+  .fx-pop, .fx-mat-wave, .fx-ripple, .fx-spark, .fx-confetti, .welcome-egg-hero,
+  .egg-icon-bubble, .pet-alert-banner, .tab-ping, .subtab-dot,
+  .hud-chip--streak.is-fever, .quiz-streak-pill.is-fever, .care-btn.is-urgent {
+    animation: none !important;
+  }
+}
+
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
@@ -1855,7 +1871,11 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti { animation: none !i
 }
 
 @media (max-width: 640px) {
+  body { overflow-x: clip; }
   .id-input-row { flex-direction: column; }
+  .id-input-row input, .field input, .field select { font-size: 16px; }
+  .action-card-row { flex-wrap: wrap; }
+  .action-card-btns { width: 100%; justify-content: flex-start; }
   .welcome-hooks-grid { grid-template-columns: 1fr; }
   .pet-subtabs { grid-template-columns: 1fr; }
   .species-grid, .chest-vault-grid, .combatants, .action-grid, .dopamine-strip, .path-grid, .quiz-mini-pips-grid, .boosts-grid { grid-template-columns: 1fr; }
@@ -1863,4 +1883,5 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti { animation: none !i
   .care-actions-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .evo-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .toast { left: 1rem; right: 1rem; bottom: 0.9rem; max-width: none; }
 }

@@ -195,6 +195,15 @@
     return { pct: pct, stars: stars, starsCount: starsCount };
   }
 
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function ensurePetCare(pet) {
     if (!pet) return;
     if (!pet.care) {
@@ -206,6 +215,10 @@
     if (typeof pet.shiny !== "boolean") pet.shiny = false;
     if (typeof pet.radiance !== "number") pet.radiance = 0;
     if (typeof pet.prismEvolved !== "boolean") pet.prismEvolved = false;
+    if (pet.cosmetics) {
+      if (pet.cosmetics.cardFx === "holo-prism") pet.cosmetics.cardFx = "aurora-prism";
+      if (pet.cosmetics.aura === "starlight-halo") pet.cosmetics.aura = "starfall";
+    }
   }
 
   function tickPetCare(pet) {
@@ -559,9 +572,9 @@
         backdrop: sp.defaultBackdrop,
         headgear: "none",
         relic: "none",
-        cardFx: o.shiny ? "holo-prism" : "none",
+        cardFx: o.shiny ? "aurora-prism" : "none",
         frame: o.shiny ? "celestial" : "classic",
-        aura: o.shiny ? "starlight-halo" : "soft",
+        aura: o.shiny ? "starfall" : "soft",
         eyes: "starry"
       }
     };
@@ -1225,7 +1238,7 @@
       var pill = document.createElement("button");
       pill.type = "button";
       pill.className = "sanctuary-pill" + (pObj.id === pet.id ? " is-active" : "");
-      pill.innerHTML = "<strong>" + (pObj.shiny ? "★ " : "") + pObj.name + "</strong><span>Lv. " + pInfo.level + " · " + getEvolvedName(pSp, pInfo.stage.stage) + " · " + pInfo.ivSummary.pct + "% IV</span>";
+      pill.innerHTML = "<strong>" + (pObj.shiny ? "★ " : "") + escapeHtml(pObj.name) + "</strong><span>Lv. " + pInfo.level + " · " + escapeHtml(getEvolvedName(pSp, pInfo.stage.stage)) + " · " + pInfo.ivSummary.pct + "% IV</span>";
       pill.addEventListener("click", function () {
         state.activePetId = pObj.id;
         saveState();
@@ -2902,8 +2915,8 @@
           btn.type = "button";
           btn.className = "recent-id-chip";
           btn.innerHTML =
-            "🪪 <strong>" + entry.displayId + "</strong>" +
-            "<span>" + entry.petName + " · Lv." + entry.level + "</span>";
+            "🪪 <strong>" + escapeHtml(entry.displayId) + "</strong>" +
+            "<span>" + escapeHtml(entry.petName) + " · Lv." + entry.level + "</span>";
           btn.addEventListener("click", function () {
             openStudentId(entry.displayId, false);
           });
@@ -2914,6 +2927,7 @@
       }
     }
 
+    window.scrollTo(0, 0);
     var input = document.getElementById("student-id-input");
     if (input) {
       input.value = currentStudentDisplay || "";
@@ -3031,7 +3045,6 @@
 
     if (window.VCS_FEEDBACK) {
       window.VCS_FEEDBACK.vibrate("levelup");
-      window.VCS_FEEDBACK.playSound("levelup");
       window.VCS_FEEDBACK.levelUpShower();
     }
     dialog.showModal();
@@ -3725,6 +3738,19 @@
         if (!pendingHatchPet || state.pets.length >= DATA.config.maxPets) return;
         var customName = (document.getElementById("hatch-name-input").value || "").trim().slice(0, 18);
         if (customName) pendingHatchPet.name = customName;
+        if (pendingHatchPet.shiny && pendingHatchPet.cosmetics) {
+          var grantPairs = [
+            ["palettes", pendingHatchPet.cosmetics.palette],
+            ["cardFx", pendingHatchPet.cosmetics.cardFx],
+            ["frames", pendingHatchPet.cosmetics.frame],
+            ["auras", pendingHatchPet.cosmetics.aura]
+          ];
+          grantPairs.forEach(function (pair) {
+            if (!pair[1]) return;
+            if (!state.owned[pair[0]]) state.owned[pair[0]] = [];
+            if (state.owned[pair[0]].indexOf(pair[1]) === -1) state.owned[pair[0]].push(pair[1]);
+          });
+        }
         state.pets.push(pendingHatchPet);
         state.activePetId = pendingHatchPet.id;
         var keptName = pendingHatchPet.name;
@@ -3927,9 +3953,12 @@
 
     document.getElementById("copy-battle-code-btn").addEventListener("click", function () {
       var code = document.getElementById("my-battle-code").value;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(function () { showToast("Copied Battle Code! Share with a classmate."); });
-      }
+      var doCopy = window.VCS_FEEDBACK && window.VCS_FEEDBACK.copyText
+        ? window.VCS_FEEDBACK.copyText(code)
+        : (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject());
+      doCopy.then(function () { showToast("Copied Battle Code! Share with a classmate."); }).catch(function () {
+        showToast("Select and copy the Battle Code box above.");
+      });
     });
     document.getElementById("load-practice-rival-btn").addEventListener("click", function () {
       var idx = parseInt(document.getElementById("practice-rival-select").value, 10) || 0;
@@ -4018,11 +4047,31 @@
       });
     }
 
+    /* Safe click-outside-backdrop close for informational modals + battle timer cleanup */
+    ["save-dialog", "chest-dialog", "delete-pet-dialog"].forEach(function (dlgId) {
+      var dlg = document.getElementById(dlgId);
+      if (!dlg) return;
+      dlg.addEventListener("click", function (ev) {
+        if (ev.target === dlg) dlg.close();
+      });
+    });
+    var battleQuizDlg = document.getElementById("battle-quiz-dialog");
+    if (battleQuizDlg) {
+      battleQuizDlg.addEventListener("close", function () { stopBattleQuizTimer(); });
+    }
+
     var saveDialog = document.getElementById("save-dialog");
     function switchStudentIdFlow() {
-      if (saveDialog && saveDialog.open) saveDialog.close();
+      stopQuizTimer();
+      stopBattleQuizTimer();
+      ["save-dialog", "welcome-dialog", "battle-quiz-dialog", "chest-dialog", "hatch-dialog", "delete-pet-dialog"].forEach(function (dlgId) {
+        var dlg = document.getElementById(dlgId);
+        if (dlg && dlg.open) dlg.close();
+      });
       battleState = null;
       quizCurrent = null;
+      pendingHatchPet = null;
+      welcomePendingAction = null;
       state = null;
       try {
         var url = new URL(window.location.href);
@@ -4047,11 +4096,15 @@
     document.getElementById("close-save-dialog").addEventListener("click", function () { saveDialog.close(); });
     document.getElementById("copy-save-code-btn").addEventListener("click", function () {
       if (!state) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(document.getElementById("export-save-code").value).then(function () {
-          showToast("Backup Code copied! Paste it into a Google Doc to move to another computer.");
-        });
-      }
+      var codeVal = document.getElementById("export-save-code").value;
+      var doCopy = window.VCS_FEEDBACK && window.VCS_FEEDBACK.copyText
+        ? window.VCS_FEEDBACK.copyText(codeVal)
+        : (navigator.clipboard ? navigator.clipboard.writeText(codeVal) : Promise.reject());
+      doCopy.then(function () {
+        showToast("Backup Code copied! Paste it into a Google Doc to move to another computer.");
+      }).catch(function () {
+        showToast("Select and copy the Backup Code box above.");
+      });
     });
     document.getElementById("load-save-code-btn").addEventListener("click", function () {
       var decoded = decodeCode("VCS-SAVE-", document.getElementById("import-save-code").value);

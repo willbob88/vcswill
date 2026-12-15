@@ -587,12 +587,18 @@ window.VCS_FEEDBACK = (function () {
     setTimeout(function () { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 310);
   }
 
+  var activeParticles = 0;
+  var MAX_PARTICLES = 140;
+
   function spawnSparks(x, y, count, paletteName) {
-    if (isQuiet()) return;
+    if (isQuiet() || activeParticles >= MAX_PARTICLES) return;
     var colors = PALETTES[paletteName] || (isArcadePage() ? PALETTES.arcade : PALETTES.hub);
-    var total = count || 10;
+    var total = Math.min(count || 10, MAX_PARTICLES - activeParticles);
+    if (total <= 0) return;
     var shapeVariants = ["", " fx-spark--star", " fx-spark--diamond", " fx-spark--ring"];
     var angleOffset = Math.random() * Math.PI * 2; // Micro-variation every click!
+    var frag = document.createDocumentFragment();
+    var nodes = [];
 
     for (var i = 0; i < total; i++) {
       var dot = document.createElement("span");
@@ -613,21 +619,27 @@ window.VCS_FEEDBACK = (function () {
       dot.style.setProperty("--fx-sp-col", col);
       dot.style.setProperty("--fx-dx", dx + "px");
       dot.style.setProperty("--fx-dy", dy + "px");
-      document.body.appendChild(dot);
-
-      (function (node) {
-        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 370);
-      })(dot);
+      frag.appendChild(dot);
+      nodes.push(dot);
     }
+    activeParticles += nodes.length;
+    document.body.appendChild(frag);
+    setTimeout(function () {
+      nodes.forEach(function (node) { if (node.parentNode) node.parentNode.removeChild(node); });
+      activeParticles = Math.max(0, activeParticles - nodes.length);
+    }, 370);
   }
 
   function spawnConfetti(targetOrCoords, count, paletteName) {
-    if (isQuiet()) return;
+    if (isQuiet() || activeParticles >= MAX_PARTICLES) return;
     var pt = targetOrCoords && typeof targetOrCoords.x === "number"
       ? targetOrCoords
       : getCoords(null, targetOrCoords);
     var colors = PALETTES[paletteName] || PALETTES.mythic;
-    var total = count || 28;
+    var total = Math.min(count || 28, MAX_PARTICLES - activeParticles);
+    if (total <= 0) return;
+    var frag = document.createDocumentFragment();
+    var nodes = [];
 
     for (var i = 0; i < total; i++) {
       var piece = document.createElement("span");
@@ -643,11 +655,15 @@ window.VCS_FEEDBACK = (function () {
       piece.style.setProperty("--fx-dx", dx + "px");
       piece.style.setProperty("--fx-dy", dy + "px");
       piece.style.setProperty("--fx-rot", rot + "deg");
-      document.body.appendChild(piece);
-      (function (node) {
-        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 950);
-      })(piece);
+      frag.appendChild(piece);
+      nodes.push(piece);
     }
+    activeParticles += nodes.length;
+    document.body.appendChild(frag);
+    setTimeout(function () {
+      nodes.forEach(function (node) { if (node.parentNode) node.parentNode.removeChild(node); });
+      activeParticles = Math.max(0, activeParticles - nodes.length);
+    }, 950);
   }
 
   function levelUpShower() {
@@ -694,15 +710,51 @@ window.VCS_FEEDBACK = (function () {
       existing.className = "fx-motive-banner";
       existing.setAttribute("role", "status");
       existing.setAttribute("aria-live", "polite");
+      var titleDiv = document.createElement("div");
+      titleDiv.className = "fx-motive-title";
+      var msgDiv = document.createElement("div");
+      msgDiv.className = "fx-motive-msg";
+      existing.appendChild(titleDiv);
+      existing.appendChild(msgDiv);
       document.body.appendChild(existing);
     }
     existing.className = "fx-motive-banner is-visible fx-motive-banner--" + (tone || "gold");
-    existing.innerHTML =
-      '<div class="fx-motive-title">' + title + "</div>" +
-      '<div class="fx-motive-msg">' + message + "</div>";
+    var tNode = existing.querySelector(".fx-motive-title");
+    var mNode = existing.querySelector(".fx-motive-msg");
+    if (tNode) tNode.textContent = String(title || "");
+    if (mNode) mNode.textContent = String(message || "");
 
     clearTimeout(bannerTimer);
     bannerTimer = setTimeout(function () { existing.classList.remove("is-visible"); }, 4000);
+  }
+
+  function legacyCopy(val) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = val;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error("Copy failed"));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function copyText(text) {
+    var val = String(text || "");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(val).catch(function () {
+        return legacyCopy(val);
+      });
+    }
+    return legacyCopy(val);
   }
 
   function reward(targetEl, label, tone) {
@@ -981,6 +1033,7 @@ window.VCS_FEEDBACK = (function () {
     getVisitorProgress: getVisitorProgress,
     awardVisitorXp: awardVisitorXp,
     setCalmMode: setCalmMode,
-    isCalmMode: isCalmMode
+    isCalmMode: isCalmMode,
+    copyText: copyText
   };
 })();

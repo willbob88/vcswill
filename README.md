@@ -1,14 +1,19 @@
-# Vermont Commons School Grades 6–12 Skills Hub & Mythic Pet Arena (`vcswill.com`)
+# Vermont Commons School Skills Hub & Mythic Pet Arena (`vcswill.com`)
 
-A two-part static website hosted on GitHub Pages at **`vcswill.com`**:
+A zero-backend static web application hosted on GitHub Pages at **`vcswill.com`**, built for concurrent classroom use across Grades 6, 8, 9, and 11/12 Combined Elective.
 
-1. **VCS Reading, Writing & Thinking Skills Hub (`index.html`, `skills-data.js`, `script.js`, `styles.css`, `feedback.js`)**
-   - **Reading (16 skills):** Main Idea, Author's Thesis, Close Reading & Annotation, SOAPSTone Primary Source Analysis, OPTIC Visuals, Rhetoric, Lateral Reading, Synthesis, and **6 Critical Lenses** (Historical, Economic/Marxist, Gender/Feminist, Race/Power, Psychological, Postcolonial).
-   - **Writing (18 skills):** RACE, CER, Objective Summarization vs. Analysis, Weaving Evidence (no quote bombs), VCS **C-E-A-B-E-A-S** Comparative Paragraphs, **VCS Chicago Style** Footnotes & Bibliographies, and **5-Paragraph Essay Blueprints** (Informative, Persuasive, Comparative, Argumentative).
-   - **Thinking (21 skills):** Logical Fallacies (4 tiers), Effective Discussion & Debate Questions (Costa's Levels, Socratic/Harkness, Cross-Examination, Fishbowl), Executive Functioning Organization (Task Chunking, Google Drive/Binders, Cornell Notes, Backward Planning, Focus Blocks, Metacognition), and Harvard Project Zero Thinking Routines.
-   - **Material & Colorful Dopamine Feedback:** Every button, tab, filter, and expandable skill fires Material ink ripples, colorful `+1` pops, confetti, multi-area motivational milestones, and banks Star Coins directly into the Pet Arena.
+## 1. VCS Skills Help (`index.html`, `skills-data.js`, `script.js`, `styles.css`, `feedback.js`)
+- **Grade-Organized Skills (48 guides across Grades 6, 8, 9 & 11/12):**
+  - **Reading:** Main Idea, Author's Thesis, Close Reading, SOAPSTone, OPTIC, Rhetoric, Lateral Reading, Synthesis, and Critical Lenses.
+  - **Writing:** RACE, CER, Summary vs. Analysis, Evidence Weaving, VCS C-E-A-B-E-A-S Comparative Paragraphs, VCS Chicago Style (Footnotes & Bibliography), and 5-Paragraph Essay Blueprints.
+  - **Thinking:** Logical Fallacies, Discussion & Debate Questioning (Costa's Levels, Socratic/Harkness), Executive Functioning Organization, and Harvard Project Zero Thinking Routines.
+- **Comprehension-Gated Rewards:** Every skill guide includes a **Quick Check** mini-quiz; Explorer Level Bar XP and Pet Arena Star Coins are awarded only after passing the Quick Check.
+- **Tactile & Auditory Feedback (`feedback.js`):** 6-pillar visual click juice (compression/spring, Material ripples, glints, particle bursts, combo escalation) paired with a zero-dependency Web Audio tactile synthesizer (organic wood/water/marimba timbres, stereo panning, low-volume ceiling, and a cross-page `🔊 Sound` toggle).
 
-2. **Mythic Pet Arena (`pets.html`, `pets/pet-data.js`, `pets/pet-art.js`, `pets/pet-game.js`, `pets/pets.css`)**
-   - **Cute & Mystical Companions:** 6 chibi-mystical species evolving across **5 Stages** + **3 Mystic Ascension Paths** (*Solar*, *Lunar*, *Astral*), interactive **Holographic & Mystical Image Card Effects**, 7 Frames, 7 Auras, 6 Eye Styles, 16 Palettes, 10 Headgear, 9 Relics, 8 Realms, and up to **4 Sanctuary Pet Slots** with a safe **Delete Pet** option.
-   - **Streamlined Quiz-Driven Growth & Quiz-to-Attack Battles:** Students grow pets directly by answering age-appropriate (`6–8` / `9–12`) quizzes with White + Black Hat operant loops (Streak Fever 2x Mode, 12-second Speed Bonus timer, Streak Shields, FR-5 Free Mystery Chests, Variable-Ratio Lucky Jackpots, and rotating 25%-off Flash Vault).
-   - **18 Real VCS Staff Bosses (5 Progressive Tiers):** Challenge Vermont Commons School faculty across their real subject areas—culminating in Head of School Dr. Dexter Mahaffey—where every battle move is powered by answering a question from that educator's subject area!
+## 2. Mythic Pet Arena (`pets.html`, `pets/pet-data.js`, `pets/pet-art.js`, `pets/pet-game.js`, `pets/pets.css`)
+- **Multi-Student ID Portal & Welcome Ceremony:** Students enter a personal Student ID (`vcswill_pet_id_<id>`) to isolate progress on shared devices and receive a personalized White-Hat & Black-Hat welcome celebration with live progress pride, streak/care urgency, and Flash Vault hooks.
+- **Full Operant Conditioning & Behavioral Mechanics:**
+  - All 4 Skinner quadrants: Positive Reinforcement (Feed, Wash, Pet, Quiz/Battle rewards), Negative Reinforcement (clearing Hunger/Dust/Overfed alerts & curing Battle Poison/Paralysis), Positive Punishment (Overfeeding Sluggishness & Resisted-Type Backfire), and Negative Punishment (Neglect Runaway, Defeat Coin Penalty & optional Hardcore Nuzlocke Mode).
+  - All 3 reinforcement schedules: Fixed Ratio (5-quiz Free Chests, 5-quiz Egg Hatching, 3-win Battle Crates), Fixed Interval (15m Starlight Berry Farm, 5m Breeding Nest Cooldown), and Variable Ratio (Shiny Variants, Genetic IV Stars, Lucky Jackpots).
+  - Advanced mechanics: **Shaping** (6-step Trainer Journey), **Chaining** (`Berries → Poffin → 100 Radiance → 👑 Prism Evolution`), and **Token Economies** (`♥ Hearts`, `✨ Stardust`, `⚔ Battle Points` + Token Vault).
+- **18 Real VCS Staff Bosses (5 Tiers):** Quiz-to-attack battles across Vermont Commons School educators' real subject areas, culminating in Head of School Dr. Dexter Mahaffey.

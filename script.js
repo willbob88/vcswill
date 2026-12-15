@@ -102,12 +102,13 @@
     /* Copy Frame gives clean tactile feedback — no free XP/coins */
     var copyBtn = details.querySelector(".copy-tpl-btn");
     copyBtn.addEventListener("click", function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(sk.template).then(function () {
-          copyBtn.textContent = "✓ Copied!";
-          setTimeout(function () { copyBtn.textContent = "Copy Frame"; }, 1800);
-        });
-      }
+      var doCopy = window.VCS_FEEDBACK && window.VCS_FEEDBACK.copyText
+        ? window.VCS_FEEDBACK.copyText(sk.template)
+        : (navigator.clipboard ? navigator.clipboard.writeText(sk.template) : Promise.reject());
+      doCopy.then(function () {
+        copyBtn.textContent = "✓ Copied!";
+        setTimeout(function () { copyBtn.textContent = "Copy Frame"; }, 1800);
+      }).catch(function () { /* ignore */ });
       if (window.VCS_FEEDBACK) {
         window.VCS_FEEDBACK.reward(copyBtn, "✓ Frame Copied!", "cobalt");
       }
@@ -472,14 +473,13 @@
     copyBtn.addEventListener("click", function () {
       var email = copyBtn.getAttribute("data-email") || "";
       if (!email) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(
-          function () { copyStatus.textContent = "Copied!"; },
-          function () { copyStatus.textContent = email; }
-        );
-      } else {
-        copyStatus.textContent = email;
-      }
+      var doCopy = window.VCS_FEEDBACK && window.VCS_FEEDBACK.copyText
+        ? window.VCS_FEEDBACK.copyText(email)
+        : (navigator.clipboard ? navigator.clipboard.writeText(email) : Promise.reject());
+      doCopy.then(
+        function () { copyStatus.textContent = "Copied!"; },
+        function () { copyStatus.textContent = email; }
+      );
       if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.reward(copyBtn, "✓ Email Copied!", "emerald");
     });
   }

@@ -833,6 +833,13 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti, body.is-calm-mode .
   animation: none !important;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fx-pop, .fx-mat-wave, .fx-ripple, .fx-spark, .fx-confetti, .visitor-meter-fill, .visitor-bar.is-levelup-flash {
+    animation: none !important;
+  }
+}
+
 .header-sound-btn {
   display: inline-flex; align-items: center; gap: 0.28rem;
   padding: 0.34rem 0.68rem; border-radius: 999px;
@@ -852,8 +859,12 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti, body.is-calm-mode .
 }
 
 @media (max-width: 680px) {
+  body { overflow-x: clip; }
+  .header-inner { flex-wrap: wrap; padding-block: 0.45rem; }
+  .header-nav { gap: 0.5rem; }
   .grade-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .visitor-bar-inner { flex-wrap: wrap; gap: 0.35rem 0.65rem; }
   .visitor-meter-wrap { order: 3; width: 100%; flex-basis: 100%; }
   .search-wrap { max-width: none; }
+  .skill-search-input { font-size: 16px; }
 }
