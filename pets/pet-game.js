@@ -6,18 +6,24 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "vcswill_pet_v3";
+  var LEGACY_STORAGE_KEY = "vcswill_pet_v3";
+  var ID_STORAGE_PREFIX = "vcswill_pet_id_";
+  var DIRECTORY_KEY = "vcswill_pet_directory_v1";
   var DATA = window.PET_DATA;
   var ART = window.PET_ART;
   if (!DATA || !ART) return;
 
+  var currentStudentId = "";
+  var currentStudentDisplay = "";
   var state = null;
   var selectedStarterId = DATA.species[0].id;
   var onboardingMode = "first"; // "first" | "adopt"
   var activeTab = "pet";
+  var activePetSubtab = "today";
   var activeCustomTab = "cardFx";
   var soundEnabled = false;
   var audioCtx = null;
+  var welcomePendingAction = null;
 
   var quizCurrent = null;
   var quizAnswered = false;
@@ -305,10 +311,63 @@
     return 1.0;
   }
 
-  function saveState() {
-    if (!state) return;
+  function normalizeStudentId(raw) {
+    return String(raw || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]/g, "");
+  }
+
+  function getStorageKeyForId(normId) {
+    return ID_STORAGE_PREFIX + normId;
+  }
+
+  function readDirectory() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      var list = JSON.parse(localStorage.getItem(DIRECTORY_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function updateDirectory(normId, displayId, stateObj) {
+    if (!normId) return;
+    var list = readDirectory().filter(function (entry) { return entry && entry.id !== normId; });
+    var activePet = null;
+    if (stateObj && Array.isArray(stateObj.pets) && stateObj.pets.length) {
+      activePet = stateObj.pets.filter(function (p) { return p.id === stateObj.activePetId; })[0] || stateObj.pets[0];
+    }
+    list.unshift({
+      id: normId,
+      displayId: displayId || normId,
+      petName: activePet ? activePet.name : "New Keeper",
+      level: activePet ? computeLevel(activePet.xp || 0) : 1,
+      streak: (stateObj && stateObj.daily && stateObj.daily.visitStreak) || 1,
+      updatedAt: Date.now()
+    });
+    if (list.length > 12) list = list.slice(0, 12);
+    try {
+      localStorage.setItem(DIRECTORY_KEY, JSON.stringify(list));
+    } catch (e) { /* ignore */ }
+  }
+
+  function hasLegacySave() {
+    try {
+      var raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      return Boolean(parsed && Array.isArray(parsed.pets) && parsed.pets.length > 0);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function saveState() {
+    if (!state || !currentStudentId) return;
+    try {
+      localStorage.setItem(getStorageKeyForId(currentStudentId), JSON.stringify(state));
+      updateDirectory(currentStudentId, currentStudentDisplay, state);
     } catch (e) { /* ignore */ }
   }
 
@@ -447,14 +506,28 @@
     }
   }
 
-  function loadState() {
+  function loadStateForId(normId, importLegacy) {
+    if (!normId) return null;
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return null;
-      var parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.pets) && parsed.pets.length > 0) {
-        ensureDailyFields(parsed);
-        return parsed;
+      var raw = localStorage.getItem(getStorageKeyForId(normId));
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.pets) && parsed.pets.length > 0) {
+          ensureDailyFields(parsed);
+          return parsed;
+        }
+      }
+      if (importLegacy) {
+        var legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacyRaw) {
+          var legacyParsed = JSON.parse(legacyRaw);
+          if (legacyParsed && Array.isArray(legacyParsed.pets) && legacyParsed.pets.length > 0) {
+            ensureDailyFields(legacyParsed);
+            localStorage.setItem(getStorageKeyForId(normId), JSON.stringify(legacyParsed));
+            localStorage.removeItem(LEGACY_STORAGE_KEY);
+            return legacyParsed;
+          }
+        }
       }
     } catch (e) { return null; }
     return null;
@@ -674,15 +747,23 @@
     var hudStreak = document.getElementById("hud-streak");
     var hudShields = document.getElementById("hud-shields");
     if (hudDaily) {
-      hudDaily.textContent = "🗓 " + state.daily.visitStreak + "-Day";
+      hudDaily.textContent = "🗓 " + state.daily.visitStreak + "d";
       hudDaily.hidden = false;
     }
+    var hudIdBtn = document.getElementById("hud-student-id");
+    var hudIdText = document.getElementById("hud-student-id-text");
+    if (hudIdBtn && hudIdText && currentStudentId) {
+      hudIdText.textContent = currentStudentDisplay || currentStudentId;
+      hudIdBtn.hidden = false;
+    }
+    var saveMenuBtn = document.getElementById("open-save-modal");
+    if (saveMenuBtn) saveMenuBtn.hidden = false;
     hudLv.textContent = "Lv. " + info.level;
     hudCoins.textContent = "★ " + state.coins;
     hudShields.textContent = "🛡 " + state.shields;
     var mult = getStreakMultiplier();
     hudStreak.textContent = state.feverRemaining > 0
-      ? "🔥 FEVER 2x"
+      ? "🔥 2x"
       : "🔥 " + state.streak;
     hudStreak.classList.toggle("is-fever", state.feverRemaining > 0);
     hudLv.hidden = hudCoins.hidden = hudStreak.hidden = hudShields.hidden = false;
@@ -696,14 +777,21 @@
     if (dailyBanner) dailyBanner.classList.toggle("is-claimed", dailyClaimedToday);
     var dailyKicker = document.getElementById("daily-streak-kicker");
     if (dailyKicker) {
-      dailyKicker.textContent = "🗓 " + state.daily.visitStreak + "-DAY VISIT STREAK · COME BACK DAILY FOR MYTHIC CHESTS!";
+      dailyKicker.textContent = "🗓 " + state.daily.visitStreak + "-DAY STREAK · DAY " + curDay + " OF 7";
+    }
+    var dailyHeading = document.getElementById("daily-banner-heading");
+    if (dailyHeading) {
+      var curDr = DATA.dailyRewards && DATA.dailyRewards[curDay - 1];
+      dailyHeading.textContent = dailyClaimedToday
+        ? "✓ Checked in! Day " + curDay + " tomorrow"
+        : "Today: " + (curDr ? curDr.icon + " " + curDr.label : "Daily Gift Ready");
     }
     var claimDailyBtn = document.getElementById("claim-daily-btn");
     if (claimDailyBtn) {
       claimDailyBtn.disabled = dailyClaimedToday;
       claimDailyBtn.textContent = dailyClaimedToday
-        ? "✓ Checked In Today! (Day " + curDay + " Tomorrow)"
-        : "🎁 Claim Day " + curDay + " Gift!";
+        ? "✓ Claimed"
+        : "🎁 Claim Day " + curDay;
     }
 
     var calEl = document.getElementById("daily-calendar");
@@ -880,13 +968,19 @@
     var statusFlags = getPetStatusFlags(pet);
     var hasCareUrgent = statusFlags.hungry || statusFlags.messy || statusFlags.sick || statusFlags.runaway;
 
-    /* Tab Notification Pings */
+    /* Tab & Sub-Tab Notification Pings */
     var pingPet = document.getElementById("ping-pet");
     if (pingPet) {
       var petAlerts = (dailyClaimedToday ? 0 : 1) + (shapingReady ? 1 : 0) + readyQuestCount + (grandReady ? 1 : 0) + (farmReady ? 1 : 0) + (eggReady ? 1 : 0) + (prismReady ? 1 : 0) + (hasCareUrgent ? 1 : 0);
       pingPet.hidden = petAlerts === 0;
       pingPet.textContent = String(petAlerts);
     }
+    var dotToday = document.getElementById("dot-pet-today");
+    if (dotToday) dotToday.hidden = !(readyQuestCount > 0 || grandReady || farmReady || state.freeChests > 0);
+    var dotEvolve = document.getElementById("dot-pet-evolve");
+    if (dotEvolve) dotEvolve.hidden = !(eggReady || prismReady);
+    var sancTabCount = document.getElementById("sanctuary-tab-count");
+    if (sancTabCount) sancTabCount.textContent = String(state.pets.length);
     var pingShop = document.getElementById("ping-shop");
     if (pingShop) {
       pingShop.hidden = state.freeChests <= 0;
@@ -2766,9 +2860,219 @@
     if (qBand) qBand.value = state.gradeBand;
   }
 
+  function switchPetSubtab(subName) {
+    activePetSubtab = subName || "today";
+    document.querySelectorAll("[data-pet-subtab]").forEach(function (btn) {
+      var act = btn.getAttribute("data-pet-subtab") === activePetSubtab;
+      btn.classList.toggle("is-active", act);
+      btn.setAttribute("aria-selected", String(act));
+    });
+    document.querySelectorAll("[data-pet-subpanel]").forEach(function (panel) {
+      panel.hidden = panel.getAttribute("data-pet-subpanel") !== activePetSubtab;
+    });
+  }
+
+  function showIdGate() {
+    stopQuizTimer();
+    document.getElementById("game-shell").hidden = true;
+    document.getElementById("onboarding-view").hidden = true;
+    var gateEl = document.getElementById("id-gate-view");
+    if (gateEl) gateEl.hidden = false;
+
+    ["hud-student-id", "hud-daily-streak", "hud-level", "hud-coins", "hud-streak", "hud-shields", "open-save-modal"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = true;
+    });
+
+    var errEl = document.getElementById("id-gate-error");
+    if (errEl) errEl.hidden = true;
+
+    var legacyRow = document.getElementById("legacy-import-row");
+    if (legacyRow) legacyRow.hidden = !hasLegacySave();
+
+    var recentBox = document.getElementById("recent-ids-box");
+    var recentList = document.getElementById("recent-ids-list");
+    var dir = readDirectory();
+    if (recentBox && recentList) {
+      recentList.innerHTML = "";
+      if (dir.length > 0) {
+        recentBox.hidden = false;
+        dir.forEach(function (entry) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "recent-id-chip";
+          btn.innerHTML =
+            "🪪 <strong>" + entry.displayId + "</strong>" +
+            "<span>" + entry.petName + " · Lv." + entry.level + "</span>";
+          btn.addEventListener("click", function () {
+            openStudentId(entry.displayId, false);
+          });
+          recentList.appendChild(btn);
+        });
+      } else {
+        recentBox.hidden = true;
+      }
+    }
+
+    var input = document.getElementById("student-id-input");
+    if (input) {
+      input.value = currentStudentDisplay || "";
+      setTimeout(function () { input.focus(); }, 60);
+    }
+  }
+
+  function showWelcomeCeremony(displayId, existingState) {
+    var dialog = document.getElementById("welcome-dialog");
+    if (!dialog) {
+      if (existingState && existingState.pets && existingState.pets.length > 0) showMainGame();
+      else showOnboarding("first");
+      return;
+    }
+
+    var idBadge = document.getElementById("welcome-id-badge");
+    var streakPill = document.getElementById("welcome-streak-pill");
+    var artWrap = document.getElementById("welcome-art-wrap");
+    var titleEl = document.getElementById("welcome-title");
+    var subEl = document.getElementById("welcome-subtitle");
+    var whiteTag = document.getElementById("welcome-white-tag");
+    var whiteMsg = document.getElementById("welcome-white-msg");
+    var blackTag = document.getElementById("welcome-black-tag");
+    var blackMsg = document.getElementById("welcome-black-msg");
+    var enterBtn = document.getElementById("welcome-enter-btn");
+
+    var isReturning = Boolean(existingState && Array.isArray(existingState.pets) && existingState.pets.length > 0);
+    var flashMsLeft = 300000 - (Date.now() % 300000);
+    var flashClock = formatCountdown(flashMsLeft);
+
+    if (isReturning) {
+      state = existingState;
+      ensureDailyFields(state);
+      var pet = getActivePet();
+      var sp = getSpecies(pet.species);
+      var info = computeStats(pet);
+      var evolvedName = getEvolvedName(sp, info.stage.stage);
+      var statusFlags = getPetStatusFlags(pet);
+      var today = getDateKey(0);
+      var dailyClaimedToday = state.daily.lastClaimDate === today;
+      var curDay = state.daily.cycleDay || 1;
+      var farmReady = Date.now() >= (state.farm.readyAt || 0);
+      var quizzesLeft = Math.max(1, 5 - (state.chestProgress || 0));
+
+      idBadge.textContent = "🪪 ID: " + displayId;
+      streakPill.textContent = "🗓 " + state.daily.visitStreak + "-Day Streak";
+      artWrap.innerHTML = ART.renderPetSVG({
+        species: pet.species,
+        stage: info.stage.stage,
+        mysticPath: pet.mysticPath,
+        cosmetics: pet.cosmetics,
+        status: statusFlags
+      });
+      titleEl.textContent = "Welcome back, " + displayId + "!";
+      subEl.textContent = pet.name + " the " + evolvedName + " lit up the second you arrived! Every coin, pet, and badge is safe under your ID.";
+
+      /* White-Hat Reinforcement: Belonging, Pride & Accomplishment */
+      whiteTag.textContent = "🌟 Your Sanctuary Pride";
+      whiteMsg.textContent =
+        "Lv. " + info.level + " " + pet.name + " (♥ Bond Lv. " + info.bondLv + "), " +
+        state.badges.length + "/18 VCS Boss Badges, and ★ " + state.coins + " Star Coins earned through your focus!";
+
+      /* Black-Hat Reinforcement: Warm Loss-Avoidance, Scarcity & Curiosity */
+      blackTag.textContent = "⏳ Live Right Now";
+      var urgencyParts = [];
+      if (!dailyClaimedToday) {
+        urgencyParts.push("Claim Day " + curDay + " before midnight to protect your " + state.daily.visitStreak + "-Day Streak!");
+      } else if (statusFlags.hungry || statusFlags.messy || statusFlags.sick) {
+        urgencyParts.push(pet.name + " needs quick care to restore their +5% Happy Synergy boost!");
+      }
+      if (farmReady) {
+        urgencyParts.push("Starlight Farm is READY to harvest (+35c & Berries).");
+      }
+      urgencyParts.push("Flash Vault (-25%) refreshes in " + flashClock + " · " + quizzesLeft + " quiz" + (quizzesLeft === 1 ? "" : "zes") + " to your next Mystery Chest!");
+      blackMsg.textContent = urgencyParts.join(" ");
+
+      enterBtn.textContent = "✨ Claim Welcome Spark (+10 Mood) & Enter →";
+      welcomePendingAction = function () {
+        ensurePetCare(pet);
+        if (!pet.care.runaway) {
+          pet.care.mood = Math.min(100, (pet.care.mood || 80) + 10);
+          pet.care.lastTickAt = Date.now();
+          saveState();
+        }
+        showMainGame();
+        switchTab("pet");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.celebrate(document.getElementById("pet-stage-art"), "💖 Welcome Spark! +10 Mood!");
+        }
+        showToast("Welcome back, " + displayId + "! " + pet.name + " is thrilled to see you!");
+      };
+    } else {
+      idBadge.textContent = "🪪 New ID: " + displayId;
+      streakPill.textContent = "✨ Sanctuary Ready";
+      artWrap.innerHTML = '<div class="welcome-egg-hero" aria-hidden="true">🥚</div>';
+      titleEl.textContent = "Welcome to the Sanctuary, " + displayId + "!";
+      subEl.textContent = "Your personal pet page is unlocked. Everything you earn will automatically save under your ID.";
+
+      /* White-Hat Reinforcement: Epic Calling & Empowerment */
+      whiteTag.textContent = "🌟 Keeper Starter Gift";
+      whiteMsg.textContent = "You're starting with ★ 80 Star Coins, 1 🛡 Streak Shield, and 6 mystical species ready to grow alongside your VCS skills!";
+
+      /* Black-Hat Reinforcement: Scarcity & Curiosity */
+      blackTag.textContent = "⏳ Waiting Today";
+      blackMsg.textContent = "Start your 7-Day Streak today (Day 7 unlocks a guaranteed Rare–Mythic Vault!) and catch the Flash Vault (-25%) refreshing in " + flashClock + "!";
+
+      enterBtn.textContent = "✨ Pick My Mystical Pet →";
+      welcomePendingAction = function () {
+        showOnboarding("first");
+        if (window.VCS_FEEDBACK) {
+          window.VCS_FEEDBACK.playSound("open");
+        }
+      };
+    }
+
+    if (window.VCS_FEEDBACK) {
+      window.VCS_FEEDBACK.vibrate("levelup");
+      window.VCS_FEEDBACK.playSound("levelup");
+      window.VCS_FEEDBACK.levelUpShower();
+    }
+    dialog.showModal();
+  }
+
+  function openStudentId(rawId, allowLegacyImport) {
+    var display = String(rawId || "").trim().slice(0, 24);
+    var norm = normalizeStudentId(display);
+    var errEl = document.getElementById("id-gate-error");
+
+    if (norm.length < 2) {
+      if (errEl) {
+        errEl.textContent = "Please enter at least 2 letters or numbers for your Student ID.";
+        errEl.hidden = false;
+      }
+      if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.gentleMiss(document.getElementById("student-id-input"));
+      return;
+    }
+
+    if (errEl) errEl.hidden = true;
+    currentStudentId = norm;
+    currentStudentDisplay = display || norm;
+
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set("id", currentStudentDisplay);
+      window.history.replaceState({}, "", url.toString());
+    } catch (e) { /* ignore */ }
+
+    var loaded = loadStateForId(norm, Boolean(allowLegacyImport));
+    state = loaded;
+    document.getElementById("id-gate-view").hidden = true;
+    showWelcomeCeremony(currentStudentDisplay, loaded);
+  }
+
   function showMainGame() {
+    var gateEl = document.getElementById("id-gate-view");
+    if (gateEl) gateEl.hidden = true;
     document.getElementById("onboarding-view").hidden = true;
     document.getElementById("game-shell").hidden = false;
+    window.scrollTo(0, 0);
 
     if (window.VCS_FEEDBACK && state) {
       var banked = window.VCS_FEEDBACK.claimHubCoins();
@@ -2777,7 +3081,7 @@
         saveState();
         setTimeout(function () {
           window.VCS_FEEDBACK.celebrate(document.getElementById("hud-coins"), "★ +" + banked + " Coins from Skills Hub!");
-          showToast("Claimed +" + banked + " Star Coins earned exploring the Skills Hub!");
+          showToast("Claimed +" + banked + " Star Coins earned on the Skills Hub!");
         }, 250);
       }
     }
@@ -2787,6 +3091,8 @@
   function showOnboarding(mode) {
     onboardingMode = mode || "first";
     stopQuizTimer();
+    var gateEl = document.getElementById("id-gate-view");
+    if (gateEl) gateEl.hidden = true;
     document.getElementById("game-shell").hidden = true;
     var hudDaily = document.getElementById("hud-daily-streak");
     if (hudDaily) hudDaily.hidden = true;
@@ -2794,8 +3100,21 @@
     document.getElementById("hud-coins").hidden = true;
     document.getElementById("hud-streak").hidden = true;
     document.getElementById("hud-shields").hidden = true;
+    var hudIdBtn = document.getElementById("hud-student-id");
+    var hudIdText = document.getElementById("hud-student-id-text");
+    if (hudIdBtn && hudIdText && currentStudentId) {
+      hudIdText.textContent = currentStudentDisplay || currentStudentId;
+      hudIdBtn.hidden = false;
+    }
+    var saveMenuBtn = document.getElementById("open-save-modal");
+    if (saveMenuBtn) saveMenuBtn.hidden = false;
+    var onboardPill = document.getElementById("onboarding-id-pill");
+    if (onboardPill && currentStudentId) {
+      onboardPill.textContent = "🪪 Student ID: " + (currentStudentDisplay || currentStudentId);
+    }
     document.getElementById("onboarding-view").hidden = false;
     document.getElementById("pet-name-input").value = "";
+    window.scrollTo(0, 0);
     renderOnboarding();
   }
 
@@ -2876,13 +3195,31 @@
       switchTab("pet");
     });
 
-    /* Main Tabs & Quick Dashboard CTAs */
+    /* Main Tabs, Pet Sub-Tabs & Quick Dashboard CTAs */
     document.querySelectorAll("[data-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () { switchTab(btn.getAttribute("data-tab")); });
+    });
+    document.querySelectorAll("[data-pet-subtab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchPetSubtab(btn.getAttribute("data-pet-subtab"));
+      });
     });
     document.getElementById("quick-go-quiz").addEventListener("click", function () { switchTab("quiz"); });
     document.getElementById("quick-go-arena").addEventListener("click", function () { switchTab("arena"); });
     document.getElementById("quick-go-shop").addEventListener("click", function () { switchTab("shop"); });
+
+    /* Compact 7-Day Calendar Drawer Toggle */
+    var toggleCalBtn = document.getElementById("toggle-calendar-btn");
+    var calDrawer = document.getElementById("daily-calendar-drawer");
+    if (toggleCalBtn && calDrawer) {
+      toggleCalBtn.addEventListener("click", function () {
+        var opening = calDrawer.hidden;
+        calDrawer.hidden = !opening;
+        toggleCalBtn.setAttribute("aria-expanded", String(opening));
+        toggleCalBtn.textContent = opening ? "7 Days ▴" : "7 Days ▾";
+        if (window.VCS_FEEDBACK) window.VCS_FEEDBACK.playSound(opening ? "open" : "close");
+      });
+    }
 
     /* 7-Day Daily Check-In Gift Claim */
     var claimDailyBtn = document.getElementById("claim-daily-btn");
@@ -2970,6 +3307,8 @@
             var careEl = document.getElementById("pet-care-actions");
             if (careEl) careEl.scrollIntoView({ behavior: "smooth", block: "center" });
           } else if (step.id === "first_poffin") {
+            switchTab("pet");
+            switchPetSubtab("evolve");
             var kitEl = document.getElementById("kitchen-chain-card");
             if (kitEl) kitEl.scrollIntoView({ behavior: "smooth", block: "center" });
           } else {
@@ -3648,8 +3987,59 @@
       });
     }
 
+    /* Student ID Portal & Welcome Ceremony Handlers */
+    var idGateForm = document.getElementById("id-gate-form");
+    if (idGateForm) {
+      idGateForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var raw = document.getElementById("student-id-input").value;
+        var legacyRow = document.getElementById("legacy-import-row");
+        var legacyCheck = document.getElementById("legacy-import-check");
+        var importLegacy = Boolean(legacyRow && !legacyRow.hidden && legacyCheck && legacyCheck.checked);
+        openStudentId(raw, importLegacy);
+      });
+    }
+
+    var welcomeDialog = document.getElementById("welcome-dialog");
+    var welcomeEnterBtn = document.getElementById("welcome-enter-btn");
+    function finishWelcome() {
+      if (welcomeDialog && welcomeDialog.open) welcomeDialog.close();
+      var fn = welcomePendingAction;
+      welcomePendingAction = null;
+      if (typeof fn === "function") fn();
+    }
+    if (welcomeEnterBtn) {
+      welcomeEnterBtn.addEventListener("click", finishWelcome);
+    }
+    if (welcomeDialog) {
+      welcomeDialog.addEventListener("cancel", function (e) {
+        e.preventDefault();
+        finishWelcome();
+      });
+    }
+
     var saveDialog = document.getElementById("save-dialog");
+    function switchStudentIdFlow() {
+      if (saveDialog && saveDialog.open) saveDialog.close();
+      battleState = null;
+      quizCurrent = null;
+      state = null;
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.delete("id");
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) { /* ignore */ }
+      showIdGate();
+    }
+
+    var hudIdChip = document.getElementById("hud-student-id");
+    if (hudIdChip) hudIdChip.addEventListener("click", switchStudentIdFlow);
+    var switchIdBtn = document.getElementById("switch-student-id-btn");
+    if (switchIdBtn) switchIdBtn.addEventListener("click", switchStudentIdFlow);
+
     document.getElementById("open-save-modal").addEventListener("click", function () {
+      var curIdEl = document.getElementById("save-current-id");
+      if (curIdEl) curIdEl.textContent = currentStudentDisplay || currentStudentId || "—";
       document.getElementById("export-save-code").value = state ? encodeCode("VCS-SAVE-", state) : "Hatch a pet first!";
       document.getElementById("import-save-code").value = "";
       saveDialog.showModal();
@@ -3659,7 +4049,7 @@
       if (!state) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(document.getElementById("export-save-code").value).then(function () {
-          showToast("Save Code copied! Paste into a Google Doc to back up your Sanctuary.");
+          showToast("Backup Code copied! Paste it into a Google Doc to move to another computer.");
         });
       }
     });
@@ -3674,28 +4064,34 @@
       saveState();
       saveDialog.close();
       showMainGame();
-      showToast("Restored your Sanctuary successfully!");
+      showToast("Restored Sanctuary into ID " + (currentStudentDisplay || currentStudentId) + "!");
     });
     document.getElementById("reset-all-btn").addEventListener("click", function () {
-      localStorage.removeItem(STORAGE_KEY);
+      if (currentStudentId) {
+        localStorage.removeItem(getStorageKeyForId(currentStudentId));
+      }
       state = null;
       battleState = null;
       quizCurrent = null;
       saveDialog.close();
       showOnboarding("first");
-      showToast("Sanctuary wiped. Hatch a fresh companion!");
+      showToast("Cleared save for ID " + (currentStudentDisplay || currentStudentId) + ". Hatch a fresh pet!");
     });
 
     /* Start Flash Vault countdown clock */
     updateFlashClock();
     flashClockHandle = setInterval(updateFlashClock, 1000);
 
-    /* Boot */
-    state = loadState();
-    if (state && state.pets && state.pets.length > 0) {
-      showMainGame();
+    /* Boot: Support ?id= deep link, otherwise show Student ID Portal */
+    var urlId = "";
+    try {
+      urlId = new URLSearchParams(window.location.search).get("id") || "";
+    } catch (e) { /* ignore */ }
+
+    if (normalizeStudentId(urlId).length >= 2) {
+      openStudentId(urlId, false);
     } else {
-      showOnboarding("first");
+      showIdGate();
     }
   }
 

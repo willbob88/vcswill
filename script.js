@@ -409,11 +409,18 @@
         : "MAX LEGEND (" + prog.xp + " XP)";
     }
     if (checkedEl) checkedEl.textContent = "✓ " + checkedCount + "/" + DATA.skills.length;
-    if (coinsChip) coinsChip.textContent = "★ " + coins + " Pet Coins";
+    if (coinsChip) coinsChip.textContent = "★ " + coins + " Coins";
     if (navBadge) {
       navBadge.hidden = coins <= 0;
       navBadge.textContent = "+" + coins + " Coins";
     }
+
+    document.querySelectorAll("[data-grade-progress]").forEach(function (badge) {
+      var g = badge.getAttribute("data-grade-progress");
+      var subset = g === "all" ? DATA.skills : DATA.skills.filter(function (s) { return s.gradeGroup === g; });
+      var done = subset.filter(function (s) { return Boolean(verifiedMap[s.id]); }).length;
+      badge.textContent = done + "/" + subset.length;
+    });
 
     if (leveledUp && barWrap) {
       barWrap.classList.remove("is-levelup-flash");
