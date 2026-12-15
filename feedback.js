@@ -8,10 +8,14 @@ window.VCS_FEEDBACK = (function () {
   "use strict";
 
   var CALM_KEY = "vcswill_calm_mode_v1";
+  var SOUND_KEY = "vcswill_sound_v1";
   var VR_MISS_KEY = "vcswill_vr_misses_v2";
   var HUB_BANK_KEY = "vcswill_hub_coins_v1";
   var VISITOR_XP_KEY = "vcswill_visitor_xp_v1";
   var VISITOR_AREAS_KEY = "vcswill_visitor_areas_v1";
+
+  /* Warm C-Major Pentatonic ladder for combo escalation (always harmonious!) */
+  var PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
 
   var EXPLORER_LEVELS = [
     { level: 1, minXp: 0,   title: "Curious Spark",    icon: "✨" },
@@ -64,6 +68,10 @@ window.VCS_FEEDBACK = (function () {
   var systemReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var calmMode = false;
+  var soundEnabled = true;
+  var audioCtx = null;
+  var masterGain = null;
+  var noiseBuffer = null;
   var visitorXp = 0;
   var visitedAreas = {};
   var clickCombo = 0;
@@ -73,6 +81,9 @@ window.VCS_FEEDBACK = (function () {
 
   try {
     calmMode = localStorage.getItem(CALM_KEY) === "1";
+    var savedSound = localStorage.getItem(SOUND_KEY);
+    if (savedSound === "0") soundEnabled = false;
+    else if (savedSound === "1") soundEnabled = true;
     visitorXp = parseInt(localStorage.getItem(VISITOR_XP_KEY), 10) || 0;
     var savedArr = JSON.parse(localStorage.getItem(VISITOR_AREAS_KEY) || "[]");
     if (Array.isArray(savedArr)) {
@@ -82,6 +93,248 @@ window.VCS_FEEDBACK = (function () {
 
   function isQuiet() { return systemReducedMotion || calmMode; }
   function isArcadePage() { return document.body && document.body.classList.contains("is-arcade"); }
+  function isSoundEnabled() { return soundEnabled; }
+
+  function setSoundEnabled(enabled) {
+    soundEnabled = Boolean(enabled);
+    try { localStorage.setItem(SOUND_KEY, soundEnabled ? "1" : "0"); } catch (e) { /* ignore */ }
+    document.dispatchEvent(new CustomEvent("vcs:soundchange", { detail: { enabled: soundEnabled } }));
+    return soundEnabled;
+  }
+
+  /* ========================================================================
+     ORGANIC WEB AUDIO TACTILE SOUND ENGINE (Zero External Assets)
+     - 5–15ms transient attack ("snap") via filtered noise burst
+     - Warm organic timbres (wood, water droplet, glass marimba, bell)
+     - ±3.5% pitch & ±5% velocity micro-variations (zero ear fatigue)
+     - Stereo panning & brightness filtering for spatial awareness
+     - Pentatonic combo pitch escalation & strict low-volume ceiling (0.20)
+     ======================================================================== */
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    try {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+        var comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -16;
+        comp.ratio.value = 6;
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.20; // Strict low-volume ceiling below media volume
+        comp.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        audioCtx._vcsBus = comp;
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(function () { /* ignore autoplay block */ });
+      }
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getNoiseBuffer(ctx) {
+    if (noiseBuffer) return noiseBuffer;
+    var len = Math.max(1, Math.floor(ctx.sampleRate * 0.024));
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+    }
+    noiseBuffer = buf;
+    return buf;
+  }
+
+  function microShift(val, pct) {
+    var p = pct || 0.035;
+    return val * (1 + (Math.random() * 2 - 1) * p);
+  }
+
+  function createSpatialNode(ctx, x) {
+    var dest = ctx._vcsBus || masterGain || ctx.destination;
+    if (typeof ctx.createStereoPanner === "function" && typeof x === "number" && window.innerWidth > 0) {
+      var panner = ctx.createStereoPanner();
+      var norm = (x / window.innerWidth) * 2 - 1;
+      panner.pan.value = Math.max(-0.45, Math.min(0.45, norm * 0.55));
+      panner.connect(dest);
+      return panner;
+    }
+    return dest;
+  }
+
+  /* 6–12ms filtered noise transient for tactile mechanical "snap" */
+  function playSnap(ctx, dest, time, freqHz, gainVal, durSec) {
+    var src = ctx.createBufferSource();
+    src.buffer = getNoiseBuffer(ctx);
+    var bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(microShift(freqHz, 0.04), time);
+    bp.Q.value = 2.2;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.linearRampToValueAtTime(microShift(gainVal, 0.05), time + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + (durSec || 0.022));
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(dest);
+    src.start(time);
+    src.stop(time + (durSec || 0.024) + 0.005);
+  }
+
+  /* Organic harmonic voice with lowpass warmth & clean short decay */
+  function playVoice(ctx, dest, opts) {
+    var t = opts.time;
+    var dur = opts.dur || 0.14;
+    var fStart = microShift(opts.fStart, 0.035);
+    var fEnd = opts.fEnd ? microShift(opts.fEnd, 0.035) : fStart;
+    var peak = microShift(opts.gain || 0.14, 0.05);
+    var atk = opts.attack || 0.008;
+
+    var osc = ctx.createOscillator();
+    osc.type = opts.type || "sine";
+    osc.frequency.setValueAtTime(fStart, t);
+    if (fEnd !== fStart) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, fEnd), t + dur * 0.72);
+    }
+
+    var filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(opts.cutoff || 3200, t);
+
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + atk);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    osc.connect(filter);
+    filter.connect(g);
+    g.connect(dest);
+
+    osc.start(t);
+    osc.stop(t + dur + 0.015);
+
+    /* Optional soft 2nd harmonic for glass/marimba shimmer */
+    if (opts.shimmer) {
+      var h2 = ctx.createOscillator();
+      h2.type = "sine";
+      h2.frequency.setValueAtTime(fStart * 2, t);
+      var hg = ctx.createGain();
+      hg.gain.setValueAtTime(0.0001, t);
+      hg.gain.linearRampToValueAtTime(peak * opts.shimmer, t + atk);
+      hg.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.62);
+      h2.connect(filter);
+      h2.start(t);
+      h2.stop(t + dur * 0.65 + 0.01);
+    }
+  }
+
+  function playSound(kind, opts) {
+    if (!soundEnabled) return;
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      var o = opts || {};
+      var now = ctx.currentTime + 0.002;
+      var dest = createSpatialNode(ctx, typeof o.x === "number" ? o.x : window.innerWidth / 2);
+      var stepIdx = Math.max(0, Math.min(PENTATONIC.length - 1, (o.combo || 1) - 1));
+      var baseNote = PENTATONIC[stepIdx];
+
+      if (kind === "press") {
+        /* 5-10ms damped mechanical switch down-tick */
+        playSnap(ctx, dest, now, 2100, 0.09, 0.016);
+        playVoice(ctx, dest, { time: now, type: "triangle", fStart: 270, fEnd: 175, gain: 0.08, dur: 0.052, attack: 0.005, cutoff: 1300 });
+        return;
+      }
+
+      if (kind === "tap") {
+        /* Crisp wood/droplet release pop climbing the pentatonic combo scale */
+        playSnap(ctx, dest, now, 2500, 0.08, 0.018);
+        playVoice(ctx, dest, { time: now, type: "sine", fStart: baseNote * 0.72, fEnd: baseNote * 0.96, gain: 0.14, dur: 0.105, attack: 0.006, cutoff: 3400, shimmer: 0.16 });
+        return;
+      }
+
+      if (kind === "open") {
+        /* Bright rising musical fifth (opening / expanding) */
+        playSnap(ctx, dest, now, 2800, 0.07, 0.018);
+        playVoice(ctx, dest, { time: now, type: "sine", fStart: 523.25, fEnd: 587.33, gain: 0.13, dur: 0.11, attack: 0.007, cutoff: 4200, shimmer: 0.22 });
+        playVoice(ctx, dest, { time: now + 0.055, type: "sine", fStart: 783.99, gain: 0.15, dur: 0.16, attack: 0.007, cutoff: 4600, shimmer: 0.25 });
+        return;
+      }
+
+      if (kind === "close") {
+        /* Warm muffled falling contour (closing / canceling / backing out) */
+        playVoice(ctx, dest, { time: now, type: "triangle", fStart: 440, fEnd: 310, gain: 0.12, dur: 0.14, attack: 0.008, cutoff: 920 });
+        playVoice(ctx, dest, { time: now + 0.045, type: "sine", fStart: 329.63, fEnd: 246.94, gain: 0.10, dur: 0.13, attack: 0.008, cutoff: 820 });
+        return;
+      }
+
+      if (kind === "select") {
+        /* Liquid water-droplet / 100% ring flourish */
+        playVoice(ctx, dest, { time: now, type: "sine", fStart: 493.88, fEnd: 783.99, gain: 0.16, dur: 0.13, attack: 0.006, cutoff: 3800, shimmer: 0.24 });
+        playVoice(ctx, dest, { time: now + 0.06, type: "sine", fStart: 987.77, gain: 0.14, dur: 0.16, attack: 0.006, cutoff: 4200, shimmer: 0.20 });
+        return;
+      }
+
+      if (kind === "bond") {
+        /* Warm playful bubble-pop rising with bond/care */
+        playVoice(ctx, dest, { time: now, type: "sine", fStart: baseNote * 0.85, fEnd: baseNote * 1.18, gain: 0.16, dur: 0.14, attack: 0.007, cutoff: 3600, shimmer: 0.22 });
+        return;
+      }
+
+      if (kind === "reward") {
+        /* Glass-marimba rising fifth dopamine chime */
+        playSnap(ctx, dest, now, 3000, 0.06, 0.015);
+        playVoice(ctx, dest, { time: now, type: "sine", fStart: 659.25, gain: 0.18, dur: 0.17, attack: 0.007, cutoff: 4400, shimmer: 0.26 });
+        playVoice(ctx, dest, { time: now + 0.07, type: "sine", fStart: 987.77, gain: 0.20, dur: 0.22, attack: 0.007, cutoff: 4800, shimmer: 0.28 });
+        return;
+      }
+
+      if (kind === "crit") {
+        /* Crisp crystalline triad impact */
+        playSnap(ctx, dest, now, 3200, 0.11, 0.020);
+        [783.99, 987.77, 1174.66].forEach(function (f, i) {
+          playVoice(ctx, dest, { time: now + i * 0.045, type: "triangle", fStart: f, gain: 0.18, dur: 0.19, attack: 0.005, cutoff: 5200, shimmer: 0.24 });
+        });
+        return;
+      }
+
+      if (kind === "curiosity") {
+        /* Playful 4-note ascending arpeggio */
+        [523.25, 659.25, 783.99, 1046.50].forEach(function (f, i) {
+          playVoice(ctx, dest, { time: now + i * 0.055, type: "sine", fStart: f, gain: 0.17, dur: 0.21, attack: 0.007, cutoff: 4600, shimmer: 0.25 });
+        });
+        return;
+      }
+
+      if (kind === "celebrate" || kind === "milestone") {
+        /* Rich multi-layered major-9th celebration chord */
+        [523.25, 659.25, 783.99, 1174.66].forEach(function (f, i) {
+          playVoice(ctx, dest, { time: now + i * 0.05, type: "sine", fStart: f, gain: 0.19, dur: 0.34, attack: 0.008, cutoff: 4800, shimmer: 0.26 });
+        });
+        return;
+      }
+
+      if (kind === "levelup") {
+        /* Euphoric ascending pentatonic fanfare with warm bell shimmer */
+        [523.25, 659.25, 783.99, 987.77, 1046.50].forEach(function (f, i) {
+          playVoice(ctx, dest, { time: now + i * 0.068, type: i === 4 ? "triangle" : "sine", fStart: f, gain: i === 4 ? 0.24 : 0.18, dur: i === 4 ? 0.44 : 0.24, attack: 0.008, cutoff: 5000, shimmer: 0.30 });
+        });
+        return;
+      }
+
+      if (kind === "gentleMiss") {
+        /* Soft, damped wooden knock — never harsh synthetic buzz */
+        playVoice(ctx, dest, { time: now, type: "triangle", fStart: 220, fEnd: 155, gain: 0.15, dur: 0.14, attack: 0.008, cutoff: 640 });
+        playVoice(ctx, dest, { time: now + 0.065, type: "sine", fStart: 175, fEnd: 138, gain: 0.12, dur: 0.13, attack: 0.008, cutoff: 560 });
+        return;
+      }
+
+      /* Default organic click */
+      playVoice(ctx, dest, { time: now, type: "sine", fStart: baseNote * 0.85, gain: 0.13, dur: 0.10, attack: 0.006, cutoff: 3200 });
+    } catch (e) { /* ignore audio errors */ }
+  }
 
   function injectJuiceStyles() {
     if (document.getElementById("vcs-juice-styles")) return;
@@ -398,6 +651,7 @@ window.VCS_FEEDBACK = (function () {
   }
 
   function levelUpShower() {
+    playSound("levelup");
     if (isQuiet()) return;
     var w = window.innerWidth;
     var h = Math.min(window.innerHeight * 0.32, 220);
@@ -454,6 +708,7 @@ window.VCS_FEEDBACK = (function () {
   function reward(targetEl, label, tone) {
     var pt = getCoords(null, targetEl);
     vibrate(tone === "crit" ? "crit" : "reward");
+    playSound(tone === "crit" ? "crit" : "reward", { x: pt.x });
     spawnRipple(pt.x, pt.y, tone || "emerald", false);
     spawnSparks(pt.x, pt.y, 12, tone === "crit" ? "crit" : "success");
     if (label) floatText(pt, label, tone || "emerald");
@@ -462,6 +717,7 @@ window.VCS_FEEDBACK = (function () {
   function celebrate(targetEl, label) {
     var pt = getCoords(null, targetEl);
     vibrate("milestone");
+    playSound("celebrate", { x: pt.x });
     spawnRipple(pt.x, pt.y, "gold", true);
     spawnSparks(pt.x, pt.y, 18, "mythic");
     spawnConfetti(pt, 26, "mythic");
@@ -471,6 +727,7 @@ window.VCS_FEEDBACK = (function () {
   function curiosityBurst(targetEl, label) {
     var pt = getCoords(null, targetEl);
     vibrate("curiosity");
+    playSound("curiosity", { x: pt.x });
     spawnRipple(pt.x, pt.y, "violet", true);
     spawnSparks(pt.x, pt.y, 20, "curiosity");
     spawnConfetti(pt, 22, "curiosity");
@@ -478,7 +735,9 @@ window.VCS_FEEDBACK = (function () {
   }
 
   function gentleMiss(targetEl) {
+    var pt = getCoords(null, targetEl);
     vibrate("gentleMiss");
+    playSound("gentleMiss", { x: pt.x });
     if (targetEl && !isQuiet()) {
       targetEl.classList.remove("fx-nudge");
       void targetEl.offsetWidth;
@@ -604,18 +863,23 @@ window.VCS_FEEDBACK = (function () {
     return { progress: after, leveledUp: leveledUp, isNewArea: isNewArea };
   }
 
-  /* Global Continuous Tactile & 6-Pillar "Game Juice" Reinforcement */
+  /* Global Continuous Tactile, Visual & Organic Auditory Reinforcement */
   function attachGlobalListeners() {
     injectJuiceStyles();
     syncCalmBodyClass();
 
     var INTERACTIVE_SEL = "a, button, summary, .stage-art-wrap--interactive, .species-card";
+    var CLOSE_HINT_RE = /\b(cancel|close|leave|delete|wipe|reset|back)\b|←/i;
 
-    /* 1. Zero-Latency Anticipation & Compression + Shadow Collapse on pointerdown (< 16ms) */
+    /* 1. Zero-Latency Compression + Visuo-Audio Press Down-Tick on pointerdown (< 10ms) */
     document.addEventListener("pointerdown", function (event) {
       var target = event.target && event.target.closest ? event.target.closest(INTERACTIVE_SEL) : null;
-      if (!target || target.disabled || isQuiet()) return;
-      target.classList.add("fx-pressed");
+      if (!target || target.disabled) return;
+      if (!isQuiet()) target.classList.add("fx-pressed");
+      if (target.id !== "sound-toggle") {
+        var pt = getCoords(event, target);
+        playSound("press", { x: pt.x });
+      }
     });
 
     function clearPressed() {
@@ -624,7 +888,7 @@ window.VCS_FEEDBACK = (function () {
     document.addEventListener("pointerup", clearPressed);
     document.addEventListener("pointercancel", clearPressed);
 
-    /* 2-6. Layered Spring Overshoot, Glint, State Shift, Neighbor Ripple, Particles & Combo Ring */
+    /* 2-6. Layered Spring Overshoot, Glint, State Shift, Neighbor Ripple, Combo Ring & Rising/Falling Audio */
     document.addEventListener("click", function (event) {
       var target = event.target && event.target.closest ? event.target.closest(INTERACTIVE_SEL) : null;
       if (!target || target.disabled) return;
@@ -642,6 +906,19 @@ window.VCS_FEEDBACK = (function () {
       var tone = nextTone();
       var paletteColors = isArcadePage() ? PALETTES.arcade : PALETTES.hub;
       var waveColor = paletteColors[toneIdx % paletteColors.length];
+
+      /* Contextual Rising vs. Falling Pitch Contour (avoid double-firing on <summary> which handles open/close via toggle) */
+      if (target.tagName !== "SUMMARY" && target.id !== "sound-toggle") {
+        var isClosing = target.classList.contains("arcade-btn--danger") ||
+          CLOSE_HINT_RE.test((target.id || "") + " " + (target.textContent || ""));
+        if (isClosing) {
+          playSound("close", { x: pt.x });
+        } else if (isFullCharge) {
+          playSound("select", { x: pt.x, combo: rapidClickCount });
+        } else {
+          playSound("tap", { x: pt.x, combo: rapidClickCount });
+        }
+      }
 
       vibrate(isFullCharge ? "select" : "tap");
       popElement(target, isHotCombo);
@@ -662,6 +939,7 @@ window.VCS_FEEDBACK = (function () {
       if (!sel) return;
       var pt = getCoords(null, sel);
       vibrate("select");
+      playSound("select", { x: pt.x });
       popElement(sel, false);
       flashState(sel, "#38bdf8");
       spawnRipple(pt.x, pt.y, nextTone(), false);
@@ -677,6 +955,9 @@ window.VCS_FEEDBACK = (function () {
 
   return {
     vibrate: vibrate,
+    playSound: playSound,
+    isSoundEnabled: isSoundEnabled,
+    setSoundEnabled: setSoundEnabled,
     spawnMaterialWave: spawnMaterialWave,
     spawnGlint: spawnGlint,
     flashState: flashState,

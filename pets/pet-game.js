@@ -62,24 +62,20 @@
   }
 
   function playTone(freq, duration, type) {
-    if (!soundEnabled) return;
-    try {
-      if (!audioCtx) {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioCtx = new AC();
-      }
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.type = type || "triangle";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    } catch (e) { /* ignore */ }
+    if (!window.VCS_FEEDBACK || !window.VCS_FEEDBACK.playSound) return;
+    if (type === "sawtooth" || freq <= 230) {
+      window.VCS_FEEDBACK.playSound("gentleMiss");
+    } else if (freq >= 820) {
+      window.VCS_FEEDBACK.playSound("levelup");
+    } else if (freq >= 700) {
+      window.VCS_FEEDBACK.playSound("celebrate");
+    } else if (type === "square") {
+      window.VCS_FEEDBACK.playSound(freq >= 600 ? "crit" : "tap", { combo: (state && state.streak) || 2 });
+    } else if (type === "sine") {
+      window.VCS_FEEDBACK.playSound("bond", { combo: Math.max(1, Math.min(8, Math.round((freq - 500) / 45) + 1)) });
+    } else {
+      window.VCS_FEEDBACK.playSound("reward", { combo: (state && state.streak) || 1 });
+    }
   }
 
   function showToast(msg) {
@@ -3621,12 +3617,21 @@
 
     /* Sound, Calm Mode & Save/Load Dialog */
     var soundBtn = document.getElementById("sound-toggle");
-    soundBtn.addEventListener("click", function () {
-      soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? "Sound: On" : "Sound: Off";
-      soundBtn.setAttribute("aria-pressed", String(soundEnabled));
-      if (soundEnabled) playTone(520, 0.1, "triangle");
-    });
+    function syncSound() {
+      if (!soundBtn || !window.VCS_FEEDBACK) return;
+      var on = window.VCS_FEEDBACK.isSoundEnabled();
+      soundEnabled = on;
+      soundBtn.textContent = on ? "🔊 Sound: On" : "🔇 Sound: Off";
+      soundBtn.setAttribute("aria-pressed", String(on));
+    }
+    if (soundBtn && window.VCS_FEEDBACK) {
+      syncSound();
+      soundBtn.addEventListener("click", function () {
+        var next = window.VCS_FEEDBACK.setSoundEnabled(!window.VCS_FEEDBACK.isSoundEnabled());
+        syncSound();
+        if (next) window.VCS_FEEDBACK.playSound("open");
+      });
+    }
 
     var calmToggle = document.getElementById("calm-toggle");
     function syncCalm() {

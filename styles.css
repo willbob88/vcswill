@@ -812,6 +812,16 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti, body.is-calm-mode .
   animation: none !important;
 }
 
+.header-sound-btn {
+  display: inline-flex; align-items: center; gap: 0.28rem;
+  padding: 0.34rem 0.68rem; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+  font-family: var(--font-body); font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease;
+}
+.header-sound-btn:hover { background: var(--surface-tint); border-color: var(--accent); }
+.header-sound-btn[aria-pressed="false"] { opacity: 0.68; }
+
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */

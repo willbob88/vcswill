@@ -82,18 +82,20 @@
         '<div class="quick-check' + (isVerified ? " is-verified" : "") + '"></div>' +
       "</div>";
 
-    /* Expanding a card gives tactile visual lights/haptics ONLY — no free XP/coins */
+    /* Expanding a card gives tactile visual lights, spatialized open/close audio & haptics ONLY — no free XP/coins */
     details.addEventListener("toggle", function () {
       updateToggleAllLabel();
-      if (details.open && window.VCS_FEEDBACK) {
+      if (window.VCS_FEEDBACK) {
         var summaryEl = details.querySelector(".skill-summary");
-        window.VCS_FEEDBACK.vibrate("expand");
-        window.VCS_FEEDBACK.spawnSparks(
-          summaryEl.getBoundingClientRect().left + summaryEl.getBoundingClientRect().width / 2,
-          summaryEl.getBoundingClientRect().top + 20,
-          8,
-          sk.domain
-        );
+        var rect = summaryEl ? summaryEl.getBoundingClientRect() : null;
+        var cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+        if (details.open) {
+          window.VCS_FEEDBACK.vibrate("expand");
+          window.VCS_FEEDBACK.playSound("open", { x: cx });
+          if (rect) window.VCS_FEEDBACK.spawnSparks(cx, rect.top + 20, 8, sk.domain);
+        } else {
+          window.VCS_FEEDBACK.playSound("close", { x: cx });
+        }
       }
     });
 
@@ -425,7 +427,23 @@
   });
   document.addEventListener("vcs:hubcoins", function () { syncVisitorBar(false); });
 
-  /* Motion / Calm Toggle + Copy Teacher Email */
+  /* Motion / Calm Toggle + Tactile Sound Toggle + Copy Teacher Email */
+  var soundBtn = document.getElementById("sound-toggle");
+  function syncSoundBtn() {
+    if (!soundBtn || !window.VCS_FEEDBACK) return;
+    var on = window.VCS_FEEDBACK.isSoundEnabled();
+    soundBtn.textContent = on ? "🔊 Sound: On" : "🔇 Sound: Off";
+    soundBtn.setAttribute("aria-pressed", String(on));
+  }
+  if (soundBtn && window.VCS_FEEDBACK) {
+    syncSoundBtn();
+    soundBtn.addEventListener("click", function () {
+      var next = window.VCS_FEEDBACK.setSoundEnabled(!window.VCS_FEEDBACK.isSoundEnabled());
+      syncSoundBtn();
+      if (next) window.VCS_FEEDBACK.playSound("open");
+    });
+  }
+
   var calmBtn = document.getElementById("calm-mode-btn");
   function syncCalmBtn() {
     if (!calmBtn || !window.VCS_FEEDBACK) return;
