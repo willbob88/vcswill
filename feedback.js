@@ -49,7 +49,8 @@ window.VCS_FEEDBACK = (function () {
     success: ["#10b981", "#34d399", "#fbbf24", "#38bdf8"],
     curiosity: ["#f59e0b", "#fde047", "#ec4899", "#a855f7", "#38bdf8"],
     crit: ["#f43f5e", "#f59e0b", "#fde047", "#ffffff", "#fb7185"],
-    mythic: ["#c084fc", "#f472b6", "#38bdf8", "#fde047", "#34d399"]
+    mythic: ["#c084fc", "#f472b6", "#38bdf8", "#fde047", "#34d399"],
+    psychedelic: ["#ff00cc", "#00f5ff", "#ffe600", "#00ff88", "#a855f7", "#ff4d6d", "#38bdf8", "#facc15"]
   };
 
   var TONE_CYCLE = ["emerald", "amber", "cobalt", "coral", "violet", "teal"];
@@ -588,7 +589,7 @@ window.VCS_FEEDBACK = (function () {
   }
 
   var activeParticles = 0;
-  var MAX_PARTICLES = 140;
+  var MAX_PARTICLES = 220;
 
   function spawnSparks(x, y, count, paletteName) {
     if (isQuiet() || activeParticles >= MAX_PARTICLES) return;
@@ -674,6 +675,85 @@ window.VCS_FEEDBACK = (function () {
     spawnConfetti({ x: w * 0.22, y: h }, 26, "mythic");
     spawnConfetti({ x: w * 0.50, y: h * 0.75 }, 30, "curiosity");
     spawnConfetti({ x: w * 0.78, y: h }, 26, "success");
+  }
+
+  /* 5-Tier Escalating Psychedelic Confetti & Prism Bubble Shower */
+  function spawnPsychedelicWave(x, y, count, spreadX, fallDist) {
+    if (isQuiet() || activeParticles >= MAX_PARTICLES) return;
+    var total = Math.min(count, MAX_PARTICLES - activeParticles);
+    if (total <= 0) return;
+    var colors = PALETTES.psychedelic;
+    var shapes = ["", " fx-confetti--bubble", " fx-confetti--star", " fx-confetti--ribbon"];
+    var frag = document.createDocumentFragment();
+    var nodes = [];
+
+    for (var i = 0; i < total; i++) {
+      var piece = document.createElement("span");
+      var shapeCls = shapes[i % shapes.length];
+      piece.className = "fx-confetti fx-confetti--psy" + shapeCls;
+      var angle = -Math.PI / 2 + (Math.random() * Math.PI * 1.65 - Math.PI * 0.825);
+      var dist = (spreadX || 95) * (0.45 + Math.random() * 0.95);
+      var dx = Math.round(Math.cos(angle) * dist);
+      var dy = Math.round(Math.sin(angle) * dist - (fallDist || 35));
+      var rot = Math.round(Math.random() * 720 - 360);
+      var col = colors[(i + Math.floor(Math.random() * colors.length)) % colors.length];
+      piece.style.left = Math.max(12, Math.min(window.innerWidth - 12, x + (Math.random() * 44 - 22))) + "px";
+      piece.style.top = Math.max(12, Math.min(window.innerHeight - 12, y + (Math.random() * 24 - 12))) + "px";
+      piece.style.backgroundColor = col;
+      piece.style.color = col;
+      piece.style.setProperty("--fx-dx", dx + "px");
+      piece.style.setProperty("--fx-dy", dy + "px");
+      piece.style.setProperty("--fx-rot", rot + "deg");
+      frag.appendChild(piece);
+      nodes.push(piece);
+    }
+    activeParticles += nodes.length;
+    document.body.appendChild(frag);
+    setTimeout(function () {
+      nodes.forEach(function (node) { if (node.parentNode) node.parentNode.removeChild(node); });
+      activeParticles = Math.max(0, activeParticles - nodes.length);
+    }, 1050);
+  }
+
+  function spawnPsychedelicShower(tier, originEl) {
+    if (isQuiet()) return;
+    var lvl = Math.max(1, Math.min(5, tier || 1));
+    var pt = getCoords(null, originEl);
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+
+    if (lvl === 1) {
+      spawnRipple(pt.x, pt.y, "violet", false);
+      spawnPsychedelicWave(pt.x, pt.y, 18, 95, 28);
+    } else if (lvl === 2) {
+      spawnRipple(pt.x, pt.y, "violet", true);
+      spawnPsychedelicWave(pt.x, pt.y, 28, 125, 36);
+      spawnSparks(pt.x, pt.y, 12, "psychedelic");
+    } else if (lvl === 3) {
+      spawnRipple(pt.x, pt.y, "gold", true);
+      spawnPsychedelicWave(pt.x, pt.y, 26, 145, 42);
+      spawnPsychedelicWave(w * 0.25, h * 0.2, 16, 120, 20);
+      spawnPsychedelicWave(w * 0.75, h * 0.2, 16, 120, 20);
+    } else if (lvl === 4) {
+      spawnRipple(pt.x, pt.y, "crit", true);
+      spawnPsychedelicWave(pt.x, pt.y, 32, 165, 50);
+      spawnPsychedelicWave(w * 0.18, h * 0.16, 22, 140, 24);
+      spawnPsychedelicWave(w * 0.5, h * 0.12, 24, 150, 24);
+      spawnPsychedelicWave(w * 0.82, h * 0.16, 22, 140, 24);
+    } else {
+      /* Tier 5: Multi-Wave Supernova Psychedelic Confetti Storm! */
+      spawnRipple(pt.x, pt.y, "gold", true);
+      spawnPsychedelicWave(pt.x, pt.y, 38, 185, 55);
+      spawnPsychedelicWave(w * 0.16, h * 0.15, 24, 150, 25);
+      spawnPsychedelicWave(w * 0.5, h * 0.10, 28, 165, 28);
+      spawnPsychedelicWave(w * 0.84, h * 0.15, 24, 150, 25);
+      setTimeout(function () {
+        if (isQuiet()) return;
+        spawnRipple(pt.x, pt.y, "violet", true);
+        spawnPsychedelicWave(w * 0.30, h * 0.22, 22, 150, 30);
+        spawnPsychedelicWave(w * 0.70, h * 0.22, 22, 150, 30);
+      }, 220);
+    }
   }
 
   function popElement(el, hot) {
@@ -1018,6 +1098,7 @@ window.VCS_FEEDBACK = (function () {
     spawnRipple: spawnRipple,
     spawnSparks: spawnSparks,
     spawnConfetti: spawnConfetti,
+    spawnPsychedelicShower: spawnPsychedelicShower,
     levelUpShower: levelUpShower,
     popElement: popElement,
     floatText: floatText,

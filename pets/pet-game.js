@@ -1654,12 +1654,29 @@
     }, 100);
   }
 
+  function getExpConfettiTier(streak, orbLevel, isMega) {
+    if (isMega || streak >= 5 || orbLevel >= 10) return 5;
+    if (streak >= 4 || orbLevel >= 8) return 4;
+    if (streak >= 3 || orbLevel >= 6) return 3;
+    if (streak >= 2 || orbLevel >= 5) return 2;
+    return 1;
+  }
+
   function triggerOrbMotion(mode) {
     var core = document.getElementById("exp-orb-core");
-    if (!core) return;
-    core.classList.remove("is-expanding", "is-shrinking");
-    void core.offsetWidth;
-    core.classList.add(mode === "shrink" ? "is-shrinking" : "is-expanding");
+    if (core) {
+      core.classList.remove("is-expanding", "is-shrinking");
+      void core.offsetWidth;
+      core.classList.add(mode === "shrink" ? "is-shrinking" : "is-expanding");
+    }
+    if (mode !== "shrink") {
+      var chamber = document.getElementById("exp-orb-chamber");
+      if (chamber) {
+        chamber.classList.remove("is-flash-burst");
+        void chamber.offsetWidth;
+        chamber.classList.add("is-flash-burst");
+      }
+    }
   }
 
   function renderExpMidnightClock() {
@@ -1705,13 +1722,23 @@
     var stageTitle = document.getElementById("exp-orb-stage-name");
     if (stageTitle) {
       stageTitle.textContent = ez.locked
-        ? "🌑 Orb Collapsed — Recharging Overnight"
-        : orbInfo.name + " · " + orbInfo.mult.toFixed(orbInfo.mult % 1 === 0 ? 1 : 2) + "x Orb XP";
+        ? "🌑 Collapsed — Recharging"
+        : orbInfo.name + " · " + orbInfo.mult.toFixed(orbInfo.mult % 1 === 0 ? 1 : 2) + "x XP";
     }
     var energyPill = document.getElementById("exp-orb-energy-pill");
-    if (energyPill) energyPill.textContent = "Orb Energy: " + orbLvl + " / 10";
+    if (energyPill) energyPill.textContent = orbLvl + " / 10";
     var todayXpPill = document.getElementById("exp-today-xp-pill");
-    if (todayXpPill) todayXpPill.textContent = "+" + (ez.xpToday || 0) + " Pet XP Today";
+    if (todayXpPill) todayXpPill.textContent = "+" + (ez.xpToday || 0) + " XP";
+
+    var confettiTier = getExpConfettiTier(ez.streak || 0, orbLvl, false);
+    var confettiPill = document.getElementById("exp-confetti-tier-pill");
+    if (confettiPill) {
+      confettiPill.textContent = ez.locked
+        ? "🎉 Off"
+        : confettiTier >= 5
+          ? "🌈 MAX Lv.5"
+          : "🎉 Lv." + confettiTier;
+    }
 
     var multLbl = document.getElementById("exp-orb-mult-label");
     var subLbl = document.getElementById("exp-orb-sub-label");
@@ -1732,15 +1759,15 @@
     if (statusEl) {
       statusEl.className = "exp-orb-status";
       if (ez.locked) {
-        statusEl.textContent = "🌑 The EXP Orb shrank to zero! Come back tomorrow for a fresh glowing Orb.";
+        statusEl.textContent = "🌑 Orb shrank to zero! Fresh psychedelic Orb unlocks at midnight.";
       } else if (orbLvl === 1) {
         statusEl.classList.add("is-critical");
-        statusEl.textContent = "⚠ CRITICAL ENERGY (1/10)! Take a breath — 1 more miss collapses the Orb until tomorrow!";
+        statusEl.textContent = "⚠ CRITICAL (1/10)! 1 more miss locks the Orb until tomorrow!";
       } else if (orbLvl >= 8) {
         statusEl.classList.add("is-supernova");
-        statusEl.textContent = "🌈 PRISMATIC OVERDRIVE! Your Orb is radiating " + orbInfo.mult + "x Pet XP on every answer — protect your streak!";
+        statusEl.textContent = "🌈 PRISMATIC OVERDRIVE (" + orbInfo.mult + "x XP)! Keep the streak alive!";
       } else {
-        statusEl.textContent = "Answer fast for up to 2.5x Speed XP! Right answers expand the Orb & grow " + pet.name + "; wrong answers shrink it!";
+        statusEl.textContent = "Fast answers = up to 2.5x Speed XP! Right grows " + pet.name + "; wrong shrinks Orb.";
       }
     }
 
@@ -1834,7 +1861,7 @@
     stage.innerHTML =
       '<div class="trial-meta">Grades ' + escapeHtml(expCurrent.band) + " · " + escapeHtml(expCurrent.area) + "</div>" +
       '<p class="trial-question" id="exp-q-prompt"></p>' +
-      '<div class="choice-list" id="exp-q-choices"></div>' +
+      '<div class="exp-choices-2x2" id="exp-q-choices"></div>' +
       '<div class="trial-feedback" id="exp-q-feedback" hidden></div>';
     document.getElementById("exp-q-prompt").textContent = expCurrent.prompt;
 
@@ -1870,7 +1897,7 @@
           var tier = getExpSpeedTier(remSnapshot);
           var orbInfoBefore = getExpOrbInfo(prevOrb);
 
-          /* Expand the Multi-Color Orb! */
+          /* Expand the Multi-Color Psychedelic Bubble! */
           ez.orbLevel = Math.min(10, prevOrb + 1);
           if (ez.orbLevel > (ez.peakOrb || 0)) ez.peakOrb = ez.orbLevel;
           ez.streak = (ez.streak || 0) + 1;
@@ -1888,7 +1915,7 @@
             var surgeExtra = Math.round(earnedXp * 0.75);
             earnedXp += surgeExtra;
             addTokens(0, 2, 0);
-            bonusLines.push("🌈 PRISMATIC SURGE! +" + surgeExtra + " Bonus XP & +2 ✨ Stardust!");
+            bonusLines.push("🌈 PRISMATIC SURGE! +" + surgeExtra + " XP & +2 ✨");
           }
 
           /* Fixed-Ratio 5-Answer Orb Resonance Burst */
@@ -1900,7 +1927,7 @@
             earnedXp += 50;
             earnedCoins += 15;
             addTokens(0, 3, 0);
-            bonusLines.push("⚡ ORB RESONANCE BURST! +50 Bonus XP, +15c & +3 ✨!");
+            bonusLines.push("⚡ RESONANCE BURST! +50 XP, +15c & +3 ✨");
           }
 
           ez.xpToday = (ez.xpToday || 0) + earnedXp;
@@ -1909,23 +1936,29 @@
           bumpDailyQuest("quiz3", 1);
           advanceEggIncubation();
 
+          var isSupernovaHit = ez.orbLevel === 10 && prevOrb < 10;
+          var confettiTier = getExpConfettiTier(ez.streak, ez.orbLevel, resonanceHit || surged || isSupernovaHit);
+
           /* Feed ALL XP straight to the active pet! */
           awardProgress(earnedXp, earnedCoins, "mixed", tier.id === "lightning" ? 1 : 0, orbCore || btn);
           triggerOrbMotion("expand");
 
           if (window.VCS_FEEDBACK) {
+            if (typeof window.VCS_FEEDBACK.spawnPsychedelicShower === "function") {
+              window.VCS_FEEDBACK.spawnPsychedelicShower(confettiTier, orbCore || btn);
+            }
             var orbRect = orbCore ? orbCore.getBoundingClientRect() : null;
             if (orbRect) {
               var ox = orbRect.left + orbRect.width / 2;
               var oy = orbRect.top + orbRect.height / 2;
-              window.VCS_FEEDBACK.spawnSparks(ox, oy, ez.orbLevel >= 8 ? 22 : 14, "mythic");
-              window.VCS_FEEDBACK.floatText({ x: ox, y: oy - 18 }, "+" + earnedXp + " PET XP!", surged || tier.id === "lightning" ? "violet" : "gold");
+              window.VCS_FEEDBACK.floatText({ x: ox, y: oy - 18 }, "+" + earnedXp + " PET XP!", confettiTier >= 4 || surged ? "violet" : "gold");
             }
-            if (resonanceHit || (ez.orbLevel === 10 && prevOrb < 10)) {
-              window.VCS_FEEDBACK.levelUpShower();
+            if (resonanceHit || isSupernovaHit) {
+              window.VCS_FEEDBACK.playSound("levelup");
+              window.VCS_FEEDBACK.vibrate("levelup");
               window.VCS_FEEDBACK.showMotivationBanner(
-                ez.orbLevel === 10 && prevOrb < 10 ? "🌟 SUPERNOVA OVERDRIVE (3.0x XP)!" : "🌈 ORB RESONANCE BURST!",
-                bonusLines.join(" ") || "Your Prismatic Orb is at MAX power — every answer gives 3.0x Pet XP!",
+                isSupernovaHit ? "🌟 SUPERNOVA OVERDRIVE (3.0x XP)!" : "🌈 ORB RESONANCE BURST!",
+                bonusLines.join(" ") || "Your Psychedelic Orb is at MAX power — 3.0x Pet XP!",
                 "violet"
               );
             } else if (wasCritical) {
@@ -1942,11 +1975,13 @@
           }
 
           fb.innerHTML =
-            '<strong style="color:var(--emerald);">' + tier.label + " (" + elapsedSec.toFixed(1) + "s) · +" + earnedXp + " Pet XP &amp; +" + earnedCoins + " Coins!</strong>" +
-            (bonusLines.length ? '<div style="margin-top:0.25rem;font-weight:700;color:#7c3aed;">' + escapeHtml(bonusLines.join(" · ")) + "</div>" : "") +
-            '<div style="margin-top:0.25rem;"></div>' +
-            '<div style="margin-top:0.65rem;"><button type="button" class="arcade-btn arcade-btn--exp arcade-btn--sm" id="exp-next-btn">Next Question &rarr;</button></div>';
-          fb.querySelectorAll("div")[bonusLines.length ? 1 : 0].textContent = expCurrent.explain;
+            '<div class="exp-fb-copy">' +
+              '<strong style="color:var(--emerald);">' + tier.label + " (" + elapsedSec.toFixed(1) + "s) · +" + earnedXp + " XP · +" + earnedCoins + "c · 🎉 Lv." + confettiTier + "</strong>" +
+              (bonusLines.length ? '<div style="font-weight:700;color:#7c3aed;">' + escapeHtml(bonusLines.join(" · ")) + "</div>" : "") +
+              '<div class="exp-fb-explain"></div>' +
+            "</div>" +
+            '<button type="button" class="arcade-btn arcade-btn--exp arcade-btn--sm" id="exp-next-btn">Next &rarr;</button>';
+          fb.querySelector(".exp-fb-explain").textContent = expCurrent.explain;
           document.getElementById("exp-next-btn").addEventListener("click", loadNextExpQuestion);
           renderExpZone();
         } else {
@@ -1964,7 +1999,7 @@
               window.VCS_FEEDBACK.playSound("close");
               window.VCS_FEEDBACK.showMotivationBanner(
                 "🌑 EXP Orb Collapsed!",
-                "Your Orb shrank to zero energy for today. Come back tomorrow for a fresh Prismatic Orb!",
+                "Your Orb shrank to zero energy for today. Come back tomorrow for a fresh Psychedelic Orb!",
                 "coral"
               );
             } else if (ez.orbLevel === 1) {
@@ -1980,20 +2015,24 @@
             var ch = document.getElementById("exp-orb-chamber");
             if (ch) ch.setAttribute("data-orb-level", "0");
             var ep = document.getElementById("exp-orb-energy-pill");
-            if (ep) ep.textContent = "Orb Energy: 0 / 10";
+            if (ep) ep.textContent = "0 / 10";
             fb.innerHTML =
-              '<strong style="color:var(--crimson);">🌑 Orb collapsed to 0! Come back tomorrow to recharge.</strong>' +
-              '<div style="margin-top:0.25rem;"></div>';
-            fb.querySelector("div").textContent = expCurrent.explain;
+              '<div class="exp-fb-copy">' +
+                '<strong style="color:var(--crimson);">🌑 Orb collapsed to 0! Come back tomorrow to recharge.</strong>' +
+                '<div class="exp-fb-explain"></div>' +
+              "</div>";
+            fb.querySelector(".exp-fb-explain").textContent = expCurrent.explain;
             expAutoNextHandle = setTimeout(function () {
               renderExpZone();
             }, 1100);
           } else {
             fb.innerHTML =
-              '<strong style="color:var(--crimson);">Orb shrank to ' + ez.orbLevel + "/10!</strong> " +
-              '<div style="margin-top:0.25rem;"></div>' +
-              '<div style="margin-top:0.65rem;"><button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="exp-next-btn">Keep Going &rarr;</button></div>';
-            fb.querySelector("div").textContent = expCurrent.explain;
+              '<div class="exp-fb-copy">' +
+                '<strong style="color:var(--crimson);">Orb shrank to ' + ez.orbLevel + "/10!</strong> " +
+                '<span class="exp-fb-explain"></span>' +
+              "</div>" +
+              '<button type="button" class="arcade-btn arcade-btn--gold arcade-btn--sm" id="exp-next-btn">Keep Going &rarr;</button>';
+            fb.querySelector(".exp-fb-explain").textContent = expCurrent.explain;
             document.getElementById("exp-next-btn").addEventListener("click", loadNextExpQuestion);
             renderExpZone();
           }
@@ -3603,6 +3642,8 @@
     activeTab = tabName;
     if (tabName !== "quiz") stopQuizTimer();
     if (tabName !== "exp") stopExpTimer();
+    var shellEl = document.getElementById("game-shell");
+    if (shellEl) shellEl.classList.toggle("is-exp-mode", tabName === "exp");
     document.querySelectorAll("[data-tab]").forEach(function (btn) {
       var act = btn.getAttribute("data-tab") === tabName;
       btn.classList.toggle("is-active", act);

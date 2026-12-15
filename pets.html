@@ -12,7 +12,7 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316262f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f59e0b'/%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="pets/pets.css?v=12">
+  <link rel="stylesheet" href="pets/pets.css?v=13">
 </head>
 <body class="is-arcade">
   <!-- =======================================================================
@@ -517,122 +517,139 @@
       </section>
 
       <!-- ===================================================================
-           TAB 2B: EXP ZONE — GROWING MULTI-COLOR ORB & SPEED-BONUS XP GAUNTLET
+           TAB 2B: EXP ZONE — ZERO-SCROLL PSYCHEDELIC BUBBLE COCKPIT
            =================================================================== -->
       <section data-tab-panel="exp" id="panel-exp" hidden>
-        <div class="exp-zone-wrap">
-          <!-- Cosmic Glowing Multi-Color Orb Chamber (Above the Questions!) -->
-          <div class="exp-orb-chamber" id="exp-orb-chamber" data-orb-level="3">
-            <div class="exp-chamber-top">
-              <div>
-                <span class="exp-kicker">🔮 EXP ZONE · SPEED-POWERED PET XP</span>
-                <h2 class="exp-stage-title" id="exp-orb-stage-name">Emerald Glow · 1.0x Orb XP</h2>
-              </div>
-              <div class="exp-chamber-pills">
-                <span class="exp-pill exp-pill--energy" id="exp-orb-energy-pill">Orb Energy: 3 / 10</span>
-                <span class="exp-pill exp-pill--xp" id="exp-today-xp-pill">+0 Pet XP Today</span>
-              </div>
-            </div>
+        <div class="exp-cockpit">
+          <!-- LEFT COLUMN: PSYCHEDELIC PRISMATIC BUBBLE CHAMBER + PET XP DOCK -->
+          <div class="exp-left-col">
+            <div class="exp-orb-chamber" id="exp-orb-chamber" data-orb-level="3">
+              <!-- Animated Psychedelic Aurora Blobs -->
+              <div class="exp-aurora-blob exp-aurora-blob--1" aria-hidden="true"></div>
+              <div class="exp-aurora-blob exp-aurora-blob--2" aria-hidden="true"></div>
 
-            <!-- The Giant Multi-Color Expanding/Shrinking Orb -->
-            <div class="exp-orb-stage" id="exp-orb-stage" aria-live="polite">
-              <div class="exp-orb-halo" aria-hidden="true"></div>
-              <div class="exp-orb-ring exp-orb-ring--a" aria-hidden="true"></div>
-              <div class="exp-orb-ring exp-orb-ring--b" aria-hidden="true"></div>
-              <div class="exp-orb-core" id="exp-orb-core">
-                <span class="exp-orb-glint" aria-hidden="true"></span>
-                <span class="exp-orb-mult" id="exp-orb-mult-label">1.0x</span>
-                <span class="exp-orb-sub" id="exp-orb-sub-label">ENERGY 3</span>
-              </div>
-            </div>
-
-            <!-- Orb Energy Gauge Pips (0 = Collapsed until tomorrow, 10 = Supernova!) -->
-            <div class="exp-orb-pips" id="exp-orb-pips" aria-label="Orb energy segments"></div>
-
-            <!-- Live Urgency / Negative Reinforcement Banner -->
-            <div class="exp-orb-status" id="exp-orb-status">
-              Answer fast for up to <strong>2.5x Speed XP</strong>! Every right answer expands the Orb &amp; grows your pet — if it shrinks to 0, it locks until tomorrow!
-            </div>
-          </div>
-
-          <!-- Live Pet XP Feed + Resonance Strip -->
-          <div class="panel exp-pet-feed-bar">
-            <div class="exp-pet-mini">
-              <div class="exp-pet-avatar" id="exp-pet-avatar"></div>
-              <div style="flex:1;min-width:0;">
-                <div class="bar-row" style="margin-bottom:0.2rem;">
-                  <strong id="exp-pet-name-lv">Companion · Lv. 1</strong>
-                  <span id="exp-pet-xp-text">0 / 60 XP</span>
+              <div class="exp-chamber-top">
+                <div>
+                  <span class="exp-kicker">🔮 EXP ZONE · PSYCHEDELIC ORB</span>
+                  <h2 class="exp-stage-title" id="exp-orb-stage-name">Emerald Glow · 1.0x XP</h2>
                 </div>
-                <div class="meter"><div class="meter-fill" id="exp-pet-xp-bar" style="width:0%"></div></div>
+                <div class="exp-chamber-pills">
+                  <span class="exp-pill exp-pill--energy" id="exp-orb-energy-pill">3 / 10</span>
+                  <span class="exp-pill exp-pill--xp" id="exp-today-xp-pill">+0 XP</span>
+                </div>
+              </div>
+
+              <!-- Vibrant Layered Psychedelic Plasma Bubble -->
+              <div class="exp-orb-stage" id="exp-orb-stage" aria-live="polite">
+                <div class="exp-mini-bubbles" aria-hidden="true">
+                  <span class="exp-mb exp-mb--1"></span>
+                  <span class="exp-mb exp-mb--2"></span>
+                  <span class="exp-mb exp-mb--3"></span>
+                  <span class="exp-mb exp-mb--4"></span>
+                  <span class="exp-mb exp-mb--5"></span>
+                  <span class="exp-mb exp-mb--6"></span>
+                </div>
+                <div class="exp-orb-halo" aria-hidden="true"></div>
+                <div class="exp-orb-ring exp-orb-ring--a" aria-hidden="true"></div>
+                <div class="exp-orb-ring exp-orb-ring--b" aria-hidden="true"></div>
+                <div class="exp-orb-ring exp-orb-ring--c" aria-hidden="true"></div>
+                <div class="exp-orb-core" id="exp-orb-core">
+                  <span class="exp-orb-swirl" aria-hidden="true"></span>
+                  <span class="exp-orb-rim" aria-hidden="true"></span>
+                  <span class="exp-orb-glint" aria-hidden="true"></span>
+                  <span class="exp-orb-glint-2" aria-hidden="true"></span>
+                  <span class="exp-orb-mult" id="exp-orb-mult-label">1.0x</span>
+                  <span class="exp-orb-sub" id="exp-orb-sub-label">ENERGY 3</span>
+                </div>
+              </div>
+
+              <!-- 10-Segment Prismatic Energy Bar -->
+              <div class="exp-orb-pips" id="exp-orb-pips" aria-label="Orb energy segments"></div>
+
+              <!-- Compact Urgency / Momentum Status -->
+              <div class="exp-orb-status" id="exp-orb-status">
+                Fast answers = up to <strong>2.5x Speed XP</strong>! Grow the bubble — 0 locks until tomorrow!
               </div>
             </div>
 
-            <div class="exp-resonance-box">
-              <div class="bar-row" style="margin-bottom:0.18rem;">
-                <span>🌈 Resonance Burst (5)</span>
-                <span id="exp-res-label">0/5 · +50 XP</span>
+            <!-- Compact Live Pet XP + Resonance Dock (Stays Above the Fold!) -->
+            <div class="panel exp-pet-dock">
+              <div class="exp-pet-mini">
+                <div class="exp-pet-avatar" id="exp-pet-avatar"></div>
+                <div style="flex:1;min-width:0;">
+                  <div class="bar-row" style="margin-bottom:0.16rem;">
+                    <strong id="exp-pet-name-lv">Companion · Lv. 1</strong>
+                    <span id="exp-pet-xp-text">0 / 60 XP</span>
+                  </div>
+                  <div class="meter meter--thin"><div class="meter-fill" id="exp-pet-xp-bar" style="width:0%"></div></div>
+                </div>
               </div>
-              <div class="pip-row" id="exp-res-pips"></div>
+
+              <div class="exp-resonance-row">
+                <div class="exp-res-head">
+                  <span>🌈 Resonance (5)</span>
+                  <span id="exp-res-label">0/5 · +50 XP</span>
+                </div>
+                <div class="pip-row" id="exp-res-pips" style="margin-bottom:0;"></div>
+              </div>
             </div>
           </div>
 
-          <!-- Active EXP Zone Quiz Area (Hidden if Orb Collapsed to 0 Today) -->
-          <div class="panel exp-quiz-panel" id="exp-active-area">
-            <div class="exp-controls-row">
-              <div class="field">
-                <label for="exp-band">Quiz Level</label>
-                <select id="exp-band">
-                  <option value="6-8">Grades 6&ndash;8</option>
-                  <option value="9-12">Grades 9&ndash;12</option>
-                </select>
+          <!-- RIGHT COLUMN: ZERO-SCROLL SPEED QUIZ DECK (OR DAILY LOCKOUT) -->
+          <div class="exp-right-col">
+            <div class="panel exp-quiz-panel" id="exp-active-area">
+              <div class="exp-controls-bar">
+                <div class="exp-select-pair">
+                  <select id="exp-band" aria-label="Quiz level">
+                    <option value="6-8">Grades 6&ndash;8</option>
+                    <option value="9-12">Grades 9&ndash;12</option>
+                  </select>
+                  <select id="exp-subject" aria-label="Subject"></select>
+                </div>
+                <div class="exp-mini-pills">
+                  <span class="exp-mini-chip" title="Current EXP Zone Streak">🔥 <strong id="exp-streak-val">0</strong></span>
+                  <span class="exp-mini-chip" title="Peak Orb Energy Today">🌟 <strong id="exp-best-orb-val">3</strong>/10</span>
+                  <span class="exp-mini-chip" title="Fastest Answer Today">⚡ <strong id="exp-fastest-val">—</strong></span>
+                  <span class="exp-mini-chip exp-mini-chip--confetti" id="exp-confetti-tier-pill" title="Escalating confetti level">🎉 Lv.1</span>
+                </div>
               </div>
-              <div class="field">
-                <label for="exp-subject">Subject</label>
-                <select id="exp-subject"></select>
+
+              <!-- Live 15-Second Speed-Tier Decay Meter -->
+              <div class="exp-speed-strip" id="exp-speed-strip">
+                <div class="exp-speed-head">
+                  <span class="exp-speed-tier" id="exp-speed-tier">⚡ LIGHTNING 2.5x</span>
+                  <span class="exp-speed-proj" id="exp-speed-proj">Next Right: +60 Pet XP</span>
+                  <span class="exp-speed-sec" id="exp-speed-sec">15.0s</span>
+                </div>
+                <div class="meter meter--thin">
+                  <div class="meter-fill meter-fill--exp-speed" id="exp-speed-bar" style="width:100%"></div>
+                </div>
               </div>
-              <div class="exp-stats-inline">
-                <div><strong id="exp-streak-val">0</strong><span>Streak</span></div>
-                <div><strong id="exp-best-orb-val">3</strong><span>Peak Orb</span></div>
-                <div><strong id="exp-fastest-val">—</strong><span>Fastest</span></div>
-              </div>
+
+              <div id="exp-quiz-stage" class="trial-card exp-trial-card"></div>
             </div>
 
-            <!-- Live 15-Second Speed-Tier Decay Meter -->
-            <div class="exp-speed-strip" id="exp-speed-strip">
-              <div class="exp-speed-head">
-                <span class="exp-speed-tier" id="exp-speed-tier">⚡ LIGHTNING 2.5x</span>
-                <span class="exp-speed-proj" id="exp-speed-proj">Next Right Answer: +55 Pet XP</span>
-                <span class="exp-speed-sec" id="exp-speed-sec">15.0s</span>
+            <!-- Daily Lockout Panel (Shown when Orb shrinks to 0 until midnight!) -->
+            <div class="panel exp-locked-panel" id="exp-locked-area" hidden>
+              <div class="exp-locked-icon" aria-hidden="true">🌑</div>
+              <h2>Your EXP Orb Collapsed for Today!</h2>
+              <p class="exp-locked-copy">
+                The psychedelic bubble shrank to zero energy and needs overnight rest to recharge. Come back tomorrow for a fresh glowing Orb!
+              </p>
+              <div class="exp-midnight-box">
+                <span>⏳ Next Orb Recharge In</span>
+                <strong id="exp-midnight-clock">00:00:00</strong>
               </div>
-              <div class="meter meter--thin">
-                <div class="meter-fill meter-fill--exp-speed" id="exp-speed-bar" style="width:100%"></div>
+              <div class="exp-summary-grid">
+                <div><strong id="exp-sum-xp">0</strong><span>Pet XP Won</span></div>
+                <div><strong id="exp-sum-correct">0</strong><span>Correct</span></div>
+                <div><strong id="exp-sum-peak">3</strong><span>Peak Orb</span></div>
+                <div><strong id="exp-sum-fast">—</strong><span>Fastest</span></div>
               </div>
-            </div>
-
-            <div id="exp-quiz-stage" class="trial-card"></div>
-          </div>
-
-          <!-- Daily Lockout Panel (Shown when Orb shrinks to 0 until midnight!) -->
-          <div class="panel exp-locked-panel" id="exp-locked-area" hidden>
-            <div class="exp-locked-icon" aria-hidden="true">🌑</div>
-            <h2>Your EXP Orb Collapsed for Today!</h2>
-            <p class="exp-locked-copy">
-              The Prismatic Orb shrank to zero energy and needs overnight rest to recharge. Come back tomorrow for a fresh glowing Orb!
-            </p>
-            <div class="exp-midnight-box">
-              <span>⏳ Next Orb Recharge In</span>
-              <strong id="exp-midnight-clock">00:00:00</strong>
-            </div>
-            <div class="exp-summary-grid">
-              <div><strong id="exp-sum-xp">0</strong><span>Pet XP Won Today</span></div>
-              <div><strong id="exp-sum-correct">0</strong><span>Right Answers</span></div>
-              <div><strong id="exp-sum-peak">3</strong><span>Peak Orb Level</span></div>
-              <div><strong id="exp-sum-fast">—</strong><span>Fastest Answer</span></div>
-            </div>
-            <div class="exp-locked-actions">
-              <button type="button" class="arcade-btn arcade-btn--primary" id="exp-go-pet-btn">✦ Visit My Pet</button>
-              <button type="button" class="arcade-btn arcade-btn--gold" id="exp-go-boss-btn">⚔ Battle VCS Bosses</button>
+              <div class="exp-locked-actions">
+                <button type="button" class="arcade-btn arcade-btn--primary" id="exp-go-pet-btn">✦ Visit My Pet</button>
+                <button type="button" class="arcade-btn arcade-btn--gold" id="exp-go-boss-btn">⚔ Battle VCS Bosses</button>
+              </div>
             </div>
           </div>
         </div>
@@ -961,9 +978,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="feedback.js?v=9"></script>
+  <script src="feedback.js?v=10"></script>
   <script src="pets/pet-data.js?v=9"></script>
   <script src="pets/pet-art.js?v=6"></script>
-  <script src="pets/pet-game.js?v=13"></script>
+  <script src="pets/pet-game.js?v=14"></script>
 </body>
 </html>

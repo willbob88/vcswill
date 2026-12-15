@@ -1845,14 +1845,15 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti { animation: none !i
 .catalog-item.is-equipped { border-color: var(--emerald); }
 
 /* ==========================================================================
-   EXP ZONE — LIVING MULTI-COLOR PRISMATIC ORB & SPEED-BONUS XP GAUNTLET
+   EXP ZONE — ZERO-SCROLL PSYCHEDELIC BUBBLE COCKPIT & ESCALATING CONFETTI
    ========================================================================== */
 .game-tab--exp {
   border-color: #7c3aed;
   color: #5b21b6;
 }
 .game-tab--exp.is-active {
-  background: linear-gradient(135deg, #6d28d9, #db2777);
+  background: linear-gradient(135deg, #7c3aed, #ec4899, #06b6d4);
+  background-size: 200% 200%;
   color: #ffffff;
   border-color: var(--border);
 }
@@ -1860,197 +1861,309 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti { animation: none !i
   background: linear-gradient(135deg, #f59e0b, #ec4899);
 }
 .arcade-btn--exp {
-  background: linear-gradient(135deg, #7c3aed, #db2777);
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
   color: #ffffff;
 }
 .arcade-btn--exp:hover:not(:disabled) {
-  filter: brightness(1.08);
+  filter: brightness(1.1);
 }
 
-.exp-zone-wrap {
-  max-width: 860px;
-  margin-inline: auto;
+/* Compact Zero-Scroll Mode when EXP Zone tab is active on desktop */
+.game-shell.is-exp-mode {
+  padding-block: 0.65rem 0.9rem;
+}
+.game-shell.is-exp-mode .game-tabs {
+  margin-bottom: 0.7rem;
+}
+
+.exp-cockpit {
   display: grid;
-  gap: 0.95rem;
+  grid-template-columns: minmax(340px, 0.94fr) minmax(0, 1.24fr);
+  gap: 0.9rem;
+  align-items: stretch;
 }
 
+.exp-left-col,
+.exp-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.exp-right-col .panel {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cosmic Psychedelic Bubble Chamber */
 .exp-orb-chamber {
-  --orb-scale: 0.78;
-  --orb-c1: #6ee7b7;
-  --orb-c2: #10b981;
-  --orb-c3: #06b6d4;
-  --orb-glow: rgba(16, 185, 129, 0.65);
-  --orb-glow-2: rgba(56, 189, 248, 0.42);
+  --orb-scale: 0.80;
+  --orb-c1: #00ffaa;
+  --orb-c2: #00e5ff;
+  --orb-c3: #7b2cff;
+  --orb-glow: rgba(0, 229, 255, 0.78);
+  --orb-glow-2: rgba(168, 85, 247, 0.56);
+  --orb-swirl-opacity: 0.58;
+  --orb-spin-dur: 7.5s;
+  --aurora-opacity: 0.42;
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 2.5px solid var(--border);
-  background: radial-gradient(circle at 50% 42%, #1e2749 0%, #101829 64%, #090d18 100%);
+  background: radial-gradient(circle at 50% 44%, #1e1648 0%, #0e132d 58%, #070917 100%);
   color: #f8fafc;
-  padding: 1.05rem 1.25rem 1rem;
-  box-shadow: 0 14px 36px rgba(10, 15, 30, 0.34);
+  padding: 0.78rem 0.95rem 0.75rem;
+  box-shadow: 0 12px 32px rgba(10, 12, 32, 0.36);
   transition: border-color 300ms ease, box-shadow 300ms ease;
 }
 
-/* 11 Dynamic Multi-Color Orb Levels (0 = Collapsed, 1 = Critical, 2..10 = Expanding Rainbow Supernova!) */
+.exp-orb-chamber.is-flash-burst {
+  animation: chamberRainbowFlash 520ms ease;
+}
+
+/* Drifting Psychedelic Aurora Nebula Blobs */
+.exp-aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(36px);
+  opacity: var(--aurora-opacity);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 380ms ease;
+}
+.exp-aurora-blob--1 {
+  width: 220px;
+  height: 220px;
+  top: -55px;
+  left: -45px;
+  background: radial-gradient(circle, #ff00cc, #7c3aed 55%, transparent 75%);
+  animation: auroraDriftA 9s ease-in-out infinite;
+}
+.exp-aurora-blob--2 {
+  width: 230px;
+  height: 230px;
+  bottom: -65px;
+  right: -50px;
+  background: radial-gradient(circle, #00f5ff, #00ff88 52%, transparent 75%);
+  animation: auroraDriftB 11s ease-in-out infinite;
+}
+
+/* 11 Dynamic Psychedelic Bubble Levels (0 = Collapsed, 1 = Critical, 2..10 = Supernova!) */
 .exp-orb-chamber[data-orb-level="0"] {
   --orb-scale: 0.18; --orb-c1: #475569; --orb-c2: #1e293b; --orb-c3: #0f172a;
-  --orb-glow: rgba(71, 85, 105, 0.28); --orb-glow-2: rgba(15, 23, 42, 0.15);
+  --orb-glow: rgba(71, 85, 105, 0.25); --orb-glow-2: rgba(15, 23, 42, 0.15);
+  --orb-swirl-opacity: 0; --aurora-opacity: 0.08;
   border-color: #475569;
 }
 .exp-orb-chamber[data-orb-level="1"] {
-  --orb-scale: 0.56; --orb-c1: #fca5a5; --orb-c2: #ef4444; --orb-c3: #f97316;
-  --orb-glow: rgba(239, 68, 68, 0.78); --orb-glow-2: rgba(249, 115, 22, 0.45);
-  border-color: #f87171;
-  box-shadow: 0 0 28px rgba(239, 68, 68, 0.4), 0 14px 36px rgba(10, 15, 30, 0.35);
+  --orb-scale: 0.56; --orb-c1: #ff8fa3; --orb-c2: #ff1e56; --orb-c3: #ff6b00;
+  --orb-glow: rgba(255, 30, 86, 0.85); --orb-glow-2: rgba(255, 107, 0, 0.55);
+  --orb-swirl-opacity: 0.35; --orb-spin-dur: 10s; --aurora-opacity: 0.3;
+  border-color: #ff4d6d;
+  box-shadow: 0 0 28px rgba(255, 30, 86, 0.45), 0 12px 32px rgba(10, 12, 32, 0.36);
 }
 .exp-orb-chamber[data-orb-level="2"] {
-  --orb-scale: 0.67; --orb-c1: #fde68a; --orb-c2: #f59e0b; --orb-c3: #f97316;
-  --orb-glow: rgba(245, 158, 11, 0.72); --orb-glow-2: rgba(251, 146, 60, 0.45);
+  --orb-scale: 0.68; --orb-c1: #fff066; --orb-c2: #ff9900; --orb-c3: #ff006e;
+  --orb-glow: rgba(255, 153, 0, 0.8); --orb-glow-2: rgba(255, 0, 110, 0.48);
+  --orb-swirl-opacity: 0.48; --orb-spin-dur: 8.5s; --aurora-opacity: 0.38;
 }
 .exp-orb-chamber[data-orb-level="3"] {
-  --orb-scale: 0.78; --orb-c1: #6ee7b7; --orb-c2: #10b981; --orb-c3: #06b6d4;
-  --orb-glow: rgba(16, 185, 129, 0.72); --orb-glow-2: rgba(6, 182, 212, 0.45);
+  --orb-scale: 0.80; --orb-c1: #00ffaa; --orb-c2: #00e5ff; --orb-c3: #7b2cff;
+  --orb-glow: rgba(0, 229, 255, 0.82); --orb-glow-2: rgba(123, 44, 255, 0.56);
+  --orb-swirl-opacity: 0.58; --orb-spin-dur: 7.2s; --aurora-opacity: 0.45;
 }
 .exp-orb-chamber[data-orb-level="4"] {
-  --orb-scale: 0.88; --orb-c1: #67e8f9; --orb-c2: #06b6d4; --orb-c3: #3b82f6;
-  --orb-glow: rgba(6, 182, 212, 0.78); --orb-glow-2: rgba(59, 130, 246, 0.5);
+  --orb-scale: 0.90; --orb-c1: #00f5ff; --orb-c2: #3a86ff; --orb-c3: #ff00cc;
+  --orb-glow: rgba(0, 245, 255, 0.86); --orb-glow-2: rgba(255, 0, 204, 0.6);
+  --orb-swirl-opacity: 0.68; --orb-spin-dur: 6.2s; --aurora-opacity: 0.52;
+  border-color: #38bdf8;
 }
 .exp-orb-chamber[data-orb-level="5"] {
-  --orb-scale: 0.98; --orb-c1: #93c5fd; --orb-c2: #3b82f6; --orb-c3: #8b5cf6;
-  --orb-glow: rgba(59, 130, 246, 0.82); --orb-glow-2: rgba(139, 92, 246, 0.55);
+  --orb-scale: 0.99; --orb-c1: #7bf1a8; --orb-c2: #8338ec; --orb-c3: #00f5ff;
+  --orb-glow: rgba(131, 56, 236, 0.9); --orb-glow-2: rgba(0, 245, 255, 0.66);
+  --orb-swirl-opacity: 0.76; --orb-spin-dur: 5.4s; --aurora-opacity: 0.6;
+  border-color: #818cf8;
 }
 .exp-orb-chamber[data-orb-level="6"] {
-  --orb-scale: 1.07; --orb-c1: #d8b4fe; --orb-c2: #a855f7; --orb-c3: #ec4899;
-  --orb-glow: rgba(168, 85, 247, 0.84); --orb-glow-2: rgba(236, 72, 153, 0.58);
-}
-.exp-orb-chamber[data-orb-level="7"] {
-  --orb-scale: 1.15; --orb-c1: #f9a8d4; --orb-c2: #ec4899; --orb-c3: #f59e0b;
-  --orb-glow: rgba(236, 72, 153, 0.86); --orb-glow-2: rgba(245, 158, 11, 0.62);
-}
-.exp-orb-chamber[data-orb-level="8"] {
-  --orb-scale: 1.23; --orb-c1: #67e8f9; --orb-c2: #a855f7; --orb-c3: #f472b6;
-  --orb-glow: rgba(192, 132, 252, 0.92); --orb-glow-2: rgba(56, 189, 248, 0.72);
+  --orb-scale: 1.07; --orb-c1: #ffbe0b; --orb-c2: #ff006e; --orb-c3: #8338ec;
+  --orb-glow: rgba(255, 0, 110, 0.92); --orb-glow-2: rgba(255, 190, 11, 0.68);
+  --orb-swirl-opacity: 0.84; --orb-spin-dur: 4.6s; --aurora-opacity: 0.66;
   border-color: #c084fc;
 }
-.exp-orb-chamber[data-orb-level="9"] {
-  --orb-scale: 1.31; --orb-c1: #fde047; --orb-c2: #ec4899; --orb-c3: #38bdf8;
-  --orb-glow: rgba(244, 114, 182, 0.95); --orb-glow-2: rgba(250, 204, 21, 0.78);
+.exp-orb-chamber[data-orb-level="7"] {
+  --orb-scale: 1.15; --orb-c1: #00ff88; --orb-c2: #ff00cc; --orb-c3: #ffe600;
+  --orb-glow: rgba(255, 0, 204, 0.95); --orb-glow-2: rgba(0, 255, 136, 0.72);
+  --orb-swirl-opacity: 0.9; --orb-spin-dur: 3.9s; --aurora-opacity: 0.74;
   border-color: #f472b6;
 }
+.exp-orb-chamber[data-orb-level="8"] {
+  --orb-scale: 1.23; --orb-c1: #00f5ff; --orb-c2: #ff00cc; --orb-c3: #ffe600;
+  --orb-glow: rgba(255, 0, 204, 0.96); --orb-glow-2: rgba(0, 245, 255, 0.82);
+  --orb-swirl-opacity: 0.95; --orb-spin-dur: 3.2s; --aurora-opacity: 0.82;
+  border-color: #38bdf8;
+  box-shadow: 0 0 32px rgba(0, 245, 255, 0.36), 0 0 48px rgba(255, 0, 204, 0.28);
+}
+.exp-orb-chamber[data-orb-level="9"] {
+  --orb-scale: 1.30; --orb-c1: #ffe600; --orb-c2: #ff00cc; --orb-c3: #00ff88;
+  --orb-glow: rgba(255, 230, 0, 0.98); --orb-glow-2: rgba(255, 0, 204, 0.88);
+  --orb-swirl-opacity: 1; --orb-spin-dur: 2.6s; --aurora-opacity: 0.88;
+  border-color: #f472b6;
+  box-shadow: 0 0 36px rgba(255, 0, 204, 0.44), 0 0 56px rgba(255, 230, 0, 0.34);
+}
 .exp-orb-chamber[data-orb-level="10"] {
-  --orb-scale: 1.38; --orb-c1: #fef08a; --orb-c2: #f472b6; --orb-c3: #38bdf8;
-  --orb-glow: rgba(253, 224, 71, 0.98); --orb-glow-2: rgba(168, 85, 247, 0.88);
+  --orb-scale: 1.36; --orb-c1: #ffffff; --orb-c2: #ff00cc; --orb-c3: #00f5ff;
+  --orb-glow: rgba(255, 230, 0, 1); --orb-glow-2: rgba(255, 0, 204, 0.95);
+  --orb-swirl-opacity: 1; --orb-spin-dur: 2s; --aurora-opacity: 0.95;
   border-color: #fde047;
-  box-shadow: 0 0 38px rgba(250, 204, 21, 0.42), 0 0 60px rgba(168, 85, 247, 0.32);
+  box-shadow: 0 0 44px rgba(255, 230, 0, 0.52), 0 0 72px rgba(255, 0, 204, 0.44);
 }
 
 .exp-chamber-top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 0.4rem 0.6rem;
   position: relative;
   z-index: 2;
 }
 .exp-kicker {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.63rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: #fde047;
 }
 .exp-stage-title {
   font-family: var(--font-display);
-  font-size: 1.18rem;
-  margin: 0.1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.2;
+  margin: 0.08rem 0 0;
   color: #ffffff;
 }
 .exp-chamber-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  justify-content: flex-end;
+  gap: 0.32rem;
+  flex-shrink: 0;
 }
 .exp-pill {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
-  font-weight: 700;
-  padding: 0.24rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.18rem 0.5rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
 }
 .exp-pill--xp {
-  background: rgba(250, 204, 21, 0.18);
-  border-color: rgba(250, 204, 21, 0.55);
+  background: rgba(250, 204, 21, 0.2);
+  border-color: rgba(250, 204, 21, 0.62);
   color: #fde047;
 }
 .exp-pill--energy {
-  background: rgba(56, 189, 248, 0.16);
-  border-color: rgba(56, 189, 248, 0.48);
-  color: #bae6fd;
+  background: rgba(0, 245, 255, 0.18);
+  border-color: rgba(0, 245, 255, 0.55);
+  color: #a5f3fc;
 }
 
-/* Giant Living Orb Stage */
+/* Vibrant Psychedelic Plasma Bubble Stage */
 .exp-orb-stage {
   position: relative;
-  height: 218px;
+  height: 214px;
   display: grid;
   place-items: center;
-  margin-block: 0.35rem 0.5rem;
+  margin-block: 0.2rem 0.32rem;
+  z-index: 2;
 }
+
+/* Rising Mini Iridescent Soap Bubbles */
+.exp-mini-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.exp-mb {
+  position: absolute;
+  bottom: -14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), var(--orb-glow) 55%, transparent 80%);
+  box-shadow: 0 0 10px var(--orb-glow);
+  opacity: 0;
+  animation: miniBubbleRise 4.6s ease-in infinite;
+}
+.exp-mb--1 { left: 16%; width: 12px; height: 12px; animation-delay: 0s; animation-duration: 4.1s; }
+.exp-mb--2 { left: 30%; width: 16px; height: 16px; animation-delay: 1.2s; animation-duration: 5s; }
+.exp-mb--3 { left: 48%; width: 10px; height: 10px; animation-delay: 2.4s; animation-duration: 3.8s; }
+.exp-mb--4 { left: 66%; width: 15px; height: 15px; animation-delay: 0.7s; animation-duration: 4.7s; }
+.exp-mb--5 { left: 82%; width: 11px; height: 11px; animation-delay: 1.9s; animation-duration: 4.3s; }
+.exp-mb--6 { left: 24%; width: 9px; height: 9px; animation-delay: 3.1s; animation-duration: 3.9s; }
+.exp-orb-chamber[data-orb-level="0"] .exp-mini-bubbles { display: none; }
 
 .exp-orb-halo {
   position: absolute;
-  width: 175px;
-  height: 175px;
+  width: 170px;
+  height: 170px;
   border-radius: 50%;
   background: radial-gradient(circle, var(--orb-glow) 0%, var(--orb-glow-2) 48%, transparent 74%);
-  filter: blur(18px);
-  transform: scale(calc(var(--orb-scale) * 1.25));
+  filter: blur(20px);
+  transform: scale(calc(var(--orb-scale) * 1.26));
   transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1), background 420ms ease;
-  animation: orbBreathe 3.2s ease-in-out infinite;
+  animation: orbBreathe 2.8s ease-in-out infinite;
   pointer-events: none;
 }
 
 .exp-orb-ring {
   position: absolute;
-  width: 158px;
-  height: 158px;
   border-radius: 50%;
-  border: 2px dashed rgba(255, 255, 255, 0.32);
-  transform: scale(calc(var(--orb-scale) * 1.12));
   transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms ease;
   pointer-events: none;
 }
-.exp-orb-ring--a { animation: orbRingSpin 14s linear infinite; }
+.exp-orb-ring--a {
+  width: 146px;
+  height: 146px;
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 12px var(--orb-glow);
+  animation: orbRingSpin 10s linear infinite;
+}
 .exp-orb-ring--b {
-  width: 184px;
-  height: 184px;
-  border-style: dotted;
-  border-color: var(--orb-c1);
-  opacity: 0.52;
-  animation: orbRingSpinRev 20s linear infinite;
+  width: 168px;
+  height: 168px;
+  border: 2px dotted var(--orb-c1);
+  opacity: 0.7;
+  animation: orbRingSpinRev 15s linear infinite;
+}
+.exp-orb-ring--c {
+  width: 186px;
+  height: 186px;
+  border: 1.5px solid rgba(255, 0, 204, 0.42);
+  border-top-color: #00f5ff;
+  border-bottom-color: #ffe600;
+  opacity: 0.62;
+  animation: orbRingTilt 8s linear infinite;
 }
 .exp-orb-chamber[data-orb-level="0"] .exp-orb-ring { opacity: 0; }
 
+/* The Glossy 3D Iridescent Psychedelic Bubble Core */
 .exp-orb-core {
   position: relative;
-  width: 132px;
-  height: 132px;
+  width: 122px;
+  height: 122px;
   border-radius: 50%;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0%, transparent 32%),
-    radial-gradient(circle at 38% 36%, var(--orb-c1) 0%, var(--orb-c2) 48%, var(--orb-c3) 100%);
+  background: radial-gradient(circle at 35% 30%, var(--orb-c1) 0%, var(--orb-c2) 48%, var(--orb-c3) 100%);
   box-shadow:
-    inset 0 -14px 26px rgba(9, 13, 24, 0.42),
-    inset 0 6px 16px rgba(255, 255, 255, 0.52),
+    inset 0 -14px 24px rgba(10, 8, 36, 0.46),
+    inset 0 8px 18px rgba(255, 255, 255, 0.65),
     0 0 32px var(--orb-glow),
     0 0 68px var(--orb-glow-2);
   transform: scale(var(--orb-scale));
@@ -2058,19 +2171,44 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti { animation: none !i
   user-select: none;
 }
 
-/* Multi-Color Prismatic Iridescence at High Levels (7+) */
-.exp-orb-chamber[data-orb-level="8"] .exp-orb-core,
-.exp-orb-chamber[data-orb-level="9"] .exp-orb-core,
-.exp-orb-chamber[data-orb-level="10"] .exp-orb-core {
-  background:
-    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.92) 0%, transparent 30%),
-    conic-gradient(from 0deg, #fde047, #f472b6, #a855f7, #38bdf8, #34d399, #fde047);
-  animation: orbHueDrift 4.2s linear infinite;
+/* Swirling Multi-Color Psychedelic Plasma Layer Inside the Bubble */
+.exp-orb-swirl {
+  position: absolute;
+  inset: -24%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #ff00cc 0deg,
+    #00f5ff 60deg,
+    #ffe600 120deg,
+    #00ff88 180deg,
+    #7b2cff 240deg,
+    #ff3366 300deg,
+    #ff00cc 360deg
+  );
+  opacity: var(--orb-swirl-opacity);
+  mix-blend-mode: screen;
+  filter: blur(8px) saturate(1.45);
+  animation: orbSwirlSpin var(--orb-spin-dur) linear infinite;
+  pointer-events: none;
+}
+
+/* Soap-Bubble Rainbow Fresnel Rim */
+.exp-orb-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 14px rgba(255, 255, 255, 0.82),
+    inset 6px 0 16px rgba(0, 245, 255, 0.65),
+    inset -6px 0 16px rgba(255, 0, 204, 0.65),
+    inset 0 -8px 16px rgba(255, 230, 0, 0.5);
+  pointer-events: none;
 }
 
 .exp-orb-chamber[data-orb-level="0"] .exp-orb-core {
   opacity: 0.35;
-  filter: grayscale(0.8);
+  filter: grayscale(0.85);
 }
 
 .exp-orb-core.is-expanding { animation: orbExpandPop 460ms cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -2078,161 +2216,199 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti { animation: none !i
 
 .exp-orb-glint {
   position: absolute;
-  top: 15%;
-  left: 20%;
-  width: 30%;
-  height: 18%;
+  top: 12%;
+  left: 17%;
+  width: 34%;
+  height: 19%;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.65);
-  transform: rotate(-28deg);
-  filter: blur(2px);
+  background: rgba(255, 255, 255, 0.85);
+  transform: rotate(-30deg);
+  filter: blur(1.5px);
+  pointer-events: none;
+}
+.exp-orb-glint-2 {
+  position: absolute;
+  bottom: 14%;
+  right: 18%;
+  width: 18%;
+  height: 10%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: rotate(-30deg);
+  filter: blur(1.5px);
   pointer-events: none;
 }
 
 .exp-orb-mult {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 800;
   line-height: 1;
   color: #ffffff;
-  text-shadow: 0 2px 10px rgba(9, 13, 24, 0.65);
+  text-shadow: 0 2px 12px rgba(9, 10, 28, 0.85);
 }
 .exp-orb-sub {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 1px 6px rgba(9, 13, 24, 0.7);
-  margin-top: 0.12rem;
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgba(9, 10, 28, 0.9);
+  margin-top: 0.1rem;
 }
 
 .exp-orb-pips {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  gap: 0.3rem;
-  max-width: 520px;
-  margin: 0 auto 0.65rem;
+  gap: 0.26rem;
+  margin: 0 0 0.45rem;
   position: relative;
   z-index: 2;
 }
 .exp-orb-pip {
-  height: 9px;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   transition: background 240ms ease, transform 240ms ease, box-shadow 240ms ease;
 }
 .exp-orb-pip.is-filled {
-  background: linear-gradient(90deg, var(--orb-c1), var(--orb-c2), var(--orb-c3));
-  box-shadow: 0 0 8px var(--orb-glow);
-  transform: scaleY(1.15);
+  background: linear-gradient(90deg, #ff00cc, #ffe600, #00f5ff);
+  box-shadow: 0 0 10px var(--orb-glow);
+  transform: scaleY(1.16);
 }
 
 .exp-orb-status {
   position: relative;
   z-index: 2;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.74rem;
+  line-height: 1.32;
   color: #e2e8f0;
-  padding: 0.44rem 0.78rem;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.36rem 0.62rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 .exp-orb-status.is-critical {
-  background: rgba(220, 38, 38, 0.28);
-  border-color: #f87171;
+  background: rgba(220, 38, 38, 0.34);
+  border-color: #ff4d6d;
   color: #fee2e2;
   font-weight: 700;
-  animation: alertPulse 1.4s ease-in-out infinite;
+  animation: alertPulse 1.3s ease-in-out infinite;
 }
 .exp-orb-status.is-supernova {
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(236, 72, 153, 0.28), rgba(56, 189, 248, 0.28));
+  background: linear-gradient(90deg, rgba(255, 0, 204, 0.35), rgba(255, 230, 0, 0.35), rgba(0, 245, 255, 0.35));
   border-color: #fde047;
   color: #fef9c3;
   font-weight: 700;
 }
 
-/* Live Pet XP Feed + Resonance Strip */
-.exp-pet-feed-bar {
+/* Compact Integrated Pet XP & Resonance Dock */
+.exp-pet-dock {
+  padding: 0.62rem 0.85rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: 0.9rem;
-  align-items: center;
-  padding: 0.8rem 1rem;
+  gap: 0.45rem;
 }
 .exp-pet-mini {
   display: flex;
   align-items: center;
-  gap: 0.72rem;
+  gap: 0.62rem;
 }
 .exp-pet-avatar {
-  width: 58px;
+  width: 46px;
   flex-shrink: 0;
 }
-.exp-resonance-box {
-  background: var(--bg-deck);
-  border: 1.5px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  padding: 0.5rem 0.7rem;
-}
-
-/* Controls & Live 15s Speed-Tier Bar */
-.exp-controls-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
-}
-.exp-stats-inline {
+.exp-resonance-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(64px, 1fr));
-  gap: 0.4rem;
+  gap: 0.22rem;
+  padding-top: 0.42rem;
+  border-top: 1px solid var(--border-soft);
 }
-.exp-stats-inline > div {
-  background: var(--bg-deck);
-  border: 1.5px solid var(--border-soft);
-  border-radius: 8px;
-  padding: 0.34rem 0.45rem;
-  text-align: center;
-}
-.exp-stats-inline strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  line-height: 1.15;
-  color: #6d28d9;
-}
-.exp-stats-inline span {
-  font-size: 0.65rem;
+.exp-res-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--ink-muted);
 }
 
+/* Right Column: Zero-Scroll Quiz Deck */
+.exp-quiz-panel {
+  padding: 0.85rem 1rem;
+}
+
+.exp-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.65rem;
+  margin-bottom: 0.6rem;
+}
+.exp-select-pair {
+  display: flex;
+  gap: 0.4rem;
+  flex: 1 1 220px;
+}
+.exp-select-pair select {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.36rem 0.55rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-deck);
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+.exp-mini-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+.exp-mini-chip {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 0.22rem 0.48rem;
+  border-radius: 999px;
+  background: var(--bg-deck);
+  border: 1.5px solid var(--border-soft);
+  color: var(--ink);
+}
+.exp-mini-chip--confetti {
+  background: linear-gradient(135deg, #fdf2f8, #ede9fe);
+  border-color: #c084fc;
+  color: #6d28d9;
+}
+
 .exp-speed-strip {
-  padding: 0.65rem 0.82rem;
+  padding: 0.5rem 0.72rem;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border-soft);
   background: var(--bg-deck);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.65rem;
 }
 .exp-speed-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.35rem 0.7rem;
-  margin-bottom: 0.3rem;
+  gap: 0.3rem 0.6rem;
+  margin-bottom: 0.24rem;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 .exp-speed-tier {
-  padding: 0.14rem 0.5rem;
+  padding: 0.12rem 0.48rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  background: linear-gradient(135deg, #ff00cc, #ff9900);
   color: #ffffff;
 }
 .exp-speed-tier.is-blazing { background: linear-gradient(135deg, #ea580c, #f59e0b); }
@@ -2241,79 +2417,167 @@ body.is-calm-mode .fx-spark, body.is-calm-mode .fx-confetti { animation: none !i
 .exp-speed-proj { color: var(--emerald-dark); }
 .exp-speed-sec { color: var(--ink); }
 .meter-fill--exp-speed {
-  background: linear-gradient(90deg, #64748b 0%, #38bdf8 30%, #f59e0b 65%, #ec4899 100%);
+  background: linear-gradient(90deg, #64748b 0%, #00f5ff 32%, #ffe600 66%, #ff00cc 100%);
   transition: width 100ms linear;
+}
+
+/* Compact 2x2 Choice Grid inside EXP Zone (Eliminates Vertical Scrolling!) */
+.exp-trial-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0.95rem;
+  border-width: 1.5px;
+  border-color: var(--border-soft);
+}
+.exp-trial-card .trial-question {
+  font-size: 1rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.32;
+}
+.exp-choices-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.exp-choices-2x2 .choice-btn {
+  padding: 0.6rem 0.72rem;
+  font-size: 0.84rem;
+  line-height: 1.28;
+  display: flex;
+  align-items: center;
+}
+.exp-trial-card .trial-feedback {
+  margin-top: 0.65rem;
+  padding: 0.58rem 0.75rem;
+  font-size: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.8rem;
+}
+.exp-fb-copy {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+/* Multi-Shape Psychedelic Neon Confetti Variants */
+.fx-confetti--psy {
+  width: 10px;
+  height: 6px;
+  box-shadow: 0 0 8px currentColor;
+  animation: fxConfetti 1020ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.fx-confetti--bubble {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+.fx-confetti--star {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.fx-confetti--ribbon {
+  width: 14px;
+  height: 4px;
+  border-radius: 999px;
 }
 
 /* Daily Lockout Panel */
 .exp-locked-panel {
   text-align: center;
-  padding: 1.65rem 1.25rem;
+  justify-content: center;
+  padding: 1.3rem 1.15rem;
   background: linear-gradient(180deg, #ffffff, #f8f5ff);
 }
-.exp-locked-icon { font-size: 2.9rem; line-height: 1; margin-bottom: 0.45rem; }
+.exp-locked-icon { font-size: 2.5rem; line-height: 1; margin-bottom: 0.35rem; }
 .exp-locked-copy {
-  margin: 0.25rem auto 1rem;
-  max-width: 48ch;
+  margin: 0.2rem auto 0.85rem;
+  max-width: 46ch;
   color: var(--ink-muted);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
 }
 .exp-midnight-box {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.15rem;
-  padding: 0.72rem 1.45rem;
+  gap: 0.12rem;
+  padding: 0.6rem 1.35rem;
   border-radius: 12px;
   background: var(--bg-screen);
   color: #ffffff;
   border: 2px solid var(--violet);
-  margin-bottom: 1.1rem;
+  margin: 0 auto 0.9rem;
 }
 .exp-midnight-box span {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   text-transform: uppercase;
   color: #cbd5e1;
 }
 .exp-midnight-box strong {
   font-family: var(--font-mono);
-  font-size: 1.48rem;
+  font-size: 1.42rem;
   color: #fde047;
   letter-spacing: 0.04em;
 }
 .exp-summary-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.55rem;
-  max-width: 580px;
-  margin: 0 auto 1.15rem;
+  gap: 0.45rem;
+  margin-bottom: 0.95rem;
 }
 .exp-summary-grid > div {
   background: var(--bg-deck);
   border: 1.5px solid var(--border-soft);
   border-radius: var(--radius-sm);
-  padding: 0.55rem 0.4rem;
+  padding: 0.48rem 0.35rem;
 }
 .exp-summary-grid strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.1rem;
   color: var(--emerald);
 }
-.exp-summary-grid span { font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); }
-.exp-locked-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.exp-summary-grid span { font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); }
+.exp-locked-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; }
 
 @keyframes orbBreathe {
-  0%, 100% { opacity: 0.85; }
+  0%, 100% { opacity: 0.82; }
   50% { opacity: 1; }
+}
+@keyframes orbSwirlSpin {
+  0% { transform: rotate(0deg) scale(1); filter: blur(8px) saturate(1.45) hue-rotate(0deg); }
+  100% { transform: rotate(360deg) scale(1); filter: blur(8px) saturate(1.65) hue-rotate(360deg); }
+}
+@keyframes auroraDriftA {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(28px, 18px) scale(1.14); }
+}
+@keyframes auroraDriftB {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-26px, -18px) scale(1.16); }
+}
+@keyframes miniBubbleRise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.65; }
+  100% { transform: translateY(-210px) scale(1.15); opacity: 0; }
+}
+@keyframes chamberRainbowFlash {
+  0% { filter: brightness(1); }
+  35% { filter: brightness(1.38) saturate(1.45); }
+  100% { filter: brightness(1); }
 }
 @keyframes orbRingSpin { from { transform: scale(calc(var(--orb-scale) * 1.12)) rotate(0deg); } to { transform: scale(calc(var(--orb-scale) * 1.12)) rotate(360deg); } }
 @keyframes orbRingSpinRev { from { transform: scale(calc(var(--orb-scale) * 1.16)) rotate(360deg); } to { transform: scale(calc(var(--orb-scale) * 1.16)) rotate(0deg); } }
-@keyframes orbHueDrift { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+@keyframes orbRingTilt { from { transform: scale(calc(var(--orb-scale) * 1.2)) rotate(0deg); } to { transform: scale(calc(var(--orb-scale) * 1.2)) rotate(360deg); } }
 @keyframes orbExpandPop {
-  0% { transform: scale(calc(var(--orb-scale) * 0.86)); }
-  55% { transform: scale(calc(var(--orb-scale) * 1.13)); }
+  0% { transform: scale(calc(var(--orb-scale) * 0.84)); }
+  55% { transform: scale(calc(var(--orb-scale) * 1.16)); }
   100% { transform: scale(var(--orb-scale)); }
 }
 @keyframes orbShrinkHit {
@@ -2328,7 +2592,9 @@ body.is-calm-mode .pet-alert-banner, body.is-calm-mode .tab-ping,
 body.is-calm-mode .subtab-dot, body.is-calm-mode .hud-chip--streak.is-fever,
 body.is-calm-mode .quiz-streak-pill.is-fever, body.is-calm-mode .care-btn.is-urgent,
 body.is-calm-mode .exp-orb-halo, body.is-calm-mode .exp-orb-ring,
-body.is-calm-mode .exp-orb-core, body.is-calm-mode .exp-orb-status {
+body.is-calm-mode .exp-orb-core, body.is-calm-mode .exp-orb-swirl,
+body.is-calm-mode .exp-aurora-blob, body.is-calm-mode .exp-mb,
+body.is-calm-mode .exp-orb-status {
   animation: none !important;
 }
 
@@ -2337,7 +2603,8 @@ body.is-calm-mode .exp-orb-core, body.is-calm-mode .exp-orb-status {
   .fx-pop, .fx-mat-wave, .fx-ripple, .fx-spark, .fx-confetti, .welcome-egg-hero,
   .egg-icon-bubble, .pet-alert-banner, .tab-ping, .subtab-dot,
   .hud-chip--streak.is-fever, .quiz-streak-pill.is-fever, .care-btn.is-urgent,
-  .exp-orb-halo, .exp-orb-ring, .exp-orb-core, .exp-orb-status {
+  .exp-orb-halo, .exp-orb-ring, .exp-orb-core, .exp-orb-swirl,
+  .exp-aurora-blob, .exp-mb, .exp-orb-status {
     animation: none !important;
   }
 }
@@ -2346,7 +2613,7 @@ body.is-calm-mode .exp-orb-core, body.is-calm-mode .exp-orb-status {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 960px) {
-  .top-action-strip, .exp-pet-feed-bar { grid-template-columns: 1fr; }
+  .top-action-strip, .exp-cockpit { grid-template-columns: 1fr; }
   .species-grid, .chest-vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .daily-calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .pet-layout, .quiz-layout, .customize-layout, .battle-controls, .spar-grid { grid-template-columns: 1fr; }
@@ -2355,16 +2622,16 @@ body.is-calm-mode .exp-orb-core, body.is-calm-mode .exp-orb-status {
 @media (max-width: 640px) {
   body { overflow-x: clip; }
   .id-input-row { flex-direction: column; }
-  .id-input-row input, .field input, .field select { font-size: 16px; }
+  .id-input-row input, .field input, .field select, .exp-select-pair select { font-size: 16px; }
   .action-card-row { flex-wrap: wrap; }
   .action-card-btns { width: 100%; justify-content: flex-start; }
-  .welcome-hooks-grid { grid-template-columns: 1fr; }
+  .welcome-hooks-grid, .exp-choices-2x2 { grid-template-columns: 1fr; }
   .pet-subtabs { grid-template-columns: 1fr; }
   .species-grid, .chest-vault-grid, .combatants, .action-grid, .dopamine-strip, .path-grid, .quiz-mini-pips-grid, .boosts-grid { grid-template-columns: 1fr; }
   .daily-calendar, .exp-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .care-actions-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .evo-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .exp-orb-stage { height: 185px; }
+  .exp-orb-stage { height: 180px; }
   .toast { left: 1rem; right: 1rem; bottom: 0.9rem; max-width: none; }
 }
