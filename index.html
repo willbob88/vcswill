@@ -4,99 +4,133 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- =======================================================================
-       EDIT: SITE TITLE & DESCRIPTION
-       ======================================================================= -->
-  <title>Grades 6–12 Social Studies Skills — Reading, Writing &amp; Thinking</title>
-  <meta name="description" content="Grades 6–12 Academic Reading, Writing, and Thinking skills (Questioning, Analyzing, Assessing) aligned to Bloom's Taxonomy, NCSS C3 practices, and Historical Thinking Skills.">
+  <title>VCS Grades 6–12 Skills Hub — Reading, Writing &amp; Thinking</title>
+  <meta name="description" content="Vermont Commons School Grades 6–12 Social Studies & ELA Skills Hub: Main Idea, Thesis, Critical Lenses, CER, RACE, Comparative C-E-A-B-E-A-S, Chicago Style, 5-Paragraph Essays, Logical Fallacies, Discussion & Debate Questions, Executive Functioning, and Thinking Routines.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4e43'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='14' font-weight='600'%3E6-12%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e43'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fde047' font-family='Georgia,serif' font-size='13' font-weight='700'%3EVCS%3C/text%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
-  <a class="skip-link" href="#grades">Skip to skills</a>
+  <a class="skip-link" href="#skills-directory">Skip to skills</a>
 
   <!-- =======================================================================
-       EDIT: SITE NAME IN THE TOP BAR
+       TOP NAVIGATION HEADER
        ======================================================================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" id="brand-link">Social Studies Skills 6&ndash;12</a>
+      <a class="brand" href="#top" id="brand-link">VCS Social Studies &amp; ELA Skills</a>
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="#reference">Reference</a>
-        <a href="#grades">Grades 6&ndash;12</a>
-        <a href="pets.html">Pet Arena</a>
+        <a href="#reference">Cheat Sheets</a>
+        <a href="#skills-directory">Skills Toolkit</a>
+        <a href="pets.html" class="nav-pet-pill" id="header-pet-link">
+          <span>✦ Pet Arena</span>
+          <span class="nav-coin-badge" id="hub-coin-badge" hidden>+0 Coins</span>
+        </a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
+    <!-- =====================================================================
+         HERO INTRO & LIVE EXPLORER MOMENTUM STRIP
+         ===================================================================== -->
     <section class="intro">
-      <div class="container">
-        <span class="intro-label">Grades 6 &ndash; 12 &middot; NCSS C3 &amp; Bloom's Taxonomy</span>
-        <h1>Academic Reading, Writing &amp; Thinking</h1>
-        <p class="intro-subtitle">
-          Skills sorted by grade, domain, Bloom's level, and historical reasoning focus. Click any skill to see clear steps and an example.
-        </p>
+      <div class="container intro-grid">
+        <div>
+          <span class="intro-label">Vermont Commons School &middot; Grades 6&ndash;12 Social Studies &amp; ELA</span>
+          <h1>Reading, Writing &amp; Thinking Toolkit</h1>
+          <p class="intro-subtitle">
+            Master main ideas, thesis statements, critical lenses, CER &amp; RACE, comparative writing, VCS Chicago footnotes, 5-paragraph essays, logical fallacies, seminar questions, executive functioning, and visible thinking routines. Every skill you explore banks <strong>Star Coins</strong> for your companion in the <a href="pets.html" class="inline-link">Mythic Pet Arena</a>!
+          </p>
+        </div>
+
+        <aside class="momentum-card" aria-label="Explorer progress">
+          <div class="momentum-top">
+            <span class="momentum-title">Scholar Momentum</span>
+            <span class="momentum-coins" id="momentum-coins-pill">0 Banked Coins</span>
+          </div>
+          <div class="momentum-stats">
+            <div class="momentum-stat">
+              <strong id="momentum-areas">0</strong>
+              <span>Areas Explored</span>
+            </div>
+            <div class="momentum-stat">
+              <strong id="momentum-mastered">0</strong>
+              <span>Mastered</span>
+            </div>
+            <div class="momentum-stat">
+              <strong id="momentum-stamps">0</strong>
+              <span>Stamps</span>
+            </div>
+          </div>
+          <div class="momentum-next" id="momentum-next-msg">Explore 3 different areas to unlock your first +8 Coin spark!</div>
+          <div class="momentum-meter"><div class="momentum-meter-fill" id="momentum-meter-fill" style="width: 0%"></div></div>
+        </aside>
       </div>
     </section>
 
     <!-- =====================================================================
-         REFERENCE BOX: 3 COMPACT TABS
-         1. Historical Thinking Skills & Prompt Stems
-         2. Bloom's Taxonomy (All 6 Levels)
-         3. NCSS C3 Inquiry Arc (D1–D4)
+         QUICK CHEAT SHEETS: 4 INTERACTIVE REFERENCE TABS
          ===================================================================== -->
-    <section class="reference-section" id="reference" aria-label="Reference tables">
+    <section class="reference-section" id="reference" aria-label="Quick reference cheat sheets">
       <div class="container">
         <details class="reference-box" open>
-          <summary class="reference-summary" id="reference-toggle">
+          <summary class="reference-summary" id="reference-toggle" data-plus-label="+1 Cheat Sheets">
             <span class="reference-summary-title">
-              <strong>Core Reference Tables</strong>
-              <span>Key words, Bloom's Taxonomy, and NCSS C3 practices</span>
+              <strong>Quick Reference Cheat Sheets</strong>
+              <span>Critical Lenses &middot; Writing &amp; VCS Chicago Style &middot; Logical Fallacies &middot; Discussion, Exec-Functioning &amp; Routines</span>
             </span>
             <span class="reference-toggle-hint">Show / Hide</span>
           </summary>
 
-          <div class="ref-tabs" role="tablist" aria-label="Reference views">
-            <button type="button" class="ref-tab is-active" role="tab" aria-selected="true" data-ref-tab="skills" id="tab-skills">Skills &amp; Prompt Stems</button>
-            <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="blooms" id="tab-blooms">Bloom's Taxonomy (6 Levels)</button>
-            <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="ncss" id="tab-ncss">NCSS C3 Practices (D1&ndash;D4)</button>
+          <div class="ref-tabs" role="tablist" aria-label="Cheat sheet categories">
+            <button type="button" class="ref-tab is-active" role="tab" aria-selected="true" data-ref-tab="reading-ref" id="tab-reading-ref" data-plus-label="+1 Reading Guide">Reading &amp; Critical Lenses</button>
+            <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="writing-ref" id="tab-writing-ref" data-plus-label="+1 Writing Guide">Writing Formulas &amp; Chicago Style</button>
+            <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="fallacies-ref" id="tab-fallacies-ref" data-plus-label="+1 Fallacies Guide">Logical Fallacies</button>
+            <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="thinking-ref" id="tab-thinking-ref" data-plus-label="+1 Thinking Guide">Discussion, Org &amp; Routines</button>
           </div>
 
-          <!-- Tab 1: Historical Thinking Skills & Prompt Stems -->
-          <div class="ref-panel" data-ref-panel="skills">
+          <!-- Tab 1: Reading Lenses & Main Idea/Thesis -->
+          <div class="ref-panel" data-ref-panel="reading-ref">
             <div class="reference-grid">
               <div class="reference-col">
                 <table class="reference-table">
                   <thead>
                     <tr>
-                      <th scope="col">Historical Thinking Skill</th>
-                      <th scope="col">Key Words / Phrases</th>
+                      <th scope="col">Critical Lens</th>
+                      <th scope="col">Core Question to Ask the Text</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-area="causation">Causation</button></td>
-                      <td>Cause, effect, led to, lead to, emergence, resulted, bring about, give rise to, be the cause of, result in, produce, generate, spawn, precipitate, prompt, induce, promote, foster, provoke, trigger</td>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Historical / Contextual</button></td>
+                      <td>How did the era's events, crises, laws, and beliefs shape why this text was created?</td>
                     </tr>
                     <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-area="comparison">Comparison</button></td>
-                      <td>Similarities, differences, compare, contrast, set side-by-side, juxtapose, differentiate, liken, equate</td>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Economic / Class (Marxist)</button></td>
+                      <td>Who controls wealth, land, and labor? Whose economic interests does the system protect?</td>
                     </tr>
                     <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-area="ccot">CCOT</button></td>
-                      <td>Continuities, changes, continuation, persistence, consistent, over time, two points in time</td>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Gender / Feminist</button></td>
+                      <td>What gender roles are rewarded or punished? Who holds voice, property, and agency?</td>
                     </tr>
                     <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-area="claim-testing">Claim Testing</button></td>
-                      <td>Defend, choose a side, using evidence</td>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Race, Identity &amp; Power</button></td>
+                      <td>Whose perspective is treated as "default," how do laws/norms create hierarchy, and how do people resist?</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Psychological</button></td>
+                      <td>What hidden fears, trauma, guilt, or defense mechanisms drive choices beneath the surface?</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="critical-lenses">Postcolonial / Global</button></td>
+                      <td>Who holds power to map, name, and narrate a people—and how do colonized voices write back?</td>
                     </tr>
                   </tbody>
                 </table>
@@ -106,26 +140,30 @@
                 <table class="reference-table">
                   <thead>
                     <tr>
-                      <th scope="col">Prompt Stem Examples</th>
-                      <th scope="col">What It's Asking</th>
+                      <th scope="col">Reading Anchor</th>
+                      <th scope="col">Fast Diagnostic Test</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-area="prompt-stems">To what extent</button></td>
-                      <td>Weigh, evaluate, assess</td>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="main-idea-thesis">Main Idea</button></td>
+                      <td><strong>Topic + Specific Point</strong> in 1 full sentence proven by 2&ndash;3 supporting details.</td>
                     </tr>
                     <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-area="prompt-stems">Evaluate, assess</button></td>
-                      <td>How much (needs a value in the response, such as a little or a lot)</td>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="main-idea-thesis">Author's Thesis</button></td>
+                      <td><strong>Debatable Claim + Because</strong> — usually at the end of the intro or conclusion.</td>
                     </tr>
                     <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-area="prompt-stems">Analyze, develop</button></td>
-                      <td>Describe and explain</td>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="close-source">SOAPSTone</button></td>
+                      <td><strong>S</strong>peaker &middot; <strong>O</strong>ccasion &middot; <strong>A</strong>udience &middot; <strong>P</strong>urpose &middot; <strong>S</strong>ubject &middot; <strong>Tone</strong>.</td>
                     </tr>
                     <tr>
-                      <td><button type="button" class="ref-jump-btn" data-jump-area="prompt-stems">Argue, argument</button></td>
-                      <td>Make a claim</td>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="close-source">OPTIC (Visuals)</button></td>
+                      <td><strong>O</strong>verview &middot; <strong>P</strong>arts &middot; <strong>T</strong>itle &middot; <strong>I</strong>nterrelationships &middot; <strong>C</strong>onclusion.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="close-source">Lateral Reading</button></td>
+                      <td>Leave the page! Open a new tab to check who funds it and what independent sources say.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -133,75 +171,215 @@
             </div>
           </div>
 
-          <!-- Tab 2: Revised Bloom's Taxonomy -->
-          <div class="ref-panel" data-ref-panel="blooms" hidden>
-            <div class="reference-single">
-              <table class="reference-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Bloom's Level</th>
-                    <th scope="col">What Students Do in Social Studies</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><button type="button" class="ref-jump-btn" data-jump-bloom="remember">1. Remember</button></td>
-                    <td>Identify key terms, signal words, dates, prompt stems, and source metadata (who, when, where).</td>
-                  </tr>
-                  <tr>
-                    <td><button type="button" class="ref-jump-btn" data-jump-bloom="understand">2. Understand</button></td>
-                    <td>Summarize texts, classify continuities vs. changes, explain causal links, and translate prompt demands.</td>
-                  </tr>
-                  <tr>
-                    <td><button type="button" class="ref-jump-btn" data-jump-bloom="apply">3. Apply</button></td>
-                    <td>Use timelines, comparison charts, claim-evidence-explanation frames, and sourcing checklists on new texts.</td>
-                  </tr>
-                  <tr>
-                    <td><button type="button" class="ref-jump-btn" data-jump-bloom="analyze">4. Analyze</button></td>
-                    <td>Break down multi-factor causation, juxtapose perspectives, isolate turning points, and dissect rhetoric or structure.</td>
-                  </tr>
-                  <tr>
-                    <td><button type="button" class="ref-jump-btn" data-jump-bloom="evaluate">5. Evaluate</button></td>
-                    <td>Weigh how much (to what extent), rank causes, test claims against counter-evidence, and assess source credibility.</td>
-                  </tr>
-                  <tr>
-                    <td><button type="button" class="ref-jump-btn" data-jump-bloom="create">6. Create</button></td>
-                    <td>Formulate compelling inquiry questions, synthesize multiple sources into an original argument, or design civic action.</td>
-                  </tr>
-                </tbody>
-              </table>
+          <!-- Tab 2: Writing Formulas & VCS Chicago Style -->
+          <div class="ref-panel" data-ref-panel="writing-ref" hidden>
+            <div class="reference-grid">
+              <div class="reference-col">
+                <table class="reference-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Writing Formula</th>
+                      <th scope="col">Exact Blueprint</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="cer-race">RACE</button></td>
+                      <td><strong>R</strong>estate prompt &rarr; <strong>A</strong>nswer fully &rarr; <strong>C</strong>ite specific proof &rarr; <strong>E</strong>xplain how it proves your answer.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="cer-race">CER</button></td>
+                      <td><strong>C</strong>laim (arguable point) &rarr; <strong>E</strong>vidence (quote/fact/data) &rarr; <strong>R</strong>easoning (logical bridge).</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="comparative-essays">C-E-A-B-E-A-S</button></td>
+                      <td><strong>C</strong>omparative Claim &rarr; <strong>E</strong>vid A &rarr; <strong>A</strong>nalysis A &rarr; <strong>B</strong>ridge pivot &rarr; <strong>E</strong>vid B &rarr; <strong>A</strong>nalysis B &rarr; <strong>S</strong>ynthesis.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="comparative-essays">5-Paragraph Essays</button></td>
+                      <td><strong>Informative</strong> (3 factors) &middot; <strong>Persuasive</strong> (stakes + call to action) &middot; <strong>Comparative</strong> (point-by-point) &middot; <strong>Argumentative</strong> (2 pillars + counterclaim/rebuttal).</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="evidence-summary">Summary vs. Analysis</button></td>
+                      <td>Summary = <em>what happened</em> (15&ndash;25% objective). Analysis = <em>how/why it proves your thesis</em> (70%+ of body!).</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="reference-col">
+                <table class="reference-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">VCS Chicago Style</th>
+                      <th scope="col">Exact Format &amp; School Rules</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="chicago-format">Google Docs Footnote</button></td>
+                      <td>Place cursor <strong>after</strong> the period, press <code>Ctrl+Alt+F</code> (or <code>Cmd+Option+F</code>). Never hand-number!</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="chicago-format">Book Footnote</button></td>
+                      <td>First Last, <em>Book Title</em> (City: Publisher, Year), page.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="chicago-format">Online Article / Web</button></td>
+                      <td>First Last, &ldquo;Article Title,&rdquo; <em>Publication or Website</em>, Date, URL.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="chicago-format">Repeat / Short Note</button></td>
+                      <td>Last, <em>Shortened Title</em>, page. (e.g., Foner, <em>Give Me Liberty!</em>, 124.)</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="chicago-format">Footnotes vs. Bib</button></td>
+                      <td>Footnotes tie to exact lines. If every source appears in footnotes on a short assignment, no Bibliography is required unless assigned.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
 
-          <!-- Tab 3: NCSS C3 Framework Practices -->
-          <div class="ref-panel" data-ref-panel="ncss" hidden>
-            <div class="reference-single">
-              <table class="reference-table">
-                <thead>
-                  <tr>
-                    <th scope="col">NCSS C3 Dimension</th>
-                    <th scope="col">Core Social Studies Practices (Grades 6&ndash;12)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>D1 &middot; Questioning</td>
-                    <td>Develop compelling and supporting questions, map expert agreement/disagreement, and choose sources that fit the inquiry (D1.1&ndash;D1.5).</td>
-                  </tr>
-                  <tr>
-                    <td>D2 &middot; Disciplinary Tools</td>
-                    <td>Apply history, civics, geography, and economics concepts: context and CCOT (D2.His.1&ndash;3), perspectives (D2.His.4&ndash;8), sources (D2.His.9&ndash;13), and causation (D2.His.14&ndash;17).</td>
-                  </tr>
-                  <tr>
-                    <td>D3 &middot; Sources &amp; Evidence</td>
-                    <td>Gather relevant sources, evaluate origin, purpose, credibility, and corroboration, and build evidence-backed claims and counterclaims (D3.1&ndash;D3.4).</td>
-                  </tr>
-                  <tr>
-                    <td>D4 &middot; Communicating &amp; Acting</td>
-                    <td>Construct clear arguments and explanations, critique reasoning, and apply inquiry to informed civic action (D4.1&ndash;D4.8).</td>
-                  </tr>
-                </tbody>
-              </table>
+          <!-- Tab 3: Logical Fallacies Field Guide -->
+          <div class="ref-panel" data-ref-panel="fallacies-ref" hidden>
+            <div class="reference-grid">
+              <div class="reference-col">
+                <table class="reference-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Fallacy</th>
+                      <th scope="col">What It Does (Red Flag)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Ad Hominem</button></td>
+                      <td>Attacks the speaker's character, age, or motives instead of their evidence.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Straw Man</button></td>
+                      <td>Twists an opponent's reasonable point into an extreme caricature to knock it down easily.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">False Dilemma</button></td>
+                      <td>Forces an artificial "either A or B" when realistic middle options exist.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Slippery Slope</button></td>
+                      <td>Claims one step will inevitably cause catastrophe without proving the middle links.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Bandwagon</button></td>
+                      <td>Assumes an idea is right simply because it is popular or trending.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="reference-col">
+                <table class="reference-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Fallacy</th>
+                      <th scope="col">What It Does (Red Flag)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Hasty Generalization</button></td>
+                      <td>Makes a sweeping "all/always" claim from a tiny or unrepresentative sample.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Post Hoc</button></td>
+                      <td>Assumes Event A caused Event B purely because A happened first (correlation &ne; causation).</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Red Herring</button></td>
+                      <td>Drops an unrelated dramatic topic to distract away from the actual argument.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Circular Reasoning</button></td>
+                      <td>Uses the conclusion as its own proof ("It's true because it says it's true").</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="logical-fallacies">Tu Quoque / False Auth.</button></td>
+                      <td>Dodges criticism with "you do it too!" or cites an unqualified celebrity as proof.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Discussion, Executive Functioning & Thinking Routines -->
+          <div class="ref-panel" data-ref-panel="thinking-ref" hidden>
+            <div class="reference-grid">
+              <div class="reference-col">
+                <table class="reference-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Discussion &amp; Exec Skills</th>
+                      <th scope="col">High-Impact Move</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="discussion-debate">Costa's Levels</button></td>
+                      <td>Move past Level 1 recall to <strong>Level 2 (Compare/Infer)</strong> and <strong>Level 3 (Evaluate/Apply)</strong>.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="discussion-debate">Socratic / Harkness</button></td>
+                      <td>Anchor in lines ("Where in the text..."), bridge peers, and invite quiet voices in.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="discussion-debate">Debate Cross-Ex</button></td>
+                      <td>Ask 1-sentence clarifying, assumption-testing, and trade-off weighing questions.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="exec-functioning">Task Chunking &amp; 5-Min</button></td>
+                      <td>Break big projects into 10&ndash;15 min physical micro-steps and launch for just 5 minutes.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="exec-functioning">Cornell &amp; Backward Plan</button></td>
+                      <td>Quiz yourself aloud from left-margin cues; schedule projects backward from a buffer day.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="reference-col">
+                <table class="reference-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Thinking Routine</th>
+                      <th scope="col">When to Use It</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="thinking-routines">See &ndash; Think &ndash; Wonder</button></td>
+                      <td>Primary sources, artifacts, art, maps &amp; opening hooks (observe before judging).</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="thinking-routines">Claim &ndash; Support &ndash; Question</button></td>
+                      <td>Testing historical claims, news headlines, and thesis drafts.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="thinking-routines">Circle of Viewpoints</button></td>
+                      <td>Exploring multiple stakeholders in conflicts, novels, or policy debates.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="thinking-routines">Connect &ndash; Extend &ndash; Challenge</button></td>
+                      <td>Post-reading synthesis connecting new ideas to prior units.</td>
+                    </tr>
+                    <tr>
+                      <td><button type="button" class="ref-jump-btn" data-jump-cat="thinking-routines">Tug-of-War &amp; 4 C's</button></td>
+                      <td>Weighing complex ethical/historical dilemmas and seminar texts.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </details>
@@ -209,11 +387,19 @@
     </section>
 
     <!-- =====================================================================
-         FILTER BAR (Grade | Domain | Bloom's | Focus Area)
+         STICKY INTERACTIVE FILTER BAR
          ===================================================================== -->
     <div class="controls-bar" role="region" aria-label="Filter skills">
       <div class="container controls-stack">
         <div class="controls-row">
+          <div class="control-group" role="group" aria-label="Filter by domain">
+            <span class="control-label">Domain</span>
+            <button type="button" class="filter-btn is-active" data-skill-filter="all" id="skill-filter-all" data-plus-label="+1 All">All</button>
+            <button type="button" class="filter-btn filter-btn--reading" data-skill-filter="reading" id="skill-filter-reading" data-plus-label="+1 Reading">Reading</button>
+            <button type="button" class="filter-btn filter-btn--writing" data-skill-filter="writing" id="skill-filter-writing" data-plus-label="+1 Writing">Writing</button>
+            <button type="button" class="filter-btn filter-btn--thinking" data-skill-filter="thinking" id="skill-filter-thinking" data-plus-label="+1 Thinking">Thinking</button>
+          </div>
+
           <div class="control-group" role="group" aria-label="Filter by grade">
             <span class="control-label">Grade</span>
             <button type="button" class="filter-btn is-active" data-grade-filter="all" id="grade-filter-all">All</button>
@@ -226,45 +412,39 @@
             <button type="button" class="filter-btn" data-grade-filter="12" id="grade-filter-12">12</button>
           </div>
 
-          <div class="control-group" role="group" aria-label="Filter by domain">
-            <span class="control-label">Domain</span>
-            <button type="button" class="filter-btn is-active" data-skill-filter="all" id="skill-filter-all">All</button>
-            <button type="button" class="filter-btn" data-skill-filter="reading" id="skill-filter-reading">Reading</button>
-            <button type="button" class="filter-btn" data-skill-filter="writing" id="skill-filter-writing">Writing</button>
-            <button type="button" class="filter-btn" data-skill-filter="thinking" id="skill-filter-thinking">Thinking</button>
+          <div class="search-wrap">
+            <label class="sr-only" for="skill-search">Search skills</label>
+            <input type="search" id="skill-search" class="skill-search-input" placeholder="Search Chicago, RACE, lenses, fallacies...">
           </div>
         </div>
 
-        <div class="controls-row">
-          <div class="control-group" role="group" aria-label="Filter by Bloom's level">
-            <span class="control-label">Bloom's</span>
-            <button type="button" class="filter-btn is-active" data-bloom-filter="all" id="bloom-filter-all">All</button>
-            <button type="button" class="filter-btn" data-bloom-filter="remember" id="bloom-filter-remember">Remember</button>
-            <button type="button" class="filter-btn" data-bloom-filter="understand" id="bloom-filter-understand">Understand</button>
-            <button type="button" class="filter-btn" data-bloom-filter="apply" id="bloom-filter-apply">Apply</button>
-            <button type="button" class="filter-btn" data-bloom-filter="analyze" id="bloom-filter-analyze">Analyze</button>
-            <button type="button" class="filter-btn" data-bloom-filter="evaluate" id="bloom-filter-evaluate">Evaluate</button>
-            <button type="button" class="filter-btn" data-bloom-filter="create" id="bloom-filter-create">Create</button>
-          </div>
-
-          <div class="control-group" role="group" aria-label="Filter by focus area">
-            <span class="control-label">Area</span>
-            <button type="button" class="filter-btn is-active" data-area-filter="all" id="area-filter-all">All</button>
-            <button type="button" class="filter-btn" data-area-filter="causation" id="area-filter-causation">Causation</button>
-            <button type="button" class="filter-btn" data-area-filter="comparison" id="area-filter-comparison">Comparison</button>
-            <button type="button" class="filter-btn" data-area-filter="ccot" id="area-filter-ccot">CCOT</button>
-            <button type="button" class="filter-btn" data-area-filter="claim-testing" id="area-filter-claim-testing">Claim Testing</button>
-            <button type="button" class="filter-btn" data-area-filter="prompt-stems" id="area-filter-prompt-stems">Prompts</button>
-            <button type="button" class="filter-btn" data-area-filter="inquiry" id="area-filter-inquiry">Inquiry</button>
+        <div class="controls-row controls-row--cats">
+          <div class="control-group" role="group" aria-label="Filter by skill focus" id="category-filter-group">
+            <span class="control-label">Focus</span>
+            <button type="button" class="filter-btn is-active" data-cat-filter="all" id="cat-filter-all">All Topics</button>
+            <button type="button" class="filter-btn" data-cat-filter="main-idea-thesis">Main Idea &amp; Thesis</button>
+            <button type="button" class="filter-btn" data-cat-filter="critical-lenses">Critical Lenses</button>
+            <button type="button" class="filter-btn" data-cat-filter="close-source">Close &amp; Source</button>
+            <button type="button" class="filter-btn" data-cat-filter="cer-race">CER &amp; RACE</button>
+            <button type="button" class="filter-btn" data-cat-filter="evidence-summary">Evidence &amp; Summary</button>
+            <button type="button" class="filter-btn" data-cat-filter="comparative-essays">Comparative &amp; 5-Para</button>
+            <button type="button" class="filter-btn" data-cat-filter="chicago-format">Chicago Format</button>
+            <button type="button" class="filter-btn" data-cat-filter="logical-fallacies">Logical Fallacies</button>
+            <button type="button" class="filter-btn" data-cat-filter="discussion-debate">Discussion &amp; Debate</button>
+            <button type="button" class="filter-btn" data-cat-filter="exec-functioning">Exec Functioning</button>
+            <button type="button" class="filter-btn" data-cat-filter="thinking-routines">Thinking Routines</button>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- =====================================================================
+         STATUS & MASTERY PROGRESS BAR
+         ===================================================================== -->
     <div class="container status-bar">
-      <span id="filter-status" aria-live="polite">Showing 63 skills &middot; Grades 6&ndash;12</span>
+      <span id="filter-status" aria-live="polite">Showing 55 skills &middot; Grades 6&ndash;12</span>
       <div class="status-actions">
-        <span class="fr-progress" id="fr-progress" title="Fixed-Ratio Goal: Mark 3 skills understood to earn a Mastery Stamp + 20 Pet Arena Coins">
+        <span class="fr-progress" id="fr-progress" title="Mark 3 skills Understood to earn a Mastery Stamp + 25 Pet Arena Coins">
           <span id="fr-label">Next Stamp: 0/3</span>
           <span class="fr-dots" aria-hidden="true">
             <span class="fr-dot" id="fr-dot-1"></span>
@@ -273,1384 +453,70 @@
           </span>
         </span>
         <span class="study-counter" id="study-counter" aria-live="polite" hidden>0 mastered</span>
-        <button type="button" class="text-action" id="calm-mode-btn" aria-pressed="false">Calm mode: Off</button>
-        <button type="button" class="text-action" id="open-disclosure-btn">How feedback works</button>
-        <button type="button" class="text-action" id="toggle-all-skills">Expand all</button>
-        <button type="button" class="text-action" id="reset-filters" hidden>Reset filters</button>
+        <button type="button" class="text-action" id="calm-mode-btn" aria-pressed="false" data-no-auto-plus>Calm mode: Off</button>
+        <button type="button" class="text-action" id="toggle-all-skills" data-plus-label="+1 Toggle">Expand all</button>
+        <button type="button" class="text-action" id="reset-filters" hidden data-plus-label="Reset!">Reset filters</button>
       </div>
     </div>
 
     <!-- =====================================================================
-         GRADES 6–12 SKILLS DIRECTORY
-         Each skill has: Bloom's level, Focus area, How-to steps, Clear example, NCSS C3 code.
+         3-DOMAIN SKILLS DIRECTORY (DYNAMICALLY RENDERED FROM skills-data.js)
          ===================================================================== -->
-    <div class="container grades-directory" id="grades">
-      <p class="empty-state" id="empty-state" hidden>No skills match this exact filter combination. Click <strong>Reset filters</strong> to view all skills.</p>
-
-      <!-- ===================================================================
-           GRADE 6
-           =================================================================== -->
-      <section class="grade-section" id="grade-6" data-grade="6">
-        <div class="grade-header">
-          <h2>Grade 6</h2>
-          <p class="grade-focus">Core signal words, clear summaries, basic claim-evidence writing, and fact vs. opinion checks.</p>
-        </div>
-
-        <div class="skill-grid">
-          <div class="skill-column" data-skill="reading">
-            <h3 class="skill-heading">Academic Reading</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="remember" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Remember</strong> &middot; Causation</span>
-                    <span class="skill-title">Identify Cause-and-Effect Signal Words</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Scan the passage for cue words: cause, effect, led to, resulted in, brought about, triggered.</li>
-                    <li>Underline what happened first (cause) and circle what happened next (effect).</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Seasonal Nile flooding (cause) led to fertile soil and reliable harvests (effect).</p>
-                  <div class="skill-c3">NCSS C3: D2.His.14.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="understand" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Understand</strong> &middot; Comparison</span>
-                    <span class="skill-title">Summarize Two Sources Side-by-Side</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Read Source A and list two main facts in your own words.</li>
-                    <li>Read Source B and write matching facts directly across from Source A.</li>
-                    <li>Mark one shared point and one clear difference.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Both Athens and Sparta valued loyalty to the city-state, but Athens centered civic life on assembly debate while Sparta prioritized military training.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.10.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="apply" data-area="ccot">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Apply</strong> &middot; CCOT</span>
-                    <span class="skill-title">Track Before and After on a Timeline</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Mark two clear points in time from the chapter.</li>
-                    <li>List what stayed consistent below the line and what changed above the line.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Before and after farming began, humans still lived in cooperative groups (continuity), but shifted from seasonal camps to permanent villages (change).</p>
-                  <div class="skill-c3">NCSS C3: D2.His.2.6-8</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="writing">
-            <h3 class="skill-heading">Academic Writing</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="remember" data-area="prompt-stems">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Remember</strong> &middot; Prompt Stems</span>
-                    <span class="skill-title">Match Prompt Stems to Required Tasks</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Circle the action verb at the start of the prompt.</li>
-                    <li>Write its meaning above it: Analyze/Develop = describe and explain; Argue = make a claim.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Prompt: Analyze how rivers shaped Mesopotamia. Task: describe river features and explain how they supported farming and trade.</p>
-                  <div class="skill-c3">NCSS C3: D4.2.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="understand" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Understand</strong> &middot; Causation</span>
-                    <span class="skill-title">Write Clear Cause-and-Effect Sentences</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>State the specific cause first.</li>
-                    <li>Join it to the effect with a direct verb (led to, produced, resulted in).</li>
-                    <li>Add one sentence explaining how the link worked.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Surplus grain production led to job specialization because fewer people needed to farm full-time.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.14.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="apply" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Apply</strong> &middot; Claim Testing</span>
-                    <span class="skill-title">Write a Claim-Evidence-Explanation Paragraph</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Sentence 1: Choose a side and state your claim directly.</li>
-                    <li>Sentence 2: Give one concrete fact from a class source.</li>
-                    <li>Sentence 3: Explain how that fact defends your claim.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Roman roads strengthened imperial control. Stone highways linked Rome to distant provinces, which allowed armies and tax collectors to travel quickly year-round.</p>
-                  <div class="skill-c3">NCSS C3: D3.4.6-8</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="thinking">
-            <h3 class="skill-heading">Academic Thinking <span class="skill-subhead">Question &middot; Analyze &middot; Assess</span></h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="understand" data-area="inquiry">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Questioning</strong> &middot; Understand &middot; Inquiry</span>
-                    <span class="skill-title">Write Supporting Questions from a Topic</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Start with a big unit question.</li>
-                    <li>Write 2&ndash;3 smaller factual questions you must answer first to understand the big question.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Big question: Why did the Silk Road matter? Supporting question: Which goods and ideas traveled along the Silk Road?</p>
-                  <div class="skill-c3">NCSS C3: D1.4.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyzing</strong> &middot; Analyze &middot; Comparison</span>
-                    <span class="skill-title">Sort Similarities and Differences by Category</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Pick one shared category first (government, geography, economy, or belief).</li>
-                    <li>Place evidence from both societies under that same category before comparing.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Category: Geography. Egypt depended on one predictable river, whereas Mesopotamia faced unpredictable floods from two rivers.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.2.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="evaluate" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Assessing</strong> &middot; Evaluate &middot; Claim Testing</span>
-                    <span class="skill-title">Separate Verifiable Facts from Opinions</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Ask: Can this statement be checked against records, maps, or data?</li>
-                    <li>If yes, label it a fact; if it expresses a value judgment without proof, label it an opinion.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Fact: Hammurabi's Code listed 282 laws. Opinion: Hammurabi was the fairest ruler in ancient history.</p>
-                  <div class="skill-c3">NCSS C3: D3.2.6-8</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           GRADE 7
-           =================================================================== -->
-      <section class="grade-section" id="grade-7" data-grade="7">
-        <div class="grade-header">
-          <h2>Grade 7</h2>
-          <p class="grade-focus">Sourcing basics, classifying continuity and change, side-by-side writing, and weighing evidence fit.</p>
-        </div>
-
-        <div class="skill-grid">
-          <div class="skill-column" data-skill="reading">
-            <h3 class="skill-heading">Academic Reading</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="remember" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Remember</strong> &middot; Claim Testing</span>
-                    <span class="skill-title">Record Source Metadata First</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Before reading the body text, read the citation line.</li>
-                    <li>Note four details: author, date created, document type, and intended audience.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Author: Ibn Battuta. Date: 1355. Type: Travel account. Audience: Scholars and rulers in Morocco.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.11.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="understand" data-area="ccot">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Understand</strong> &middot; CCOT</span>
-                    <span class="skill-title">Classify Continuities vs. Changes in Text</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Mark every detail that shows something continuing or persisting with a C.</li>
-                    <li>Mark every detail that shows a new practice or shift with a CH.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> After the printing press spread, Latin remained the language of universities (C), while books in local languages expanded rapidly (CH).</p>
-                  <div class="skill-c3">NCSS C3: D2.His.1.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; Comparison</span>
-                    <span class="skill-title">Compare Two Historical Perspectives</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Identify each speaker's role or position in society.</li>
-                    <li>Contrast how they describe the same event and explain why their views differ.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> A Spanish conquistador described Tenochtitlan in terms of gold and conquest, while Aztec accounts focused on disrupted community life and loss.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.6.6-8</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="writing">
-            <h3 class="skill-heading">Academic Writing</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="understand" data-area="prompt-stems">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Understand</strong> &middot; Prompt Stems</span>
-                    <span class="skill-title">Answer Evaluate/Assess Prompts with a Value</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>When a prompt says Evaluate or Assess, treat it as asking: How much?</li>
-                    <li>Put a clear value word (a little, moderately, a lot) directly in your first sentence, then back it up.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Trans-Saharan trade changed West African kingdoms a lot by funding cities like Timbuktu and spreading Islamic scholarship.</p>
-                  <div class="skill-c3">NCSS C3: D4.1.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="apply" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Apply</strong> &middot; Comparison</span>
-                    <span class="skill-title">Write a Side-by-Side Comparison Paragraph</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Open with a topic sentence naming both subjects and one shared category.</li>
-                    <li>Alternate evidence for Subject A and Subject B inside the same paragraph using words like whereas, similarly, or in contrast.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Both European knights and Japanese samurai followed honor codes, whereas European lords granted land directly while Japanese daimyo paid stipends in rice.</p>
-                  <div class="skill-c3">NCSS C3: D4.2.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="apply" data-area="ccot">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Apply</strong> &middot; CCOT</span>
-                    <span class="skill-title">Describe Two Points in Time (CCOT)</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>State conditions at Point A clearly.</li>
-                    <li>State conditions at Point B clearly.</li>
-                    <li>Name one change and one continuity connecting them.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> From 1450 to 1650, Atlantic sea routes replaced overland routes as Europe's main trade path (change), while agriculture stayed the main livelihood for most people (continuity).</p>
-                  <div class="skill-c3">NCSS C3: D2.His.2.6-8</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="thinking">
-            <h3 class="skill-heading">Academic Thinking <span class="skill-subhead">Question &middot; Analyze &middot; Assess</span></h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="apply" data-area="inquiry">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Questioning</strong> &middot; Apply &middot; Inquiry</span>
-                    <span class="skill-title">Match Questions to the Right Source Types</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Look at what your question needs: numbers, eyewitness reactions, laws, or spatial patterns.</li>
-                    <li>Pick the source type that directly supplies it (census table, diary, charter, or map).</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> To see how the Black Death affected wages, choose manor payroll records rather than a royal speech.</p>
-                  <div class="skill-c3">NCSS C3: D1.5.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyzing</strong> &middot; Analyze &middot; Causation</span>
-                    <span class="skill-title">Separate Background Causes from Triggers</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>List conditions that built up slowly over years (background causes).</li>
-                    <li>Identify the single event that sparked immediate action (trigger).</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Growing anger over church fees was a background cause; posting the Ninety-Five Theses in 1517 was the trigger.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.14.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="evaluate" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Assessing</strong> &middot; Evaluate &middot; Claim Testing</span>
-                    <span class="skill-title">Check Whether Evidence Fits the Claim</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Read the claim and the chosen fact side-by-side.</li>
-                    <li>Ask: Does this fact actually prove the claim, or is it only loosely related to the topic?</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Claim: Mansa Musa expanded trade. Weak evidence: Mali is in West Africa. Strong evidence: His 1324 pilgrimage put Mali on European trade maps.</p>
-                  <div class="skill-c3">NCSS C3: D3.3.6-8</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           GRADE 8
-           =================================================================== -->
-      <section class="grade-section" id="grade-8" data-grade="8">
-        <div class="grade-header">
-          <h2>Grade 8</h2>
-          <p class="grade-focus">Multi-step causation, counterclaims, extent theses, compelling questions, and ranking causes.</p>
-        </div>
-
-        <div class="skill-grid">
-          <div class="skill-column" data-skill="reading">
-            <h3 class="skill-heading">Academic Reading</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="understand" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Understand</strong> &middot; Causation</span>
-                    <span class="skill-title">Trace Multi-Step Cause-and-Effect Chains</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Find the starting event in the text.</li>
-                    <li>Draw arrows showing how Effect 1 becomes Cause 2, leading to the final outcome.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> British war debt &rarr; Stamp Act taxes &rarr; colonial boycotts &rarr; organized intercolonial resistance.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.15.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="apply" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Apply</strong> &middot; Comparison</span>
-                    <span class="skill-title">Juxtapose Primary Documents from One Era</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Read two opposing documents written during the same debate.</li>
-                    <li>List each author's central claim and the specific value or right they appeal to.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Federalist essays emphasized national stability under a stronger government, while Anti-Federalist papers prioritized state power and a written bill of rights.</p>
-                  <div class="skill-c3">NCSS C3: D2.Civ.1.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; Claim Testing</span>
-                    <span class="skill-title">Detect Missing Perspectives in Sources</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>List every group affected by the event described in the text.</li>
-                    <li>Check whose voice is present and note which affected group is absent.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> A railroad company brochure promotes western settlement but leaves out Indigenous nations losing land along the rail line.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.10.6-8</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="writing">
-            <h3 class="skill-heading">Academic Writing</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="apply" data-area="prompt-stems">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Apply</strong> &middot; Prompt Stems</span>
-                    <span class="skill-title">Write a Thesis for To What Extent Prompts</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>State a clear degree word (to a great extent, partially, to a limited extent).</li>
-                    <li>Add two specific reasons that preview your body paragraphs.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Reconstruction expanded legal rights to a significant extent through the 14th and 15th Amendments, but economic and political backlash limited those gains.</p>
-                  <div class="skill-c3">NCSS C3: D4.1.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="apply" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Apply</strong> &middot; Causation</span>
-                    <span class="skill-title">Use Precise Causation Verbs</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Replace repeated uses of caused with an exact verb: triggered (sudden spark), fostered (helped grow), provoked (drew backlash), resulted in (outcome).</li>
-                    <li>Verify the verb matches how fast and directly the cause worked.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Cotton gin adoption fostered rapid plantation expansion, while the Kansas-Nebraska Act provoked immediate violent conflict.</p>
-                  <div class="skill-c3">NCSS C3: D4.2.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; Claim Testing</span>
-                    <span class="skill-title">Address a Counterclaim with Evidence</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>State one reasonable opposing point fairly (Critics argue that...).</li>
-                    <li>Pivot back with stronger evidence (However, records show...) explaining why your side holds up.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Some argue the Articles of Confederation protected liberty by limiting central power; however, the inability to tax or regulate trade left the nation unable to pay debts or settle disputes.</p>
-                  <div class="skill-c3">NCSS C3: D4.1.6-8</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="thinking">
-            <h3 class="skill-heading">Academic Thinking <span class="skill-subhead">Question &middot; Analyze &middot; Assess</span></h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="create" data-area="inquiry">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Questioning</strong> &middot; Create &middot; Inquiry</span>
-                    <span class="skill-title">Write a Compelling Inquiry Question</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Avoid yes/no or single-date lookup questions.</li>
-                    <li>Frame an open, debatable question that requires evidence from multiple sources to answer.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Weak: When did the Erie Canal open? Compelling: To what extent did the Erie Canal reshape the U.S. economy?</p>
-                  <div class="skill-c3">NCSS C3: D1.1.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="ccot">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyzing</strong> &middot; Analyze &middot; CCOT</span>
-                    <span class="skill-title">Explain Why a Continuity Persisted</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Name a practice or structure that stayed consistent despite major political change.</li>
-                    <li>Identify who benefited from keeping it or what barrier blocked change.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> After the Civil War abolished slavery, sharecropping persisted across the South because former enslaved families lacked land ownership and credit.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.2.6-8</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="evaluate" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Assessing</strong> &middot; Evaluate &middot; Causation</span>
-                    <span class="skill-title">Rank Primary vs. Secondary Causes</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>List three causes of an event.</li>
-                    <li>Place the most decisive cause at #1 and state one reason why it mattered more than #2 and #3.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Conflict over the expansion of slavery ranked #1 in causing secession because tariff disputes alone did not split national political parties.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.16.6-8</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           GRADE 9
-           =================================================================== -->
-      <section class="grade-section" id="grade-9" data-grade="9">
-        <div class="grade-header">
-          <h2>Grade 9</h2>
-          <p class="grade-focus">Academic reasoning vocabulary, structural causation, turning points, source credibility, and essay structure.</p>
-        </div>
-
-        <div class="skill-grid">
-          <div class="skill-column" data-skill="reading">
-            <h3 class="skill-heading">Academic Reading</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="remember" data-area="prompt-stems">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Remember</strong> &middot; Prompt Stems</span>
-                    <span class="skill-title">Decode Academic Historical Verbs</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Spot high-school reasoning terms in readings and prompts: precipitate, induce, juxtapose, differentiate, persistence, corroborate.</li>
-                    <li>Map each word to its core skill: Causation, Comparison, CCOT, or Claim Testing.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Prompt phrase: Juxtapose two imperial tax systems &rarr; Comparison skill (set side-by-side and contrast).</p>
-                  <div class="skill-c3">NCSS C3: D1.1.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; Causation</span>
-                    <span class="skill-title">Distinguish Structural Causes from Catalysts</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Mark long-term economic, political, or demographic pressures as structural causes.</li>
-                    <li>Mark short-term crises or decisions that set events in motion as catalysts.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Tax inequality and royal debt were structural causes of the French Revolution; the 1788 harvest failure and Estates-General deadlock were catalysts.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.14.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="ccot">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; CCOT</span>
-                    <span class="skill-title">Identify Turning Points vs. Surface Shifts</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Ask whether the event altered long-term patterns in law, trade, or daily life.</li>
-                    <li>Separate lasting turning points from brief political swaps that left systems intact.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Industrial factory mechanization was a lasting turning point; replacing one hereditary monarch with another was often a surface shift.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.1.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="writing">
-            <h3 class="skill-heading">Academic Writing</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="create" data-area="prompt-stems">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Create</strong> &middot; Prompt Stems</span>
-                    <span class="skill-title">Construct a Line-of-Reasoning Thesis</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Answer the exact prompt stem directly with a defensible claim.</li>
-                    <li>State the logical thread (because...) linking your categories of evidence.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Although Enlightenment ideals inspired constitutional reform, fiscal crisis played a greater role in sparking revolution because debt forced monarchs to tax powerful elites.</p>
-                  <div class="skill-c3">NCSS C3: D4.1.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="apply" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Apply</strong> &middot; Comparison</span>
-                    <span class="skill-title">Organize a Point-by-Point Comparative Essay</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Dedicate each body paragraph to one shared analytical theme (e.g., labor, governance, trade).</li>
-                    <li>Discuss both historical cases inside every paragraph rather than splitting the essay in half.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Paragraph 1 compares Ottoman and Mughal religious policy; Paragraph 2 compares their tax collection systems.</p>
-                  <div class="skill-c3">NCSS C3: D4.2.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="ccot">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; CCOT</span>
-                    <span class="skill-title">Write a Full CCOT Paragraph Across Two Eras</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Anchor the baseline at the start date with specific evidence.</li>
-                    <li>Show the shift by the end date with matching evidence.</li>
-                    <li>Explain the cause of the change or the reason for persistence.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Between 1750 and 1850, British textile output moved from household looms to steam-powered mills because coal access and capital investment lowered unit costs.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.2.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="thinking">
-            <h3 class="skill-heading">Academic Thinking <span class="skill-subhead">Question &middot; Analyze &middot; Assess</span></h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="create" data-area="inquiry">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Questioning</strong> &middot; Create &middot; Inquiry</span>
-                    <span class="skill-title">Design Supporting Questions to Plan Research</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Break a compelling question into 3 focused sub-questions (context, causes, effects).</li>
-                    <li>Sequence them so each answer builds toward your final claim.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Compelling: Did industrialization improve daily life? Supporting sequence: (1) How did wages change? (2) How did housing and health change? (3) Which groups gained or lost?</p>
-                  <div class="skill-c3">NCSS C3: D1.3.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyzing</strong> &middot; Analyze &middot; Causation</span>
-                    <span class="skill-title">Trace Intended vs. Unintended Consequences</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>State the stated goal of a policy or invention.</li>
-                    <li>Identify at least one secondary outcome that actors did not plan or expect.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> European powers built colonial rail lines to extract raw materials (intended), which also connected local populations and helped nationalist networks organize (unintended).</p>
-                  <div class="skill-c3">NCSS C3: D2.His.14.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="evaluate" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Assessing</strong> &middot; Evaluate &middot; Claim Testing</span>
-                    <span class="skill-title">Evaluate Credibility via Origin and Purpose</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Identify who created the source, when, and what they wanted the audience to do or believe.</li>
-                    <li>State one strength and one limitation of using it as evidence.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> A 1832 factory owner's testimony to Parliament reveals management priorities (strength) but likely minimizes harsh child labor conditions to avoid regulation (limitation).</p>
-                  <div class="skill-c3">NCSS C3: D3.2.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           GRADE 10
-           =================================================================== -->
-      <section class="grade-section" id="grade-10" data-grade="10">
-        <div class="grade-header">
-          <h2>Grade 10</h2>
-          <p class="grade-focus">Cross-regional synthesis, testing secondary claims, calibrating extent, and counterfactual cause testing.</p>
-        </div>
-
-        <div class="skill-grid">
-          <div class="skill-column" data-skill="reading">
-            <h3 class="skill-heading">Academic Reading</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="understand" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Understand</strong> &middot; Comparison</span>
-                    <span class="skill-title">Compare Regional Responses to Global Forces</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Identify one shared global pressure (imperialism, trade shifts, depression, or war).</li>
-                    <li>Chart how two regions responded differently based on local conditions.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Facing Western industrial pressure, Meiji Japan centralized rapid state-led industrialization, whereas Qing China faced internal rebellions that slowed reform.</p>
-                  <div class="skill-c3">NCSS C3: D2.Geo.5.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; Claim Testing</span>
-                    <span class="skill-title">Test Secondary Claims Against Primary Sources</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Extract one broad generalization from a textbook or secondary article.</li>
-                    <li>Check two primary documents to see whether they confirm, narrow, or contradict it.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Textbook claim: Treaty of Versailles caused immediate unity in Germany. Primary check: 1919 street posters and party platforms show deep left-right polarization instead.</p>
-                  <div class="skill-c3">NCSS C3: D3.1.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="ccot">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; CCOT</span>
-                    <span class="skill-title">Track Long-Arc Changes Across Centuries</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Place three dated snapshots in sequence across a long era.</li>
-                    <li>Trace which institution transformed completely and which core feature persisted underneath.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> From 1800 to 1960, formal colonial empires collapsed across Asia and Africa (change), while former colonies often remained tied to commodity export economies (continuity).</p>
-                  <div class="skill-c3">NCSS C3: D2.His.1.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="writing">
-            <h3 class="skill-heading">Academic Writing</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="evaluate" data-area="prompt-stems">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Evaluate</strong> &middot; Prompt Stems</span>
-                    <span class="skill-title">Calibrate Extent with Clear Boundaries</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Replace vague terms like somewhat with a precise extent claim.</li>
-                    <li>Specify where the change was large and where it remained limited.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Decolonization transformed political sovereignty substantially, yet altered international trade terms only modestly in the first decade after independence.</p>
-                  <div class="skill-c3">NCSS C3: D4.1.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; Comparison</span>
-                    <span class="skill-title">Explain Why Two Historical Cases Diverged</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>State the difference concisely in one sentence.</li>
-                    <li>Spend the rest of the paragraph explaining the political, geographic, or economic reason behind that difference.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Independence movements in India relied heavily on mass civil disobedience, whereas Algeria experienced prolonged armed conflict largely due to the presence of a large French settler population.</p>
-                  <div class="skill-c3">NCSS C3: D4.2.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="create" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Create</strong> &middot; Claim Testing</span>
-                    <span class="skill-title">Synthesize Multiple Sources to Defend a Claim</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Open the paragraph with your own analytical claim—never a source summary.</li>
-                    <li>Combine evidence from two different sources and explain how they reinforce each other to prove the claim.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Both factory wage data and worker letters show wartime mobilization opened skilled jobs to women while maintaining lower pay scales than male counterparts.</p>
-                  <div class="skill-c3">NCSS C3: D3.4.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="thinking">
-            <h3 class="skill-heading">Academic Thinking <span class="skill-subhead">Question &middot; Analyze &middot; Assess</span></h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="analyze" data-area="inquiry">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Questioning</strong> &middot; Analyze &middot; Inquiry</span>
-                    <span class="skill-title">Map Where Experts Agree and Disagree</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>State one factual point both historians share on a compelling question.</li>
-                    <li>Pinpoint the exact interpretation where they split and what evidence drives each view.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Historians agree Cold War tensions hardened by 1947, but disagree on whether Soviet security fears or U.S. economic goals drove the split most.</p>
-                  <div class="skill-c3">NCSS C3: D1.2.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="ccot">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyzing</strong> &middot; Analyze &middot; CCOT</span>
-                    <span class="skill-title">Analyze Uneven Change Across Groups</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Pick one major historical change and ask: Change for whom?</li>
-                    <li>Compare how two different social, gender, or economic groups experienced the same shift.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> 1920s U.S. consumer growth raised living standards for many urban households while farm incomes stagnated across rural regions.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.4.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="evaluate" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Assessing</strong> &middot; Evaluate &middot; Causation</span>
-                    <span class="skill-title">Test Necessary vs. Contributing Causes</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Ask: If Factor X were removed, would the event still have happened?</li>
-                    <li>Label factors that could not be removed as necessary causes and accelerators as contributing causes.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Entangling alliances and militarism were necessary conditions for World War I; the June 1914 assassination triggered when and where fighting began.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.15.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           GRADE 11
-           =================================================================== -->
-      <section class="grade-section" id="grade-11" data-grade="11">
-        <div class="grade-header">
-          <h2>Grade 11</h2>
-          <p class="grade-focus">Document corroboration, weighted causal essays, qualifying arguments, and critiquing periodization.</p>
-        </div>
-
-        <div class="skill-grid">
-          <div class="skill-column" data-skill="reading">
-            <h3 class="skill-heading">Academic Reading</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="analyze" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; Causation</span>
-                    <span class="skill-title">Link Causes Across a Document Set</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Group documents by cause or effect category rather than summarizing them in numerical order.</li>
-                    <li>Note how an action in an earlier document triggered a reaction in a later document.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Group Docs 1 and 4 as federal policy causes of suburban growth, and Docs 2 and 5 as resulting shifts in city tax bases.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.14.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; Comparison</span>
-                    <span class="skill-title">Analyze Rhetorical Choices and Audience</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Identify who each speaker is trying to persuade and what action they seek.</li>
-                    <li>Contrast how their vocabulary, tone, and evidence shift to fit that audience.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Booker T. Washington framed economic gradualism to reassure white Southern business leaders, whereas W. E. B. Du Bois demanded immediate civil rights to mobilize Black leadership.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.6.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="evaluate" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Evaluate</strong> &middot; Claim Testing</span>
-                    <span class="skill-title">Corroborate Conflicting Primary Sources</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Place two conflicting eyewitness accounts side-by-side.</li>
-                    <li>Check independent records (logs, photos, laws) to determine which details hold up and why the accounts clash.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Compare police reports and striker affidavits from the 1894 Pullman Strike against newspaper dispatches and federal commission testimony.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.11.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="writing">
-            <h3 class="skill-heading">Academic Writing</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="create" data-area="prompt-stems">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Create</strong> &middot; Prompt Stems</span>
-                    <span class="skill-title">Build an Evaluate-the-Extent Essay</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Open with brief historical context and a thesis stating both an extent value and line of reasoning.</li>
-                    <li>Dedicate 2 paragraphs to your primary extent claim and 1 paragraph to its limits or exceptions.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Thesis: The New Deal reshaped federal economic responsibility to a large extent through Social Security and banking regulation, though racial exclusions limited who received early benefits.</p>
-                  <div class="skill-c3">NCSS C3: D4.1.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="create" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Create</strong> &middot; Causation</span>
-                    <span class="skill-title">Sustain a Weighted Causal Argument</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Rank causes explicitly in the thesis instead of listing three causes as equal.</li>
-                    <li>Begin each body paragraph by connecting its factor back to your central ranking.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Paragraph 1 proves grassroots organizing drove civil rights legislation most directly; Paragraph 2 shows Cold War diplomacy acted as a secondary pressure on federal leaders.</p>
-                  <div class="skill-c3">NCSS C3: D4.1.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="evaluate" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Evaluate</strong> &middot; Claim Testing</span>
-                    <span class="skill-title">Qualify an Argument with Counter-Evidence</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Introduce one credible document or fact that complicates your thesis.</li>
-                    <li>Narrow or refine your claim to account for it without contradicting your main judgment.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> While Progressive reforms curbed corporate monopolies in railroads and meatpacking, federal protections largely bypassed agricultural and domestic workers.</p>
-                  <div class="skill-c3">NCSS C3: D4.4.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="thinking">
-            <h3 class="skill-heading">Academic Thinking <span class="skill-subhead">Question &middot; Analyze &middot; Assess</span></h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="evaluate" data-area="inquiry">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Questioning</strong> &middot; Evaluate &middot; Inquiry</span>
-                    <span class="skill-title">Identify Gaps in Available Evidence</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Review your source set and list which question remains unanswered.</li>
-                    <li>Specify the exact missing source (data, law, or perspective) needed to test the claim fully.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> If every document comes from congressional debate, ask for local voter turnout records to verify real-world impact.</p>
-                  <div class="skill-c3">NCSS C3: D1.5.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyzing</strong> &middot; Analyze &middot; Comparison</span>
-                    <span class="skill-title">Use Comparison to Isolate Causal Variables</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Select two cases that shared similar conditions but ended with different outcomes.</li>
-                    <li>Identify the variable present in one case and absent in the other to test what drove the result.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Comparing the 1930s Great Depression recovery in Britain (left gold standard in 1931) vs. France (stayed until 1936) isolates currency policy as a key variable.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.14.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="evaluate" data-area="ccot">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Assessing</strong> &middot; Evaluate &middot; CCOT</span>
-                    <span class="skill-title">Critique Historical Periodization Boundaries</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Check whether a standard start or end date marks a real shift for the topic you are studying.</li>
-                    <li>Propose an alternative date if stronger evidence supports an earlier or later turning point.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Starting the Civil Rights era in 1941 (March on Washington Movement) instead of 1954 highlights wartime labor organizing that set up later legal victories.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.2.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           GRADE 12
-           =================================================================== -->
-      <section class="grade-section" id="grade-12" data-grade="12">
-        <div class="grade-header">
-          <h2>Grade 12</h2>
-          <p class="grade-focus">Historiography, archival scrutiny, independent arguments, civic proposals, and analogy testing.</p>
-        </div>
-
-        <div class="skill-grid">
-          <div class="skill-column" data-skill="reading">
-            <h3 class="skill-heading">Academic Reading</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="analyze" data-area="causation">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; Causation</span>
-                    <span class="skill-title">Identify a Historian's Causal Model</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Read the introduction and conclusion of a scholarly article first to locate its main explanation.</li>
-                    <li>Classify what kind of force the scholar prioritizes: institutions, economics, ideology, or individual agency.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> One scholar attributes democratic breakdown to economic shock (structural model), while another emphasizes elite political miscalculation (agency model).</p>
-                  <div class="skill-c3">NCSS C3: D2.His.15.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyze</strong> &middot; Comparison</span>
-                    <span class="skill-title">Compare Historiographical Interpretations</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Note when each historian wrote and which archives or sources they drew upon.</li>
-                    <li>Explain how new evidence or changing questions shifted the interpretation over time.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Early Reconstruction histories relied mainly on white Southern political records, while later scholars used Freedmen's Bureau archives to highlight Black civic leadership.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.7.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="evaluate" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Evaluate</strong> &middot; Claim Testing</span>
-                    <span class="skill-title">Interrogate Archival Silences and Provenance</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Check who preserved the record and who lacked access to leave written accounts.</li>
-                    <li>State clearly what the archive can prove and where claims must remain cautious.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Court records document legal disputes well but underrepresent people who settled conflicts outside formal courts or feared legal penalties.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.12.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="writing">
-            <h3 class="skill-heading">Academic Writing</h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="apply" data-area="prompt-stems">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Apply</strong> &middot; Prompt Stems</span>
-                    <span class="skill-title">Unpack Multi-Part Seminar Prompts</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Split compound prompts into separate numbered demands (e.g., 1. Analyze X; 2. Evaluate the extent to which Y).</li>
-                    <li>Assign each demand to specific sections of your outline so no verb goes unanswered.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Prompt: Analyze fiscal policy shifts since 1980 and evaluate their impact on inequality. Section 1 describes and explains policy changes; Section 2 weighs how much they drove inequality.</p>
-                  <div class="skill-c3">NCSS C3: D4.2.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="create" data-area="claim-testing">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Create</strong> &middot; Claim Testing</span>
-                    <span class="skill-title">Construct an Independent Evidence-Tested Argument</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>State a falsifiable claim supported by corroborated primary and secondary evidence.</li>
-                    <li>Engage the strongest rival interpretation directly and state the limits of your conclusion.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Capstone thesis defending why local zoning reform affected housing supply more directly than interest-rate shifts in two metro case studies, while noting construction-cost limits.</p>
-                  <div class="skill-c3">NCSS C3: D4.1.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="create" data-area="inquiry">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Create</strong> &middot; Inquiry</span>
-                    <span class="skill-title">Draft an Informed Civic Action Proposal</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Define a concrete public issue backed by historical or economic data.</li>
-                    <li>Identify the responsible decision-making body, propose a realistic step, and evaluate likely trade-offs.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Policy brief to a city council using local transit ridership data to recommend expanded bus frequency on commuter corridors, weighing budget costs.</p>
-                  <div class="skill-c3">NCSS C3: D4.7.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="skill-column" data-skill="thinking">
-            <h3 class="skill-heading">Academic Thinking <span class="skill-subhead">Question &middot; Analyze &middot; Assess</span></h3>
-            <div class="skill-list">
-              <details class="skill-item" data-bloom="create" data-area="inquiry">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Questioning</strong> &middot; Create &middot; Inquiry</span>
-                    <span class="skill-title">Frame an Original Researchable Question</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Narrow a broad theme by setting clear boundaries: place, time span, and specific focus.</li>
-                    <li>Verify that primary or statistical evidence exists to test multiple possible answers.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Too broad: Why do tariffs matter? Researchable: To what extent did the 1930 Smoot-Hawley Tariff reduce U.S. agricultural exports between 1930 and 1933?</p>
-                  <div class="skill-c3">NCSS C3: D1.1.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="analyze" data-area="ccot">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Analyzing</strong> &middot; Analyze &middot; CCOT</span>
-                    <span class="skill-title">Analyze Structural Persistence Beneath Reform</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>Compare formal legal changes against measurable outcomes 10&ndash;20 years later.</li>
-                    <li>Distinguish symbolic or legal reform from deep institutional transformation.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Passing a fair-housing statute changed written law immediately, while existing lending patterns and municipal zoning preserved residential segregation for decades.</p>
-                  <div class="skill-c3">NCSS C3: D2.His.1.9-12</div>
-                </div>
-              </details>
-
-              <details class="skill-item" data-bloom="evaluate" data-area="comparison">
-                <summary class="skill-summary">
-                  <span>
-                    <span class="skill-meta"><strong>Assessing</strong> &middot; Evaluate &middot; Comparison</span>
-                    <span class="skill-title">Test Historical Analogies Applied to Today</span>
-                  </span>
-                  <span class="skill-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="skill-body">
-                  <ol class="skill-steps">
-                    <li>List two genuine structural parallels between the historical case and the current issue.</li>
-                    <li>List two major differences in context, technology, or institutions before accepting the analogy.</li>
-                  </ol>
-                  <p class="skill-example"><strong>Example:</strong> Comparing modern AI disruption to the 19th-century textile loom shows similar worker displacement concerns (parallel) but differs in affecting cognitive office jobs rather than manual crafts (difference).</p>
-                  <div class="skill-c3">NCSS C3: D4.5.9-12</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div class="container skills-directory" id="skills-directory">
+      <p class="empty-state" id="empty-state" hidden>
+        No skills match that exact combination. Click <strong>Reset filters</strong> to see the full toolkit.
+      </p>
+
+      <div class="skill-grid" id="skill-grid">
+        <section class="skill-column skill-column--reading" data-skill="reading" aria-labelledby="heading-reading">
+          <h2 class="skill-heading skill-heading--reading" id="heading-reading">
+            <span>Reading Skills</span>
+            <span class="skill-count-pill" id="count-reading">16</span>
+          </h2>
+          <p class="skill-column-sub">Main idea, author's thesis, 6 critical lenses, primary source SOAPSTone, OPTIC visuals, rhetoric &amp; synthesis.</p>
+          <div class="skill-list" id="list-reading"></div>
+        </section>
+
+        <section class="skill-column skill-column--writing" data-skill="writing" aria-labelledby="heading-writing">
+          <h2 class="skill-heading skill-heading--writing" id="heading-writing">
+            <span>Writing Skills</span>
+            <span class="skill-count-pill" id="count-writing">18</span>
+          </h2>
+          <p class="skill-column-sub">RACE, CER, comparative C-E-A-B-E-A-S, evidence &amp; analysis, summary, VCS Chicago Style &amp; 5-paragraph essays.</p>
+          <div class="skill-list" id="list-writing"></div>
+        </section>
+
+        <section class="skill-column skill-column--thinking" data-skill="thinking" aria-labelledby="heading-thinking">
+          <h2 class="skill-heading skill-heading--thinking" id="heading-thinking">
+            <span>Thinking Skills</span>
+            <span class="skill-count-pill" id="count-thinking">21</span>
+          </h2>
+          <p class="skill-column-sub">Logical fallacies, Socratic/Harkness/Debate questions, executive functioning organization &amp; Project Zero routines.</p>
+          <div class="skill-list" id="list-thinking"></div>
+        </section>
+      </div>
     </div>
   </main>
 
   <!-- =======================================================================
-       EDIT: CONTACT EMAIL & OFFICE HOURS
+       FOOTER
        ======================================================================= -->
   <footer class="site-footer" id="contact">
     <div class="container footer-grid">
       <p class="footer-sources">
-        <strong>Frameworks &amp; Sources:</strong> Aligned with the NCSS <em>College, Career, and Civic Life (C3) Framework for Social Studies State Standards</em> (Dimensions 1&ndash;4), Revised Bloom's Taxonomy (Remember through Create), and core Historical Thinking Skills.
+        <strong>Vermont Commons School &middot; Grades 6&ndash;12 Social Studies &amp; ELA:</strong> Built around VCS Chicago Style footnote standards, C-E-A-B-E-A-S comparative writing, CER &amp; RACE frameworks, Harvard Project Zero Visible Thinking Routines, and executive functioning best practices.
       </p>
 
       <div class="footer-contact">
-        <span>Room 204 &middot; Tue/Thu 3:15&ndash;4:00 PM</span>
-        <a class="btn-minimal" href="mailto:teacher@example.edu" id="email-link">teacher@example.edu</a>
-        <button type="button" class="btn-minimal" id="copy-email-btn" data-email="teacher@example.edu">Copy Email</button>
+        <a class="btn-minimal btn-minimal--accent" href="pets.html" id="footer-pet-btn">Launch Mythic Pet Arena &rarr;</a>
+        <button type="button" class="btn-minimal" id="copy-email-btn" data-email="wshield@vermontcommons.org" data-plus-label="+1 Copied!">Copy VCS Contact</button>
         <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
       </div>
     </div>
   </footer>
 
-  <dialog class="info-dialog" id="disclosure-dialog" aria-labelledby="disclosure-title">
-    <div class="info-dialog-inner">
-      <div class="info-dialog-top">
-        <h3 id="disclosure-title">How Feedback &amp; Rewards Work</h3>
-        <button type="button" class="btn-minimal" id="close-disclosure-btn">Close</button>
-      </div>
-      <ul>
-        <li><strong>Continuous Tactile Feedback:</strong> Every click and selection gives immediate visual + haptic confirmation so interactions feel responsive.</li>
-        <li><strong>Fixed-Ratio Mastery (Every 3 Skills):</strong> Marking 3 skills <em>Understood</em> earns a visible Mastery Stamp and banks <strong>+20 Coins</strong> for your companion in the Pet Arena.</li>
-        <li><strong>Disclosed Curiosity Bonus (25% Chance):</strong> To keep studying fresh without tricks, meaningful study actions have a transparent <strong>25% chance</strong> (guaranteed by your 5th action) to trigger a <strong>+15 Coin Curiosity Bonus</strong>.</li>
-        <li><strong>Zero Punishment &amp; Full Autonomy:</strong> You never lose progress or streaks. Toggle <strong>Calm mode</strong> anytime to study without sparks or haptics.</li>
-      </ul>
-    </div>
-  </dialog>
-
-  <script src="feedback.js?v=2"></script>
-  <script src="script.js?v=2"></script>
+  <script src="feedback.js?v=4"></script>
+  <script src="skills-data.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
