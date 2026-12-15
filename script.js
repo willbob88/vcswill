@@ -1,7 +1,8 @@
 /* ==========================================================================
-   VCS SKILLS HELP — INTERACTIVITY & VISITOR LEVEL-UP BAR CONTROLLER
-   Cleanly renders Grades 6, 8, 9 & 11/12 Combined Elective, drives effortless
-   filtering & search, and rewards every exploration with haptics, visuals & XP.
+   VCS SKILLS HELP — INTERACTIVITY, QUICK-CHECK QUIZ GATING & LEVEL BAR
+   Students earn Explorer XP and Pet Arena Star Coins ONLY by passing the
+   reading-comprehension Quick Check quiz inside each skill card. All buttons,
+   lights, Material ink ripples, sparks, and haptics stay crisp and responsive!
    ========================================================================== */
 (function () {
   "use strict";
@@ -9,11 +10,11 @@
   var DATA = window.VCS_SKILLS_DATA;
   if (!DATA) return;
 
-  var MASTERED_KEY = "vcswill_hub_mastered_v3";
-  var masteredMap = {};
+  var VERIFIED_KEY = "vcswill_hub_verified_v1";
+  var verifiedMap = {};
   try {
-    var saved = JSON.parse(localStorage.getItem(MASTERED_KEY) || "[]");
-    if (Array.isArray(saved)) saved.forEach(function (id) { masteredMap[id] = true; });
+    var saved = JSON.parse(localStorage.getItem(VERIFIED_KEY) || "[]");
+    if (Array.isArray(saved)) saved.forEach(function (id) { verifiedMap[id] = true; });
   } catch (e) { /* ignore */ }
 
   var state = {
@@ -22,8 +23,8 @@
     query: ""
   };
 
-  function saveMastered() {
-    try { localStorage.setItem(MASTERED_KEY, JSON.stringify(Object.keys(masteredMap))); } catch (e) { /* ignore */ }
+  function saveVerified() {
+    try { localStorage.setItem(VERIFIED_KEY, JSON.stringify(Object.keys(verifiedMap))); } catch (e) { /* ignore */ }
   }
 
   function escapeHtml(str) {
@@ -34,13 +35,25 @@
       .replace(/"/g, "&quot;");
   }
 
+  function shuffleIndices(len) {
+    var arr = [];
+    for (var i = 0; i < len; i++) arr.push(i);
+    for (var j = arr.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = arr[j];
+      arr[j] = arr[k];
+      arr[k] = tmp;
+    }
+    return arr;
+  }
+
   /* ------------------------------------------------------------------------
-     1. BUILD GRADE-BY-GRADE SECTIONS (6, 8, 9, 11/12 ELECTIVE)
+     1. BUILD GRADE-BY-GRADE SECTIONS WITH QUICK-CHECK QUIZZES
      ------------------------------------------------------------------------ */
   function buildSkillCard(sk) {
-    var isDone = Boolean(masteredMap[sk.id]);
+    var isVerified = Boolean(verifiedMap[sk.id]);
     var details = document.createElement("details");
-    details.className = "skill-item" + (isDone ? " is-done-card" : "");
+    details.className = "skill-item" + (isVerified ? " is-done-card" : "");
     details.setAttribute("data-id", sk.id);
     details.setAttribute("data-domain", sk.domain);
     details.setAttribute("data-grade", sk.gradeGroup);
@@ -60,62 +73,136 @@
       "</summary>" +
       '<div class="skill-body">' +
         '<ol class="skill-steps">' + stepsHtml + "</ol>" +
-        '<div class="skill-template"><strong>Formula / Frame:</strong> ' + escapeHtml(sk.template) + "</div>" +
+        '<div class="skill-template">' +
+          '<div><strong>Formula / Frame:</strong> ' + escapeHtml(sk.template) + "</div>" +
+          '<button type="button" class="copy-tpl-btn">Copy Frame</button>' +
+        "</div>" +
         '<p class="skill-example"><strong>Example:</strong> ' + escapeHtml(sk.example) + "</p>" +
         '<p class="skill-tip"><strong>Tip:</strong> ' + escapeHtml(sk.tip) + "</p>" +
-        '<div class="skill-btn-row">' +
-          '<button type="button" class="copy-tpl-btn">Copy Frame (+8 XP)</button>' +
-          '<button type="button" class="mastery-btn' + (isDone ? " is-done" : "") + '"' + (isDone ? " disabled" : "") + ">" +
-            (isDone ? "✓ Got It!" : "✓ Got It! (+20 XP & +10 Coins)") +
-          "</button>" +
-        "</div>" +
+        '<div class="quick-check' + (isVerified ? " is-verified" : "") + '"></div>' +
       "</div>";
 
-    /* Expanding any skill gives strong haptic + XP growth + Pet Coins */
-    var openedOnce = false;
+    /* Expanding a card gives tactile visual lights/haptics ONLY — no free XP/coins */
     details.addEventListener("toggle", function () {
       updateToggleAllLabel();
       if (details.open && window.VCS_FEEDBACK) {
         var summaryEl = details.querySelector(".skill-summary");
-        var xpAmt = openedOnce ? 3 : 12;
-        if (!openedOnce) {
-          openedOnce = true;
-          window.VCS_FEEDBACK.bankHubCoins(2);
-        }
-        window.VCS_FEEDBACK.awardVisitorXp(xpAmt, "skill:" + sk.id, summaryEl, sk.domain);
+        window.VCS_FEEDBACK.vibrate("expand");
+        window.VCS_FEEDBACK.spawnSparks(
+          summaryEl.getBoundingClientRect().left + summaryEl.getBoundingClientRect().width / 2,
+          summaryEl.getBoundingClientRect().top + 20,
+          8,
+          sk.domain
+        );
       }
     });
 
+    /* Copy Frame gives clean tactile feedback — no free XP/coins */
     var copyBtn = details.querySelector(".copy-tpl-btn");
     copyBtn.addEventListener("click", function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(sk.template).then(function () {
           copyBtn.textContent = "✓ Copied!";
-          setTimeout(function () { copyBtn.textContent = "Copy Frame (+8 XP)"; }, 1800);
+          setTimeout(function () { copyBtn.textContent = "Copy Frame"; }, 1800);
         });
       }
       if (window.VCS_FEEDBACK) {
-        window.VCS_FEEDBACK.awardVisitorXp(8, "copy:" + sk.id, copyBtn, "thinking", "✓ Frame Copied! +8 XP");
+        window.VCS_FEEDBACK.reward(copyBtn, "✓ Frame Copied!", "cobalt");
       }
     });
 
-    var masteryBtn = details.querySelector(".mastery-btn");
-    masteryBtn.addEventListener("click", function () {
-      if (masteredMap[sk.id]) return;
-      masteredMap[sk.id] = true;
-      saveMastered();
+    /* Render Reading-Comprehension Quick Check Mini-Quiz */
+    var qcBox = details.querySelector(".quick-check");
+    if (sk.quiz && qcBox) {
+      if (isVerified) {
+        qcBox.innerHTML =
+          '<div class="qc-head"><span class="qc-badge qc-badge--done">✓ Quick Check Passed</span></div>' +
+          '<p class="qc-explain">' + escapeHtml(sk.quiz.explain) + "</p>";
+      } else {
+        var missedOnce = false;
+        var order = shuffleIndices(sk.quiz.choices.length);
 
-      details.classList.add("is-done-card");
-      masteryBtn.classList.add("is-done");
-      masteryBtn.disabled = true;
-      masteryBtn.textContent = "✓ Got It!";
+        qcBox.innerHTML =
+          '<div class="qc-head">' +
+            '<span class="qc-badge">⚡ Quick Check</span>' +
+            '<span class="qc-reward-tag">Pass to earn +25 XP &amp; +15 Coins</span>' +
+          "</div>" +
+          '<p class="qc-question">' + escapeHtml(sk.quiz.q) + "</p>" +
+          '<div class="qc-choices"></div>' +
+          '<div class="qc-feedback" hidden></div>';
 
-      if (window.VCS_FEEDBACK) {
-        window.VCS_FEEDBACK.bankHubCoins(10);
-        window.VCS_FEEDBACK.spawnConfetti(masteryBtn, 22, sk.domain);
-        window.VCS_FEEDBACK.awardVisitorXp(20, "done:" + sk.id, masteryBtn, sk.domain, "★ Got It! +20 XP · +10 Coins");
+        var choicesWrap = qcBox.querySelector(".qc-choices");
+        var fbEl = qcBox.querySelector(".qc-feedback");
+
+        order.forEach(function (origIdx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "qc-choice-btn";
+          btn.textContent = sk.quiz.choices[origIdx];
+
+          btn.addEventListener("click", function () {
+            if (verifiedMap[sk.id]) return;
+
+            if (origIdx === sk.quiz.answer) {
+              verifiedMap[sk.id] = true;
+              saveVerified();
+
+              var xpEarned = missedOnce ? 15 : 25;
+              var coinsEarned = missedOnce ? 10 : 15;
+
+              btn.classList.add("is-correct");
+              choicesWrap.querySelectorAll(".qc-choice-btn").forEach(function (b) { b.disabled = true; });
+              details.classList.add("is-done-card");
+              qcBox.classList.add("is-verified");
+
+              var badgeEl = qcBox.querySelector(".qc-badge");
+              if (badgeEl) {
+                badgeEl.textContent = "✓ Verified!";
+                badgeEl.classList.add("qc-badge--done");
+              }
+              var rewardEl = qcBox.querySelector(".qc-reward-tag");
+              if (rewardEl) {
+                rewardEl.textContent = "+" + xpEarned + " XP · +" + coinsEarned + " Pet Coins!";
+              }
+
+              fbEl.hidden = false;
+              fbEl.className = "qc-feedback is-correct";
+              fbEl.textContent = "✓ Spot on! " + sk.quiz.explain;
+
+              if (window.VCS_FEEDBACK) {
+                window.VCS_FEEDBACK.bankHubCoins(coinsEarned);
+                window.VCS_FEEDBACK.spawnConfetti(btn, 24, sk.domain);
+                window.VCS_FEEDBACK.awardVisitorXp(
+                  xpEarned,
+                  "quiz:" + sk.id,
+                  btn,
+                  sk.domain,
+                  "✓ Verified! +" + xpEarned + " XP · +" + coinsEarned + " Coins"
+                );
+              }
+              syncVisitorBar(false);
+            } else {
+              missedOnce = true;
+              btn.classList.add("is-wrong");
+              btn.disabled = true;
+
+              fbEl.hidden = false;
+              fbEl.className = "qc-feedback is-wrong";
+              fbEl.textContent = "Not quite — re-read the Steps & Tip above, then try another answer! (Retry earns +15 XP & +10 Coins)";
+
+              var rewardEl2 = qcBox.querySelector(".qc-reward-tag");
+              if (rewardEl2) rewardEl2.textContent = "Retry for +15 XP & +10 Coins";
+
+              if (window.VCS_FEEDBACK) {
+                window.VCS_FEEDBACK.gentleMiss(btn);
+              }
+            }
+          });
+
+          choicesWrap.appendChild(btn);
+        });
       }
-    });
+    }
 
     return details;
   }
@@ -162,7 +249,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. SIMPLE FILTERING & INSTANT SEARCH
+     2. SIMPLE FILTERING & INSTANT SEARCH (VISUAL LIGHTS ONLY, NO FREE XP)
      ------------------------------------------------------------------------ */
   var gradeButtons = document.querySelectorAll("[data-grade-filter]");
   var skillButtons = document.querySelectorAll("[data-skill-filter]");
@@ -254,10 +341,6 @@
     btn.addEventListener("click", function () {
       state.grade = btn.getAttribute("data-grade-filter") || "all";
       applyFilters();
-      if (window.VCS_FEEDBACK) {
-        var label = state.grade === "all" ? "All Grades" : state.grade === "11-12" ? "Grades 11/12" : "Grade " + state.grade;
-        window.VCS_FEEDBACK.awardVisitorXp(4, "grade:" + state.grade, btn, "hub", "+4 XP · " + label);
-      }
     });
   });
 
@@ -265,9 +348,6 @@
     btn.addEventListener("click", function () {
       state.skill = btn.getAttribute("data-skill-filter") || "all";
       applyFilters();
-      if (window.VCS_FEEDBACK) {
-        window.VCS_FEEDBACK.awardVisitorXp(4, "domain:" + state.skill, btn, state.skill === "all" ? "hub" : state.skill, "+4 XP · " + btn.textContent);
-      }
     });
   });
 
@@ -305,12 +385,14 @@
     if (!window.VCS_FEEDBACK) return;
     var prog = window.VCS_FEEDBACK.getVisitorProgress();
     var coins = window.VCS_FEEDBACK.getBankedHubCoins();
+    var checkedCount = Object.keys(verifiedMap).length;
 
     var iconEl = document.getElementById("visitor-icon");
     var levelTextEl = document.getElementById("visitor-level-text");
     var fillEl = document.getElementById("visitor-meter-fill");
     var barEl = document.getElementById("visitor-progressbar");
     var nextEl = document.getElementById("visitor-xp-next");
+    var checkedEl = document.getElementById("visitor-checked-chip");
     var coinsChip = document.getElementById("visitor-coins-chip");
     var navBadge = document.getElementById("hub-coin-badge");
     var barWrap = document.getElementById("visitor-bar");
@@ -324,6 +406,7 @@
         ? prog.xpToNext + " XP to Lv. " + prog.next.level
         : "MAX LEGEND (" + prog.xp + " XP)";
     }
+    if (checkedEl) checkedEl.textContent = "✓ " + checkedCount + "/" + DATA.skills.length;
     if (coinsChip) coinsChip.textContent = "★ " + coins + " Pet Coins";
     if (navBadge) {
       navBadge.hidden = coins <= 0;

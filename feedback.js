@@ -16,12 +16,12 @@ window.VCS_FEEDBACK = (function () {
   var EXPLORER_LEVELS = [
     { level: 1, minXp: 0,   title: "Curious Spark",    icon: "✨" },
     { level: 2, minXp: 25,  title: "Skill Seeker",     icon: "🧭" },
-    { level: 3, minXp: 60,  title: "Sharp Reader",     icon: "📖" },
-    { level: 4, minXp: 110, title: "Craft Builder",    icon: "✍️" },
-    { level: 5, minXp: 175, title: "Critical Thinker", icon: "🧠" },
-    { level: 6, minXp: 260, title: "Commons Scholar",  icon: "🌿" },
-    { level: 7, minXp: 365, title: "Master Analyst",   icon: "⚡" },
-    { level: 8, minXp: 500, title: "VCS Legend",       icon: "👑" }
+    { level: 3, minXp: 75,  title: "Sharp Reader",     icon: "📖" },
+    { level: 4, minXp: 150, title: "Craft Builder",    icon: "✍️" },
+    { level: 5, minXp: 250, title: "Critical Thinker", icon: "🧠" },
+    { level: 6, minXp: 400, title: "Commons Scholar",  icon: "🌿" },
+    { level: 7, minXp: 600, title: "Master Analyst",   icon: "⚡" },
+    { level: 8, minXp: 850, title: "VCS Legend",       icon: "👑" }
   ];
 
   var HAPTICS = {
@@ -398,11 +398,11 @@ window.VCS_FEEDBACK = (function () {
       var msg = customLabel || ("+" + gain + " XP" + (isNewArea ? " · " + CHEERS[clickCombo % CHEERS.length] : ""));
       floatText(pt, msg, tone);
 
-      if (clickCombo > 0 && clickCombo % 5 === 0) {
-        bankHubCoins(5);
+      if (clickCombo > 0 && clickCombo % 3 === 0) {
+        bankHubCoins(10);
         showMotivationBanner(
-          "🔥 Explorer Streak (" + clickCombo + " actions)!",
-          "You're finding the exact tools you need! +5 Bonus Pet Coins" + (after.next ? " · Only " + after.xpToNext + " XP to Lv. " + after.next.level + "!" : "!"),
+          "🔥 " + clickCombo + "-Skill Comprehension Streak!",
+          "Real reading mastery! +10 Bonus Pet Coins" + (after.next ? " · Only " + after.xpToNext + " XP to Lv. " + after.next.level + "!" : "!"),
           tone
         );
       }

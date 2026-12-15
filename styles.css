@@ -525,6 +525,11 @@ h1, h2, h3 {
   font-size: 0.75rem;
   line-height: 1.45;
   color: #4f3104;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
 }
 
 .skill-example {
@@ -542,35 +547,147 @@ h1, h2, h3 {
 .skill-tip { margin: 0 0 0.72rem; font-size: 0.79rem; color: var(--color-muted); }
 .skill-tip strong { color: var(--color-ink); }
 
-.skill-btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-
-.copy-tpl-btn,
-.mastery-btn {
+.copy-tpl-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.36rem 0.75rem;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--color-border);
-  background-color: var(--color-surface);
-  font-size: 0.77rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 6px;
+  border: 1.5px solid #e2b85c;
+  background-color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--color-ink);
-  transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition);
+  color: #4f3104;
+  flex-shrink: 0;
+  transition: transform var(--transition), border-color var(--transition), color var(--transition);
 }
-.copy-tpl-btn:hover { border-color: var(--thinking); color: var(--thinking); transform: translateY(-1px); }
+.copy-tpl-btn:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-1px); }
 
-.mastery-btn {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+/* Quick Check Mini-Quiz Box inside every skill */
+.quick-check {
+  margin-top: 0.65rem;
+  padding: 0.72rem 0.8rem;
+  border-radius: 10px;
+  border: 1.5px solid #c9dec9;
+  background: linear-gradient(180deg, #f6fbf8, #edf7f2);
+}
+
+.quick-check.is-verified {
+  border-color: var(--reading);
+  background: linear-gradient(180deg, #e8f8f1, #dcf4e9);
+}
+
+.qc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.42rem;
+}
+
+.qc-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.14rem 0.48rem;
+  border-radius: 5px;
+  background-color: var(--gold);
   color: #ffffff;
 }
-.mastery-btn:hover:not(:disabled) { background-color: var(--color-accent-hover); transform: translateY(-1px); }
-.mastery-btn.is-done {
-  background-color: var(--reading-soft);
+
+.qc-badge--done {
+  background-color: var(--reading);
+}
+
+.qc-reward-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.qc-question {
+  margin: 0 0 0.55rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.38;
+}
+
+.qc-choices {
+  display: grid;
+  gap: 0.38rem;
+}
+
+.qc-choice-btn {
+  text-align: left;
+  padding: 0.48rem 0.68rem;
+  border-radius: 7px;
+  border: 1.5px solid var(--color-border);
+  background-color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1.35;
+  transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+.qc-choice-btn:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background-color: var(--gold-soft);
+  transform: translateY(-1px);
+}
+.qc-choice-btn.is-correct {
+  background-color: #d1fae5;
   border-color: var(--reading);
+  color: #064e3b;
+  font-weight: 700;
+}
+.qc-choice-btn.is-wrong {
+  background-color: #fee2e2;
+  border-color: #e11d48;
+  color: #881337;
+  opacity: 0.72;
+}
+
+.qc-feedback {
+  margin-top: 0.52rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.qc-feedback.is-correct {
+  background-color: #d1fae5;
+  color: #064e3b;
+}
+.qc-feedback.is-wrong {
+  background-color: #ffe4e6;
+  color: #9f1239;
+}
+
+.qc-explain {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: #065f46;
+  font-weight: 600;
+}
+
+.visitor-checked-chip {
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background-color: rgba(52, 211, 153, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  color: #6ee7b7;
+}
+
+.skill-item.is-done-card .skill-meta::after {
+  content: "✓ Verified";
+  font-size: 0.68rem;
+  font-weight: 800;
   color: var(--reading);
-  cursor: default;
 }
 
 .empty-state { padding: 2.5rem 0; text-align: center; color: var(--color-muted); font-size: 0.96rem; }
