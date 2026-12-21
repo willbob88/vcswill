@@ -314,6 +314,7 @@
       else if (b === btnEl && !isRight) b.classList.add("is-wrong");
     });
 
+    var prevLevel = STATE.getExplorerProgress(STATE.getState()).level;
     var xpGain = 0;
     var coinGain = 0;
     var dropGain = 0;
@@ -402,6 +403,20 @@
         JUICE.spawnBurst(btnEl || drawer, 14, "gold");
         JUICE.floatBadge(btnEl || drawer, "+" + xpGain + " XP · +" + coinGain + "c · +1 Drop", "emerald");
       }
+      try {
+        var newLv = STATE.getExplorerProgress(updated).level;
+        window.dispatchEvent(new CustomEvent("vcs:exp-pass", {
+          detail: {
+            xp: xpGain,
+            coins: coinGain,
+            drops: dropGain,
+            totalCorrect: (updated.expZone && updated.expZone.totalCorrect) || 0,
+            leveledUp: newLv > prevLevel,
+            newLevel: newLv,
+            anchorEl: btnEl || drawer
+          }
+        }));
+      } catch (e) { /* ignore */ }
     } else {
       drawer.className = "exp-why-drawer is-wrong";
       var prefix = chosenOrigIdx === -1 ? "Time's up! " : "Why? ";
@@ -879,6 +894,9 @@
         if (usedFav) JUICE.celebrate(ev.currentTarget, "♥ Favorite " + fedName + "! 2x Happiness & Bond!");
         else JUICE.reward(ev.currentTarget, "Fed " + fedName + "!", "emerald", 1);
       }
+      try {
+        window.dispatchEvent(new CustomEvent("vcs:pet-fed", { detail: { fav: usedFav, food: fedName, anchorEl: ev.currentTarget } }));
+      } catch (e) { /* ignore */ }
     });
 
     var nextNoteBtn = host.querySelector("#next-note-btn");
@@ -1552,6 +1570,9 @@
             JUICE.spawnBurst(btn, crit.mult >= 3 ? 26 : 14, crit.mult >= 3 ? "mythic" : "farm");
             JUICE.floatBadge(btn, crit.label + (bonusCoins ? " (+" + bonusCoins + "c!)" : " (+1 Pantry)"), crit.tone);
           }
+          try {
+            window.dispatchEvent(new CustomEvent("vcs:farm-harvest", { detail: { crit: crit, cropId: tile.cropId, anchorEl: btn } }));
+          } catch (e) { /* ignore */ }
         };
 
         if (JUICE && !JUICE.isQuietMotion()) {
@@ -1632,6 +1653,7 @@
             }
           });
           if (JUICE) JUICE.celebrate(ev.currentTarget, isFav ? "🍓 Favorite Treat! 2x Bond!" : "🍓 Yummy Treat!");
+          try { window.dispatchEvent(new CustomEvent("vcs:pet-fed", { detail: { fav: isFav, anchorEl: ev.currentTarget } })); } catch (e) { /* ignore */ }
         } else if (act === "play") {
           if (window.FarmFX) window.FarmFX.petHearts(petBtn || ev.currentTarget);
           var gaveCoins = false;

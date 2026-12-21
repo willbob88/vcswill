@@ -207,12 +207,14 @@ window.VCS_JUICE = (function () {
     }
     if (elOrCoords && typeof elOrCoords.getBoundingClientRect === "function") {
       var r = elOrCoords.getBoundingClientRect();
-      return {
-        x: r.left + r.width / 2,
-        y: r.top - (aboveOffset || 8)
-      };
+      if (r.width > 0 || r.height > 0) {
+        return {
+          x: r.left + r.width / 2,
+          y: Math.max(76, r.top - (aboveOffset || 8))
+        };
+      }
     }
-    return { x: window.innerWidth / 2, y: window.innerHeight * 0.35 };
+    return { x: window.innerWidth / 2, y: Math.max(88, window.innerHeight * 0.28) };
   }
 
   /**

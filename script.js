@@ -269,6 +269,22 @@
       }
     }
 
+    /* Non-destructive hook for Pet Arena visual engagement suite (flying coins, shards, mood recovery, level-up fanfare) */
+    try {
+      var newProg = STATE.getExplorerProgress(updated);
+      window.dispatchEvent(new CustomEvent("vcs:quickcheck-pass", {
+        detail: {
+          skillId: sk.id,
+          xp: outcome.xp,
+          coins: outcome.coins,
+          drops: outcome.drops,
+          leveledUp: outcome.leveledUp,
+          newLevel: newProg ? newProg.level : 1,
+          anchorEl: anchorEl
+        }
+      }));
+    } catch (e) { /* ignore */ }
+
     /* Update card classes immediately */
     if (detailsEl) {
       detailsEl.classList.add("is-done-card");
@@ -1334,6 +1350,19 @@
     if (cd) cd.textContent = "Resets in " + STATE.getTimeUntilLocalMidnight().hhmm;
   }, 30000);
 
+  /* Zero-friction Next-Action Bridge for Pet Arena ("Jump to Next Quick Check") */
+  function openNextUnverifiedSkill() {
+    var st = STATE.getState();
+    var activeGrade = ui.grade === "all" ? null : ui.grade;
+    var nextSk = DATA.skills.find(function (sk) {
+      return (!activeGrade || sk.gradeGroup === activeGrade) && !(st.verifiedSkills && st.verifiedSkills[sk.id]);
+    }) || DATA.skills.find(function (sk) {
+      return !(st.verifiedSkills && st.verifiedSkills[sk.id]);
+    }) || DATA.skills[0];
+    if (nextSk) jumpToSkill(nextSk.id);
+  }
+  window.VCS_SKILLS_BRIDGE = { openNextSkill: openNextUnverifiedSkill, jumpToSkill: jumpToSkill };
+
   /* Boot sequence */
   SHELL.mountHeader("skills");
   renderGradeSections();
@@ -1342,4 +1371,7 @@
   syncAllHud(initState);
   renderMissionBar(initState);
   checkIncomingGauntletUrl();
+  if (new URLSearchParams(window.location.search || "").get("jump") === "next") {
+    setTimeout(openNextUnverifiedSkill, 120);
+  }
 })();

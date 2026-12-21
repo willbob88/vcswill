@@ -1,0 +1,932 @@
+/* ==========================================================================
+   VCS PET ARENA — OPERANT CONDITIONING VISUAL ENGAGEMENT SUITE (Prompt 26)
+   Strictly modular CSS:
+   - Every class and @keyframes is prefixed with `pa-` to prevent collisions
+     with Skills Hub cards, Cozy Farm, EXP Zone, or shared shell styles.
+   - Clean, documented z-index scale above #vcs-unified-header (z-index: 200):
+       --pa-z-inline:  15   (inline Arena deck & pet mood overlays)
+       --pa-z-badge:  250   (top-nav unread notification counter)
+       --pa-z-toast:  420   (non-intrusive phantom notifications)
+       --pa-z-fx:     520   (flying coins, hearts, sparkles & confetti)
+       --pa-z-modal:  620   (Egg Reveal, Spin Wheel, Level-Up Fanfare)
+       --pa-z-confirm:720   (Confirmation Shaming dialog above other modals)
+   ========================================================================== */
+
+:root {
+  --pa-z-inline: 15;
+  --pa-z-badge: 250;
+  --pa-z-toast: 420;
+  --pa-z-fx: 520;
+  --pa-z-modal: 620;
+  --pa-z-confirm: 720;
+}
+
+/* ==========================================================================
+   1. PART 3: TOP-NAV NOTIFICATION BADGE, BREATHING GLOW & SHIMMER
+   ========================================================================== */
+.pa-nav-host {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.pa-nav-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  z-index: var(--pa-z-badge);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  border: 2px solid #faf8f3;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+  pointer-events: none;
+  animation: pa-badge-pop 2.4s ease-in-out infinite;
+}
+
+.pa-nav-glow {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.42), 0 4px 16px rgba(217, 119, 6, 0.25);
+  animation: pa-breathe-glow 2.8s ease-in-out infinite;
+}
+.pa-nav-glow::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -60%;
+  width: 45%;
+  height: 180%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.52) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  pointer-events: none;
+  animation: pa-diagonal-shimmer 4.6s ease-in-out infinite;
+}
+
+.pa-coin-pulse {
+  animation: pa-coin-scale 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pa-badge-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+@keyframes pa-breathe-glow {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.32), 0 3px 12px rgba(217, 119, 6, 0.2); }
+  50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.62), 0 6px 20px rgba(217, 119, 6, 0.38); }
+}
+@keyframes pa-diagonal-shimmer {
+  0%, 72% { left: -65%; opacity: 0; }
+  80% { opacity: 1; }
+  96% { left: 130%; opacity: 0.9; }
+  100% { left: 135%; opacity: 0; }
+}
+@keyframes pa-coin-scale {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); background: #fde047; }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   2. PART 3: COLOR & CONTRAST ASYMMETRY (PRIMARY CTAs vs MUTED OPT-OUTS)
+   ========================================================================== */
+.pa-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 44px;
+  padding: 0.52rem 1.05rem;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #16a34a 0%, #0d7a5f 55%, #185746 100%);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(13, 122, 95, 0.32);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+.pa-cta-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(13, 122, 95, 0.42);
+  filter: brightness(1.06);
+}
+.pa-cta-primary:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pa-cta-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.36);
+}
+.pa-cta-gold:hover:not(:disabled) {
+  box-shadow: 0 9px 24px rgba(217, 119, 6, 0.48);
+}
+
+.pa-cta-violet {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 58%, #5b21b6 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.34);
+}
+.pa-cta-violet:hover:not(:disabled) {
+  box-shadow: 0 9px 24px rgba(124, 58, 237, 0.46);
+}
+
+.pa-cta-pulse {
+  animation: pa-btn-pulse 2.2s ease-in-out infinite;
+}
+@keyframes pa-btn-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45), 0 6px 16px rgba(217, 119, 6, 0.3); }
+  55% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0), 0 8px 20px rgba(217, 119, 6, 0.4); }
+}
+
+/* Deliberately understated muted dismissal / opt-out link (Part 3.3 & 4.5) */
+.pa-cta-muted {
+  display: inline-block;
+  padding: 0.35rem 0.5rem;
+  background: transparent;
+  border: none;
+  color: #7c8480;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.pa-cta-muted:hover {
+  color: #4b5550;
+}
+
+/* ==========================================================================
+   3. PART 2 & 4: JUICY PET CLICKS, SCREEN SHAKE, MOOD STATES & RAINCLOUD
+   ========================================================================== */
+.pa-pet-idle-bob {
+  animation: pa-idle-bob 2.9s ease-in-out infinite;
+}
+@keyframes pa-idle-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.pa-squash-bounce {
+  animation: pa-squash 380ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+@keyframes pa-squash {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(1.16, 0.84) translateY(6px); }
+  55% { transform: scale(0.91, 1.13) translateY(-10px); }
+  80% { transform: scale(1.04, 0.97) translateY(0); }
+  100% { transform: scale(1, 1); }
+}
+
+.pa-micro-shake {
+  animation: pa-shake-2px 240ms ease-in-out;
+}
+@keyframes pa-shake-2px {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, 1px); }
+  45% { transform: translate(2px, -2px); }
+  70% { transform: translate(-2px, -1px); }
+  85% { transform: translate(2px, 1px); }
+}
+
+.pa-recovery-flash {
+  animation: pa-recover 720ms ease-out;
+}
+@keyframes pa-recover {
+  0% { filter: brightness(1.55) drop-shadow(0 0 22px #fde047); transform: scale(1.08); }
+  100% { filter: brightness(1); transform: scale(1); }
+}
+
+/* 4 Degrading Pet Mood States */
+.pa-mood-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pa-mood-ecstatic svg {
+  filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.55));
+}
+.pa-mood-content svg {
+  filter: none;
+}
+.pa-mood-bored svg {
+  transform: rotate(-4deg) translateY(5px);
+  filter: saturate(0.72) brightness(0.95);
+  transition: transform 280ms ease, filter 280ms ease;
+}
+.pa-mood-neglected svg {
+  filter: saturate(0.45) brightness(0.88);
+  animation: pa-shiver 0.38s linear infinite !important;
+}
+@keyframes pa-shiver {
+  0%, 100% { transform: translateX(0) rotate(-2deg); }
+  25% { transform: translateX(-2px) rotate(-3deg); }
+  75% { transform: translateX(2px) rotate(-1deg); }
+}
+
+.pa-raincloud {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--pa-z-inline);
+  pointer-events: none;
+  animation: pa-cloud-hover 2.6s ease-in-out infinite;
+}
+.pa-raindrop {
+  animation: pa-rain-fall 1.1s linear infinite;
+}
+.pa-raindrop--2 { animation-delay: 0.35s; }
+.pa-raindrop--3 { animation-delay: 0.7s; }
+
+@keyframes pa-cloud-hover {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -4px); }
+}
+@keyframes pa-rain-fall {
+  0% { transform: translateY(0); opacity: 0.9; }
+  100% { transform: translateY(16px); opacity: 0; }
+}
+
+/* ==========================================================================
+   4. INLINE PET ARENA ENGAGEMENT DECK (STREAK, SHARDS, ENDOWED BAR, GAMES)
+   ========================================================================== */
+.pa-arena-deck {
+  position: relative;
+  z-index: var(--pa-z-inline);
+  background: #ffffff;
+  border: 1.5px solid #d5ccb8;
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 8px 24px rgba(24, 28, 26, 0.06);
+}
+
+.pa-deck-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.pa-pet-presence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pa-online-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  color: #065f46;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.pa-online-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65);
+  animation: pa-online-pulse 1.8s ease-out infinite;
+}
+@keyframes pa-online-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.68); }
+  75% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.pa-mood-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.pa-mood-badge--ecstatic { background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; }
+.pa-mood-badge--content { background: #e6f6f0; color: #154537; border: 1px solid #96c7b4; }
+.pa-mood-badge--bored { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.pa-mood-badge--neglected { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+
+.pa-deck-currencies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Visualized Streak Flame & Decay Warning */
+.pa-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border: 1.5px solid #f59e0b;
+  color: #78350f;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.pa-streak-pill--risk {
+  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+  border-color: #dc2626;
+  color: #991b1b;
+  animation: pa-risk-flicker 1.2s ease-in-out infinite;
+}
+@keyframes pa-risk-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+/* Opaque Secondary Currency ("Star Shards") */
+.pa-shard-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+  border: 1.5px solid #8b5cf6;
+  color: #4c1d95;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.pa-convert-btn {
+  min-height: 36px;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  border: 1.5px solid #a78bfa;
+  background: #ffffff;
+  color: #5b21b6;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pa-convert-btn:hover:not(:disabled) {
+  background: #f5f3ff;
+}
+.pa-convert-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Live Anticipation Speech Bubble + 3-Dot Typing Indicator */
+.pa-speech-live {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: 13px;
+  background: #f5fbf8;
+  border: 1.5px solid #b9d7ca;
+  color: #182a23;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+  min-height: 46px;
+}
+.pa-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+.pa-typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #185746;
+  animation: pa-dot-bounce 1s ease-in-out infinite;
+}
+.pa-typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+.pa-typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes pa-dot-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Endowed Progress Bar (Starts Pre-Filled at 75% with Pulsing Dashed Final 25%) */
+.pa-endowed-box {
+  background: #faf8f2;
+  border: 1px solid #dfd7c6;
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.85rem;
+}
+.pa-endowed-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #1f2b25;
+  margin-bottom: 0.42rem;
+}
+.pa-endowed-track {
+  display: flex;
+  align-items: stretch;
+  height: 14px;
+  border-radius: 999px;
+  background: #ece5d8;
+  overflow: visible;
+  gap: 3px;
+}
+.pa-endowed-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a 0%, #f59e0b 100%);
+  transition: width 420ms ease;
+}
+.pa-endowed-missing {
+  height: 100%;
+  border-radius: 999px;
+  border: 2px dashed #d97706;
+  background: rgba(254, 243, 199, 0.72);
+  animation: pa-dashed-pulse 1.8s ease-in-out infinite;
+}
+@keyframes pa-dashed-pulse {
+  0%, 100% { opacity: 0.55; border-color: #d97706; }
+  50% { opacity: 1; border-color: #ea580c; }
+}
+
+/* 4-Card Operant Activity Grid (Mystery Crate, Daily Forage, Shake Tree, Flash Shop) */
+.pa-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.pa-card {
+  position: relative;
+  background: #fbfaf6;
+  border: 1.5px solid #dfd8c8;
+  border-radius: 14px;
+  padding: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+.pa-card--flash {
+  background: linear-gradient(180deg, #fffaf3 0%, #fff1df 100%);
+  border-color: #ea580c;
+}
+.pa-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #4b5550;
+}
+.pa-card-title {
+  margin: 0.12rem 0 0.2rem;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #181c1a;
+}
+.pa-card-desc {
+  margin: 0;
+  font-size: 0.77rem;
+  color: #4b5550;
+  line-height: 1.4;
+}
+
+.pa-flash-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.pa-tree-shaking {
+  animation: pa-tree-wobble 0.22s linear infinite;
+}
+@keyframes pa-tree-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+/* Zero-Friction Next-Action Banner (Part 5.1) */
+.pa-next-action-bar {
+  margin-top: 0.85rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #fef9c3 100%);
+  border: 1.5px solid #16a34a;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+/* Compact Farm Shake-Tree & Mood Strip */
+.pa-farm-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f5f3ff 0%, #fef3c7 100%);
+  border: 1.5px solid #d8b4fe;
+  margin-bottom: 0.85rem;
+}
+
+/* ==========================================================================
+   5. PART 2: NEAR-MISS SPIN STRIP, MYSTERY CRATE REVEAL & LEVEL-UP MODALS
+   ========================================================================== */
+.pa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--pa-z-modal);
+  background: rgba(15, 23, 20, 0.72);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.pa-modal-backdrop--confirm {
+  z-index: var(--pa-z-confirm);
+}
+
+.pa-modal {
+  position: relative;
+  width: min(100%, 540px);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 2px solid #dcd5c7;
+  padding: 1.35rem 1.4rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  text-align: center;
+  color: #181c1a;
+}
+
+.pa-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+.pa-modal-close:hover { background: #f3f4f6; color: #181c1a; }
+
+/* Mystery Egg / Crate 2.5s Choreographed Reveal Stage */
+.pa-crate-stage {
+  position: relative;
+  min-height: 210px;
+  border-radius: 16px;
+  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin: 0.85rem 0;
+  padding: 1.2rem;
+}
+
+.pa-crate-beams {
+  position: absolute;
+  inset: -60px;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+  animation: pa-beam-spin 7s linear infinite;
+}
+.pa-crate-beams.is-common {
+  background: repeating-conic-gradient(from 0deg, rgba(59, 130, 246, 0.5) 0deg 15deg, transparent 15deg 36deg);
+}
+.pa-crate-beams.is-rare {
+  background: repeating-conic-gradient(from 0deg, rgba(168, 85, 247, 0.62) 0deg 15deg, transparent 15deg 36deg);
+}
+.pa-crate-beams.is-legendary {
+  background: repeating-conic-gradient(from 0deg, rgba(250, 204, 21, 0.72) 0deg 14deg, transparent 14deg 32deg);
+}
+.pa-crate-beams.is-active { opacity: 1; }
+
+@keyframes pa-beam-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.pa-crate-icon {
+  position: relative;
+  z-index: 2;
+  transition: transform 300ms ease;
+}
+.pa-egg-shake-1 { animation: pa-egg-wob 0.42s ease-in-out infinite; }
+.pa-egg-shake-2 { animation: pa-egg-wob 0.22s ease-in-out infinite; }
+.pa-egg-shake-3 { animation: pa-egg-wob 0.11s ease-in-out infinite; transform: scale(1.12); }
+
+@keyframes pa-egg-wob {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-10deg) scale(1.04); }
+  75% { transform: rotate(10deg) scale(1.04); }
+}
+
+.pa-reveal-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+}
+.pa-reveal-flash.is-flashing {
+  animation: pa-white-flash 480ms ease-out forwards;
+}
+@keyframes pa-white-flash {
+  0% { opacity: 0; }
+  28% { opacity: 0.98; }
+  100% { opacity: 0; }
+}
+
+.pa-reveal-pop {
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  animation: pa-slow-reveal 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes pa-slow-reveal {
+  0% { opacity: 0; transform: scale(0.42); }
+  70% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Near-Miss Horizontal Foraging Loot-Strip */
+.pa-forage-viewport {
+  position: relative;
+  width: 100%;
+  height: 98px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #0f172a;
+  overflow: hidden;
+  margin: 0.9rem 0;
+}
+.pa-forage-pointer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+  z-index: 5;
+  pointer-events: none;
+}
+.pa-forage-pointer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -7px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 11px solid #ef4444;
+}
+
+.pa-forage-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 8px;
+  padding: 0 8px;
+  will-change: transform;
+}
+.pa-forage-slot {
+  flex: 0 0 104px;
+  height: 76px;
+  border-radius: 10px;
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+  border: 2px solid transparent;
+}
+.pa-forage-slot--common { background: #1e293b; border-color: #3b82f6; color: #dbeafe; }
+.pa-forage-slot--rare { background: #2e1065; border-color: #a855f7; color: #f3e8ff; }
+.pa-forage-slot--legendary {
+  background: linear-gradient(135deg, #78350f, #ca8a04);
+  border-color: #fde047;
+  color: #fef9c3;
+  box-shadow: inset 0 0 14px rgba(253, 224, 71, 0.65);
+}
+
+/* Inflated Level-Up Fanfare Modal */
+.pa-levelup-modal {
+  background: linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);
+  border: 2.5px solid #d97706;
+}
+.pa-levelup-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  margin: 0.35rem auto 0.6rem;
+  background: radial-gradient(circle, #fde047 0%, #d97706 100%);
+  border: 4px solid #ffffff;
+  color: #451a03;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  box-shadow: 0 10px 28px rgba(217, 119, 6, 0.45);
+  animation: pa-slow-reveal 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pa-levelup-bar-track {
+  height: 14px;
+  border-radius: 999px;
+  background: #e7dcc7;
+  overflow: hidden;
+  margin: 0.75rem 0 0.95rem;
+}
+.pa-levelup-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a, #f59e0b, #fde047);
+  transition: width 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   6. PART 2 & 3: FLYING COINS, PARTICLES & PHANTOM TOASTS
+   ========================================================================== */
+.pa-particle {
+  position: fixed;
+  z-index: var(--pa-z-fx);
+  pointer-events: none;
+  font-weight: 800;
+  will-change: transform, opacity;
+  animation: pa-particle-fly var(--pa-dur, 760ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes pa-particle-fly {
+  0% { transform: translate(0, 0) scale(0.75); opacity: 1; }
+  100% { transform: translate(var(--pa-dx, 0px), var(--pa-dy, -65px)) scale(1.15); opacity: 0; }
+}
+
+.pa-float-bond {
+  position: fixed;
+  z-index: var(--pa-z-fx);
+  pointer-events: none;
+  padding: 0.22rem 0.56rem;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+  animation: pa-bond-rise 900ms ease-out forwards;
+}
+@keyframes pa-bond-rise {
+  0% { transform: translate(-50%, 0) scale(0.85); opacity: 0; }
+  18% { transform: translate(-50%, -14px) scale(1.06); opacity: 1; }
+  100% { transform: translate(-50%, -58px) scale(0.96); opacity: 0; }
+}
+
+.pa-fly-coin {
+  position: fixed;
+  z-index: var(--pa-z-fx);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: pa-coin-arc var(--pa-dur, 720ms) cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+}
+@keyframes pa-coin-arc {
+  0% { transform: translate(0, 0) scale(0.8) rotate(0deg); opacity: 1; }
+  50% { transform: translate(calc(var(--pa-tx) * 0.5), calc(var(--pa-ty) * 0.5 - 48px)) scale(1.25) rotate(180deg); opacity: 1; }
+  100% { transform: translate(var(--pa-tx), var(--pa-ty)) scale(0.7) rotate(360deg); opacity: 0.15; }
+}
+
+.pa-confetti {
+  position: fixed;
+  z-index: var(--pa-z-fx);
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: pa-confetti-burst var(--pa-dur, 1050ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes pa-confetti-burst {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(var(--pa-dx), var(--pa-dy)) rotate(var(--pa-rot, 360deg)) scale(0.45); opacity: 0; }
+}
+
+/* Phantom Non-Intrusive Toast (45s reading nudge) */
+.pa-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: var(--pa-z-toast);
+  width: min(calc(100vw - 32px), 340px);
+  background: #ffffff;
+  border: 2px solid #f59e0b;
+  border-radius: 16px;
+  padding: 0.85rem 0.95rem;
+  box-shadow: 0 14px 36px rgba(24, 28, 26, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  animation: pa-toast-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes pa-toast-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pa-toast-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.pa-toast-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   7. RESPONSIVE & CALM MODE / REDUCED MOTION SAFEGUARDS
+   ========================================================================== */
+@media (max-width: 1020px) {
+  .pa-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pa-cards-grid { grid-template-columns: 1fr; }
+  .pa-deck-top { align-items: flex-start; }
+  .pa-modal { padding: 1.1rem 1rem; }
+}
+
+body.is-calm-mode .pa-nav-glow,
+body.is-calm-mode .pa-nav-glow::after,
+body.is-calm-mode .pa-nav-badge,
+body.is-calm-mode .pa-cta-pulse,
+body.is-calm-mode .pa-pet-idle-bob,
+body.is-calm-mode .pa-online-dot,
+body.is-calm-mode .pa-endowed-missing,
+body.is-calm-mode .pa-streak-pill--risk,
+body.is-calm-mode .pa-raincloud,
+body.is-calm-mode .pa-raindrop,
+body.is-calm-mode .pa-mood-neglected svg {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pa-nav-glow, .pa-nav-glow::after, .pa-nav-badge, .pa-cta-pulse,
+  .pa-pet-idle-bob, .pa-online-dot, .pa-endowed-missing, .pa-streak-pill--risk,
+  .pa-raincloud, .pa-raindrop, .pa-mood-neglected svg {
+    animation: none !important;
+  }
+}
