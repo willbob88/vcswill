@@ -537,7 +537,10 @@ button { cursor: pointer; }
 .petpedia-card.is-owned { background: #ffffff; border-color: #a9d5c4; }
 .petpedia-card.is-active-pet { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(24, 87, 70, 0.2); }
 
-/* TAB 2: VCS COZY FARM + LIVING ROAMING PET MEADOW */
+/* ==========================================================================
+   TAB 2: 2.5D SUNLIT VERMONT MEADOW PANORAMA, COZY FARMHOUSE & VISUAL MARKET
+   Prompts 22, 23, 24 & 25
+   ========================================================================== */
 .farm-header-bar {
   display: flex;
   flex-wrap: wrap;
@@ -548,35 +551,282 @@ button { cursor: pointer; }
   border-radius: 15px;
   background: linear-gradient(135deg, #fef6e4, #e9f7ed);
   border: 1.5px solid #cbe0c6;
-  margin-bottom: 0.95rem;
+  margin-bottom: 0.85rem;
 }
 
-.farm-world-grid {
+/* Unified Full-Width 2.5D Illustrated Landscape Stage */
+.farm-panorama {
+  --wind-tilt: 0deg;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #96b58a;
+  box-shadow: 0 14px 34px rgba(28, 52, 32, 0.14);
+  min-height: 580px;
+  background: #5E944D;
+}
+.farm-panorama[data-sky-mood="golden"] {
+  border-color: #d69e63;
+  background: #578441;
+}
+.farm-panorama[data-sky-mood="dusk"] {
+  border-color: #4b5d87;
+  background: #274731;
+}
+
+.farm-panorama-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.farm-atmosphere-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+  display: block;
+}
+
+/* Unobtrusive Sky-Mood Selector Pill (Top-Right of Panorama) */
+.farm-sky-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.24rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 246, 0.88);
+  border: 1.5px solid rgba(40, 72, 48, 0.22);
+  box-shadow: 0 4px 14px rgba(20, 38, 26, 0.16);
+  backdrop-filter: blur(6px);
+}
+.farm-panorama[data-sky-mood="dusk"] .farm-sky-toggle {
+  background: rgba(22, 32, 58, 0.86);
+  border-color: rgba(254, 240, 138, 0.32);
+}
+
+.farm-sky-btn {
+  min-height: 44px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #1c3525;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease;
+}
+.farm-sky-btn:hover { background: rgba(24, 87, 70, 0.12); }
+.farm-sky-btn.is-active {
+  background: #185746;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(24, 87, 70, 0.3);
+}
+.farm-panorama[data-sky-mood="dusk"] .farm-sky-btn { color: #e2e8f0; }
+.farm-panorama[data-sky-mood="dusk"] .farm-sky-btn:hover { background: rgba(254, 240, 138, 0.14); }
+.farm-panorama[data-sky-mood="dusk"] .farm-sky-btn.is-active {
+  background: #f59e0b;
+  color: #1e1b18;
+}
+
+/* Synchronized Wind Sway & Storybook Ambient Animations */
+.wind-sway-canopy {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  transform: skewX(calc(var(--wind-tilt, 0deg) * -0.42)) rotate(calc(var(--wind-tilt, 0deg) * 0.26));
+  transition: transform 140ms linear;
+}
+.wind-sway-tuft {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: skewX(calc(var(--wind-tilt, 0deg) * -1.35));
+}
+.wind-sway-crop {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  transform: skewX(calc(var(--wind-tilt, 0deg) * -1.1));
+}
+
+.pan-cloud--1 { animation: panCloudDrift 54s linear infinite; }
+.pan-cloud--2 { animation: panCloudDrift 68s linear infinite reverse; }
+.pan-cloud--3 { animation: panCloudDrift 46s linear infinite; }
+
+.smoke-puff--1 { animation: chimneySmoke 4.8s ease-out infinite; }
+.smoke-puff--2 { animation: chimneySmoke 4.8s ease-out 1.6s infinite; }
+.smoke-puff--3 { animation: chimneySmoke 4.8s ease-out 3.2s infinite; }
+
+.koi-fish-1 { transform-box: fill-box; transform-origin: center; animation: koiSwim1 7s ease-in-out infinite; }
+.koi-fish-2 { transform-box: fill-box; transform-origin: center; animation: koiSwim2 8.4s ease-in-out infinite; }
+.koi-ripple { transform-box: fill-box; transform-origin: center; animation: koiRipple 4.2s ease-in-out infinite; }
+
+.campfire-flame { transform-box: fill-box; transform-origin: 50% 90%; animation: fireFlicker 1.2s ease-in-out infinite; }
+.campfire-spark-1 { animation: fireSpark 2.1s ease-out infinite; }
+.campfire-spark-2 { animation: fireSpark 2.4s ease-out 0.9s infinite; }
+
+@keyframes panCloudDrift {
+  0% { transform: translateX(-40px); }
+  50% { transform: translateX(48px); }
+  100% { transform: translateX(-40px); }
+}
+@keyframes chimneySmoke {
+  0% { transform: translate(0, 6px) scale(0.7); opacity: 0.65; }
+  65% { transform: translate(18px, -18px) scale(1.22); opacity: 0.32; }
+  100% { transform: translate(32px, -32px) scale(1.45); opacity: 0; }
+}
+@keyframes koiSwim1 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(16px, -6px) rotate(-6deg); }
+}
+@keyframes koiSwim2 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-15px, 5px) rotate(6deg); }
+}
+@keyframes koiRipple {
+  0%, 100% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 0.72; transform: scale(1.04); }
+}
+@keyframes fireFlicker {
+  0%, 100% { transform: scaleY(1) skewX(0deg); }
+  35% { transform: scaleY(1.09) skewX(-3deg); }
+  70% { transform: scaleY(0.94) skewX(3deg); }
+}
+@keyframes fireSpark {
+  0% { transform: translate(0, 8px); opacity: 0.95; }
+  100% { transform: translate(6px, -24px); opacity: 0; }
+}
+
+/* Integrated Left-to-Right Playable Meadow Ground Stage (Zero Dividing Box!) */
+.farm-panorama-stage {
+  position: relative;
+  z-index: 4;
   display: grid;
-  grid-template-columns: minmax(300px, 1.15fr) minmax(280px, 0.85fr);
-  gap: 1rem;
-  align-items: start;
-  margin-bottom: 1rem;
+  grid-template-columns: minmax(330px, 1.08fr) minmax(280px, 0.92fr);
+  gap: 1.35rem;
+  align-items: end;
+  padding: 224px 1.2rem 1.2rem;
 }
 
-.farm-plot-shell {
-  background: linear-gradient(180deg, #d9f0d2, #c2e5b8);
-  border: 4px solid #8b5e3c;
+/* Illustrated Wooden Raised-Bed Timber Frame sitting naturally in meadow grass */
+.farm-raised-bed {
+  position: relative;
   border-radius: 18px;
-  padding: 1rem;
-  box-shadow: inset 0 0 0 3px #a8764c;
+  padding: 0.85rem;
+  background: linear-gradient(180deg, #9f6a3f 0%, #83532d 50%, #683e1f 100%);
+  border: 2px solid #4e2d15;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 232, 198, 0.48),
+    inset 0 -3px 0 rgba(48, 24, 10, 0.55),
+    0 12px 24px rgba(24, 44, 20, 0.34);
 }
-.farm-plot-shell.has-stone-path { box-shadow: inset 0 0 0 5px #94a3b8; }
-.farm-plot-shell.has-greenhouse { border-color: #0284c7; }
+.farm-raised-bed.has-greenhouse {
+  margin-top: 44px;
+  border-color: #0284c7;
+  box-shadow:
+    inset 0 2px 0 rgba(224, 242, 254, 0.7),
+    inset 0 -3px 0 rgba(48, 24, 10, 0.5),
+    0 0 0 3px rgba(186, 230, 253, 0.72),
+    0 12px 26px rgba(14, 116, 144, 0.28);
+}
 
-.farm-upgrades-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.65rem; }
+/* Corner wooden timber posts */
+.bed-post {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #c68c57, #6d411f);
+  border: 1.5px solid #442510;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  z-index: 3;
+  pointer-events: none;
+}
+.bed-post--tl { top: -5px; left: -5px; }
+.bed-post--tr { top: -5px; right: -5px; }
+.bed-post--bl { bottom: -5px; left: -5px; }
+.bed-post--br { bottom: -5px; right: -5px; }
+
+/* Arched Translucent Glass Conservatory Roof Dome arching cleanly OVER the Garden Beds */
+.farm-greenhouse-arch {
+  position: absolute;
+  top: -54px;
+  left: 4px;
+  right: 4px;
+  width: calc(100% - 8px);
+  height: 58px;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(14, 116, 144, 0.22));
+}
+
+.farm-bed-inner {
+  position: relative;
+  z-index: 4;
+  border-radius: 12px;
+  padding: 0.65rem;
+  background: linear-gradient(180deg, #543721 0%, #442b19 100%);
+  box-shadow: inset 0 4px 10px rgba(24, 13, 6, 0.48);
+}
+
+.farm-bed-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+.farm-bed-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 8px;
+  background: rgba(24, 28, 26, 0.72);
+  color: #fef9ec;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.farm-bed-odds {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #d97706;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.farm-upgrades-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-bottom: 0.55rem;
+}
+.farm-upgrades-badges .pill-badge {
+  background: rgba(255, 253, 245, 0.94);
+  color: #154537;
+  border: 1px solid #96c7b4;
+}
 
 .farm-tiles-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
-/* Cozy 2x2 active starter plot (cols 1-2) with locked 3x2 expansion blueprint right beside it (col 3) */
+/* Cozy 2x2 active starter plot (cols 1-2) with locked 3x2 wildflower patch right beside it (col 3) */
 .farm-tiles-grid--starter .farm-tile[data-slot="0"] { grid-column: 1; grid-row: 1; }
 .farm-tiles-grid--starter .farm-tile[data-slot="1"] { grid-column: 2; grid-row: 1; }
 .farm-tiles-grid--starter .farm-tile[data-slot="2"] { grid-column: 1; grid-row: 2; }
@@ -586,122 +836,247 @@ button { cursor: pointer; }
 
 .farm-tile {
   position: relative;
-  min-height: 124px;
-  padding: 0.55rem 0.45rem;
-  border-radius: 13px;
-  border: 2px solid #7a5436;
-  background: #a5774f;
+  min-height: 126px;
+  padding: 0.42rem 0.35rem 0.45rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(188, 141, 96, 0.52);
+  background: rgba(74, 46, 25, 0.62);
   color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.18rem;
+  justify-content: space-between;
+  gap: 0.2rem;
   text-align: center;
-  transition: transform 150ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 180ms ease, background 280ms ease, border-color 220ms ease;
 }
-.farm-tile:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(24, 28, 26, 0.18); }
-.farm-tile--empty { background: #b58962; border-style: dashed; }
+.farm-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(15, 22, 16, 0.36);
+}
+.farm-tile--empty {
+  background: rgba(84, 53, 30, 0.68);
+  border-style: dashed;
+  border-color: rgba(235, 198, 152, 0.65);
+}
+.farm-tile--fresh-water {
+  background: rgba(34, 22, 14, 0.88) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.42), 0 0 10px rgba(56, 189, 248, 0.35);
+}
 .farm-tile--stage2 {
   border-color: #fde047;
-  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.55);
-  animation: nearRipeSway 2.4s ease-in-out infinite;
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.58);
 }
 .farm-tile--ripe {
-  background: #875e3c;
+  background: rgba(82, 54, 28, 0.86);
   border-color: #facc15;
-  box-shadow: 0 0 18px rgba(250, 204, 21, 0.65);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.68);
 }
 .farm-tile--wilting {
-  background: #847463;
+  background: rgba(94, 80, 62, 0.86);
   border-color: #fca5a5;
 }
 .farm-tile--locked {
-  background: rgba(255, 255, 255, 0.55);
-  border: 2px dashed #5d7c58;
-  color: #2c4a2b;
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 0.7rem;
+  background: linear-gradient(180deg, rgba(139, 192, 106, 0.92), rgba(102, 158, 78, 0.95));
+  border: 2px dashed rgba(39, 77, 34, 0.72);
+  color: #163018;
+  text-decoration: none;
+  padding: 0.42rem 0.35rem;
 }
-.farm-tile-name { font-size: 0.76rem; font-weight: 800; line-height: 1.2; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
-.farm-tile-sub { font-family: var(--font-mono); font-size: 0.68rem; opacity: 0.95; }
-
-@keyframes nearRipeSway {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-1.3deg); }
-  75% { transform: rotate(1.3deg); }
+.farm-tile--locked:hover {
+  background: linear-gradient(180deg, rgba(151, 204, 118, 0.96), rgba(112, 168, 86, 0.98));
 }
 
-.seed-picker-bar {
-  margin-top: 0.75rem;
-  padding: 0.7rem 0.8rem;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1.5px solid var(--border);
-}
-
-/* Living Roaming Pet Meadow (Prompt 14) */
-.meadow-card {
-  background: linear-gradient(180deg, #e7f6ea, #c9ebc8);
-  border: 2px solid #7ca87b;
-  border-radius: 18px;
-  padding: 0.9rem;
-}
-.meadow-stage {
-  position: relative;
-  height: 250px;
-  border-radius: 13px;
-  background: radial-gradient(circle at 30% 25%, #f0fdf4, #bbf7d0 65%, #86efac);
-  border: 1.5px solid #86c792;
-  overflow: hidden;
-  margin-block: 0.55rem 0.65rem;
-}
-
-.meadow-prop-slot {
-  position: absolute;
-  bottom: 14px;
+/* Crisp High-Contrast Label Pill (WCAG AA >> 4.5:1) */
+.farm-tile-pill {
+  width: 100%;
+  padding: 0.22rem 0.34rem;
+  border-radius: 8px;
+  background: rgba(20, 26, 22, 0.86);
+  color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.05rem;
+  line-height: 1.18;
+}
+.farm-tile--locked .farm-tile-pill {
+  background: rgba(22, 46, 24, 0.9);
+  color: #fefce8;
+}
+.farm-tile--ripe .farm-tile-pill {
+  background: rgba(24, 42, 24, 0.92);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+}
+.farm-tile--wilting .farm-tile-pill {
+  background: rgba(68, 30, 18, 0.92);
+  color: #ffedd5;
+}
+.farm-tile-name {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.farm-tile-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #e6f2ea;
+}
+.farm-tile--ripe .farm-tile-sub { color: #fde047; font-weight: 700; }
+
+.seed-picker-bar {
+  margin-top: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.98);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Seamless Right-Side Roaming Pet Meadow (Exact Same Ground Plane — ZERO Dividing Box!) */
+.farm-meadow-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 315px;
+}
+
+.farm-meadow-hud {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 246, 0.88);
+  border: 1px solid rgba(36, 78, 44, 0.24);
+  color: #163022;
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(24, 48, 26, 0.14);
+  backdrop-filter: blur(4px);
+  margin-bottom: 0.4rem;
+}
+.farm-panorama[data-sky-mood="dusk"] .farm-meadow-hud {
+  background: rgba(22, 34, 58, 0.86);
+  color: #fef9c3;
+  border-color: rgba(254, 240, 138, 0.28);
+}
+
+.meadow-open-stage {
+  position: relative;
+  flex: 1;
+  min-height: 230px;
+  width: 100%;
+}
+
+/* Faint Subtle Ground Rings Showing Where the 2 Meadow Prop Slots Sit */
+.meadow-prop-ring {
+  position: absolute;
+  bottom: 14px;
+  width: 82px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 253, 232, 0.56);
+  background: rgba(34, 68, 30, 0.14);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.meadow-prop-ring--0 { left: 10%; }
+.meadow-prop-ring--1 { right: 10%; }
+.meadow-prop-ring.is-filled {
+  border-color: rgba(255, 253, 232, 0.26);
+  background: rgba(26, 54, 22, 0.12);
+}
+.meadow-prop-ring-hint {
+  position: absolute;
+  bottom: -18px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 3px rgba(15, 34, 18, 0.75);
+  white-space: nowrap;
+}
+.meadow-prop-slot {
+  transform: translateY(-6px);
   pointer-events: none;
 }
-.meadow-prop-slot--0 { left: 14%; }
-.meadow-prop-slot--1 { right: 14%; }
 
+/* Grounded Expressive Roaming Pets (Contact Shadow + Idle Bob + Direction Flip + Clean Label Spacing) */
 .roaming-pet {
   position: absolute;
-  width: 78px;
-  text-align: center;
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
   transition: left 2.8s ease-in-out, top 2.8s ease-in-out;
-  z-index: 4;
+  z-index: 5;
+}
+.roaming-pet-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.roaming-pet-bob {
+  animation: petIdleBreath 2.8s ease-in-out infinite;
+}
+.roaming-pet-sprite {
+  display: block;
+  transition: transform 240ms ease;
+}
+.roaming-pet[data-facing="left"] .roaming-pet-sprite {
+  transform: scaleX(-1);
+}
+.roaming-pet-shadow {
+  width: 50px;
+  height: 11px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(20, 44, 20, 0.44) 0%, rgba(20, 44, 20, 0) 74%);
+  pointer-events: none;
 }
 .roaming-pet-label {
   display: inline-block;
-  padding: 0.06rem 0.42rem;
+  margin-top: 4px;
+  padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink);
-  font-size: 0.68rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: #16261d;
+  font-size: 0.7rem;
   font-weight: 800;
-  margin-top: -8px;
+  box-shadow: 0 2px 6px rgba(15, 32, 18, 0.24);
+  line-height: 1.25;
+}
+
+@keyframes petIdleBreath {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-3px) scaleY(1.02); }
 }
 
 .pet-interact-popover {
   position: absolute;
-  z-index: 20;
+  z-index: 25;
   background: #ffffff;
   border: 1.5px solid var(--accent);
   border-radius: 999px;
-  padding: 0.25rem 0.35rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  padding: 0.24rem 0.34rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
   display: flex;
   gap: 0.25rem;
-  transform: translate(-50%, -108%);
+  transform: translate(-50%, -112%);
 }
 .pet-interact-btn {
   min-height: 44px;
@@ -716,45 +1091,248 @@ button { cursor: pointer; }
 }
 .pet-interact-btn:hover { background: #e6f6f0; color: var(--accent); }
 
-.meadow-prop-controls {
+.meadow-prop-tray {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.38rem;
   align-items: center;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+  margin-top: 0.55rem;
+  padding: 0.48rem 0.65rem;
+  border-radius: 13px;
+  background: rgba(255, 253, 246, 0.88);
+  border: 1px solid rgba(36, 78, 44, 0.22);
+  color: #183222;
+  backdrop-filter: blur(4px);
+}
+.farm-panorama[data-sky-mood="dusk"] .meadow-prop-tray {
+  background: rgba(22, 34, 58, 0.86);
+  color: #f1f5f9;
+  border-color: rgba(254, 240, 138, 0.26);
 }
 
-/* Market Stall Bar */
+/* Subtle Wooden-Rail & Botanical Divider below Panorama */
+.farm-rail-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.85rem 0 0.95rem;
+  color: #5c4028;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.farm-rail-line {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b9824f 0%, #8b5a2f 55%, #69411f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 206, 0.45), 0 2px 4px rgba(40, 24, 10, 0.16);
+}
+.farm-rail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px;
+  background: #f5efe2;
+  border: 1.5px solid #cbb48e;
+  color: #523820;
+  white-space: nowrap;
+}
+
+/* Prompt 25: Visual Market Stall Bar & Terracotta-Gold Urgent Buyer Banner */
 .market-banners {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-bottom: 0.8rem;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
 }
 .market-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
   padding: 0.6rem 0.85rem;
-  border-radius: 11px;
-  font-size: 0.82rem;
+  border-radius: 13px;
+  font-size: 0.83rem;
   font-weight: 700;
 }
-.market-banner--hot { background: #fef3c7; border: 1.5px solid #d97706; color: #78350f; }
-.market-banner--urgent { background: #fee2e2; border: 1.5px solid #dc2626; color: #7f1d1d; }
+.market-banner-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.market-banner-body { flex: 1; min-width: 0; }
+.market-banner--hot {
+  background: linear-gradient(135deg, #fef8e1 0%, #fdecc2 100%);
+  border: 1.5px solid #d97706;
+  color: #78350f;
+}
+.market-banner--urgent {
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFEDD5 100%);
+  border: 1.5px solid #D97706;
+  color: #7C2D12;
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14);
+}
+.urgent-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.2);
+  margin-top: 0.38rem;
+  overflow: hidden;
+}
+.urgent-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+  transition: width 900ms linear;
+}
 
 .market-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin-top: 0.7rem;
+  gap: 0.7rem;
+  margin-top: 0.75rem;
 }
 .market-item {
+  position: relative;
+  overflow: hidden;
   background: var(--bg);
   border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 0.72rem;
+  border-radius: 13px;
+  padding: 0.78rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.45rem;
+  gap: 0.52rem;
+}
+.market-item--hot {
+  padding-top: 1.75rem;
+  background: linear-gradient(180deg, #fffdf5 0%, #fef6db 100%);
+  border-color: #d97706;
+}
+.market-item--urgent {
+  padding-top: 1.75rem;
+  background: linear-gradient(180deg, #fffaf3 0%, #ffedd5 100%);
+  border-color: #ea580c;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.16);
+}
+
+.market-ribbons {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 0.2rem;
+  z-index: 2;
+}
+.market-ribbon {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.18rem 0.5rem;
+  border-bottom-left-radius: 9px;
+  letter-spacing: 0.01em;
+}
+.market-ribbon--hot {
+  background: #fef3c7;
+  color: #78350f;
+  border-left: 1px solid #d97706;
+  border-bottom: 1px solid #d97706;
+}
+.market-ribbon--urgent {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.market-item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.58rem;
+  padding-top: 0.2rem;
+}
+.market-crop-icon {
+  flex-shrink: 0;
+  width: 50px;
+  height: 44px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+}
+
+.seed-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+.seed-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  background: #f1eee7;
+  color: #2f3b35;
+}
+.seed-chip--drop {
+  background: #e0f2fe;
+  color: #075985;
+}
+.seed-chip--fav {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+/* Visual Farm Land Upgrade Cards with Illustrated Thumbnails */
+.upgrade-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.upgrade-thumb {
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  line-height: 0;
+}
+
+/* Pause ALL panorama, meadow, wind & sparkle animations cleanly in Calm Mode / Reduced Motion */
+body.is-calm-mode .pan-cloud,
+body.is-calm-mode .smoke-puff,
+body.is-calm-mode .koi-fish-1,
+body.is-calm-mode .koi-fish-2,
+body.is-calm-mode .koi-ripple,
+body.is-calm-mode .campfire-flame,
+body.is-calm-mode .campfire-spark-1,
+body.is-calm-mode .campfire-spark-2,
+body.is-calm-mode .roaming-pet-bob {
+  animation: none !important;
+}
+body.is-calm-mode .wind-sway-canopy,
+body.is-calm-mode .wind-sway-tuft,
+body.is-calm-mode .wind-sway-crop {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pan-cloud, .smoke-puff, .koi-fish-1, .koi-fish-2, .koi-ripple,
+  .campfire-flame, .campfire-spark-1, .campfire-spark-2, .roaming-pet-bob {
+    animation: none !important;
+  }
+  .wind-sway-canopy, .wind-sway-tuft, .wind-sway-crop {
+    transform: none !important;
+  }
 }
 
 /* TAB 3: QUESTS & MILESTONES */
@@ -847,7 +1425,9 @@ button { cursor: pointer; }
    RESPONSIVE BREAKPOINTS (1366x768, 1024x768, 390x844 — ZERO HORIZONTAL SCROLL)
    ========================================================================== */
 @media (max-width: 980px) {
-  .exp-arena, .companion-grid, .farm-world-grid, .quests-grid { grid-template-columns: 1fr; }
+  .exp-arena, .companion-grid, .farm-panorama-stage, .quests-grid { grid-template-columns: 1fr; }
+  .farm-panorama-stage { padding: 204px 1rem 1rem; gap: 1rem; }
+  .farm-meadow-zone { min-height: 270px; }
   .boss-grid, .shop-grid, .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .login-days-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -859,6 +1439,26 @@ button { cursor: pointer; }
   .boss-grid, .shop-grid, .market-grid, .market-banners, .boss-hp-row { grid-template-columns: 1fr; }
   .care-meters, .care-buttons { grid-template-columns: 1fr; }
   .petpedia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .farm-tiles-grid { gap: 0.45rem; }
-  .farm-tile { min-height: 108px; }
+  .farm-panorama {
+    min-height: 620px;
+    background: linear-gradient(180deg, #7EC8E3 0 64px, #5E944D 64px 100%);
+  }
+  .farm-panorama[data-sky-mood="golden"] {
+    background: linear-gradient(180deg, #f59e6c 0 64px, #578441 64px 100%);
+  }
+  .farm-panorama[data-sky-mood="dusk"] {
+    background: linear-gradient(180deg, #1e2a4a 0 64px, #274731 64px 100%);
+  }
+  .farm-panorama-svg { top: 52px; }
+  .farm-panorama-stage { padding: 212px 0.7rem 0.9rem; }
+  .farm-sky-toggle { top: 8px; right: 8px; left: 8px; justify-content: center; }
+  .farm-sky-btn { padding: 0.22rem 0.5rem; font-size: 0.72rem; }
+  .sky-label-full { display: none; }
+  .farm-raised-bed { padding: 0.62rem; }
+  .farm-bed-inner { padding: 0.48rem; }
+  .farm-tiles-grid { gap: 0.4rem; }
+  .farm-tile { min-height: 112px; padding: 0.34rem 0.25rem; }
+  .farm-tile svg { max-width: 68px; height: auto; }
+  .farm-meadow-zone { min-height: 250px; }
+  .meadow-open-stage { min-height: 190px; }
 }

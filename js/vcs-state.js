@@ -297,7 +297,8 @@ window.VCS_STATE = (function () {
       harvestCount: 0,
       sessionStreak: 0,
       playCoinsEarnedThisCycle: false,
-      urgentBuyer: null
+      urgentBuyer: null,
+      skyMood: "day"
     };
   }
 
@@ -576,6 +577,7 @@ window.VCS_STATE = (function () {
       out.farm.upgrades = Array.isArray(raw.farm.upgrades) ? raw.farm.upgrades.slice() : [];
       out.farm.placedProps = Array.isArray(raw.farm.placedProps) ? raw.farm.placedProps.slice(0, 2) : [];
       out.farm.ownedProps = Array.isArray(raw.farm.ownedProps) && raw.farm.ownedProps.length ? raw.farm.ownedProps.slice() : ["hammock"];
+      if (["day", "golden", "dusk"].indexOf(out.farm.skyMood) === -1) out.farm.skyMood = "day";
       while (out.farm.tiles.length < 9) {
         out.farm.tiles.push({ index: out.farm.tiles.length, cropId: null, stage: 0, plantedAt: 0, lastWateredAt: 0 });
       }

@@ -42,10 +42,18 @@
     sprintResults: []
   };
 
-  /* Roaming Meadow Loop */
+  /* Roaming Meadow Loop & Fresh-Water Soil Darkening Tracker */
   var meadowInterval = null;
   var meadowPositions = {};
   var urgentClockInterval = null;
+  var freshWateredTiles = {};
+  var freshWaterTimer = null;
+
+  function unmountFarmAtmosphere() {
+    if (window.FarmFX && typeof window.FarmFX.unmount === "function") {
+      window.FarmFX.unmount();
+    }
+  }
 
   function shuffleIndices(len) {
     var arr = [];
@@ -77,6 +85,8 @@
       expSec.hidden = false;
       schSec.hidden = true;
       petSec.hidden = true;
+      stopMeadowLoop();
+      unmountFarmAtmosphere();
       renderExpView(st);
       return;
     }
@@ -86,6 +96,7 @@
       schSec.hidden = false;
       petSec.hidden = true;
       stopMeadowLoop();
+      unmountFarmAtmosphere();
       renderScholarHub(st);
       return;
     }
@@ -616,7 +627,10 @@
       var el = document.getElementById("panel-" + t);
       if (el) el.hidden = t !== activeArenaTab;
     });
-    if (activeArenaTab !== "farm") stopMeadowLoop();
+    if (activeArenaTab !== "farm") {
+      stopMeadowLoop();
+      unmountFarmAtmosphere();
+    }
 
     if (activeArenaTab === "companion") renderCompanionTab(st);
     else if (activeArenaTab === "farm") renderFarmTab(st);
@@ -1015,42 +1029,79 @@
     return buyer;
   }
 
+  function markTilesFreshlyWatered(indices) {
+    var exp = Date.now() + 1800;
+    indices.forEach(function (idx) { freshWateredTiles[idx] = exp; });
+    clearTimeout(freshWaterTimer);
+    freshWaterTimer = setTimeout(function () {
+      var now = Date.now();
+      Object.keys(freshWateredTiles).forEach(function (k) {
+        if (freshWateredTiles[k] <= now) delete freshWateredTiles[k];
+      });
+      document.querySelectorAll(".farm-tile--fresh-water").forEach(function (el) {
+        var slot = parseInt(el.getAttribute("data-farm-tile"), 10);
+        if (!freshWateredTiles[slot] || freshWateredTiles[slot] <= now) {
+          el.classList.remove("farm-tile--fresh-water");
+        }
+      });
+    }, 1850);
+  }
+
+  function getDiscoveredFavLabel(st, cropId) {
+    var sp = FP.SPECIES.find(function (s) { return s.favoriteCrop === cropId; });
+    if (!sp) return "";
+    var unlocked = Boolean(st.petpedia && st.petpedia[sp.id] && st.petpedia[sp.id].unlocked);
+    if (!unlocked) return "";
+    var ownedPet = (st.pets || []).find(function (p) { return p.species === sp.id; });
+    return (ownedPet ? ownedPet.name : sp.name) + "'s Fav";
+  }
+
   function renderFarmTab(st) {
     var host = document.getElementById("panel-farm");
     if (!host) return;
+    var now = Date.now();
     var farm = st.farm || STATE.createEmptyFarm();
     var unlockedCount = STATE.getUnlockedFarmPlotCount(st);
     var verifiedCount = Object.keys(st.verifiedSkills || {}).length;
     var hotCropId = STATE.getTodayHotCropId(FP.CROPS);
     var hotCrop = FP.getCrop(hotCropId);
-    var urgent = (farm.urgentBuyer && farm.urgentBuyer.expiresAt > Date.now()) ? farm.urgentBuyer : ensureUrgentBuyer(st);
+    var urgent = (farm.urgentBuyer && farm.urgentBuyer.expiresAt > now) ? farm.urgentBuyer : ensureUrgentBuyer(st);
     var urgentCrop = FP.getCrop(urgent.cropId);
     var streakBonusPct = Math.min(75, (farm.sessionStreak || 0) * 15);
-    var hasGreenhouse = (farm.upgrades || []).indexOf("greenhouse") !== -1;
+    var ownedUpgrades = farm.upgrades || [];
+    var hasGreenhouse = ownedUpgrades.indexOf("greenhouse") !== -1;
+    var skyMood = (farm.skyMood && ["day", "golden", "dusk"].indexOf(farm.skyMood) !== -1) ? farm.skyMood : "day";
 
-    /* Determine visible tiles: show unlocked tiles + next blueprint expansion right beside them! */
+    /* Determine visible tiles: show unlocked tiles + next overgrown wildflower blueprint right beside them! */
     var tilesToRender = unlockedCount === 4 ? 6 : 9;
     var tilesHtml = "";
     for (var i = 0; i < tilesToRender; i++) {
       if (i >= unlockedCount) {
         var reqSkills = unlockedCount === 4 ? 4 : 10;
         var needed = Math.max(1, reqSkills - verifiedCount);
-        var tierName = unlockedCount === 4 ? "3×2 Plot" : "3×3 Plot";
         tilesHtml +=
-          '<a class="farm-tile farm-tile--locked" data-slot="' + i + '" href="index.html" title="Verify skills on Skills Hub to expand your farm">' +
-            '<span>Locked ' + tierName + '</span>' +
-            '<span>Verify ' + needed + ' more ' + (needed === 1 ? "Skill" : "Skills") + ' &rarr;</span>' +
+          '<a class="farm-tile farm-tile--locked" data-slot="' + i + '" href="index.html" title="Verify skills on Skills Hub to clear and expand your garden plot">' +
+            ART.renderLockedMeadowPatchSvg() +
+            '<span class="farm-tile-pill">' +
+              '<span class="farm-tile-name">' + reqSkills + ' Skills to Clear</span>' +
+              '<span class="farm-tile-sub">Need ' + needed + ' more &rarr;</span>' +
+            '</span>' +
           '</a>';
         continue;
       }
 
       var tile = farm.tiles[i] || { index: i, cropId: null, stage: 0 };
+      var isFreshWater = Boolean(freshWateredTiles[i] && freshWateredTiles[i] > now);
+      var waterCls = isFreshWater ? " farm-tile--fresh-water" : "";
+
       if (!tile.cropId || tile.stage <= 0) {
         tilesHtml +=
-          '<button type="button" class="farm-tile farm-tile--empty" data-slot="' + i + '" data-farm-tile="' + i + '">' +
-            ART.renderCropSvg(null, 0, false) +
-            '<span class="farm-tile-name">Empty Soil</span>' +
-            '<span class="farm-tile-sub">Tap to Plant</span>' +
+          '<button type="button" class="farm-tile farm-tile--empty' + waterCls + '" data-slot="' + i + '" data-farm-tile="' + i + '">' +
+            ART.renderTilledSoilBedSvg(isFreshWater) +
+            '<span class="farm-tile-pill">' +
+              '<span class="farm-tile-name">Empty Soil</span>' +
+              '<span class="farm-tile-sub">Tap to Plant</span>' +
+            '</span>' +
           '</button>';
       } else {
         var crop = FP.getCrop(tile.cropId);
@@ -1064,10 +1115,12 @@
               ? "1 Drop from Ripe!"
               : "Stage 1/3 · Water me";
         tilesHtml +=
-          '<button type="button" class="farm-tile ' + cls + '" data-slot="' + i + '" data-farm-tile="' + i + '">' +
+          '<button type="button" class="farm-tile ' + cls + waterCls + '" data-slot="' + i + '" data-farm-tile="' + i + '">' +
             ART.renderCropSvg(tile.cropId, tile.stage, wilting) +
-            '<span class="farm-tile-name">' + SHELL.escapeHtml(crop.name) + '</span>' +
-            '<span class="farm-tile-sub">' + sub + '</span>' +
+            '<span class="farm-tile-pill">' +
+              '<span class="farm-tile-name">' + SHELL.escapeHtml(crop.name) + '</span>' +
+              '<span class="farm-tile-sub">' + sub + '</span>' +
+            '</span>' +
           '</button>';
       }
     }
@@ -1077,7 +1130,8 @@
     if (plantingTileIndex !== null) {
       var ownedSeedBtns = FP.CROPS.filter(function (c) { return (farm.seeds[c.id] || 0) > 0; }).map(function (c) {
         return '<button type="button" class="action-btn action-btn--primary" data-plant-seed="' + c.id + '">' +
-          SHELL.escapeHtml(c.name) + ' (' + farm.seeds[c.id] + ')' +
+          ART.renderCropSvg(c.id, 3, false, 24) +
+          '<span>' + SHELL.escapeHtml(c.name) + ' (' + farm.seeds[c.id] + ')</span>' +
         '</button>';
       }).join("");
       seedPickerHtml =
@@ -1092,27 +1146,36 @@
         '</div>';
     }
 
-    /* Active Land Upgrades Badges + Buyable Upgrades */
-    var ownedUpgrades = farm.upgrades || [];
+    /* Active Land Upgrades Badges */
     var upgradeBadges = ownedUpgrades.map(function (uid) {
       var u = FP.LAND_UPGRADES.find(function (x) { return x.id === uid; });
       return u ? '<span class="pill-badge pill-badge--accent">✓ ' + SHELL.escapeHtml(u.name) + '</span>' : '';
     }).join("");
 
-    /* Living Roaming Pet Meadow (up to 3 unlocked pets + 2 prop slots) */
+    /* Living Roaming Pet Meadow (up to 3 unlocked pets + 2 subtle ground prop rings) */
     var roamingPets = (st.pets || []).slice(0, 3);
     var placedProps = (farm.placedProps || []).slice(0, 2);
-    var propsInMeadowHtml = placedProps.map(function (pid, slotIdx) {
-      return '<div class="meadow-prop-slot meadow-prop-slot--' + slotIdx + '" title="Placed Meadow Prop">' +
-        ART.renderPropSvg(pid) +
+    var propRingsHtml = [0, 1].map(function (slotIdx) {
+      var pid = placedProps[slotIdx];
+      return '<div class="meadow-prop-ring meadow-prop-ring--' + slotIdx + (pid ? " is-filled" : "") + '">' +
+        (pid
+          ? '<div class="meadow-prop-slot" title="Placed Meadow Prop">' + ART.renderPropSvg(pid) + '</div>'
+          : '<span class="meadow-prop-ring-hint">Prop Slot ' + (slotIdx + 1) + '</span>') +
       '</div>';
     }).join("");
 
     var petsInMeadowHtml = roamingPets.map(function (p, idx) {
-      var pos = meadowPositions[p.id] || { x: 22 + idx * 28, y: 34 + (idx % 2) * 24 };
+      var prev = meadowPositions[p.id];
+      var pos = prev || { x: 14 + idx * 28, y: 24 + (idx % 2) * 24, facing: idx % 2 === 0 ? "right" : "left" };
+      if (!pos.facing) pos.facing = "right";
       meadowPositions[p.id] = pos;
-      return '<button type="button" class="roaming-pet" data-meadow-pet="' + p.id + '" style="left:' + pos.x + '%;top:' + pos.y + '%;">' +
-        ART.renderCompanionSvg(p.species, { size: 74, rarity: p.rarity }) +
+      return '<button type="button" class="roaming-pet" data-meadow-pet="' + p.id + '" data-facing="' + pos.facing + '" style="left:' + pos.x + '%;top:' + pos.y + '%;">' +
+        '<span class="roaming-pet-stage">' +
+          '<span class="roaming-pet-bob"><span class="roaming-pet-sprite">' +
+            ART.renderCompanionSvg(p.species, { size: 74, rarity: p.rarity, noShadow: true }) +
+          '</span></span>' +
+          '<span class="roaming-pet-shadow" aria-hidden="true"></span>' +
+        '</span>' +
         '<span class="roaming-pet-label">' + SHELL.escapeHtml(p.name) + '</span>' +
       '</button>';
     }).join("");
@@ -1121,9 +1184,9 @@
     if (selectedMeadowPetId) {
       var mPet = roamingPets.find(function (x) { return x.id === selectedMeadowPetId; });
       if (mPet) {
-        var mp = meadowPositions[mPet.id] || { x: 50, y: 45 };
+        var mp = meadowPositions[mPet.id] || { x: 48, y: 40 };
         meadowPopoverHtml =
-          '<div class="pet-interact-popover" style="left:' + Math.max(26, Math.min(74, mp.x + 10)) + '%;top:' + Math.max(22, mp.y) + '%;">' +
+          '<div class="pet-interact-popover" style="left:' + Math.max(26, Math.min(74, mp.x + 12)) + '%;top:' + Math.max(22, mp.y) + '%;">' +
             '<button type="button" class="pet-interact-btn" data-mp-act="pet">♥ Pet</button>' +
             '<button type="button" class="pet-interact-btn" data-mp-act="treat">🍓 Treat</button>' +
             '<button type="button" class="pet-interact-btn" data-mp-act="play">🎾 Play</button>' +
@@ -1132,18 +1195,42 @@
     }
 
     var activePropText = placedProps.length && roamingPets.length
-      ? roamingPets[0].name + " enjoys " + (FP.FARM_PROPS.find(function (x) { return x.id === placedProps[0]; }) || FP.FARM_PROPS[0]).idleText + "!"
-      : "Place up to 2 meadow props below so your companions play in the grass!";
+      ? roamingPets[0].name + " loves " + (FP.FARM_PROPS.find(function (x) { return x.id === placedProps[0]; }) || FP.FARM_PROPS[0]).idleText + "!"
+      : "Tap a companion to interact or place props on the meadow rings!";
 
-    /* Market Stall (Buy Seeds vs Sell Harvest / Pantry) */
+    /* Prompt 25: Visual Market Stall (Crop Icons, Corner Ribbons, Compact Scannable Chips) */
+    var urgentActive = Boolean(urgent && urgent.expiresAt > now);
     var marketBodyHtml = "";
     if (activeMarketTab === "buy") {
       marketBodyHtml = '<div class="market-grid">' + FP.CROPS.map(function (c) {
         var owned = farm.seeds[c.id] || 0;
         var canBuy = st.coins >= c.seedCost;
-        return '<div class="market-item">' +
-          '<div><div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + SHELL.escapeHtml(c.name) + '</strong><span class="pill-badge">Owned: ' + owned + '</span></div>' +
-          '<p style="margin:0.25rem 0 0;font-size:0.78rem;color:var(--muted);">' + SHELL.escapeHtml(c.desc) + ' Sells ~' + c.sellPrice + 'c.</p></div>' +
+        var isHot = c.id === hotCropId;
+        var isUrg = urgentActive && c.id === urgent.cropId;
+        var cardCls = "market-item" + (isUrg ? " market-item--urgent" : isHot ? " market-item--hot" : "");
+        var ribbons = (isUrg || isHot)
+          ? '<div class="market-ribbons">' +
+              (isHot ? '<span class="market-ribbon market-ribbon--hot">🔥 +50% Hot</span>' : '') +
+              (isUrg ? '<span class="market-ribbon market-ribbon--urgent">⚡ +100% Urgent</span>' : '') +
+            '</div>'
+          : '';
+        var favLabel = getDiscoveredFavLabel(st, c.id);
+        return '<div class="' + cardCls + '">' +
+          ribbons +
+          '<div>' +
+            '<div class="market-item-head">' +
+              '<div class="market-crop-icon">' + ART.renderCropSvg(c.id, 3, false, 44) + '</div>' +
+              '<div style="flex:1;min-width:0;">' +
+                '<strong style="display:block;line-height:1.2;">' + SHELL.escapeHtml(c.name) + '</strong>' +
+                '<span style="font-size:0.74rem;color:var(--muted);">Owned Seeds: <strong>' + owned + '</strong></span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="seed-meta-chips">' +
+              '<span class="seed-chip seed-chip--drop" title="Takes 2 Water Drops from planted seed to ripe harvest">💧 2 Drops</span>' +
+              '<span class="seed-chip" title="Base selling value before Hot Crop, Urgent Buyer, or Streak bonuses">Sells ~' + c.sellPrice + 'c</span>' +
+              (favLabel ? '<span class="seed-chip seed-chip--fav" title="Feeding this crop grants 2x Happiness & Bond!">♥ ' + SHELL.escapeHtml(favLabel) + '</span>' : '') +
+            '</div>' +
+          '</div>' +
           (canBuy
             ? '<button type="button" class="action-btn action-btn--gold" data-buy-seed="' + c.id + '">Buy Seed (' + c.seedCost + 'c)</button>'
             : '<a class="action-btn" href="index.html">Need ' + (c.seedCost - st.coins) + 'c &rarr; Pass 1 Skill Check</a>') +
@@ -1158,15 +1245,31 @@
           var crop = FP.getCrop(cid);
           var qty = farm.pantry[cid];
           var isHot = cid === hotCropId;
-          var isUrg = cid === urgent.cropId && urgent.expiresAt > Date.now();
+          var isUrg = urgentActive && cid === urgent.cropId;
           var mult = 1 + (isHot ? 0.5 : 0) + (isUrg ? 1.0 : 0) + (streakBonusPct / 100) + (hasGreenhouse ? 0.1 : 0);
           var unitPrice = Math.round(crop.sellPrice * mult);
           var activePet = STATE.getActivePet(st);
           var isFav = activePet && FP.getSpecies(activePet.species).favoriteCrop === cid;
-          return '<div class="market-item">' +
-            '<div><div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + SHELL.escapeHtml(crop.name) + ' ×' + qty + '</strong>' +
-              (isUrg ? '<span class="pill-badge pill-badge--coral">+100% Urgent!</span>' : isHot ? '<span class="pill-badge pill-badge--gold">+50% Hot!</span>' : '') +
-            '</div><div style="font-size:0.78rem;color:var(--muted);margin-top:0.2rem;">Market value: <strong>' + unitPrice + ' Coins</strong> each</div></div>' +
+          var favLabel = getDiscoveredFavLabel(st, cid);
+          var cardCls = "market-item" + (isUrg ? " market-item--urgent" : isHot ? " market-item--hot" : "");
+          var ribbons = (isUrg || isHot)
+            ? '<div class="market-ribbons">' +
+                (isHot ? '<span class="market-ribbon market-ribbon--hot">🔥 +50% Hot</span>' : '') +
+                (isUrg ? '<span class="market-ribbon market-ribbon--urgent">⚡ +100% Urgent</span>' : '') +
+              '</div>'
+            : '';
+          return '<div class="' + cardCls + '">' +
+            ribbons +
+            '<div>' +
+              '<div class="market-item-head">' +
+                '<div class="market-crop-icon">' + ART.renderCropSvg(cid, 3, false, 44) + '</div>' +
+                '<div style="flex:1;min-width:0;">' +
+                  '<strong style="display:block;line-height:1.2;">' + SHELL.escapeHtml(crop.name) + ' &times;' + qty + '</strong>' +
+                  '<div style="font-size:0.78rem;color:var(--muted);margin-top:0.12rem;">Value: <strong>' + unitPrice + ' Coins</strong> each</div>' +
+                '</div>' +
+              '</div>' +
+              (favLabel ? '<div class="seed-meta-chips"><span class="seed-chip seed-chip--fav">♥ ' + SHELL.escapeHtml(favLabel) + '</span></div>' : '') +
+            '</div>' +
             '<div style="display:flex;gap:0.4rem;">' +
               '<button type="button" class="action-btn action-btn--gold" style="flex:1;" data-sell-crop="' + cid + '">Sell 1 (+' + unitPrice + 'c)</button>' +
               '<button type="button" class="action-btn action-btn--primary" data-feed-pantry="' + cid + '">' + (isFav ? "Feed 2x!" : "Feed Pet") + '</button>' +
@@ -1176,9 +1279,10 @@
       }
     }
 
-    var remUrgentMs = Math.max(0, urgent.expiresAt - Date.now());
+    var remUrgentMs = Math.max(0, urgent.expiresAt - now);
     var urgMin = String(Math.floor(remUrgentMs / 60000)).padStart(2, "0");
     var urgSec = String(Math.floor((remUrgentMs % 60000) / 1000)).padStart(2, "0");
+    var urgPct = Math.max(0, Math.min(100, (remUrgentMs / (20 * 60 * 1000)) * 100)).toFixed(1);
 
     host.innerHTML =
       '<div class="farm-header-bar">' +
@@ -1189,46 +1293,90 @@
         '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">' +
           '<span class="pill-badge pill-badge--sky" title="Sun & Water Drops earned from quizzes">' + SHELL.ICONS.drop + ' <strong>' + (st.waterDrops || 0) + ' Drops</strong></span>' +
           (streakBonusPct > 0 ? '<span class="pill-badge pill-badge--gold">Harvest Streak +' + streakBonusPct + '%</span>' : '') +
-          '<button type="button" class="action-btn action-btn--sky" id="farm-water-all-btn">Water All Crops</button>' +
+          '<button type="button" class="action-btn action-btn--sky" id="farm-water-all-btn">💧 Water All Crops</button>' +
         '</div>' +
       '</div>' +
 
       '<div id="farm-bridge-alert" hidden class="care-alert-banner" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;"></div>' +
 
-      '<div class="farm-world-grid">' +
-        '<div class="farm-plot-shell' + (ownedUpgrades.indexOf("stone-path") !== -1 ? " has-stone-path" : "") + (hasGreenhouse ? " has-greenhouse" : "") + '">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">' +
-            '<strong style="color:#1b3a1a;">Garden Plot (' + unlockedCount + ' Active Tiles)</strong>' +
-            '<span class="pill-badge" title="Harvest Crit Odds: 72% Normal, 16% Giant 2x, 9% Golden 3x, 3% Mythic 5x">Jackpot Odds: up to 5x!</span>' +
-          '</div>' +
-          (upgradeBadges ? '<div class="farm-upgrades-badges">' + upgradeBadges + '</div>' : '') +
-          '<div class="farm-tiles-grid' + (unlockedCount === 4 ? " farm-tiles-grid--starter" : "") + '">' + tilesHtml + '</div>' +
-          seedPickerHtml +
+      /* PROMPT 22-25: UNIFIED FULL-WIDTH 2.5D VERMONT MEADOW PANORAMA */
+      '<section class="farm-panorama" id="farm-panorama" data-sky-mood="' + skyMood + '" aria-label="Vermont Cozy Farm and Meadow Panorama">' +
+        ART.renderPanoramaBackdropSvg(ownedUpgrades, skyMood) +
+
+        /* Top-Right Unobtrusive Sky-Mood Selector Pill */
+        '<div class="farm-sky-toggle" role="group" aria-label="Sky lighting mood">' +
+          '<button type="button" class="farm-sky-btn' + (skyMood === "day" ? " is-active" : "") + '" data-set-sky="day" aria-pressed="' + (skyMood === "day") + '">☀️ <span class="sky-label-full">Beautiful </span>Day</button>' +
+          '<button type="button" class="farm-sky-btn' + (skyMood === "golden" ? " is-active" : "") + '" data-set-sky="golden" aria-pressed="' + (skyMood === "golden") + '">🌅 <span class="sky-label-full">Golden </span>Hour</button>' +
+          '<button type="button" class="farm-sky-btn' + (skyMood === "dusk" ? " is-active" : "") + '" data-set-sky="dusk" aria-pressed="' + (skyMood === "dusk") + '">✨ <span class="sky-label-full">Firefly </span>Dusk</button>' +
         '</div>' +
 
-        '<div class="meadow-card">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-            '<h3 style="margin:0;font-size:1.08rem;">Roaming Pet Meadow</h3>' +
-            '<span class="pill-badge pill-badge--accent">' + roamingPets.length + ' Playing</span>' +
+        /* Integrated Left-to-Right Playable Layout sitting on the meadow ground plane */
+        '<div class="farm-panorama-stage">' +
+          /* LEFT: Illustrated Cedar Raised-Bed Timber Frame (+ optional Arched Mini Greenhouse) */
+          '<div class="farm-raised-bed' + (hasGreenhouse ? " has-greenhouse" : "") + '">' +
+            '<span class="bed-post bed-post--tl" aria-hidden="true"></span>' +
+            '<span class="bed-post bed-post--tr" aria-hidden="true"></span>' +
+            '<span class="bed-post bed-post--bl" aria-hidden="true"></span>' +
+            '<span class="bed-post bed-post--br" aria-hidden="true"></span>' +
+            (hasGreenhouse ? ART.renderGreenhouseArchSvg() : '') +
+            '<div class="farm-bed-inner">' +
+              '<div class="farm-bed-header">' +
+                '<span class="farm-bed-title">Garden Beds (' + unlockedCount + ' Active)</span>' +
+                '<span class="farm-bed-odds" title="Harvest Crit Odds: 72% Normal, 16% Giant 2x, 9% Golden 3x, 3% Mythic 5x">Jackpot up to 5x!</span>' +
+              '</div>' +
+              (upgradeBadges ? '<div class="farm-upgrades-badges">' + upgradeBadges + '</div>' : '') +
+              '<div class="farm-tiles-grid' + (unlockedCount === 4 ? " farm-tiles-grid--starter" : "") + '">' + tilesHtml + '</div>' +
+              seedPickerHtml +
+            '</div>' +
           '</div>' +
-          '<div style="font-size:0.78rem;color:#27522c;margin-top:0.15rem;">' + SHELL.escapeHtml(activePropText) + ' Tap any companion to interact!</div>' +
-          '<div class="meadow-stage" id="meadow-stage">' + propsInMeadowHtml + petsInMeadowHtml + meadowPopoverHtml + '</div>' +
-          '<div class="meadow-prop-controls">' +
-            '<strong>Meadow Props (' + placedProps.length + '/2):</strong>' +
-            (farm.ownedProps || ["hammock"]).map(function (pid) {
-              var pObj = FP.FARM_PROPS.find(function (x) { return x.id === pid; }) || { name: pid };
-              var placed = placedProps.indexOf(pid) !== -1;
-              return '<button type="button" class="action-btn' + (placed ? " action-btn--primary" : "") + '" style="min-height:38px;padding:0.2rem 0.6rem;font-size:0.75rem;" data-toggle-prop="' + pid + '">' + (placed ? "✓ " : "+ ") + SHELL.escapeHtml(pObj.name) + '</button>';
-            }).join("") +
+
+          /* RIGHT: Seamless Roaming Pet Meadow (Zero Dividing Box!) */
+          '<div class="farm-meadow-zone">' +
+            '<div class="farm-meadow-hud">' +
+              '<span class="pill-badge pill-badge--accent">' + roamingPets.length + ' Playing</span>' +
+              '<span>' + SHELL.escapeHtml(activePropText) + '</span>' +
+            '</div>' +
+            '<div class="meadow-open-stage" id="meadow-stage">' +
+              propRingsHtml +
+              petsInMeadowHtml +
+              meadowPopoverHtml +
+            '</div>' +
+            '<div class="meadow-prop-tray">' +
+              '<strong>Meadow Props (' + placedProps.length + '/2):</strong>' +
+              (farm.ownedProps || ["hammock"]).map(function (pid) {
+                var pObj = FP.FARM_PROPS.find(function (x) { return x.id === pid; }) || { name: pid };
+                var placed = placedProps.indexOf(pid) !== -1;
+                return '<button type="button" class="action-btn' + (placed ? " action-btn--primary" : "") + '" style="min-height:44px;padding:0.2rem 0.65rem;font-size:0.75rem;" data-toggle-prop="' + pid + '">' + (placed ? "✓ " : "+ ") + SHELL.escapeHtml(pObj.name) + '</button>';
+              }).join("") +
+            '</div>' +
           '</div>' +
         '</div>' +
+
+        /* Transparent HiDPI Canvas Layer for Wind, Leaves, Pollen/Fireflies, Butterflies & Interactive FX */
+        '<canvas class="farm-atmosphere-canvas" aria-hidden="true"></canvas>' +
+      '</section>' +
+
+      /* Rustic Wooden-Rail Divider */
+      '<div class="farm-rail-divider" aria-hidden="true">' +
+        '<span class="farm-rail-line"></span>' +
+        '<span class="farm-rail-badge">Vermont Farmstand &amp; Land Upgrades</span>' +
+        '<span class="farm-rail-line"></span>' +
       '</div>' +
 
-      /* Market Stall Bar */
+      /* Visual Market Stall Bar */
       '<div class="card-panel" style="margin-bottom:1rem;">' +
         '<div class="market-banners">' +
-          '<div class="market-banner market-banner--hot">Today\'s Hot Crop (+50% Coins): <strong>' + SHELL.escapeHtml(hotCrop.name) + '</strong></div>' +
-          '<div class="market-banner market-banner--urgent">Urgent Buyer (+100% Coins): <strong>' + SHELL.escapeHtml(urgentCrop.name) + '</strong> — <span id="urgent-buyer-clock">' + urgMin + ':' + urgSec + '</span> left!</div>' +
+          '<div class="market-banner market-banner--hot">' +
+            '<div class="market-banner-icon">' + ART.renderCropSvg(hotCropId, 3, false, 40) + '</div>' +
+            '<div class="market-banner-body">🔥 Today\'s Hot Crop (+50% Coins): <strong>' + SHELL.escapeHtml(hotCrop.name) + '</strong></div>' +
+          '</div>' +
+          '<div class="market-banner market-banner--urgent">' +
+            '<div class="market-banner-icon">' + ART.renderCropSvg(urgent.cropId, 3, false, 40) + '</div>' +
+            '<div class="market-banner-body">' +
+              '<div>⚡ Urgent Buyer (+100% Coins): <strong>' + SHELL.escapeHtml(urgentCrop.name) + '</strong> — <span id="urgent-buyer-clock">' + urgMin + ':' + urgSec + '</span> left!</div>' +
+              '<div class="urgent-bar-track"><div class="urgent-bar-fill" id="urgent-buyer-bar" style="width:' + urgPct + '%"></div></div>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
         '<div style="display:flex;gap:0.45rem;">' +
           '<button type="button" class="action-btn' + (activeMarketTab === "buy" ? " action-btn--primary" : "") + '" id="mkt-tab-buy">Buy Seeds</button>' +
@@ -1237,14 +1385,20 @@
         marketBodyHtml +
       '</div>' +
 
-      /* Land Upgrades Showcase */
+      /* Visual Farm Land Upgrades Showcase with Illustrated Thumbnails */
       '<div class="card-panel">' +
-        '<h3 style="margin:0 0 0.5rem;font-size:1.06rem;">Farm Land Upgrades</h3>' +
+        '<h3 style="margin:0 0 0.55rem;font-size:1.06rem;">Farm Land Upgrades</h3>' +
         '<div class="shop-grid">' + FP.LAND_UPGRADES.map(function (u) {
           var owned = ownedUpgrades.indexOf(u.id) !== -1;
           var locked = verifiedCount < u.minSkills;
           return '<div class="shop-card">' +
-            '<div><strong>' + SHELL.escapeHtml(u.name) + '</strong><p style="margin:0.2rem 0 0;font-size:0.78rem;color:var(--muted);">' + SHELL.escapeHtml(u.desc) + '</p></div>' +
+            '<div class="upgrade-card-head">' +
+              '<div class="upgrade-thumb">' + ART.renderUpgradeIconSvg(u.id, 54) + '</div>' +
+              '<div style="flex:1;min-width:0;">' +
+                '<strong>' + SHELL.escapeHtml(u.name) + '</strong>' +
+                '<p style="margin:0.18rem 0 0;font-size:0.78rem;color:var(--muted);">' + SHELL.escapeHtml(u.desc) + '</p>' +
+              '</div>' +
+            '</div>' +
             (owned
               ? '<span class="pill-badge pill-badge--accent">✓ Built on Farm</span>'
               : locked
@@ -1257,12 +1411,28 @@
       '</div>';
 
     wireFarmHandlers(host);
+    var panEl = host.querySelector("#farm-panorama");
+    if (window.FarmFX && panEl) {
+      window.FarmFX.mount(panEl, skyMood);
+    }
     startMeadowLoop();
     startUrgentClock();
   }
 
   function wireFarmHandlers(host) {
-    /* Water All Crops + Zeigarnik Action Bridge when 0 Drops */
+    /* Sky-Mood Lighting Toggle (Beautiful Day / Golden Hour / Firefly Dusk) */
+    host.querySelectorAll("[data-set-sky]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextMood = btn.getAttribute("data-set-sky");
+        if (window.FarmFX) window.FarmFX.setSkyMood(nextMood);
+        STATE.updateState(function (s) {
+          if (!s.farm) s.farm = STATE.createEmptyFarm();
+          s.farm.skyMood = nextMood;
+        });
+      });
+    });
+
+    /* Water All Crops + Zeigarnik Action Bridge + Canvas Water Droplets & Splash Rings */
     host.querySelector("#farm-water-all-btn").addEventListener("click", function (ev) {
       var st = STATE.getState();
       var unlocked = STATE.getUnlockedFarmPlotCount(st);
@@ -1286,6 +1456,20 @@
         if (JUICE) JUICE.gentleMiss(ev.currentTarget);
         return;
       }
+
+      /* Fire canvas droplet arcs onto every tile about to receive water */
+      var wateredIndices = [];
+      var dropsLeft = st.waterDrops || 0;
+      for (var k = 0; k < unlocked && dropsLeft > 0; k++) {
+        var tk = st.farm.tiles[k];
+        if (tk && tk.cropId && tk.stage > 0 && tk.stage < 3) {
+          wateredIndices.push(k);
+          dropsLeft -= 1;
+          var tileEl = host.querySelector('[data-farm-tile="' + k + '"]');
+          if (window.FarmFX && tileEl) window.FarmFX.waterTile(tileEl);
+        }
+      }
+      markTilesFreshlyWatered(wateredIndices);
 
       var watered = 0;
       STATE.updateState(function (s) {
@@ -1329,6 +1513,8 @@
               '<a class="action-btn action-btn--primary" href="index.html">Go to Skills Hub &rarr;</a>';
             return;
           }
+          if (window.FarmFX) window.FarmFX.waterTile(btn);
+          markTilesFreshlyWatered([idx]);
           STATE.updateState(function (s) {
             s.waterDrops -= 1;
             s.farm.tiles[idx].stage = Math.min(3, s.farm.tiles[idx].stage + 1);
@@ -1347,6 +1533,7 @@
         var cropObj = FP.getCrop(tile.cropId);
         var crit = FP.rollHarvestCrit();
         var doHarvest = function () {
+          if (window.FarmFX) window.FarmFX.harvestBurst(btn, crit.id);
           var bonusCoins = crit.mult > 1 ? Math.round(cropObj.sellPrice * (crit.mult - 1)) : 0;
           STATE.updateState(function (s) {
             var cid = s.farm.tiles[idx].cropId;
@@ -1398,11 +1585,12 @@
       });
     });
 
-    /* Roaming Meadow Pet Tap & 3-Icon Popover */
+    /* Roaming Meadow Pet Tap & 3-Icon Popover + Canvas Hearts */
     host.querySelectorAll("[data-meadow-pet]").forEach(function (b) {
       b.addEventListener("click", function (ev) {
         ev.stopPropagation();
         var pid = b.getAttribute("data-meadow-pet");
+        if (window.FarmFX) window.FarmFX.petHearts(b);
         selectedMeadowPetId = selectedMeadowPetId === pid ? null : pid;
         renderFarmTab(STATE.getState());
       });
@@ -1412,8 +1600,10 @@
       b.addEventListener("click", function (ev) {
         var act = b.getAttribute("data-mp-act");
         var pid = selectedMeadowPetId;
+        var petBtn = host.querySelector('[data-meadow-pet="' + pid + '"]');
         selectedMeadowPetId = null;
         if (act === "pet") {
+          if (window.FarmFX) window.FarmFX.petHearts(petBtn || ev.currentTarget);
           STATE.updateState(function (s) {
             var p = s.pets.find(function (x) { return x.id === pid; });
             if (p) { p.bond = (p.bond || 0) + 2; p.care.happiness = Math.min(100, (p.care.happiness || 70) + 10); }
@@ -1430,6 +1620,7 @@
             renderFarmTab(stNow);
             return;
           }
+          if (window.FarmFX) window.FarmFX.petHearts(petBtn || ev.currentTarget);
           var isFav = chosen === favId;
           STATE.updateState(function (s) {
             s.farm.pantry[chosen] -= 1;
@@ -1442,6 +1633,7 @@
           });
           if (JUICE) JUICE.celebrate(ev.currentTarget, isFav ? "🍓 Favorite Treat! 2x Bond!" : "🍓 Yummy Treat!");
         } else if (act === "play") {
+          if (window.FarmFX) window.FarmFX.petHearts(petBtn || ev.currentTarget);
           var gaveCoins = false;
           STATE.updateState(function (s) {
             if (!s.farm.playCoinsEarnedThisCycle) {
@@ -1517,6 +1709,8 @@
       b.addEventListener("click", function (ev) {
         var cid = b.getAttribute("data-feed-pantry");
         var isFav = false;
+        var firstPetBtn = host.querySelector("[data-meadow-pet]");
+        if (window.FarmFX && firstPetBtn) window.FarmFX.petHearts(firstPetBtn);
         STATE.updateState(function (s) {
           if ((s.farm.pantry[cid] || 0) <= 0) return;
           s.farm.pantry[cid] -= 1;
@@ -1554,9 +1748,12 @@
       if (activeArenaTab !== "farm" || selectedMeadowPetId) return;
       document.querySelectorAll(".roaming-pet").forEach(function (node) {
         var pid = node.getAttribute("data-meadow-pet");
-        var nx = 10 + Math.round(Math.random() * 68);
-        var ny = 14 + Math.round(Math.random() * 54);
-        meadowPositions[pid] = { x: nx, y: ny };
+        var prev = meadowPositions[pid] || { x: 25, y: 30, facing: "right" };
+        var nx = 8 + Math.round(Math.random() * 68);
+        var ny = 12 + Math.round(Math.random() * 44);
+        var facing = nx < prev.x ? "left" : nx > prev.x ? "right" : (prev.facing || "right");
+        meadowPositions[pid] = { x: nx, y: ny, facing: facing };
+        node.setAttribute("data-facing", facing);
         node.style.left = nx + "%";
         node.style.top = ny + "%";
       });
@@ -1572,12 +1769,14 @@
     clearInterval(urgentClockInterval);
     urgentClockInterval = setInterval(function () {
       var el = document.getElementById("urgent-buyer-clock");
-      if (!el) return;
+      var bar = document.getElementById("urgent-buyer-bar");
+      if (!el && !bar) return;
       var st = STATE.getState();
       var ub = st.farm && st.farm.urgentBuyer;
       if (!ub) return;
       var ms = Math.max(0, ub.expiresAt - Date.now());
-      el.textContent = String(Math.floor(ms / 60000)).padStart(2, "0") + ":" + String(Math.floor((ms % 60000) / 1000)).padStart(2, "0");
+      if (el) el.textContent = String(Math.floor(ms / 60000)).padStart(2, "0") + ":" + String(Math.floor((ms % 60000) / 1000)).padStart(2, "0");
+      if (bar) bar.style.width = Math.max(0, Math.min(100, (ms / (20 * 60 * 1000)) * 100)).toFixed(1) + "%";
     }, 1000);
   }
 
