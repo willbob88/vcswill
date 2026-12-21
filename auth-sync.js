@@ -357,7 +357,8 @@ function buildProgressPayload() {
     coreProfile: core,
     petArena: readJson("vcs_pet_arena_v2", {}),
     petBeasts: readJson("vcs_pet_beasts_v1", {}),
-    expZone: readJson("vcs_exp_zone_v2", {})
+    expZone: readJson("vcs_exp_zone_v2", {}),
+    skillsHubV2: readJson("vcs_skills_hub_v2", {})
   };
 }
 
@@ -365,7 +366,8 @@ function hasGuestProgress(payload) {
   if (!payload) return false;
   return (payload.xp || 0) > 0 ||
     (payload.completedSkills && payload.completedSkills.length > 0) ||
-    (payload.coins || 0) > 40;
+    (payload.coins || 0) > 40 ||
+    Boolean(payload.skillsHubV2 && payload.skillsHubV2.customDecks && payload.skillsHubV2.customDecks.length > 0);
 }
 
 function smartMergeProgress(guestP, cloudP) {
@@ -430,6 +432,18 @@ function smartMergeProgress(guestP, cloudP) {
     ]))
   };
 
+  /* Merge Skills Hub V2 (Project Zero completed routines + Study Decks & Custom Quizlet Imports) */
+  const cSh = (cloudP && cloudP.skillsHubV2) || {};
+  const gSh = (guestP && guestP.skillsHubV2) || {};
+  const deckMap = new Map();
+  (Array.isArray(cSh.customDecks) ? cSh.customDecks : []).forEach((d) => { if (d && d.id) deckMap.set(d.id, d); });
+  (Array.isArray(gSh.customDecks) ? gSh.customDecks : []).forEach((d) => { if (d && d.id && !deckMap.has(d.id)) deckMap.set(d.id, d); });
+  const mergedSh = {
+    pzCompleted: { ...(cSh.pzCompleted || {}), ...(gSh.pzCompleted || {}) },
+    deckMastery: { ...(cSh.deckMastery || {}), ...(gSh.deckMastery || {}) },
+    customDecks: Array.from(deckMap.values())
+  };
+
   const prog = window.VCS_STATE && typeof window.VCS_STATE.getExplorerProgress === "function"
     ? window.VCS_STATE.getExplorerProgress(mergedCore)
     : { level: Math.max(Number(guestP.level) || 1, Number(cloudP.level) || 1) };
@@ -442,7 +456,8 @@ function smartMergeProgress(guestP, cloudP) {
     coreProfile: mergedCore,
     petArena: mergedPa,
     petBeasts: { ...((cloudP && cloudP.petBeasts) || {}), ...((guestP && guestP.petBeasts) || {}) },
-    expZone: mergedEz
+    expZone: mergedEz,
+    skillsHubV2: mergedSh
   };
 }
 
@@ -491,6 +506,11 @@ function hydrateLocalState(normId, displayName, progress) {
     } else {
       try { localStorage.removeItem("vcs_exp_zone_v2"); } catch (e) { /* ignore */ }
     }
+    if (p.skillsHubV2 && Object.keys(p.skillsHubV2).length) {
+      writeJson("vcs_skills_hub_v2", p.skillsHubV2);
+    } else {
+      try { localStorage.removeItem("vcs_skills_hub_v2"); } catch (e) { /* ignore */ }
+    }
 
     broadcastHydration(migrated, "cloud");
   } finally {
@@ -514,7 +534,8 @@ function logOutToCleanGuest() {
       "vcswill_profile_v3_guest",
       "vcs_pet_arena_v2",
       "vcs_pet_beasts_v1",
-      "vcs_exp_zone_v2"
+      "vcs_exp_zone_v2",
+      "vcs_skills_hub_v2"
     ];
     if (prev && prev.normId) {
       keysToClear.push("vcswill_profile_v3_" + prev.normId);

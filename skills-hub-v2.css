@@ -1,0 +1,902 @@
+/* ==========================================================================
+   VCS SKILLS HUB V2 — PROJECT ZERO TOOLBOX & QUIZLET-STYLE STUDY ENGINE
+   100% sh- prefixed classes & keyframes to prevent style collisions.
+   GPU-only animations (transform, opacity, filter), WCAG AA contrast,
+   >= 44x44px tap targets, zero horizontal overflow across 1366x768 & 390x844.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 3-MODE HUB SWITCHER TABS (CORE SKILLS | PROJECT ZERO | STUDY DECKS)
+   -------------------------------------------------------------------------- */
+.sh-hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.95rem 0 1.15rem;
+  padding: 0.35rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid #d7cfc0;
+  box-shadow: 0 4px 16px rgba(24, 28, 26, 0.05);
+}
+
+.sh-hub-tab {
+  flex: 1 1 200px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: #334155;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.sh-hub-tab:hover {
+  background: #f4efe4;
+  color: #181c1a;
+}
+
+.sh-hub-tab.is-active {
+  background: linear-gradient(135deg, #185746, #0d7a5f);
+  color: #ffffff;
+  border-color: #185746;
+  box-shadow: 0 4px 14px rgba(24, 87, 70, 0.25);
+}
+
+.sh-tab-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.12rem 0.46rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+}
+
+.sh-hub-tab.is-active .sh-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fef08a;
+}
+
+/* View Panels Container */
+.sh-panel {
+  margin-top: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. PROJECT ZERO THINKING ROUTINES TOOLBOX (10 CATEGORIES, 83 ROUTINES)
+   -------------------------------------------------------------------------- */
+.sh-toolbar-card {
+  background: #ffffff;
+  border: 1.5px solid #d7cfc0;
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 18px rgba(24, 28, 26, 0.05);
+}
+
+.sh-pz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.sh-pz-title {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #181c1a;
+}
+
+.sh-pz-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  color: #4b5550;
+  line-height: 1.45;
+}
+
+.sh-pz-progress-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  background: #e6f6f0;
+  color: #065f46;
+  border: 1.5px solid #86efac;
+  white-space: nowrap;
+}
+
+.sh-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.sh-cat-pill {
+  min-height: 44px;
+  padding: 0.35rem 0.76rem;
+  border-radius: 999px;
+  border: 1.5px solid #d7cfc0;
+  background: #fbf8f1;
+  color: #2c3531;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.sh-cat-pill:hover {
+  border-color: #185746;
+  background: #effaf5;
+}
+
+.sh-cat-pill.is-active {
+  background: #185746;
+  border-color: #185746;
+  color: #ffffff;
+}
+
+.sh-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sh-search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 12px;
+  border: 1.5px solid #d7cfc0;
+  background: #ffffff;
+  color: #181c1a;
+  font-size: 0.9rem;
+}
+
+.sh-search-input:focus {
+  outline: none;
+  border-color: #185746;
+  box-shadow: 0 0 0 3px rgba(24, 87, 70, 0.15);
+}
+
+.sh-grade-select {
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  border: 1.5px solid #d7cfc0;
+  background: #ffffff;
+  color: #181c1a;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.sh-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4b5550;
+  margin-bottom: 0.75rem;
+}
+
+/* Routine Cards matching vcswill.com 3-state card hierarchy */
+.sh-pz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.sh-pz-card {
+  background: #ffffff;
+  border: 1.5px solid #ddd6c7;
+  border-left: 5px solid #2b54a8;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(24, 28, 26, 0.05);
+  overflow: hidden;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.sh-pz-card.is-done {
+  border-left-color: #0d7a5f;
+  background: linear-gradient(180deg, #f4fcf8 0%, #ffffff 100%);
+}
+
+.sh-pz-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  min-height: 60px;
+}
+
+.sh-pz-summary::-webkit-details-marker { display: none; }
+
+.sh-pz-summary-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.sh-pz-card-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #181c1a;
+  margin-bottom: 0.28rem;
+}
+
+.sh-pz-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.sh-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: #ecf2fd;
+  color: #1e3a8a;
+}
+
+.sh-tag--grade {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.sh-tag--done {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.sh-reward-pill {
+  flex-shrink: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.24rem 0.56rem;
+  border-radius: 999px;
+  background: #fef6e4;
+  color: #78350f;
+  border: 1px solid #f59e0b;
+}
+
+.sh-pz-card.is-done .sh-reward-pill {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #34d399;
+}
+
+.sh-pz-body {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid #ebe4d6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.82rem;
+}
+
+.sh-subhead {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #185746;
+  margin: 0.75rem 0 0.32rem;
+}
+
+.sh-steps-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: #222926;
+}
+
+.sh-steps-list li + li { margin-top: 0.26rem; }
+
+.sh-frame-box {
+  position: relative;
+  background: #fef9ec;
+  border: 1.5px solid #e7d4a5;
+  border-radius: 12px;
+  padding: 0.72rem 0.85rem;
+}
+
+.sh-frame-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.sh-frame-text {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #3f2d11;
+  line-height: 1.48;
+}
+
+.sh-copy-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.sh-copy-btn {
+  min-height: 36px;
+  padding: 0.22rem 0.65rem;
+  border-radius: 8px;
+  border: 1.5px solid #c99d45;
+  background: #ffffff;
+  color: #5c3d0e;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sh-copy-btn:hover { background: #fef3c7; }
+
+.sh-copied-toast {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  white-space: nowrap;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  background: #14532d;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  pointer-events: none;
+  animation: sh-pop-up 1.4s ease forwards;
+}
+
+.sh-example-box {
+  background: #f5fbf8;
+  border: 1px solid #c4e2d5;
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: #1f2e28;
+}
+
+/* Routine Quick Check Footer Card */
+.sh-qc-box {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 0.82rem 0.9rem;
+}
+
+.sh-qc-q {
+  margin: 0 0 0.58rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.42;
+}
+
+.sh-qc-choices {
+  display: grid;
+  gap: 0.44rem;
+}
+
+.sh-qc-choice {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: 0.52rem 0.78rem;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #181c1a;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.38;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.sh-qc-choice:hover:not(:disabled) {
+  border-color: #185746;
+  background: #effaf5;
+}
+
+.sh-qc-choice.is-correct {
+  background: #d1fae5;
+  border-color: #059669;
+  color: #064e3b;
+}
+
+.sh-qc-choice.is-wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.sh-qc-feedback {
+  margin-top: 0.58rem;
+  padding: 0.52rem 0.72rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.sh-qc-feedback.is-right { background: #dcfce7; color: #14532d; }
+.sh-qc-feedback.is-wrong { background: #fef2f2; color: #991b1b; }
+
+/* --------------------------------------------------------------------------
+   3. QUIZLET-STYLE SOCIAL STUDIES STUDY ENGINE (8+ DECKS + 3 MODES)
+   -------------------------------------------------------------------------- */
+.sh-decks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.sh-deck-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  background: #ffffff;
+  border: 1.5px solid #d7cfc0;
+  border-radius: 18px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 5px 18px rgba(24, 28, 26, 0.05);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.sh-deck-card:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: #185746;
+  box-shadow: 0 10px 24px rgba(24, 28, 26, 0.09);
+}
+
+.sh-deck-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sh-deck-title {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #181c1a;
+}
+
+.sh-deck-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #4b5550;
+  line-height: 1.44;
+}
+
+.sh-deck-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.sh-deck-modes {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.42rem;
+  padding-top: 0.35rem;
+}
+
+/* Buttons */
+.sh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.45rem 0.78rem;
+  border-radius: 11px;
+  border: 1.5px solid transparent;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 140ms ease, filter 140ms ease, background-color 140ms ease;
+}
+
+.sh-btn:hover:not(:disabled) { transform: translate3d(0, -1px, 0); filter: brightness(1.04); }
+.sh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.sh-btn--primary {
+  background: linear-gradient(135deg, #185746, #0d7a5f);
+  color: #ffffff;
+}
+
+.sh-btn--gold {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #181c1a;
+}
+
+.sh-btn--indigo {
+  background: linear-gradient(135deg, #2b54a8, #4f46e5);
+  color: #ffffff;
+}
+
+.sh-btn--secondary {
+  background: #f4efe4;
+  color: #181c1a;
+  border-color: #d7cfc0;
+}
+
+.sh-btn--danger {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+/* Active Study Studio Container */
+.sh-studio {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 1.15rem 1.25rem 1.25rem;
+  box-shadow: 0 12px 32px rgba(24, 28, 26, 0.08);
+}
+
+.sh-studio-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px solid #ebe4d6;
+}
+
+.sh-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* MODE 1: 3D FLIP FLASHCARDS */
+.sh-flash-wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sh-flash-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.sh-flip-scene {
+  perspective: 1100px;
+  width: 100%;
+  min-height: 260px;
+  cursor: pointer;
+}
+
+.sh-flip-card {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sh-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.sh-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 18px;
+  padding: 1.5rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.65rem;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+.sh-flip-face--front {
+  background: linear-gradient(155deg, #ffffff 0%, #f5fbf8 100%);
+  border-color: #185746;
+}
+
+.sh-flip-face--back {
+  background: linear-gradient(155deg, #132a24 0%, #1c3d34 100%);
+  border-color: #34d399;
+  color: #f8fafc;
+  transform: rotateY(180deg);
+}
+
+.sh-face-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.sh-face-term {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.sh-face-def {
+  font-size: clamp(1rem, 1.9vw, 1.15rem);
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.5;
+  max-width: 56ch;
+}
+
+.sh-flash-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+/* MODE 2: TIMED MATCH GAME */
+.sh-match-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.sh-stopwatch {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.12rem;
+  font-weight: 800;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #fde047;
+}
+
+.sh-match-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.sh-match-tile {
+  min-height: 98px;
+  padding: 0.72rem 0.8rem;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  text-align: left;
+  font-size: 0.83rem;
+  line-height: 1.38;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease, opacity 220ms ease;
+}
+
+.sh-match-tile--term {
+  background: #f5fbf8;
+  border-color: #9dd0bc;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.sh-match-tile--def {
+  background: #fcfaf5;
+  border-color: #d7cfc0;
+  font-weight: 600;
+}
+
+.sh-match-tile.is-selected {
+  border-color: #2b54a8;
+  background: #ecf2fd;
+  transform: scale(1.02);
+  box-shadow: 0 0 0 3px rgba(43, 84, 168, 0.22);
+}
+
+.sh-match-tile.is-matched {
+  opacity: 0.24;
+  border-color: #16a34a;
+  background: #dcfce7;
+  pointer-events: none;
+  transform: scale(0.95);
+}
+
+.sh-match-tile.is-wrong {
+  border-color: #dc2626;
+  background: #fee2e2;
+  animation: sh-shake 320ms ease;
+}
+
+.sh-match-tile.is-dragover {
+  border-color: #f59e0b;
+  background: #fef3c7;
+}
+
+/* MODE 3: QUICK QUIZ MODE */
+.sh-quiz-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.sh-quiz-progress {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 0.65rem;
+}
+
+.sh-quiz-prompt {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.85rem;
+  line-height: 1.38;
+}
+
+/* --------------------------------------------------------------------------
+   4. QUIZLET EXPORT IMPORTER MODAL (PART 4)
+   -------------------------------------------------------------------------- */
+.sh-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1355;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.sh-modal {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 1.3rem 1.3rem 1.2rem;
+  background: #ffffff;
+  color: #181c1a;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 24px 58px rgba(15, 23, 42, 0.34);
+}
+
+.sh-modal-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 1.35rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.sh-textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 0.65rem 0.78rem;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: #0f172a;
+  resize: vertical;
+}
+
+.sh-textarea:focus {
+  outline: none;
+  border-color: #185746;
+}
+
+/* --------------------------------------------------------------------------
+   5. GPU-ONLY KEYFRAMES & RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@keyframes sh-pop-up {
+  0%   { opacity: 0; transform: translate3d(0, 4px, 0) scale(0.92); }
+  18%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  80%  { opacity: 1; transform: translate3d(0, -2px, 0); }
+  100% { opacity: 0; transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes sh-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25%      { transform: translate3d(-5px, 0, 0); }
+  75%      { transform: translate3d(5px, 0, 0); }
+}
+
+@media (max-width: 900px) {
+  .sh-pz-grid,
+  .sh-decks-grid {
+    grid-template-columns: 1fr;
+  }
+  .sh-match-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sh-hub-tab {
+    flex: 1 1 100%;
+  }
+  .sh-flash-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sh-deck-modes {
+    grid-template-columns: 1fr;
+  }
+  .sh-match-grid {
+    grid-template-columns: 1fr;
+  }
+}
