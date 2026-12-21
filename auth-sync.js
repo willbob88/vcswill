@@ -15,12 +15,12 @@
    Leave placeholders as-is to run cleanly in offline localStorage mode.
    ========================================================================== */
 export const FIREBASE_CONFIG = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyALyWrdNJsNA9ocCwEuZbncgb4Eb-BDQAQ",
+  authDomain: "vcswill-cloud-save.firebaseapp.com",
+  projectId: "vcswill-cloud-save",
+  storageBucket: "vcswill-cloud-save.firebasestorage.app",
+  messagingSenderId: "338890124099",
+  appId: "1:338890124099:web:edb155ea7c62ecefacddf6"
 };
 
 /* SHA-256 hash of Teacher PIN-Reset passcode.
