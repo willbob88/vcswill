@@ -65,7 +65,10 @@
     return arr;
   }
 
-  function getPetStage(xp) {
+  function getPetStage(xp, rarity) {
+    if (window.VCS_BEASTS && typeof window.VCS_BEASTS.getBeastGeneration === "function") {
+      return window.VCS_BEASTS.getBeastGeneration(xp, rarity);
+    }
     var lv = STATE.getExplorerProgress({ xp: xp }).level;
     if (lv >= 8) return 3;
     if (lv >= 4) return 2;
@@ -665,7 +668,9 @@
     var prog = STATE.getExplorerProgress(st);
     var branch = STATE.getDominantSkillColumn(st, SKILLS && SKILLS.skills);
     var branchObj = FP.EVOLUTION_BRANCHES[branch] || FP.EVOLUTION_BRANCHES.reading;
-    var stage = getPetStage(st.xp || 0);
+    var stage = getPetStage(st.xp || 0, pet.rarity);
+    var beastMeta = window.VCS_BEASTS && window.VCS_BEASTS.getBeastMeta ? window.VCS_BEASTS.getBeastMeta(pet.species) : null;
+    var genInfo = beastMeta && beastMeta.gens ? (beastMeta.gens[stage - 1] || beastMeta.gens[0]) : null;
     var rarityObj = FP.RARITY_TABLE.find(function (r) { return r.id === (pet.rarity || "common"); }) || FP.RARITY_TABLE[0];
 
     var care = pet.care || { hunger: 85, clean: 90, happiness: 90 };
@@ -713,44 +718,31 @@
         '<button type="button" class="action-btn action-btn--gold" id="go-shop-eggs">Browse Mystery Eggs &rarr;</button>';
     }
 
-    /* Progressive Disclosure: Lv 1-2 clean 3 sections; Lv 2+ unlocks Evolve & Petpedia; Lv 3+ Bosses callout */
-    var unlockedPetpedia = prog.level >= 2 || (st.pets || []).length > 1;
     var unlockedBosses = prog.level >= 3;
+    var sanctuaryDeckHtml = window.VCS_BEASTS && typeof window.VCS_BEASTS.renderSanctuaryHtml === "function"
+      ? window.VCS_BEASTS.renderSanctuaryHtml(st)
+      : "";
 
-    var petpediaHtml = "";
-    if (unlockedPetpedia) {
-      var ownedCount = Object.keys(st.petpedia || {}).filter(function (k) { return st.petpedia[k] && st.petpedia[k].unlocked; }).length;
-      petpediaHtml =
-        '<div class="card-panel">' +
-          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.4rem;">' +
-            '<h3 style="margin:0;font-size:1.06rem;">Evolution &amp; Petpedia (' + ownedCount + '/6)</h3>' +
-            '<span class="pill-badge pill-badge--accent" title="Grows automatically from your highest mastered Skills Hub column">' + branchObj.name + '</span>' +
-          '</div>' +
-          '<p style="margin:0 0 0.55rem;font-size:0.8rem;color:var(--muted);">Stage ' + stage + '/3 · Evolves at Lv. 4 &amp; Lv. 8 based on your strongest skill column (currently <strong>' + branchObj.column + '</strong>).</p>' +
-          '<div class="petpedia-grid">' +
-            FP.SPECIES.map(function (item) {
-              var unlocked = Boolean(st.petpedia && st.petpedia[item.id] && st.petpedia[item.id].unlocked);
-              var myPet = (st.pets || []).find(function (p) { return p.species === item.id; });
-              var isCurrent = myPet && myPet.id === pet.id;
-              return '<div class="petpedia-card' + (unlocked ? " is-owned" : "") + (isCurrent ? " is-active-pet" : "") + '">' +
-                ART.renderCompanionSvg(item.id, { size: 78, silhouette: !unlocked, rarity: myPet ? myPet.rarity : "common" }) +
-                '<div style="font-weight:800;margin-top:0.2rem;">' + (unlocked ? SHELL.escapeHtml(item.name) : "???") + '</div>' +
-                '<div style="font-size:0.7rem;color:var(--muted);">' + SHELL.escapeHtml(unlocked ? "Fav: " + FP.getCrop(item.favoriteCrop).name : item.favoriteHint) + '</div>' +
-                (myPet && !isCurrent ? '<button type="button" class="action-btn" style="min-height:36px;padding:0.2rem 0.5rem;margin-top:0.3rem;font-size:0.74rem;" data-switch-pet="' + myPet.id + '">Set Active</button>' : '') +
-              '</div>';
-            }).join("") +
-          '</div>' +
-        '</div>';
-    } else {
-      petpediaHtml =
-        '<div class="card-panel" style="background:#f5fbf8;border-color:#b9d7ca;">' +
-          '<h3 style="margin:0 0 0.3rem;font-size:1.02rem;">Next Unlocks: Level 2 &amp; Level 3</h3>' +
-          '<p style="margin:0 0 0.65rem;font-size:0.83rem;color:var(--muted);">Reach <strong>Level 2</strong> (pass 2 Quick Checks) to unlock <strong>Petpedia &amp; Branching Evolutions</strong>, and <strong>Level 3</strong> for <strong>Skill Boss Battles</strong>!</p>' +
-          '<a class="action-btn action-btn--primary" href="index.html">Pass 1 Skill Check (+35 XP · +40 Coins) &rarr;</a>' +
-        '</div>';
-    }
+    var petpediaHtml =
+      '<div class="card-panel" style="background:#f5fbf8;border-color:#b9d7ca;">' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">' +
+          '<h3 style="margin:0;font-size:1.02rem;">Evolution Path: Gen ' + stage + '/4</h3>' +
+          '<span class="pill-badge pill-badge--accent" title="Grows automatically from your highest mastered Skills Hub column">' + branchObj.name + '</span>' +
+        '</div>' +
+        '<p style="margin:0 0 0.6rem;font-size:0.82rem;color:var(--muted);">' +
+          (genInfo ? '<strong>' + SHELL.escapeHtml(genInfo.tier + ' · ' + genInfo.title) + '</strong> — ' + SHELL.escapeHtml(genInfo.desc) + ' ' : '') +
+          'Advance at <strong>Lv. 4 (Gen 2)</strong>, <strong>Lv. 8 (Gen 3)</strong> &amp; <strong>Lv. 10 / Mythic (Astral)</strong>.' +
+        '</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;">' +
+          '<a class="action-btn action-btn--primary" href="index.html">Pass 1 Skill Check (+35 XP · +40c) &rarr;</a>' +
+          '<button type="button" class="action-btn" id="comp-watch-evo-btn">' + (stage >= 2 ? 'Replay Evolution Cutscene' : 'Preview Gen 2 Evolution') + '</button>' +
+        '</div>' +
+      '</div>';
 
     var cardFxClass = pet.cosmetics && pet.cosmetics.cardFx && pet.cosmetics.cardFx !== "none" ? " fx-" + pet.cosmetics.cardFx : "";
+    var heroSubtitle = beastMeta && genInfo
+      ? beastMeta.archetype + ' · Gen ' + stage + ' ' + genInfo.tier + ' · ' + beastMeta.element
+      : sp.name + ' · ' + sp.region + ' · Stage ' + stage;
 
     host.innerHTML =
       '<div class="companion-grid">' +
@@ -758,7 +750,7 @@
           '<div class="hero-top">' +
             '<div>' +
               '<h2 class="hero-name">' + SHELL.escapeHtml(pet.name) + '</h2>' +
-              '<div class="hero-meta">' + SHELL.escapeHtml(sp.name) + ' · ' + SHELL.escapeHtml(sp.region) + ' · Stage ' + stage + '</div>' +
+              '<div class="hero-meta">' + SHELL.escapeHtml(heroSubtitle) + '</div>' +
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end;">' +
               '<span class="pill-badge" style="background:' + rarityObj.bg + ';color:' + rarityObj.color + ';" title="Companion rarity hatched from Mystery Eggs">' + rarityObj.label + '</span>' +
@@ -768,9 +760,9 @@
 
           (careAlerts.length ? '<div class="care-alert-banner">' + SHELL.escapeHtml(careAlerts[0]) + '</div>' : '') +
 
-          '<div class="hero-stage-art" id="hero-pet-tap" title="Tap your companion to pet them!">' +
+          '<div class="hero-stage-art" id="hero-pet-tap" title="Tap your companion to pet them and ignite their burning eyes!">' +
             ART.renderCompanionSvg(pet.species, {
-              size: 230,
+              size: 240,
               scenic: true,
               rarity: pet.rarity,
               stage: stage,
@@ -837,7 +829,8 @@
             '</div>' +
           '</div>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      sanctuaryDeckHtml;
 
     /* Wire Companion Care Actions */
     function doPet(triggerEl) {
@@ -922,12 +915,27 @@
     var hatchBtn = host.querySelector("#comp-hatch-btn");
     if (hatchBtn) hatchBtn.addEventListener("click", openEggHatchModal);
 
+    var switchToShop = function () {
+      activeArenaTab = "shop";
+      renderArenaTabs(STATE.getState());
+      renderActiveArenaPanel(STATE.getState());
+    };
+
     var goEggsBtn = host.querySelector("#go-shop-eggs");
-    if (goEggsBtn) {
-      goEggsBtn.addEventListener("click", function () {
-        activeArenaTab = "shop";
-        renderArenaTabs(STATE.getState());
-        renderActiveArenaPanel(STATE.getState());
+    if (goEggsBtn) goEggsBtn.addEventListener("click", switchToShop);
+
+    var watchEvoBtn = host.querySelector("#comp-watch-evo-btn");
+    if (watchEvoBtn && window.VCS_BEASTS && typeof window.VCS_BEASTS.playEvolutionCutscene === "function") {
+      watchEvoBtn.addEventListener("click", function () {
+        var toG = stage >= 2 ? stage : 2;
+        var fromG = Math.max(1, toG - 1);
+        window.VCS_BEASTS.playEvolutionCutscene({
+          speciesId: pet.species,
+          fromGen: fromG,
+          toGen: toG,
+          petName: pet.name,
+          isPreview: stage < 2
+        });
       });
     }
 
@@ -946,6 +954,10 @@
         STATE.updateState(function (s) { s.activePetId = pid; });
       });
     });
+
+    if (window.VCS_BEASTS && typeof window.VCS_BEASTS.bindSanctuaryEvents === "function") {
+      window.VCS_BEASTS.bindSanctuaryEvents(host, switchToShop);
+    }
   }
 
   /* 3-TAP CRACK-AND-HATCH MODAL WITH VISIBLE 5-TIER RARITY TABLE */

@@ -1,0 +1,991 @@
+/* ==========================================================================
+   VCS MYTHICAL BEASTS — FANTASY COMIC x POKEMON VFX, CARDS & CUTSCENE
+   100% pb- prefixed classes & keyframes to prevent collisions.
+   STRICT GPU-ONLY ANIMATION RULE: transform, opacity, filter ONLY.
+   Auto-pauses on document.hidden (.pb-paused), Calm Mode & prefers-reduced-motion.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BEAST STAGE CONTAINER & LIVING ELEMENTAL AURAS
+   -------------------------------------------------------------------------- */
+.pb-beast-stage {
+  --pb-aura-1: #ff7a18;
+  --pb-aura-2: #fde047;
+  --pb-aura-scale: 0.92;
+  --pb-aura-op: 0.42;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 18px;
+  overflow: visible;
+}
+
+.pb-beast-stage--scenic {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.25), 0 10px 26px rgba(15, 23, 42, 0.22);
+}
+
+.pb-beast-stage.pb-gen-1 { --pb-aura-scale: 0.88; --pb-aura-op: 0.46; }
+.pb-beast-stage.pb-gen-2 { --pb-aura-scale: 1.04; --pb-aura-op: 0.64; }
+.pb-beast-stage.pb-gen-3 { --pb-aura-scale: 1.18; --pb-aura-op: 0.82; }
+.pb-beast-stage.pb-gen-4 { --pb-aura-scale: 1.24; --pb-aura-op: 0.92; }
+
+.pb-svg {
+  position: relative;
+  z-index: 3;
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pb-svg--compact {
+  display: block;
+  overflow: visible;
+}
+
+/* Living Elemental Aura Waves (Radial + Conic Energy Rings) */
+.pb-aura-radial,
+.pb-aura-conic {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pb-aura-radial {
+  background: radial-gradient(
+    circle at 50% 52%,
+    var(--pb-aura-2) 0%,
+    var(--pb-aura-1) 42%,
+    transparent 74%
+  );
+  opacity: var(--pb-aura-op);
+  filter: blur(14px);
+  animation: pb-aura-breathe 3.4s ease-in-out infinite;
+}
+
+.pb-aura-conic {
+  inset: 2%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--pb-aura-1) 52deg,
+    transparent 115deg,
+    var(--pb-aura-2) 195deg,
+    transparent 265deg,
+    var(--pb-aura-1) 330deg,
+    transparent 360deg
+  );
+  opacity: calc(var(--pb-aura-op) * 0.56);
+  filter: blur(12px);
+  animation: pb-aura-spin 9.5s linear infinite;
+}
+
+.pb-gen-1 .pb-aura-conic { opacity: 0.24; }
+.pb-gen-3 .pb-aura-conic,
+.pb-gen-4 .pb-aura-conic { opacity: 0.62; animation-duration: 7s; }
+
+/* Keep Hero Mythical Beast Diorama Centered even when .pa-mood-wrap is applied */
+.hero-diorama .hero-stage-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* Astral / Prismatic Iridescent Foil Variant (Gen 4 / Mythic) */
+.pb-astral-foil {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  background: conic-gradient(
+    from 45deg at 50% 50%,
+    rgba(253, 224, 71, 0.3),
+    rgba(244, 114, 182, 0.3),
+    rgba(168, 85, 247, 0.32),
+    rgba(56, 189, 248, 0.3),
+    rgba(52, 211, 153, 0.28),
+    rgba(253, 224, 71, 0.3)
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 34%, transparent 70%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 34%, transparent 70%);
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  opacity: 0.78;
+  animation: pb-prism-spin 6.5s linear infinite;
+}
+
+/* Rising Elemental Motes (Embers, Star-Dust, Arcane Wisps, Frost Shards) */
+.pb-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.pb-mote {
+  position: absolute;
+  bottom: 12%;
+  left: var(--pb-mx, 50%);
+  width: var(--pb-ms, 6px);
+  height: var(--pb-ms, 6px);
+  border-radius: 50%;
+  background: var(--pb-mc, #fde047);
+  box-shadow: 0 0 8px var(--pb-mc, #fde047);
+  opacity: 0;
+  animation: pb-mote-rise var(--pb-md, 2.8s) ease-out infinite;
+  animation-delay: var(--pb-ml, 0s);
+}
+
+.pb-mote--diamond {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.pb-mote--spark {
+  border-radius: 999px;
+  height: calc(var(--pb-ms, 6px) * 1.55);
+}
+
+/* --------------------------------------------------------------------------
+   2. SVG BEAST BODY IDLE, BURNING EYES & EYE-FLAME SURGE
+   -------------------------------------------------------------------------- */
+.pb-body-float {
+  transform-box: fill-box;
+  transform-origin: 50% 65%;
+  animation: pb-beast-float 3.2s ease-in-out infinite;
+}
+
+.pb-wing-l {
+  transform-box: fill-box;
+  transform-origin: 90% 55%;
+  animation: pb-wing-flap-l 2.9s ease-in-out infinite;
+}
+
+.pb-wing-r {
+  transform-box: fill-box;
+  transform-origin: 10% 55%;
+  animation: pb-wing-flap-r 2.9s ease-in-out infinite;
+}
+
+.pb-halo-spin {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: pb-halo-rotate 14s linear infinite;
+}
+
+.pb-tail-sway {
+  transform-box: fill-box;
+  transform-origin: 18% 72%;
+  animation: pb-tail-wag 2.8s ease-in-out infinite;
+}
+
+/* Burning Luminous Eyes & Animated Wispy Corner Flame-Trails */
+.pb-eye-glow {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: pb-eye-pulse 2.2s ease-in-out infinite;
+}
+
+.pb-eye-flame-l {
+  transform-box: fill-box;
+  transform-origin: 88% 82%;
+  animation: pb-flame-flicker-l 1.15s ease-in-out infinite;
+}
+
+.pb-eye-flame-r {
+  transform-box: fill-box;
+  transform-origin: 12% 82%;
+  animation: pb-flame-flicker-r 1.15s ease-in-out infinite;
+  animation-delay: 0.18s;
+}
+
+.pb-eye-flame-inner-l {
+  transform-box: fill-box;
+  transform-origin: 90% 85%;
+  animation: pb-flame-flicker-l 0.82s ease-in-out infinite;
+  animation-delay: 0.1s;
+}
+
+.pb-eye-flame-inner-r {
+  transform-box: fill-box;
+  transform-origin: 10% 85%;
+  animation: pb-flame-flicker-r 0.82s ease-in-out infinite;
+  animation-delay: 0.25s;
+}
+
+/* 0.8s Eye-Flame Surge on Pet Click / Feed / Quick Check / Level-Up */
+.pb-eye-surge .pb-eye-glow {
+  animation: pb-eye-surge-core 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.pb-eye-surge .pb-eye-flame-l,
+.pb-eye-surge .pb-eye-flame-inner-l {
+  animation: pb-eye-surge-flame-l 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.pb-eye-surge .pb-eye-flame-r,
+.pb-eye-surge .pb-eye-flame-inner-r {
+  animation: pb-eye-surge-flame-r 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.pb-eye-surge .pb-aura-radial {
+  filter: blur(16px) brightness(1.45);
+}
+
+/* --------------------------------------------------------------------------
+   3. ORBITING FLOATING CHARMS (BACK LAYER + FRONT LAYER + TWINKLE GLINT)
+   -------------------------------------------------------------------------- */
+.pb-charm-orbit {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.pb-charm-orbit--f1 { animation: pb-orbit-front-a 5.4s ease-in-out infinite; }
+.pb-charm-orbit--f2 { animation: pb-orbit-front-b 6.2s ease-in-out infinite; }
+.pb-charm-orbit--f3 { animation: pb-orbit-front-c 4.8s ease-in-out infinite; }
+.pb-charm-orbit--b1 { animation: pb-orbit-back-a 5.8s ease-in-out infinite; }
+.pb-charm-orbit--b2 { animation: pb-orbit-back-b 6.6s ease-in-out infinite; }
+
+.pb-charm-glint {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: pb-twinkle 2.1s ease-in-out infinite;
+}
+
+.pb-charm-glint--d1 { animation-delay: 0.35s; }
+.pb-charm-glint--d2 { animation-delay: 0.85s; }
+.pb-charm-glint--d3 { animation-delay: 1.35s; }
+.pb-charm-glint--d4 { animation-delay: 1.75s; }
+
+/* --------------------------------------------------------------------------
+   4. COLLECTIBLE FANTASY BEAST SELECTOR & GENERATION PREVIEW UI (PART 4.1)
+   -------------------------------------------------------------------------- */
+.pb-sanctuary-section {
+  margin-top: 1.15rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.94));
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 1.15rem 1.2rem 1.25rem;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.pb-sanctuary-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+
+.pb-sanctuary-title {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.pb-sanctuary-sub {
+  margin: 0.22rem 0 0;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.pb-sanctuary-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.pb-sanctuary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.pb-beast-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #121626 0%, #1c2238 58%, #15192b 100%);
+  color: #f8fafc;
+  border-radius: 18px;
+  border: 2px solid rgba(148, 163, 184, 0.28);
+  padding: 0.85rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 220ms ease, box-shadow 220ms ease;
+  overflow: hidden;
+}
+
+.pb-beast-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 45%, var(--pb-card-accent, #fde047));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.pb-beast-card:hover,
+.pb-beast-card:focus-within {
+  transform: translate3d(0, -4px, 0);
+  border-color: var(--pb-card-accent, #fde047);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.3), 0 0 22px rgba(253, 224, 71, 0.18);
+}
+
+.pb-beast-card.is-active-beast {
+  border-color: #fde047;
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.45), 0 14px 30px rgba(15, 23, 42, 0.26);
+}
+
+/* 60fps Chromebook Guardrail: pause card preview loops until hover/focus/active */
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-aura-radial,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-aura-conic,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-mote,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-charm-orbit,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-charm-glint,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-eye-flame-l,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-eye-flame-r,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-eye-flame-inner-l,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-eye-flame-inner-r,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-body-float,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-wing-l,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-wing-r,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-halo-spin,
+.pb-beast-card:not(:hover):not(:focus-within):not(.is-active-beast) .pb-astral-foil {
+  animation-play-state: paused;
+}
+
+.pb-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.pb-elem-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.pb-elem-pill svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.pb-status-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+
+.pb-status-pill--active {
+  background: #fde047;
+  color: #181c1a;
+}
+
+.pb-status-pill--owned {
+  background: #34d399;
+  color: #052e16;
+}
+
+.pb-card-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 162px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 58%, rgba(255, 255, 255, 0.11), rgba(10, 14, 28, 0.72) 76%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 0.55rem;
+  padding: 0.25rem;
+  overflow: hidden;
+}
+
+.pb-card-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.pb-card-name {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pb-card-gen-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.pb-card-arch {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  margin: 0.15rem 0 0.5rem;
+  line-height: 1.38;
+}
+
+/* Evolution Generation Preview Strip (Gen 1 -> Gen 2 -> Gen 3 -> Astral) */
+.pb-gen-strip-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-bottom: 0.32rem;
+}
+
+.pb-gen-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.34rem;
+  margin-bottom: 0.65rem;
+}
+
+.pb-gen-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  min-height: 54px;
+  padding: 0.28rem 0.2rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f1f5f9;
+  cursor: pointer;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.63rem;
+  font-weight: 700;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.pb-gen-slot:hover {
+  transform: translate3d(0, -1px, 0);
+  border-color: #fde047;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.pb-gen-slot.is-selected {
+  border-color: #fde047;
+  background: rgba(253, 224, 71, 0.18);
+  color: #fef08a;
+}
+
+.pb-gen-slot.is-locked {
+  background: rgba(15, 23, 42, 0.68);
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.32);
+  color: #94a3b8;
+}
+
+.pb-gen-lock-tag {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: 0.58rem;
+  line-height: 1;
+  color: #cbd5e1;
+}
+
+.pb-card-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.pb-btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.45rem 0.72rem;
+  border-radius: 11px;
+  border: 1.5px solid transparent;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease, filter 160ms ease;
+}
+
+.pb-btn:hover { transform: translate3d(0, -1px, 0); filter: brightness(1.06); }
+.pb-btn:active { transform: translate3d(0, 1px, 0); }
+
+.pb-btn--primary {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #181c1a;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.34);
+}
+
+.pb-btn--secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.pb-btn--evo {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #ffffff;
+  border-color: rgba(196, 181, 253, 0.45);
+}
+
+.pb-btn--active-state {
+  background: rgba(52, 211, 153, 0.16);
+  color: #a7f3d0;
+  border-color: rgba(52, 211, 153, 0.42);
+  cursor: default;
+}
+
+/* --------------------------------------------------------------------------
+   5. EVOLUTION TRANSFORMATION CUTSCENE MODAL (PART 4.2)
+   -------------------------------------------------------------------------- */
+.pb-evo-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1260;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: radial-gradient(circle at 50% 42%, rgba(30, 27, 75, 0.92), rgba(7, 10, 22, 0.96));
+  backdrop-filter: blur(10px);
+  animation: pb-fade-in 240ms ease-out forwards;
+}
+
+.pb-evo-modal {
+  position: relative;
+  width: min(500px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 1.4rem 1.35rem 1.3rem;
+  text-align: center;
+  color: #f8fafc;
+  background: linear-gradient(165deg, #131830 0%, #1d1538 55%, #0f172a 100%);
+  border: 2px solid rgba(253, 224, 71, 0.55);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 42px rgba(168, 85, 247, 0.35);
+}
+
+.pb-evo-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.pb-evo-close:hover { background: rgba(255, 255, 255, 0.2); }
+
+.pb-evo-kicker {
+  display: inline-block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(253, 224, 71, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(253, 224, 71, 0.45);
+}
+
+.pb-evo-title {
+  margin: 0.45rem 0 0.25rem;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pb-evo-stage {
+  position: relative;
+  height: 270px;
+  margin: 0.7rem 0 0.75rem;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 56%, rgba(99, 102, 241, 0.28), rgba(9, 13, 28, 0.92) 72%);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.pb-evo-creature {
+  position: relative;
+  z-index: 3;
+  will-change: transform, filter, opacity;
+}
+
+.pb-evo-creature.pb-evo-rising {
+  animation: pb-evo-rise-kf 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pb-evo-creature.pb-evo-flare-eyes {
+  transform: translate3d(0, -24px, 0) scale(1.08);
+  filter: brightness(1.38) drop-shadow(0 0 24px rgba(253, 224, 71, 0.9));
+}
+
+.pb-evo-creature.pb-evo-emerge {
+  animation: pb-evo-emerge-kf 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Spinning Converging Charm Ring during Evolution */
+.pb-evo-ring {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 3px dashed rgba(253, 224, 71, 0.85);
+  box-shadow: 0 0 28px rgba(253, 224, 71, 0.65), inset 0 0 22px rgba(168, 85, 247, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.pb-evo-ring.is-spinning {
+  animation: pb-evo-ring-spin-kf 0.9s cubic-bezier(0.55, 0.05, 0.85, 0.25) forwards;
+}
+
+/* Expanding White-Gold Flash Burst */
+.pb-evo-flash {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fef08a 42%, rgba(253, 224, 71, 0) 74%);
+  opacity: 0;
+  transform: scale(0.1);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.pb-evo-flash.is-flashing {
+  animation: pb-evo-flash-kf 0.72s ease-out forwards;
+}
+
+.pb-evo-desc {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+  min-height: 2.7em;
+}
+
+.pb-evo-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. GPU-ONLY KEYFRAMES (ONLY transform, opacity, filter)
+   -------------------------------------------------------------------------- */
+@keyframes pb-aura-breathe {
+  0%, 100% { transform: scale(calc(var(--pb-aura-scale, 1) * 0.94)); opacity: calc(var(--pb-aura-op, 0.5) * 0.82); }
+  50%      { transform: scale(calc(var(--pb-aura-scale, 1) * 1.08)); opacity: var(--pb-aura-op, 0.5); }
+}
+
+@keyframes pb-aura-spin {
+  0%   { transform: rotate(0deg) scale(var(--pb-aura-scale, 1)); }
+  100% { transform: rotate(360deg) scale(var(--pb-aura-scale, 1)); }
+}
+
+@keyframes pb-prism-spin {
+  0%   { transform: rotate(0deg) scale(1.06); opacity: 0.52; }
+  50%  { transform: rotate(180deg) scale(1.12); opacity: 0.78; }
+  100% { transform: rotate(360deg) scale(1.06); opacity: 0.52; }
+}
+
+@keyframes pb-mote-rise {
+  0%   { transform: translate3d(0, 0, 0) scale(0.45); opacity: 0; }
+  18%  { opacity: 0.92; }
+  75%  { opacity: 0.72; }
+  100% { transform: translate3d(var(--pb-mdx, 12px), -126px, 0) scale(1.1); opacity: 0; }
+}
+
+@keyframes pb-beast-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -5px, 0); }
+}
+
+@keyframes pb-wing-flap-l {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-6deg) scale(1.03); }
+}
+
+@keyframes pb-wing-flap-r {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(6deg) scale(1.03); }
+}
+
+@keyframes pb-halo-rotate {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pb-tail-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(5.5deg); }
+}
+
+@keyframes pb-eye-pulse {
+  0%, 100% { opacity: 0.88; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.07); }
+}
+
+@keyframes pb-flame-flicker-l {
+  0%, 100% { transform: rotate(-4deg) scale(1, 0.94); opacity: 0.88; }
+  35%      { transform: rotate(-12deg) scale(1.14, 1.18); opacity: 1; }
+  70%      { transform: rotate(3deg) scale(0.95, 1.06); opacity: 0.92; }
+}
+
+@keyframes pb-flame-flicker-r {
+  0%, 100% { transform: rotate(4deg) scale(1, 0.94); opacity: 0.88; }
+  35%      { transform: rotate(12deg) scale(1.14, 1.18); opacity: 1; }
+  70%      { transform: rotate(-3deg) scale(0.95, 1.06); opacity: 0.92; }
+}
+
+@keyframes pb-eye-surge-core {
+  0%   { transform: scale(1); filter: brightness(1); }
+  28%  { transform: scale(1.45); filter: brightness(2.2); }
+  68%  { transform: scale(1.22); filter: brightness(1.65); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes pb-eye-surge-flame-l {
+  0%   { transform: rotate(-6deg) scale(1, 1); opacity: 0.95; filter: brightness(1); }
+  30%  { transform: rotate(-18deg) scale(1.75, 1.9); opacity: 1; filter: brightness(2.1); }
+  70%  { transform: rotate(-11deg) scale(1.35, 1.45); opacity: 0.98; filter: brightness(1.5); }
+  100% { transform: rotate(-4deg) scale(1, 0.96); opacity: 0.9; filter: brightness(1); }
+}
+
+@keyframes pb-eye-surge-flame-r {
+  0%   { transform: rotate(6deg) scale(1, 1); opacity: 0.95; filter: brightness(1); }
+  30%  { transform: rotate(18deg) scale(1.75, 1.9); opacity: 1; filter: brightness(2.1); }
+  70%  { transform: rotate(11deg) scale(1.35, 1.45); opacity: 0.98; filter: brightness(1.5); }
+  100% { transform: rotate(4deg) scale(1, 0.96); opacity: 0.9; filter: brightness(1); }
+}
+
+/* Smooth Independent Elliptical Charm Orbits (Front + Back Depth Layers) */
+@keyframes pb-orbit-front-a {
+  0%   { transform: translate3d(-14px, 6px, 0) scale(0.94); opacity: 0.95; }
+  25%  { transform: translate3d(8px, -10px, 0) scale(1.08); opacity: 1; }
+  50%  { transform: translate3d(20px, 4px, 0) scale(1.02); opacity: 0.98; }
+  75%  { transform: translate3d(2px, 14px, 0) scale(0.92); opacity: 0.92; }
+  100% { transform: translate3d(-14px, 6px, 0) scale(0.94); opacity: 0.95; }
+}
+
+@keyframes pb-orbit-front-b {
+  0%   { transform: translate3d(14px, -6px, 0) scale(1.04); opacity: 1; }
+  30%  { transform: translate3d(-6px, 12px, 0) scale(0.94); opacity: 0.94; }
+  65%  { transform: translate3d(-18px, -8px, 0) scale(1.06); opacity: 1; }
+  100% { transform: translate3d(14px, -6px, 0) scale(1.04); opacity: 1; }
+}
+
+@keyframes pb-orbit-front-c {
+  0%   { transform: translate3d(0px, -12px, 0) scale(1.05); opacity: 1; }
+  50%  { transform: translate3d(16px, 10px, 0) scale(0.92); opacity: 0.92; }
+  100% { transform: translate3d(0px, -12px, 0) scale(1.05); opacity: 1; }
+}
+
+@keyframes pb-orbit-back-a {
+  0%   { transform: translate3d(18px, 8px, 0) scale(0.84); opacity: 0.72; }
+  50%  { transform: translate3d(-20px, -10px, 0) scale(0.96); opacity: 0.88; }
+  100% { transform: translate3d(18px, 8px, 0) scale(0.84); opacity: 0.72; }
+}
+
+@keyframes pb-orbit-back-b {
+  0%   { transform: translate3d(-16px, -6px, 0) scale(0.82); opacity: 0.7; }
+  50%  { transform: translate3d(18px, 12px, 0) scale(0.94); opacity: 0.88; }
+  100% { transform: translate3d(-16px, -6px, 0) scale(0.82); opacity: 0.7; }
+}
+
+/* 4-Point Star-Glint Twinkle Sparkle */
+@keyframes pb-twinkle {
+  0%, 58%, 100% { transform: scale(0.25) rotate(0deg); opacity: 0.25; }
+  74%           { transform: scale(1.38) rotate(65deg); opacity: 1; }
+  88%           { transform: scale(0.55) rotate(130deg); opacity: 0.75; }
+}
+
+@keyframes pb-fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes pb-evo-rise-kf {
+  0%   { transform: translate3d(0, 6px, 0) scale(0.96); filter: brightness(1); }
+  100% { transform: translate3d(0, -24px, 0) scale(1.08); filter: brightness(1.22); }
+}
+
+@keyframes pb-evo-ring-spin-kf {
+  0%   { transform: rotate(0deg) scale(1.38); opacity: 0.15; }
+  45%  { transform: rotate(360deg) scale(0.95); opacity: 1; }
+  100% { transform: rotate(900deg) scale(0.18); opacity: 0.95; }
+}
+
+@keyframes pb-evo-flash-kf {
+  0%   { transform: scale(0.12); opacity: 0; }
+  32%  { transform: scale(2.65); opacity: 0.98; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+@keyframes pb-evo-emerge-kf {
+  0%   { transform: translate3d(0, 14px, 0) scale(0.55); opacity: 0; filter: brightness(2.2); }
+  65%  { transform: translate3d(0, -4px, 0) scale(1.06); opacity: 1; filter: brightness(1.18); }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; filter: brightness(1); }
+}
+
+/* --------------------------------------------------------------------------
+   7. PERFORMANCE PAUSE & REDUCED-MOTION / CALM MODE GUARDRAILS (PART 5)
+   -------------------------------------------------------------------------- */
+body.pb-paused .pb-aura-radial,
+body.pb-paused .pb-aura-conic,
+body.pb-paused .pb-astral-foil,
+body.pb-paused .pb-mote,
+body.pb-paused .pb-body-float,
+body.pb-paused .pb-wing-l,
+body.pb-paused .pb-wing-r,
+body.pb-paused .pb-halo-spin,
+body.pb-paused .pb-tail-sway,
+body.pb-paused .pb-eye-glow,
+body.pb-paused .pb-eye-flame-l,
+body.pb-paused .pb-eye-flame-r,
+body.pb-paused .pb-eye-flame-inner-l,
+body.pb-paused .pb-eye-flame-inner-r,
+body.pb-paused .pb-charm-orbit,
+body.pb-paused .pb-charm-glint,
+[hidden] .pb-aura-radial,
+[hidden] .pb-aura-conic,
+[hidden] .pb-mote,
+[hidden] .pb-charm-orbit {
+  animation-play-state: paused !important;
+}
+
+body.is-calm-mode .pb-aura-radial,
+body.is-calm-mode .pb-aura-conic,
+body.is-calm-mode .pb-astral-foil,
+body.is-calm-mode .pb-mote,
+body.is-calm-mode .pb-body-float,
+body.is-calm-mode .pb-wing-l,
+body.is-calm-mode .pb-wing-r,
+body.is-calm-mode .pb-halo-spin,
+body.is-calm-mode .pb-tail-sway,
+body.is-calm-mode .pb-eye-glow,
+body.is-calm-mode .pb-eye-flame-l,
+body.is-calm-mode .pb-eye-flame-r,
+body.is-calm-mode .pb-eye-flame-inner-l,
+body.is-calm-mode .pb-eye-flame-inner-r,
+body.is-calm-mode .pb-charm-orbit,
+body.is-calm-mode .pb-charm-glint {
+  animation: none !important;
+}
+
+body.is-calm-mode .pb-mote { opacity: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-aura-radial,
+  .pb-aura-conic,
+  .pb-astral-foil,
+  .pb-mote,
+  .pb-body-float,
+  .pb-wing-l,
+  .pb-wing-r,
+  .pb-halo-spin,
+  .pb-tail-sway,
+  .pb-eye-glow,
+  .pb-eye-flame-l,
+  .pb-eye-flame-r,
+  .pb-eye-flame-inner-l,
+  .pb-eye-flame-inner-r,
+  .pb-charm-orbit,
+  .pb-charm-glint,
+  .pb-evo-creature,
+  .pb-evo-ring,
+  .pb-evo-flash {
+    animation: none !important;
+  }
+  .pb-mote { opacity: 0 !important; }
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE ERGONOMICS (1366x768, 1024x768, 390x844 MOBILE)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1020px) {
+  .pb-sanctuary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pb-sanctuary-section {
+    padding: 0.9rem 0.78rem 1rem;
+  }
+  .pb-sanctuary-grid {
+    grid-template-columns: 1fr;
+  }
+  .pb-card-stage {
+    min-height: 150px;
+  }
+  .pb-evo-modal {
+    padding: 1.15rem 0.95rem 1.05rem;
+  }
+  .pb-evo-stage {
+    height: 235px;
+  }
+}

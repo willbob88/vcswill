@@ -1,0 +1,1301 @@
+/* ==========================================================================
+   VCS EXP ZONE — AAA ARCANE RPG COMMAND CENTER & OPERANT ENGINE STYLES
+   100% ez- prefixed classes & keyframes to prevent collisions.
+   STRICT GPU-ONLY ANIMATION RULE: transform, opacity, filter, clip-path ONLY.
+   Auto-pauses on document.hidden (.ez-paused), Calm Mode & prefers-reduced-motion.
+   Z-Index Scale:
+     1    .ez-chamber-canvas (starfield/ember backdrop inside chamber)
+     1120 .ez-flash-toast    (non-blocking Flash Surge FOMO toast)
+     1290 #ez-fx-canvas      (pointer-events:none XP orb & confetti canvas)
+     1300 .ez-modal-backdrop (XP Vault Near-Miss Spinner modal)
+     1320 .ez-cine-backdrop  (Full-screen AAA Level-Up / Rank-Up cinematic)
+     1340 .ez-crit-pop       (pointer-events:none CRITICAL XP SURGE comic pop)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOP-NAV SALIENCE HIJACKING (RED BADGE + DIAGONAL SHIMMER + IMPACT PULSE)
+   -------------------------------------------------------------------------- */
+.vcs-dest-tab[data-dest="exp"].ez-nav-enhanced {
+  position: relative;
+  overflow: visible;
+}
+
+.ez-nav-shimmer-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ez-nav-shimmer-clip::after {
+  content: "";
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    112deg,
+    transparent 35%,
+    rgba(167, 139, 250, 0.34) 47%,
+    rgba(56, 189, 248, 0.45) 52%,
+    transparent 64%
+  );
+  transform: translate3d(-110%, 0, 0);
+  animation: ez-nav-sweep 3.8s ease-in-out infinite;
+}
+
+.ez-nav-badge {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #ffffff, 0 3px 10px rgba(220, 38, 38, 0.55);
+  pointer-events: none;
+  z-index: 4;
+  animation: ez-badge-pulse 2s ease-in-out infinite;
+}
+
+.ez-nav-impact {
+  animation: ez-nav-impact-kf 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Full-Viewport High-DPI XP Orb & Confetti Canvas */
+#ez-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1290;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. ARCANE OBSIDIAN / ASTRAL-INDIGO FROSTED GLASS CHAMBER (PART 2.1)
+   -------------------------------------------------------------------------- */
+.ez-chamber {
+  position: relative;
+  border-radius: 24px;
+  padding: 1.35rem 1.35rem 1.4rem;
+  margin-bottom: 1.35rem;
+  color: #f8fafc;
+  background: linear-gradient(155deg, rgba(11, 15, 34, 0.94) 0%, rgba(23, 21, 56, 0.93) 52%, rgba(12, 20, 42, 0.95) 100%);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 32px rgba(99, 102, 241, 0.16),
+    0 20px 52px rgba(8, 12, 28, 0.34);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ez-chamber-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.ez-chamber-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Specular Cursor Spotlight Rim-Lighting Surface */
+.ez-glass-card {
+  --ez-mx: 50%;
+  --ez-my: 50%;
+  position: relative;
+  background: linear-gradient(155deg, rgba(24, 30, 62, 0.78), rgba(15, 20, 42, 0.84));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 1rem 1.05rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 26px rgba(5, 8, 22, 0.35);
+  overflow: hidden;
+}
+
+.ez-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--ez-mx) var(--ez-my),
+    rgba(125, 211, 252, 0.18),
+    rgba(192, 132, 252, 0.08) 42%,
+    transparent 74%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.ez-glass-card:hover::before {
+  opacity: 1;
+}
+
+/* Holographic Conic Foil Border */
+.ez-holo-foil {
+  position: relative;
+}
+
+.ez-holo-foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from 0deg,
+    #38bdf8,
+    #a855f7,
+    #f472b6,
+    #fde047,
+    #34d399,
+    #38bdf8
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.65;
+  pointer-events: none;
+  animation: ez-holo-pulse 4.5s ease-in-out infinite;
+}
+
+/* 3D Perspective Tilt Support */
+.ez-tilt {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.ez-tilt.ez-tilting {
+  will-change: transform;
+  transition: transform 60ms linear;
+}
+
+/* --------------------------------------------------------------------------
+   3. TOP COMMAND ROW: RANK CREST + LIQUID-PLASMA XP BAR + OVERDRIVE FUSE
+   -------------------------------------------------------------------------- */
+.ez-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(225px, 280px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.ez-rank-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.ez-crest-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+}
+
+.ez-crest-svg {
+  width: 108px;
+  height: 108px;
+  display: block;
+  overflow: visible;
+}
+
+.ez-rune-ring {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: ez-spin-slow 16s linear infinite;
+}
+
+.ez-crest-sheen {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: ez-sheen-glint 3.2s ease-in-out infinite;
+}
+
+.ez-rank-kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.ez-rank-title {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ez-rank-sub {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.ez-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+/* Liquid-Plasma XP Bar (Part 2.2) */
+.ez-xp-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.ez-xp-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ez-lv-chip {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.5);
+}
+
+.ez-xp-nums {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.ez-plasma-track {
+  position: relative;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(7, 11, 26, 0.9);
+  border: 1.5px solid rgba(125, 211, 252, 0.34);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.ez-plasma-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left center;
+  transform: scaleX(var(--ez-xp-frac, 0.08));
+  background: linear-gradient(90deg, #06b6d4 0%, #6366f1 46%, #c084fc 78%, #fde047 100%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.ez-plasma-flow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 28%,
+    transparent 56%,
+    rgba(253, 224, 71, 0.36) 80%,
+    transparent 100%
+  );
+  animation: ez-plasma-stream 2.2s linear infinite;
+}
+
+.ez-plasma-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ez-bubble {
+  position: absolute;
+  bottom: 1px;
+  left: var(--ez-bx, 20%);
+  width: var(--ez-bs, 5px);
+  height: var(--ez-bs, 5px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  animation: ez-bubble-rise var(--ez-bd, 1.9s) ease-out infinite;
+  animation-delay: var(--ez-bl, 0s);
+}
+
+/* White-Hot Leading Edge Beacon */
+.ez-plasma-edge-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ez-plasma-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #e0f2fe 45%, rgba(56, 189, 248, 0) 75%);
+  box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.9);
+  transform: translate3d(var(--ez-edge-px, 16px), 0, 0);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Crackling Electric Sparks when XP >= 80% Full */
+.ez-plasma-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ez-plasma-track.is-supercharged .ez-plasma-sparks {
+  opacity: 1;
+}
+
+.ez-spark-bolt {
+  position: absolute;
+  top: 2px;
+  left: var(--ez-sx, 78%);
+  width: 14px;
+  height: 18px;
+  animation: ez-crack-spark 0.72s steps(2, end) infinite;
+  animation-delay: var(--ez-sd, 0s);
+}
+
+.ez-xp-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.72rem;
+}
+
+.ez-metric-tile {
+  background: rgba(9, 14, 34, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  padding: 0.5rem 0.65rem;
+}
+
+.ez-metric-tile span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+.ez-metric-tile strong {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #fde68a;
+  margin-top: 0.12rem;
+}
+
+/* Live Combo Multiplier & Draining Plasma Fuse (Part 3.2) */
+.ez-combo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.ez-combo-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ez-combo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 0.26rem 0.72rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(147, 51, 234, 0.45);
+}
+
+.ez-combo-pill.is-overdrive {
+  background: linear-gradient(135deg, #f59e0b, #ef4444, #d946ef);
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.65);
+}
+
+.ez-fuse-clock {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+
+.ez-fuse-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(7, 11, 26, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  overflow: hidden;
+}
+
+.ez-fuse-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--ez-fuse-frac, 1));
+  background: linear-gradient(90deg, #38bdf8, #a855f7, #fde047);
+  transition: transform 400ms linear;
+}
+
+.ez-combo-card.ez-fuse--danger {
+  border-color: rgba(239, 68, 68, 0.78);
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.32), inset 0 0 18px rgba(239, 68, 68, 0.16);
+}
+
+.ez-combo-card.ez-fuse--danger .ez-fuse-fill {
+  background: linear-gradient(90deg, #dc2626, #f97316, #ef4444);
+  animation: ez-danger-pulse 1.05s ease-in-out infinite;
+}
+
+.ez-combo-card.ez-fuse--danger .ez-fuse-clock {
+  color: #fca5a5;
+}
+
+.ez-fuse-warn {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ez-combo-card.ez-fuse--danger .ez-fuse-warn {
+  color: #fecaca;
+}
+
+/* --------------------------------------------------------------------------
+   4. VISUALIZED MASTERY BATTLE PASS TRACK (LV 1-20, PART 3.3)
+   -------------------------------------------------------------------------- */
+.ez-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.62rem;
+}
+
+.ez-section-title {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ez-section-sub {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.ez-pass-scroll {
+  display: flex;
+  gap: 0.68rem;
+  overflow-x: auto;
+  padding: 0.85rem 0.15rem 0.65rem;
+  scroll-snap-type: x proximity;
+  scrollbar-color: rgba(167, 139, 250, 0.6) rgba(15, 23, 42, 0.5);
+}
+
+.ez-pass-node {
+  flex: 0 0 144px;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.32rem;
+  padding: 0.72rem 0.58rem 0.62rem;
+  border-radius: 15px;
+  background: rgba(17, 24, 52, 0.84);
+  border: 1.5px solid rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+}
+
+.ez-pass-node.is-claimed {
+  background: rgba(16, 65, 52, 0.45);
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+.ez-pass-node.is-claimable {
+  background: linear-gradient(160deg, rgba(88, 28, 135, 0.72), rgba(30, 58, 138, 0.78));
+  border-color: #fde047;
+  box-shadow: 0 0 22px rgba(253, 224, 71, 0.28);
+}
+
+.ez-pass-node.is-next-unlock {
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+}
+
+.ez-pass-node.is-locked {
+  opacity: 0.82;
+}
+
+.ez-pass-beacon {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  white-space: nowrap;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: #090d1f;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+  animation: ez-badge-pulse 1.9s ease-in-out infinite;
+}
+
+.ez-pass-beacon--claim {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+}
+
+.ez-pass-lv {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+
+.ez-pass-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  display: grid;
+  place-items: center;
+}
+
+.ez-padlock-shimmer {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 1.5px solid #fde047;
+  display: grid;
+  place-items: center;
+  animation: ez-sheen-glint 2.4s ease-in-out infinite;
+}
+
+.ez-pass-reward {
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.ez-pass-sub {
+  font-size: 0.68rem;
+  color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   5. ENDOWED PROGRESS BOUNTIES & NEAR-MISS XP VAULT BAR (PART 3.4 & 3.5)
+   -------------------------------------------------------------------------- */
+.ez-lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.95fr);
+  gap: 1rem;
+}
+
+.ez-bounty-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.ez-bounty-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.76rem 0.78rem;
+  border-radius: 14px;
+  background: rgba(11, 17, 38, 0.76);
+  border: 1.5px solid rgba(148, 163, 184, 0.24);
+}
+
+.ez-bounty-card.is-ready {
+  border-color: #fde047;
+  background: linear-gradient(155deg, rgba(64, 34, 108, 0.62), rgba(22, 34, 72, 0.8));
+}
+
+.ez-bounty-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.ez-bounty-name {
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #f8fafc;
+}
+
+/* Endowed Progress Bar with Pulsing Dashed Empty Slice (Zeigarnik Trap) */
+.ez-zeig-bar {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  display: flex;
+  overflow: hidden;
+}
+
+.ez-zeig-filled {
+  height: 100%;
+  border-radius: 999px 0 0 999px;
+  background: linear-gradient(90deg, #10b981, #38bdf8, #a855f7);
+}
+
+.ez-zeig-gap {
+  flex: 1 1 auto;
+  height: 100%;
+  border: 1.5px dashed #fde047;
+  border-left: none;
+  border-radius: 0 999px 999px 0;
+  background: rgba(253, 224, 71, 0.1);
+  animation: ez-gap-pulse 1.3s ease-in-out infinite;
+}
+
+.ez-vault-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.62rem;
+  background: linear-gradient(155deg, rgba(59, 21, 98, 0.84), rgba(18, 25, 58, 0.9));
+}
+
+.ez-vault-spin-badge {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: #fde047;
+  color: #181c1a;
+}
+
+/* --------------------------------------------------------------------------
+   6. CONTRAST ASYMMETRY BUTTONS (GLOWING PRIMARY vs MUTED OPT-OUT)
+   -------------------------------------------------------------------------- */
+.ez-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 44px;
+  padding: 0.52rem 1rem;
+  border-radius: 12px;
+  border: none;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #0b1120;
+  text-decoration: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #fb923c 100%);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 160ms ease;
+}
+
+.ez-cta-primary:hover:not(:disabled) {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+  filter: brightness(1.08);
+}
+
+.ez-cta-primary:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0) scale(0.98);
+}
+
+.ez-cta-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ez-cta-arcane {
+  color: #ffffff;
+  background: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #a855f7 100%);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.ez-cta-sm {
+  min-height: 38px;
+  padding: 0.35rem 0.72rem;
+  font-size: 0.76rem;
+}
+
+.ez-muted-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.25rem 0.5rem;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  opacity: 0.78;
+}
+
+.ez-muted-link:hover {
+  opacity: 1;
+  color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   7. NEAR-MISS HORIZONTAL XP VAULT SPINNER MODAL (PART 3.5)
+   -------------------------------------------------------------------------- */
+.ez-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(6, 9, 22, 0.84);
+  backdrop-filter: blur(10px);
+  animation: ez-fade-in 200ms ease-out forwards;
+}
+
+.ez-modal {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  padding: 1.35rem 1.25rem 1.2rem;
+  text-align: center;
+  color: #f8fafc;
+  background: linear-gradient(160deg, #101630 0%, #1d153e 55%, #0c1328 100%);
+  border: 2px solid rgba(167, 139, 250, 0.58);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 38px rgba(99, 102, 241, 0.34);
+}
+
+.ez-modal h2,
+.ez-modal h3,
+.ez-cine-card h2,
+.ez-cine-card h3 {
+  color: #ffffff;
+}
+
+.ez-modal-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.ez-modal-close:hover { background: rgba(255, 255, 255, 0.18); }
+
+.ez-strip-viewport {
+  position: relative;
+  width: 100%;
+  height: 122px;
+  margin: 0.9rem 0 0.85rem;
+  border-radius: 16px;
+  background: rgba(6, 10, 24, 0.92);
+  border: 2px solid rgba(125, 211, 252, 0.4);
+  overflow: hidden;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75);
+}
+
+.ez-strip-pointer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  margin-left: -2px;
+  background: linear-gradient(180deg, #fde047, #ffffff, #fde047);
+  box-shadow: 0 0 14px #fde047;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ez-strip-pointer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -8px;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 12px solid #fde047;
+}
+
+.ez-strip-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 10px;
+  padding: 0 12px;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.ez-strip-tile {
+  flex: 0 0 122px;
+  height: 92px;
+  border-radius: 13px;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  background: rgba(30, 41, 78, 0.85);
+  border: 1.5px solid rgba(148, 163, 184, 0.34);
+  color: #f8fafc;
+}
+
+.ez-strip-tile--rare {
+  background: linear-gradient(155deg, rgba(76, 29, 149, 0.9), rgba(37, 99, 235, 0.8));
+  border-color: #c084fc;
+}
+
+.ez-strip-tile--jackpot {
+  background: linear-gradient(145deg, #f59e0b 0%, #fde047 50%, #ea580c 100%);
+  border: 2px solid #ffffff;
+  color: #181c1a;
+  box-shadow: 0 0 22px rgba(253, 224, 71, 0.72);
+}
+
+.ez-strip-tile strong {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ez-strip-tile span {
+  font-size: 0.66rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   8. FULL-SCREEN AAA LEVEL-UP / RANK-UP CINEMATIC (PART 2.4)
+   -------------------------------------------------------------------------- */
+.ez-cine-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1320;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: radial-gradient(circle at 50% 42%, rgba(28, 22, 68, 0.94), rgba(5, 8, 20, 0.97));
+  backdrop-filter: blur(12px);
+  animation: ez-fade-in 240ms ease-out forwards;
+}
+
+.ez-cine-rays {
+  position: absolute;
+  width: 780px;
+  height: 780px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(253, 224, 71, 0.2) 0deg 14deg,
+    transparent 14deg 30deg
+  );
+  filter: blur(4px);
+  pointer-events: none;
+  animation: ez-spin-slow 18s linear infinite;
+}
+
+.ez-cine-card {
+  position: relative;
+  z-index: 2;
+  width: min(490px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 26px;
+  padding: 1.55rem 1.4rem 1.35rem;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(165deg, rgba(16, 22, 52, 0.96), rgba(34, 20, 68, 0.96));
+  border: 2px solid rgba(253, 224, 71, 0.68);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72), 0 0 46px rgba(253, 224, 71, 0.34);
+}
+
+.ez-cine-stage {
+  position: relative;
+  height: 175px;
+  display: grid;
+  place-items: center;
+  margin: 0.65rem 0 0.75rem;
+  overflow: hidden;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.25), rgba(8, 12, 28, 0.85) 72%);
+}
+
+.ez-cine-crest {
+  position: relative;
+  z-index: 2;
+}
+
+.ez-cine-crest.is-shattering {
+  animation: ez-crest-shatter 640ms cubic-bezier(0.55, 0.05, 0.85, 0.25) forwards;
+}
+
+.ez-cine-crest.is-forging {
+  animation: ez-crest-forge 720ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.ez-cine-flash {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fef08a 42%, transparent 74%);
+  opacity: 0;
+  transform: scale(0.1);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ez-cine-flash.is-flashing {
+  animation: ez-bloom-flash 700ms ease-out forwards;
+}
+
+/* --------------------------------------------------------------------------
+   9. CRITICAL XP SURGE POP & FLASH SURGE TOAST (PART 3.1 & 3.6)
+   -------------------------------------------------------------------------- */
+.ez-crit-pop {
+  position: fixed;
+  top: 26%;
+  left: 50%;
+  z-index: 1340;
+  pointer-events: none;
+  padding: 0.65rem 1.3rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ef4444, #f59e0b, #fde047);
+  color: #111827;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(1.3rem, 3.2vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: 3px solid #ffffff;
+  box-shadow: 0 12px 36px rgba(239, 68, 68, 0.65), 0 0 42px rgba(253, 224, 71, 0.85);
+  animation: ez-crit-explode 1.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.ez-crit-tension {
+  animation: ez-tension-shake 120ms linear infinite !important;
+  filter: brightness(1.35) drop-shadow(0 0 18px rgba(253, 224, 71, 0.9));
+}
+
+.ez-flash-toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 1120;
+  width: min(350px, calc(100vw - 28px));
+  border-radius: 16px;
+  padding: 0.85rem 0.95rem;
+  color: #f8fafc;
+  background: linear-gradient(150deg, rgba(17, 24, 52, 0.97), rgba(49, 20, 88, 0.97));
+  border: 1.5px solid rgba(253, 224, 71, 0.65);
+  box-shadow: 0 16px 40px rgba(6, 10, 26, 0.55), 0 0 24px rgba(168, 85, 247, 0.35);
+  animation: ez-toast-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.ez-flash-toast-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.ez-flash-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: #fde047;
+  color: #181c1a;
+}
+
+.ez-flash-timer {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #fca5a5;
+}
+
+.ez-flash-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. GPU-ONLY KEYFRAMES (ONLY transform, opacity, filter, clip-path)
+   -------------------------------------------------------------------------- */
+@keyframes ez-nav-sweep {
+  0%, 62% { transform: translate3d(-115%, 0, 0); }
+  100%    { transform: translate3d(120%, 0, 0); }
+}
+
+@keyframes ez-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+
+@keyframes ez-nav-impact-kf {
+  0%   { transform: scale(1); filter: brightness(1); }
+  38%  { transform: scale(1.16); filter: brightness(1.45) drop-shadow(0 0 14px rgba(56, 189, 248, 0.9)); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes ez-holo-pulse {
+  0%, 100% { opacity: 0.5; filter: hue-rotate(0deg); }
+  50%      { opacity: 0.88; filter: hue-rotate(48deg); }
+}
+
+@keyframes ez-spin-slow {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes ez-sheen-glint {
+  0%, 72%, 100% { opacity: 0.35; transform: scale(0.95); }
+  86%           { opacity: 1; transform: scale(1.14); }
+}
+
+@keyframes ez-plasma-stream {
+  0%   { transform: translate3d(-55%, 0, 0); }
+  100% { transform: translate3d(55%, 0, 0); }
+}
+
+@keyframes ez-bubble-rise {
+  0%   { transform: translate3d(0, 4px, 0) scale(0.5); opacity: 0; }
+  30%  { opacity: 0.9; }
+  100% { transform: translate3d(6px, -22px, 0) scale(1.15); opacity: 0; }
+}
+
+@keyframes ez-crack-spark {
+  0%   { opacity: 0.15; transform: scale(0.85) rotate(-8deg); }
+  50%  { opacity: 1; transform: scale(1.2) rotate(10deg); }
+  100% { opacity: 0.25; transform: scale(0.9) rotate(-4deg); }
+}
+
+@keyframes ez-danger-pulse {
+  0%, 100% { opacity: 0.78; filter: brightness(1); }
+  50%      { opacity: 1; filter: brightness(1.38); }
+}
+
+@keyframes ez-gap-pulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+@keyframes ez-fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes ez-crest-shatter {
+  0%   { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+  45%  { transform: scale(1.15) rotate(-8deg); opacity: 1; filter: brightness(2.1); }
+  100% { transform: scale(1.85) rotate(18deg); opacity: 0; filter: brightness(3) blur(6px); }
+}
+
+@keyframes ez-crest-forge {
+  0%   { transform: scale(0.42) rotate(-14deg); opacity: 0; filter: brightness(2.6); }
+  65%  { transform: scale(1.12) rotate(3deg); opacity: 1; filter: brightness(1.22); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+}
+
+@keyframes ez-bloom-flash {
+  0%   { transform: scale(0.1); opacity: 0; }
+  35%  { transform: scale(2.8); opacity: 0.98; }
+  100% { transform: scale(3.4); opacity: 0; }
+}
+
+@keyframes ez-crit-explode {
+  0%   { transform: translate3d(-50%, 24px, 0) scale(0.4) rotate(-6deg); opacity: 0; }
+  18%  { transform: translate3d(-50%, -8px, 0) scale(1.16) rotate(2deg); opacity: 1; }
+  72%  { transform: translate3d(-50%, -26px, 0) scale(1.02) rotate(-1deg); opacity: 1; }
+  100% { transform: translate3d(-50%, -62px, 0) scale(0.92) rotate(0deg); opacity: 0; }
+}
+
+@keyframes ez-tension-shake {
+  0%   { transform: translate3d(-2px, 1px, 0); }
+  50%  { transform: translate3d(2px, -1px, 0); }
+  100% { transform: translate3d(-2px, 0, 0); }
+}
+
+@keyframes ez-toast-in {
+  0%   { transform: translate3d(0, 18px, 0) scale(0.95); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   11. PAUSE, REDUCED-MOTION & RESPONSIVE ERGONOMICS
+   -------------------------------------------------------------------------- */
+body.ez-paused .ez-nav-shimmer-clip::after,
+body.ez-paused .ez-nav-badge,
+body.ez-paused .ez-holo-foil::after,
+body.ez-paused .ez-rune-ring,
+body.ez-paused .ez-plasma-flow,
+body.ez-paused .ez-bubble,
+body.ez-paused .ez-spark-bolt,
+body.ez-paused .ez-cine-rays {
+  animation-play-state: paused !important;
+}
+
+body.is-calm-mode .ez-nav-shimmer-clip::after,
+body.is-calm-mode .ez-nav-badge,
+body.is-calm-mode .ez-holo-foil::after,
+body.is-calm-mode .ez-rune-ring,
+body.is-calm-mode .ez-crest-sheen,
+body.is-calm-mode .ez-plasma-flow,
+body.is-calm-mode .ez-bubble,
+body.is-calm-mode .ez-spark-bolt,
+body.is-calm-mode .ez-pass-beacon,
+body.is-calm-mode .ez-padlock-shimmer,
+body.is-calm-mode .ez-zeig-gap,
+body.is-calm-mode .ez-cine-rays {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-nav-shimmer-clip::after,
+  .ez-nav-badge,
+  .ez-holo-foil::after,
+  .ez-rune-ring,
+  .ez-crest-sheen,
+  .ez-plasma-flow,
+  .ez-bubble,
+  .ez-spark-bolt,
+  .ez-pass-beacon,
+  .ez-padlock-shimmer,
+  .ez-zeig-gap,
+  .ez-cine-rays,
+  .ez-cine-crest,
+  .ez-cine-flash,
+  .ez-crit-pop {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 980px) {
+  .ez-hero-grid,
+  .ez-lower-grid {
+    grid-template-columns: 1fr;
+  }
+  .ez-bounty-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ez-chamber {
+    padding: 0.95rem 0.85rem 1.05rem;
+    border-radius: 18px;
+  }
+  .ez-xp-metrics-row {
+    grid-template-columns: 1fr;
+  }
+  .ez-modal,
+  .ez-cine-card {
+    padding: 1.1rem 0.95rem 1rem;
+  }
+  .ez-pass-node {
+    flex: 0 0 132px;
+  }
+}
