@@ -5,132 +5,145 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>VCS Skills Help — Grades 6, 8, 9 &amp; 11/12 Reading, Writing &amp; Thinking</title>
-  <meta name="description" content="Simple, clear Social Studies & ELA skill help for Vermont Commons School Grades 6, 8, 9, and 11/12 Elective: Main Idea, Thesis, Critical Lenses, RACE, CER, Comparative Writing, Chicago Style, 5-Paragraph Essays, Fallacies, Debate Questions, Executive Functioning & Thinking Routines.">
+  <meta name="description" content="72 Vermont Commons School Social Studies & ELA skill guides across Grades 6, 8, 9, and 11/12 with interactive Quick Checks, Constellations, Critical Thinking & Fallacy training, and Mastery Pass.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23185746'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fde047' font-family='Georgia,serif' font-size='13' font-weight='700'%3EVCS%3C/text%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="css/vcs-shared.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
-  <a class="skip-link" href="#grade-sections">Skip to skill help</a>
+  <a class="skip-link" href="#grade-sections">Skip to skill guides</a>
 
-  <!-- =======================================================================
-       CLEAN TOP BAR + STICKY GROWING VISITOR LEVEL BAR
-       ======================================================================= -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" id="brand-link">VCS Skills Help</a>
-      <nav class="header-nav" aria-label="Main navigation">
-        <button type="button" class="header-sound-btn" id="sound-toggle" aria-pressed="true" title="Toggle tactile UI sounds">🔊 Sound: On</button>
-        <a href="pets.html?tab=exp" class="nav-exp-pill" id="header-exp-link" title="Answer fast in the EXP Zone to grow your pet's XP!">🔮 EXP Zone</a>
-        <a href="pets.html" class="nav-pet-pill" id="header-pet-link">
-          <span>✦ Pet Arena</span>
-          <span class="nav-coin-badge" id="hub-coin-badge" hidden>+0 Coins</span>
-        </a>
-      </nav>
-    </div>
+  <!-- IDENTICAL STICKY TOP BAR (mounted by js/vcs-shell.js) -->
+  <header id="vcs-unified-header"></header>
 
-    <!-- Per-Visitor Growing Explorer Level Bar -->
-    <div class="visitor-bar" id="visitor-bar" aria-label="Your Explorer Level progress">
-      <div class="container visitor-bar-inner">
-        <div class="visitor-level-badge" id="visitor-level-badge">
-          <span id="visitor-icon">✨</span>
-          <strong id="visitor-level-text">Lv. 1 · Curious Spark</strong>
-        </div>
-
-        <div class="visitor-meter-wrap">
-          <div class="visitor-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="visitor-progressbar">
-            <div class="visitor-meter-fill" id="visitor-meter-fill" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <div class="visitor-bar-meta">
-          <span id="visitor-xp-next">25 XP to Lv. 2</span>
-          <span class="visitor-checked-chip" id="visitor-checked-chip">✓ 0/48</span>
-          <span class="visitor-coins-chip" id="visitor-coins-chip">★ 0 Coins</span>
+  <!-- STICKY EXPLORER XP BAR, LIVE COMBO, STREAK, GOAL-GRADIENT & MASTERY PASS -->
+  <div class="visitor-bar" id="visitor-bar" aria-label="Your Explorer Level and progress">
+    <div class="container visitor-bar-inner">
+      <div class="visitor-identity">
+        <span id="visitor-crest" class="visitor-crest"></span>
+        <div class="visitor-level-stack">
+          <strong id="visitor-level-text">Lv. 1 · Trail Scout</strong>
+          <span id="visitor-title-tag" class="visitor-title-tag">Commons Learner</span>
         </div>
       </div>
+
+      <div class="visitor-meter-wrap">
+        <div class="visitor-meter-head">
+          <span id="visitor-goal-prompt" class="visitor-goal-prompt">Pass 1 Quick Check to reach Lv. 2!</span>
+          <span id="visitor-combo-pill" class="visitor-combo-pill" title="Session Combo grows with consecutive accurate checks (1.0x to 3.0x)">Combo 1.0x</span>
+        </div>
+        <div class="visitor-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="visitor-progressbar">
+          <div class="visitor-meter-fill" id="visitor-meter-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="visitor-bar-meta">
+        <span class="visitor-streak-chip" id="visitor-streak-chip" title="Daily Streak Coin Multiplier">0d · 1.0x</span>
+        <span class="visitor-drops-chip" id="visitor-drops-chip" title="Sun & Water Drops for My Farm">0 Drops</span>
+        <span class="visitor-checked-chip" id="visitor-checked-chip">0/72</span>
+        <button type="button" class="visitor-pass-btn" id="open-mastery-pass-btn" title="Show teacher your verified progress today">
+          Mastery Pass
+        </button>
+      </div>
     </div>
-  </header>
+  </div>
 
   <main id="top">
-    <!-- =====================================================================
-         SIMPLE, FOCUSED SKILL FINDER (GRADES 6, 8, 9 & 11/12 ELECTIVE)
-         ===================================================================== -->
+    <!-- COLLAPSIBLE "PICK YOUR NEXT MISSION" 3-CARD LAUNCHER -->
+    <section class="mission-section" id="mission-section">
+      <div class="container">
+        <div class="mission-bar-head">
+          <span class="mission-kicker">Pick Your Next Mission</span>
+          <div class="mission-head-actions">
+            <button type="button" class="mission-action-btn" id="open-gauntlet-builder-btn">Challenge a Friend</button>
+            <button type="button" class="mission-toggle-btn" id="toggle-missions-btn" aria-expanded="true">Hide</button>
+          </div>
+        </div>
+        <div class="mission-grid" id="mission-grid"></div>
+      </div>
+    </section>
+
+    <!-- SKILL FINDER (REMEMBERED GRADE TABS + DOMAIN + SEARCH) -->
     <section class="finder-section" id="finder">
       <div class="container">
-        <span class="intro-label">Vermont Commons School &middot; Reading, Writing &amp; Thinking</span>
+        <span class="intro-label">Vermont Commons School &middot; Civics, Economics, Geography &amp; History</span>
         <h1>Find the Skill Help You Need</h1>
         <p class="intro-subtitle">
-          Pick your grade or search below. Read any guide and pass its <strong>Quick Check</strong> to level up and earn <strong>Pet Arena Coins</strong>.
+          Read any guide and pass its interactive <strong>Quick Check</strong> to earn <strong>+35 XP, +40 Star Coins &amp; +2 Water Drops</strong>. Complete 3-skill <strong>Constellations</strong> for bonus rewards.
         </p>
 
-        <!-- Step 1: Pick Your Grade -->
         <div class="grade-picker" role="group" aria-label="Choose your grade">
-          <button type="button" class="grade-card is-active" data-grade-filter="all" id="grade-btn-all">
-            <span class="grade-card-top">
-              <span class="grade-card-kicker">All Classes</span>
-              <span class="grade-card-count" data-grade-progress="all">0/48</span>
-            </span>
-            <strong>All 4 Grades</strong>
-            <span class="grade-card-sub">6, 8, 9 &amp; 11/12</span>
-          </button>
           <button type="button" class="grade-card" data-grade-filter="6" id="grade-btn-6">
             <span class="grade-card-top">
               <span class="grade-card-kicker">Foundations</span>
-              <span class="grade-card-count" data-grade-progress="6">0/12</span>
+              <span class="grade-card-count" data-grade-progress="6">0/18</span>
             </span>
             <strong>Grade 6</strong>
-            <span class="grade-card-sub">Main Idea, RACE, CER</span>
+            <span class="grade-card-sub">Maps, RACE, CER &amp; Civics</span>
+            <span class="grade-card-nudge" data-grade-nudge="6"></span>
           </button>
           <button type="button" class="grade-card" data-grade-filter="8" id="grade-btn-8">
             <span class="grade-card-top">
               <span class="grade-card-kicker">Middle School</span>
-              <span class="grade-card-count" data-grade-progress="8">0/12</span>
+              <span class="grade-card-count" data-grade-progress="8">0/18</span>
             </span>
             <strong>Grade 8</strong>
-            <span class="grade-card-sub">Thesis, Essays, Fallacies</span>
+            <span class="grade-card-sub">EMPIRES, Sources &amp; Fallacies</span>
+            <span class="grade-card-nudge" data-grade-nudge="8"></span>
           </button>
           <button type="button" class="grade-card" data-grade-filter="9" id="grade-btn-9">
             <span class="grade-card-top">
               <span class="grade-card-kicker">High School</span>
-              <span class="grade-card-count" data-grade-progress="9">0/12</span>
+              <span class="grade-card-count" data-grade-progress="9">0/18</span>
             </span>
             <strong>Grade 9</strong>
-            <span class="grade-card-sub">Critical Lenses &amp; Debate</span>
+            <span class="grade-card-sub">Lenses, SIFT, CCOT &amp; Debate</span>
+            <span class="grade-card-nudge" data-grade-nudge="9"></span>
           </button>
           <button type="button" class="grade-card" data-grade-filter="11-12" id="grade-btn-11-12">
             <span class="grade-card-top">
               <span class="grade-card-kicker">Elective</span>
-              <span class="grade-card-count" data-grade-progress="11-12">0/12</span>
+              <span class="grade-card-count" data-grade-progress="11-12">0/18</span>
             </span>
             <strong>Grades 11/12</strong>
-            <span class="grade-card-sub">Synthesis &amp; Chicago III</span>
+            <span class="grade-card-sub">Historiography, Media &amp; Systems</span>
+            <span class="grade-card-nudge" data-grade-nudge="11-12"></span>
+          </button>
+          <button type="button" class="grade-card" data-grade-filter="all" id="grade-btn-all">
+            <span class="grade-card-top">
+              <span class="grade-card-kicker">All Classes</span>
+              <span class="grade-card-count" data-grade-progress="all">0/72</span>
+            </span>
+            <strong>All 4 Grades</strong>
+            <span class="grade-card-sub">View all 72 skills</span>
+            <span class="grade-card-nudge" data-grade-nudge="all"></span>
           </button>
         </div>
 
-        <!-- Step 2: Domain + Instant Search -->
         <div class="finder-toolbar">
-          <div class="domain-group" role="group" aria-label="Choose skill domain">
+          <div class="domain-group" role="group" aria-label="Choose skill column">
             <button type="button" class="domain-btn is-active" data-skill-filter="all" id="domain-btn-all">All Skills</button>
-            <button type="button" class="domain-btn domain-btn--reading" data-skill-filter="reading" id="domain-btn-reading">📖 Reading</button>
-            <button type="button" class="domain-btn domain-btn--writing" data-skill-filter="writing" id="domain-btn-writing">✍️ Writing</button>
-            <button type="button" class="domain-btn domain-btn--thinking" data-skill-filter="thinking" id="domain-btn-thinking">🧠 Thinking</button>
+            <button type="button" class="domain-btn domain-btn--reading" data-skill-filter="reading" id="domain-btn-reading">Reading</button>
+            <button type="button" class="domain-btn domain-btn--writing" data-skill-filter="writing" id="domain-btn-writing">Writing</button>
+            <button type="button" class="domain-btn domain-btn--thinking" data-skill-filter="thinking" id="domain-btn-thinking">Thinking</button>
           </div>
 
           <div class="search-wrap">
             <label class="sr-only" for="skill-search">Search for any skill</label>
-            <input type="search" id="skill-search" class="skill-search-input" placeholder="Search Chicago, RACE, thesis, lenses, fallacies...">
+            <input type="search" id="skill-search" class="skill-search-input" placeholder="Search Chicago, RACE, maps, SIFT, fallacies, systems...">
           </div>
         </div>
 
         <div class="results-bar">
-          <span id="filter-status" aria-live="polite">Showing 48 skills across Grades 6, 8, 9 &amp; 11/12</span>
+          <span id="filter-status" aria-live="polite">Showing 18 skills · Grade 6</span>
           <div class="results-actions">
+            <button type="button" class="text-action" id="clear-constellation-btn" hidden>Clear Constellation filter</button>
             <button type="button" class="text-action" id="toggle-all-skills">Expand all</button>
             <button type="button" class="text-action" id="reset-filters" hidden>Show all</button>
           </div>
@@ -138,36 +151,49 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         GRADE-BY-GRADE SKILL SECTIONS (RENDERED FROM skills-data.js)
-         ===================================================================== -->
+    <!-- GRADE SECTIONS & CONSTELLATION STRIPS -->
     <div class="container grade-sections" id="grade-sections">
       <p class="empty-state" id="empty-state" hidden>
-        No skills matched that search. Click <strong>Show all</strong> to see every skill.
+        No skills matched that filter. Click <strong>Show all</strong> to see every skill.
       </p>
       <div id="grade-sections-host"></div>
     </div>
   </main>
 
-  <!-- =======================================================================
-       MINIMAL FOOTER
-       ======================================================================= -->
+  <!-- PEER GAUNTLET BUILDER & CHALLENGE MODAL -->
+  <dialog class="vcs-modal vcs-modal--wide" id="gauntlet-dialog" aria-labelledby="gauntlet-dialog-title">
+    <div class="vcs-modal-inner">
+      <div class="vcs-modal-head">
+        <h2 id="gauntlet-dialog-title">Skill Gauntlet Challenge</h2>
+        <button type="button" class="vcs-pop-close" id="close-gauntlet-dialog" aria-label="Close">&times;</button>
+      </div>
+      <div id="gauntlet-dialog-body"></div>
+    </div>
+  </dialog>
+
   <footer class="site-footer" id="contact">
     <div class="container footer-grid">
       <p class="footer-note">
-        <strong>Vermont Commons School</strong> &middot; Grades 6, 8, 9 &amp; 11/12 Social Studies &amp; ELA Skills Toolkit.
+        <strong>Vermont Commons School</strong> &middot; Grades 6, 8, 9 &amp; 11/12 Social Studies &amp; ELA Toolkit (72 Skills · 24 Constellations).
       </p>
       <div class="footer-actions">
-        <a class="btn-minimal btn-minimal--accent" href="pets.html" id="footer-pet-btn">Open Mythic Pet Arena &rarr;</a>
-        <button type="button" class="btn-minimal" id="calm-mode-btn" aria-pressed="false">Motion: Full</button>
+        <a class="btn-minimal btn-minimal--accent" href="pets.html" id="footer-pet-btn">Open Pet Arena &amp; Farm &rarr;</a>
         <button type="button" class="btn-minimal" id="copy-email-btn" data-email="wshield@vermontcommons.org">Copy Teacher Email</button>
         <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
       </div>
     </div>
   </footer>
 
-  <script src="feedback.js?v=9"></script>
-  <script src="skills-data.js?v=6"></script>
-  <script src="script.js?v=9"></script>
+  <!-- MODULAR CORE & DATA SCRIPTS -->
+  <script src="js/vcs-state.js?v=3"></script>
+  <script src="js/juice.js?v=3"></script>
+  <script src="js/vcs-shell.js?v=3"></script>
+  <script src="data/skills-g6.js?v=3"></script>
+  <script src="data/skills-g8.js?v=3"></script>
+  <script src="data/skills-g9.js?v=3"></script>
+  <script src="data/skills-g12.js?v=3"></script>
+  <script src="skills-data.js?v=10"></script>
+  <script src="data/farm-pets.js?v=3"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
