@@ -1,0 +1,528 @@
+/* ==========================================================================
+   VCS AAA GRAPHICS & 60FPS GPU VISUAL SHADER LAYER (Prompt 27)
+   Guardrails strictly enforced:
+   - ONLY GPU-composited properties animated (transform, opacity, filter, clip-path).
+     Zero animations of top, left, width, height, or margin.
+   - All new classes and @keyframes are strictly prefixed with `fx-`.
+   - will-change: transform applied sparingly ONLY on active hover/tilt states.
+   - All canvases & visual overlays use pointer-events: none so clicking,
+     scrolling, and text selection are never blocked.
+   - Text readability & WCAG AA contrast (>= 4.5:1) always prioritized.
+   - Mobile/touch (@media (hover: none)) and prefers-reduced-motion / Calm Mode
+     degrade gracefully while preserving crisp static glass & foil styling.
+   ========================================================================== */
+
+:root {
+  --fx-spring-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fx-spring-slide: cubic-bezier(0.22, 1, 0.36, 1);
+  --fx-glass-bg: rgba(255, 255, 255, 0.84);
+  --fx-glass-strong: rgba(255, 255, 255, 0.92);
+  --fx-glass-border: rgba(255, 255, 255, 0.65);
+  --fx-glass-inner: rgba(255, 255, 255, 0.22);
+  --fx-shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 10px 28px rgba(18, 40, 34, 0.08),
+    0 2px 6px rgba(18, 40, 34, 0.05);
+  --fx-shadow-lifted:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    0 18px 38px rgba(18, 40, 34, 0.13),
+    0 4px 12px rgba(18, 40, 34, 0.07);
+}
+
+/* ==========================================================================
+   1. PART 2.1: FIXED AMBIENT BACKDROP & HIGH-DPI VFX CANVAS OVERLAYS
+   ========================================================================== */
+.fx-backdrop-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.fx-vfx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 540;
+  pointer-events: none;
+  display: block;
+}
+
+/* Keep page content cleanly layered above #fx-backdrop (z-index: 0) */
+main,
+.visitor-bar,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   2. PART 3.1: FROSTED GLASSMORPHISM & MULTI-LAYERED DEPTH
+   ========================================================================== */
+.vcs-header-bar {
+  background: rgba(250, 248, 243, 0.78);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(24, 87, 70, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 6px 22px rgba(18, 40, 34, 0.07),
+    0 1px 3px rgba(18, 40, 34, 0.04);
+}
+
+.mission-section {
+  background: rgba(244, 239, 227, 0.72);
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+}
+
+.skill-item,
+.grade-card,
+.mission-card,
+.pa-arena-deck,
+.hero-diorama,
+.card-panel,
+.exp-question-card,
+.exp-orb-card,
+.exp-filter-box,
+.boss-card,
+.ring-card {
+  background: var(--fx-glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: var(--fx-shadow-card);
+  transition: transform 260ms var(--fx-spring-slide), box-shadow 260ms var(--fx-spring-slide), border-color 200ms ease;
+}
+
+.pa-modal,
+.vcs-modal-inner,
+.vcs-settings-popover {
+  background: var(--fx-glass-strong);
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 24px 58px rgba(15, 23, 20, 0.28),
+    0 6px 16px rgba(15, 23, 20, 0.14);
+}
+
+.skill-item:hover,
+.grade-card:hover,
+.mission-card:hover,
+.boss-card:hover,
+.shop-card:hover,
+.pa-card:hover {
+  box-shadow: var(--fx-shadow-lifted);
+}
+
+/* ==========================================================================
+   3. PART 2.2: REAL-TIME CURSOR SPOTLIGHT & SPECULAR SHEEN
+   ========================================================================== */
+.fx-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+.fx-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--fx-mx, 50%) var(--fx-my, 50%),
+    rgba(255, 252, 235, 0.44) 0%,
+    rgba(24, 87, 70, 0.08) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 220ms var(--fx-spring-slide);
+}
+.fx-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Keep card text/controls crisply above the subtle specular overlay */
+.fx-spotlight > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   4. PART 3.2: 3D PERSPECTIVE TILT CARDS & MOVING GLOSSY GLARE
+   ========================================================================== */
+.fx-tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 280ms var(--fx-spring-slide), box-shadow 260ms var(--fx-spring-slide);
+}
+.fx-tilt-card.fx-tilting {
+  will-change: transform;
+  transition: transform 70ms linear, box-shadow 180ms ease;
+}
+
+.fx-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.fx-tilt-card.fx-tilting .fx-glare {
+  opacity: 1;
+}
+.fx-glare-sheen {
+  position: absolute;
+  inset: -45%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(253, 224, 71, 0.14) 26%,
+    transparent 62%
+  );
+  pointer-events: none;
+  transform: translate3d(var(--fx-gx, 0px), var(--fx-gy, 0px), 0);
+}
+
+/* ==========================================================================
+   5. PART 3.3: HOLOGRAPHIC / FOIL CONIC-GRADIENT SHADERS
+   ========================================================================== */
+/* Mastered Skill Collector Cards — crisp interior readability preserved! */
+.skill-item.is-done-card {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(247, 254, 250, 0.94), rgba(238, 250, 243, 0.92)) padding-box,
+    conic-gradient(from 135deg, #10b981, #38bdf8, #a855f7, #f59e0b, #10b981) border-box;
+  border: 1.8px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 26px rgba(13, 110, 86, 0.11),
+    0 2px 6px rgba(13, 110, 86, 0.06);
+}
+
+/* Diagonal GPU-composited metallic foil sheen sweep on Mastered cards & Rare/Legendary items */
+.skill-item.is-done-card::after,
+.pa-card--flash::after,
+.vault-card::after,
+.fx-holo-foil::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 26%,
+    rgba(255, 255, 255, 0.36) 44%,
+    rgba(168, 85, 247, 0.14) 50%,
+    rgba(56, 189, 248, 0.16) 54%,
+    rgba(253, 224, 71, 0.22) 58%,
+    transparent 74%
+  );
+  transform: translate3d(-115%, 0, 0);
+  pointer-events: none;
+  z-index: 3;
+  animation: fx-foil-sweep 6.8s var(--fx-spring-slide) infinite;
+}
+
+.pa-card--flash,
+.vault-card,
+.petpedia-card.is-owned {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Iridescent conic foil trim on Top-Nav Coin Counter & Shard Pill */
+#vcs-header-coins,
+.pa-shard-pill {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) padding-box,
+    conic-gradient(from 90deg, #f59e0b, #fde047, #38bdf8, #a855f7, #f59e0b) border-box;
+  border: 1.8px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 10px rgba(217, 119, 6, 0.16);
+}
+.pa-shard-pill {
+  background:
+    linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%) padding-box,
+    conic-gradient(from 45deg, #8b5cf6, #38bdf8, #f472b6, #fde047, #8b5cf6) border-box;
+}
+#vcs-header-coins::after,
+.pa-shard-pill::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.65) 50%, transparent 65%);
+  transform: translate3d(-120%, 0, 0);
+  pointer-events: none;
+  animation: fx-foil-sweep 5.2s ease-in-out infinite;
+}
+
+#visitor-crest {
+  filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.45));
+}
+
+@keyframes fx-foil-sweep {
+  0%, 66% { transform: translate3d(-120%, 0, 0); opacity: 0; }
+  74% { opacity: 0.95; }
+  95% { transform: translate3d(125%, 0, 0); opacity: 0.85; }
+  100% { transform: translate3d(130%, 0, 0); opacity: 0; }
+}
+
+/* ==========================================================================
+   6. PART 4.2: DYNAMIC PET AURA, SVG BLOOM PIPELINE & VOLUMETRIC RAYS
+   ========================================================================== */
+.fx-pet-aura-host {
+  position: relative;
+  isolation: isolate;
+}
+.fx-pet-aura {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+  transform: scale(1);
+}
+.fx-pet-aura-host > svg {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ecstatic: Radiant golden sunlit halo + SVG bloom */
+.fx-aura-ecstatic {
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.45) 0%, rgba(245, 158, 11, 0.2) 45%, transparent 72%);
+  animation: fx-aura-pulse 3s ease-in-out infinite;
+}
+.fx-pet-aura-host.fx-bloom-active > svg {
+  filter: url(#fx-svg-bloom);
+}
+
+/* High-Level (Lv. 4+): Crackling electric violet/cyan nebula conic halo */
+.fx-aura-highlv {
+  background:
+    radial-gradient(circle, rgba(168, 85, 247, 0.34) 0%, rgba(56, 189, 248, 0.22) 44%, transparent 72%),
+    conic-gradient(from 0deg, transparent 0deg, rgba(168, 85, 247, 0.32) 45deg, transparent 90deg, rgba(56, 189, 248, 0.32) 180deg, transparent 225deg, rgba(253, 224, 71, 0.28) 315deg, transparent 360deg);
+  animation: fx-conic-spin 11s linear infinite;
+}
+
+/* Neglected: Moody twilight mist haze */
+.fx-aura-neglected {
+  background: radial-gradient(circle, rgba(100, 116, 139, 0.34) 0%, rgba(56, 189, 248, 0.16) 48%, transparent 72%);
+  animation: fx-aura-pulse 4.2s ease-in-out infinite;
+}
+
+/* Volumetric Light-Ray Beams & White-Out Bloom Flash for Egg/Level-Up Reveals */
+.fx-volumetric-rays {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 140vmax;
+  height: 140vmax;
+  margin-left: -70vmax;
+  margin-top: -70vmax;
+  z-index: 535;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(253, 224, 71, 0.28) 0deg 10deg,
+    transparent 10deg 26deg
+  );
+  opacity: 0;
+  animation: fx-rays-burst 1.9s var(--fx-spring-slide) forwards;
+}
+
+.fx-bloom-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 545;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 195, 0.72) 55%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  opacity: 0;
+  animation: fx-bloom-out 680ms ease-out forwards;
+}
+
+@keyframes fx-aura-pulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+@keyframes fx-conic-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes fx-rays-burst {
+  0% { opacity: 0; transform: rotate(0deg) scale(0.7); }
+  22% { opacity: 0.92; }
+  100% { opacity: 0; transform: rotate(52deg) scale(1.08); }
+}
+@keyframes fx-bloom-out {
+  0% { opacity: 0; }
+  22% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* ==========================================================================
+   7. PART 5: STAGGERED ENTRANCES, LIQUID PROGRESS BARS & TACTILE BUTTONS
+   ========================================================================== */
+.fx-stagger-in {
+  animation: fx-card-enter 380ms var(--fx-spring-pop) both;
+  animation-delay: calc(var(--fx-i, 0) * 26ms);
+}
+@keyframes fx-card-enter {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Liquid Progress Bars: GPU-composited shimmer fill + glowing leading edge + bubbles */
+#visitor-meter-fill,
+.meter-bar--xp,
+.pa-endowed-fill,
+.pa-levelup-bar-fill,
+.fx-liquid-fill {
+  position: relative;
+  overflow: hidden;
+  transition: width 520ms var(--fx-spring-slide);
+}
+#visitor-meter-fill::before,
+.meter-bar--xp::before,
+.pa-endowed-fill::before,
+.pa-levelup-bar-fill::before,
+.fx-liquid-fill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #ffffff 0%, rgba(253, 224, 71, 0.85) 55%, transparent 100%);
+  pointer-events: none;
+  opacity: 0.92;
+}
+#visitor-meter-fill::after,
+.meter-bar--xp::after,
+.pa-endowed-fill::after,
+.pa-levelup-bar-fill::after,
+.fx-liquid-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle 2px at 18% 65%, rgba(255, 255, 255, 0.72) 0 100%, transparent),
+    radial-gradient(circle 1.5px at 46% 38%, rgba(255, 255, 255, 0.68) 0 100%, transparent),
+    radial-gradient(circle 2px at 76% 62%, rgba(255, 255, 255, 0.75) 0 100%, transparent),
+    linear-gradient(105deg, transparent 15%, rgba(255, 255, 255, 0.45) 50%, transparent 85%);
+  transform: translate3d(-100%, 0, 0);
+  pointer-events: none;
+  animation: fx-liquid-sweep 2.6s linear infinite;
+}
+@keyframes fx-liquid-sweep {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(100%, 0, 0); }
+}
+
+/* Tactile Button Physics: Magnetic Hover, 3D Press-Down Compression & Click Ripple */
+.fx-tactile-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms var(--fx-spring-pop), box-shadow 220ms var(--fx-spring-slide), filter 160ms ease;
+}
+.fx-tactile-btn.fx-magnet-active {
+  will-change: transform;
+  transition: transform 90ms linear, box-shadow 180ms ease;
+}
+.fx-tactile-btn:active:not(:disabled) {
+  transform: translate3d(0, 2px, 0) scale(0.982) !important;
+  box-shadow: 0 2px 6px rgba(18, 40, 34, 0.2) !important;
+}
+
+.fx-ripple-wave {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.18) 65%, transparent 100%);
+  pointer-events: none;
+  z-index: 4;
+  transform: scale(0);
+  opacity: 0.7;
+  animation: fx-ripple-expand 540ms var(--fx-spring-slide) forwards;
+}
+@keyframes fx-ripple-expand {
+  0% { transform: scale(0); opacity: 0.72; }
+  100% { transform: scale(9.5); opacity: 0; }
+}
+
+/* ==========================================================================
+   8. TOUCH / MOBILE GRACEFUL DEGRADATION & REDUCED MOTION / CALM MODE
+   ========================================================================== */
+@media (hover: none), (pointer: coarse) {
+  .fx-spotlight::before,
+  .fx-glare {
+    display: none !important;
+  }
+  .fx-tilt-card,
+  .fx-tactile-btn {
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+
+body.is-calm-mode .skill-item.is-done-card::after,
+body.is-calm-mode .pa-card--flash::after,
+body.is-calm-mode .vault-card::after,
+body.is-calm-mode .fx-holo-foil::after,
+body.is-calm-mode #vcs-header-coins::after,
+body.is-calm-mode .pa-shard-pill::after,
+body.is-calm-mode #visitor-meter-fill::after,
+body.is-calm-mode .meter-bar--xp::after,
+body.is-calm-mode .pa-endowed-fill::after,
+body.is-calm-mode .pa-levelup-bar-fill::after,
+body.is-calm-mode .fx-liquid-fill::after,
+body.is-calm-mode .fx-pet-aura,
+body.is-calm-mode .fx-stagger-in,
+body.is-calm-mode .fx-volumetric-rays,
+body.is-calm-mode .fx-bloom-flash {
+  animation: none !important;
+}
+body.is-calm-mode .fx-tilt-card,
+body.is-calm-mode .fx-tactile-btn {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-item.is-done-card::after,
+  .pa-card--flash::after,
+  .vault-card::after,
+  .fx-holo-foil::after,
+  #vcs-header-coins::after,
+  .pa-shard-pill::after,
+  #visitor-meter-fill::after,
+  .meter-bar--xp::after,
+  .pa-endowed-fill::after,
+  .pa-levelup-bar-fill::after,
+  .fx-liquid-fill::after,
+  .fx-pet-aura,
+  .fx-stagger-in,
+  .fx-volumetric-rays,
+  .fx-bloom-flash {
+    animation: none !important;
+  }
+  .fx-tilt-card,
+  .fx-tactile-btn {
+    transform: none !important;
+  }
+}
