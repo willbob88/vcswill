@@ -1122,6 +1122,19 @@ window.VCS_GEO_ZONE = (function () {
     state.totalAnswered += 1;
     var fb = document.getElementById("gz-feedback-box");
 
+    try {
+      window.dispatchEvent(new CustomEvent("vcs:telemetry", {
+        detail: {
+          zone: "geo",
+          correct: isCorrect,
+          firstTry: true,
+          itemId: "geo-" + round.modeId,
+          itemLabel: "GEO: " + round.modeId,
+          geoMode: round.modeId
+        }
+      }));
+    } catch (e) { /* ignore */ }
+
     if (isCorrect) {
       round.correct += 1;
       round.streak += 1;
@@ -1296,6 +1309,18 @@ window.VCS_GEO_ZONE = (function () {
     var newStamps = evaluatePassportStamps();
     saveGeoState();
     refreshTopConquestAndContinents();
+
+    try {
+      window.dispatchEvent(new CustomEvent("vcs:telemetry", {
+        detail: {
+          zone: "geo",
+          expeditionDone: true,
+          geoMode: round.modeId,
+          accuracyPct: acc,
+          perfectExpedition: acc === 100 && round.questions.length >= 10
+        }
+      }));
+    } catch (e) { /* ignore */ }
 
     /* Hook into Pet Arena / EXP Zone / Auth Sync cleanly once per completed expedition */
     awardGlobalRewards(dailyBonus ? 20 : 0, dailyBonus, {

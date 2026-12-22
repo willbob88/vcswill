@@ -349,6 +349,7 @@ function buildProgressPayload() {
     ? window.VCS_STATE.getExplorerProgress(core)
     : { level: 1 };
 
+  const saStore = readJson("vcs_stats_awards_v1", {});
   return {
     xp: Number(core.xp) || 0,
     level: Number(prog.level) || 1,
@@ -359,7 +360,9 @@ function buildProgressPayload() {
     petBeasts: readJson("vcs_pet_beasts_v1", {}),
     expZone: readJson("vcs_exp_zone_v2", {}),
     skillsHubV2: readJson("vcs_skills_hub_v2", {}),
-    geoZone: readJson("vcs_geo_zone_v1", {})
+    geoZone: readJson("vcs_geo_zone_v1", {}),
+    stats: saStore.stats || {},
+    awards: saStore.awards || {}
   };
 }
 
@@ -369,7 +372,8 @@ function hasGuestProgress(payload) {
     (payload.completedSkills && payload.completedSkills.length > 0) ||
     (payload.coins || 0) > 40 ||
     Boolean(payload.skillsHubV2 && payload.skillsHubV2.customDecks && payload.skillsHubV2.customDecks.length > 0) ||
-    Boolean(payload.geoZone && payload.geoZone.conquered && Object.keys(payload.geoZone.conquered).length > 0);
+    Boolean(payload.geoZone && payload.geoZone.conquered && Object.keys(payload.geoZone.conquered).length > 0) ||
+    Boolean(payload.stats && (payload.stats.totalCorrect > 0 || payload.stats.activeSeconds >= 60));
 }
 
 function smartMergeProgress(guestP, cloudP) {
@@ -465,6 +469,55 @@ function smartMergeProgress(guestP, cloudP) {
     stamps: { ...(cGz.stamps || {}), ...(gGz.stamps || {}) }
   };
 
+  /* Merge Stats & Trophy Room Awards (Prompt 33) */
+  const cSt = (cloudP && cloudP.stats) || {};
+  const gSt = (guestP && guestP.stats) || {};
+  const zones = ["reading", "writing", "thinking", "geo", "decks"];
+  const mergedByZone = {};
+  zones.forEach((z) => {
+    const cz = (cSt.byZone && cSt.byZone[z]) || {};
+    const gz = (gSt.byZone && gSt.byZone[z]) || {};
+    mergedByZone[z] = {
+      correct: Math.max(Number(cz.correct) || 0, Number(gz.correct) || 0),
+      wrong: Math.max(Number(cz.wrong) || 0, Number(gz.wrong) || 0)
+    };
+  });
+  const mCorrect = Math.max(Number(cSt.totalCorrect) || 0, Number(gSt.totalCorrect) || 0);
+  const mWrong = Math.max(Number(cSt.totalWrong) || 0, Number(gSt.totalWrong) || 0);
+  const mFast = (cSt.fastestMatchSec && gSt.fastestMatchSec)
+    ? Math.min(Number(cSt.fastestMatchSec), Number(gSt.fastestMatchSec))
+    : (cSt.fastestMatchSec || gSt.fastestMatchSec || null);
+  const mergedStats = {
+    activeSeconds: Math.max(Number(cSt.activeSeconds) || 0, Number(gSt.activeSeconds) || 0),
+    totalCorrect: mCorrect,
+    totalWrong: mWrong,
+    accuracyPct: (mCorrect + mWrong) > 0 ? Math.round((mCorrect / (mCorrect + mWrong)) * 1000) / 10 : 0,
+    firstTryPasses: Math.max(Number(cSt.firstTryPasses) || 0, Number(gSt.firstTryPasses) || 0),
+    multiTryPasses: Math.max(Number(cSt.multiTryPasses) || 0, Number(gSt.multiTryPasses) || 0),
+    bestStreak: Math.max(Number(cSt.bestStreak) || 0, Number(gSt.bestStreak) || 0),
+    currentStreak: Math.max(Number(cSt.currentStreak) || 0, Number(gSt.currentStreak) || 0),
+    sessionsCount: Math.max(Number(cSt.sessionsCount) || 1, Number(gSt.sessionsCount) || 1),
+    fastestMatchSec: mFast,
+    perfectGeoExpeditions: Math.max(Number(cSt.perfectGeoExpeditions) || 0, Number(gSt.perfectGeoExpeditions) || 0),
+    highWaterAccuracy: Math.max(Number(cSt.highWaterAccuracy) || 0, Number(gSt.highWaterAccuracy) || 0),
+    lastActive: Math.max(Number(cSt.lastActive) || 0, Number(gSt.lastActive) || 0, Date.now()),
+    byZone: mergedByZone,
+    itemAttempts: { ...(cSt.itemAttempts || {}), ...(gSt.itemAttempts || {}) }
+  };
+  const mergedAwards = { ...((cloudP && cloudP.awards) || {}) };
+  Object.entries((guestP && guestP.awards) || {}).forEach(([aid, gRec]) => {
+    const cRec = mergedAwards[aid];
+    if (!cRec) {
+      mergedAwards[aid] = gRec;
+    } else {
+      mergedAwards[aid] = {
+        unlockedAt: cRec.unlockedAt || gRec.unlockedAt,
+        claimed: Boolean(cRec.claimed || gRec.claimed),
+        tierLevel: Math.max(Number(cRec.tierLevel) || 1, Number(gRec.tierLevel) || 1)
+      };
+    }
+  });
+
   const prog = window.VCS_STATE && typeof window.VCS_STATE.getExplorerProgress === "function"
     ? window.VCS_STATE.getExplorerProgress(mergedCore)
     : { level: Math.max(Number(guestP.level) || 1, Number(cloudP.level) || 1) };
@@ -479,7 +532,9 @@ function smartMergeProgress(guestP, cloudP) {
     petBeasts: { ...((cloudP && cloudP.petBeasts) || {}), ...((guestP && guestP.petBeasts) || {}) },
     expZone: mergedEz,
     skillsHubV2: mergedSh,
-    geoZone: mergedGz
+    geoZone: mergedGz,
+    stats: mergedStats,
+    awards: mergedAwards
   };
 }
 
@@ -538,6 +593,11 @@ function hydrateLocalState(normId, displayName, progress) {
     } else {
       try { localStorage.removeItem("vcs_geo_zone_v1"); } catch (e) { /* ignore */ }
     }
+    if ((p.stats && Object.keys(p.stats).length) || (p.awards && Object.keys(p.awards).length)) {
+      writeJson("vcs_stats_awards_v1", { version: 1, stats: p.stats || {}, awards: p.awards || {} });
+    } else {
+      try { localStorage.removeItem("vcs_stats_awards_v1"); } catch (e) { /* ignore */ }
+    }
 
     broadcastHydration(migrated, "cloud");
   } finally {
@@ -563,7 +623,8 @@ function logOutToCleanGuest() {
       "vcs_pet_beasts_v1",
       "vcs_exp_zone_v2",
       "vcs_skills_hub_v2",
-      "vcs_geo_zone_v1"
+      "vcs_geo_zone_v1",
+      "vcs_stats_awards_v1"
     ];
     if (prev && prev.normId) {
       keysToClear.push("vcswill_profile_v3_" + prev.normId);
@@ -607,6 +668,9 @@ function broadcastHydration(stateObj, source) {
   }
   if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.refresh === "function") {
     window.VCS_GEO_ZONE.refresh();
+  }
+  if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.refresh === "function") {
+    window.VCS_STATS_AWARDS.refresh();
   }
 }
 
@@ -705,6 +769,10 @@ function openAccountPopover() {
     ? "Offline · Saved Locally"
     : "Saved Locally (Device Vault)";
 
+  const unclaimed = window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.getUnclaimedCount === "function"
+    ? window.VCS_STATS_AWARDS.getUnclaimedCount()
+    : 0;
+
   const pop = document.createElement("div");
   pop.className = "as-account-pop";
   pop.setAttribute("role", "dialog");
@@ -718,6 +786,10 @@ function openAccountPopover() {
       '</div>' +
     '</div>' +
     '<div class="as-account-btns">' +
+      '<button type="button" class="sa-trigger-btn sa-trigger-btn--menu" id="as-pop-stats-btn">' +
+        '<span>🏆 Stats &amp; Trophies</span>' +
+        (unclaimed > 0 ? '<span class="sa-red-dot sa-red-dot--inline">' + unclaimed + '</span>' : '<span style="font-size:0.74rem;opacity:0.85;">&rarr;</span>') +
+      '</button>' +
       '<button type="button" class="as-btn as-btn--secondary" id="as-pop-sync-now" style="width:100%;">Sync Progress Now</button>' +
       '<button type="button" class="as-btn as-btn--danger" id="as-pop-logout">Log Out / Switch User</button>' +
     '</div>';
@@ -725,6 +797,12 @@ function openAccountPopover() {
   wrap.appendChild(pop);
   accountPopEl = pop;
 
+  pop.querySelector("#as-pop-stats-btn")?.addEventListener("click", () => {
+    closeAccountPopover();
+    if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.open === "function") {
+      window.VCS_STATS_AWARDS.open("overview");
+    }
+  });
   pop.querySelector("#as-pop-sync-now")?.addEventListener("click", () => {
     closeAccountPopover();
     scheduleCloudSync(true);
@@ -1174,37 +1252,330 @@ function openConflictModal(ctx) {
 }
 
 /* --------------------------------------------------------------------------
-   8. HIDDEN TEACHER PIN-RESET PANEL (#teacher-admin or Ctrl+Shift+T, PART 4)
+   8. HIDDEN TEACHER ADMIN PANEL (#teacher-admin / Ctrl+Shift+T)
+      Tab 1: PIN Reset Utility  |  Tab 2: Class Analytics & CSV Export (Prompt 33)
    -------------------------------------------------------------------------- */
 function openTeacherResetModal() {
   const dlg = mountModal(
-    '<h2 class="as-modal-title" id="as-teacher-title">Teacher PIN-Reset Utility</h2>' +
-    '<p class="as-modal-sub">Reset a student\'s 3-Emoji PIN without touching any of their XP, Coins, Quick Checks, or Pets.</p>' +
+    '<h2 class="as-modal-title" id="as-teacher-title">Teacher Admin Console</h2>' +
+    '<p class="as-modal-sub">Reset student 3-Emoji PINs or inspect Class Analytics, Active Time, Guessing Alerts, and CSV reports.</p>' +
     '<div id="as-teacher-gate">' +
       '<label class="as-field-label" for="as-teacher-pass">Teacher Passcode</label>' +
       '<input type="password" class="as-input" id="as-teacher-pass" autocomplete="off" placeholder="Enter teacher passcode" style="width:100%;margin-bottom:0.65rem;">' +
       '<div id="as-teacher-gate-alert" hidden></div>' +
       '<button type="button" class="as-btn as-btn--primary" id="as-teacher-unlock-btn">Unlock Teacher Panel</button>' +
     '</div>' +
-    '<div id="as-teacher-form" hidden>' +
-      '<label class="as-field-label" for="as-teacher-student">Student Nickname</label>' +
-      '<input type="text" class="as-input" id="as-teacher-student" maxlength="16" autocomplete="off" placeholder="e.g. EmberFox" style="width:100%;margin-bottom:0.75rem;">' +
-      buildEmojiPinPadHtml("ast") +
-      '<div id="as-teacher-alert" hidden></div>' +
-      '<button type="button" class="as-btn as-btn--gold" id="as-teacher-reset-btn">Overwrite Student PIN (Keep Progress)</button>' +
+    '<div id="as-teacher-workspace" hidden>' +
+      '<div class="sa-ta-tabs" role="tablist">' +
+        '<button type="button" class="sa-ta-tab is-active" id="as-ta-tab-analytics" role="tab" aria-selected="true">📊 Class Analytics</button>' +
+        '<button type="button" class="sa-ta-tab" id="as-ta-tab-pin" role="tab" aria-selected="false">🔑 PIN Reset</button>' +
+      '</div>' +
+
+      /* TAB A: CLASS ANALYTICS & STUDENT DEEP-DIVE (PROMPT 33 PART 4) */
+      '<div id="as-ta-panel-analytics">' +
+        '<label class="as-field-label" for="as-ta-lookup-input">Individual Student Deep-Dive (Nickname or comma-separated class list)</label>' +
+        '<div class="sa-ta-lookup-row">' +
+          '<input type="text" class="as-input" id="as-ta-lookup-input" autocomplete="off" placeholder="e.g. EmberFox or EmberFox, SolarOwl" style="flex:1;min-width:190px;">' +
+          '<button type="button" class="as-btn as-btn--primary" id="as-ta-lookup-btn" style="width:auto;padding:0.55rem 1rem;">Inspect Student</button>' +
+          '<button type="button" class="as-btn as-btn--gold" id="as-ta-csv-btn" style="width:auto;padding:0.55rem 1rem;">📥 Export CSV</button>' +
+        '</div>' +
+        '<div id="as-ta-status" hidden></div>' +
+        '<div id="as-ta-dive-host"></div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.45rem;">' +
+          '<strong style="font-size:0.84rem;color:#e2e8f0;">Class Roster Summary (click any column header to sort)</strong>' +
+          '<button type="button" class="as-btn as-btn--secondary" id="as-ta-cloud-list-btn" style="width:auto;min-height:36px;padding:0.3rem 0.7rem;font-size:0.74rem;" title="Requires teacher-authenticated list rule (see FIREBASE_SETUP.md)">Sync Full Cloud Roster</button>' +
+        '</div>' +
+        '<div class="sa-roster-wrap" id="as-ta-roster-host"></div>' +
+      '</div>' +
+
+      /* TAB B: STUDENT PIN RESET UTILITY */
+      '<div id="as-ta-panel-pin" hidden>' +
+        '<label class="as-field-label" for="as-teacher-student">Student Nickname</label>' +
+        '<input type="text" class="as-input" id="as-teacher-student" maxlength="16" autocomplete="off" placeholder="e.g. EmberFox" style="width:100%;margin-bottom:0.75rem;">' +
+        buildEmojiPinPadHtml("ast") +
+        '<div id="as-teacher-alert" hidden></div>' +
+        '<button type="button" class="as-btn as-btn--gold" id="as-teacher-reset-btn">Overwrite Student PIN (Keep Progress)</button>' +
+      '</div>' +
     '</div>',
     "as-teacher-title"
   );
 
   const gateDiv = dlg.querySelector("#as-teacher-gate");
-  const formDiv = dlg.querySelector("#as-teacher-form");
+  const workspaceDiv = dlg.querySelector("#as-teacher-workspace");
   const passInput = dlg.querySelector("#as-teacher-pass");
   const gateAlert = dlg.querySelector("#as-teacher-gate-alert");
   const unlockBtn = dlg.querySelector("#as-teacher-unlock-btn");
 
+  const tabAnalytics = dlg.querySelector("#as-ta-tab-analytics");
+  const tabPin = dlg.querySelector("#as-ta-tab-pin");
+  const panelAnalytics = dlg.querySelector("#as-ta-panel-analytics");
+  const panelPin = dlg.querySelector("#as-ta-panel-pin");
+
+  const lookupInput = dlg.querySelector("#as-ta-lookup-input");
+  const lookupBtn = dlg.querySelector("#as-ta-lookup-btn");
+  const csvBtn = dlg.querySelector("#as-ta-csv-btn");
+  const cloudListBtn = dlg.querySelector("#as-ta-cloud-list-btn");
+  const statusAlert = dlg.querySelector("#as-ta-status");
+  const diveHost = dlg.querySelector("#as-ta-dive-host");
+  const rosterHost = dlg.querySelector("#as-ta-roster-host");
+
   const studentInput = dlg.querySelector("#as-teacher-student");
   const formAlert = dlg.querySelector("#as-teacher-alert");
   const resetBtn = dlg.querySelector("#as-teacher-reset-btn");
+
+  let rosterMap = new Map();
+  let sortCol = "accuracyPct";
+  let sortDir = -1;
+
+  function extractRow(normId, docData) {
+    if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.extractStudentRow === "function") {
+      return window.VCS_STATS_AWARDS.extractStudentRow(normId, docData);
+    }
+    const p = (docData && docData.progress) || {};
+    const st = p.stats || {};
+    const tc = Number(st.totalCorrect) || 0;
+    const tw = Number(st.totalWrong) || 0;
+    const acc = (tc + tw) > 0 ? Math.round((tc / (tc + tw)) * 1000) / 10 : 0;
+    return {
+      normId,
+      nickname: (docData && docData.displayName) || normId,
+      lastActiveMs: Number(st.lastActive) || Date.now(),
+      lastActiveStr: new Date(Number(st.lastActive) || Date.now()).toLocaleString(),
+      activeSeconds: Number(st.activeSeconds) || 0,
+      activeTimeStr: Math.floor((Number(st.activeSeconds) || 0) / 60) + "m",
+      accuracyPct: acc,
+      totalCorrect: tc,
+      totalWrong: tw,
+      ratioStr: tc + " / " + tw,
+      firstTryPasses: Number(st.firstTryPasses) || 0,
+      multiTryPasses: Number(st.multiTryPasses) || 0,
+      skillsDone: Array.isArray(p.completedSkills) ? p.completedSkills.length : 0,
+      geoPct: Math.round((Object.keys((p.geoZone && p.geoZone.conquered) || {}).length / 45) * 100),
+      trophiesCount: Object.keys(p.awards || {}).length,
+      guessingFlags: []
+    };
+  }
+
+  function seedLocalRoster() {
+    const vault = readJson(LOCAL_CLOUD_MIRROR_KEY, {});
+    Object.keys(vault).forEach((nid) => {
+      rosterMap.set(nid, extractRow(nid, vault[nid]));
+    });
+    /* Also include live current session / active browser student */
+    if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.flushActiveSeconds === "function") {
+      window.VCS_STATS_AWARDS.flushActiveSeconds(false);
+    }
+    const sess = getSession();
+    const curId = sess ? sess.normId : "local_guest";
+    const curName = sess ? sess.displayName : "Current Guest (This Device)";
+    rosterMap.set(curId, extractRow(curId, {
+      displayName: curName,
+      progress: buildProgressPayload(),
+      updatedAt: Date.now()
+    }));
+  }
+
+  function renderDeepDive(row) {
+    if (!diveHost || !row) return;
+    const hasFlags = row.guessingFlags && row.guessingFlags.length > 0;
+    diveHost.innerHTML =
+      '<div class="sa-ta-dive-card">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;">' +
+          '<div>' +
+            '<strong style="font-size:1.05rem;color:#ffffff;">' + esc(row.nickname) + '</strong>' +
+            '<span style="display:block;font-size:0.74rem;color:#94a3b8;">Last Active: ' + esc(row.lastActiveStr) + '</span>' +
+          '</div>' +
+          '<span class="sa-award-tier-pill" style="font-size:0.72rem;">' +
+            (hasFlags ? '⚠ ' + row.guessingFlags.length + ' Guessing Alert' + (row.guessingFlags.length === 1 ? '' : 's') : '✓ No Guessing Alerts') +
+          '</span>' +
+        '</div>' +
+        '<div class="sa-ta-dive-grid">' +
+          '<div class="sa-ta-metric"><span>Overall Accuracy</span><strong>' + row.accuracyPct + '%</strong></div>' +
+          '<div class="sa-ta-metric"><span>Right / Wrong</span><strong>' + row.totalCorrect + ' ✓ / ' + row.totalWrong + ' ✗</strong></div>' +
+          '<div class="sa-ta-metric"><span>Active Study Time</span><strong>' + esc(row.activeTimeStr) + '</strong></div>' +
+          '<div class="sa-ta-metric"><span>Skills Completed</span><strong>' + row.skillsDone + ' / 72</strong></div>' +
+          '<div class="sa-ta-metric"><span>GEO Conquest</span><strong>' + row.geoPct + '%</strong></div>' +
+          '<div class="sa-ta-metric"><span>Trophies Earned</span><strong>' + row.trophiesCount + '</strong></div>' +
+        '</div>' +
+        (hasFlags
+          ? '<div class="sa-flag-box">⚠ Guessing Alert Flag (3+ wrong attempts before passing): ' +
+              esc(row.guessingFlags.map((f) => `${f.label} [${f.zone}: ${f.wrongBeforePass} misses]`).join(" · ")) +
+            '</div>'
+          : '<div class="sa-flag-box sa-flag-box--ok">✓ Healthy pacing: First-Try Passes = ' + row.firstTryPasses + ', Multi-Try Passes = ' + row.multiTryPasses + ' (0 guessing flags).</div>') +
+      '</div>';
+  }
+
+  function renderRosterTable() {
+    if (!rosterHost) return;
+    const rows = Array.from(rosterMap.values());
+    rows.sort((a, b) => {
+      const av = a[sortCol];
+      const bv = b[sortCol];
+      if (typeof av === "string") return av.localeCompare(String(bv || "")) * sortDir;
+      return ((Number(av) || 0) - (Number(bv) || 0)) * sortDir;
+    });
+
+    const cols = [
+      { key: "nickname", label: "Nickname" },
+      { key: "lastActiveMs", label: "Last Active" },
+      { key: "activeSeconds", label: "Active Time" },
+      { key: "accuracyPct", label: "Accuracy %" },
+      { key: "totalCorrect", label: "Right / Wrong" },
+      { key: "skillsDone", label: "Skills Done" },
+      { key: "trophiesCount", label: "Trophies" }
+    ];
+
+    rosterHost.innerHTML =
+      '<table class="sa-roster-table">' +
+        '<thead><tr>' +
+          cols.map((c) => {
+            const arrow = sortCol === c.key ? (sortDir > 0 ? " ▲" : " ▼") : "";
+            return '<th data-sa-sort="' + c.key + '">' + esc(c.label) + arrow + '</th>';
+          }).join("") +
+        '</tr></thead>' +
+        '<tbody>' +
+          rows.map((r) => {
+            const flagMark = r.guessingFlags && r.guessingFlags.length ? ' <span title="Guessing Alert" style="color:#f87171;">⚠</span>' : '';
+            return '<tr data-sa-row="' + esc(r.normId) + '" style="cursor:pointer;">' +
+              '<td><strong>' + esc(r.nickname) + '</strong>' + flagMark + '</td>' +
+              '<td>' + esc(r.lastActiveStr) + '</td>' +
+              '<td>' + esc(r.activeTimeStr) + '</td>' +
+              '<td><strong>' + r.accuracyPct + '%</strong></td>' +
+              '<td>' + r.totalCorrect + ' ✓ / ' + r.totalWrong + ' ✗</td>' +
+              '<td>' + r.skillsDone + '</td>' +
+              '<td>' + r.trophiesCount + '</td>' +
+            '</tr>';
+          }).join("") +
+        '</tbody>' +
+      '</table>';
+
+    rosterHost.querySelectorAll("[data-sa-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.getAttribute("data-sa-sort");
+        if (sortCol === k) sortDir *= -1;
+        else { sortCol = k; sortDir = k === "nickname" ? 1 : -1; }
+        renderRosterTable();
+      });
+    });
+
+    rosterHost.querySelectorAll("[data-sa-row]").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        const r = rosterMap.get(tr.getAttribute("data-sa-row"));
+        if (r) renderDeepDive(r);
+      });
+    });
+  }
+
+  function switchTeacherTab(which) {
+    const isAn = which === "analytics";
+    tabAnalytics?.classList.toggle("is-active", isAn);
+    tabPin?.classList.toggle("is-active", !isAn);
+    tabAnalytics?.setAttribute("aria-selected", String(isAn));
+    tabPin?.setAttribute("aria-selected", String(!isAn));
+    if (panelAnalytics) panelAnalytics.hidden = !isAn;
+    if (panelPin) panelPin.hidden = isAn;
+    dlg.classList.toggle("sa-ta-modal-wide", isAn);
+  }
+
+  tabAnalytics?.addEventListener("click", () => switchTeacherTab("analytics"));
+  tabPin?.addEventListener("click", () => switchTeacherTab("pin"));
+
+  lookupBtn?.addEventListener("click", async () => {
+    const raw = String(lookupInput?.value || "").trim();
+    if (!raw) return;
+    const names = raw.split(/[\s,;]+/).map(normalizeNickname).filter((n) => n.length >= 3);
+    if (!names.length) return;
+
+    lookupBtn.disabled = true;
+    lookupBtn.textContent = "Loading...";
+    let foundAny = null;
+    const missing = [];
+
+    for (const norm of names) {
+      const existing = await fetchUserDoc(norm);
+      if (existing.exists && existing.data) {
+        const row = extractRow(norm, existing.data);
+        rosterMap.set(norm, row);
+        foundAny = row;
+      } else if (rosterMap.has(norm)) {
+        foundAny = rosterMap.get(norm);
+      } else {
+        missing.push(norm);
+      }
+    }
+
+    if (foundAny) renderDeepDive(foundAny);
+    renderRosterTable();
+    if (statusAlert) {
+      statusAlert.hidden = false;
+      if (missing.length && !foundAny) {
+        statusAlert.className = "as-alert as-alert--error";
+        statusAlert.textContent = `No saved student found for: ${missing.join(", ")}`;
+      } else if (missing.length) {
+        statusAlert.className = "as-alert as-alert--success";
+        statusAlert.textContent = `Loaded student data! Not found: ${missing.join(", ")}`;
+      } else {
+        statusAlert.className = "as-alert as-alert--success";
+        statusAlert.textContent = `Loaded ${names.length} student record${names.length === 1 ? "" : "s"} into Class Roster!`;
+      }
+    }
+    lookupBtn.disabled = false;
+    lookupBtn.textContent = "Inspect Student";
+  });
+
+  lookupInput?.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" && lookupBtn) lookupBtn.click();
+  });
+
+  csvBtn?.addEventListener("click", () => {
+    const rows = Array.from(rosterMap.values());
+    if (!rows.length) return;
+    let filename = "vcs_stats.csv";
+    if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.downloadRosterCsv === "function") {
+      filename = window.VCS_STATS_AWARDS.downloadRosterCsv(rows);
+    }
+    if (statusAlert) {
+      statusAlert.hidden = false;
+      statusAlert.className = "as-alert as-alert--success";
+      statusAlert.textContent = `Exported ${rows.length} student row${rows.length === 1 ? "" : "s"} to ${filename}!`;
+    }
+  });
+
+  cloudListBtn?.addEventListener("click", async () => {
+    cloudListBtn.disabled = true;
+    cloudListBtn.textContent = "Syncing...";
+    try {
+      await initFirebaseIfConfigured();
+      if (fb.ready && fb.db && fb.mod && typeof fb.mod.collection === "function" && typeof fb.mod.getDocs === "function") {
+        const snap = await fb.mod.getDocs(fb.mod.collection(fb.db, "users"));
+        let added = 0;
+        snap.forEach((docSnap) => {
+          const data = docSnap.data();
+          writeLocalMirror(docSnap.id, data);
+          rosterMap.set(docSnap.id, extractRow(docSnap.id, data));
+          added += 1;
+        });
+        renderRosterTable();
+        if (statusAlert) {
+          statusAlert.hidden = false;
+          statusAlert.className = "as-alert as-alert--success";
+          statusAlert.textContent = `Synced ${added} students from Firestore Cloud Roster!`;
+        }
+      } else if (statusAlert) {
+        statusAlert.hidden = false;
+        statusAlert.className = "as-alert as-alert--error";
+        statusAlert.textContent = "Cloud roster unavailable offline — showing local device profiles.";
+      }
+    } catch (e) {
+      if (statusAlert) {
+        statusAlert.hidden = false;
+        statusAlert.className = "as-alert as-alert--error";
+        statusAlert.textContent = "Collection list is locked (allow list: if false for student privacy). Look up students by nickname above, or see FIREBASE_SETUP.md Step 5 for teacher-only list rules.";
+      }
+    }
+    cloudListBtn.disabled = false;
+    cloudListBtn.textContent = "Sync Full Cloud Roster";
+  });
 
   let pinPad = null;
   pinPad = wireEmojiPinPad(dlg, "ast", (currentPin) => {
@@ -1235,8 +1606,13 @@ function openTeacherResetModal() {
       return;
     }
     if (gateDiv) gateDiv.hidden = true;
-    if (formDiv) formDiv.hidden = false;
+    if (workspaceDiv) workspaceDiv.hidden = false;
     if (resetBtn) resetBtn.disabled = true;
+    switchTeacherTab("analytics");
+    seedLocalRoster();
+    const firstRow = Array.from(rosterMap.values())[0];
+    if (firstRow) renderDeepDive(firstRow);
+    renderRosterTable();
   });
 
   resetBtn?.addEventListener("click", async () => {

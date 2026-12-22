@@ -474,6 +474,7 @@ window.VCS_SKILLS_HUB_V2 = (function () {
     var fbEl = bodyEl.querySelector(".sh-qc-feedback");
     var choiceBtns = bodyEl.querySelectorAll("[data-pz-choice]");
     var answeredRight = false;
+    var pzWrongClicks = 0;
 
     choiceBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -499,13 +500,24 @@ window.VCS_SKILLS_HUB_V2 = (function () {
           if (progPill && window.VCS_PZ_ROUTINES) {
             progPill.textContent = Object.keys(st.pzCompleted).length + " / " + window.VCS_PZ_ROUTINES.ROUTINES.length + " Mastered";
           }
+          try {
+            window.dispatchEvent(new CustomEvent("vcs:telemetry", {
+              detail: { zone: "thinking", correct: true, firstTry: pzWrongClicks === 0, itemId: routine.id, itemLabel: routine.title }
+            }));
+          } catch (e) { /* ignore */ }
           awardLearningReward(25, 15, routine.id, btn, routine.title);
         } else {
+          pzWrongClicks += 1;
           btn.classList.add("is-wrong");
           btn.disabled = true;
           fbEl.hidden = false;
           fbEl.className = "sh-qc-feedback is-wrong";
           fbEl.textContent = "Not quite — try another choice! Hint: " + q.feedback;
+          try {
+            window.dispatchEvent(new CustomEvent("vcs:telemetry", {
+              detail: { zone: "thinking", correct: false, firstTry: false, itemId: routine.id, itemLabel: routine.title }
+            }));
+          } catch (e) { /* ignore */ }
         }
       });
     });
@@ -856,6 +868,11 @@ window.VCS_SKILLS_HUB_V2 = (function () {
 
           var coins = beatBest && prevBest ? 25 : 15;
           var xp = 25;
+          try {
+            window.dispatchEvent(new CustomEvent("vcs:telemetry", {
+              detail: { zone: "decks", matchCompleted: true, matchSec: Number((totalMs / 1000).toFixed(1)), itemId: deck.id, itemLabel: deck.title }
+            }));
+          } catch (e) { /* ignore */ }
           awardLearningReward(xp, coins, deck.id + "-match", triggerEl || grid, beatBest ? "New Best Time!" : "Match Complete!");
           var doneBox = document.getElementById("sh-match-done");
           if (doneBox) {
@@ -1016,6 +1033,11 @@ window.VCS_SKILLS_HUB_V2 = (function () {
           fb.className = "sh-qc-feedback is-wrong";
           fb.textContent = "Not quite — " + q.term + ": " + q.correctDef;
         }
+        try {
+          window.dispatchEvent(new CustomEvent("vcs:telemetry", {
+            detail: { zone: "decks", correct: Boolean(chosen.isRight), firstTry: true, itemId: deck.id + "-quiz", itemLabel: "Deck: " + deck.title }
+          }));
+        } catch (e) { /* ignore */ }
         nextBtn.hidden = false;
         nextBtn.textContent = quizState.idx + 1 >= totalQ ? "See Results →" : "Next Question →";
       });

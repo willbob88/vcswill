@@ -403,6 +403,12 @@
       fbEl.className = "qc-feedback is-correct";
       fbEl.innerHTML = "✓ Spot on! " + SHELL.formatRichText(q.explain);
 
+      try {
+        window.dispatchEvent(new CustomEvent("vcs:telemetry", {
+          detail: { zone: sk.domain || "thinking", correct: true, firstTry: !isRetry, itemId: sk.id, itemLabel: sk.title }
+        }));
+      } catch (e) { /* ignore */ }
+
       if (practiceOnly) {
         if (JUICE) JUICE.reward(triggerBtn, "✓ Sharp review!", "emerald", 2);
       } else {
@@ -416,6 +422,12 @@
       comboTierIdx = Math.max(0, comboTierIdx - 1);
       syncAllHud(STATE.getState());
       if (JUICE) JUICE.gentleMiss(triggerBtn);
+
+      try {
+        window.dispatchEvent(new CustomEvent("vcs:telemetry", {
+          detail: { zone: sk.domain || "thinking", correct: false, firstTry: !isRetry, itemId: sk.id, itemLabel: sk.title }
+        }));
+      } catch (e) { /* ignore */ }
 
       fbEl.hidden = false;
       fbEl.className = "qc-feedback is-wrong";

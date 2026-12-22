@@ -311,6 +311,18 @@
     var isRight = chosenOrigIdx === q.answer;
     var cHost = document.getElementById("exp-choices-list");
 
+    try {
+      window.dispatchEvent(new CustomEvent("vcs:telemetry", {
+        detail: {
+          zone: q.skillDomain || (q.ssDomain === "geography" ? "geo" : "thinking"),
+          correct: isRight,
+          firstTry: true,
+          itemId: q.id || ("exp-" + (q.ssDomain || "general")),
+          itemLabel: "EXP: " + (q.ssDomain || "Social Studies")
+        }
+      }));
+    } catch (e) { /* ignore */ }
+
     cHost.querySelectorAll(".exp-choice-card").forEach(function (b, idx) {
       b.disabled = true;
       if (expState.order[idx] === q.answer) b.classList.add("is-correct");

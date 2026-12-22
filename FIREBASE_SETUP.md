@@ -82,3 +82,17 @@ service cloud.firestore {
 - **`allow list: if false;`** prevents anyone from querying or scraping a list of student nicknames.
 - **Zero PII:** Documents only store a nickname, a 64-character salted SHA-256 PIN hash, and game/skill progress JSON—never real names, emails, or passwords.
 - **`allow delete: if false;`** prevents accidental or malicious deletion of student saves.
+
+---
+
+## Step 5: Teacher Analytics Roster Access (`#teacher-admin` / `Ctrl+Shift+T`)
+Even with `allow list: if false;` active for students, the **📊 Class Analytics** tab inside `#teacher-admin` works immediately in two privacy-safe ways:
+1. **Individual Student Deep-Dive (`allow get`):** Enter any student nickname (or paste a comma-separated list of class nicknames once) to fetch their live Firestore stats via `getDoc` without ever exposing collection listing to students.
+2. **Optional Full Cloud Roster Listing (Teacher-Authenticated Only):** If you want 1-click **"Load Full Cloud Roster"** directly from Firestore while keeping `allow list: if false;` for all regular students, enable **Firebase Authentication → Google Sign-In** for your teacher account and update line 57 of your Firestore Rules to:
+
+```javascript
+// Regular students can NEVER list users; only the signed-in teacher email can!
+allow list: if request.auth != null
+  && request.auth.token.email == 'your.teacher.email@school.org';
+```
+
