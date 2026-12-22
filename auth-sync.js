@@ -362,7 +362,8 @@ function buildProgressPayload() {
     skillsHubV2: readJson("vcs_skills_hub_v2", {}),
     geoZone: readJson("vcs_geo_zone_v1", {}),
     stats: saStore.stats || {},
-    awards: saStore.awards || {}
+    awards: saStore.awards || {},
+    bosses: readJson("vcs_boss_arena_v1", {})
   };
 }
 
@@ -373,7 +374,8 @@ function hasGuestProgress(payload) {
     (payload.coins || 0) > 40 ||
     Boolean(payload.skillsHubV2 && payload.skillsHubV2.customDecks && payload.skillsHubV2.customDecks.length > 0) ||
     Boolean(payload.geoZone && payload.geoZone.conquered && Object.keys(payload.geoZone.conquered).length > 0) ||
-    Boolean(payload.stats && (payload.stats.totalCorrect > 0 || payload.stats.activeSeconds >= 60));
+    Boolean(payload.stats && (payload.stats.totalCorrect > 0 || payload.stats.activeSeconds >= 60)) ||
+    Boolean(payload.bosses && payload.bosses.defeated && Object.keys(payload.bosses.defeated).length > 0);
 }
 
 function smartMergeProgress(guestP, cloudP) {
@@ -518,6 +520,31 @@ function smartMergeProgress(guestP, cloudP) {
     }
   });
 
+  /* Merge VCS Boss Tower defeated bosses, mastery stars & trophies (Prompt 34) */
+  const cBs = (cloudP && cloudP.bosses) || {};
+  const gBs = (guestP && guestP.bosses) || {};
+  const mergedDefeated = { ...(cBs.defeated || {}) };
+  Object.entries(gBs.defeated || {}).forEach(([bid, gRec]) => {
+    const cRec = mergedDefeated[bid];
+    if (!cRec) mergedDefeated[bid] = gRec;
+    else {
+      mergedDefeated[bid] = {
+        stars: Math.max(Number(cRec.stars) || 1, Number(gRec.stars) || 1),
+        bestTurns: Math.min(Number(cRec.bestTurns) || 99, Number(gRec.bestTurns) || 99),
+        defeatedAt: cRec.defeatedAt || gRec.defeatedAt,
+        emblem: Boolean(cRec.emblem || gRec.emblem)
+      };
+    }
+  });
+  const mergedBosses = {
+    ...cBs,
+    version: 1,
+    defeated: mergedDefeated,
+    trophies: { ...(cBs.trophies || {}), ...(gBs.trophies || {}) },
+    totalWins: Math.max(Number(cBs.totalWins) || 0, Number(gBs.totalWins) || 0),
+    totalBattles: Math.max(Number(cBs.totalBattles) || 0, Number(gBs.totalBattles) || 0)
+  };
+
   const prog = window.VCS_STATE && typeof window.VCS_STATE.getExplorerProgress === "function"
     ? window.VCS_STATE.getExplorerProgress(mergedCore)
     : { level: Math.max(Number(guestP.level) || 1, Number(cloudP.level) || 1) };
@@ -534,7 +561,8 @@ function smartMergeProgress(guestP, cloudP) {
     skillsHubV2: mergedSh,
     geoZone: mergedGz,
     stats: mergedStats,
-    awards: mergedAwards
+    awards: mergedAwards,
+    bosses: mergedBosses
   };
 }
 
@@ -598,6 +626,11 @@ function hydrateLocalState(normId, displayName, progress) {
     } else {
       try { localStorage.removeItem("vcs_stats_awards_v1"); } catch (e) { /* ignore */ }
     }
+    if (p.bosses && Object.keys(p.bosses).length) {
+      writeJson("vcs_boss_arena_v1", p.bosses);
+    } else {
+      try { localStorage.removeItem("vcs_boss_arena_v1"); } catch (e) { /* ignore */ }
+    }
 
     broadcastHydration(migrated, "cloud");
   } finally {
@@ -624,7 +657,8 @@ function logOutToCleanGuest() {
       "vcs_exp_zone_v2",
       "vcs_skills_hub_v2",
       "vcs_geo_zone_v1",
-      "vcs_stats_awards_v1"
+      "vcs_stats_awards_v1",
+      "vcs_boss_arena_v1"
     ];
     if (prev && prev.normId) {
       keysToClear.push("vcswill_profile_v3_" + prev.normId);
@@ -671,6 +705,9 @@ function broadcastHydration(stateObj, source) {
   }
   if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.refresh === "function") {
     window.VCS_STATS_AWARDS.refresh();
+  }
+  if (window.VCS_BOSS_ARENA && typeof window.VCS_BOSS_ARENA.refresh === "function") {
+    window.VCS_BOSS_ARENA.refresh();
   }
 }
 
