@@ -745,11 +745,21 @@ function scheduleCloudSync(immediate = false) {
 /* --------------------------------------------------------------------------
    6. TOP-NAV ACCOUNT PILL, ACCOUNT MENU & DELAYED ONBOARDING TOOLTIP
    -------------------------------------------------------------------------- */
+const NUDGE_SESSION_KEY = "vcs_auth_nudge_dismissed_session_v1";
+
 function closeAccountPopover() {
   if (accountPopEl && accountPopEl.parentNode) {
     accountPopEl.parentNode.removeChild(accountPopEl);
   }
   accountPopEl = null;
+}
+
+function isNudgeDismissed() {
+  try {
+    if (sessionStorage.getItem(NUDGE_SESSION_KEY) === "1") return true;
+    if (localStorage.getItem(NUDGE_KEY) === "1") return true;
+  } catch (e) { /* ignore */ }
+  return false;
 }
 
 function dismissOnboardingNudge() {
@@ -759,12 +769,16 @@ function dismissOnboardingNudge() {
   nudgeTipEl = null;
   const pill = document.getElementById("as-nav-pill");
   if (pill) pill.classList.remove("as-pulse-cta");
+  try { sessionStorage.setItem(NUDGE_SESSION_KEY, "1"); } catch (e) { /* ignore */ }
   try { localStorage.setItem(NUDGE_KEY, "1"); } catch (e) { /* ignore */ }
 }
 
 function showFirstCheckNudge() {
-  if (getSession()) return;
-  try { if (localStorage.getItem(NUDGE_KEY) === "1") return; } catch (e) { /* ignore */ }
+  if (getSession() || isNudgeDismissed()) return;
+  if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.isModalBusy === "function" && window.VCS_NOTIFY.isModalBusy()) {
+    window.VCS_NOTIFY.enqueueNudge({ id: "as-first-check-nudge", show: showFirstCheckNudge });
+    return;
+  }
   const wrap = document.getElementById("as-nav-wrap");
   const pill = document.getElementById("as-nav-pill");
   if (!wrap || !pill || nudgeTipEl) return;
@@ -782,11 +796,15 @@ function showFirstCheckNudge() {
   wrap.appendChild(tip);
   nudgeTipEl = tip;
 
-  tip.querySelector("#as-nudge-save-btn")?.addEventListener("click", () => {
+  tip.querySelector("#as-nudge-save-btn")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
     dismissOnboardingNudge();
     openAuthModal("signup");
   });
-  tip.querySelector("#as-nudge-dismiss")?.addEventListener("click", dismissOnboardingNudge);
+  tip.querySelector("#as-nudge-dismiss")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    dismissOnboardingNudge();
+  });
 }
 
 function openAccountPopover() {
@@ -831,6 +849,7 @@ function openAccountPopover() {
       '<button type="button" class="as-btn as-btn--danger" id="as-pop-logout">Log Out / Switch User</button>' +
     '</div>';
 
+  pop.addEventListener("click", (ev) => { ev.stopPropagation(); });
   wrap.appendChild(pop);
   accountPopEl = pop;
 
@@ -849,13 +868,22 @@ function openAccountPopover() {
   });
 }
 
+function handleNavPillClick() {
+  dismissOnboardingNudge();
+  if (getSession()) openAccountPopover();
+  else openAuthModal("signup");
+}
+
 function renderNavAccountPill() {
   const rightBar = document.querySelector(".vcs-header-right");
   if (!rightBar) return;
 
-  /* Hide legacy Set ID chip when Cloud Sync pill is mounted so header stays clean & compact */
+  /* Keep legacy Set ID chip hidden when Cloud Sync pill is mounted */
   const oldIdBtn = document.getElementById("vcs-header-id-btn");
-  if (oldIdBtn) oldIdBtn.hidden = true;
+  if (oldIdBtn) {
+    oldIdBtn.hidden = true;
+    oldIdBtn.classList.remove("is-legacy-visible");
+  }
 
   let wrap = document.getElementById("as-nav-wrap");
   if (!wrap) {
@@ -873,12 +901,11 @@ function renderNavAccountPill() {
     pill.type = "button";
     pill.id = "as-nav-pill";
     pill.className = "as-nav-pill";
-    pill.addEventListener("click", () => {
-      dismissOnboardingNudge();
-      if (getSession()) openAccountPopover();
-      else openAuthModal("signup");
-    });
     wrap.insertBefore(pill, wrap.firstChild);
+  }
+  if (!pill._asBound) {
+    pill._asBound = true;
+    pill.addEventListener("click", handleNavPillClick);
   }
 
   const session = getSession();
@@ -920,8 +947,13 @@ function closeModal() {
   }
   activeModalEl = null;
   isSubmitting = false;
-  if (document.body && !document.querySelector(".pa-modal-backdrop, .ez-modal-backdrop, .ez-cine-backdrop, .pb-evo-backdrop")) {
+  if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+    window.VCS_SHELL.syncScrollLock();
+  } else if (document.body && !document.querySelector(".pa-modal-backdrop, .ez-modal-backdrop, .ez-cine-backdrop, .pb-evo-backdrop")) {
     document.body.style.overflow = "";
+  }
+  if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+    window.VCS_NOTIFY.onModalClosed("as-auth-modal");
   }
 }
 
@@ -945,7 +977,11 @@ function mountModal(innerHtml, labelId) {
   });
 
   document.body.appendChild(backdrop);
-  document.body.style.overflow = "hidden";
+  if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+    window.VCS_SHELL.syncScrollLock(true);
+  } else {
+    document.body.style.overflow = "hidden";
+  }
   activeModalEl = backdrop;
   return backdrop;
 }
@@ -1717,6 +1753,10 @@ function checkTeacherHash() {
 
 function init() {
   renderNavAccountPill();
+  if (window.__VCS_AUTH_PENDING_CLICK) {
+    window.__VCS_AUTH_PENDING_CLICK = false;
+    handleNavPillClick();
+  }
 
   /* Silently initialize Firebase in background if configured; refresh active session from cloud */
   const session = getSession();
@@ -1755,8 +1795,15 @@ function init() {
 
   ["vcs:quickcheck-pass", "vcs:exp-pass", "vcs:pet-fed", "vcs:farm-harvest"].forEach((evt) => {
     window.addEventListener(evt, () => {
-      if (evt === "vcs:quickcheck-pass" && !getSession()) {
-        setTimeout(showFirstCheckNudge, 950);
+      if (evt === "vcs:quickcheck-pass" && !getSession() && !isNudgeDismissed()) {
+        if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueNudge === "function") {
+          window.VCS_NOTIFY.enqueueNudge({
+            id: "as-first-check-nudge",
+            show: showFirstCheckNudge
+          });
+        } else {
+          setTimeout(showFirstCheckNudge, 950);
+        }
       }
       scheduleCloudSync(false);
     });

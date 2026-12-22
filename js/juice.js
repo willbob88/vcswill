@@ -331,9 +331,268 @@ window.VCS_JUICE = (function () {
     setTimeout(function () { targetEl.classList.remove("vcs-nudge"); }, 280);
   }
 
-  /* Clean bottom toast banner */
-  function showBanner(title, message, tone) {
-    if (typeof document === "undefined") return;
+  /* ------------------------------------------------------------------------
+     SEQUENTIAL NOTIFICATION, MODAL & TOAST QUEUE (window.VCS_NOTIFY)
+     - Guarantees at most ONE blocking modal at a time (Level-Up priority 100)
+     - Guarantees at most ONE non-blocking toast at a time (queued after modals)
+     - Deduplicates ambient nudge toasts (#ez-flash-dismiss / #pa-toast-dismiss)
+     - Defers account nudge callouts until after all reward modals are dismissed
+     - Computes sticky header bottom offset so top toasts never cover nav links
+     ------------------------------------------------------------------------ */
+  var VCS_NOTIFY = (function () {
+    var modalQueue = [];
+    var toastQueue = [];
+    var nudgeQueue = [];
+    var activeModal = null;
+    var activeToast = null;
+    var reservedModals = {};
+    var dedupeCooldowns = {};
+    var drainTimer = null;
+    var nudgeTimer = null;
+    var AMBIENT_COOLDOWN_MS = 3 * 60 * 1000;
+
+    function isAnyBlockingModalInDom() {
+      if (window.VCS_SHELL && typeof window.VCS_SHELL.hasBlockingOverlayOpen === "function") {
+        return window.VCS_SHELL.hasBlockingOverlayOpen();
+      }
+      if (typeof document === "undefined") return false;
+      return Boolean(document.querySelector(
+        ".ez-cine-backdrop, .ez-modal-backdrop, .pa-modal-backdrop, .as-modal-backdrop, .sa-forge-backdrop, .pb-evo-backdrop, .sh-modal-backdrop, #ba-overlay:not([hidden]), #gz-overlay:not([hidden]), #sa-overlay:not([hidden]), #vcs-spotlight-overlay"
+      ));
+    }
+
+    function hasReservedModal() {
+      var now = Date.now();
+      var keys = Object.keys(reservedModals);
+      for (var i = 0; i < keys.length; i++) {
+        if (reservedModals[keys[i]] > now) return true;
+        delete reservedModals[keys[i]];
+      }
+      return false;
+    }
+
+    function isModalBusy() {
+      return Boolean(activeModal) || modalQueue.length > 0 || hasReservedModal() || isAnyBlockingModalInDom();
+    }
+
+    function getHeaderOffsetPx() {
+      if (typeof document === "undefined") return 72;
+      var header = document.getElementById("vcs-unified-header");
+      if (!header) return 72;
+      var rect = header.getBoundingClientRect();
+      var bottom = rect && rect.bottom > 0 ? rect.bottom : 60;
+      return Math.max(66, Math.round(bottom) + 12);
+    }
+
+    function reserveModal(id, ttlMs) {
+      reservedModals[id || "modal"] = Date.now() + (ttlMs || 1400);
+    }
+
+    function clearReservation(id) {
+      if (id && reservedModals[id]) delete reservedModals[id];
+    }
+
+    function markAmbientDismissed(dedupeKey) {
+      if (!dedupeKey) return;
+      dedupeCooldowns[dedupeKey] = Date.now() + AMBIENT_COOLDOWN_MS;
+      try {
+        sessionStorage.setItem("vcs_notify_dedupe_" + dedupeKey, String(dedupeCooldowns[dedupeKey]));
+      } catch (e) { /* ignore */ }
+    }
+
+    function isDedupeSuppressed(dedupeKey) {
+      if (!dedupeKey) return false;
+      var now = Date.now();
+      if (dedupeCooldowns[dedupeKey] && dedupeCooldowns[dedupeKey] > now) return true;
+      try {
+        var stored = Number(sessionStorage.getItem("vcs_notify_dedupe_" + dedupeKey) || 0);
+        if (stored > now) {
+          dedupeCooldowns[dedupeKey] = stored;
+          return true;
+        }
+      } catch (e) { /* ignore */ }
+      if (activeToast && activeToast.dedupeKey === dedupeKey) return true;
+      for (var i = 0; i < toastQueue.length; i++) {
+        if (toastQueue[i].dedupeKey === dedupeKey) return true;
+      }
+      return false;
+    }
+
+    function dismissActiveToastForModal() {
+      if (!activeToast) return;
+      var prev = activeToast;
+      activeToast = null;
+      if (prev.timer) clearTimeout(prev.timer);
+      if (typeof prev.hide === "function") {
+        try { prev.hide(); } catch (e) { /* ignore */ }
+      }
+    }
+
+    function scheduleDrain(delayMs) {
+      if (drainTimer) clearTimeout(drainTimer);
+      drainTimer = setTimeout(function () {
+        drainTimer = null;
+        drain();
+      }, delayMs || 0);
+    }
+
+    function drainNudges() {
+      if (nudgeTimer) clearTimeout(nudgeTimer);
+      if (!nudgeQueue.length || isModalBusy()) return;
+      nudgeTimer = setTimeout(function () {
+        nudgeTimer = null;
+        if (!nudgeQueue.length || isModalBusy()) return;
+        var next = nudgeQueue.shift();
+        if (next && typeof next.show === "function") {
+          try { next.show(); } catch (e) { /* ignore */ }
+        }
+      }, 420);
+    }
+
+    function drain() {
+      /* 1. Blocking Modals always take top priority (one at a time) */
+      if (!activeModal && modalQueue.length > 0 && !isAnyBlockingModalInDom()) {
+        modalQueue.sort(function (a, b) { return (b.priority || 0) - (a.priority || 0); });
+        var nextM = modalQueue.shift();
+        clearReservation(nextM.id);
+        dismissActiveToastForModal();
+        activeModal = nextM;
+        var finishedModal = false;
+        var doneModal = function () {
+          if (finishedModal) return;
+          finishedModal = true;
+          if (activeModal === nextM) activeModal = null;
+          if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+            window.VCS_SHELL.syncScrollLock();
+          }
+          scheduleDrain(180);
+        };
+        try {
+          var ok = nextM.show(doneModal);
+          if (ok === false) doneModal();
+        } catch (e) {
+          doneModal();
+        }
+        return;
+      }
+
+      /* If any modal is active, pending, reserved, or in DOM, hold toasts & nudges */
+      if (isModalBusy()) return;
+
+      /* 2. Non-blocking Toasts (at most ONE visible at a time) */
+      if (!activeToast && toastQueue.length > 0) {
+        toastQueue.sort(function (a, b) { return (b.priority || 0) - (a.priority || 0); });
+        var nextT = toastQueue.shift();
+        activeToast = nextT;
+        var finishedToast = false;
+        var doneToast = function () {
+          if (finishedToast) return;
+          finishedToast = true;
+          if (nextT.timer) { clearTimeout(nextT.timer); nextT.timer = null; }
+          if (activeToast === nextT) activeToast = null;
+          scheduleDrain(220);
+        };
+        if (nextT.autoCloseMs && nextT.autoCloseMs > 0) {
+          nextT.timer = setTimeout(function () {
+            if (typeof nextT.hide === "function") {
+              try { nextT.hide(); } catch (e) { /* ignore */ }
+            }
+            doneToast();
+          }, nextT.autoCloseMs);
+        }
+        try {
+          var tOk = nextT.show(doneToast);
+          if (tOk === false) doneToast();
+        } catch (e) {
+          doneToast();
+        }
+      }
+
+      /* 3. Deferred Nudges (run after reward modals are dismissed) */
+      if (nudgeQueue.length > 0) {
+        drainNudges();
+      }
+    }
+
+    function enqueueModal(item) {
+      if (!item || typeof item.show !== "function") return;
+      var id = item.id || ("modal_" + Date.now());
+      clearReservation(id);
+      if (activeModal && activeModal.id === id) return;
+      if (modalQueue.some(function (m) { return m.id === id; })) return;
+      modalQueue.push({
+        id: id,
+        priority: typeof item.priority === "number" ? item.priority : 50,
+        show: item.show
+      });
+      scheduleDrain(item.delayMs || 40);
+    }
+
+    function onModalClosed(id) {
+      clearReservation(id);
+      if (activeModal && (!id || activeModal.id === id)) {
+        activeModal = null;
+      }
+      if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+        window.VCS_SHELL.syncScrollLock();
+      }
+      scheduleDrain(200);
+    }
+
+    function enqueueToast(item) {
+      if (!item || typeof item.show !== "function") return false;
+      if (item.dedupeKey && isDedupeSuppressed(item.dedupeKey)) return false;
+      if (item.id && toastQueue.some(function (t) { return t.id === item.id; })) return false;
+      toastQueue.push({
+        id: item.id || null,
+        dedupeKey: item.dedupeKey || null,
+        priority: typeof item.priority === "number" ? item.priority : 50,
+        autoCloseMs: item.autoCloseMs || 0,
+        show: item.show,
+        hide: item.hide || null,
+        timer: null
+      });
+      /* Brief settle window lets synchronously triggered Level-Up modals claim Priority 1 first */
+      if (!activeToast && !isModalBusy()) {
+        scheduleDrain(item.immediate ? 10 : 220);
+      }
+      return true;
+    }
+
+    function enqueueNudge(item) {
+      if (!item || typeof item.show !== "function") return;
+      var id = item.id || "nudge";
+      if (nudgeQueue.some(function (n) { return n.id === id; })) return;
+      nudgeQueue.push({ id: id, show: item.show });
+      if (!isModalBusy()) {
+        drainNudges();
+      }
+    }
+
+    return {
+      reserveModal: reserveModal,
+      clearReservation: clearReservation,
+      enqueueModal: enqueueModal,
+      onModalClosed: onModalClosed,
+      enqueueToast: enqueueToast,
+      enqueueNudge: enqueueNudge,
+      markAmbientDismissed: markAmbientDismissed,
+      isDedupeSuppressed: isDedupeSuppressed,
+      isModalBusy: isModalBusy,
+      getHeaderOffsetPx: getHeaderOffsetPx
+    };
+  })();
+
+  if (typeof window !== "undefined") {
+    window.VCS_NOTIFY = VCS_NOTIFY;
+  }
+
+  /* Clean bottom toast banner (queued sequentially through VCS_NOTIFY) */
+  function renderBannerNow(title, message, tone, onDone) {
+    if (typeof document === "undefined") {
+      if (onDone) onDone();
+      return;
+    }
     var el = document.getElementById("vcs-toast-banner");
     if (!el) {
       el = document.createElement("div");
@@ -348,7 +607,31 @@ window.VCS_JUICE = (function () {
     el.querySelector(".vcs-toast-title").textContent = String(title || "");
     el.querySelector(".vcs-toast-msg").textContent = String(message || "");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove("is-visible"); }, 3800);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("is-visible");
+      if (onDone) onDone();
+    }, 3600);
+  }
+
+  function hideBannerNow() {
+    clearTimeout(toastTimer);
+    var el = typeof document !== "undefined" ? document.getElementById("vcs-toast-banner") : null;
+    if (el) el.classList.remove("is-visible");
+  }
+
+  function showBanner(title, message, tone, opts) {
+    if (typeof document === "undefined") return;
+    var o = opts || {};
+    VCS_NOTIFY.enqueueToast({
+      id: o.id || null,
+      dedupeKey: o.dedupeKey || null,
+      priority: typeof o.priority === "number" ? o.priority : 40,
+      immediate: Boolean(o.immediate),
+      show: function (done) {
+        renderBannerNow(title, message, tone, done);
+      },
+      hide: hideBannerNow
+    });
   }
 
   function copyText(text) {

@@ -21,53 +21,53 @@ window.VCS_EXP_ZONE = (function () {
   var FLASH_WINDOW_MS = 5 * 60 * 1000;    /* 5-minute limited-time Flash Surge */
   var MAX_FX_PARTICLES = 140;
 
-  /* 20-Level RPG Progression Table (Lv 1-10 matches VCS_STATE.EXPLORER_LEVELS 1:1!) */
-  var LEVEL_XP = [
+  /* 20-Level RPG Progression Table — delegates to VCS_STATE.EXPLORER_LEVELS as single source of truth */
+  var FALLBACK_LEVEL_XP = [
     0, 50, 130, 240, 380, 550, 760, 1000, 1300, 1650,
     2050, 2480, 2940, 3430, 3950, 4500, 5080, 5690, 6330, 7000
   ];
 
-  /* 5 Collectible SVG Rank Medallion Tiers */
-  var RANK_TIERS = [
-    { id: "spark",     minLv: 1,  name: "Curious Spark",   tag: "Tier I · Initiate",   c1: "#34d399", c2: "#fde047", rim: "#a7f3d0", core: "#065f46" },
-    { id: "ember",     minLv: 3,  name: "Ember Seeker",    tag: "Tier II · Vanguard",  c1: "#fb923c", c2: "#ef4444", rim: "#fde68a", core: "#7c2d12" },
-    { id: "arcane",    minLv: 5,  name: "Arcane Scholar",  tag: "Tier III · Adept",    c1: "#38bdf8", c2: "#6366f1", rim: "#bae6fd", core: "#1e3a8a" },
-    { id: "mythic",    minLv: 7,  name: "Mythic Sage",     tag: "Tier IV · Master",    c1: "#c084fc", c2: "#ec4899", rim: "#f5d0fe", core: "#581c87" },
-    { id: "sovereign", minLv: 9,  name: "Grand Sovereign", tag: "Tier V · Ascendant",  c1: "#fde047", c2: "#a855f7", rim: "#ffffff", core: "#3b0764" }
+  /* 5 Collectible SVG Rank Medallion Visual Tiers (display rank name always comes from VCS_STATE.getRankTitle) */
+  var RANK_TIERS = (window.VCS_STATE && window.VCS_STATE.RANK_TIERS) || [
+    { id: "spark",     minLv: 1,  tag: "Tier I · Initiate",   c1: "#34d399", c2: "#fde047", rim: "#a7f3d0", core: "#065f46" },
+    { id: "ember",     minLv: 3,  tag: "Tier II · Vanguard",  c1: "#fb923c", c2: "#ef4444", rim: "#fde68a", core: "#7c2d12" },
+    { id: "arcane",    minLv: 5,  tag: "Tier III · Adept",    c1: "#38bdf8", c2: "#6366f1", rim: "#bae6fd", core: "#1e3a8a" },
+    { id: "mythic",    minLv: 7,  tag: "Tier IV · Master",    c1: "#c084fc", c2: "#ec4899", rim: "#f5d0fe", core: "#581c87" },
+    { id: "sovereign", minLv: 9,  tag: "Tier V · Ascendant",  c1: "#fde047", c2: "#a855f7", rim: "#ffffff", core: "#3b0764" }
   ];
 
-  /* 20-Level Mastery Battle Pass Track */
+  /* 20-Level Mastery Reward Track */
   var BATTLE_PASS = [
     { lv: 1,  kind: "coins", amount: 25,  label: "+25 Star Coins",       sub: "Initiate Cache",     icon: "coin" },
     { lv: 2,  kind: "drops", amount: 3,   label: "+3 Water Drops",       sub: "Harvest Boost",      icon: "drop" },
-    { lv: 3,  kind: "egg",   eggId: "meadow", label: "Meadow Mystery Egg", sub: "Rare Hatch Chance", icon: "egg" },
+    { lv: 3,  kind: "egg",   eggId: "meadow", label: "Meadow Mystery Egg", sub: "Rare Companion",   icon: "egg" },
     { lv: 4,  kind: "coins", amount: 45,  label: "+45 Star Coins",       sub: "Ember Treasury",     icon: "coin" },
-    { lv: 5,  kind: "spin",  amount: 2,   label: "2x XP Vault Spins",    sub: "Jackpot Access",     icon: "vault" },
+    { lv: 5,  kind: "spin",  amount: 2,   label: "2x XP Track Claims",   sub: "Bonus Reward Track", icon: "vault" },
     { lv: 6,  kind: "coins", amount: 60,  label: "+60 Star Coins",       sub: "Scholar Grant",      icon: "coin" },
     { lv: 7,  kind: "egg",   eggId: "river", label: "River Mystery Egg", sub: "Tide Companion",     icon: "egg" },
     { lv: 8,  kind: "drops", amount: 5,   label: "+5 Water Drops",       sub: "Storm Blessing",     icon: "drop" },
     { lv: 9,  kind: "coins", amount: 80,  label: "+80 Star Coins",       sub: "Sage Reliquary",     icon: "coin" },
-    { lv: 10, kind: "egg",   eggId: "starlight", label: "Starlight Egg", sub: "Boosted Mythic!",    icon: "egg" },
+    { lv: 10, kind: "egg",   eggId: "starlight", label: "Starlight Egg", sub: "Mythic Companion!",  icon: "egg" },
     { lv: 11, kind: "coins", amount: 90,  label: "+90 Star Coins",       sub: "Astral Stipend",     icon: "coin" },
-    { lv: 12, kind: "spin",  amount: 2,   label: "2x XP Vault Spins",    sub: "Double Roll",        icon: "vault" },
+    { lv: 12, kind: "spin",  amount: 2,   label: "2x XP Track Claims",   sub: "Double Bonus",       icon: "vault" },
     { lv: 13, kind: "drops", amount: 6,   label: "+6 Water Drops",       sub: "Lush Harvest",       icon: "drop" },
     { lv: 14, kind: "coins", amount: 105, label: "+105 Star Coins",      sub: "Archivist Hoard",    icon: "coin" },
     { lv: 15, kind: "egg",   eggId: "starlight", label: "Starlight Egg", sub: "Celestial Hatch",    icon: "egg" },
     { lv: 16, kind: "coins", amount: 120, label: "+120 Star Coins",      sub: "Sovereign Vault",    icon: "coin" },
-    { lv: 17, kind: "spin",  amount: 3,   label: "3x XP Vault Spins",    sub: "Triple Jackpot",     icon: "vault" },
+    { lv: 17, kind: "spin",  amount: 3,   label: "3x XP Track Claims",   sub: "Triple Bonus",       icon: "vault" },
     { lv: 18, kind: "drops", amount: 8,   label: "+8 Water Drops",       sub: "Greenhouse Surge",   icon: "drop" },
     { lv: 19, kind: "coins", amount: 140, label: "+140 Star Coins",      sub: "Legend Coffers",     icon: "coin" },
     { lv: 20, kind: "jackpot", amount: 250, eggId: "starlight", label: "+250c & Starlight Egg", sub: "Grand Sovereign!", icon: "crown" }
   ];
 
-  /* Near-Miss XP Vault Loot Table */
+  /* XP Reward Track Bonus Table */
   var VAULT_TILES = [
-    { id: "xp25",    label: "+25 XP",          sub: "Arcane Spark",   kind: "xp",      amount: 25,  tier: "common" },
-    { id: "c30",     label: "+30 Coins",       sub: "Gold Cache",     kind: "coins",   amount: 30,  tier: "common" },
-    { id: "drops2",  label: "+2 Water Drops",  sub: "Meadow Dew",     kind: "drops",   amount: 2,   tier: "common" },
-    { id: "xp50",    label: "+50 XP",          sub: "Rare Surge",     kind: "xp",      amount: 50,  tier: "rare" },
-    { id: "c60",     label: "+60 Coins",       sub: "Rare Stash",     kind: "coins",   amount: 60,  tier: "rare" },
-    { id: "jackpot", label: "JACKPOT! +200 XP",sub: "& Starlight Egg",kind: "jackpot", amount: 200, tier: "jackpot" }
+    { id: "xp25",    label: "+25 XP",             sub: "Study Spark",    kind: "xp",      amount: 25,  tier: "common" },
+    { id: "c30",     label: "+30 Coins",          sub: "Gold Cache",     kind: "coins",   amount: 30,  tier: "common" },
+    { id: "drops2",  label: "+2 Water Drops",     sub: "Meadow Dew",     kind: "drops",   amount: 2,   tier: "common" },
+    { id: "xp50",    label: "+50 XP",             sub: "Rare Surge",     kind: "xp",      amount: 50,  tier: "rare" },
+    { id: "c60",     label: "+60 Coins",          sub: "Scholar Stash",  kind: "coins",   amount: 60,  tier: "rare" },
+    { id: "jackpot", label: "GRAND BONUS! +200 XP", sub: "& Starlight Egg", kind: "jackpot", amount: 200, tier: "jackpot" }
   ];
 
   /* Runtime Handles & Locks (Spam-Click & Leak Prevention) */
@@ -81,6 +81,7 @@ window.VCS_EXP_ZONE = (function () {
   var timers = { intervals: {}, timeouts: {} };
   var activeModalEl = null;
   var activeCineEl = null;
+  var activeCineDone = null;
   var fxCanvas = null;
   var fxCtx = null;
   var fxParticles = [];
@@ -145,12 +146,46 @@ window.VCS_EXP_ZONE = (function () {
   }
 
   function makeDefaultBounties() {
-    /* Endowed Progress: pre-seeded at 66% - 85% completion to trigger Zeigarnik pull */
+    /* Endowed Progress: pre-seeded at 66% - 85% completion */
     return [
       { id: "b_skill", title: "Complete 1 More Skill Check",    cur: 2,  target: 3,   rewardXp: 35, rewardCoins: 30, kind: "skill",   claimed: false },
       { id: "b_xp",    title: "15 XP Away from Mystery Cache",  cur: 85, target: 100, rewardXp: 40, rewardCoins: 35, kind: "xp",      claimed: false },
       { id: "b_exp",   title: "Answer 1 More EXP Zone Question",cur: 4,  target: 5,   rewardXp: 30, rewardCoins: 25, kind: "exp",     claimed: false }
     ];
+  }
+
+  function getBountyDisplayInfo(b) {
+    var cur = Math.max(0, Number(b && b.cur) || 0);
+    var target = Math.max(1, Number(b && b.target) || 1);
+    var pct = Math.min(100, Math.round((cur / target) * 100));
+    var rem = Math.max(0, target - cur);
+    var ready = cur >= target;
+    var labelMap = { skill: "Skill Check Bounty", xp: "XP Mystery Cache", exp: "EXP Zone Bounty" };
+    if (ready) {
+      return {
+        ready: true,
+        cur: cur,
+        target: target,
+        pct: 100,
+        rem: 0,
+        title: "Completed — Ready to Claim",
+        subtitle: labelMap[b.kind] || "Study Goal Complete",
+        helper: "Ready to claim!"
+      };
+    }
+    var title;
+    var helper;
+    if (b.kind === "skill") {
+      title = "Complete " + rem + " More Skill " + (rem === 1 ? "Check" : "Checks");
+      helper = "Pass " + rem + " more " + (rem === 1 ? "check" : "checks") + " on Skills Hub";
+    } else if (b.kind === "xp") {
+      title = rem + " XP Away from Mystery Cache";
+      helper = "Earn " + rem + " more XP below to complete!";
+    } else {
+      title = "Answer " + rem + " More EXP Zone " + (rem === 1 ? "Question" : "Questions");
+      helper = "Answer " + rem + " more " + (rem === 1 ? "question" : "questions") + " below to complete!";
+    }
+    return { ready: false, cur: cur, target: target, pct: pct, rem: rem, title: title, subtitle: "", helper: helper };
   }
 
   function defaultEzState(currentLv) {
@@ -159,7 +194,7 @@ window.VCS_EXP_ZONE = (function () {
       comboTier: 1, /* Start endowed at 1.5x Surge so the fuse & overdrive stakes feel live! */
       comboExpiresAt: Date.now() + COMBO_WINDOW_MS,
       claimedPassLevels: [],
-      vaultSpins: 1, /* 1 free Welcome XP Vault Spin + 1 on every Level-Up */
+      vaultSpins: 1, /* 1 free Welcome XP Reward Track claim + 1 on every Level-Up */
       bounties: makeDefaultBounties(),
       bountyCycle: 0,
       lastCelebratedLevel: currentLv || 1,
@@ -177,25 +212,56 @@ window.VCS_EXP_ZONE = (function () {
     return { xp: 0, coins: 0, waterDrops: 0, verifiedSkills: {}, expZone: {} };
   }
 
-  function getRpgProgress(xpVal) {
-    var xp = Math.max(0, Number(xpVal) || 0);
-    var lv = 1;
-    var curMin = 0;
-    var nextMin = LEVEL_XP[1];
-    for (var i = 0; i < LEVEL_XP.length; i++) {
-      if (xp >= LEVEL_XP[i]) {
-        lv = i + 1;
-        curMin = LEVEL_XP[i];
-        nextMin = LEVEL_XP[i + 1] || null;
+  function getRankInfoForLevel(lv, coreState) {
+    var safeLv = Math.max(1, Math.min(20, Number(lv) || 1));
+    var st = coreState || getCoreState();
+    var tier = (window.VCS_STATE && typeof window.VCS_STATE.getRankTier === "function")
+      ? window.VCS_STATE.getRankTier(safeLv)
+      : RANK_TIERS[0];
+    if (!window.VCS_STATE || typeof window.VCS_STATE.getRankTier !== "function") {
+      for (var r = 0; r < RANK_TIERS.length; r++) {
+        if (safeLv >= RANK_TIERS[r].minLv) tier = RANK_TIERS[r];
       }
     }
-    var frac = nextMin ? Math.max(0.03, Math.min(1, (xp - curMin) / Math.max(1, nextMin - curMin))) : 1;
-    var xpToNext = nextMin ? Math.max(0, nextMin - xp) : 0;
-    var rank = RANK_TIERS[0];
-    for (var r = 0; r < RANK_TIERS.length; r++) {
-      if (lv >= RANK_TIERS[r].minLv) rank = RANK_TIERS[r];
+    var unifiedName = (window.VCS_STATE && typeof window.VCS_STATE.getRankTitle === "function")
+      ? window.VCS_STATE.getRankTitle(safeLv, st)
+      : "Trail Scout";
+    return Object.assign({}, tier, { name: unifiedName });
+  }
+
+  function getRpgProgress(xpVal) {
+    var core = getCoreState();
+    var xp = Math.max(0, Number(xpVal) || 0);
+    if (window.VCS_STATE && typeof window.VCS_STATE.getExplorerProgress === "function") {
+      var unified = window.VCS_STATE.getExplorerProgress(Object.assign({}, core, { xp: xp }));
+      var frac = unified.nextMin ? Math.max(0.03, Math.min(1, unified.frac)) : 1;
+      var rankObj = Object.assign({}, unified.tier || getRankInfoForLevel(unified.level, core), {
+        name: unified.title
+      });
+      return {
+        level: unified.level,
+        xp: unified.xp,
+        curMin: unified.curMin,
+        nextMin: unified.nextMin,
+        xpToNext: unified.xpToNext,
+        frac: frac,
+        pct: unified.pct,
+        rank: rankObj
+      };
     }
-    return { level: lv, xp: xp, curMin: curMin, nextMin: nextMin, xpToNext: xpToNext, frac: frac, pct: Math.round(frac * 100), rank: rank };
+    var lv = 1;
+    var curMin = 0;
+    var nextMin = FALLBACK_LEVEL_XP[1];
+    for (var i = 0; i < FALLBACK_LEVEL_XP.length; i++) {
+      if (xp >= FALLBACK_LEVEL_XP[i]) {
+        lv = i + 1;
+        curMin = FALLBACK_LEVEL_XP[i];
+        nextMin = FALLBACK_LEVEL_XP[i + 1] || null;
+      }
+    }
+    var f = nextMin ? Math.max(0.03, Math.min(1, (xp - curMin) / Math.max(1, nextMin - curMin))) : 1;
+    var xpToNext = nextMin ? Math.max(0, nextMin - xp) : 0;
+    return { level: lv, xp: xp, curMin: curMin, nextMin: nextMin, xpToNext: xpToNext, frac: f, pct: Math.round(f * 100), rank: getRankInfoForLevel(lv, core) };
   }
 
   function loadEzState() {
@@ -647,10 +713,16 @@ window.VCS_EXP_ZONE = (function () {
       if (xpHost) xpHost.classList.remove("ez-crit-tension");
       awardCoreRewards(bonusXp, 0, 0, null);
 
+      if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.isModalBusy === "function" && window.VCS_NOTIFY.isModalBusy()) {
+        locks.crit = false;
+        syncAllViews();
+        return;
+      }
+
       var pop = document.createElement("div");
       pop.className = "ez-crit-pop";
       pop.setAttribute("role", "status");
-      pop.textContent = "CRIT! " + mult + "x SURGE +" + bonusXp + " XP!";
+      pop.textContent = "BONUS! " + mult + "x SURGE +" + bonusXp + " XP!";
       document.body.appendChild(pop);
 
       var cleanup = function () {
@@ -671,7 +743,7 @@ window.VCS_EXP_ZONE = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     6. NEAR-MISS HORIZONTAL XP VAULT SPINNER MODAL (PART 3.5)
+     6. HORIZONTAL XP REWARD TRACK MODAL (PART 3.5)
      ------------------------------------------------------------------------ */
   function closeVaultModal() {
     if (activeModalEl && activeModalEl.parentNode) {
@@ -680,8 +752,13 @@ window.VCS_EXP_ZONE = (function () {
     activeModalEl = null;
     locks.modal = false;
     locks.vaultSpin = false;
-    if (!activeCineEl && document.body && !document.querySelector(".pa-modal-backdrop")) {
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock();
+    } else if (!activeCineEl && document.body && !document.querySelector(".pa-modal-backdrop")) {
       document.body.style.overflow = "";
+    }
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+      window.VCS_NOTIFY.onModalClosed("ez-vault-modal");
     }
   }
 
@@ -690,7 +767,7 @@ window.VCS_EXP_ZONE = (function () {
     var ez = loadEzState();
     locks.modal = true;
 
-    /* Build a 42-tile loot strip with glowing JACKPOT tiles placed strategically */
+    /* Build a 42-tile XP Reward Track with featured Grand Bonus tiles */
     var strip = [];
     for (var i = 0; i < 42; i++) {
       var tile = (i === 31 || i === 14) ? VAULT_TILES[5] : VAULT_TILES[i % 5];
@@ -712,10 +789,10 @@ window.VCS_EXP_ZONE = (function () {
 
     backdrop.innerHTML =
       '<div class="ez-modal">' +
-        '<button type="button" class="ez-modal-close" aria-label="Close XP Vault">&times;</button>' +
-        '<span class="ez-rank-kicker">Bonus Loot Strip · Level-Up Reward</span>' +
-        '<h2 id="ez-vault-title" style="margin:0.3rem 0 0.15rem;font-size:1.38rem;">Arcane XP Vault</h2>' +
-        '<p id="ez-vault-sub" style="margin:0;font-size:0.84rem;color:#cbd5e1;">Spins available: <strong id="ez-vault-spins-modal">' + ez.vaultSpins + '</strong> · Land on gold for <strong>+200 XP &amp; Starlight Egg!</strong></p>' +
+        '<button type="button" class="ez-modal-close" aria-label="Close XP Reward Track">&times;</button>' +
+        '<span class="ez-rank-kicker">XP Reward Track · Level-Up Bonus</span>' +
+        '<h2 id="ez-vault-title" style="margin:0.3rem 0 0.15rem;font-size:1.38rem;">XP Reward Track</h2>' +
+        '<p id="ez-vault-sub" style="margin:0;font-size:0.84rem;color:#cbd5e1;">Bonus claims available: <strong id="ez-vault-spins-modal">' + ez.vaultSpins + '</strong> · Featured tile awards <strong>+200 XP &amp; Starlight Egg!</strong></p>' +
         '<div class="ez-strip-viewport">' +
           '<div class="ez-strip-pointer" aria-hidden="true"></div>' +
           '<div class="ez-strip-track" id="ez-strip-track">' + tilesHtml + '</div>' +
@@ -723,14 +800,18 @@ window.VCS_EXP_ZONE = (function () {
         '<div id="ez-vault-result" style="min-height:28px;font-size:0.9rem;font-weight:800;color:#fde047;margin-bottom:0.65rem;"></div>' +
         '<div style="display:flex;flex-direction:column;align-items:center;gap:0.35rem;">' +
           '<button type="button" class="ez-cta-primary" id="ez-spin-btn"' + (ez.vaultSpins <= 0 ? ' disabled' : '') + '>' +
-            (ez.vaultSpins > 0 ? 'SPIN XP VAULT (' + ez.vaultSpins + ' Free)' : 'Level Up to Earn Free Spins!') +
+            (ez.vaultSpins > 0 ? 'CLAIM TRACK BONUS (' + ez.vaultSpins + ' Free)' : 'Level Up to Earn Bonus Claims!') +
           '</button>' +
           '<button type="button" class="ez-muted-link" id="ez-vault-dismiss">Not now</button>' +
         '</div>' +
       '</div>';
 
     document.body.appendChild(backdrop);
-    document.body.style.overflow = "hidden";
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock(true);
+    } else {
+      document.body.style.overflow = "hidden";
+    }
     activeModalEl = backdrop;
 
     var closeBtn = backdrop.querySelector(".ez-modal-close");
@@ -754,23 +835,21 @@ window.VCS_EXP_ZONE = (function () {
 
         locks.vaultSpin = true;
         spinBtn.disabled = true;
-        spinBtn.textContent = "Spinning Vault...";
-        if (resEl) resEl.textContent = "Rolling arcane loot strip...";
+        spinBtn.textContent = "Drawing Bonus...";
+        if (resEl) resEl.textContent = "Advancing XP Reward Track...";
 
         updateEzState(function (s) {
           s.vaultSpins = Math.max(0, (s.vaultSpins || 0) - 1);
         });
         if (spinsLbl) spinsLbl.textContent = String(loadEzState().vaultSpins);
 
-        /* Programmed Near-Miss Roll: 88% stops just 1-2px PAST the gleaming JACKPOT tile #31! */
-        var hitJackpot = Math.random() < 0.12;
-        var targetIdx = hitJackpot ? 31 : 32;
+        var hitGrandBonus = Math.random() < 0.12;
+        var targetIdx = hitGrandBonus ? 31 : 32;
         var tilePitch = 132; /* 122px tile + 10px gap */
         var vpWidth = trackEl.parentElement ? trackEl.parentElement.clientWidth : 480;
         var centerOffset = vpWidth * 0.5;
         var tileStartX = 12 + targetIdx * tilePitch;
-        /* For non-jackpot (tile #32 right after JACKPOT #31), put pointer 2px past JACKPOT's trailing edge! */
-        var landingX = hitJackpot ? (tileStartX + 61) : (tileStartX + 2);
+        var landingX = hitGrandBonus ? (tileStartX + 61) : (tileStartX + 2);
         var translateX = Math.round(centerOffset - landingX);
 
         trackEl.style.transition = "none";
@@ -785,17 +864,17 @@ window.VCS_EXP_ZONE = (function () {
           var won = strip[targetIdx];
           if (won.kind === "jackpot") {
             awardCoreRewards(200, 50, 0, "starlight");
-            if (resEl) resEl.textContent = "★ JACKPOT!! +200 XP · +50 Coins · +1 Starlight Egg!";
+            if (resEl) resEl.textContent = "★ GRAND BONUS!! +200 XP · +50 Coins · +1 Starlight Egg!";
             burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.42, 54);
           } else if (won.kind === "xp") {
             awardCoreRewards(won.amount, 0, 0, null);
-            if (resEl) resEl.textContent = "SO CLOSE to Jackpot! Won " + won.label + "!";
+            if (resEl) resEl.textContent = "Bonus Earned! Claimed " + won.label + "!";
           } else if (won.kind === "coins") {
             awardCoreRewards(0, won.amount, 0, null);
-            if (resEl) resEl.textContent = "1px past Jackpot! Won " + won.label + "!";
+            if (resEl) resEl.textContent = "Bonus Earned! Claimed " + won.label + "!";
           } else {
             awardCoreRewards(0, 0, won.amount, null);
-            if (resEl) resEl.textContent = "So close to Jackpot! Won " + won.label + "!";
+            if (resEl) resEl.textContent = "Bonus Earned! Claimed " + won.label + "!";
           }
 
           if (window.VCS_JUICE && typeof window.VCS_JUICE.playChime === "function") {
@@ -807,10 +886,10 @@ window.VCS_EXP_ZONE = (function () {
           if (spinsLbl) spinsLbl.textContent = String(after.vaultSpins);
           if (after.vaultSpins > 0) {
             spinBtn.disabled = false;
-            spinBtn.textContent = "SPIN AGAIN (" + after.vaultSpins + " Left)";
+            spinBtn.textContent = "CLAIM AGAIN (" + after.vaultSpins + " Left)";
           } else {
             spinBtn.disabled = false;
-            spinBtn.textContent = "Earn Another Spin (Jump to Quick Check →)";
+            spinBtn.textContent = "Earn Another Claim (Jump to Quick Check →)";
             spinBtn.onclick = function () {
               closeVaultModal();
               jumpToNextQuickCheck();
@@ -830,23 +909,36 @@ window.VCS_EXP_ZONE = (function () {
       activeCineEl.parentNode.removeChild(activeCineEl);
     }
     activeCineEl = null;
-    if (!activeModalEl && document.body && !document.querySelector(".pa-modal-backdrop")) {
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock();
+    } else if (!activeModalEl && document.body && !document.querySelector(".pa-modal-backdrop")) {
       document.body.style.overflow = "";
+    }
+    var doneCb = activeCineDone;
+    activeCineDone = null;
+    if (typeof doneCb === "function") {
+      try { doneCb(); } catch (e) { /* ignore */ }
+    }
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+      window.VCS_NOTIFY.onModalClosed("ez-levelup");
     }
   }
 
-  function openLevelUpCinematic(prevLv, newLv, isPreview) {
+  function openLevelUpCinematic(prevLv, newLv, isPreview, onDone) {
     /* Close any duplicate Pet Arena level-up modal cleanly so modals never stack */
     if (window.VCS_PET_ARENA && typeof window.VCS_PET_ARENA.closeAllModals === "function") {
       window.VCS_PET_ARENA.closeAllModals();
     }
     if (activeCineEl) closeLevelUpCinematic();
+    activeCineDone = typeof onDone === "function" ? onDone : null;
 
-    var oldRank = getRpgProgress(LEVEL_XP[Math.max(0, (prevLv || 1) - 1)] || 0).rank;
-    var newRank = getRpgProgress(LEVEL_XP[Math.max(0, (newLv || 2) - 1)] || 0).rank;
+    var core = getCoreState();
+    var oldRank = getRankInfoForLevel(prevLv || 1, core);
+    var newRank = getRankInfoForLevel(newLv || 2, core);
     var passReward = BATTLE_PASS.find(function (p) { return p.lv === newLv; });
 
     var backdrop = document.createElement("div");
+    backdrop.id = "ez-cine-backdrop";
     backdrop.className = "ez-cine-backdrop";
     backdrop.setAttribute("role", "dialog");
     backdrop.setAttribute("aria-modal", "true");
@@ -862,31 +954,32 @@ window.VCS_EXP_ZONE = (function () {
           '<div class="ez-cine-crest" id="ez-cine-crest">' + renderRankCrestSvg(oldRank, 122) + '</div>' +
           '<div class="ez-cine-flash" id="ez-cine-flash" aria-hidden="true"></div>' +
         '</div>' +
-        '<p id="ez-cine-desc" style="margin:0 0 0.85rem;font-size:0.9rem;color:#e2e8f0;line-height:1.45;">' +
+        '<p id="ez-cine-desc" style="margin:0 0 0.95rem;font-size:0.9rem;color:#e2e8f0;line-height:1.45;">' +
           (isPreview
             ? 'Shattering previous tier crest and forging ' + esc(newRank.name) + '!'
-            : 'Unlocked <strong>+1 Free XP Vault Spin</strong>' + (passReward ? ' &amp; Battle Pass Tier ' + newLv + ' (' + esc(passReward.label) + ')!' : '!')) +
+            : 'Unlocked <strong>+1 Free XP Reward Track Claim</strong>' + (passReward ? ' &amp; Mastery Track Tier ' + newLv + ' (' + esc(passReward.label) + ')!' : '!')) +
         '</p>' +
-        '<div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">' +
+        '<div style="display:flex;flex-direction:column;align-items:center;">' +
           '<button type="button" class="ez-cta-primary" id="ez-cine-claim" style="width:100%;">CLAIM &amp; CONTINUE</button>' +
-          '<button type="button" class="ez-muted-link" id="ez-cine-close-link">Close</button>' +
         '</div>' +
       '</div>';
 
     document.body.appendChild(backdrop);
-    document.body.style.overflow = "hidden";
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock(true);
+    } else {
+      document.body.style.overflow = "hidden";
+    }
     activeCineEl = backdrop;
 
     var crestEl = backdrop.querySelector("#ez-cine-crest");
     var flashEl = backdrop.querySelector("#ez-cine-flash");
     var closeBtn = backdrop.querySelector(".ez-modal-close");
     var claimBtn = backdrop.querySelector("#ez-cine-claim");
-    var closeLink = backdrop.querySelector("#ez-cine-close-link");
 
     var doClose = function () { closeLevelUpCinematic(); };
     if (closeBtn) closeBtn.addEventListener("click", doClose);
     if (claimBtn) claimBtn.addEventListener("click", doClose);
-    if (closeLink) closeLink.addEventListener("click", doClose);
     backdrop.addEventListener("click", function (ev) { if (ev.target === backdrop) doClose(); });
 
     if (isReducedMotion()) {
@@ -913,7 +1006,7 @@ window.VCS_EXP_ZONE = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     8. NAVIGATION JUMP, TOP-NAV SALIENCE BADGE & FLASH FOMO TOAST
+     8. NAVIGATION JUMP, TOP-NAV SALIENCE BADGE & STUDY BONUS TOAST
      ------------------------------------------------------------------------ */
   function jumpToNextQuickCheck() {
     if (window.VCS_SKILLS_BRIDGE && typeof window.VCS_SKILLS_BRIDGE.openNextSkill === "function") {
@@ -953,41 +1046,70 @@ window.VCS_EXP_ZONE = (function () {
   }
 
   function maybeShowFlashToast() {
-    /* Periodically show a subtle limited-time Flash Arcane Surge toast on Skills Hub */
+    /* Periodically show a subtle study bonus reminder on Skills Hub (deduplicated with Pet Arena) */
     if (document.getElementById("view-exp") && !document.getElementById("view-exp").hidden) return;
-    if (document.querySelector(".ez-flash-toast")) return;
+    if (document.querySelector(".ez-flash-toast, .pa-toast")) return;
     var ez = loadEzState();
     if (Date.now() - (ez.flashDismissedAt || 0) < 3 * 60 * 1000) return;
 
     setManagedTimeout("flashToast", function () {
-      if (document.hidden || document.querySelector(".ez-flash-toast")) return;
-      var st = loadEzState();
-      var rem = Math.max(60000, (st.flashExpiresAt || (Date.now() + FLASH_WINDOW_MS)) - Date.now());
-      if (rem <= 60000) {
-        rem = FLASH_WINDOW_MS;
-        updateEzState(function (s) { s.flashExpiresAt = Date.now() + FLASH_WINDOW_MS; });
-      }
-      var toast = document.createElement("aside");
-      toast.className = "ez-flash-toast";
-      toast.setAttribute("role", "status");
-      toast.innerHTML =
-        '<div class="ez-flash-toast-top">' +
-          '<span class="ez-flash-pill">FLASH ARCANE SURGE</span>' +
-          '<span class="ez-flash-timer" id="ez-flash-clock">04:59</span>' +
-        '</div>' +
-        '<div style="font-size:0.84rem;font-weight:700;line-height:1.38;">Your <strong>EXP Zone Vault</strong> has unclaimed rewards &amp; active Overdrive multiplier!</div>' +
-        '<div class="ez-flash-actions">' +
-          '<a class="ez-cta-primary ez-cta-sm" href="pets.html?tab=exp">Enter EXP Zone &rarr;</a>' +
-          '<button type="button" class="ez-muted-link" id="ez-flash-dismiss">Not now</button>' +
-        '</div>';
+      if (document.hidden || document.querySelector(".ez-flash-toast, .pa-toast")) return;
+      if (window.VCS_NOTIFY && window.VCS_NOTIFY.isDedupeSuppressed("ambient-nudge-toast")) return;
 
-      document.body.appendChild(toast);
-      var dismiss = toast.querySelector("#ez-flash-dismiss");
-      if (dismiss) {
-        dismiss.addEventListener("click", function () {
-          updateEzState(function (s) { s.flashDismissedAt = Date.now(); });
+      var renderFlashToast = function (done) {
+        if (document.hidden || document.querySelector(".ez-flash-toast, .pa-toast")) {
+          if (done) done();
+          return false;
+        }
+        var st = loadEzState();
+        var rem = Math.max(60000, (st.flashExpiresAt || (Date.now() + FLASH_WINDOW_MS)) - Date.now());
+        if (rem <= 60000) {
+          rem = FLASH_WINDOW_MS;
+          updateEzState(function (s) { s.flashExpiresAt = Date.now() + FLASH_WINDOW_MS; });
+        }
+        var toast = document.createElement("aside");
+        toast.className = "ez-flash-toast";
+        toast.setAttribute("role", "status");
+        toast.innerHTML =
+          '<div class="ez-flash-toast-top">' +
+            '<span class="ez-flash-pill">STUDY BONUS READY</span>' +
+            '<span class="ez-flash-timer" id="ez-flash-clock">04:59</span>' +
+          '</div>' +
+          '<div style="font-size:0.84rem;font-weight:700;line-height:1.38;">Your <strong>EXP Zone Reward Track</strong> has unclaimed study bonuses &amp; an active multiplier!</div>' +
+          '<div class="ez-flash-actions">' +
+            '<a class="ez-cta-primary ez-cta-sm" href="pets.html?tab=exp">Enter EXP Zone &rarr;</a>' +
+            '<button type="button" class="ez-muted-link" id="ez-flash-dismiss">Not now</button>' +
+          '</div>';
+
+        document.body.appendChild(toast);
+        var removeToast = function () {
           if (toast.parentNode) toast.parentNode.removeChild(toast);
+          if (done) done();
+        };
+        var dismiss = toast.querySelector("#ez-flash-dismiss");
+        if (dismiss) {
+          dismiss.addEventListener("click", function () {
+            updateEzState(function (s) { s.flashDismissedAt = Date.now(); });
+            if (window.VCS_NOTIFY) window.VCS_NOTIFY.markAmbientDismissed("ambient-nudge-toast");
+            removeToast();
+          });
+        }
+        return true;
+      };
+
+      if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueToast === "function") {
+        window.VCS_NOTIFY.enqueueToast({
+          id: "ez-flash-toast",
+          dedupeKey: "ambient-nudge-toast",
+          priority: 15,
+          show: renderFlashToast,
+          hide: function () {
+            var existing = document.querySelector(".ez-flash-toast");
+            if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+          }
         });
+      } else {
+        renderFlashToast();
       }
     }, 35000);
   }
@@ -1103,26 +1225,28 @@ window.VCS_EXP_ZONE = (function () {
       );
     }).join("");
 
-    /* 3 Active Endowed Progress / Zeigarnik Bounties */
+    /* 3 Active Study Bounties with dynamic completion/progress titles & aligned footers */
     var bountiesHtml = (ez.bounties || []).map(function (b) {
-      var pct = Math.min(100, Math.round((b.cur / Math.max(1, b.target)) * 100));
-      var ready = b.cur >= b.target;
+      var info = getBountyDisplayInfo(b);
       return (
-        '<div class="ez-bounty-card' + (ready ? ' is-ready ez-holo-foil' : '') + '">' +
+        '<div class="ez-bounty-card' + (info.ready ? ' is-ready ez-holo-foil' : '') + '">' +
           '<div class="ez-bounty-head">' +
-            '<span>' + b.cur + ' / ' + b.target + ' (' + pct + '%)</span>' +
+            '<span>' + info.cur + ' / ' + info.target + ' (' + info.pct + '%)</span>' +
             '<span>+' + b.rewardXp + ' XP · +' + b.rewardCoins + 'c</span>' +
           '</div>' +
-          '<div class="ez-bounty-name">' + esc(b.title) + '</div>' +
-          '<div class="ez-zeig-bar" aria-label="' + pct + '% complete">' +
-            '<div class="ez-zeig-filled" style="width:' + pct + '%;"></div>' +
-            (pct < 100 ? '<div class="ez-zeig-gap" aria-hidden="true"></div>' : '') +
+          '<div class="ez-bounty-name">' + esc(info.title) + '</div>' +
+          (info.subtitle ? '<div class="ez-bounty-sub">' + esc(info.subtitle) + '</div>' : '') +
+          '<div class="ez-bounty-footer">' +
+            '<div class="ez-zeig-bar" aria-label="' + info.pct + '% complete">' +
+              '<div class="ez-zeig-filled" style="width:' + info.pct + '%;"></div>' +
+              (info.pct < 100 ? '<div class="ez-zeig-gap" aria-hidden="true"></div>' : '') +
+            '</div>' +
+            (info.ready
+              ? '<button type="button" class="ez-cta-primary ez-cta-sm" data-ez-claim-bounty="' + esc(b.id) + '">CLAIM BOUNTY</button>'
+              : (b.kind === "skill"
+                ? '<button type="button" class="ez-cta-primary ez-cta-arcane ez-cta-sm" data-ez-jump-check="1">Finish on Skills Hub &rarr;</button>'
+                : '<span class="ez-bounty-hint">' + esc(info.helper) + '</span>')) +
           '</div>' +
-          (ready
-            ? '<button type="button" class="ez-cta-primary ez-cta-sm" data-ez-claim-bounty="' + esc(b.id) + '">CLAIM BOUNTY</button>'
-            : (b.kind === "skill"
-              ? '<button type="button" class="ez-cta-primary ez-cta-arcane ez-cta-sm" data-ez-jump-check="1">Finish on Skills Hub &rarr;</button>'
-              : '<span style="font-size:0.72rem;color:#7dd3fc;font-weight:700;">Answer 1 question below to complete!</span>')) +
         '</div>'
       );
     }).join("");
@@ -1185,25 +1309,25 @@ window.VCS_EXP_ZONE = (function () {
             '</div>' +
           '</div>' +
 
-          /* MASTERY BATTLE PASS TRACK (LV 1-20) */
+          /* MASTERY REWARD TRACK (LV 1-20) */
           '<div class="ez-glass-card">' +
             '<div class="ez-section-head">' +
               '<div>' +
-                '<h3 class="ez-section-title">Mastery Battle Pass Track (Levels 1–20)</h3>' +
-                '<div class="ez-section-sub">Unlock Coins, Mystery Eggs, Water Drops &amp; XP Vault Spins — your next rewards are just 1–2 checks away!</div>' +
+                '<h3 class="ez-section-title">Mastery Reward Track (Levels 1–20)</h3>' +
+                '<div class="ez-section-sub">Unlock Coins, Mystery Eggs, Water Drops &amp; XP Reward Track Claims as you level up!</div>' +
               '</div>' +
               '<span class="ez-lv-chip">' + ez.claimedPassLevels.length + ' / 20 Claimed</span>' +
             '</div>' +
             '<div class="ez-pass-scroll" id="ez-pass-scroll">' + passHtml + '</div>' +
           '</div>' +
 
-          /* ENDOWED PROGRESS BOUNTIES + NEAR-MISS XP VAULT SPINNER */
+          /* ACTIVE ARCANE BOUNTIES + XP REWARD TRACK */
           '<div class="ez-lower-grid">' +
             '<div class="ez-glass-card">' +
               '<div class="ez-section-head">' +
                 '<div>' +
                   '<h3 class="ez-section-title">Active Arcane Bounties</h3>' +
-                  '<div class="ez-section-sub">Almost there — close the pulsing dashed gap to trigger a Critical XP Surge roll!</div>' +
+                  '<div class="ez-section-sub">Complete these active study goals to claim bonus XP, Star Coins, and Water Drops!</div>' +
                 '</div>' +
               '</div>' +
               '<div class="ez-bounty-list">' + bountiesHtml + '</div>' +
@@ -1212,14 +1336,14 @@ window.VCS_EXP_ZONE = (function () {
             '<div class="ez-glass-card ez-vault-card ez-holo-foil">' +
               '<div>' +
                 '<div class="ez-section-head" style="margin-bottom:0.35rem;">' +
-                  '<h3 class="ez-section-title">XP Vault Loot Strip</h3>' +
-                  '<span class="ez-vault-spin-badge" id="ez-vault-spin-count">' + ez.vaultSpins + ' Free ' + (ez.vaultSpins === 1 ? 'Spin' : 'Spins') + '</span>' +
+                  '<h3 class="ez-section-title">XP Reward Track</h3>' +
+                  '<span class="ez-vault-spin-badge" id="ez-vault-spin-count">' + ez.vaultSpins + ' Free ' + (ez.vaultSpins === 1 ? 'Claim' : 'Claims') + '</span>' +
                 '</div>' +
-                '<p style="margin:0;font-size:0.8rem;color:#e2e8f0;line-height:1.42;">Every Level-Up awards a free Vault Spin with a chance at the gleaming <strong>JACKPOT: +200 XP &amp; Starlight Egg</strong>!</p>' +
+                '<p style="margin:0;font-size:0.8rem;color:#e2e8f0;line-height:1.42;">Every Level-Up awards a free Reward Track Claim with a chance at the gleaming <strong>Grand Bonus: +200 XP &amp; Starlight Egg</strong>!</p>' +
               '</div>' +
               '<div style="display:flex;flex-direction:column;gap:0.35rem;">' +
-                '<button type="button" class="ez-cta-primary" id="ez-open-vault-btn" style="width:100%;">OPEN XP VAULT (' + ez.vaultSpins + ')</button>' +
-                '<button type="button" class="ez-muted-link" id="ez-test-crit-btn">Test Critical XP Surge</button>' +
+                '<button type="button" class="ez-cta-primary" id="ez-open-vault-btn" style="width:100%;">OPEN XP REWARD TRACK (' + ez.vaultSpins + ')</button>' +
+                '<button type="button" class="ez-muted-link" id="ez-test-crit-btn">Jump to Next Quick Check &rarr;</button>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -1457,17 +1581,35 @@ window.VCS_EXP_ZONE = (function () {
       }
     });
 
+    /* Reserve top-priority modal slot synchronously before async notifications drain */
+    if (leveledUp && window.VCS_NOTIFY && typeof window.VCS_NOTIFY.reserveModal === "function") {
+      window.VCS_NOTIFY.reserveModal("ez-levelup", 2500);
+    }
+
     /* Launch Glowing Cyan/Violet XP Orbs into top-nav EXP Zone button! */
     launchXpOrbs(anchorEl, 7);
 
-    /* Variable-Ratio CRITICAL XP SURGE roll */
-    triggerCriticalXpSurge(xpEarned || 25, anchorEl, false);
+    /* Variable-Ratio CRITICAL XP SURGE roll (skip visual pop if Level-Up modal is incoming) */
+    if (!leveledUp) {
+      triggerCriticalXpSurge(xpEarned || 25, anchorEl, false);
+    }
 
-    /* Full-Screen AAA Level-Up / Rank-Up Cinematic */
+    /* Full-Screen Level-Up / Rank-Up Cinematic (Priority 1 in VCS_NOTIFY queue) */
     if (leveledUp) {
-      setManagedTimeout("ezLevelCine", function () {
-        openLevelUpCinematic(prevLv, newLv, false);
-      }, 650);
+      if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueModal === "function") {
+        window.VCS_NOTIFY.enqueueModal({
+          id: "ez-levelup",
+          priority: 100,
+          delayMs: 260,
+          show: function (done) {
+            return openLevelUpCinematic(prevLv, newLv, false, done);
+          }
+        });
+      } else {
+        setManagedTimeout("ezLevelCine", function () {
+          openLevelUpCinematic(prevLv, newLv, false);
+        }, 550);
+      }
     }
 
     syncAllViews();

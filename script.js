@@ -241,6 +241,10 @@
       outcome.leveledUp = STATE.getExplorerProgress(s).level > prevLevel;
     });
 
+    if (outcome.leveledUp && window.VCS_NOTIFY && typeof window.VCS_NOTIFY.reserveModal === "function") {
+      window.VCS_NOTIFY.reserveModal("ez-levelup", 2500);
+    }
+
     /* Sensory Juice & Audio */
     if (JUICE) {
       if (outcome.leveledUp || outcome.constellationCompleted) {
@@ -621,15 +625,20 @@
     var qcRendered = false;
 
     details.addEventListener("toggle", function () {
-      updateToggleAllLabel();
       if (details.open) {
         ui.activeCardId = sk.id;
+        if (!isBulkToggling && !allExpanded) {
+          promoteSkillCardToStage(details);
+        }
         if (JUICE) JUICE.playChime("open");
         if (!qcRendered) {
           qcRendered = true;
           renderQuickCheck(qcBox, sk, details, STATE.getState());
         }
       } else {
+        if (!isBulkToggling) {
+          restoreSkillCardToList(details);
+        }
         if (ui.speakingSkillId === sk.id) {
           STATE.stopSpeech();
           ui.speakingSkillId = null;
@@ -637,6 +646,7 @@
         }
         if (ui.activeCardId === sk.id) ui.activeCardId = null;
       }
+      updateToggleAllLabel();
     });
 
     details.querySelector(".read-aloud-btn").addEventListener("click", function (ev) {
@@ -661,6 +671,68 @@
     });
 
     return details;
+  }
+
+  var isBulkToggling = false;
+
+  function restoreSkillCardToList(details) {
+    if (!details || !details._homeList) return;
+    var stage = details.parentElement && details.parentElement.classList.contains("skill-expanded-stage")
+      ? details.parentElement
+      : null;
+    if (!stage) return;
+    var list = details._homeList;
+    var targetIdx = typeof details._homeIdx === "number" ? details._homeIdx : list.children.length;
+    var inserted = false;
+    for (var i = 0; i < list.children.length; i++) {
+      var child = list.children[i];
+      if (typeof child._homeIdx === "number" && child._homeIdx > targetIdx) {
+        list.insertBefore(details, child);
+        inserted = true;
+        break;
+      }
+    }
+    if (!inserted) list.appendChild(details);
+    if (!stage.children.length) stage.hidden = true;
+  }
+
+  function restoreAllStagedCards(closeCards) {
+    document.querySelectorAll(".skill-expanded-stage .skill-item").forEach(function (card) {
+      if (closeCards) card.open = false;
+      restoreSkillCardToList(card);
+    });
+  }
+
+  function promoteSkillCardToStage(details) {
+    if (!details) return;
+    var block = details.closest(".grade-block");
+    if (!block) return;
+    var stage = block.querySelector(".skill-expanded-stage");
+    if (!stage) return;
+
+    /* Collapse & restore any other expanded card in this grade block so 3 columns stay balanced */
+    var prevCards = stage.querySelectorAll(".skill-item");
+    prevCards.forEach(function (other) {
+      if (other !== details) {
+        other.open = false;
+        restoreSkillCardToList(other);
+      }
+    });
+
+    /* Only promote to full-width row when multiple columns are visible */
+    var visibleCols = block.querySelectorAll(".skill-column:not(.is-hidden)").length;
+    if (visibleCols < 2) return;
+
+    if (details.parentElement !== stage) {
+      stage.appendChild(details);
+    }
+    stage.hidden = false;
+    try {
+      var rect = stage.getBoundingClientRect();
+      if (rect.top < 76 || rect.top > window.innerHeight * 0.68) {
+        stage.scrollIntoView({ behavior: JUICE && JUICE.isQuietMotion() ? "auto" : "smooth", block: "nearest" });
+      }
+    } catch (e) { /* ignore */ }
   }
 
   function renderGradeSections() {
@@ -692,6 +764,7 @@
           '<p class="grade-block-focus">' + SHELL.escapeHtml(ga.focus) + '</p>' +
         '</div>' +
         '<div class="constellation-strip" aria-label="Grade Constellations">' + constHtml + '</div>' +
+        '<div class="skill-expanded-stage" hidden aria-label="Active Skill Guide"></div>' +
         '<div class="skill-grid">' +
           '<div class="skill-column skill-column--reading" data-skill="reading">' +
             '<h3 class="skill-heading skill-heading--reading"><span>Reading</span><span class="skill-count-pill">6</span></h3>' +
@@ -718,7 +791,12 @@
       var gradeSkills = DATA.skills.filter(function (s) { return s.gradeGroup === ga.id; });
       gradeSkills.forEach(function (sk) {
         var list = section.querySelector('.skill-column[data-skill="' + sk.domain + '"] .skill-list');
-        if (list) list.appendChild(buildSkillCard(sk, st, featuredMap));
+        if (list) {
+          var cardEl = buildSkillCard(sk, st, featuredMap);
+          cardEl._homeList = list;
+          cardEl._homeIdx = list.children.length;
+          list.appendChild(cardEl);
+        }
       });
 
       host.appendChild(section);
@@ -776,8 +854,9 @@
     ui.skill = "all";
     ui.constellation = "";
     ui.query = "";
-    var searchInput = document.getElementById("skill-search");
-    if (searchInput) searchInput.value = "";
+    var searchInputEl = document.getElementById("skill-search");
+    if (searchInputEl) searchInputEl.value = "";
+    syncSearchClearBtn();
     applyFilters();
 
     var card = document.querySelector('.skill-item[data-id="' + skillId + '"]');
@@ -824,13 +903,28 @@
     var rustySk = DATA.skills.find(function (sk) { return STATE.isSkillRusty(st, sk.id); });
     var urgentCard = null;
     if (!st.scholarMode && farmUrg.wilting > 0) {
-      urgentCard = { tag: "Urgent · My Farm", title: "Crops Wilting on My Farm!", sub: farmUrg.wilting + " plot needs 1 Water Drop to revive", href: "pets.html?tab=farm" };
+      urgentCard = {
+        tag: "Urgent · My Farm",
+        title: (farmUrg.wilting === 1 ? "Crop Wilting" : "Crops Wilting") + " on My Farm!",
+        sub: farmUrg.wilting + " " + (farmUrg.wilting === 1 ? "plot needs" : "plots need") + " 1 Water Drop to revive",
+        href: "pets.html?tab=farm"
+      };
     } else if (rustySk) {
       urgentCard = { tag: "Urgent · Restore Gold", title: "Rusty Skill Ready to Polish", sub: rustySk.title + " (+20 Coins · +1 Drop)", skillId: rustySk.id };
     } else if (!st.scholarMode && farmUrg.ripe > 0) {
-      urgentCard = { tag: "Ready · Harvest", title: farmUrg.ripe + " Ripe Crop Ready to Harvest!", sub: "Roll for Golden 3x or Mythic 5x Coins", href: "pets.html?tab=farm" };
+      urgentCard = {
+        tag: "Ready · Harvest",
+        title: farmUrg.ripe + " Ripe " + (farmUrg.ripe === 1 ? "Crop" : "Crops") + " Ready to Harvest!",
+        sub: "Harvest for Golden 3x or Mythic 5x Coins",
+        href: "pets.html?tab=farm"
+      };
     } else if (!st.scholarMode && farmUrg.drops > 0) {
-      urgentCard = { tag: "Farm Ready", title: farmUrg.drops + " Water Drops Ready!", sub: "Water your Cozy Farm plots to grow crops", href: "pets.html?tab=farm" };
+      urgentCard = {
+        tag: "Farm Ready",
+        title: farmUrg.drops + " Water " + (farmUrg.drops === 1 ? "Drop" : "Drops") + " Ready!",
+        sub: "Water your Cozy Farm plots to grow crops",
+        href: "pets.html?tab=farm"
+      };
     } else {
       urgentCard = { tag: "Boss Challenge", title: "Face The Quote-Bomb Golem", sub: "5-question multi-format Boss gauntlet (+120c)", href: "pets.html?tab=bosses" };
     }
@@ -871,6 +965,7 @@
   var gradeButtons = document.querySelectorAll("[data-grade-filter]");
   var skillButtons = document.querySelectorAll("[data-skill-filter]");
   var searchInput = document.getElementById("skill-search");
+  var searchClearBtn = document.getElementById("skill-search-clear");
   var statusEl = document.getElementById("filter-status");
   var emptyStateEl = document.getElementById("empty-state");
   var resetBtn = document.getElementById("reset-filters");
@@ -878,9 +973,14 @@
   var toggleAllBtn = document.getElementById("toggle-all-skills");
   var allExpanded = false;
 
+  function syncSearchClearBtn() {
+    if (!searchClearBtn || !searchInput) return;
+    searchClearBtn.hidden = !(searchInput.value && searchInput.value.length > 0);
+  }
+
   function updateToggleAllLabel() {
     if (!toggleAllBtn) return;
-    var visible = document.querySelectorAll(".grade-block:not(.is-hidden) .skill-column:not(.is-hidden) .skill-item:not(.is-hidden)");
+    var visible = document.querySelectorAll(".grade-block:not(.is-hidden) .skill-item:not(.is-hidden)");
     var openCount = 0;
     visible.forEach(function (item) { if (item.open) openCount += 1; });
     allExpanded = visible.length > 0 && openCount === visible.length;
@@ -889,6 +989,7 @@
   }
 
   function applyFilters() {
+    syncSearchClearBtn();
     gradeButtons.forEach(function (btn) {
       btn.classList.toggle("is-active", btn.getAttribute("data-grade-filter") === ui.grade);
     });
@@ -907,17 +1008,22 @@
       var gradeMatches = ui.grade === "all" || gradeId === ui.grade;
       var visibleCols = 0;
 
+      /* Evaluate matching across ALL skill cards in this block (including any promoted in .skill-expanded-stage) */
       block.querySelectorAll(".skill-column").forEach(function (col) {
         var dom = col.getAttribute("data-skill");
         var domMatches = ui.skill === "all" || dom === ui.skill;
         var colCount = 0;
 
-        col.querySelectorAll(".skill-item").forEach(function (item) {
+        block.querySelectorAll('.skill-item[data-domain="' + dom + '"]').forEach(function (item) {
           var cid = item.getAttribute("data-constellation");
           var constMatch = !ui.constellation || cid === ui.constellation;
           var textMatch = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
           var matches = gradeMatches && domMatches && constMatch && textMatch;
           item.classList.toggle("is-hidden", !matches);
+          if (!matches && item.parentElement && item.parentElement.classList.contains("skill-expanded-stage")) {
+            item.open = false;
+            restoreSkillCardToList(item);
+          }
           if (matches) colCount += 1;
         });
 
@@ -935,6 +1041,13 @@
       if (grid) {
         grid.classList.toggle("is-single-skill", visibleCols === 1);
         grid.classList.toggle("is-two-skills", visibleCols === 2);
+      }
+      var stage = block.querySelector(".skill-expanded-stage");
+      if (stage) {
+        if (visibleCols < 2 && stage.children.length) {
+          Array.prototype.slice.call(stage.children).forEach(restoreSkillCardToList);
+        }
+        stage.hidden = !gradeMatches || !stage.querySelector(".skill-item:not(.is-hidden)");
       }
       block.classList.toggle("is-hidden", !(gradeMatches && visibleCols > 0));
     });
@@ -1266,6 +1379,15 @@
     });
   }
 
+  if (searchClearBtn && searchInput) {
+    searchClearBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      ui.query = "";
+      applyFilters();
+      searchInput.focus();
+    });
+  }
+
   if (clearConstBtn) {
     clearConstBtn.addEventListener("click", function () {
       ui.constellation = "";
@@ -1287,9 +1409,12 @@
   if (toggleAllBtn) {
     toggleAllBtn.addEventListener("click", function () {
       var targetOpen = !allExpanded;
+      isBulkToggling = true;
+      restoreAllStagedCards(false);
       document
-        .querySelectorAll(".grade-block:not(.is-hidden) .skill-column:not(.is-hidden) .skill-item:not(.is-hidden)")
+        .querySelectorAll(".grade-block:not(.is-hidden) .skill-item:not(.is-hidden)")
         .forEach(function (item) { item.open = targetOpen; });
+      isBulkToggling = false;
       updateToggleAllLabel();
     });
   }

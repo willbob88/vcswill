@@ -188,8 +188,35 @@ window.VCS_SKILLS_HUB_V2 = (function () {
     }
   }
 
-  function setActiveHubTab(tabId) {
-    activeHubTab = tabId;
+  function readHubTabFromUrl() {
+    var params = new URLSearchParams(window.location.search || "");
+    var h = (params.get("hub") || params.get("tab") || "").toLowerCase();
+    var hash = (window.location.hash || "").toLowerCase();
+    if (h === "pz" || h === "project-zero" || hash === "#pz") return "pz";
+    if (h === "decks" || h === "study-decks" || hash === "#decks") return "decks";
+    return "core";
+  }
+
+  function syncHubTabUrl(tabId, historyMode) {
+    if (historyMode === "none" || !window.history || typeof window.history.replaceState !== "function") return;
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.delete("tab");
+      if (tabId === "core") u.searchParams.delete("hub");
+      else u.searchParams.set("hub", tabId);
+      if (u.hash === "#pz" || u.hash === "#decks") u.hash = "";
+      var nextUrl = u.pathname + u.search + u.hash;
+      var curUrl = window.location.pathname + window.location.search + window.location.hash;
+      if (nextUrl === curUrl) return;
+      if (historyMode === "push") window.history.pushState({ vcsHubTab: tabId }, "", nextUrl);
+      else window.history.replaceState({ vcsHubTab: tabId }, "", nextUrl);
+    } catch (e) { /* ignore */ }
+  }
+
+  function setActiveHubTab(tabId, opts) {
+    var o = opts || {};
+    var normalized = (tabId === "pz" || tabId === "decks") ? tabId : "core";
+    activeHubTab = normalized;
     stopMatchTimer();
 
     var coreIds = ["grade-sections"];
@@ -197,27 +224,31 @@ window.VCS_SKILLS_HUB_V2 = (function () {
     if (finderContainer) {
       [".grade-picker", ".finder-toolbar", ".results-bar"].forEach(function (sel) {
         var el = finderContainer.querySelector(sel);
-        if (el) el.hidden = tabId !== "core";
+        if (el) el.hidden = normalized !== "core";
       });
     }
     coreIds.forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.hidden = tabId !== "core";
+      if (el) el.hidden = normalized !== "core";
     });
 
     var pzPanel = document.getElementById("sh-pz-panel");
     var decksPanel = document.getElementById("sh-decks-panel");
-    if (pzPanel) pzPanel.hidden = tabId !== "pz";
-    if (decksPanel) decksPanel.hidden = tabId !== "decks";
+    if (pzPanel) pzPanel.hidden = normalized !== "pz";
+    if (decksPanel) decksPanel.hidden = normalized !== "decks";
 
     document.querySelectorAll(".sh-hub-tab").forEach(function (btn) {
-      var active = btn.getAttribute("data-sh-tab") === tabId;
+      var active = btn.getAttribute("data-sh-tab") === normalized;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", String(active));
     });
 
-    if (tabId === "pz") renderProjectZeroPanel();
-    if (tabId === "decks") renderDecksPanel();
+    if (o.history !== "none") {
+      syncHubTabUrl(normalized, o.history || "push");
+    }
+
+    if (normalized === "pz") renderProjectZeroPanel();
+    if (normalized === "decks") renderDecksPanel();
   }
 
   function mountHubSwitcher() {
@@ -262,8 +293,19 @@ window.VCS_SKILLS_HUB_V2 = (function () {
 
     tabsBar.querySelectorAll(".sh-hub-tab").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        setActiveHubTab(btn.getAttribute("data-sh-tab"));
+        setActiveHubTab(btn.getAttribute("data-sh-tab"), { history: "push" });
       });
+    });
+
+    var initialTab = readHubTabFromUrl();
+    if (initialTab !== "core") {
+      setActiveHubTab(initialTab, { history: "replace" });
+    }
+    window.addEventListener("popstate", function () {
+      var nextTab = readHubTabFromUrl();
+      if (nextTab !== activeHubTab) {
+        setActiveHubTab(nextTab, { history: "none" });
+      }
     });
   }
 
@@ -1099,7 +1141,14 @@ window.VCS_SKILLS_HUB_V2 = (function () {
   function closeImportModal() {
     if (importModalEl && importModalEl.parentNode) importModalEl.parentNode.removeChild(importModalEl);
     importModalEl = null;
-    if (document.body) document.body.style.overflow = "";
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock();
+    } else if (document.body) {
+      document.body.style.overflow = "";
+    }
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+      window.VCS_NOTIFY.onModalClosed("sh-import");
+    }
   }
 
   function openQuizletImportModal() {
@@ -1134,7 +1183,11 @@ window.VCS_SKILLS_HUB_V2 = (function () {
       '</div>';
 
     document.body.appendChild(backdrop);
-    document.body.style.overflow = "hidden";
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock(true);
+    } else if (document.body) {
+      document.body.style.overflow = "hidden";
+    }
     importModalEl = backdrop;
 
     var titleEl = backdrop.querySelector("#sh-imp-title");

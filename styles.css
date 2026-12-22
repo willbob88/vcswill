@@ -451,17 +451,41 @@ h1, h2, h3 {
 .domain-btn--writing.is-active { background: var(--writing); border-color: var(--writing); }
 .domain-btn--thinking.is-active { background: var(--thinking); border-color: var(--thinking); }
 
-.search-wrap { flex: 1 1 240px; max-width: 380px; }
+.search-wrap { position: relative; flex: 1 1 240px; max-width: 380px; }
 .skill-search-input {
   width: 100%;
   min-height: 44px;
-  padding: 0.45rem 0.95rem;
+  padding: 0.45rem 2.55rem 0.45rem 0.95rem;
   border-radius: 999px;
   border: 1.5px solid var(--color-border);
   background: var(--color-bg);
   font-size: 0.9rem;
 }
+.skill-search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .skill-search-input:focus { outline: none; border-color: var(--color-accent); background: #ffffff; }
+.search-clear-btn {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #d5ccb9;
+  background: #f1ece1;
+  color: #4b5550;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+.search-clear-btn:hover { background: #e3dbca; color: #181c1a; border-color: #b7ae9e; }
+.search-clear-btn[hidden] { display: none !important; }
 
 .results-bar {
   display: flex;
@@ -555,6 +579,32 @@ h1, h2, h3 {
 /* ==========================================================================
    3-STATE TACTILE SKILL CARDS & PROGRESSIVE INTERIOR
    ========================================================================== */
+.skill-expanded-stage {
+  margin-bottom: 1.05rem;
+}
+.skill-expanded-stage[hidden] { display: none !important; }
+.skill-expanded-stage .skill-item[open] {
+  border-width: 2px;
+  border-left-width: 6px;
+  box-shadow: 0 12px 30px rgba(24, 28, 26, 0.1);
+}
+.skill-expanded-stage .skill-item[data-domain="reading"] { border-left-color: var(--reading); }
+.skill-expanded-stage .skill-item[data-domain="writing"] { border-left-color: var(--writing); }
+.skill-expanded-stage .skill-item[data-domain="thinking"] { border-left-color: var(--thinking); }
+.skill-expanded-stage .skill-summary {
+  padding: 0.95rem 1.15rem;
+}
+.skill-expanded-stage .skill-body {
+  padding: 1.05rem 1.25rem 1.2rem;
+}
+@media (min-width: 900px) {
+  .skill-expanded-stage .skill-duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
 .skill-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -668,9 +718,12 @@ h1, h2, h3 {
   padding: 0.12rem 0.45rem;
   border-radius: 5px;
 }
-.skill-column--reading .skill-cat-tag { background: var(--reading-soft); color: var(--reading); }
-.skill-column--writing .skill-cat-tag { background: var(--writing-soft); color: var(--writing); }
-.skill-column--thinking .skill-cat-tag { background: var(--thinking-soft); color: var(--thinking); }
+.skill-column--reading .skill-cat-tag,
+.skill-item[data-domain="reading"] .skill-cat-tag { background: var(--reading-soft); color: var(--reading); }
+.skill-column--writing .skill-cat-tag,
+.skill-item[data-domain="writing"] .skill-cat-tag { background: var(--writing-soft); color: var(--writing); }
+.skill-column--thinking .skill-cat-tag,
+.skill-item[data-domain="thinking"] .skill-cat-tag { background: var(--thinking-soft); color: var(--thinking); }
 
 .skill-const-chip {
   font-size: 0.68rem;

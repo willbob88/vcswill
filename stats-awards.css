@@ -724,10 +724,11 @@
    -------------------------------------------------------------------------- */
 .sa-xbox-toast {
   position: fixed;
-  top: 18px;
+  top: 72px;
   left: 50%;
   transform: translate3d(-50%, 0, 0);
   z-index: 1380;
+  pointer-events: none;
   width: min(calc(100vw - 1.5rem), 460px);
   display: flex;
   align-items: center;

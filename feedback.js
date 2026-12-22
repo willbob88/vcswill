@@ -18,14 +18,14 @@ window.VCS_FEEDBACK = (function () {
   var PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
 
   var EXPLORER_LEVELS = [
-    { level: 1, minXp: 0,   title: "Curious Spark",    icon: "✨" },
-    { level: 2, minXp: 25,  title: "Skill Seeker",     icon: "🧭" },
-    { level: 3, minXp: 75,  title: "Sharp Reader",     icon: "📖" },
-    { level: 4, minXp: 150, title: "Craft Builder",    icon: "✍️" },
-    { level: 5, minXp: 250, title: "Critical Thinker", icon: "🧠" },
-    { level: 6, minXp: 400, title: "Commons Scholar",  icon: "🌿" },
-    { level: 7, minXp: 600, title: "Master Analyst",   icon: "⚡" },
-    { level: 8, minXp: 850, title: "VCS Legend",       icon: "👑" }
+    { level: 1, minXp: 0,    title: "Trail Scout",        icon: "🧭" },
+    { level: 2, minXp: 50,   title: "Compass Apprentice", icon: "🧭" },
+    { level: 3, minXp: 130,  title: "Terrain Reader",     icon: "📖" },
+    { level: 4, minXp: 240,  title: "Mapmaker",           icon: "✍️" },
+    { level: 5, minXp: 380,  title: "Horizon Guide",      icon: "🧠" },
+    { level: 6, minXp: 550,  title: "Atlas Keeper",       icon: "🌿" },
+    { level: 7, minXp: 760,  title: "Summit Navigator",   icon: "⚡" },
+    { level: 8, minXp: 1000, title: "Grand Cartographer", icon: "👑" }
   ];
 
   var HAPTICS = {
@@ -908,6 +908,20 @@ window.VCS_FEEDBACK = (function () {
      PERSISTENT VISITOR EXPLORER LEVEL BAR ENGINE
      ------------------------------------------------------------------------ */
   function getVisitorProgress() {
+    if (typeof window !== "undefined" && window.VCS_STATE && typeof window.VCS_STATE.getExplorerProgress === "function") {
+      var st = window.VCS_STATE.getState();
+      var unified = window.VCS_STATE.getExplorerProgress(Object.assign({}, st, { xp: visitorXp }));
+      return {
+        xp: unified.xp,
+        level: unified.level,
+        title: unified.title,
+        icon: "🧭",
+        next: unified.next,
+        pct: unified.pct,
+        xpToNext: unified.xpToNext,
+        areasCount: Object.keys(visitedAreas).length
+      };
+    }
     var cur = EXPLORER_LEVELS[0];
     var next = EXPLORER_LEVELS[1];
     for (var i = 0; i < EXPLORER_LEVELS.length; i++) {

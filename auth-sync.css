@@ -11,6 +11,9 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  flex-shrink: 0;
 }
 
 .as-nav-pill {

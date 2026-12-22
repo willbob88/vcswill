@@ -716,7 +716,7 @@ button { cursor: pointer; }
   grid-template-columns: minmax(330px, 1.08fr) minmax(280px, 0.92fr);
   gap: 1.35rem;
   align-items: end;
-  padding: 224px 1.2rem 1.2rem;
+  padding: 224px 1.2rem 2.1rem;
 }
 
 /* Illustrated Wooden Raised-Bed Timber Frame sitting naturally in meadow grass */
@@ -971,14 +971,15 @@ button { cursor: pointer; }
 .meadow-open-stage {
   position: relative;
   flex: 1;
-  min-height: 230px;
+  min-height: 238px;
+  padding-bottom: 14px;
   width: 100%;
 }
 
 /* Faint Subtle Ground Rings Showing Where the 2 Meadow Prop Slots Sit */
 .meadow-prop-ring {
   position: absolute;
-  bottom: 14px;
+  bottom: 22px;
   width: 82px;
   height: 26px;
   border-radius: 50%;
@@ -1092,15 +1093,18 @@ button { cursor: pointer; }
 .pet-interact-btn:hover { background: #e6f6f0; color: var(--accent); }
 
 .meadow-prop-tray {
+  position: relative;
+  z-index: 6;
   display: flex;
   flex-wrap: wrap;
   gap: 0.38rem;
   align-items: center;
   font-size: 0.76rem;
-  margin-top: 0.55rem;
-  padding: 0.48rem 0.65rem;
+  margin-top: 0.85rem;
+  margin-bottom: 0.2rem;
+  padding: 0.52rem 0.7rem;
   border-radius: 13px;
-  background: rgba(255, 253, 246, 0.88);
+  background: rgba(255, 253, 246, 0.92);
   border: 1px solid rgba(36, 78, 44, 0.22);
   color: #183222;
   backdrop-filter: blur(4px);
@@ -1361,8 +1365,8 @@ body.is-calm-mode .wind-sway-crop {
 .login-day-box.is-today { border-color: var(--gold-bright); background: #fef3c7; font-weight: 800; }
 .login-day-box.is-done { background: #e6f6f0; border-color: var(--reading); }
 
-/* TAB 4: SKILL-CLUSTERED BOSSES & HEROIC WAGER */
-.boss-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-top: 0.85rem; }
+/* TAB 4: SKILL-CLUSTERED BOSSES & BONUS CHALLENGE MODE */
+.boss-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-top: 0.85rem; align-items: stretch; }
 .boss-card {
   background: var(--surface);
   border: 1.5px solid var(--border);
@@ -1372,12 +1376,17 @@ body.is-calm-mode .wind-sway-crop {
   flex-direction: column;
   gap: 0.45rem;
 }
+.boss-card > .action-btn {
+  margin-top: auto;
+  width: 100%;
+}
 .boss-card.is-defeated { border-color: var(--reading); background: #f3fbf7; }
 .boss-battle-stage { max-width: 760px; margin-inline: auto; }
 .boss-hp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 0.85rem; }
 
 /* TAB 5: SHOP, WEEKLY VAULT & EGGS */
 .shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.65rem; }
+.shop-grid--vault { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .shop-card {
   background: var(--bg);
   border: 1.5px solid var(--border);
@@ -1426,8 +1435,8 @@ body.is-calm-mode .wind-sway-crop {
    ========================================================================== */
 @media (max-width: 980px) {
   .exp-arena, .companion-grid, .farm-panorama-stage, .quests-grid { grid-template-columns: 1fr; }
-  .farm-panorama-stage { padding: 204px 1rem 1rem; gap: 1rem; }
-  .farm-meadow-zone { min-height: 270px; }
+  .farm-panorama-stage { padding: 204px 1rem 1.85rem; gap: 1.15rem; }
+  .farm-meadow-zone { min-height: 290px; }
   .boss-grid, .shop-grid, .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .login-days-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1440,7 +1449,7 @@ body.is-calm-mode .wind-sway-crop {
   .care-meters, .care-buttons { grid-template-columns: 1fr; }
   .petpedia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .farm-panorama {
-    min-height: 620px;
+    min-height: 640px;
     background: linear-gradient(180deg, #7EC8E3 0 64px, #5E944D 64px 100%);
   }
   .farm-panorama[data-sky-mood="golden"] {
@@ -1450,7 +1459,7 @@ body.is-calm-mode .wind-sway-crop {
     background: linear-gradient(180deg, #1e2a4a 0 64px, #274731 64px 100%);
   }
   .farm-panorama-svg { top: 52px; }
-  .farm-panorama-stage { padding: 212px 0.7rem 0.9rem; }
+  .farm-panorama-stage { padding: 212px 0.7rem 1.75rem; }
   .farm-sky-toggle { top: 8px; right: 8px; left: 8px; justify-content: center; }
   .farm-sky-btn { padding: 0.22rem 0.5rem; font-size: 0.72rem; }
   .sky-label-full { display: none; }
@@ -1459,6 +1468,6 @@ body.is-calm-mode .wind-sway-crop {
   .farm-tiles-grid { gap: 0.4rem; }
   .farm-tile { min-height: 112px; padding: 0.34rem 0.25rem; }
   .farm-tile svg { max-width: 68px; height: auto; }
-  .farm-meadow-zone { min-height: 250px; }
-  .meadow-open-stage { min-height: 190px; }
+  .farm-meadow-zone { min-height: 270px; }
+  .meadow-open-stage { min-height: 205px; }
 }

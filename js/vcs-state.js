@@ -43,17 +43,37 @@ window.VCS_STATE = (function () {
     wyrm: "lynx"
   };
 
+  /* Single Source of Truth: 20-Level Explorer & RPG Progression Table */
   var EXPLORER_LEVELS = [
-    { level: 1,  minXp: 0,    defaultTitle: "Curious Spark" },
-    { level: 2,  minXp: 50,   defaultTitle: "Skill Seeker" },
-    { level: 3,  minXp: 130,  defaultTitle: "Sharp Reader" },
-    { level: 4,  minXp: 240,  defaultTitle: "Craft Builder" },
-    { level: 5,  minXp: 380,  defaultTitle: "Critical Thinker" },
-    { level: 6,  minXp: 550,  defaultTitle: "Commons Scholar" },
-    { level: 7,  minXp: 760,  defaultTitle: "Master Analyst" },
-    { level: 8,  minXp: 1000, defaultTitle: "VCS Legend" },
-    { level: 9,  minXp: 1300, defaultTitle: "Grand Synthesizer" },
-    { level: 10, minXp: 1650, defaultTitle: "Vermont Luminary" }
+    { level: 1,  minXp: 0,    defaultTitle: "Trail Scout" },
+    { level: 2,  minXp: 50,   defaultTitle: "Compass Apprentice" },
+    { level: 3,  minXp: 130,  defaultTitle: "Terrain Reader" },
+    { level: 4,  minXp: 240,  defaultTitle: "Mapmaker" },
+    { level: 5,  minXp: 380,  defaultTitle: "Horizon Guide" },
+    { level: 6,  minXp: 550,  defaultTitle: "Border Analyst" },
+    { level: 7,  minXp: 760,  defaultTitle: "Atlas Architect" },
+    { level: 8,  minXp: 1000, defaultTitle: "Master Cartographer" },
+    { level: 9,  minXp: 1300, defaultTitle: "World Navigator" },
+    { level: 10, minXp: 1650, defaultTitle: "Grand Cartographer" },
+    { level: 11, minXp: 2050, defaultTitle: "Starlight Pathfinder" },
+    { level: 12, minXp: 2480, defaultTitle: "Continental Scholar" },
+    { level: 13, minXp: 2940, defaultTitle: "Meridian Keeper" },
+    { level: 14, minXp: 3430, defaultTitle: "Expedition Laureate" },
+    { level: 15, minXp: 3950, defaultTitle: "Summit Wayfinder" },
+    { level: 16, minXp: 4500, defaultTitle: "Celestial Surveyor" },
+    { level: 17, minXp: 5080, defaultTitle: "Global Chronicler" },
+    { level: 18, minXp: 5690, defaultTitle: "Astral Navigator" },
+    { level: 19, minXp: 6330, defaultTitle: "Commons Luminary" },
+    { level: 20, minXp: 7000, defaultTitle: "Grand Sovereign" }
+  ];
+
+  /* 5 Medallion Visual Tiers (palette + crest badge tier; display name always comes from getRankTitle) */
+  var RANK_TIERS = [
+    { id: "spark",     minLv: 1,  tag: "Tier I · Initiate",   c1: "#34d399", c2: "#fde047", rim: "#a7f3d0", core: "#065f46" },
+    { id: "ember",     minLv: 3,  tag: "Tier II · Vanguard",  c1: "#fb923c", c2: "#ef4444", rim: "#fde68a", core: "#7c2d12" },
+    { id: "arcane",    minLv: 5,  tag: "Tier III · Adept",    c1: "#38bdf8", c2: "#6366f1", rim: "#bae6fd", core: "#1e3a8a" },
+    { id: "mythic",    minLv: 7,  tag: "Tier IV · Master",    c1: "#c084fc", c2: "#ec4899", rim: "#f5d0fe", core: "#581c87" },
+    { id: "sovereign", minLv: 9,  tag: "Tier V · Ascendant",  c1: "#fde047", c2: "#a855f7", rim: "#ffffff", core: "#3b0764" }
   ];
 
   var ARCHETYPES = {
@@ -62,28 +82,48 @@ window.VCS_STATE = (function () {
       name: "Cartographer",
       subtitle: "Explorer",
       crestColor: "#0d7a5f",
-      ranks: ["Trail Scout", "Compass Apprentice", "Terrain Reader", "Mapmaker", "Horizon Guide", "Border Analyst", "Atlas Architect", "Master Cartographer", "World Navigator", "Grand Cartographer"]
+      ranks: [
+        "Trail Scout", "Compass Apprentice", "Terrain Reader", "Mapmaker", "Horizon Guide",
+        "Border Analyst", "Atlas Architect", "Master Cartographer", "World Navigator", "Grand Cartographer",
+        "Starlight Pathfinder", "Continental Scholar", "Meridian Keeper", "Expedition Laureate", "Summit Wayfinder",
+        "Celestial Surveyor", "Global Chronicler", "Astral Navigator", "Commons Luminary", "Grand Sovereign"
+      ]
     },
     archivist: {
       id: "archivist",
       name: "Archivist",
       subtitle: "Investigator",
       crestColor: "#9a6324",
-      ranks: ["Page Seeker", "Source Clerk", "Document Sleuth", "Primary Keeper", "Chronicle Curator", "Footnote Master", "Archive Fellow", "Chief Archivist", "Memory Keeper", "Grand Archivist"]
+      ranks: [
+        "Page Seeker", "Source Clerk", "Document Sleuth", "Primary Keeper", "Chronicle Curator",
+        "Footnote Master", "Archive Fellow", "Chief Archivist", "Memory Keeper", "Grand Archivist",
+        "Codex Warden", "Manuscript Sage", "Registry Scholar", "Annals Keeper", "Vault Historian",
+        "Royal Chronicler", "Timeless Scribe", "Imperial Curator", "Commons Historian", "Grand Sovereign"
+      ]
     },
     rhetorician: {
       id: "rhetorician",
       name: "Rhetorician",
       subtitle: "Debater",
       crestColor: "#c84b31",
-      ranks: ["Voice Starter", "Claim Builder", "Bridge Crafter", "Seminar Speaker", "Thesis Weaver", "Counterclaim Ace", "Harkness Leader", "Master Rhetorician", "Eloquent Scholar", "Grand Orator"]
+      ranks: [
+        "Voice Starter", "Claim Builder", "Bridge Crafter", "Seminar Speaker", "Thesis Weaver",
+        "Counterclaim Ace", "Harkness Leader", "Master Rhetorician", "Eloquent Scholar", "Grand Orator",
+        "Forum Advocate", "Dialectics Fellow", "Civic Persuader", "Assembly Steward", "Laureate Speaker",
+        "Summit Debater", "Statesman Scribe", "Voice of Reason", "Commons Orator", "Grand Sovereign"
+      ]
     },
     truthseeker: {
       id: "truthseeker",
       name: "Truth-Seeker",
       subtitle: "Analyst",
       crestColor: "#2b54a8",
-      ranks: ["Clue Spotter", "Bias Watch", "Logic Tester", "Fallacy Hunter", "Evidence Auditor", "Systems Thinker", "Lens Synthesist", "Master Truth-Seeker", "Clarity Sentinel", "Grand Analyst"]
+      ranks: [
+        "Clue Spotter", "Bias Watch", "Logic Tester", "Fallacy Hunter", "Evidence Auditor",
+        "Systems Thinker", "Lens Synthesist", "Master Truth-Seeker", "Clarity Sentinel", "Grand Analyst",
+        "Inquiry Fellow", "Method Strategist", "Proof Architect", "Pattern Sage", "Epistemic Guide",
+        "Synthesis Master", "Beacon of Inquiry", "High Investigator", "Commons Polymath", "Grand Sovereign"
+      ]
     }
   };
 
@@ -979,6 +1019,31 @@ window.VCS_STATE = (function () {
     return s.pets[0];
   }
 
+  function getRankTier(level) {
+    var lv = Math.max(1, Math.min(EXPLORER_LEVELS.length, Number(level) || 1));
+    var tier = RANK_TIERS[0];
+    for (var i = 0; i < RANK_TIERS.length; i++) {
+      if (lv >= RANK_TIERS[i].minLv) tier = RANK_TIERS[i];
+    }
+    return tier;
+  }
+
+  function getRankTitle(level, archetypeOrState) {
+    var lv = Math.max(1, Math.min(EXPLORER_LEVELS.length, Number(level) || 1));
+    var archId = null;
+    if (typeof archetypeOrState === "string") {
+      archId = archetypeOrState;
+    } else if (archetypeOrState && typeof archetypeOrState === "object" && archetypeOrState.archetype) {
+      archId = archetypeOrState.archetype;
+    } else {
+      var live = readFreshState();
+      archId = live && live.archetype;
+    }
+    var arch = ARCHETYPES[archId] || ARCHETYPES.cartographer;
+    var levelRow = EXPLORER_LEVELS[lv - 1] || EXPLORER_LEVELS[0];
+    return arch.ranks[Math.min(arch.ranks.length - 1, lv - 1)] || levelRow.defaultTitle;
+  }
+
   function getExplorerProgress(st) {
     var s = st || readFreshState();
     var xp = Math.max(0, Number(s.xp) || 0);
@@ -990,21 +1055,29 @@ window.VCS_STATE = (function () {
         next = EXPLORER_LEVELS[i + 1] || null;
       }
     }
+    var frac = 1;
     var pct = 100;
     var xpToNext = 0;
     if (next) {
       var span = Math.max(1, next.minXp - cur.minXp);
-      pct = Math.min(100, Math.round(((xp - cur.minXp) / span) * 100));
+      frac = Math.max(0, Math.min(1, (xp - cur.minXp) / span));
+      pct = Math.min(100, Math.round(frac * 100));
       xpToNext = Math.max(0, next.minXp - xp);
     }
     var arch = ARCHETYPES[s.archetype] || ARCHETYPES.cartographer;
-    var rankTitle = arch.ranks[Math.min(arch.ranks.length - 1, cur.level - 1)] || cur.defaultTitle;
+    var rankTitle = getRankTitle(cur.level, arch.id);
+    var tier = getRankTier(cur.level);
     return {
       xp: xp,
       level: cur.level,
       title: rankTitle,
+      rankTitle: rankTitle,
       archetype: arch,
+      tier: tier,
+      curMin: cur.minXp,
+      nextMin: next ? next.minXp : null,
       next: next,
+      frac: frac,
       pct: pct,
       xpToNext: xpToNext
     };
@@ -1245,6 +1318,7 @@ window.VCS_STATE = (function () {
   return {
     SCHEMA_VERSION: SCHEMA_VERSION,
     EXPLORER_LEVELS: EXPLORER_LEVELS,
+    RANK_TIERS: RANK_TIERS,
     ARCHETYPES: ARCHETYPES,
     IDENTITY_TITLES: IDENTITY_TITLES,
     getLocalDateKey: getLocalDateKey,
@@ -1270,6 +1344,8 @@ window.VCS_STATE = (function () {
     decodeSaveCode: decodeSaveCode,
     exportBackupFile: exportBackupFile,
     getActivePet: getActivePet,
+    getRankTier: getRankTier,
+    getRankTitle: getRankTitle,
     getExplorerProgress: getExplorerProgress,
     getStreakMultiplier: getStreakMultiplier,
     isStreakAtRisk: isStreakAtRisk,

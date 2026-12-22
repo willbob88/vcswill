@@ -69,6 +69,40 @@ window.VCS_SHELL = (function () {
     return map[archetypeId] || map.cartographer;
   }
 
+  var CLOUD_ICONS = {
+    cloud: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 15.5H15a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 6 7.4 3.5 3.5 0 0 0 5.5 15.5Z"/></svg>',
+    check: '<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L8.2 14.2L15.8 6.4"/></svg>'
+  };
+
+  function readCachedCloudSession() {
+    try {
+      var raw = localStorage.getItem("vcs_auth_session_v1");
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      return (s && s.normId && s.displayName) ? s : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function buildInitialAuthPillHtml() {
+    var session = readCachedCloudSession();
+    if (!session) {
+      return '<div id="as-nav-wrap" class="as-nav-wrap">' +
+        '<button type="button" id="as-nav-pill" class="as-nav-pill" title="Save your XP, Coins, Pets &amp; Progress with a Nickname + 3-Emoji PIN">' +
+          CLOUD_ICONS.cloud + '<span>Save<span class="as-guest-extra"> Progress</span></span>' +
+        '</button>' +
+      '</div>';
+    }
+    return '<div id="as-nav-wrap" class="as-nav-wrap">' +
+      '<button type="button" id="as-nav-pill" class="as-nav-pill is-signed-in" title="Signed in as ' + escapeHtml(session.displayName) + ' — click to sync or switch users">' +
+        '<span aria-hidden="true">' + escapeHtml(session.avatarEmoji || "🦊") + '</span>' +
+        '<span class="as-nav-name">' + escapeHtml(session.displayName) + '</span>' +
+        '<span class="as-sync-tag">' + CLOUD_ICONS.check + ' Saved</span>' +
+      '</button>' +
+    '</div>';
+  }
+
   /* ------------------------------------------------------------------------
      1. MOUNT IDENTICAL STICKY TOP BAR ON EVERY PAGE
      ------------------------------------------------------------------------ */
@@ -105,9 +139,10 @@ window.VCS_SHELL = (function () {
             '<span class="vcs-coin-pill" id="vcs-header-coins" title="Star Coins earned from Quick Checks, EXP Zone, Farm harvests, and Bosses">' +
               ICONS.coin + ' <strong id="vcs-header-coins-val">' + st.coins + '</strong>' +
             '</span>' +
-            '<button type="button" class="vcs-id-chip" id="vcs-header-id-btn" title="Enter or switch your Student ID">' +
+            '<button type="button" class="vcs-id-chip" id="vcs-header-id-btn" hidden aria-hidden="true" title="Enter or switch your Student ID">' +
               ICONS.idBadge + ' <span id="vcs-header-id-text">' + escapeHtml(st.studentId === "guest" ? "Set ID" : st.studentDisplay) + '</span>' +
             '</button>' +
+            buildInitialAuthPillHtml() +
             '<div class="vcs-settings-wrap">' +
               '<button type="button" class="vcs-settings-btn" id="vcs-settings-toggle" aria-expanded="false" aria-haspopup="dialog" aria-label="Open Settings & Backup">' +
                 ICONS.settings +
@@ -123,6 +158,14 @@ window.VCS_SHELL = (function () {
     wireHeaderEvents();
     renderBackupReminderIfNeeded(st);
     maybeShowFirstRunSpotlight(st);
+  }
+
+  function updateHeaderActivePage(nextPage) {
+    if (!nextPage) return;
+    activePage = nextPage;
+    document.querySelectorAll('.vcs-dest-tab[data-dest="skills"], .vcs-dest-tab[data-dest="exp"], .vcs-dest-tab[data-dest="pets"]').forEach(function (tab) {
+      tab.classList.toggle("is-active", tab.getAttribute("data-dest") === activePage);
+    });
   }
 
   function applyUserPrefsToBody(st) {
@@ -262,37 +305,46 @@ window.VCS_SHELL = (function () {
       statusEl.className = "vcs-pop-status" + (isErr ? " is-error" : " is-ok");
     }
 
-    pop.querySelector("#vcs-pop-close").addEventListener("click", closeSettingsPopover);
+    pop.querySelector("#vcs-pop-close").addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      closeSettingsPopover();
+    });
 
-    pop.querySelector("#vcs-set-sound").addEventListener("click", function () {
+    pop.querySelector("#vcs-set-sound").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       if (!window.VCS_JUICE) return;
       var next = window.VCS_JUICE.setSoundEnabled(!window.VCS_JUICE.isSoundEnabled());
       if (next) window.VCS_JUICE.playChime("open");
       renderSettingsPopover();
     });
 
-    pop.querySelector("#vcs-set-motion").addEventListener("click", function () {
+    pop.querySelector("#vcs-set-motion").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       if (!window.VCS_JUICE) return;
       window.VCS_JUICE.setCalmMode(!window.VCS_JUICE.isCalmMode());
       renderSettingsPopover();
     });
 
-    pop.querySelector("#vcs-set-scholar").addEventListener("click", function () {
+    pop.querySelector("#vcs-set-scholar").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       window.VCS_STATE.updateState(function (s) { s.scholarMode = !s.scholarMode; });
       renderSettingsPopover();
     });
 
-    pop.querySelector("#vcs-set-dyslexia").addEventListener("click", function () {
+    pop.querySelector("#vcs-set-dyslexia").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       window.VCS_STATE.updateState(function (s) { s.dyslexiaFont = !s.dyslexiaFont; });
       renderSettingsPopover();
     });
 
-    pop.querySelector("#vcs-set-nuzlocke").addEventListener("click", function () {
+    pop.querySelector("#vcs-set-nuzlocke").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       window.VCS_STATE.updateState(function (s) { s.nuzlockeMode = !s.nuzlockeMode; });
       renderSettingsPopover();
     });
 
-    pop.querySelector("#vcs-save-petname").addEventListener("click", function () {
+    pop.querySelector("#vcs-save-petname").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       var val = (pop.querySelector("#vcs-set-petname").value || "").trim().slice(0, 18);
       if (!val) return;
       window.VCS_STATE.updateState(function (s) {
@@ -314,7 +366,8 @@ window.VCS_SHELL = (function () {
       setStatus("Display Title updated!");
     });
 
-    pop.querySelector("#vcs-copy-save-code").addEventListener("click", function () {
+    pop.querySelector("#vcs-copy-save-code").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       var st = window.VCS_STATE.updateState(function (s) { s.hasBackedUp = true; });
       var code = window.VCS_STATE.encodeSaveCode(st);
       var copyFn = window.VCS_JUICE ? window.VCS_JUICE.copyText : function (t) { return navigator.clipboard.writeText(t); };
@@ -325,13 +378,15 @@ window.VCS_SHELL = (function () {
       });
     });
 
-    pop.querySelector("#vcs-download-vcs").addEventListener("click", function () {
+    pop.querySelector("#vcs-download-vcs").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       window.VCS_STATE.exportBackupFile();
       setStatus("✓ Downloaded .vcs backup file!");
     });
 
     var fileInput = pop.querySelector("#vcs-restore-file-input");
-    pop.querySelector("#vcs-restore-file-btn").addEventListener("click", function () {
+    pop.querySelector("#vcs-restore-file-btn").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       fileInput.click();
     });
     fileInput.addEventListener("change", function () {
@@ -351,7 +406,8 @@ window.VCS_SHELL = (function () {
       fileInput.value = "";
     });
 
-    pop.querySelector("#vcs-load-save-code").addEventListener("click", function () {
+    pop.querySelector("#vcs-load-save-code").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       var raw = (pop.querySelector("#vcs-import-code").value || "").trim();
       var res = window.VCS_STATE.decodeSaveCode(raw);
       if (!res.ok) {
@@ -363,17 +419,20 @@ window.VCS_SHELL = (function () {
       setStatus("✓ Save code verified & restored!");
     });
 
-    pop.querySelector("#vcs-switch-id-in-pop").addEventListener("click", function () {
+    pop.querySelector("#vcs-switch-id-in-pop").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       closeSettingsPopover();
       openStudentIdModal();
     });
 
-    pop.querySelector("#vcs-replay-tour").addEventListener("click", function () {
+    pop.querySelector("#vcs-replay-tour").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       closeSettingsPopover();
       showSpotlight(0);
     });
 
-    pop.querySelector("#vcs-wipe-profile").addEventListener("click", function () {
+    pop.querySelector("#vcs-wipe-profile").addEventListener("click", function (ev) {
+      ev.stopPropagation();
       if (window.confirm("Reset all skills, coins, farm plots, and pets for this Student ID?")) {
         window.VCS_STATE.wipeActiveProfile();
         setStatus("Profile reset.");
@@ -398,10 +457,13 @@ window.VCS_SHELL = (function () {
     if (btn) btn.setAttribute("aria-expanded", "false");
   }
 
+  var globalHeaderListenersBound = false;
+
   function wireHeaderEvents() {
     var toggleBtn = document.getElementById("vcs-settings-toggle");
     var pop = document.getElementById("vcs-settings-popover");
     var idBtn = document.getElementById("vcs-header-id-btn");
+    var earlyAuthPill = document.getElementById("as-nav-pill");
 
     if (toggleBtn && pop) {
       toggleBtn.addEventListener("click", function (ev) {
@@ -410,6 +472,11 @@ window.VCS_SHELL = (function () {
         if (willOpen) renderSettingsPopover();
         pop.hidden = !willOpen;
         toggleBtn.setAttribute("aria-expanded", String(willOpen));
+      });
+      /* Prevent any click inside the popover from bubbling to document outside-click handler,
+         even when innerHTML re-renders detach ev.target mid-bubble */
+      pop.addEventListener("click", function (ev) {
+        ev.stopPropagation();
       });
     }
 
@@ -420,17 +487,31 @@ window.VCS_SHELL = (function () {
       });
     }
 
-    document.addEventListener("click", function (ev) {
-      var p = document.getElementById("vcs-settings-popover");
-      var wrap = document.querySelector(".vcs-settings-wrap");
-      if (p && !p.hidden && wrap && !wrap.contains(ev.target)) {
-        closeSettingsPopover();
-      }
-    });
+    if (earlyAuthPill && !earlyAuthPill._asBound) {
+      earlyAuthPill.addEventListener("click", function () {
+        if (!earlyAuthPill._asBound) {
+          window.__VCS_AUTH_PENDING_CLICK = true;
+        }
+      });
+    }
 
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") closeSettingsPopover();
-    });
+    if (!globalHeaderListenersBound) {
+      globalHeaderListenersBound = true;
+      document.addEventListener("click", function (ev) {
+        var p = document.getElementById("vcs-settings-popover");
+        var wrap = document.querySelector(".vcs-settings-wrap");
+        if (!p || p.hidden || !wrap) return;
+        var path = typeof ev.composedPath === "function" ? ev.composedPath() : null;
+        var inside = path ? (path.indexOf(p) !== -1 || path.indexOf(wrap) !== -1) : (p.contains(ev.target) || wrap.contains(ev.target));
+        if (!inside) {
+          closeSettingsPopover();
+        }
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") closeSettingsPopover();
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -755,9 +836,15 @@ window.VCS_SHELL = (function () {
         '</div>' +
       '</div>';
 
+    syncScrollLock(true);
+
     function dismiss() {
       window.VCS_STATE.updateState(function (s) { s.onboardingDone = true; });
       if (existing.parentNode) existing.parentNode.removeChild(existing);
+      syncScrollLock();
+      if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+        window.VCS_NOTIFY.onModalClosed("spotlight");
+      }
     }
 
     existing.querySelector("#vcs-spot-skip").addEventListener("click", dismiss);
@@ -770,7 +857,44 @@ window.VCS_SHELL = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     6. GENTLE NON-BLOCKING BACKUP REMINDER AT LEVEL 2+
+     6. CENTRALIZED MODAL SCROLL LOCK (ELIMINATES DOUBLE VERTICAL SCROLLBAR)
+     ------------------------------------------------------------------------ */
+  function hasBlockingOverlayOpen() {
+    if (typeof document === "undefined") return false;
+    var selectors = [
+      "#ba-overlay:not([hidden])",
+      "#gz-overlay:not([hidden])",
+      "#sa-overlay:not([hidden])",
+      ".ez-cine-backdrop",
+      ".ez-modal-backdrop",
+      ".pa-modal-backdrop",
+      ".as-modal-backdrop",
+      ".sa-forge-backdrop",
+      ".pb-evo-backdrop",
+      ".sh-modal-backdrop",
+      "#vcs-spotlight-overlay"
+    ];
+    for (var i = 0; i < selectors.length; i++) {
+      if (document.querySelector(selectors[i])) return true;
+    }
+    return false;
+  }
+
+  function syncScrollLock(forceLocked) {
+    if (typeof document === "undefined" || !document.body) return;
+    var locked = forceLocked === true ? true : hasBlockingOverlayOpen();
+    document.documentElement.classList.toggle("vcs-scroll-locked", locked);
+    document.body.classList.toggle("vcs-scroll-locked", locked);
+    document.body.style.overflow = locked ? "hidden" : "";
+  }
+
+  function pluralize(count, singular, plural) {
+    var n = Number(count) || 0;
+    return n === 1 ? singular : (plural || (singular + "s"));
+  }
+
+  /* ------------------------------------------------------------------------
+     7. GENTLE NON-BLOCKING BACKUP REMINDER AT LEVEL 2+
      ------------------------------------------------------------------------ */
   function renderBackupReminderIfNeeded(st) {
     var existing = document.getElementById("vcs-backup-reminder");
@@ -814,9 +938,14 @@ window.VCS_SHELL = (function () {
     ICONS: ICONS,
     escapeHtml: escapeHtml,
     formatRichText: formatRichText,
+    pluralize: pluralize,
     renderArchetypeCrestSvg: renderArchetypeCrestSvg,
     mountHeader: mountHeader,
+    updateHeaderActivePage: updateHeaderActivePage,
     syncHeader: syncHeader,
+    syncScrollLock: syncScrollLock,
+    hasBlockingOverlayOpen: hasBlockingOverlayOpen,
+    closeSettingsPopover: closeSettingsPopover,
     openStudentIdModal: openStudentIdModal,
     openMasteryPass: openMasteryPass,
     showSpotlight: showSpotlight

@@ -850,7 +850,7 @@ window.VCS_BOSS_ARENA = (function () {
         '<button type="button" class="ba-hud-btn' + (bState.freeChallengeAll ? ' is-active' : '') + '" id="ba-freeplay-toggle" title="Toggle Free Challenge to battle any Tier immediately">' +
           (bState.freeChallengeAll ? "🔓 All Tiers Open" : "🔒 Tier Progression") +
         '</button>' +
-        '<button type="button" class="ba-muted-link" id="ba-close-btn">Close</button>' +
+        '<button type="button" class="ba-hud-btn ba-hud-btn--close" id="ba-close-btn" aria-label="Close Boss Battles">&times;</button>' +
       '</div>' +
     '</header>';
   }
@@ -880,6 +880,7 @@ window.VCS_BOSS_ARENA = (function () {
       var tierBosses = DATA.BOSSES.filter(function (b) { return b.tier === t.tier; });
       var unlocked = bState.freeChallengeAll || defeatedCount >= t.unlockAt;
       var tierDefeated = tierBosses.filter(function (b) { return Boolean(bState.defeated[b.id]); }).length;
+      var remBosses = Math.max(1, t.unlockAt - defeatedCount);
 
       return '<section class="ba-glass ba-tier-block">' +
         '<div class="ba-tier-head">' +
@@ -909,7 +910,7 @@ window.VCS_BOSS_ARENA = (function () {
               '<div class="ba-boss-stats-row"><span>HP ' + b.maxHp + '</span><span>+' + b.coins + 'c · +' + b.xp + ' XP</span></div>' +
               (unlocked
                 ? '<button type="button" class="ba-battle-cta" data-ba-fight="' + b.id + '">' + (rec ? "⚔️ Rematch Boss" : "⚔️ Challenge Boss") + '</button>'
-                : '<button type="button" class="ba-battle-cta ba-battle-cta--locked" data-ba-locked="' + t.unlockAt + '">🔒 Defeat ' + Math.max(1, t.unlockAt - defeatedCount) + ' More Bosses</button>') +
+                : '<button type="button" class="ba-battle-cta ba-battle-cta--locked" data-ba-locked="' + t.unlockAt + '">🔒 Defeat ' + remBosses + ' More ' + (remBosses === 1 ? 'Boss' : 'Bosses') + '</button>') +
             '</article>';
           }).join("") +
         '</div>' +
@@ -1432,10 +1433,10 @@ window.VCS_BOSS_ARENA = (function () {
           var resEl = document.getElementById("ba-loot-result");
           if (resEl) {
             resEl.textContent = isJackpot
-              ? "★ JACKPOT! Unlocked " + boss.name + "'s HOLOGRAPHIC BOSS EMBLEM (" + landed.sub + ")!"
-              : "SO CLOSE to the Holographic Emblem! You won " + landed.title + " (" + landed.sub + ")!";
+              ? "★ GRAND BONUS! Unlocked " + boss.name + "'s HOLOGRAPHIC BOSS EMBLEM (" + landed.sub + ")!"
+              : "Boss Reward Claimed: " + landed.title + " (" + landed.sub + ")!";
           }
-          spinBtn.textContent = "✓ Loot Claimed!";
+          spinBtn.textContent = "✓ Reward Claimed!";
         }, dur + 70);
       });
     }
@@ -1527,17 +1528,57 @@ window.VCS_BOSS_ARENA = (function () {
     });
   }
 
-  function openBossTower(bossId) {
+  function isBossUrlActive() {
+    var hash = (window.location.hash || "").toLowerCase();
+    var overlay = (new URLSearchParams(window.location.search || "").get("overlay") || "").toLowerCase();
+    return hash === "#boss-tower" || hash === "#boss-battles" || overlay === "bosses" || overlay === "boss-tower" || overlay === "boss-battles";
+  }
+
+  function cleanBossUrl() {
+    try {
+      var u = new URL(window.location.href);
+      var changed = false;
+      var h = (u.hash || "").toLowerCase();
+      if (h === "#boss-tower" || h === "#boss-battles") { u.hash = ""; changed = true; }
+      var ov = (u.searchParams.get("overlay") || "").toLowerCase();
+      if (ov === "bosses" || ov === "boss-tower" || ov === "boss-battles") { u.searchParams.delete("overlay"); changed = true; }
+      if (changed) window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) { /* ignore */ }
+  }
+
+  function openBossTower(bossId, opts) {
     if (!DATA) return;
+    var o = (opts && typeof opts === "object") ? opts : {};
+    var targetBossId = (typeof bossId === "string") ? bossId : null;
+    if (bossId && typeof bossId === "object") {
+      o = bossId;
+      targetBossId = o.bossId || null;
+    }
+    if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.close === "function") {
+      window.VCS_GEO_ZONE.close({ fromHistory: true });
+    }
     bState = loadBossState();
     buildOverlayDom();
     isOpen = true;
-    document.body.style.overflow = "hidden";
     overlayEl.hidden = false;
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock(true);
+    } else if (document.body) {
+      document.body.style.overflow = "hidden";
+    }
     resizeCanvases();
     startAnimLoop();
 
-    if (bossId && DATA.byId[bossId]) startBattle(bossId, false);
+    if (!o.fromHistory && !isBossUrlActive()) {
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.delete("overlay");
+        u.hash = "boss-tower";
+        window.history.pushState({ vcsOverlay: "boss-tower" }, "", u.pathname + u.search + u.hash);
+      } catch (e) { /* ignore */ }
+    }
+
+    if (targetBossId && DATA.byId[targetBossId]) startBattle(targetBossId, false);
     else renderTowerView();
 
     requestAnimationFrame(function () {
@@ -1545,7 +1586,9 @@ window.VCS_BOSS_ARENA = (function () {
     });
   }
 
-  function closeBossTower() {
+  function closeBossTower(opts) {
+    var o = (opts && typeof opts === "object" && !("target" in opts)) ? opts : {};
+    var wasOpen = isOpen;
     clearAllTimers();
     stopAnimLoop();
     fxParticles = [];
@@ -1554,10 +1597,32 @@ window.VCS_BOSS_ARENA = (function () {
     isTurnAnimating = false;
     isLootSpinning = false;
     isOpen = false;
-    document.body.style.overflow = "";
     if (overlayEl) {
       overlayEl.classList.remove("is-open");
       overlayEl.hidden = true;
+    }
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock();
+    } else if (document.body) {
+      document.body.style.overflow = "";
+    }
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+      window.VCS_NOTIFY.onModalClosed("ba-overlay");
+    }
+    if (wasOpen && !o.fromHistory && isBossUrlActive()) {
+      if (window.history && window.history.state && window.history.state.vcsOverlay === "boss-tower") {
+        window.history.back();
+      } else {
+        cleanBossUrl();
+      }
+    }
+  }
+
+  function syncOverlayFromLocation() {
+    if (isBossUrlActive()) {
+      if (!isOpen) openBossTower(null, { fromHistory: true });
+    } else if (isOpen) {
+      closeBossTower({ fromHistory: true });
     }
   }
 
@@ -1598,6 +1663,9 @@ window.VCS_BOSS_ARENA = (function () {
     if (isOpen) resizeCanvases();
   });
 
+  window.addEventListener("popstate", syncOverlayFromLocation);
+  window.addEventListener("hashchange", syncOverlayFromLocation);
+
   window.addEventListener("vcs:state-changed", function (ev) {
     if (ev && ev.detail && ev.detail.source === "boss-arena") return;
     refreshFromSync();
@@ -1618,8 +1686,8 @@ window.VCS_BOSS_ARENA = (function () {
       obs.observe(panelBosses, { attributes: true, childList: true });
     }
 
-    if ((window.location.hash || "").toLowerCase() === "#boss-tower") {
-      setTimeout(function () { openBossTower(); }, 200);
+    if (isBossUrlActive()) {
+      setTimeout(function () { openBossTower(null, { fromHistory: true }); }, 200);
     }
   }
 

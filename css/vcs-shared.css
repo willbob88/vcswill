@@ -29,6 +29,11 @@ html, body {
   overflow-x: clip;
 }
 
+html.vcs-scroll-locked,
+body.vcs-scroll-locked {
+  overflow: hidden !important;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -115,16 +120,20 @@ body.vcs-dyslexia-font textarea {
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--vcs-muted);
+  color: var(--vcs-ink);
+  background: rgba(255, 255, 255, 0.88);
   text-decoration: none;
-  border: 1.5px solid transparent;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  border: 1.5px solid #cfc6b6;
+  box-shadow: 0 1px 3px rgba(24, 28, 26, 0.06);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
   white-space: nowrap;
 }
 
 .vcs-dest-tab:hover {
-  background: var(--vcs-subtle);
-  color: var(--vcs-ink);
+  background: #ffffff;
+  border-color: var(--vcs-accent);
+  color: var(--vcs-accent);
+  box-shadow: 0 2px 8px rgba(24, 87, 70, 0.12);
 }
 
 .vcs-dest-tab.is-active {
@@ -158,7 +167,7 @@ body.vcs-dyslexia-font textarea {
 }
 
 .vcs-id-chip {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 0.36rem;
   min-height: 44px;
@@ -175,6 +184,12 @@ body.vcs-dyslexia-font textarea {
   max-width: 150px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.vcs-id-chip.is-legacy-visible {
+  display: inline-flex;
+}
+.vcs-id-chip[hidden] {
+  display: none !important;
 }
 .vcs-id-chip:hover {
   border-color: var(--vcs-accent);
@@ -214,11 +229,11 @@ body.vcs-dyslexia-font textarea {
   max-height: min(82vh, 660px);
   overflow-y: auto;
   overflow-x: hidden;
-  background: #ffffff;
+  background: #faf8f3;
   color: var(--vcs-ink);
-  border: 1.5px solid var(--vcs-border);
+  border: 1.5px solid #c5bcac;
   border-radius: 16px;
-  box-shadow: 0 20px 48px rgba(18, 28, 24, 0.22);
+  box-shadow: 0 22px 54px rgba(15, 23, 20, 0.28), 0 4px 12px rgba(15, 23, 20, 0.12);
   padding: 1rem;
   z-index: 400;
 }

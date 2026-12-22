@@ -65,16 +65,16 @@ window.VCS_PET_ARENA = (function () {
     tree: '<svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect x="17" y="24" width="6" height="12" rx="2" fill="#78350f"/><circle cx="14" cy="19" r="8" fill="#16a34a"/><circle cx="26" cy="19" r="8" fill="#22c55e"/><circle cx="20" cy="12" r="9" fill="#ea580c" opacity="0.88"/></svg>'
   };
 
-  /* Flash Shop rotating exclusive cosmetics (5-minute scarcity cycle) */
+  /* Rotating Shop exclusive cosmetics (5-minute refresh cycle) */
   var FLASH_ITEMS = [
-    { id: "flash-maple-aura",    name: "Amber Sugarbush Halo",   coins: 35, shards: 5, tag: "Limited Rotation", desc: "Warm autumn ember shimmer for your companion." },
-    { id: "flash-champlain-gem", name: "Lake Champlain Prism",   coins: 40, shards: 6, tag: "Limited Rotation", desc: "Shimmering deep-teal crystal crest badge." },
-    { id: "flash-quill-charm",   name: "Gilded Scholar Charm",   coins: 30, shards: 4, tag: "Limited Rotation", desc: "Sparkling golden feather emblem for your profile." },
-    { id: "flash-aurora-cape",   name: "Green Mtn Aurora Wrap",  coins: 45, shards: 7, tag: "Limited Rotation", desc: "Rare northern-lights gleam from Mount Mansfield." },
-    { id: "flash-lantern-glow",  name: "Firefly Lantern Charm",  coins: 32, shards: 5, tag: "Limited Rotation", desc: "Cozy glowing twilight lantern companion flair." }
+    { id: "flash-maple-aura",    name: "Amber Sugarbush Halo",   coins: 35, shards: 5, tag: "Featured Rotation", desc: "Warm autumn ember shimmer for your companion." },
+    { id: "flash-champlain-gem", name: "Lake Champlain Prism",   coins: 40, shards: 6, tag: "Featured Rotation", desc: "Shimmering deep-teal crystal crest badge." },
+    { id: "flash-quill-charm",   name: "Gilded Scholar Charm",   coins: 30, shards: 4, tag: "Featured Rotation", desc: "Sparkling golden feather emblem for your profile." },
+    { id: "flash-aurora-cape",   name: "Green Mtn Aurora Wrap",  coins: 45, shards: 7, tag: "Featured Rotation", desc: "Rare northern-lights gleam from Mount Mansfield." },
+    { id: "flash-lantern-glow",  name: "Firefly Lantern Charm",  coins: 32, shards: 5, tag: "Featured Rotation", desc: "Cozy glowing twilight lantern companion flair." }
   ];
 
-  /* Mystery Crate / Egg Loot Table (Blue = Common, Purple = Rare, Gold = Legendary) */
+  /* Mystery Supply Chest Reward Table (Blue = Common, Purple = Rare, Gold = Legendary) */
   var CRATE_LOOT = {
     common: [
       { id: "cr-berry-pack", name: "Sunberry Treat Pouch", desc: "+15 Coins & +2 Star Shards!", coins: 15, shards: 2 },
@@ -86,8 +86,8 @@ window.VCS_PET_ARENA = (function () {
       { id: "cr-prism-lantern",    name: "Twilight Prism Lantern", desc: "+40 Coins & +4 Star Shards!", coins: 40, shards: 4 }
     ],
     legendary: [
-      { id: "cr-starlight-crown",  name: "Starlight Summit Crown", desc: "JACKPOT! +85 Coins & +8 Star Shards!", coins: 85, shards: 8 },
-      { id: "cr-golden-quill-orb", name: "Golden Commons Orb",     desc: "JACKPOT! +95 Coins & +9 Star Shards!", coins: 95, shards: 9 }
+      { id: "cr-starlight-crown",  name: "Starlight Summit Crown", desc: "LEGENDARY BONUS! +85 Coins & +8 Star Shards!", coins: 85, shards: 8 },
+      { id: "cr-golden-quill-orb", name: "Golden Commons Orb",     desc: "LEGENDARY BONUS! +95 Coins & +9 Star Shards!", coins: 95, shards: 9 }
     ]
   };
 
@@ -502,8 +502,13 @@ window.VCS_PET_ARENA = (function () {
     locks.modalOpen = false;
     locks.egg = false;
     locks.wheel = false;
-    if (!activeConfirmEl && document.body) {
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock();
+    } else if (!activeConfirmEl && document.body) {
       document.body.style.overflow = "";
+    }
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+      window.VCS_NOTIFY.onModalClosed("pa-modal");
     }
   }
 
@@ -512,8 +517,13 @@ window.VCS_PET_ARENA = (function () {
       activeConfirmEl.parentNode.removeChild(activeConfirmEl);
     }
     activeConfirmEl = null;
-    if (!activeModalEl && document.body) {
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock();
+    } else if (!activeModalEl && document.body) {
       document.body.style.overflow = "";
+    }
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+      window.VCS_NOTIFY.onModalClosed("pa-confirm");
     }
   }
 
@@ -545,7 +555,11 @@ window.VCS_PET_ARENA = (function () {
     });
 
     document.body.appendChild(backdrop);
-    document.body.style.overflow = "hidden";
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock(true);
+    } else if (document.body) {
+      document.body.style.overflow = "hidden";
+    }
     if (o.isConfirm) activeConfirmEl = backdrop;
     else activeModalEl = backdrop;
     return backdrop;
@@ -565,7 +579,7 @@ window.VCS_PET_ARENA = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     6. MYSTERY EGG / CRATE 2.5s CHOREOGRAPHED REVEAL (PART 2.2)
+     6. MYSTERY SUPPLY CHEST 2.5s CHOREOGRAPHED REVEAL (PART 2.2)
      ------------------------------------------------------------------------ */
   function openMysteryCrate(payWithShards) {
     if (locks.egg || locks.modalOpen) return;
@@ -575,13 +589,15 @@ window.VCS_PET_ARENA = (function () {
 
     if (payWithShards) {
       if ((pa.shards || 0) < costShards) {
-        openLowCoinsPrompt("Need " + (costShards - (pa.shards || 0)) + " more Star Shards to open a Mystery Crate!");
+        var needShards = costShards - (pa.shards || 0);
+        openLowCoinsPrompt("Need " + needShards + " more Star " + (needShards === 1 ? "Shard" : "Shards") + " to open a Mystery Supply Chest!");
         return;
       }
       updateArenaState(function (s) { s.shards = Math.max(0, (s.shards || 0) - costShards); });
     } else {
       if (!spendCoinsSafely(costCoins)) {
-        openLowCoinsPrompt("Need " + Math.max(1, costCoins - getCoins()) + " more Coins to hatch a Mystery Crate!");
+        var needCoins = Math.max(1, costCoins - getCoins());
+        openLowCoinsPrompt("Need " + needCoins + " more " + (needCoins === 1 ? "Coin" : "Coins") + " to open a Mystery Supply Chest!");
         return;
       }
     }
@@ -598,8 +614,8 @@ window.VCS_PET_ARENA = (function () {
     }[rarity];
 
     var dlg = openModal(
-      '<div style="font-size:0.74rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#64748b;">Mystery Egg / Crate</div>' +
-      '<h2 id="pa-crate-title" style="margin:0.2rem 0 0;font-size:1.3rem;">Opening Mystery Crate...</h2>' +
+      '<div style="font-size:0.74rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#64748b;">Mystery Supply Chest</div>' +
+      '<h2 id="pa-crate-title" style="margin:0.2rem 0 0;font-size:1.3rem;">Opening Mystery Supply Chest...</h2>' +
       '<div class="pa-crate-stage" id="pa-crate-stage">' +
         '<div class="pa-crate-beams ' + rarityMeta.beam + '" id="pa-crate-beams"></div>' +
         '<div class="pa-crate-icon pa-egg-shake-1" id="pa-crate-icon">' + SVGS.crate + '</div>' +
@@ -640,13 +656,8 @@ window.VCS_PET_ARENA = (function () {
       }
       if (actsEl) {
         actsEl.innerHTML =
-          '<button type="button" class="pa-cta-primary pa-cta-gold" id="pa-crate-claim">Claim &amp; Continue</button>' +
-          '<button type="button" class="pa-cta-muted" id="pa-crate-close-link">Close</button>';
+          '<button type="button" class="pa-cta-primary pa-cta-gold" id="pa-crate-claim">Claim &amp; Continue</button>';
         actsEl.querySelector("#pa-crate-claim").addEventListener("click", function () {
-          closeActiveModal();
-          renderEngagementDeck();
-        });
-        actsEl.querySelector("#pa-crate-close-link").addEventListener("click", function () {
           closeActiveModal();
           renderEngagementDeck();
         });
@@ -681,7 +692,7 @@ window.VCS_PET_ARENA = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     7. NEAR-MISS DAILY FORAGING SPIN STRIP (PART 2.3)
+     7. DAILY FORAGING REWARD STRIP (PART 2.3)
      ------------------------------------------------------------------------ */
   function openForageSpinModal() {
     if (locks.wheel || locks.modalOpen) return;
@@ -691,8 +702,8 @@ window.VCS_PET_ARENA = (function () {
 
     var dlg = openModal(
       '<div style="font-size:0.74rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#d97706;">Daily Foraging Strip</div>' +
-      '<h2 style="margin:0.2rem 0 0.2rem;font-size:1.25rem;">Spin for Rare Treats &amp; Shards</h2>' +
-      '<p style="margin:0;font-size:0.82rem;color:#4b5550;">Land on a glowing gold <strong>★ LEGENDARY</strong> slot for +50 Coins &amp; +4 Star Shards!</p>' +
+      '<h2 style="margin:0.2rem 0 0.2rem;font-size:1.25rem;">Forage for Treats &amp; Shards</h2>' +
+      '<p style="margin:0;font-size:0.82rem;color:#4b5550;">Land on a glowing gold <strong>★ LEGENDARY</strong> reward for +50 Coins &amp; +4 Star Shards!</p>' +
       '<div class="pa-forage-viewport" id="pa-forage-viewport">' +
         '<div class="pa-forage-pointer" aria-hidden="true"></div>' +
         '<div class="pa-forage-track" id="pa-forage-track"></div>' +
@@ -700,7 +711,7 @@ window.VCS_PET_ARENA = (function () {
       '<div id="pa-forage-result" style="min-height:28px;font-size:0.86rem;font-weight:800;color:#185746;margin-bottom:0.65rem;"></div>' +
       '<div style="display:flex;flex-direction:column;align-items:center;gap:0.35rem;">' +
         '<button type="button" class="pa-cta-primary pa-cta-gold pa-cta-pulse" id="pa-spin-go">' +
-          (isFree ? "Spin Free Daily Forage!" : "Spin Again (" + costCoins + " Coins)") +
+          (isFree ? "Claim Free Daily Forage!" : "Forage Again (" + costCoins + " Coins)") +
         '</button>' +
         '<button type="button" class="pa-cta-muted" id="pa-spin-close">Not now</button>' +
       '</div>'
@@ -721,19 +732,17 @@ window.VCS_PET_ARENA = (function () {
       { id: "leg",tier: "legendary", label: "★ LEGENDARY",    coins: 50, shards: 4 }
     ];
 
-    function buildStrip(isJackpot) {
+    function buildStrip(isLegendary) {
       var list = [];
       for (var i = 0; i < 34; i++) {
         list.push(SLOT_TYPES[i % 5]);
       }
-      /* Scatter a few tantalizing gold Legendary slots along the strip */
       list[8] = SLOT_TYPES[5];
       list[17] = SLOT_TYPES[5];
       var stopIdx = 26;
-      if (isJackpot) {
+      if (isLegendary) {
         list[stopIdx] = SLOT_TYPES[5];
       } else {
-        /* Place glowing LEGENDARY right before stopIdx so pointer slows & ticks 2px past it! */
         list[stopIdx - 1] = SLOT_TYPES[5];
         list[stopIdx] = SLOT_TYPES[Math.floor(Math.random() * 5)];
       }
@@ -761,7 +770,8 @@ window.VCS_PET_ARENA = (function () {
       if (!freeNow) {
         if (!spendCoinsSafely(costCoins)) {
           closeActiveModal();
-          openLowCoinsPrompt("Need " + Math.max(1, costCoins - getCoins()) + " more Coins to spin again!");
+          var needF = Math.max(1, costCoins - getCoins());
+          openLowCoinsPrompt("Need " + needF + " more " + (needF === 1 ? "Coin" : "Coins") + " to forage again!");
           return;
         }
       } else {
@@ -776,8 +786,8 @@ window.VCS_PET_ARENA = (function () {
       spinBtn.disabled = true;
       if (resEl) resEl.textContent = "Foraging the Vermont woods...";
 
-      var isJackpot = Math.random() < 0.18;
-      var stripData = buildStrip(isJackpot);
+      var isLegendary = Math.random() < 0.18;
+      var stripData = buildStrip(isLegendary);
       var winner = stripData.list[stripData.stopIdx];
       renderStrip(stripData.list);
 
@@ -785,11 +795,10 @@ window.VCS_PET_ARENA = (function () {
       var slotStep = 112;
       var vpMid = (vpEl ? vpEl.clientWidth : 440) * 0.5;
       var winLeftEdge = 8 + stripData.stopIdx * slotStep;
-      /* On non-jackpot rolls, stop just 2px past the glowing Legendary boundary! */
-      var targetPointInStrip = isJackpot ? (winLeftEdge + 52) : (winLeftEdge + 2);
+      var targetPointInStrip = winLeftEdge + 52;
       var shiftX = Math.max(0, targetPointInStrip - vpMid);
 
-      var durationMs = isQuietMotion() ? 180 : 3800;
+      var durationMs = isQuietMotion() ? 180 : 3200;
       void trackEl.offsetWidth;
       trackEl.style.transition = "transform " + durationMs + "ms cubic-bezier(0.08, 0.88, 0.14, 1)";
       trackEl.style.transform = "translateX(-" + Math.round(shiftX) + "px)";
@@ -802,16 +811,16 @@ window.VCS_PET_ARENA = (function () {
         recordCareTouch(false);
 
         if (resEl) {
-          resEl.innerHTML = isJackpot
-            ? '🌟 JACKPOT! Won <strong>+50 Coins &amp; +4 Star Shards!</strong>'
-            : '😲 <strong>SO CLOSE!</strong> Just 2px past ★ LEGENDARY — won <strong>' + escapeHtml(winner.label) + '</strong>!';
+          resEl.innerHTML = isLegendary
+            ? '🌟 ★ LEGENDARY find! Earned <strong>+50 Coins &amp; +4 Star Shards!</strong>'
+            : '🌿 Great forage! Earned <strong>' + escapeHtml(winner.label) + '</strong>!';
         }
-        if (window.VCS_JUICE) window.VCS_JUICE.playChime(isJackpot ? "mythic" : 3);
-        if (isJackpot) spawnConfettiBurst(vpEl, 30);
+        if (window.VCS_JUICE) window.VCS_JUICE.playChime(isLegendary ? "mythic" : 3);
+        if (isLegendary) spawnConfettiBurst(vpEl, 30);
 
         locks.wheel = false;
         spinBtn.disabled = false;
-        spinBtn.textContent = "Spin Again (" + costCoins + " Coins)";
+        spinBtn.textContent = "Forage Again (" + costCoins + " Coins)";
         renderEngagementDeck();
         syncNavAffordances();
       }, durationMs + 80);
@@ -1038,34 +1047,64 @@ window.VCS_PET_ARENA = (function () {
 
     setManagedTimeout("phantomToast", function () {
       var curPet = getPetInfo();
-      if (curPet.scholarMode || document.querySelector(".pa-toast")) return;
-      updateArenaState(function (s) { s.phantomUnread = Math.min(3, (s.phantomUnread || 0) + 1); });
-      syncNavAffordances();
+      if (curPet.scholarMode || document.querySelector(".pa-toast, .ez-flash-toast")) return;
+      if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.isDedupeSuppressed === "function" && window.VCS_NOTIFY.isDedupeSuppressed("ambient-nudge-toast")) {
+        return;
+      }
 
-      var messages = [
-        curPet.name + " found something shiny in the meadow!",
-        curPet.name + " is thinking about you — come say hi!",
-        curPet.name + " spotted a glowing Star Shard waiting for you!"
-      ];
-      var chosen = messages[Math.floor(Math.random() * messages.length)];
+      var mountToast = function (done) {
+        if (document.querySelector(".pa-toast, .ez-flash-toast")) {
+          if (done) done();
+          return false;
+        }
+        updateArenaState(function (s) { s.phantomUnread = Math.min(3, (s.phantomUnread || 0) + 1); });
+        syncNavAffordances();
 
-      var toast = document.createElement("aside");
-      toast.className = "pa-toast";
-      toast.setAttribute("role", "status");
-      toast.innerHTML =
-        '<div class="pa-toast-head">' +
-          '<span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:#fef3c7;">' + SVGS.shard + '</span>' +
-          '<div style="flex:1;min-width:0;font-size:0.84rem;font-weight:700;color:#181c1a;">' + escapeHtml(chosen) + '</div>' +
-        '</div>' +
-        '<div class="pa-toast-actions">' +
-          '<a class="pa-cta-primary pa-cta-gold" style="min-height:38px;padding:0.35rem 0.78rem;font-size:0.78rem;" href="pets.html">Check Pet Arena &rarr;</a>' +
-          '<button type="button" class="pa-cta-muted" id="pa-toast-dismiss">Not now</button>' +
-        '</div>';
+        var messages = [
+          curPet.name + " found something shiny in the meadow!",
+          curPet.name + " is thinking about you — come say hi!",
+          curPet.name + " spotted a glowing Star Shard waiting for you!"
+        ];
+        var chosen = messages[Math.floor(Math.random() * messages.length)];
 
-      document.body.appendChild(toast);
-      toast.querySelector("#pa-toast-dismiss").addEventListener("click", function () {
-        if (toast.parentNode) toast.parentNode.removeChild(toast);
-      });
+        var toast = document.createElement("aside");
+        toast.className = "pa-toast";
+        toast.setAttribute("role", "status");
+        toast.innerHTML =
+          '<div class="pa-toast-head">' +
+            '<span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:#fef3c7;">' + SVGS.shard + '</span>' +
+            '<div style="flex:1;min-width:0;font-size:0.84rem;font-weight:700;color:#181c1a;">' + escapeHtml(chosen) + '</div>' +
+          '</div>' +
+          '<div class="pa-toast-actions">' +
+            '<a class="pa-cta-primary pa-cta-gold" style="min-height:38px;padding:0.35rem 0.78rem;font-size:0.78rem;" href="pets.html">Check Pet Arena &rarr;</a>' +
+            '<button type="button" class="pa-cta-muted" id="pa-toast-dismiss">Not now</button>' +
+          '</div>';
+
+        document.body.appendChild(toast);
+        toast.querySelector("#pa-toast-dismiss").addEventListener("click", function () {
+          if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.markAmbientDismissed === "function") {
+            window.VCS_NOTIFY.markAmbientDismissed("ambient-nudge-toast");
+          }
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+          if (done) done();
+        });
+        return true;
+      };
+
+      if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueToast === "function") {
+        window.VCS_NOTIFY.enqueueToast({
+          id: "pa-phantom-toast",
+          dedupeKey: "ambient-nudge-toast",
+          priority: 10,
+          show: mountToast,
+          hide: function () {
+            var existing = document.querySelector(".pa-toast");
+            if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+          }
+        });
+      } else {
+        mountToast();
+      }
     }, PHANTOM_DELAY_MS);
   }
 
@@ -1137,8 +1176,8 @@ window.VCS_PET_ARENA = (function () {
     return [
       "Ooh, are we doing a Quick Check next? I can almost taste those bonus Coins!",
       "I'm at " + pa.evolutionSteps + "/4 steps toward my next evolution surge — just 1 more!",
-      mood.sad ? "A quick snack or 1 Quick Check will chase my raincloud away!" : "Try the Daily Forage wheel — the golden ★ LEGENDARY slot is glowing!",
-      "We've collected " + (pa.shards || 0) + " Star Shards together! Want to open a Mystery Crate?"
+      mood.sad ? "A quick snack or 1 Quick Check will chase my raincloud away!" : "Try the Daily Forage strip — the golden ★ LEGENDARY reward is glowing!",
+      "We've collected " + (pa.shards || 0) + " Star Shards together! Want to open a Mystery Supply Chest?"
     ];
   }
 
@@ -1169,7 +1208,7 @@ window.VCS_PET_ARENA = (function () {
       var pa = loadArenaState();
       var now = Date.now();
 
-      /* Flash Shop live ticking countdown + auto rotation */
+      /* Rotating Shop live ticking countdown + auto rotation */
       var flashClockEl = document.getElementById("pa-flash-clock");
       if (flashClockEl) {
         var rem = Math.max(0, (pa.flashExpiresAt || 0) - now);
@@ -1183,7 +1222,7 @@ window.VCS_PET_ARENA = (function () {
         }
         var m = String(Math.floor(rem / 60000)).padStart(2, "0");
         var sc = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
-        flashClockEl.textContent = "Expires in " + m + ":" + sc;
+        flashClockEl.textContent = "Refreshes in " + m + ":" + sc;
       }
 
       /* Shake Tree cooldown countdown */
@@ -1273,56 +1312,56 @@ window.VCS_PET_ARENA = (function () {
           '</div>' +
         '</div>' +
 
-        /* 4 Operant Activity Cards */
+        /* 4 Study & Companion Activity Cards */
         '<div class="pa-cards-grid">' +
-          /* Card 1: Mystery Egg / Crate 2.5s Reveal */
+          /* Card 1: Mystery Supply Chest 2.5s Reveal */
           '<div class="pa-card">' +
             '<div>' +
-              '<span class="pa-card-kicker">Variable Jackpot</span>' +
-              '<h3 class="pa-card-title">Mystery Crate</h3>' +
+              '<span class="pa-card-kicker">Study Reward</span>' +
+              '<h3 class="pa-card-title">Mystery Supply Chest</h3>' +
               '<p class="pa-card-desc">Blue Common, Purple Rare, or Gold Legendary reveal with bonus Shards!</p>' +
             '</div>' +
             '<div style="display:flex;flex-direction:column;gap:0.35rem;">' +
-              '<button type="button" class="pa-cta-primary pa-cta-violet" id="pa-open-crate-coins">Hatch Crate (30c)</button>' +
+              '<button type="button" class="pa-cta-primary pa-cta-violet" id="pa-open-crate-coins">Open Chest (30c)</button>' +
               '<button type="button" class="pa-convert-btn" style="width:100%;" id="pa-open-crate-shards">Use 5 Star Shards</button>' +
             '</div>' +
           '</div>' +
 
-          /* Card 2: Near-Miss Daily Foraging Spin Wheel */
+          /* Card 2: Daily Foraging Reward Strip */
           '<div class="pa-card">' +
             '<div>' +
               '<span class="pa-card-kicker">Daily Foraging</span>' +
-              '<h3 class="pa-card-title">Forage Spin Strip</h3>' +
-              '<p class="pa-card-desc">Spin for bonus Coins, Star Shards, or hit the glowing ★ LEGENDARY jackpot!</p>' +
+              '<h3 class="pa-card-title">Forage Reward Strip</h3>' +
+              '<p class="pa-card-desc">Forage for bonus Coins, Star Shards, or find the glowing ★ LEGENDARY reward!</p>' +
             '</div>' +
             '<button type="button" class="pa-cta-primary pa-cta-gold' + (!pa.freeSpinUsedToday ? " pa-cta-pulse" : "") + '" id="pa-open-forage-btn">' +
-              (!pa.freeSpinUsedToday ? "Free Daily Spin!" : "Spin Forage (15c)") +
+              (!pa.freeSpinUsedToday ? "Free Daily Forage!" : "Forage Again (15c)") +
             '</button>' +
           '</div>' +
 
-          /* Card 3: Pull-to-Refresh / Shake Tree Slot */
+          /* Card 3: Meadow Bonus / Shake Maple Tree Bonus */
           '<div class="pa-card">' +
             '<div>' +
-              '<span class="pa-card-kicker">Quick Micro-Slot</span>' +
-              '<h3 class="pa-card-title">Shake Maple Tree</h3>' +
+              '<span class="pa-card-kicker">Meadow Bonus</span>' +
+              '<h3 class="pa-card-title">Shake Maple Tree Bonus</h3>' +
               '<p class="pa-card-desc">' + escapeHtml(pa.lastTreeMsg || "Give the Vermont maple a shake for surprise Coins, Treats, or Shards!") + '</p>' +
             '</div>' +
             '<button type="button" class="pa-cta-primary" data-pa-shake-btn="1">' + SVGS.tree + ' <span>Shake Maple Tree</span></button>' +
           '</div>' +
 
-          /* Card 4: Artificial Scarcity Flash Shop */
+          /* Card 4: Rotating Shop */
           '<div class="pa-card pa-card--flash">' +
             '<div>' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.25rem;flex-wrap:wrap;">' +
-                '<span class="pa-card-kicker" style="color:#9a3412;">⚡ Flash Shop</span>' +
-                '<span class="pa-flash-timer" id="pa-flash-clock">Expires in ' + fMin + ':' + fSec + '</span>' +
+                '<span class="pa-card-kicker" style="color:#9a3412;">✦ Rotating Shop</span>' +
+                '<span class="pa-flash-timer" id="pa-flash-clock">Refreshes in ' + fMin + ':' + fSec + '</span>' +
               '</div>' +
               '<h3 class="pa-card-title">' + escapeHtml(flashItem.name) + '</h3>' +
               '<p class="pa-card-desc">' + escapeHtml(flashItem.desc) + ' <em>(' + flashItem.tag + ')</em></p>' +
             '</div>' +
             (ownsFlash
               ? '<span class="pa-online-pill" style="justify-content:center;">✓ Unlocked in Collection</span>'
-              : '<button type="button" class="pa-cta-primary pa-cta-gold" id="pa-buy-flash-btn">Grab Now (' + flashItem.coins + 'c or ' + flashItem.shards + ' Shards)</button>') +
+              : '<button type="button" class="pa-cta-primary pa-cta-gold" id="pa-buy-flash-btn">Unlock Item (' + flashItem.coins + 'c or ' + flashItem.shards + ' Shards)</button>') +
           '</div>' +
         '</div>' +
 
@@ -1463,10 +1502,27 @@ window.VCS_PET_ARENA = (function () {
       syncNavAffordances();
 
       if (d.leveledUp && d.newLevel > (pa.lastCelebratedLevel || 1)) {
-        var prog = window.VCS_STATE ? window.VCS_STATE.getExplorerProgress(window.VCS_STATE.getState()) : { title: "Commons Scholar" };
-        setManagedTimeout("lvUpModal", function () {
-          showLevelUpFanfare(d.newLevel, prog.title);
-        }, 550);
+        if (window.VCS_EXP_ZONE) {
+          /* EXP Zone owns the primary Level-Up cinematic (#ez-cine-backdrop); grant Star Shards quietly */
+          updateArenaState(function (s) {
+            s.lastCelebratedLevel = Math.max(s.lastCelebratedLevel || 1, d.newLevel);
+            s.shards = (s.shards || 0) + 2;
+          });
+        } else {
+          var prog = window.VCS_STATE ? window.VCS_STATE.getExplorerProgress(window.VCS_STATE.getState()) : { title: "Trail Scout" };
+          if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueModal === "function") {
+            window.VCS_NOTIFY.enqueueModal({
+              id: "pa-levelup",
+              priority: 95,
+              delayMs: 280,
+              show: function () { showLevelUpFanfare(d.newLevel, prog.title); }
+            });
+          } else {
+            setManagedTimeout("lvUpModal", function () {
+              showLevelUpFanfare(d.newLevel, prog.title);
+            }, 550);
+          }
+        }
       }
     });
 
@@ -1481,10 +1537,26 @@ window.VCS_PET_ARENA = (function () {
       syncNavAffordances();
 
       if (d.leveledUp && d.newLevel > (pa.lastCelebratedLevel || 1)) {
-        var prog = window.VCS_STATE ? window.VCS_STATE.getExplorerProgress(window.VCS_STATE.getState()) : { title: "Commons Scholar" };
-        setManagedTimeout("lvUpModal", function () {
-          showLevelUpFanfare(d.newLevel, prog.title);
-        }, 450);
+        if (window.VCS_EXP_ZONE) {
+          updateArenaState(function (s) {
+            s.lastCelebratedLevel = Math.max(s.lastCelebratedLevel || 1, d.newLevel);
+            s.shards = (s.shards || 0) + 2;
+          });
+        } else {
+          var prog = window.VCS_STATE ? window.VCS_STATE.getExplorerProgress(window.VCS_STATE.getState()) : { title: "Trail Scout" };
+          if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueModal === "function") {
+            window.VCS_NOTIFY.enqueueModal({
+              id: "pa-levelup",
+              priority: 95,
+              delayMs: 280,
+              show: function () { showLevelUpFanfare(d.newLevel, prog.title); }
+            });
+          } else {
+            setManagedTimeout("lvUpModal", function () {
+              showLevelUpFanfare(d.newLevel, prog.title);
+            }, 450);
+          }
+        }
       }
     });
 

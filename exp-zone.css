@@ -15,6 +15,19 @@
 /* --------------------------------------------------------------------------
    1. TOP-NAV SALIENCE HIJACKING (RED BADGE + DIAGONAL SHIMMER + IMPACT PULSE)
    -------------------------------------------------------------------------- */
+.vcs-dest-tab[data-dest="exp"]:not(.is-active) {
+  background: rgba(238, 242, 255, 0.94);
+  border: 1.5px solid rgba(99, 102, 241, 0.45);
+  color: #1e1b4b;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.12);
+}
+
+.vcs-dest-tab[data-dest="exp"]:not(.is-active):hover {
+  background: #e0e7ff;
+  border-color: rgba(79, 70, 229, 0.72);
+  color: #1e1b4b;
+}
+
 .vcs-dest-tab[data-dest="exp"].ez-nav-enhanced {
   position: relative;
   overflow: visible;
@@ -708,7 +721,42 @@
   color: #f8fafc;
 }
 
-/* Endowed Progress Bar with Pulsing Dashed Empty Slice (Zeigarnik Trap) */
+.ez-bounty-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fde68a;
+  line-height: 1.25;
+}
+
+.ez-bounty-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+}
+
+.ez-bounty-footer .ez-cta-primary {
+  width: 100%;
+}
+
+.ez-bounty-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(125, 211, 252, 0.26);
+  font-size: 0.73rem;
+  color: #bae6fd;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Endowed Progress Bar with Pulsing Dashed Empty Slice */
 .ez-zeig-bar {
   position: relative;
   height: 12px;
@@ -998,13 +1046,20 @@
   width: min(490px, 100%);
   max-height: 92vh;
   overflow-y: auto;
-  border-radius: 26px;
-  padding: 1.55rem 1.4rem 1.35rem;
+  border-radius: 22px;
+  padding: 2.25rem 1.65rem 1.5rem;
   text-align: center;
   color: #ffffff;
   background: linear-gradient(165deg, rgba(16, 22, 52, 0.96), rgba(34, 20, 68, 0.96));
   border: 2px solid rgba(253, 224, 71, 0.68);
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72), 0 0 46px rgba(253, 224, 71, 0.34);
+}
+
+.ez-cine-card .ez-modal-close {
+  top: 0.95rem;
+  right: 0.95rem;
+  width: 42px;
+  height: 42px;
 }
 
 .ez-cine-stage {

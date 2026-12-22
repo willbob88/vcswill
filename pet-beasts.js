@@ -956,8 +956,13 @@ window.VCS_BEASTS = (function () {
     }
     cutsceneEl = null;
     cutsceneActive = false;
-    if (document.body && !document.querySelector(".pa-modal-backdrop")) {
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock();
+    } else if (document.body && !document.querySelector(".pa-modal-backdrop")) {
       document.body.style.overflow = "";
+    }
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+      window.VCS_NOTIFY.onModalClosed("pb-evo");
     }
   }
 
@@ -998,7 +1003,11 @@ window.VCS_BEASTS = (function () {
       '</div>';
 
     document.body.appendChild(backdrop);
-    document.body.style.overflow = "hidden";
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock(true);
+    } else if (document.body) {
+      document.body.style.overflow = "hidden";
+    }
     cutsceneEl = backdrop;
 
     var closeBtn = backdrop.querySelector(".pb-evo-close");

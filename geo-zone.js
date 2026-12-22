@@ -1787,8 +1787,8 @@ window.VCS_GEO_ZONE = (function () {
           var resEl = document.getElementById("gz-chest-result");
           if (resEl) {
             resEl.textContent = isJackpot
-              ? "LEGENDARY WORLD STAMP JACKPOT! Claimed " + landedPrize.title + " (" + landedPrize.sub + ")!"
-              : "SO CLOSE to Legendary! You claimed " + landedPrize.title + " (" + landedPrize.sub + ")!";
+              ? "LEGENDARY WORLD STAMP BONUS! Claimed " + landedPrize.title + " (" + landedPrize.sub + ")!"
+              : "Atlas Chest Reward! You claimed " + landedPrize.title + " (" + landedPrize.sub + ")!";
           }
 
           if (spinBtn) {
@@ -2065,17 +2065,51 @@ window.VCS_GEO_ZONE = (function () {
     wireMapInteractions();
   }
 
+  function isGeoUrlActive() {
+    var hash = (window.location.hash || "").toLowerCase();
+    var overlay = (new URLSearchParams(window.location.search || "").get("overlay") || "").toLowerCase();
+    return hash === "#geo-zone" || overlay === "geo" || overlay === "geo-zone";
+  }
+
+  function cleanGeoUrl() {
+    try {
+      var u = new URL(window.location.href);
+      var changed = false;
+      if ((u.hash || "").toLowerCase() === "#geo-zone") { u.hash = ""; changed = true; }
+      var ov = (u.searchParams.get("overlay") || "").toLowerCase();
+      if (ov === "geo" || ov === "geo-zone") { u.searchParams.delete("overlay"); changed = true; }
+      if (changed) window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) { /* ignore */ }
+  }
+
   function openGeoZone(opts) {
     if (!DATA) return;
+    var o = opts || {};
+    if (window.VCS_BOSS_ARENA && typeof window.VCS_BOSS_ARENA.close === "function") {
+      window.VCS_BOSS_ARENA.close({ fromHistory: true });
+    }
     state = loadGeoState();
     buildOverlayDom();
     if (!overlayEl) return;
 
     isOpen = true;
     document.body.classList.remove("gz-paused");
-    document.body.style.overflow = "hidden";
     overlayEl.hidden = false;
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock(true);
+    } else if (document.body) {
+      document.body.style.overflow = "hidden";
+    }
     resizeFxCanvas();
+
+    if (!o.fromHistory && !isGeoUrlActive()) {
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.delete("overlay");
+        u.hash = "geo-zone";
+        window.history.pushState({ vcsOverlay: "geo" }, "", u.pathname + u.search + u.hash);
+      } catch (e) { /* ignore */ }
+    }
 
     /* Refresh mastered classes on every SVG path (handles cloud-sync hydration!) */
     DATA.COUNTRIES.forEach(function (c) {
@@ -2092,8 +2126,8 @@ window.VCS_GEO_ZONE = (function () {
 
     refreshTopConquestAndContinents();
 
-    if (opts && opts.mode) {
-      startExpedition(opts.mode, opts.region || "world");
+    if (o.mode) {
+      startExpedition(o.mode, o.region || "world");
     } else if (!round || round.done) {
       isStudyAtlas = false;
       syncStudyAtlasBtn();
@@ -2106,16 +2140,40 @@ window.VCS_GEO_ZONE = (function () {
     });
   }
 
-  function closeGeoZone() {
+  function closeGeoZone(opts) {
+    var o = (opts && typeof opts === "object" && !("target" in opts)) ? opts : {};
+    var wasOpen = isOpen;
     closeSubModal();
     cancelActiveRound();
     stopFxLoop();
     particles = [];
     isOpen = false;
-    document.body.style.overflow = "";
     if (overlayEl) {
       overlayEl.classList.remove("is-open");
       overlayEl.hidden = true;
+    }
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock();
+    } else if (document.body) {
+      document.body.style.overflow = "";
+    }
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+      window.VCS_NOTIFY.onModalClosed("gz-overlay");
+    }
+    if (wasOpen && !o.fromHistory && isGeoUrlActive()) {
+      if (window.history && window.history.state && window.history.state.vcsOverlay === "geo") {
+        window.history.back();
+      } else {
+        cleanGeoUrl();
+      }
+    }
+  }
+
+  function syncOverlayFromLocation() {
+    if (isGeoUrlActive()) {
+      if (!isOpen) openGeoZone({ fromHistory: true });
+    } else if (isOpen) {
+      closeGeoZone({ fromHistory: true });
     }
   }
 
@@ -2168,6 +2226,9 @@ window.VCS_GEO_ZONE = (function () {
     if (isOpen) resizeFxCanvas();
   });
 
+  window.addEventListener("popstate", syncOverlayFromLocation);
+  window.addEventListener("hashchange", syncOverlayFromLocation);
+
   window.addEventListener("vcs:state-changed", function (ev) {
     if (ev && ev.detail && ev.detail.source === "geo-zone") return;
     refreshFromExternalSync();
@@ -2179,8 +2240,8 @@ window.VCS_GEO_ZONE = (function () {
       setTimeout(injectNavButton, 180);
       setTimeout(injectNavButton, 600);
     }
-    if (window.location.hash === "#geo-zone") {
-      setTimeout(function () { openGeoZone(); }, 180);
+    if (isGeoUrlActive()) {
+      setTimeout(function () { openGeoZone({ fromHistory: true }); }, 180);
     }
   }
 

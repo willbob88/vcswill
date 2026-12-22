@@ -546,17 +546,14 @@ window.VCS_STATS_AWARDS = (function () {
   /* ------------------------------------------------------------------------
      5. AWARD EVALUATION, CINEMATIC TOASTS, GRAND FORGING & CLAIM LOCK
      ------------------------------------------------------------------------ */
-  function queueBanner(banner) {
-    toastQueue.push(banner);
-    if (!activeToastEl) drainToastQueue();
-  }
-
-  function drainToastQueue() {
-    if (!toastQueue.length) return;
-    var next = toastQueue.shift();
+  function showToastElement(next, onDone) {
     var el = document.createElement("div");
     el.className = "sa-xbox-toast" + (next.isPb ? " sa-xbox-toast--pb" : "");
     el.setAttribute("role", "status");
+    var topPx = (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.getHeaderOffsetPx === "function")
+      ? window.VCS_NOTIFY.getHeaderOffsetPx()
+      : 72;
+    el.style.top = topPx + "px";
     el.innerHTML =
       '<div class="sa-xbox-toast-icon">' + (next.iconSvg || ICONS.trophy) + '</div>' +
       '<div class="sa-xbox-toast-body">' +
@@ -571,13 +568,45 @@ window.VCS_STATS_AWARDS = (function () {
     if (toastTimerId) clearTimeout(toastTimerId);
     toastTimerId = setTimeout(function () {
       if (el.parentNode) el.parentNode.removeChild(el);
-      activeToastEl = null;
-      drainToastQueue();
+      if (activeToastEl === el) activeToastEl = null;
+      if (typeof onDone === "function") onDone();
     }, 3600);
   }
 
-  function launchGrandForgeCinematic(award, metalLevel) {
-    if (forgeBackdropEl) return;
+  function hideActiveToastElement() {
+    if (toastTimerId) { clearTimeout(toastTimerId); toastTimerId = null; }
+    if (activeToastEl && activeToastEl.parentNode) {
+      activeToastEl.parentNode.removeChild(activeToastEl);
+    }
+    activeToastEl = null;
+  }
+
+  function queueBanner(banner) {
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueToast === "function") {
+      window.VCS_NOTIFY.enqueueToast({
+        priority: banner && banner.isPb ? 75 : 70,
+        show: function (done) {
+          showToastElement(banner, done);
+        },
+        hide: hideActiveToastElement
+      });
+      return;
+    }
+    toastQueue.push(banner);
+    if (!activeToastEl) drainToastQueue();
+  }
+
+  function drainToastQueue() {
+    if (!toastQueue.length) return;
+    var next = toastQueue.shift();
+    showToastElement(next, drainToastQueue);
+  }
+
+  function openGrandForgeNow(award, metalLevel, onDone) {
+    if (forgeBackdropEl) {
+      if (typeof onDone === "function") onDone();
+      return;
+    }
     var metalNames = ["", "Bronze", "Silver", "Gold", "Prismatic Holographic"];
     var metalLabel = metalNames[metalLevel] || "Grand";
 
@@ -600,6 +629,9 @@ window.VCS_STATS_AWARDS = (function () {
 
     document.body.appendChild(bd);
     forgeBackdropEl = bd;
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock(true);
+    }
     playChime("celebrate");
 
     /* 2-second Canvas Physics Confetti */
@@ -660,12 +692,30 @@ window.VCS_STATS_AWARDS = (function () {
       if (forgeRafId) { cancelAnimationFrame(forgeRafId); forgeRafId = null; }
       if (forgeBackdropEl && forgeBackdropEl.parentNode) forgeBackdropEl.parentNode.removeChild(forgeBackdropEl);
       forgeBackdropEl = null;
+      if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+        window.VCS_SHELL.syncScrollLock();
+      }
+      if (typeof onDone === "function") onDone();
       if (openRoom) openStatsModal("trophies");
     }
 
     var okBtn = document.getElementById("sa-forge-ok");
     if (okBtn) okBtn.addEventListener("click", function () { closeForge(true); });
     bd.addEventListener("click", function (ev) { if (ev.target === bd) closeForge(false); });
+  }
+
+  function launchGrandForgeCinematic(award, metalLevel) {
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueModal === "function") {
+      window.VCS_NOTIFY.enqueueModal({
+        id: "sa-forge-" + award.id + "-" + metalLevel,
+        priority: 80,
+        show: function (done) {
+          openGrandForgeNow(award, metalLevel, done);
+        }
+      });
+      return;
+    }
+    openGrandForgeNow(award, metalLevel);
   }
 
   function evaluateAllAwards(silent) {
@@ -1025,17 +1075,17 @@ window.VCS_STATS_AWARDS = (function () {
       return;
     }
     if (weakestId === "decks") {
-      var deckTab = document.querySelector('[data-sh-view="decks"]');
+      var deckTab = document.querySelector('[data-sh-tab="decks"]');
       if (deckTab) {
         deckTab.click();
         deckTab.scrollIntoView({ behavior: isQuietMotion() ? "auto" : "smooth", block: "center" });
       } else {
-        window.location.href = "index.html#finder";
+        window.location.href = "index.html?hub=decks#finder";
       }
       return;
     }
     /* Reading / Writing / Thinking */
-    var skillTab = document.querySelector('[data-sh-view="core"]');
+    var skillTab = document.querySelector('[data-sh-tab="core"]');
     if (skillTab) skillTab.click();
     var filterBtn = document.querySelector('[data-skill-filter="' + weakestId + '"]');
     if (filterBtn) filterBtn.click();
@@ -1322,8 +1372,12 @@ window.VCS_STATS_AWARDS = (function () {
     ensureOverlayDom();
     if (tabName === "overview" || tabName === "trophies") activeTab = tabName;
     isOpen = true;
-    document.body.style.overflow = "hidden";
     overlayEl.hidden = false;
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock(true);
+    } else if (document.body) {
+      document.body.style.overflow = "hidden";
+    }
     renderOverlayBody();
     requestAnimationFrame(function () {
       if (overlayEl) overlayEl.classList.add("is-open");
@@ -1332,10 +1386,17 @@ window.VCS_STATS_AWARDS = (function () {
 
   function closeStatsModal() {
     isOpen = false;
-    document.body.style.overflow = "";
     if (overlayEl) {
       overlayEl.classList.remove("is-open");
       overlayEl.hidden = true;
+    }
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
+      window.VCS_SHELL.syncScrollLock();
+    } else if (document.body) {
+      document.body.style.overflow = "";
+    }
+    if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
+      window.VCS_NOTIFY.onModalClosed("sa-stats");
     }
   }
 
