@@ -1,0 +1,1688 @@
+/* ==========================================================================
+   VCS GEO ZONE — AAA SCI-FI / ARCANE CARTOGRAPHY COMMAND DECK STYLES
+   Strict 100% `gz-` prefix isolation, GPU-only animations (`transform`,
+   `opacity`, `filter`, `stroke-dashoffset`), high-contrast dark HUD, and
+   responsive Chromebook (1366x768, 1024x768) & Mobile (390x844) ergonomics.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOP-NAV "GEO ZONE" GLOWING BUTTON, SHIMMER & SALIENCE BADGE
+   -------------------------------------------------------------------------- */
+.gz-nav-btn {
+  position: relative;
+  overflow: visible;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0b2436 0%, #0f3a4a 55%, #114b46 100%);
+  color: #ecfeff !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.65) !important;
+  box-shadow: 0 2px 12px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 180ms ease,
+              filter 180ms ease;
+}
+
+.gz-nav-btn:hover {
+  background: linear-gradient(135deg, #0e3048 0%, #115e59 100%) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.42), 0 0 14px rgba(16, 185, 129, 0.35);
+}
+
+.gz-nav-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.gz-nav-btn-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gz-nav-shimmer {
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(115deg, transparent 35%, rgba(125, 211, 252, 0.34) 50%, transparent 65%);
+  transform: translate3d(-120%, 0, 0);
+  animation: gz-shimmer-sweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.gz-nav-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.55);
+  animation: gz-badge-pulse 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.gz-nav-badge[hidden] {
+  display: none !important;
+}
+
+/* Keep 4 top-nav tabs snug across 1024px Chromebooks & 390px/375px Mobile */
+@media (max-width: 1180px) and (min-width: 861px) {
+  .vcs-dest-tabs.gz-has-nav {
+    gap: 0.22rem;
+  }
+  .vcs-dest-tabs.gz-has-nav .vcs-dest-tab {
+    padding: 0.4rem 0.62rem;
+    font-size: 0.8rem;
+    gap: 0.28rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .vcs-dest-tabs.gz-has-nav {
+    gap: 0.22rem;
+  }
+  .vcs-dest-tabs.gz-has-nav .vcs-dest-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.36rem 0.28rem;
+    font-size: 0.74rem;
+    gap: 0.22rem;
+  }
+  .vcs-dest-tabs.gz-has-nav .vcs-dest-tab svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 440px) {
+  .vcs-dest-tabs.gz-has-nav {
+    gap: 0.16rem;
+  }
+  .vcs-dest-tabs.gz-has-nav .vcs-dest-tab {
+    padding: 0.32rem 0.18rem;
+    font-size: 0.69rem;
+    gap: 0.16rem;
+  }
+  .vcs-dest-tabs.gz-has-nav .vcs-dest-tab svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. FULL-VIEWPORT SCI-FI CARTOGRAPHY OVERLAY & FROSTED GLASS HUD
+   -------------------------------------------------------------------------- */
+.gz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1240;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 85% 60% at 15% 10%, rgba(14, 165, 233, 0.2), transparent 60%),
+    radial-gradient(ellipse 75% 55% at 88% 85%, rgba(16, 185, 129, 0.18), transparent 60%),
+    radial-gradient(circle at 50% 45%, #0e1c38 0%, #070e20 70%, #040814 100%);
+  color: #f1f5f9;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gz-overlay.is-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gz-overlay[hidden] {
+  display: none !important;
+}
+
+.gz-overlay *,
+.gz-overlay *::before,
+.gz-overlay *::after {
+  box-sizing: border-box;
+}
+
+.gz-overlay h1,
+.gz-overlay h2,
+.gz-overlay h3,
+.gz-overlay h4 {
+  color: #ffffff;
+  margin: 0;
+}
+
+#gz-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1245;
+  pointer-events: none;
+}
+
+.gz-shell {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 1.5rem, 1340px);
+  margin: 0 auto;
+  padding: 0.75rem 0 2.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Frosted Glass Panel with Cursor-Tracking Rim Spotlight (--gz-mx, --gz-my) */
+.gz-glass {
+  position: relative;
+  background: rgba(13, 23, 44, 0.78);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.gz-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--gz-mx, -400px) var(--gz-my, -400px),
+    rgba(56, 189, 248, 0.14),
+    transparent 65%
+  );
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   3. TOP COMMAND DECK HEADER BAR (RANK CREST, WORLD CONQUEST & CONTROLS)
+   -------------------------------------------------------------------------- */
+.gz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.gz-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.gz-rank-crest {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.55));
+}
+
+.gz-rank-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.gz-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #38bdf8;
+}
+
+.gz-rank-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+/* World Conquest Bar */
+.gz-conquest-wrap {
+  flex: 1 1 250px;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.gz-conquest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.gz-conquest-pct {
+  font-family: "JetBrains Mono", monospace;
+  color: #fde047;
+}
+
+.gz-bar-track {
+  position: relative;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+
+.gz-bar-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0ea5e9 0%, #10b981 55%, #fde047 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.65);
+}
+
+.gz-zeig-gap {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  right: 2px;
+  width: 24%;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(253, 224, 71, 0.72);
+  pointer-events: none;
+  animation: gz-zeig-pulse 1.9s ease-in-out infinite;
+}
+
+.gz-top-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.gz-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.78);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 160ms ease,
+              background-color 160ms ease;
+}
+
+.gz-hud-btn:hover {
+  border-color: #38bdf8;
+  background: rgba(30, 58, 95, 0.86);
+  transform: translateY(-1px);
+}
+
+.gz-hud-btn.is-active {
+  background: linear-gradient(135deg, #0284c7, #0d9488);
+  border-color: #7dd3fc;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(14, 165, 233, 0.45);
+}
+
+.gz-hud-btn--gold {
+  background: linear-gradient(135deg, #d97706 0%, #eab308 100%);
+  border-color: #fef08a;
+  color: #1c1917;
+  box-shadow: 0 4px 18px rgba(234, 179, 8, 0.38);
+}
+
+.gz-hud-btn--gold:hover {
+  background: linear-gradient(135deg, #f59e0b 0%, #fde047 100%);
+  border-color: #ffffff;
+  color: #1c1917;
+}
+
+.gz-hud-btn--close {
+  width: 44px;
+  padding: 0;
+  font-size: 1.25rem;
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+.gz-hud-btn--close:hover {
+  background: rgba(185, 28, 28, 0.4);
+  border-color: #f87171;
+  color: #ffffff;
+}
+
+.gz-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fde047;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   4. MAIN TWO-COLUMN COMMAND STAGE (WORLD MAP + ACTIVE HUD / LAUNCHER)
+   -------------------------------------------------------------------------- */
+.gz-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(330px, 0.92fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+/* Interactive World Map Panel */
+.gz-map-card {
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.gz-map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.gz-region-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.gz-region-pill {
+  min-height: 36px;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.gz-region-pill:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.gz-region-pill.is-active {
+  background: linear-gradient(135deg, #0284c7, #10b981);
+  border-color: #7dd3fc;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.42);
+}
+
+.gz-map-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.73rem;
+  color: #cbd5e1;
+}
+
+.gz-legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 0.25rem;
+  vertical-align: -1px;
+}
+
+.gz-legend-dot--fog {
+  background: #161b2e;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+}
+
+.gz-legend-dot--lit {
+  background: linear-gradient(135deg, #10b981, #fde047);
+  box-shadow: 0 0 8px rgba(253, 224, 71, 0.75);
+}
+
+/* SVG Map Viewport */
+.gz-map-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 45%, #0c2244 0%, #07142b 65%, #040b18 100%);
+  box-shadow: inset 0 0 32px rgba(2, 6, 23, 0.75);
+}
+
+#gz-world-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gz-grid-line {
+  stroke: rgba(56, 189, 248, 0.11);
+  stroke-width: 0.7;
+  fill: none;
+}
+
+.gz-axis-line {
+  stroke: rgba(253, 224, 71, 0.28);
+  stroke-width: 0.9;
+  stroke-dasharray: 4 4;
+  fill: none;
+}
+
+.gz-axis-label {
+  fill: rgba(253, 224, 71, 0.55);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.gz-bathymetry {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.08);
+  stroke-width: 1.1;
+}
+
+.gz-country {
+  fill: #161b2e;
+  stroke: rgba(56, 189, 248, 0.38);
+  stroke-width: 0.95;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill 200ms ease, stroke 200ms ease, filter 200ms ease, opacity 200ms ease;
+}
+
+.gz-country:hover {
+  fill: #1f3354;
+  stroke: #7dd3fc;
+  stroke-width: 1.35;
+}
+
+.gz-country.is-mastered {
+  fill: url(#gz-mastered-grad);
+  stroke: #fde047;
+  stroke-width: 1.25;
+  filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.65));
+}
+
+.gz-country.is-mastered:hover {
+  filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.9));
+}
+
+/* Territory Ignition Stroke Trace */
+.gz-country.is-igniting {
+  fill: url(#gz-ignition-grad);
+  stroke: #fef08a;
+  stroke-width: 2.3;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: gz-border-ignite 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.95));
+}
+
+/* Wrong-Answer Pulsing Amber Spatial Teaching Highlight */
+.gz-country.is-amber-teach {
+  fill: #f59e0b !important;
+  stroke: #fef08a !important;
+  stroke-width: 2.4 !important;
+  animation: gz-amber-pulse 480ms ease-in-out 3;
+  filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.95));
+}
+
+/* Active Question Reference Nation Glow */
+.gz-country.is-ref-focus {
+  fill: #0284c7;
+  stroke: #e0f2fe;
+  stroke-width: 1.9;
+  filter: drop-shadow(0 0 9px rgba(56, 189, 248, 0.9));
+}
+
+.gz-country.is-selected-atlas {
+  stroke: #ffffff;
+  stroke-width: 2.1;
+  filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.95));
+}
+
+.gz-antarctica {
+  fill: #172136;
+  stroke: rgba(148, 163, 184, 0.32);
+  stroke-width: 0.9;
+  cursor: pointer;
+  transition: fill 200ms ease, stroke 200ms ease;
+}
+
+.gz-antarctica:hover {
+  fill: #243757;
+  stroke: #7dd3fc;
+}
+
+.gz-antarctica.is-mastered {
+  fill: #0f766e;
+  stroke: #fde047;
+}
+
+.gz-antarctica.is-amber-teach {
+  fill: #f59e0b !important;
+  stroke: #fef08a !important;
+  animation: gz-amber-pulse 480ms ease-in-out 3;
+}
+
+/* Ocean / Sea Sonar Nodes (Mode 1 & Study Atlas) */
+.gz-water-node {
+  cursor: pointer;
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.gz-water-ring {
+  fill: rgba(14, 165, 233, 0.16);
+  stroke: rgba(56, 189, 248, 0.65);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+  transition: fill 180ms ease, stroke 180ms ease;
+}
+
+.gz-water-node:hover .gz-water-ring {
+  fill: rgba(56, 189, 248, 0.34);
+  stroke: #ffffff;
+}
+
+.gz-water-node.is-mastered .gz-water-ring {
+  fill: rgba(16, 185, 129, 0.32);
+  stroke: #fde047;
+  stroke-dasharray: none;
+}
+
+.gz-water-node.is-amber-teach .gz-water-ring {
+  fill: rgba(245, 158, 11, 0.55) !important;
+  stroke: #fef08a !important;
+  animation: gz-amber-pulse 480ms ease-in-out 3;
+}
+
+.gz-water-label {
+  fill: #e0f2fe;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgba(4, 11, 24, 0.85);
+  stroke-width: 2.6px;
+}
+
+/* Expanding Radar Shockwave Ping (GPU transform + opacity only) */
+.gz-ping-circle {
+  fill: none;
+  stroke: #fde047;
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gz-radar-ping 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+.gz-ping-circle--cyan {
+  stroke: #38bdf8;
+}
+
+/* Map Hover Tooltip Pill */
+.gz-map-tooltip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 6;
+  padding: 0.34rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(7, 14, 32, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.gz-map-tooltip.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Floating XP / Coin Pop-Up over Map */
+.gz-float-pop {
+  position: fixed;
+  z-index: 1248;
+  pointer-events: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #065f46, #0ea5e9);
+  border: 1.5px solid #fde047;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.5);
+  animation: gz-float-up 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gz-float-pop--gold {
+  background: linear-gradient(135deg, #b45309, #eab308);
+  color: #1c1917;
+  border-color: #ffffff;
+  font-size: 0.92rem;
+  box-shadow: 0 0 28px rgba(250, 204, 21, 0.85);
+}
+
+/* Golden Discovery 0.6s Screen Flash Banner */
+.gz-golden-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 1246;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(253, 224, 71, 0.32), transparent 70%);
+  animation: gz-gold-bloom 620ms ease-out forwards;
+}
+
+/* Per-Continent Zeigarnik Conquest Bars Row */
+.gz-continents-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.gz-cont-bar-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  padding: 0.48rem 0.55rem;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.gz-cont-bar-card:hover {
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+.gz-cont-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 0.25rem;
+}
+
+.gz-cont-pct {
+  font-family: "JetBrains Mono", monospace;
+  color: #38bdf8;
+  font-size: 0.68rem;
+}
+
+.gz-cont-sub {
+  margin-top: 0.24rem;
+  font-size: 0.66rem;
+  color: #fde68a;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gz-cont-bar-card.is-complete .gz-cont-pct {
+  color: #34d399;
+}
+
+.gz-cont-bar-card.is-complete .gz-cont-sub {
+  color: #6ee7b7;
+}
+
+/* --------------------------------------------------------------------------
+   5. RIGHT COMMAND PANEL (STUDY ATLAS / EXPEDITION LAUNCHER / ACTIVE QUIZ)
+   -------------------------------------------------------------------------- */
+.gz-side-panel {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 460px;
+}
+
+.gz-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gz-panel-sub {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Daily Geo Challenge Banner */
+.gz-daily-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(234, 179, 8, 0.18));
+  border: 1px solid rgba(253, 224, 71, 0.45);
+}
+
+.gz-daily-banner strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #fef08a;
+}
+
+.gz-daily-banner span {
+  font-size: 0.75rem;
+  color: #e2e8f0;
+}
+
+/* 8 Expedition Mode Cards */
+.gz-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.gz-mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.26rem;
+  padding: 0.72rem 0.78rem;
+  min-height: 92px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(15, 23, 42, 0.76);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.gz-mode-card:hover {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.28);
+}
+
+.gz-mode-card.is-mastered {
+  border-color: rgba(52, 211, 153, 0.62);
+  background: linear-gradient(155deg, rgba(6, 78, 59, 0.45), rgba(15, 23, 42, 0.82));
+}
+
+.gz-mode-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.gz-mode-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7dd3fc;
+}
+
+.gz-mode-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.25);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.5);
+}
+
+.gz-mode-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.gz-mode-desc {
+  font-size: 0.73rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+/* Study Atlas Inspector Card */
+.gz-atlas-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.gz-atlas-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.gz-flag-svg {
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.55);
+  flex-shrink: 0;
+  display: block;
+}
+
+.gz-atlas-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.gz-atlas-kv {
+  background: rgba(30, 41, 59, 0.66);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 0.48rem 0.62rem;
+}
+
+.gz-atlas-kv span {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.gz-atlas-kv strong {
+  font-size: 0.84rem;
+  color: #f8fafc;
+}
+
+.gz-atlas-dyk {
+  padding: 0.68rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(14, 165, 233, 0.14);
+  border-left: 3px solid #38bdf8;
+  font-size: 0.84rem;
+  color: #e0f2fe;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   6. ACTIVE EXPEDITION HUD (COMBO, FUSE, QUESTION, OPTIONS, FEEDBACK)
+   -------------------------------------------------------------------------- */
+.gz-round-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.gz-q-counter {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #93c5fd;
+}
+
+.gz-combo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: rgba(14, 165, 233, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  color: #e0f2fe;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gz-combo-pill[data-tier="2"] {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #34d399;
+  color: #d1fae5;
+}
+
+.gz-combo-pill[data-tier="3"] {
+  background: rgba(245, 158, 11, 0.28);
+  border-color: #fbbf24;
+  color: #fef3c7;
+}
+
+.gz-combo-pill[data-tier="4"] {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.38), rgba(236, 72, 153, 0.35));
+  border-color: #fde047;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+  animation: gz-overdrive-pulse 1.4s ease-in-out infinite;
+}
+
+/* Momentum Fuse Bar (GPU transform scaleX ONLY) */
+.gz-fuse-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.gz-fuse-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #38bdf8, #34d399, #fde047);
+  transform-origin: left center;
+  transform: scaleX(1);
+  will-change: transform;
+}
+
+.gz-fuse-fill.is-urgent {
+  background: linear-gradient(90deg, #f97316, #ef4444);
+}
+
+.gz-q-card {
+  padding: 0.95rem;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.gz-q-prompt {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.38;
+  margin: 0;
+}
+
+.gz-q-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem;
+  border-radius: 12px;
+  background: rgba(7, 14, 32, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.gz-map-tap-callout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: rgba(14, 165, 233, 0.16);
+  border: 1.5px dashed rgba(125, 211, 252, 0.6);
+  color: #e0f2fe;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 4-Choice Rapid-Fire Grid */
+.gz-choices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.gz-choices--flags {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gz-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 50px;
+  padding: 0.62rem 0.82rem;
+  border-radius: 13px;
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.78);
+  color: #f8fafc;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 150ms ease,
+              background-color 150ms ease;
+}
+
+.gz-choices--flags .gz-choice-btn {
+  justify-content: center;
+  padding: 0.7rem;
+  min-height: 74px;
+}
+
+.gz-choice-btn:hover:not(:disabled) {
+  border-color: #38bdf8;
+  background: rgba(30, 58, 95, 0.9);
+  transform: translateY(-1px);
+}
+
+.gz-choice-btn:disabled {
+  cursor: default;
+}
+
+.gz-choice-btn.is-correct {
+  background: linear-gradient(135deg, rgba(6, 95, 70, 0.92), rgba(16, 185, 129, 0.78));
+  border-color: #6ee7b7;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+}
+
+.gz-choice-btn.is-wrong {
+  background: rgba(127, 29, 29, 0.82);
+  border-color: #f87171;
+  color: #fee2e2;
+  animation: gz-shake 280ms ease-in-out;
+}
+
+.gz-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #93c5fd;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.gz-feedback-box {
+  min-height: 62px;
+  padding: 0.65rem 0.82rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 0.83rem;
+  color: #cbd5e1;
+  line-height: 1.42;
+  display: flex;
+  align-items: center;
+}
+
+.gz-feedback-box.is-right {
+  background: rgba(6, 78, 59, 0.45);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #d1fae5;
+}
+
+.gz-feedback-box.is-miss {
+  background: rgba(120, 53, 15, 0.45);
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #fef3c7;
+}
+
+/* --------------------------------------------------------------------------
+   7. END-OF-ROUND GROWTH SUMMARY + COLOR/CONTRAST ASYMMETRY CTAs
+   -------------------------------------------------------------------------- */
+.gz-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.gz-stat-tile {
+  padding: 0.75rem 0.55rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  text-align: center;
+}
+
+.gz-stat-tile strong {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fde047;
+}
+
+.gz-stat-tile span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.gz-pb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #eab308, #f97316);
+  color: #1c1917;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* Prominent High-Contrast Primary CTA vs Low-Contrast Muted Dismissal */
+.gz-primary-cta {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.72rem 1.1rem;
+  border-radius: 14px;
+  border: 1.5px solid #fef08a;
+  background: linear-gradient(135deg, #0ea5e9 0%, #10b981 55%, #eab308 100%);
+  color: #06121e;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(16, 185, 129, 0.42);
+  animation: gz-cta-breathe 2.2s ease-in-out infinite;
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 160ms ease;
+}
+
+.gz-primary-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.gz-muted-link {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 0.45rem 0.6rem;
+  min-height: 44px;
+  align-self: center;
+  opacity: 0.78;
+}
+
+.gz-muted-link:hover {
+  color: #cbd5e1;
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   8. SUB-MODALS: MY PASSPORT (3D HOLOGRAPHIC STAMPS) & ATLAS CHEST SPINNER
+   -------------------------------------------------------------------------- */
+.gz-submodal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1252;
+  background: rgba(2, 6, 23, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.gz-submodal-backdrop--chest {
+  z-index: 1255;
+}
+
+.gz-submodal {
+  position: relative;
+  width: min(100%, 760px);
+  max-height: min(88vh, 720px);
+  overflow-y: auto;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #0f1b35 0%, #091124 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  color: #f8fafc;
+}
+
+.gz-submodal h2,
+.gz-submodal h3 {
+  color: #ffffff;
+}
+
+.gz-submodal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+/* 3D Perspective-Tilting Holographic Passport Stamps */
+.gz-passport-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  perspective: 1000px;
+}
+
+.gz-stamp-card {
+  position: relative;
+  padding: 0.85rem 0.75rem;
+  border-radius: 15px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.42rem;
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.gz-stamp-card.is-locked {
+  opacity: 0.52;
+  filter: grayscale(0.75);
+}
+
+.gz-stamp-card.is-unlocked {
+  border-color: rgba(253, 224, 71, 0.65);
+  background:
+    linear-gradient(155deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+  box-shadow: 0 10px 26px rgba(14, 165, 233, 0.25);
+}
+
+.gz-stamp-card.is-unlocked::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from 0deg, #38bdf8, #34d399, #fde047, #a855f7, #38bdf8);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.gz-stamp-ink {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2.5px dashed currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.15;
+  padding: 4px;
+  transform: rotate(-7deg);
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.14);
+}
+
+.gz-stamp-card.is-fresh-slam .gz-stamp-ink {
+  animation: gz-stamp-slam 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gz-stamp-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.gz-stamp-sub {
+  font-size: 0.7rem;
+  color: #cbd5e1;
+  line-height: 1.3;
+}
+
+.gz-stamp-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  color: #fde047;
+  font-weight: 700;
+}
+
+/* Near-Miss Atlas Chest Horizontal Spinner */
+.gz-spinner-window {
+  position: relative;
+  width: 100%;
+  height: 118px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 2px solid rgba(253, 224, 71, 0.55);
+  background: #050a17;
+  margin: 0.85rem 0;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85);
+}
+
+.gz-spinner-pointer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #fde047, #f97316, #fde047);
+  box-shadow: 0 0 14px rgba(253, 224, 71, 0.95);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.gz-spinner-pointer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 11px solid #fde047;
+}
+
+.gz-spinner-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 8px;
+  padding: 0 8px;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.gz-spin-tile {
+  flex: 0 0 124px;
+  height: 92px;
+  border-radius: 13px;
+  padding: 0.55rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.22rem;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.88);
+  color: #f8fafc;
+}
+
+.gz-spin-tile strong {
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.gz-spin-tile span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  color: #cbd5e1;
+}
+
+.gz-spin-tile--coins {
+  border-color: #38bdf8;
+  background: linear-gradient(155deg, rgba(14, 116, 144, 0.55), rgba(15, 23, 42, 0.92));
+}
+
+.gz-spin-tile--xp {
+  border-color: #34d399;
+  background: linear-gradient(155deg, rgba(6, 95, 70, 0.58), rgba(15, 23, 42, 0.92));
+}
+
+.gz-spin-tile--treat {
+  border-color: #a855f7;
+  background: linear-gradient(155deg, rgba(107, 33, 168, 0.58), rgba(15, 23, 42, 0.92));
+}
+
+.gz-spin-tile--legendary {
+  border-color: #fde047;
+  background: linear-gradient(145deg, #b45309 0%, #eab308 48%, #a855f7 100%);
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.68);
+}
+
+.gz-spin-tile--legendary span {
+  color: #fef9c3;
+}
+
+.gz-chest-result {
+  min-height: 52px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fef08a;
+  text-align: center;
+  margin-bottom: 0.85rem;
+}
+
+/* Stamp Unlock Toast Banner inside GEO Zone */
+.gz-stamp-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 1258;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.72rem 1.15rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border: 2px solid #fde047;
+  color: #ffffff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 22px rgba(250, 204, 21, 0.45);
+  animation: gz-stamp-slam 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   9. GPU-ONLY KEYFRAMES (transform, opacity, filter, stroke-dashoffset ONLY)
+   -------------------------------------------------------------------------- */
+@keyframes gz-shimmer-sweep {
+  0%, 58% { transform: translate3d(-120%, 0, 0); }
+  100%    { transform: translate3d(140%, 0, 0); }
+}
+
+@keyframes gz-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.14); }
+}
+
+@keyframes gz-zeig-pulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+@keyframes gz-border-ignite {
+  0%   { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes gz-radar-ping {
+  0%   { transform: scale(0.3); opacity: 0.95; }
+  100% { transform: scale(3.4); opacity: 0; }
+}
+
+@keyframes gz-amber-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+@keyframes gz-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25%      { transform: translate3d(-3px, 0, 0); }
+  75%      { transform: translate3d(3px, 0, 0); }
+}
+
+@keyframes gz-float-up {
+  0%   { transform: translate3d(-50%, 6px, 0) scale(0.88); opacity: 0; }
+  20%  { transform: translate3d(-50%, -8px, 0) scale(1.04); opacity: 1; }
+  100% { transform: translate3d(-50%, -46px, 0) scale(0.96); opacity: 0; }
+}
+
+@keyframes gz-gold-bloom {
+  0%   { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+@keyframes gz-overdrive-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+
+@keyframes gz-cta-breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.018); }
+}
+
+@keyframes gz-stamp-slam {
+  0%   { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+  65%  { transform: scale(0.94) rotate(-5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-7deg); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVE BREAKPOINTS & REDUCED-MOTION / PAUSE GUARDS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1060px) {
+  .gz-stage {
+    grid-template-columns: 1fr;
+  }
+  .gz-side-panel {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .gz-shell {
+    width: calc(100% - 1rem);
+    padding: 0.5rem 0 2rem;
+  }
+  .gz-topbar {
+    padding: 0.65rem 0.75rem;
+  }
+  .gz-continents-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gz-mode-grid {
+    grid-template-columns: 1fr;
+  }
+  .gz-passport-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gz-summary-stats {
+    grid-template-columns: 1fr;
+  }
+  .gz-atlas-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.gz-paused .gz-nav-shimmer,
+body.gz-paused .gz-nav-badge,
+body.gz-paused .gz-zeig-gap,
+body.gz-paused .gz-primary-cta,
+body.gz-paused .gz-combo-pill,
+body.is-calm-mode .gz-nav-shimmer,
+body.is-calm-mode .gz-nav-badge,
+body.is-calm-mode .gz-zeig-gap,
+body.is-calm-mode .gz-primary-cta,
+body.is-calm-mode .gz-combo-pill {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gz-nav-shimmer,
+  .gz-nav-badge,
+  .gz-zeig-gap,
+  .gz-primary-cta,
+  .gz-combo-pill,
+  .gz-country.is-igniting,
+  .gz-ping-circle,
+  .gz-stamp-card.is-fresh-slam .gz-stamp-ink {
+    animation: none !important;
+  }
+  .gz-overlay,
+  .gz-stamp-card,
+  .gz-mode-card {
+    transition: none !important;
+  }
+}

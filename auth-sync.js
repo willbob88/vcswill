@@ -358,7 +358,8 @@ function buildProgressPayload() {
     petArena: readJson("vcs_pet_arena_v2", {}),
     petBeasts: readJson("vcs_pet_beasts_v1", {}),
     expZone: readJson("vcs_exp_zone_v2", {}),
-    skillsHubV2: readJson("vcs_skills_hub_v2", {})
+    skillsHubV2: readJson("vcs_skills_hub_v2", {}),
+    geoZone: readJson("vcs_geo_zone_v1", {})
   };
 }
 
@@ -367,7 +368,8 @@ function hasGuestProgress(payload) {
   return (payload.xp || 0) > 0 ||
     (payload.completedSkills && payload.completedSkills.length > 0) ||
     (payload.coins || 0) > 40 ||
-    Boolean(payload.skillsHubV2 && payload.skillsHubV2.customDecks && payload.skillsHubV2.customDecks.length > 0);
+    Boolean(payload.skillsHubV2 && payload.skillsHubV2.customDecks && payload.skillsHubV2.customDecks.length > 0) ||
+    Boolean(payload.geoZone && payload.geoZone.conquered && Object.keys(payload.geoZone.conquered).length > 0);
 }
 
 function smartMergeProgress(guestP, cloudP) {
@@ -444,6 +446,25 @@ function smartMergeProgress(guestP, cloudP) {
     customDecks: Array.from(deckMap.values())
   };
 
+  /* Merge GEO Zone illuminated nations, mastered modes, best accuracies & passport stamps */
+  const cGz = (cloudP && cloudP.geoZone) || {};
+  const gGz = (guestP && guestP.geoZone) || {};
+  const mergedBest = { ...(cGz.bestAccuracy || {}) };
+  Object.keys(gGz.bestAccuracy || {}).forEach((k) => {
+    mergedBest[k] = Math.max(Number(mergedBest[k]) || 0, Number(gGz.bestAccuracy[k]) || 0);
+  });
+  const mergedGz = {
+    ...cGz,
+    version: 1,
+    conquered: { ...(cGz.conquered || {}), ...(gGz.conquered || {}) },
+    conqueredWater: { ...(cGz.conqueredWater || {}), ...(gGz.conqueredWater || {}) },
+    masteredModes: { ...(cGz.masteredModes || {}), ...(gGz.masteredModes || {}) },
+    geoPoints: Math.max(Number(cGz.geoPoints) || 0, Number(gGz.geoPoints) || 0),
+    bestAccuracy: mergedBest,
+    chestSpins: Math.max(Number(cGz.chestSpins) || 0, Number(gGz.chestSpins) || 0),
+    stamps: { ...(cGz.stamps || {}), ...(gGz.stamps || {}) }
+  };
+
   const prog = window.VCS_STATE && typeof window.VCS_STATE.getExplorerProgress === "function"
     ? window.VCS_STATE.getExplorerProgress(mergedCore)
     : { level: Math.max(Number(guestP.level) || 1, Number(cloudP.level) || 1) };
@@ -457,7 +478,8 @@ function smartMergeProgress(guestP, cloudP) {
     petArena: mergedPa,
     petBeasts: { ...((cloudP && cloudP.petBeasts) || {}), ...((guestP && guestP.petBeasts) || {}) },
     expZone: mergedEz,
-    skillsHubV2: mergedSh
+    skillsHubV2: mergedSh,
+    geoZone: mergedGz
   };
 }
 
@@ -511,6 +533,11 @@ function hydrateLocalState(normId, displayName, progress) {
     } else {
       try { localStorage.removeItem("vcs_skills_hub_v2"); } catch (e) { /* ignore */ }
     }
+    if (p.geoZone && Object.keys(p.geoZone).length) {
+      writeJson("vcs_geo_zone_v1", p.geoZone);
+    } else {
+      try { localStorage.removeItem("vcs_geo_zone_v1"); } catch (e) { /* ignore */ }
+    }
 
     broadcastHydration(migrated, "cloud");
   } finally {
@@ -535,7 +562,8 @@ function logOutToCleanGuest() {
       "vcs_pet_arena_v2",
       "vcs_pet_beasts_v1",
       "vcs_exp_zone_v2",
-      "vcs_skills_hub_v2"
+      "vcs_skills_hub_v2",
+      "vcs_geo_zone_v1"
     ];
     if (prev && prev.normId) {
       keysToClear.push("vcswill_profile_v3_" + prev.normId);
@@ -576,6 +604,9 @@ function broadcastHydration(stateObj, source) {
   }
   if (window.VCS_EXP_ZONE && typeof window.VCS_EXP_ZONE.refresh === "function") {
     window.VCS_EXP_ZONE.refresh();
+  }
+  if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.refresh === "function") {
+    window.VCS_GEO_ZONE.refresh();
   }
 }
 
