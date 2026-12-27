@@ -1,0 +1,31 @@
+name: Monthly Backup Snapshot Tag
+
+on:
+  schedule:
+    # Runs on the 1st of every month at 5:00 AM UTC
+    - cron: "0 5 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tag-backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Create dated backup tag (backup-YYYY-MM)
+        run: |
+          TAG="backup-$(date -u +%Y-%m)"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Snapshot tag $TAG already exists — skipping."
+            exit 0
+          fi
+          git config user.name "vcswill-backup-bot"
+          git config user.email "bot@vcswill.com"
+          git tag -a "$TAG" -m "Automated monthly backup snapshot of vcswill.com ($TAG)"
+          git push origin "$TAG"
+          echo "Created and pushed permanent rollback tag: $TAG"

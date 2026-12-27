@@ -657,7 +657,10 @@ window.VCS_SKILLS_HUB_V2 = (function () {
             '<h2 class="sh-pz-title">Social Studies Study Decks (Flashcards · Match · Quiz)</h2>' +
             '<p class="sh-pz-sub">Master key Social Studies concepts across 3 interactive modes—every completed mastery run awards <strong>XP &amp; Star Coins</strong> synced to your profile!</p>' +
           '</div>' +
-          '<button type="button" class="sh-btn sh-btn--gold" id="sh-open-import-btn">+ Import from Quizlet</button>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;">' +
+            '<button type="button" class="sh-btn sh-btn--indigo" id="sh-open-bounty-btn">🏆 + Stump the Class Bounty</button>' +
+            '<button type="button" class="sh-btn sh-btn--gold" id="sh-open-import-btn">+ Import from Quizlet</button>' +
+          '</div>' +
         '</div>' +
         '<div class="sh-cat-pills" role="group" aria-label="Filter study decks by grade">' + gradeTabs + '</div>' +
       '</div>' +
@@ -689,6 +692,14 @@ window.VCS_SKILLS_HUB_V2 = (function () {
 
     var impBtn = host.querySelector("#sh-open-import-btn");
     if (impBtn) impBtn.addEventListener("click", openQuizletImportModal);
+    var bountyBtn = host.querySelector("#sh-open-bounty-btn");
+    if (bountyBtn) {
+      bountyBtn.addEventListener("click", function () {
+        if (window.VCS_ENGAGEMENT && typeof window.VCS_ENGAGEMENT.openBountySubmissionModal === "function") {
+          window.VCS_ENGAGEMENT.openBountySubmissionModal();
+        }
+      });
+    }
   }
 
   function openDeckInMode(deckId, mode) {

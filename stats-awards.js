@@ -1354,6 +1354,7 @@ window.VCS_STATS_AWARDS = (function () {
             '<button type="button" class="sa-tab-btn' + (activeTab === "trophies" ? " is-active" : "") + '" data-sa-tab="trophies">Trophy Room (' + unlockedTotal + '/' + catalog.length + ')' +
               (unclaimed > 0 ? ' <span class="sa-red-dot sa-red-dot--inline">' + unclaimed + '</span>' : '') +
             '</button>' +
+            '<button type="button" class="sa-tab-btn" id="sa-snapshot-btn" title="Generate screenshot/print-ready reflection summary card">📸 Growth Snapshot</button>' +
             headerActions +
           '</div>' +
         '</header>' +
@@ -1371,6 +1372,13 @@ window.VCS_STATS_AWARDS = (function () {
       host.addEventListener("click", function (ev) {
         var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
         if (!btn || !host.contains(btn)) return;
+
+        if (btn.id === "sa-snapshot-btn") {
+          if (window.VCS_GROWTH_SNAPSHOT && typeof window.VCS_GROWTH_SNAPSHOT.open === "function") {
+            window.VCS_GROWTH_SNAPSHOT.open();
+          }
+          return;
+        }
 
         if (btn.hasAttribute("data-v2-goal-hub")) {
           var hub = btn.getAttribute("data-v2-goal-hub");

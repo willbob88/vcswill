@@ -1,0 +1,116 @@
+/* ==========================================================================
+   VCS QUICK ACCESSIBILITY BAR & MODES (css/v2/accessibility.css — Phase 4)
+   ========================================================================== */
+.v2-a11y-wrap {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1240;
+}
+
+.v2-a11y-trigger {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #185746;
+  background: #faf8f3;
+  color: #181c1a;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.24);
+  cursor: pointer;
+}
+.v2-a11y-trigger:hover { background: #185746; color: #ffffff; }
+
+.v2-a11y-pop {
+  position: absolute;
+  right: 0;
+  bottom: 48px;
+  width: 268px;
+  padding: 0.85rem;
+  border-radius: 16px;
+  background: #faf8f3;
+  color: #181c1a;
+  border: 2px solid #185746;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.v2-a11y-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dcd5c7;
+  padding-bottom: 0.4rem;
+  font-size: 0.88rem;
+}
+
+.v2-a11y-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #181c1a;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.v2-a11y-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.v2-a11y-tts-btn {
+  min-height: 38px;
+  border-radius: 10px;
+  border: 1.5px solid #185746;
+  background: #185746;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Dyslexia-Friendly Reading Mode */
+html.vcs-a11y-dyslexia body,
+html.vcs-a11y-dyslexia button,
+html.vcs-a11y-dyslexia input {
+  font-family: "Verdana", "Comic Sans MS", "Plus Jakarta Sans", sans-serif !important;
+  letter-spacing: 0.045em !important;
+  word-spacing: 0.14em !important;
+  line-height: 1.65 !important;
+}
+
+/* High-Contrast Mode */
+html.vcs-a11y-contrast body {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+html.vcs-a11y-contrast .skill-item,
+html.vcs-a11y-contrast .card-panel,
+html.vcs-a11y-contrast .pa-card {
+  border-color: #000000 !important;
+  border-width: 2px !important;
+}
+html.vcs-a11y-contrast a,
+html.vcs-a11y-contrast button {
+  outline-offset: 2px;
+}
+
+/* Global Reduced Motion Override */
+html.vcs-reduced-motion *,
+html.vcs-reduced-motion *::before,
+html.vcs-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

@@ -1,0 +1,18 @@
+{
+  "name": "VCS Skills Hub & Social Studies Arena",
+  "short_name": "VCS Skills",
+  "description": "Vermont Commons School Social Studies Skills Hub, Study Decks, GEO Zone, EXP Zone & Pet Arena.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#185746",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23185746'/%3E%3Ccircle cx='96' cy='96' r='62' fill='none' stroke='%23fde047' stroke-width='10'/%3E%3Cpolygon points='96,42 112,86 154,96 112,106 96,150 80,106 38,96 80,86' fill='%23fde047'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

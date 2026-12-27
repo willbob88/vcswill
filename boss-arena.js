@@ -984,9 +984,13 @@ window.VCS_BOSS_ARENA = (function () {
       '</section>';
     }).join("");
 
+    var raidHostHtml = (window.VCS_ENGAGEMENT && typeof window.VCS_ENGAGEMENT.renderRaidBarHtml === "function")
+      ? '<div data-v2-raid-host="full">' + window.VCS_ENGAGEMENT.renderRaidBarHtml(false) + '</div>'
+      : '';
+
     var shell = document.getElementById("ba-shell");
     if (!shell) return;
-    shell.innerHTML = renderTopBarHtml() + bountyHtml + tiersHtml;
+    shell.innerHTML = renderTopBarHtml() + raidHostHtml + bountyHtml + tiersHtml;
 
     bindCommonTopbarEvents();
 

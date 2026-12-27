@@ -369,6 +369,21 @@
       cHost.appendChild(btn);
     });
 
+    window.__vcsExp5050Apply = function () {
+      if (expState.answered) return false;
+      var wrongEls = [];
+      cHost.querySelectorAll(".exp-choice-card").forEach(function (b, idx) {
+        if (!b.disabled && expState.order[idx] !== q.answer) wrongEls.push(b);
+      });
+      if (wrongEls.length < 2) return false;
+      wrongEls.slice(0, 2).forEach(function (b) {
+        b.disabled = true;
+        b.style.opacity = "0.34";
+        b.style.textDecoration = "line-through";
+      });
+      return true;
+    };
+
     /* 2-second "Read Carefully" grace window */
     expState.graceTimer = setTimeout(function () {
       expState.graceReady = true;
