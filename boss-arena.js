@@ -934,6 +934,11 @@ window.VCS_BOSS_ARENA = (function () {
         '</div>'
       : '';
 
+    var botwInfo = (window.VCS_ROTATION && typeof window.VCS_ROTATION.getBossOfTheWeek === "function")
+      ? window.VCS_ROTATION.getBossOfTheWeek()
+      : null;
+    var botwId = botwInfo && botwInfo.boss ? botwInfo.boss.id : "";
+
     var tiersHtml = DATA.TIERS.map(function (t) {
       var tierBosses = DATA.BOSSES.filter(function (b) { return b.tier === t.tier; });
       var unlocked = bState.freeChallengeAll || defeatedCount >= t.unlockAt;
@@ -956,8 +961,10 @@ window.VCS_BOSS_ARENA = (function () {
             var rec = bState.defeated[b.id];
             var stars = rec ? rec.stars : 0;
             var starStr = (stars >= 1 ? "★" : "☆") + (stars >= 2 ? "★" : "☆") + (stars >= 3 ? "★" : "☆");
-            var cardCls = "ba-boss-card" + (rec ? " is-defeated" : "") + (b.prismatic ? " is-prismatic" : "");
+            var isBotw = b.id === botwId;
+            var cardCls = "ba-boss-card" + (rec ? " is-defeated" : "") + (b.prismatic ? " is-prismatic" : "") + (isBotw ? " v2-botw-card" : "");
             return '<article class="' + cardCls + '" style="--ba-boss-accent:' + b.pal.primary + ';">' +
+              (isBotw ? '<span class="v2-botw-badge">★ Boss of the Week · +' + (botwInfo.bonusXpPct || 50) + '% Bonus</span>' : '') +
               '<div class="ba-boss-card-top">' +
                 '<span class="ba-elem-pill">#' + b.num + ' · ' + esc(b.element) + '</span>' +
                 '<span class="ba-stars" aria-label="' + stars + ' of 3 mastery stars">' + starStr + '</span>' +
@@ -968,7 +975,8 @@ window.VCS_BOSS_ARENA = (function () {
               '<div class="ba-boss-beast">Beast: <strong>' + esc(b.beastName) + '</strong></div>' +
               '<div class="ba-boss-stats-row"><span>HP ' + b.maxHp + '</span><span>+' + b.coins + 'c · +' + b.xp + ' XP</span></div>' +
               (unlocked
-                ? '<button type="button" class="ba-battle-cta" data-ba-fight="' + b.id + '">' + (rec ? "⚔️ Rematch Boss" : "⚔️ Challenge Boss") + '</button>'
+                ? '<button type="button" class="ba-battle-cta" data-ba-fight="' + b.id + '">' + (rec ? "⚔️ Rematch Boss" : "⚔️ Challenge Boss") + '</button>' +
+                ''
                 : '<button type="button" class="ba-battle-cta ba-battle-cta--locked" data-ba-locked="' + t.unlockAt + '">🔒 Defeat ' + remBosses + ' More ' + (remBosses === 1 ? 'Boss' : 'Bosses') + '</button>') +
             '</article>';
           }).join("") +

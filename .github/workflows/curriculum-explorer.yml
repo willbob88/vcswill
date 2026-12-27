@@ -1,0 +1,78 @@
+name: Weekly Curriculum & Skill Explorer (Draft PR)
+
+on:
+  schedule:
+    # Runs every Monday at 6:00 AM UTC (2:00 AM EST / 1:00 AM EDT)
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      grade:
+        description: "Target grade band to draft items for"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - "all"
+          - "6"
+          - "8"
+          - "9"
+          - "12"
+      release_date:
+        description: "Optional scheduled unlock date (YYYY-MM-DD, leave blank for immediate)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft-curriculum-proposal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate schema-matched curriculum draft
+        id: explore
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          echo "today=$TODAY" >> "$GITHUB_OUTPUT"
+          GRADE="${{ github.event.inputs.grade || 'all' }}"
+          REL="${{ github.event.inputs.release_date || '' }}"
+          if [ -n "$REL" ]; then
+            node scripts/curriculum-explorer.mjs --grade="$GRADE" --release-date="$REL"
+          else
+            node scripts/curriculum-explorer.mjs --grade="$GRADE"
+          fi
+          if [ -f "data/drafts/proposal-$TODAY.json" ]; then
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "created=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open Draft Pull Request (Human-in-the-Loop Waiting Room)
+        if: steps.explore.outputs.created == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY="${{ steps.explore.outputs.today }}"
+          BRANCH="curriculum-draft/$TODAY"
+          git config user.name "vcswill-curriculum-bot"
+          git config user.email "bot@vcswill.com"
+          git checkout -b "$BRANCH"
+          git add "data/drafts/proposal-$TODAY.json" "data/drafts/proposal-$TODAY-review.md"
+          git commit -m "Draft curriculum proposal ($TODAY) for teacher review"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --draft \
+            --base main \
+            --head "$BRANCH" \
+            --title "Curriculum Draft ($TODAY): Proposed Social Studies Additions" \
+            --body-file "data/drafts/proposal-$TODAY-review.md"

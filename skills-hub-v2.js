@@ -171,7 +171,11 @@ window.VCS_SKILLS_HUB_V2 = (function () {
   function getAllDecks() {
     var builtIn = (window.VCS_SS_DECKS && window.VCS_SS_DECKS.DECKS) || [];
     var custom = loadStore().customDecks || [];
-    return builtIn.concat(custom);
+    var all = builtIn.concat(custom);
+    if (window.VCS_ROTATION && typeof window.VCS_ROTATION.filterReleased === "function") {
+      return window.VCS_ROTATION.filterReleased(all);
+    }
+    return all;
   }
 
   function getDeckById(id) {

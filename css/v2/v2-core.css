@@ -1,0 +1,207 @@
+/* ==========================================================================
+   VCS V2 AUTOMATION & ENGAGEMENT CORE STYLES (Phase 2)
+   Compact, 60fps, Chromebook 1280x650 & mobile-friendly styles for:
+     - Daily Rotation Spotlight Strip (#v2-daily-strip)
+     - EXP Zone Bonus Event Banner (#v2-exp-bonus-banner)
+     - Boss of the Week Highlight Badge (.v2-botw-badge)
+     - Stats & Trophy Room Weekly Featured Goal Card (.v2-weekly-goal)
+   ========================================================================== */
+
+.v2-daily-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  padding: 0.32rem 0.62rem;
+  margin-bottom: 0.45rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8f5ec 0%, #eef7f3 100%);
+  border: 1.5px solid #d4cfc0;
+  box-shadow: 0 2px 8px rgba(24, 28, 26, 0.04);
+}
+
+.v2-daily-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.v2-daily-kicker {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 0.67rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #185746;
+  white-space: nowrap;
+}
+
+.v2-event-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed, #d97706);
+  color: #ffffff !important;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.25);
+}
+
+.v2-daily-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.v2-spot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 28px;
+  max-width: 240px;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid #cfc8b8;
+  background: #ffffff;
+  color: #181c1a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.v2-spot-pill:hover {
+  transform: translateY(-1px);
+  border-color: #185746;
+  box-shadow: 0 3px 10px rgba(24, 87, 70, 0.14);
+}
+
+.v2-spot-tag {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.08rem 0.34rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.v2-spot-pill--qc .v2-spot-tag   { background: #e6f6f0; color: #065f46; }
+.v2-spot-pill--pz .v2-spot-tag   { background: #ede9fe; color: #5b21b6; }
+.v2-spot-pill--geo .v2-spot-tag  { background: #e0f2fe; color: #075985; }
+.v2-spot-pill--boss .v2-spot-tag { background: #fef3c7; color: #92400e; }
+
+.v2-spot-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* EXP Zone Calendar-Triggered Bonus Event Banner */
+.v2-exp-bonus-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 0.52rem 0.85rem;
+  margin-bottom: 0.65rem;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2e1065 0%, #581c87 55%, #9a3412 100%);
+  border: 1.5px solid #fde047;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(88, 28, 135, 0.28);
+}
+
+.v2-exp-bonus-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.56rem;
+  border-radius: 999px;
+  background: #fde047;
+  color: #1c1917;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.v2-exp-bonus-copy {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.v2-exp-bonus-copy span {
+  color: #fde68a;
+  font-weight: 600;
+}
+
+/* Boss of the Week Highlight Badge inside Boss Tower */
+.v2-botw-card {
+  border-color: #fde047 !important;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+.v2-botw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #facc15, #f97316);
+  color: #1c1917;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.28rem;
+}
+
+/* Weekly Featured Goal Spotlight inside Stats & Trophy Room */
+.v2-weekly-goal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.28), rgba(49, 46, 129, 0.34)) !important;
+}
+
+.v2-weekly-goal-cta {
+  min-height: 38px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 10px;
+  border: 1.5px solid #7dd3fc;
+  background: linear-gradient(135deg, #0284c7, #0d9488);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .v2-daily-strip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .v2-daily-pills {
+    justify-content: flex-start;
+  }
+  .v2-spot-pill {
+    max-width: 100%;
+    flex: 1 1 calc(50% - 0.32rem);
+  }
+}

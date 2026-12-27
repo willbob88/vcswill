@@ -1325,6 +1325,20 @@ window.VCS_STATS_AWARDS = (function () {
       : '<button type="button" class="sa-tab-btn" id="sa-back-skills-btn">&larr; Back to Skills</button>' +
         '<button type="button" class="sa-hud-close" id="sa-close-btn" aria-label="Close Stats and Trophy Room">&times;</button>';
 
+    var weeklyGoal = (window.VCS_ROTATION && typeof window.VCS_ROTATION.getWeeklyFeaturedGoal === "function")
+      ? window.VCS_ROTATION.getWeeklyFeaturedGoal()
+      : null;
+    var weeklyGoalHtml = weeklyGoal
+      ? '<section class="sa-glass v2-weekly-goal" aria-label="Weekly Featured Goal">' +
+          '<div>' +
+            '<span class="sa-kicker" style="color:#7dd3fc;">Weekly Featured Goal</span>' +
+            '<strong style="display:block;font-size:1rem;color:#ffffff;">' + esc(weeklyGoal.title) + '</strong>' +
+            '<span style="font-size:0.8rem;color:#e2e8f0;">' + esc(weeklyGoal.desc) + '</span>' +
+          '</div>' +
+          '<button type="button" class="v2-weekly-goal-cta" data-v2-goal-hub="' + esc(weeklyGoal.hub) + '">' + esc(weeklyGoal.ctaLabel || "Jump In →") + '</button>' +
+        '</section>'
+      : '';
+
     host.innerHTML =
       '<div class="sa-shell' + (isEmbedded ? ' sa-shell--embedded' : '') + '">' +
         '<header class="sa-glass sa-header"' + (isEmbedded ? '' : ' style="position:sticky;top:0;z-index:20;"') + '>' +
@@ -1343,6 +1357,7 @@ window.VCS_STATS_AWARDS = (function () {
             headerActions +
           '</div>' +
         '</header>' +
+        weeklyGoalHtml +
         pinboardHtml +
         (activeTab === "overview" ? overviewHtml : trophiesHtml) +
       '</div>';
@@ -1356,6 +1371,29 @@ window.VCS_STATS_AWARDS = (function () {
       host.addEventListener("click", function (ev) {
         var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
         if (!btn || !host.contains(btn)) return;
+
+        if (btn.hasAttribute("data-v2-goal-hub")) {
+          var hub = btn.getAttribute("data-v2-goal-hub");
+          closeStatsModal();
+          if (hub === "geo" && window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.open === "function") {
+            window.VCS_GEO_ZONE.open();
+          } else if (hub === "exp") {
+            window.location.href = "pets.html?tab=exp";
+          } else if (hub === "pz") {
+            var pzBtn = document.getElementById("sh-tab-pz");
+            if (pzBtn) pzBtn.click();
+            else window.location.href = "index.html?hub=pz";
+          } else if (hub === "decks") {
+            var dkBtn = document.getElementById("sh-tab-decks");
+            if (dkBtn) dkBtn.click();
+            else window.location.href = "index.html?hub=decks";
+          } else {
+            if ((window.location.pathname || "").toLowerCase().indexOf("pets.html") !== -1) {
+              window.location.href = "index.html";
+            }
+          }
+          return;
+        }
 
         if (btn.hasAttribute("data-sa-tab")) {
           activeTab = btn.getAttribute("data-sa-tab");
