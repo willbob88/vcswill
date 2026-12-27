@@ -40,6 +40,7 @@ import {
 } from "./vcs-firebase.js";
 import { launchBossOrNodeTrial } from "./creature-combat.js";
 import { renderTeacherAdminPanel } from "./v2-teacher-admin.js";
+import { mountBloomsPyramid } from "./blooms-pyramid.js?v=4";
 
 const SESSION_KEY = "vcs_v2_active_student";
 
@@ -815,6 +816,8 @@ function renderDomainView(host) {
       `;
     })()}
 
+    <div id="dom-bloom-pyramid-slot" style="margin-bottom:1rem;"></div>
+
     <div id="dom-combat-slot"></div>
 
     ${activeSubDomain === "project-zero" ? renderProjectZeroQuickStrip() : ""}
@@ -845,6 +848,21 @@ function renderDomainView(host) {
       }).join("")}
     </div>
   `;
+
+  mountBloomsPyramid({
+    mountEl: host.querySelector("#dom-bloom-pyramid-slot"),
+    profile,
+    bank,
+    creatureId: activeCreatureId,
+    scopeCreatureId: activeCreatureId,
+    onLaunchQuest: (cid, sd) => {
+      if (cid !== activeCreatureId || sd !== activeSubDomain) {
+        navigateTo("domain", { creatureId: cid, subDomain: sd });
+      } else {
+        host.querySelector(".vcs-tree-grid")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  });
 
   host.querySelector("#dom-back-btn")?.addEventListener("click", () => { navigateTo("sanctuary"); });
   host.querySelectorAll("[data-sd]").forEach((btn) => {
@@ -1244,31 +1262,222 @@ function renderGrandmasterTower(host) {
 }
 
 /* ==========================================================================
-   TASK 3: RPG-STYLE HALL OF LEGENDS (PROGRESSION + NEEDS WORK + TROPHIES)
+   VISUAL MASTERY TROPHY ROOM ("HALL OF LEGENDS") — 3 WINGS + BLOOM'S PYRAMID
    ========================================================================== */
+let legendsWing = "campaigns"; /* "campaigns" | "skills" | "standards" */
+let selectedSealId = "seal-map-detective";
+
+function renderCircularRingSvg(pct, color) {
+  const r = 24;
+  const circ = 2 * Math.PI * r;
+  const offset = circ - (Math.max(0, Math.min(100, pct)) / 100) * circ;
+  return `
+    <svg class="vcs-ring-svg" viewBox="0 0 60 60" width="60" height="60" aria-hidden="true">
+      <circle cx="30" cy="30" r="${r}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="5"/>
+      <circle cx="30" cy="30" r="${r}" fill="none" stroke="${color}" stroke-width="5"
+              stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+              transform="rotate(-90 30 30)"/>
+      <text x="30" y="34" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800" font-family="var(--vcs-font-mono)">${pct}%</text>
+    </svg>
+  `;
+}
+
 function renderHallOfLegends(host) {
   const trees = bank.skillTrees || [];
   const masteredMap = profile.masteredNodes || {};
+  const halos = profile.halos || [];
   const ghostXp = profile.weeklyGhostXp || Math.max(50, Math.round((profile.xp || 0) * 0.8));
   const deltaGhost = (profile.xp || 0) - ghostXp;
 
-  /* Compute per-subdomain Mastery % and highest Bloom's Tier (1-6) */
+  /* 1. Compute Curriculum Campaign stats (Progress Ring + Boss Gem Sockets) */
+  const campaignColors = {
+    geography: "#2dd4bf",
+    "world-history": "#f59e0b",
+    civics: "#38bdf8",
+    "primary-sources": "#c084fc",
+    "project-zero": "#f472b6",
+    "question-gen": "#60a5fa",
+    planning: "#34d399"
+  };
+
   const domainStats = trees.map((t) => {
     const nodes = t.nodes || [];
     const done = nodes.filter((n) => Boolean(masteredMap[n.id]));
     const pct = Math.round((done.length / Math.max(1, nodes.length)) * 100);
     const highestTier = done.length ? Math.max(...done.map((n) => n.bloomsTier || 1)) : 0;
-    return { ...t, doneCount: done.length, totalNodes: nodes.length, pct, highestTier };
+    const bossNodes = nodes.filter((n) => Boolean(n.miniBossId));
+    const gemSockets = (bossNodes.length ? bossNodes : nodes.slice(0, 3)).slice(0, 3).map((bn) => ({
+      id: bn.id,
+      title: bn.title,
+      lit: Boolean(masteredMap[bn.id])
+    }));
+    return {
+      ...t,
+      doneCount: done.length,
+      totalNodes: nodes.length,
+      pct,
+      highestTier,
+      gemSockets,
+      color: campaignColors[t.id] || "#2dd4bf"
+    };
   });
 
-  /* Automatically identify the 2 weakest / least-practiced skill areas */
+  const statByTree = Object.fromEntries(domainStats.map((d) => [d.id, d]));
+
+  /* 2. Core Skills Wing (Skill Constellations / Relic Medallions) */
+  const coreSkills = [
+    {
+      id: "sk-main-idea",
+      icon: "📖",
+      name: "Main Idea & Text Decoding",
+      tagline: "Separate Topic from the author's #1 Point",
+      treeId: "world-history",
+      creatureId: "sovereign-sphinx",
+      targetNodes: 2
+    },
+    {
+      id: "sk-race-cer",
+      icon: "✍️",
+      name: "RACE / CER Evidence Writing",
+      tagline: "Claim + Primary Evidence + Reasoning",
+      treeId: "civics",
+      creatureId: "sovereign-sphinx",
+      targetNodes: 2
+    },
+    {
+      id: "sk-optic",
+      icon: "🗺️",
+      name: "OPTIC Visual & Map Analysis",
+      tagline: "Decode TODALS, projections & visual bias",
+      treeId: "geography",
+      creatureId: "sovereign-sphinx",
+      targetNodes: 2
+    },
+    {
+      id: "sk-sift",
+      icon: "🔍",
+      name: "SIFT Lateral Reading",
+      tagline: "Stop, Investigate, Find Better Coverage, Trace",
+      treeId: "primary-sources",
+      creatureId: "sovereign-sphinx",
+      targetNodes: 2
+    },
+    {
+      id: "sk-corroborate",
+      icon: "⚖️",
+      name: "Primary Source Corroboration",
+      tagline: "Cross-check competing historical witnesses",
+      treeId: "primary-sources",
+      creatureId: "sovereign-sphinx",
+      targetNodes: 4
+    },
+    {
+      id: "sk-pz",
+      icon: "🔮",
+      name: "Harvard Project Zero Routines",
+      tagline: "See-Think-Wonder, Step Inside & Claim-Support",
+      treeId: "project-zero",
+      creatureId: "focus-fox",
+      targetNodes: 2
+    }
+  ].map((sk) => {
+    const tStat = statByTree[sk.treeId] || { doneCount: 0, totalNodes: 6 };
+    const done = Math.min(sk.targetNodes, tStat.doneCount);
+    const pct = Math.round((done / sk.targetNodes) * 100);
+    const state = pct >= 100 ? "mastered" : done > 0 ? "in-progress" : "locked";
+    return { ...sk, done, pct, state, remaining: Math.max(0, sk.targetNodes - done) };
+  });
+
+  /* 3. Standards Vault Wing (Collectible Mastery Seals with Official Codes) */
+  const standardSeals = [
+    {
+      id: "seal-map-detective",
+      icon: "🧭",
+      title: "Map Distortion Detective",
+      code: "NCSS C3 D2.Geo.1–4 · Geography for Life Std. 1",
+      framework: "C3 Framework + USGS",
+      desc: "Analyze Equal Earth vs. Mercator projections, TODALS map elements, and spatial relationships.",
+      treeId: "geography",
+      creatureId: "sovereign-sphinx",
+      targetNodes: 2
+    },
+    {
+      id: "seal-primary-architect",
+      icon: "📜",
+      title: "Primary Source Architect",
+      code: "CCSS.ELA-LITERACY.RH.6-8.1 / RH.9-10.1",
+      framework: "CCSS + LOC / NARA",
+      desc: "Cite specific textual evidence from authentic public-domain primary sources to support analysis.",
+      treeId: "primary-sources",
+      creatureId: "sovereign-sphinx",
+      targetNodes: 2
+    },
+    {
+      id: "seal-evidence-builder",
+      icon: "🏛️",
+      title: "Civic Evidence Builder",
+      code: "NCSS C3 D2.Civ.2, D4.1 · VCS Civics",
+      framework: "C3 Civics",
+      desc: "Construct evidence-backed civic claims weighing constitutional principles and community impact.",
+      treeId: "civics",
+      creatureId: "sovereign-sphinx",
+      targetNodes: 2
+    },
+    {
+      id: "seal-global-navigator",
+      icon: "🐪",
+      title: "Global Network Navigator",
+      code: "NCSS C3 D2.His.1–4 · OER World History",
+      framework: "C3 History + AP/OER",
+      desc: "Trace trade routes, cultural diffusion, and continuity & change across Afro-Eurasia and the Americas.",
+      treeId: "world-history",
+      creatureId: "sovereign-sphinx",
+      targetNodes: 2
+    },
+    {
+      id: "seal-sift-verifier",
+      icon: "🛡️",
+      title: "Critical SIFT Verifier",
+      code: "DIG / SHEG Civic Online Reasoning · C3 D3.2",
+      framework: "DIG / SHEG",
+      desc: "Evaluate source reliability, perspective, and corroboration across competing historical claims.",
+      treeId: "primary-sources",
+      creatureId: "sovereign-sphinx",
+      targetNodes: 3
+    },
+    {
+      id: "seal-thinking-strategist",
+      icon: "💡",
+      title: "Visible Thinking Strategist",
+      code: "Harvard Project Zero · VCS Inquiry & Metacognition",
+      framework: "Project Zero + VCS",
+      desc: "Apply visible thinking routines and compelling question design to deepen inquiry.",
+      treeId: "project-zero",
+      creatureId: "focus-fox",
+      targetNodes: 2
+    }
+  ].map((s) => {
+    const tStat = statByTree[s.treeId] || { doneCount: 0 };
+    const done = Math.min(s.targetNodes, tStat.doneCount);
+    const pct = Math.round((done / s.targetNodes) * 100);
+    const remaining = Math.max(0, s.targetNodes - done);
+    return { ...s, done, pct, remaining, unlocked: remaining === 0 };
+  });
+
+  /* 4. "Next Breakthrough" Spotlight: 2 closest-to-unlocking Seals / Skills */
+  const breakthroughCandidates = standardSeals
+    .filter((s) => !s.unlocked)
+    .sort((a, b) => a.remaining - b.remaining || b.pct - a.pct);
+  const nextBreakthroughs = (breakthroughCandidates.length ? breakthroughCandidates : standardSeals).slice(0, 2);
+
+  /* Priority Training (2 weakest areas) */
   const priorityAreas = domainStats.slice().sort((a, b) => a.pct - b.pct || a.doneCount - b.doneCount).slice(0, 2);
 
-  /* Visual Trophy & Accolade Case (unlocked + locked silhouettes with tooltips) */
+  /* Visual Trophy & Accolade Case (unlocked + locked silhouettes) */
   const trophies = [
     { id: "tr-first", icon: "⚡", name: "First Mastery", unlocked: Object.keys(masteredMap).length >= 1, hint: "Master your first Bloom's Skill Tree node" },
-    { id: "tr-halo", icon: "💎", name: "Grandmaster Challenger", unlocked: (profile.halos || []).length >= 1, hint: "Defeat any VCS Faculty Trial Grandmaster" },
-    { id: "tr-halos5", icon: "👑", name: "Council Conqueror", unlocked: (profile.halos || []).length >= 5, hint: "Collect 5 Crystalline Boss Halo Gems" },
+    { id: "tr-halo", icon: "💎", name: "Grandmaster Challenger", unlocked: halos.length >= 1, hint: "Defeat any VCS Faculty Trial Grandmaster" },
+    { id: "tr-halos5", icon: "👑", name: "Council Conqueror", unlocked: halos.length >= 5, hint: "Collect 5 Crystalline Boss Halo Gems" },
     { id: "tr-streak", icon: "🔥", name: "Streak Guardian", unlocked: (profile.streak || 1) >= 3, hint: "Reach a 3-day active study streak" },
     { id: "tr-arch", icon: "🏛️", name: "Curriculum Architect", unlocked: Boolean(profile.curriculumArchitect), hint: "Have a Stump-the-Class question approved by your teacher" },
     { id: "tr-eggs", icon: "🧭", name: "Vermont Historian", unlocked: (profile.easterEggs || []).length >= 3, hint: "Discover all 3 hidden historical Easter Eggs" },
@@ -1276,12 +1485,14 @@ function renderHallOfLegends(host) {
     { id: "tr-mythic", icon: "🌟", name: "Mythic Scholar", unlocked: (profile.creatures?.["sovereign-sphinx"]?.stage || 1) >= 5 || (profile.creatures?.["focus-fox"]?.stage || 1) >= 5, hint: "Evolve any creature to Stage 5 (Mythic · 1,200 XP)" }
   ];
 
+  const activeSeal = standardSeals.find((s) => s.id === selectedSealId) || standardSeals[0];
+
   host.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.9rem;">
       <div>
         <button type="button" class="vcs-nav-pill" id="leg-back-btn">&larr; Back to Sanctuary</button>
         <h2 style="margin:0.45rem 0 0;font-family:var(--vcs-font-display);">🏆 Hall of Legends · ${esc(profile.displayName)} (Grade ${esc(profile.grade)})</h2>
-        <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--vcs-muted);">RPG Character Sheet · Domain Mastery, Priority Training &amp; Trophy Case</p>
+        <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--vcs-muted);">Visual Mastery Trophy Room · Curriculum Campaigns, Core Skills, Standards Vault &amp; Bloom's Pyramid</p>
       </div>
       <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
         <button type="button" class="vcs-btn vcs-btn--gold" id="leg-snapshot-btn">📸 Print Growth Snapshot</button>
@@ -1291,10 +1502,149 @@ function renderHallOfLegends(host) {
 
     <div id="leg-redemption-slot" style="margin-bottom:0.85rem;"></div>
 
-    <!-- PRIORITY TRAINING (NEEDS WORK) -->
-    <section class="vcs-priority-box" aria-label="Priority Training Needs Work">
+    <!-- NEXT BREAKTHROUGH SPOTLIGHT (2 CLOSEST-TO-UNLOCKING TROPHIES/STANDARDS) -->
+    <section class="vcs-breakthrough-box" aria-label="Next Breakthrough Spotlight">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.55rem;">
-        <strong style="font-size:0.96rem;color:#fecdd3;">🎯 Priority Training (Needs Work — 2 Least-Practiced Areas)</strong>
+        <strong style="font-size:0.96rem;color:#fde047;">⚡ Next Breakthrough Spotlight — Closest Mastery Seals to Ignite</strong>
+        <span class="vcs-stat-chip">${standardSeals.filter((s) => s.unlocked).length}/${standardSeals.length} Seals Lit · ${halos.length} Boss Halos</span>
+      </div>
+      <div class="vcs-breakthrough-grid">
+        ${nextBreakthroughs.map((bt) => `
+          <div class="vcs-breakthrough-card">
+            <div style="display:flex;align-items:center;gap:0.65rem;">
+              <span class="vcs-seal-orb ${bt.unlocked ? "is-lit" : ""}">${bt.icon}</span>
+              <div>
+                <strong style="font-size:0.9rem;">${esc(bt.title)}</strong>
+                <div style="font-size:0.76rem;color:#a5f3fc;margin-top:0.12rem;">
+                  ${bt.unlocked
+                    ? "✓ Seal Ignited! Replay anytime for bonus XP."
+                    : `${bt.remaining} more quest${bt.remaining === 1 ? "" : "s"} to ignite the ${esc(bt.title)} Seal!`}
+                </div>
+              </div>
+            </div>
+            <button type="button" class="vcs-btn vcs-btn--gold" data-train-creature="${esc(bt.creatureId)}" data-train-sd="${esc(bt.treeId)}" style="white-space:nowrap;min-height:36px;">
+              Train Now &rarr;
+            </button>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <!-- CENTERPIECE: INTERACTIVE BLOOM'S TAXONOMY ASCENDANT PYRAMID -->
+    <div id="leg-bloom-pyramid-slot" style="margin-bottom:1.1rem;"></div>
+
+    <!-- 3 DEDICATED TROPHY ROOM WINGS -->
+    <section class="vcs-trophy-wings" aria-label="Trophy Room Wings">
+      <div class="vcs-wing-tabs" role="tablist" aria-label="Mastery Trophy Wings">
+        <button type="button" role="tab" class="vcs-wing-tab ${legendsWing === "campaigns" ? "is-active" : ""}" data-wing="campaigns" aria-selected="${legendsWing === "campaigns"}">
+          🗺️ Curriculum Campaigns (${domainStats.length})
+        </button>
+        <button type="button" role="tab" class="vcs-wing-tab ${legendsWing === "skills" ? "is-active" : ""}" data-wing="skills" aria-selected="${legendsWing === "skills"}">
+          ✨ Core Skills (${coreSkills.filter((s) => s.state === "mastered").length}/${coreSkills.length})
+        </button>
+        <button type="button" role="tab" class="vcs-wing-tab ${legendsWing === "standards" ? "is-active" : ""}" data-wing="standards" aria-selected="${legendsWing === "standards"}">
+          🏛️ Standards Vault (${standardSeals.filter((s) => s.unlocked).length}/${standardSeals.length})
+        </button>
+      </div>
+
+      ${legendsWing === "campaigns" ? `
+        <div class="vcs-campaign-grid">
+          ${domainStats.map((d) => `
+            <article class="vcs-campaign-banner" style="--camp-color:${d.color};">
+              <div class="vcs-campaign-top">
+                <div style="display:flex;align-items:center;gap:0.65rem;">
+                  ${renderCircularRingSvg(d.pct, d.color)}
+                  <div>
+                    <span class="v2-bloom-chip v2-bloom-chip--l${Math.max(1, d.highestTier)}">Bloom T${d.highestTier}/6</span>
+                    <h3 style="margin:0.25rem 0 0;font-size:0.98rem;">${d.icon} ${esc(d.label)}</h3>
+                    <div style="font-size:0.74rem;color:var(--vcs-muted);">${d.doneCount}/${d.totalNodes} Quests Mastered</div>
+                  </div>
+                </div>
+              </div>
+              <div class="vcs-gem-socket-row" aria-label="Milestone Boss Gem Sockets">
+                <span style="font-size:0.72rem;color:var(--vcs-muted);font-weight:700;">Boss Gems:</span>
+                ${d.gemSockets.map((g, gi) => `
+                  <span class="vcs-gem-socket ${g.lit ? "is-lit" : ""}" title="${esc(g.title)} (${g.lit ? "Mastered" : "Locked"})">
+                    ${g.lit ? "💎" : "◇"} <small>M${gi + 1}</small>
+                  </span>
+                `).join("")}
+              </div>
+              <button type="button" class="vcs-btn vcs-btn--ghost vcs-btn--full" data-train-creature="${esc(d.creatureId)}" data-train-sd="${esc(d.id)}" style="margin-top:auto;min-height:36px;">
+                Enter Campaign &rarr;
+              </button>
+            </article>
+          `).join("")}
+        </div>
+      ` : legendsWing === "skills" ? `
+        <div class="vcs-skill-constellation-grid">
+          ${coreSkills.map((sk) => `
+            <article class="vcs-skill-medallion is-${sk.state}">
+              <div class="vcs-medallion-badge">
+                <span class="vcs-medallion-icon">${sk.icon}</span>
+                <span class="vcs-medallion-state">
+                  ${sk.state === "mastered" ? "✓ Mastered" : sk.state === "in-progress" ? `⚡ ${sk.pct}%` : "🔒 Locked"}
+                </span>
+              </div>
+              <h3 style="margin:0.35rem 0 0.15rem;font-size:0.94rem;">${esc(sk.name)}</h3>
+              <p style="margin:0 0 0.5rem;font-size:0.76rem;color:var(--vcs-muted);">${esc(sk.tagline)}</p>
+              <div class="vcs-bar-track" style="height:7px;margin-bottom:0.55rem;">
+                <div class="vcs-bar-fill" style="width:${sk.pct}%;background:linear-gradient(90deg,#38bdf8,#fde047);"></div>
+              </div>
+              <button type="button" class="vcs-btn ${sk.state === "mastered" ? "vcs-btn--ghost" : "vcs-btn--gold"} vcs-btn--full" data-train-creature="${esc(sk.creatureId)}" data-train-sd="${esc(sk.treeId)}" style="margin-top:auto;min-height:36px;">
+                ${sk.state === "mastered" ? "✓ Review Relic" : "Practice Skill &rarr;"}
+              </button>
+            </article>
+          `).join("")}
+        </div>
+      ` : `
+        <div class="vcs-standards-vault-layout">
+          <div class="vcs-seal-grid">
+            ${standardSeals.map((seal) => `
+              <button type="button"
+                      class="vcs-mastery-seal ${seal.unlocked ? "is-unlocked" : "is-locked"} ${activeSeal.id === seal.id ? "is-selected" : ""}"
+                      data-seal-id="${esc(seal.id)}"
+                      title="${esc(seal.code)} — ${seal.pct}% mastered">
+                <span class="vcs-seal-orb ${seal.unlocked ? "is-lit" : ""}">${seal.icon}</span>
+                <strong style="font-size:0.86rem;">${esc(seal.title)}</strong>
+                <span style="font-size:0.72rem;color:${seal.unlocked ? "#6ee7b7" : "var(--vcs-muted)"};">
+                  ${seal.unlocked ? "✓ Seal Ignited" : `${seal.pct}% · Tap to Inspect`}
+                </span>
+              </button>
+            `).join("")}
+          </div>
+
+          <aside class="vcs-seal-inspector" role="region" aria-label="Standard Mastery Seal Inspection">
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.55rem;">
+              <span class="vcs-seal-orb vcs-seal-orb--lg ${activeSeal.unlocked ? "is-lit" : ""}">${activeSeal.icon}</span>
+              <div>
+                <span class="vcs-stat-chip">${esc(activeSeal.framework)}</span>
+                <h3 style="margin:0.25rem 0 0;font-size:1.05rem;">${esc(activeSeal.title)}</h3>
+              </div>
+            </div>
+            <div class="vcs-seal-code-box">
+              <span style="font-size:0.7rem;color:var(--vcs-muted);text-transform:uppercase;">Official Standard Alignment</span>
+              <div style="font-family:var(--vcs-font-mono);font-size:0.82rem;color:var(--vcs-accent-2);font-weight:700;margin-top:0.15rem;">${esc(activeSeal.code)}</div>
+            </div>
+            <p style="font-size:0.82rem;color:var(--vcs-muted);margin:0.6rem 0;">${esc(activeSeal.desc)}</p>
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:0.25rem;">
+              <span>Standard Mastery</span>
+              <strong>${activeSeal.pct}% (${activeSeal.done}/${activeSeal.targetNodes} quests)</strong>
+            </div>
+            <div class="vcs-bar-track" style="height:9px;margin-bottom:0.8rem;">
+              <div class="vcs-bar-fill" style="width:${activeSeal.pct}%;background:linear-gradient(90deg,#2dd4bf,#fde047);"></div>
+            </div>
+            <button type="button" class="vcs-btn vcs-btn--gold vcs-btn--full" data-train-creature="${esc(activeSeal.creatureId)}" data-train-sd="${esc(activeSeal.treeId)}">
+              ${activeSeal.unlocked ? "✓ Replay Standard Quests &rarr;" : "⚡ Train This Standard &rarr;"}
+            </button>
+          </aside>
+        </div>
+      `}
+    </section>
+
+    <!-- PRIORITY TRAINING (NEEDS WORK) -->
+    <section class="vcs-priority-box" aria-label="Priority Training Needs Work" style="margin-top:1.1rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.55rem;">
+        <strong style="font-size:0.94rem;color:#fecdd3;">🎯 Priority Training (Needs Work — 2 Least-Practiced Areas)</strong>
         <span style="font-size:0.76rem;color:var(--vcs-muted);">Jump straight in to balance your scholar build!</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0.65rem;">
@@ -1309,26 +1659,6 @@ function renderHallOfLegends(host) {
         `).join("")}
       </div>
     </section>
-
-    <!-- MASTERY DOMAIN PROGRESS BARS -->
-    <h3 style="margin:0 0 0.5rem;font-size:1rem;">📊 Domain Mastery &amp; Bloom's Tier Progress</h3>
-    <div class="vcs-tree-grid" style="margin-bottom:1.1rem;">
-      ${domainStats.map((d) => `
-        <div class="vcs-node-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;">
-            <strong>${d.icon} ${esc(d.label)}</strong>
-            <span class="v2-bloom-chip v2-bloom-chip--l${Math.max(1, d.highestTier)}">Bloom T${d.highestTier}/6</span>
-          </div>
-          <div class="vcs-bar-track" style="height:10px;">
-            <div class="vcs-bar-fill" style="width:${d.pct}%;background:linear-gradient(90deg,#2dd4bf,#fde047);"></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--vcs-muted);">
-            <span>${d.doneCount}/${d.totalNodes} Nodes Mastered</span>
-            <strong>${d.pct}%</strong>
-          </div>
-        </div>
-      `).join("")}
-    </div>
 
     <!-- PERSONAL GHOST + FLAME AURA REDEMPTION -->
     <div class="vcs-tree-grid" style="margin-bottom:1.1rem;">
@@ -1346,7 +1676,7 @@ function renderHallOfLegends(host) {
     </div>
 
     <!-- VISUAL TROPHY & HALO CASE (UNLOCKED + LOCKED SILHOUETTES) -->
-    <h3 style="margin:0 0 0.55rem;font-size:1rem;">💎 Visual Trophy &amp; Halo Case (${trophies.filter((t) => t.unlocked).length}/${trophies.length} Accolades · ${(profile.halos || []).length} Boss Halos)</h3>
+    <h3 style="margin:0 0 0.55rem;font-size:1rem;">💎 Academy Accolades &amp; Boss Halo Case (${trophies.filter((t) => t.unlocked).length}/${trophies.length} Accolades · ${halos.length} Boss Halos)</h3>
     <div class="vcs-trophy-grid">
       ${trophies.map((t) => `
         <div class="vcs-trophy-tile ${t.unlocked ? "" : "is-locked"}" title="${esc(t.hint)}">
@@ -1358,7 +1688,31 @@ function renderHallOfLegends(host) {
     </div>
   `;
 
+  /* Mount centerpiece Bloom's Ascendant Pyramid */
+  mountBloomsPyramid({
+    mountEl: host.querySelector("#leg-bloom-pyramid-slot"),
+    profile,
+    bank,
+    creatureId: activeCreatureId || "sovereign-sphinx",
+    scopeCreatureId: null,
+    onLaunchQuest: (cid, sd) => navigateTo("domain", { creatureId: cid, subDomain: sd })
+  });
+
   host.querySelector("#leg-back-btn")?.addEventListener("click", () => navigateTo("sanctuary"));
+  host.querySelectorAll("[data-wing]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      legendsWing = btn.dataset.wing;
+      window.VCS_CREATURE_ENGINE?.playSfx("click");
+      renderHallOfLegends(host);
+    });
+  });
+  host.querySelectorAll("[data-seal-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedSealId = btn.dataset.sealId;
+      window.VCS_CREATURE_ENGINE?.playSfx("click");
+      renderHallOfLegends(host);
+    });
+  });
   host.querySelectorAll("[data-train-sd]").forEach((btn) => {
     btn.addEventListener("click", () => {
       navigateTo("domain", { creatureId: btn.dataset.trainCreature, subDomain: btn.dataset.trainSd });
