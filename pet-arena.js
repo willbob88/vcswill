@@ -62,7 +62,8 @@ window.VCS_PET_ARENA = (function () {
       '<path d="M22 50 Q48 64 74 50" fill="none" stroke="#d97706" stroke-width="4"/>' +
       '<polygon points="48,26 52,38 64,40 54,48 57,60 48,53 39,60 42,48 32,40 44,38" fill="#a855f7" stroke="#4c1d95" stroke-width="1.6"/>' +
     '</svg>',
-    tree: '<svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect x="17" y="24" width="6" height="12" rx="2" fill="#78350f"/><circle cx="14" cy="19" r="8" fill="#16a34a"/><circle cx="26" cy="19" r="8" fill="#22c55e"/><circle cx="20" cy="12" r="9" fill="#ea580c" opacity="0.88"/></svg>'
+    tree: '<svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect x="17" y="24" width="6" height="12" rx="2" fill="#78350f"/><circle cx="14" cy="19" r="8" fill="#16a34a"/><circle cx="26" cy="19" r="8" fill="#22c55e"/><circle cx="20" cy="12" r="9" fill="#ea580c" opacity="0.88"/></svg>',
+    sparkle: '<svg viewBox="0 0 18 18" width="13" height="13" aria-hidden="true" style="vertical-align:-0.15em;flex-shrink:0;"><path d="M9 1.2L10.9 6.6L16.5 9L10.9 11.4L9 16.8L7.1 11.4L1.5 9L7.1 6.6Z" fill="#d97706" stroke="#9a3412" stroke-width="0.9" stroke-linejoin="round"/></svg>'
   };
 
   /* Rotating Shop exclusive cosmetics (5-minute refresh cycle) */
@@ -370,7 +371,7 @@ window.VCS_PET_ARENA = (function () {
   function spawnTapParticles(x, y, isCrit) {
     if (isQuietMotion() || !document.body) return;
     var count = isCrit ? 9 : 5;
-    var symbols = isCrit ? ["♥", "✦", "★", "✨"] : ["♥", "✦", "♥"];
+    var symbols = isCrit ? ["♥", "★", "★", "✨"] : ["♥", "★", "♥"];
     var colors = ["#e11d48", "#f59e0b", "#a855f7", "#16a34a"];
     for (var i = 0; i < count; i++) {
       if (activeParticleCount >= MAX_DOM_PARTICLES) break;
@@ -692,7 +693,7 @@ window.VCS_PET_ARENA = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     7. DAILY FORAGING REWARD STRIP (PART 2.3)
+     7. DAILY FORAGING CIRCULAR SPIN WHEEL (EXACT ANGLE MATH + TICKS + LOCK)
      ------------------------------------------------------------------------ */
   function openForageSpinModal() {
     if (locks.wheel || locks.modalOpen) return;
@@ -700,78 +701,146 @@ window.VCS_PET_ARENA = (function () {
     var isFree = !pa.freeSpinUsedToday;
     var costCoins = 15;
 
+    var WHEEL_SLICES = [
+      { id: "c1",  tier: "common",    label: "+8 Coins",    shortLabel: "+8c",        coins: 8,  shards: 0, fill: "#0f766e" },
+      { id: "c2",  tier: "common",    label: "+1 Shard",    shortLabel: "+1★",        coins: 0,  shards: 1, fill: "#2563eb" },
+      { id: "r1",  tier: "rare",      label: "+15c · +1★",  shortLabel: "+15c +1★",   coins: 15, shards: 1, fill: "#7c3aed" },
+      { id: "c3",  tier: "common",    label: "Berry +6c",   shortLabel: "Berry +6c",  coins: 6,  shards: 1, fill: "#059669" },
+      { id: "r2",  tier: "rare",      label: "+2 Shards",   shortLabel: "+2★",        coins: 5,  shards: 2, fill: "#0284c7" },
+      { id: "leg", tier: "legendary", label: "★ LEGENDARY", shortLabel: "★ +50c +4★", coins: 50, shards: 4, fill: "#d97706" },
+      { id: "c4",  tier: "common",    label: "+12 Coins",   shortLabel: "+12c",       coins: 12, shards: 0, fill: "#115e59" },
+      { id: "r3",  tier: "rare",      label: "+10c · +1★",  shortLabel: "+10c +1★",   coins: 10, shards: 1, fill: "#4f46e5" }
+    ];
+    var SLICE_COUNT = WHEEL_SLICES.length;
+    var SLICE_DEG = 360 / SLICE_COUNT;
+    var CX = 150, CY = 150, R = 136;
+
+    function polarToCartesian(cx, cy, r, degFromTop) {
+      var rad = ((degFromTop - 90) * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function buildWheelSvgHtml() {
+      var paths = [];
+      var labels = [];
+      var pegs = [];
+      for (var i = 0; i < SLICE_COUNT; i++) {
+        var sl = WHEEL_SLICES[i];
+        var startDeg = i * SLICE_DEG;
+        var endDeg = (i + 1) * SLICE_DEG;
+        var midDeg = startDeg + SLICE_DEG * 0.5;
+        var p1 = polarToCartesian(CX, CY, R, startDeg);
+        var p2 = polarToCartesian(CX, CY, R, endDeg);
+        var d = "M " + CX + " " + CY + " L " + p1.x.toFixed(2) + " " + p1.y.toFixed(2) +
+          " A " + R + " " + R + " 0 0 1 " + p2.x.toFixed(2) + " " + p2.y.toFixed(2) + " Z";
+        paths.push(
+          '<path class="pa-wheel-slice pa-wheel-slice--' + sl.tier + '" data-slice-idx="' + i + '" d="' + d + '" ' +
+          'fill="' + sl.fill + '" stroke="#fef3c7" stroke-width="2"/>'
+        );
+
+        var lp = polarToCartesian(CX, CY, R * 0.64, midDeg);
+        labels.push(
+          '<text class="pa-wheel-label" x="' + lp.x.toFixed(1) + '" y="' + lp.y.toFixed(1) + '" ' +
+          'transform="rotate(' + (midDeg - 90).toFixed(1) + ' ' + lp.x.toFixed(1) + ' ' + lp.y.toFixed(1) + ')" ' +
+          'text-anchor="middle" dominant-baseline="middle">' + escapeHtml(sl.shortLabel) + '</text>'
+        );
+
+        var pegPt = polarToCartesian(CX, CY, R - 5, startDeg);
+        pegs.push('<circle cx="' + pegPt.x.toFixed(1) + '" cy="' + pegPt.y.toFixed(1) + '" r="3.6" fill="#fef08a" stroke="#78350f" stroke-width="1.2"/>');
+      }
+      return (
+        '<svg class="pa-wheel-svg" id="pa-wheel-svg" viewBox="0 0 300 300" width="272" height="272" role="img" aria-label="Daily Foraging Spin Wheel">' +
+          '<circle cx="150" cy="150" r="144" fill="#1e293b" stroke="#fbbf24" stroke-width="5"/>' +
+          '<g id="pa-wheel-rotator" class="pa-wheel-rotator" data-wheel-deg="0" data-wheel-target-idx="-1">' +
+            paths.join("") +
+            labels.join("") +
+            pegs.join("") +
+          '</g>' +
+          '<circle cx="150" cy="150" r="24" fill="#0f172a" stroke="#fde047" stroke-width="3.5"/>' +
+          '<text x="150" y="152" text-anchor="middle" dominant-baseline="middle" fill="#fde047" font-size="13" font-weight="900">★</text>' +
+        '</svg>'
+      );
+    }
+
     var dlg = openModal(
-      '<div style="font-size:0.74rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#d97706;">Daily Foraging Strip</div>' +
-      '<h2 style="margin:0.2rem 0 0.2rem;font-size:1.25rem;">Forage for Treats &amp; Shards</h2>' +
-      '<p style="margin:0;font-size:0.82rem;color:#4b5550;">Land on a glowing gold <strong>★ LEGENDARY</strong> reward for +50 Coins &amp; +4 Star Shards!</p>' +
-      '<div class="pa-forage-viewport" id="pa-forage-viewport">' +
-        '<div class="pa-forage-pointer" aria-hidden="true"></div>' +
-        '<div class="pa-forage-track" id="pa-forage-track"></div>' +
+      '<div style="font-size:0.74rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#d97706;">Daily Foraging Spin Wheel</div>' +
+      '<h2 style="margin:0.18rem 0 0.18rem;font-size:1.24rem;">Spin for Treats, Coins &amp; Shards</h2>' +
+      '<p style="margin:0;font-size:0.81rem;color:#4b5550;">Land on gold <strong>★ +50c +4★</strong> for the Legendary Haul!</p>' +
+      '<div class="pa-wheel-stage" id="pa-wheel-stage">' +
+        '<div class="pa-wheel-pointer" id="pa-wheel-pointer" aria-hidden="true"></div>' +
+        buildWheelSvgHtml() +
       '</div>' +
-      '<div id="pa-forage-result" style="min-height:28px;font-size:0.86rem;font-weight:800;color:#185746;margin-bottom:0.65rem;"></div>' +
+      '<div id="pa-forage-result" style="min-height:26px;font-size:0.86rem;font-weight:800;color:#185746;margin-bottom:0.55rem;">Ready to spin!</div>' +
       '<div style="display:flex;flex-direction:column;align-items:center;gap:0.35rem;">' +
         '<button type="button" class="pa-cta-primary pa-cta-gold pa-cta-pulse" id="pa-spin-go">' +
-          (isFree ? "Claim Free Daily Forage!" : "Forage Again (" + costCoins + " Coins)") +
+          (isFree ? "Claim Free Daily Spin!" : "Spin Again (" + costCoins + " Coins)") +
         '</button>' +
         '<button type="button" class="pa-cta-muted" id="pa-spin-close">Not now</button>' +
       '</div>'
     );
     if (!dlg) return;
 
-    var trackEl = dlg.querySelector("#pa-forage-track");
-    var vpEl = dlg.querySelector("#pa-forage-viewport");
+    var stageEl = dlg.querySelector("#pa-wheel-stage");
+    var pointerEl = dlg.querySelector("#pa-wheel-pointer");
+    var rotatorEl = dlg.querySelector("#pa-wheel-rotator");
     var resEl = dlg.querySelector("#pa-forage-result");
     var spinBtn = dlg.querySelector("#pa-spin-go");
 
-    var SLOT_TYPES = [
-      { id: "c1", tier: "common",    label: "+8 Coins",       coins: 8,  shards: 0 },
-      { id: "c2", tier: "common",    label: "+1 Star Shard",  coins: 0,  shards: 1 },
-      { id: "r1", tier: "rare",      label: "+15c · +1 Shard",coins: 15, shards: 1 },
-      { id: "c3", tier: "common",    label: "Berry Treat",    coins: 6,  shards: 1 },
-      { id: "r2", tier: "rare",      label: "+2 Star Shards", coins: 5,  shards: 2 },
-      { id: "leg",tier: "legendary", label: "★ LEGENDARY",    coins: 50, shards: 4 }
-    ];
+    var cumulativeDeg = 0;
+    var isSpinning = false;
+    var tickTimers = [];
+    var fallbackTimer = null;
 
-    function buildStrip(isLegendary) {
-      var list = [];
-      for (var i = 0; i < 34; i++) {
-        list.push(SLOT_TYPES[i % 5]);
+    function clearSpinTimers() {
+      tickTimers.forEach(function (t) { clearTimeout(t); });
+      tickTimers = [];
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
       }
-      list[8] = SLOT_TYPES[5];
-      list[17] = SLOT_TYPES[5];
-      var stopIdx = 26;
-      if (isLegendary) {
-        list[stopIdx] = SLOT_TYPES[5];
-      } else {
-        list[stopIdx - 1] = SLOT_TYPES[5];
-        list[stopIdx] = SLOT_TYPES[Math.floor(Math.random() * 5)];
-      }
-      return { list: list, stopIdx: stopIdx };
     }
 
-    function renderStrip(items) {
-      trackEl.style.transition = "none";
-      trackEl.style.transform = "translateX(0px)";
-      trackEl.innerHTML = items.map(function (it) {
-        return '<div class="pa-forage-slot pa-forage-slot--' + it.tier + '">' +
-          '<span>' + escapeHtml(it.label) + '</span>' +
-        '</div>';
-      }).join("");
+    function scheduleTickAudio(durationMs, totalTicks) {
+      if (isQuietMotion() || durationMs < 400) return;
+      for (var k = 1; k <= totalTicks; k++) {
+        (function (step) {
+          var frac = step / totalTicks;
+          /* Decelerating cubic spacing matching CSS ease-out wheel spin */
+          var delay = Math.round(durationMs * (1 - Math.pow(1 - frac, 2.35)));
+          var tid = setTimeout(function () {
+            if (!isSpinning || !activeModalEl) return;
+            if (window.VCS_JUICE) {
+              window.VCS_JUICE.playChime("tick", { pitch: 0.92 + frac * 0.24 });
+            }
+            if (pointerEl) {
+              pointerEl.classList.remove("is-ticking");
+              void pointerEl.offsetWidth;
+              pointerEl.classList.add("is-ticking");
+            }
+          }, delay);
+          tickTimers.push(tid);
+        })(k);
+      }
     }
 
-    renderStrip(buildStrip(false).list);
-
-    dlg.querySelector("#pa-spin-close").addEventListener("click", closeActiveModal);
+    dlg.querySelector("#pa-spin-close").addEventListener("click", function () {
+      clearSpinTimers();
+      isSpinning = false;
+      locks.wheel = false;
+      closeActiveModal();
+    });
 
     spinBtn.addEventListener("click", function () {
-      if (locks.wheel) return;
+      if (isSpinning || locks.wheel) return;
+
       var curPa = loadArenaState();
       var freeNow = !curPa.freeSpinUsedToday;
       if (!freeNow) {
         if (!spendCoinsSafely(costCoins)) {
+          clearSpinTimers();
           closeActiveModal();
           var needF = Math.max(1, costCoins - getCoins());
-          openLowCoinsPrompt("Need " + needF + " more " + (needF === 1 ? "Coin" : "Coins") + " to forage again!");
+          openLowCoinsPrompt("Need " + needF + " more " + (needF === 1 ? "Coin" : "Coins") + " to spin again!");
           return;
         }
       } else {
@@ -782,53 +851,95 @@ window.VCS_PET_ARENA = (function () {
         });
       }
 
+      isSpinning = true;
       locks.wheel = true;
       spinBtn.disabled = true;
-      if (resEl) resEl.textContent = "Foraging the Vermont woods...";
+      if (resEl) resEl.textContent = "Spinning the Vermont Foraging Wheel...";
 
+      /* Clear any prior winning highlight */
+      if (stageEl) stageEl.classList.remove("has-winner");
+      dlg.querySelectorAll(".pa-wheel-slice.is-winner").forEach(function (el) {
+        el.classList.remove("is-winner");
+      });
+
+      /* 1. Determine winning slice index BEFORE animating */
       var isLegendary = Math.random() < 0.18;
-      var stripData = buildStrip(isLegendary);
-      var winner = stripData.list[stripData.stopIdx];
-      renderStrip(stripData.list);
+      var nonLegIndices = [0, 1, 2, 3, 4, 6, 7];
+      var targetIdx = isLegendary ? 5 : nonLegIndices[Math.floor(Math.random() * nonLegIndices.length)];
+      var winner = WHEEL_SLICES[targetIdx];
 
-      /* Slot geometry: paddingLeft 8px, slot width 104px, gap 8px => step = 112px */
-      var slotStep = 112;
-      var vpMid = (vpEl ? vpEl.clientWidth : 440) * 0.5;
-      var winLeftEdge = 8 + stripData.stopIdx * slotStep;
-      var targetPointInStrip = winLeftEdge + 52;
-      var shiftX = Math.max(0, targetPointInStrip - vpMid);
+      /* 2. Exact forward rotation angle so slice center lands squarely under 0deg (12 o'clock) */
+      var sliceCenterDeg = (targetIdx + 0.5) * SLICE_DEG;
+      var targetMod = (360 - (sliceCenterDeg % 360)) % 360;
+      var curMod = ((cumulativeDeg % 360) + 360) % 360;
+      var delta = (targetMod - curMod + 360) % 360;
+      if (delta < 1) delta += 360;
+      var reduced = isQuietMotion();
+      var fullSpins = reduced ? 1 : (5 + Math.floor(Math.random() * 2));
+      cumulativeDeg = cumulativeDeg + fullSpins * 360 + delta;
 
-      var durationMs = isQuietMotion() ? 180 : 3200;
-      void trackEl.offsetWidth;
-      trackEl.style.transition = "transform " + durationMs + "ms cubic-bezier(0.08, 0.88, 0.14, 1)";
-      trackEl.style.transform = "translateX(-" + Math.round(shiftX) + "px)";
+      var durationMs = reduced ? 180 : 3400;
+      var settled = false;
 
-      if (window.VCS_JUICE) window.VCS_JUICE.playChime("open");
+      function settleSpin() {
+        if (settled) return;
+        settled = true;
+        clearSpinTimers();
+        if (rotatorEl) rotatorEl.removeEventListener("transitionend", onTransitionEnd);
+        try {
+          if (winner.coins > 0) addCoinsSafely(winner.coins);
+          if (winner.shards > 0) updateArenaState(function (s) { s.shards = (s.shards || 0) + winner.shards; });
+          recordCareTouch(false);
 
-      setManagedTimeout("forageDone", function () {
-        if (winner.coins > 0) addCoinsSafely(winner.coins);
-        if (winner.shards > 0) updateArenaState(function (s) { s.shards = (s.shards || 0) + winner.shards; });
-        recordCareTouch(false);
+          var winSlice = dlg.querySelector('.pa-wheel-slice[data-slice-idx="' + targetIdx + '"]');
+          if (winSlice) winSlice.classList.add("is-winner");
+          if (stageEl) stageEl.classList.add("has-winner");
 
-        if (resEl) {
-          resEl.innerHTML = isLegendary
-            ? '🌟 ★ LEGENDARY find! Earned <strong>+50 Coins &amp; +4 Star Shards!</strong>'
-            : '🌿 Great forage! Earned <strong>' + escapeHtml(winner.label) + '</strong>!';
+          if (resEl) {
+            resEl.innerHTML = isLegendary
+              ? '🌟 ★ LEGENDARY spin! Earned <strong>+50 Coins &amp; +4 Star Shards!</strong>'
+              : '🌿 Landed on <strong>' + escapeHtml(winner.label) + '</strong>!';
+          }
+          if (window.VCS_JUICE) window.VCS_JUICE.playChime(isLegendary ? "mythic" : 4);
+          spawnConfettiBurst(stageEl, isLegendary ? 34 : 18);
+          renderEngagementDeck();
+          syncNavAffordances();
+        } finally {
+          isSpinning = false;
+          locks.wheel = false;
+          if (spinBtn && document.body.contains(spinBtn)) {
+            spinBtn.disabled = false;
+            spinBtn.textContent = "Spin Again (" + costCoins + " Coins)";
+          }
         }
-        if (window.VCS_JUICE) window.VCS_JUICE.playChime(isLegendary ? "mythic" : 3);
-        if (isLegendary) spawnConfettiBurst(vpEl, 30);
+      }
 
-        locks.wheel = false;
-        spinBtn.disabled = false;
-        spinBtn.textContent = "Forage Again (" + costCoins + " Coins)";
-        renderEngagementDeck();
-        syncNavAffordances();
-      }, durationMs + 80);
+      function onTransitionEnd(ev) {
+        if (ev && ev.target === rotatorEl && ev.propertyName === "transform") {
+          settleSpin();
+        }
+      }
+
+      try {
+        if (rotatorEl) {
+          rotatorEl.setAttribute("data-wheel-target-idx", String(targetIdx));
+          rotatorEl.setAttribute("data-wheel-deg", cumulativeDeg.toFixed(2));
+          rotatorEl.addEventListener("transitionend", onTransitionEnd);
+          rotatorEl.style.transition = "transform " + durationMs + "ms cubic-bezier(0.12, 0.85, 0.16, 1)";
+          rotatorEl.style.transform = "rotate(" + cumulativeDeg.toFixed(2) + "deg)";
+        }
+        if (window.VCS_JUICE) window.VCS_JUICE.playChime("open");
+        scheduleTickAudio(durationMs, reduced ? 0 : 22);
+        /* Guaranteed fallback if tab loses focus and transitionend never fires */
+        fallbackTimer = setTimeout(settleSpin, durationMs + 100);
+      } catch (err) {
+        settleSpin();
+      }
     });
   }
 
   /* ------------------------------------------------------------------------
-     8. PULL-TO-REFRESH / SHAKE MAPLE TREE SLOT (PART 2.4)
+     8. PULL-TO-REFRESH / SHAKE MAPLE TREE BONUS (PART 2.4)
      ------------------------------------------------------------------------ */
   function triggerShakeTree(btnEl) {
     if (locks.tree) return;
@@ -837,40 +948,47 @@ window.VCS_PET_ARENA = (function () {
     if (pa.shakeCooldownUntil > now) return;
 
     locks.tree = true;
-    if (btnEl) {
-      btnEl.disabled = true;
-      btnEl.classList.add("pa-tree-shaking");
-      btnEl.textContent = "Shaking branches...";
-    }
-    if (window.VCS_JUICE) window.VCS_JUICE.playChime("open");
+    try {
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.classList.add("pa-tree-shaking");
+        btnEl.textContent = "Shaking branches...";
+      }
+      if (window.VCS_JUICE) window.VCS_JUICE.playChime("open");
 
-    setManagedTimeout("treeShake", function () {
-      var drop = TREE_DROPS[Math.floor(Math.random() * TREE_DROPS.length)];
-      if (drop.coins > 0) addCoinsSafely(drop.coins);
-      var msg = drop.text;
-      if (drop.kind === "quote") {
-        msg = TREE_QUOTES[Math.floor(Math.random() * TREE_QUOTES.length)] + " (+1 Coin!)";
-      } else if (drop.kind === "treat" && window.VCS_STATE) {
-        window.VCS_STATE.updateState(function (s) {
-          var p = window.VCS_STATE.getActivePet(s);
-          if (p && p.care) p.care.happiness = Math.min(100, (p.care.happiness || 75) + 10);
-        });
-      }
-      updateArenaState(function (s) {
-        s.shards = (s.shards || 0) + (drop.shards || 0);
-        s.shakeCooldownUntil = Date.now() + SHAKE_COOLDOWN_MS;
-        s.lastTreeMsg = msg;
-      });
-      if (btnEl && btnEl.getBoundingClientRect) {
-        var r = btnEl.getBoundingClientRect();
-        spawnTapParticles(r.left + r.width * 0.5, r.top, drop.shards > 0);
-      }
-      if (window.VCS_JUICE) window.VCS_JUICE.playChime(drop.shards > 0 ? 5 : 2);
+      setManagedTimeout("treeShake", function () {
+        try {
+          var drop = TREE_DROPS[Math.floor(Math.random() * TREE_DROPS.length)];
+          if (drop.coins > 0) addCoinsSafely(drop.coins);
+          var msg = drop.text;
+          if (drop.kind === "quote") {
+            msg = TREE_QUOTES[Math.floor(Math.random() * TREE_QUOTES.length)] + " (+1 Coin!)";
+          } else if (drop.kind === "treat" && window.VCS_STATE) {
+            window.VCS_STATE.updateState(function (s) {
+              var p = window.VCS_STATE.getActivePet(s);
+              if (p && p.care) p.care.happiness = Math.min(100, (p.care.happiness || 75) + 10);
+            });
+          }
+          updateArenaState(function (s) {
+            s.shards = (s.shards || 0) + (drop.shards || 0);
+            s.shakeCooldownUntil = Date.now() + SHAKE_COOLDOWN_MS;
+            s.lastTreeMsg = msg;
+          });
+          if (btnEl && btnEl.getBoundingClientRect) {
+            var r = btnEl.getBoundingClientRect();
+            spawnTapParticles(r.left + r.width * 0.5, r.top, drop.shards > 0);
+          }
+          if (window.VCS_JUICE) window.VCS_JUICE.playChime(drop.shards > 0 ? 5 : 2);
+        } finally {
+          locks.tree = false;
+          renderEngagementDeck();
+          renderFarmMiniStrip();
+          syncNavAffordances();
+        }
+      }, isQuietMotion() ? 180 : 1000);
+    } catch (e) {
       locks.tree = false;
-      renderEngagementDeck();
-      renderFarmMiniStrip();
-      syncNavAffordances();
-    }, isQuietMotion() ? 180 : 1000);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -888,9 +1006,9 @@ window.VCS_PET_ARENA = (function () {
         escapeHtml(pet.name) + ' gained a radiant burst of energy + <strong>2 Bonus Star Shards!</strong>' +
       '</p>' +
       '<div class="pa-levelup-bar-track"><div class="pa-levelup-bar-fill" id="pa-lv-bar"></div></div>' +
-      '<div style="display:flex;flex-direction:column;align-items:center;gap:0.35rem;">' +
+      '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;">' +
         '<button type="button" class="pa-cta-primary pa-cta-gold pa-cta-pulse" id="pa-lv-claim">Claim &amp; Continue</button>' +
-        '<button type="button" class="pa-cta-muted" id="pa-lv-close">Dismiss</button>' +
+        '<button type="button" class="pa-cta-primary pa-cta-violet" id="pa-lv-trophies">🏆 View Trophy Room</button>' +
       '</div>',
       { modalClass: "pa-levelup-modal" }
     );
@@ -913,7 +1031,17 @@ window.VCS_PET_ARENA = (function () {
       closeActiveModal();
       renderEngagementDeck();
     });
-    dlg.querySelector("#pa-lv-close").addEventListener("click", closeActiveModal);
+    var trBtn = dlg.querySelector("#pa-lv-trophies");
+    if (trBtn) {
+      trBtn.addEventListener("click", function () {
+        closeActiveModal();
+        if (window.VCS_SHELL && typeof window.VCS_SHELL.openTrophyRoom === "function") {
+          window.VCS_SHELL.openTrophyRoom("trophies");
+        } else if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.open === "function") {
+          window.VCS_STATS_AWARDS.open("trophies");
+        }
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1031,12 +1159,15 @@ window.VCS_PET_ARENA = (function () {
       if (!existingBadge) {
         existingBadge = document.createElement("span");
         existingBadge.className = "pa-nav-badge";
-        existingBadge.setAttribute("aria-label", count + " Pet Arena notifications");
         tabEl.appendChild(existingBadge);
       }
-      existingBadge.textContent = String(Math.min(9, count));
-    } else if (existingBadge) {
-      existingBadge.remove();
+      var shownCount = Math.min(9, count);
+      existingBadge.textContent = String(shownCount);
+      existingBadge.setAttribute("aria-label", shownCount + " Pet Arena rewards ready");
+      tabEl.setAttribute("title", "Pet Arena — " + shownCount + " reward" + (shownCount === 1 ? "" : "s") + " or actions ready");
+    } else {
+      if (existingBadge) existingBadge.remove();
+      tabEl.setAttribute("title", "Pet Arena & Cozy Farm");
     }
   }
 
@@ -1327,15 +1458,15 @@ window.VCS_PET_ARENA = (function () {
             '</div>' +
           '</div>' +
 
-          /* Card 2: Daily Foraging Reward Strip */
+          /* Card 2: Daily Foraging Spin Wheel */
           '<div class="pa-card">' +
             '<div>' +
               '<span class="pa-card-kicker">Daily Foraging</span>' +
-              '<h3 class="pa-card-title">Forage Reward Strip</h3>' +
-              '<p class="pa-card-desc">Forage for bonus Coins, Star Shards, or find the glowing ★ LEGENDARY reward!</p>' +
+              '<h3 class="pa-card-title">Forage Spin Wheel</h3>' +
+              '<p class="pa-card-desc">Spin the wheel for bonus Coins, Star Shards, or land on gold ★ LEGENDARY!</p>' +
             '</div>' +
-            '<button type="button" class="pa-cta-primary pa-cta-gold' + (!pa.freeSpinUsedToday ? " pa-cta-pulse" : "") + '" id="pa-open-forage-btn">' +
-              (!pa.freeSpinUsedToday ? "Free Daily Forage!" : "Forage Again (15c)") +
+            '<button type="button" class="pa-cta-primary pa-cta-gold' + (!pa.freeSpinUsedToday ? " pa-cta-pulse" : "") + '" id="pa-open-forage-btn" data-pa-action="open-forage">' +
+              (!pa.freeSpinUsedToday ? "Free Daily Spin!" : "Spin Again (15c)") +
             '</button>' +
           '</div>' +
 
@@ -1346,14 +1477,14 @@ window.VCS_PET_ARENA = (function () {
               '<h3 class="pa-card-title">Shake Maple Tree Bonus</h3>' +
               '<p class="pa-card-desc">' + escapeHtml(pa.lastTreeMsg || "Give the Vermont maple a shake for surprise Coins, Treats, or Shards!") + '</p>' +
             '</div>' +
-            '<button type="button" class="pa-cta-primary" data-pa-shake-btn="1">' + SVGS.tree + ' <span>Shake Maple Tree</span></button>' +
+            '<button type="button" class="pa-cta-primary" data-pa-shake-btn="1" data-pa-action="shake-tree"><span class="pa-maple-tree-icon" aria-hidden="true">' + SVGS.tree + '</span> <span>Shake Maple Tree</span></button>' +
           '</div>' +
 
           /* Card 4: Rotating Shop */
           '<div class="pa-card pa-card--flash">' +
             '<div>' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.25rem;flex-wrap:wrap;">' +
-                '<span class="pa-card-kicker" style="color:#9a3412;">✦ Rotating Shop</span>' +
+                '<span class="pa-card-kicker" style="color:#9a3412;">' + SVGS.sparkle + ' Rotating Shop</span>' +
                 '<span class="pa-flash-timer" id="pa-flash-clock">Refreshes in ' + fMin + ':' + fSec + '</span>' +
               '</div>' +
               '<h3 class="pa-card-title">' + escapeHtml(flashItem.name) + '</h3>' +
@@ -1361,7 +1492,7 @@ window.VCS_PET_ARENA = (function () {
             '</div>' +
             (ownsFlash
               ? '<span class="pa-online-pill" style="justify-content:center;">✓ Unlocked in Collection</span>'
-              : '<button type="button" class="pa-cta-primary pa-cta-gold" id="pa-buy-flash-btn">Unlock Item (' + flashItem.coins + 'c or ' + flashItem.shards + ' Shards)</button>') +
+              : '<button type="button" class="pa-cta-primary pa-cta-gold" id="pa-buy-flash-btn" data-pa-action="buy-flash">Unlock Item (' + flashItem.coins + 'c or ' + flashItem.shards + ' Shards)</button>') +
           '</div>' +
         '</div>' +
 
@@ -1370,80 +1501,81 @@ window.VCS_PET_ARENA = (function () {
           ? '<div class="pa-next-action-bar">' +
               '<div style="font-size:0.84rem;font-weight:700;color:#14532d;">Ready for your next reward surge? Pass 1 Quick Check for instant Coins, XP &amp; Star Shards!</div>' +
               '<div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">' +
-                '<button type="button" class="pa-cta-primary pa-cta-pulse" id="pa-next-qc-btn">Jump to Next Quick Check &rarr;</button>' +
-                '<button type="button" class="pa-cta-muted" id="pa-dismiss-next-bar">Not now</button>' +
+                '<button type="button" class="pa-cta-primary pa-cta-pulse" id="pa-next-qc-btn" data-pa-action="next-qc">Jump to Next Quick Check &rarr;</button>' +
+                '<button type="button" class="pa-cta-muted" id="pa-dismiss-next-bar" data-pa-action="dismiss-next">Not now</button>' +
               '</div>' +
             '</div>'
           : '') +
       '</section>';
 
-    /* Wire Engagement Deck buttons safely */
-    var convBtn = host.querySelector("#pa-convert-shards-btn");
-    if (convBtn) {
-      convBtn.addEventListener("click", function () {
-        if (locks.convert) return;
-        locks.convert = true;
-        if (spendCoinsSafely(10)) {
-          updateArenaState(function (s) { s.shards = (s.shards || 0) + 2; });
-          if (window.VCS_JUICE) window.VCS_JUICE.playChime(3);
-        }
-        locks.convert = false;
-        renderEngagementDeck();
-        syncNavAffordances();
-      });
-    }
+    /* Single delegated listener on stable #pa-arena-deck-host so dynamic innerHTML never loses clicks */
+    if (!host._paDelegated) {
+      host._paDelegated = true;
+      host.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+        if (!btn || !host.contains(btn) || btn.disabled) return;
+        var id = btn.id;
+        var act = btn.getAttribute("data-pa-action");
 
-    var crateCoins = host.querySelector("#pa-open-crate-coins");
-    if (crateCoins) crateCoins.addEventListener("click", function () { openMysteryCrate(false); });
-
-    var crateShards = host.querySelector("#pa-open-crate-shards");
-    if (crateShards) crateShards.addEventListener("click", function () { openMysteryCrate(true); });
-
-    var forageBtn = host.querySelector("#pa-open-forage-btn");
-    if (forageBtn) forageBtn.addEventListener("click", openForageSpinModal);
-
-    var shakeBtn = host.querySelector("[data-pa-shake-btn]");
-    if (shakeBtn) shakeBtn.addEventListener("click", function () { triggerShakeTree(shakeBtn); });
-
-    var flashBtn = host.querySelector("#pa-buy-flash-btn");
-    if (flashBtn) {
-      flashBtn.addEventListener("click", function () {
-        if (locks.flash) return;
-        locks.flash = true;
-        var curPa = loadArenaState();
-        var bought = false;
-        if ((curPa.shards || 0) >= flashItem.shards) {
-          updateArenaState(function (s) {
-            s.shards = Math.max(0, (s.shards || 0) - flashItem.shards);
-            if (s.ownedFlashItems.indexOf(flashItem.id) === -1) s.ownedFlashItems.push(flashItem.id);
-          });
-          bought = true;
-        } else if (spendCoinsSafely(flashItem.coins)) {
-          updateArenaState(function (s) {
-            if (s.ownedFlashItems.indexOf(flashItem.id) === -1) s.ownedFlashItems.push(flashItem.id);
-          });
-          bought = true;
-        }
-        locks.flash = false;
-        if (!bought) {
-          openLowCoinsPrompt("Need " + Math.max(1, flashItem.coins - getCoins()) + " more Coins for " + flashItem.name + "!");
+        if (id === "pa-convert-shards-btn") {
+          if (locks.convert) return;
+          locks.convert = true;
+          try {
+            if (spendCoinsSafely(10)) {
+              updateArenaState(function (s) { s.shards = (s.shards || 0) + 2; });
+              if (window.VCS_JUICE) window.VCS_JUICE.playChime(3);
+            }
+          } finally {
+            locks.convert = false;
+            renderEngagementDeck();
+            syncNavAffordances();
+          }
           return;
         }
-        spawnConfettiBurst(flashBtn, 20);
-        if (window.VCS_JUICE) window.VCS_JUICE.playChime("levelup");
-        renderEngagementDeck();
-        syncNavAffordances();
-      });
-    }
 
-    var nextQcBtn = host.querySelector("#pa-next-qc-btn");
-    if (nextQcBtn) nextQcBtn.addEventListener("click", jumpToNextQuickCheck);
+        if (id === "pa-open-crate-coins") { openMysteryCrate(false); return; }
+        if (id === "pa-open-crate-shards") { openMysteryCrate(true); return; }
+        if (id === "pa-open-forage-btn" || act === "open-forage") { openForageSpinModal(); return; }
+        if (btn.hasAttribute("data-pa-shake-btn") || act === "shake-tree") { triggerShakeTree(btn); return; }
 
-    var dismissNextBtn = host.querySelector("#pa-dismiss-next-bar");
-    if (dismissNextBtn) {
-      dismissNextBtn.addEventListener("click", function () {
-        updateArenaState(function (s) { s.showNextActionBanner = false; });
-        openConfirmationShaming(null, "declined-check", pet);
+        if (id === "pa-buy-flash-btn" || act === "buy-flash") {
+          if (locks.flash) return;
+          locks.flash = true;
+          var curPa = loadArenaState();
+          var curFlash = FLASH_ITEMS[(curPa.flashItemIdx || 0) % FLASH_ITEMS.length];
+          var bought = false;
+          try {
+            if ((curPa.shards || 0) >= curFlash.shards) {
+              updateArenaState(function (s) {
+                s.shards = Math.max(0, (s.shards || 0) - curFlash.shards);
+                if (s.ownedFlashItems.indexOf(curFlash.id) === -1) s.ownedFlashItems.push(curFlash.id);
+              });
+              bought = true;
+            } else if (spendCoinsSafely(curFlash.coins)) {
+              updateArenaState(function (s) {
+                if (s.ownedFlashItems.indexOf(curFlash.id) === -1) s.ownedFlashItems.push(curFlash.id);
+              });
+              bought = true;
+            }
+          } finally {
+            locks.flash = false;
+          }
+          if (!bought) {
+            openLowCoinsPrompt("Need " + Math.max(1, curFlash.coins - getCoins()) + " more Coins for " + curFlash.name + "!");
+            return;
+          }
+          spawnConfettiBurst(btn, 20);
+          if (window.VCS_JUICE) window.VCS_JUICE.playChime("levelup");
+          renderEngagementDeck();
+          syncNavAffordances();
+          return;
+        }
+
+        if (id === "pa-next-qc-btn" || act === "next-qc") { jumpToNextQuickCheck(); return; }
+        if (id === "pa-dismiss-next-bar" || act === "dismiss-next") {
+          updateArenaState(function (s) { s.showNextActionBanner = false; });
+          openConfirmationShaming(null, "declined-check", getPetInfo());
+        }
       });
     }
 

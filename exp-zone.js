@@ -11,10 +11,10 @@ window.VCS_EXP_ZONE = (function () {
 
   var STORAGE_KEY = "vcs_exp_zone_v2";
   var COMBO_TIERS = [
-    { mult: 1.0, label: "1.0x BASE",         overdrive: false },
-    { mult: 1.5, label: "1.5x SURGE",        overdrive: false },
-    { mult: 2.0, label: "2.0x ARCANE",       overdrive: true  },
-    { mult: 3.0, label: "3.0x OVERDRIVE",    overdrive: true  }
+    { mult: 1.0, label: "EXP Zone · 1.0x",           overdrive: false },
+    { mult: 1.5, label: "EXP Zone Surge · 1.5x",     overdrive: false },
+    { mult: 2.0, label: "EXP Zone Surge · 2.0x",     overdrive: true  },
+    { mult: 3.0, label: "EXP Zone Overdrive · 3.0x", overdrive: true  }
   ];
   var COMBO_WINDOW_MS = 10 * 60 * 1000;   /* 10-minute draining plasma fuse */
   var DANGER_WINDOW_MS = 3 * 60 * 1000;   /* Crimson urgency under 3:00 */
@@ -831,7 +831,11 @@ window.VCS_EXP_ZONE = (function () {
       spinBtn.addEventListener("click", function () {
         if (locks.vaultSpin) return;
         var cur = loadEzState();
-        if ((cur.vaultSpins || 0) <= 0) return;
+        if ((cur.vaultSpins || 0) <= 0) {
+          closeVaultModal();
+          jumpToNextQuickCheck();
+          return;
+        }
 
         locks.vaultSpin = true;
         spinBtn.disabled = true;
@@ -843,60 +847,96 @@ window.VCS_EXP_ZONE = (function () {
         });
         if (spinsLbl) spinsLbl.textContent = String(loadEzState().vaultSpins);
 
-        var hitGrandBonus = Math.random() < 0.12;
-        var targetIdx = hitGrandBonus ? 31 : 32;
-        var tilePitch = 132; /* 122px tile + 10px gap */
-        var vpWidth = trackEl.parentElement ? trackEl.parentElement.clientWidth : 480;
-        var centerOffset = vpWidth * 0.5;
-        var tileStartX = 12 + targetIdx * tilePitch;
-        var landingX = hitGrandBonus ? (tileStartX + 61) : (tileStartX + 2);
-        var translateX = Math.round(centerOffset - landingX);
-
+        trackEl.querySelectorAll(".ez-strip-tile.is-winner").forEach(function (t) { t.classList.remove("is-winner"); });
         trackEl.style.transition = "none";
         trackEl.style.transform = "translate3d(0, 0, 0)";
         void trackEl.offsetWidth;
 
-        var durMs = isReducedMotion() ? 180 : 3500;
-        trackEl.style.transition = "transform " + durMs + "ms cubic-bezier(0.08, 0.88, 0.14, 1)";
-        trackEl.style.transform = "translate3d(" + translateX + "px, 0, 0)";
+        var tiles = trackEl.querySelectorAll(".ez-strip-tile");
+        var hitGrandBonus = Math.random() < 0.14;
+        var targetIdx = hitGrandBonus ? 31 : (28 + Math.floor(Math.random() * 3) + (Math.random() < 0.5 ? 0 : 4));
+        if (targetIdx === 31 && !hitGrandBonus) targetIdx = 32;
+        var vpWidth = trackEl.parentElement ? trackEl.parentElement.clientWidth : 480;
+        var centerOffset = vpWidth * 0.5;
+        var targetTileEl = tiles[targetIdx];
+        /* Always center the pre-determined target tile squarely under the pointer */
+        var landingX = targetTileEl ? (targetTileEl.offsetLeft + targetTileEl.offsetWidth * 0.5) : (18 + targetIdx * 132 + 61);
+        var translateX = Math.round(centerOffset - landingX);
 
-        setManagedTimeout("vaultDone", function () {
-          var won = strip[targetIdx];
-          if (won.kind === "jackpot") {
-            awardCoreRewards(200, 50, 0, "starlight");
-            if (resEl) resEl.textContent = "★ GRAND BONUS!! +200 XP · +50 Coins · +1 Starlight Egg!";
-            burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.42, 54);
-          } else if (won.kind === "xp") {
-            awardCoreRewards(won.amount, 0, 0, null);
-            if (resEl) resEl.textContent = "Bonus Earned! Claimed " + won.label + "!";
-          } else if (won.kind === "coins") {
-            awardCoreRewards(0, won.amount, 0, null);
-            if (resEl) resEl.textContent = "Bonus Earned! Claimed " + won.label + "!";
-          } else {
-            awardCoreRewards(0, 0, won.amount, null);
-            if (resEl) resEl.textContent = "Bonus Earned! Claimed " + won.label + "!";
-          }
+        var reduced = isReducedMotion();
+        var durMs = reduced ? 180 : 3400;
+        var settled = false;
+        var tickIds = [];
 
-          if (window.VCS_JUICE && typeof window.VCS_JUICE.playChime === "function") {
-            window.VCS_JUICE.playChime(won.kind === "jackpot" ? "levelup" : "open");
-          }
+        function clearTicks() {
+          tickIds.forEach(function (id) { clearTimeout(id); });
+          tickIds = [];
+        }
 
-          locks.vaultSpin = false;
-          var after = loadEzState();
-          if (spinsLbl) spinsLbl.textContent = String(after.vaultSpins);
-          if (after.vaultSpins > 0) {
-            spinBtn.disabled = false;
-            spinBtn.textContent = "CLAIM AGAIN (" + after.vaultSpins + " Left)";
-          } else {
-            spinBtn.disabled = false;
-            spinBtn.textContent = "Earn Another Claim (Jump to Quick Check →)";
-            spinBtn.onclick = function () {
-              closeVaultModal();
-              jumpToNextQuickCheck();
-            };
+        function settleVaultSpin() {
+          if (settled) return;
+          settled = true;
+          clearTicks();
+          if (trackEl) trackEl.removeEventListener("transitionend", onVaultEnd);
+          try {
+            if (targetTileEl) targetTileEl.classList.add("is-winner");
+            var won = strip[targetIdx];
+            if (won.kind === "jackpot") {
+              awardCoreRewards(200, 50, 0, "starlight");
+              if (resEl) resEl.textContent = "★ GRAND BONUS!! +200 XP · +50 Coins · +1 Starlight Egg!";
+              burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.42, 54);
+            } else if (won.kind === "xp") {
+              awardCoreRewards(won.amount, 0, 0, null);
+              if (resEl) resEl.textContent = "Bonus Earned! Claimed " + won.label + "!";
+            } else if (won.kind === "coins") {
+              awardCoreRewards(0, won.amount, 0, null);
+              if (resEl) resEl.textContent = "Bonus Earned! Claimed " + won.label + "!";
+            } else {
+              awardCoreRewards(0, 0, won.amount, null);
+              if (resEl) resEl.textContent = "Bonus Earned! Claimed " + won.label + "!";
+            }
+
+            if (window.VCS_JUICE && typeof window.VCS_JUICE.playChime === "function") {
+              window.VCS_JUICE.playChime(won.kind === "jackpot" ? "levelup" : "open");
+            }
+          } finally {
+            locks.vaultSpin = false;
+            var after = loadEzState();
+            if (spinsLbl) spinsLbl.textContent = String(after.vaultSpins);
+            if (spinBtn && document.body.contains(spinBtn)) {
+              spinBtn.disabled = false;
+              spinBtn.textContent = after.vaultSpins > 0
+                ? "CLAIM AGAIN (" + after.vaultSpins + " Left)"
+                : "Earn Another Claim (Jump to Quick Check →)";
+            }
+            syncAllViews();
           }
-          syncAllViews();
-        }, durMs + 60);
+        }
+
+        function onVaultEnd(ev) {
+          if (ev && ev.target === trackEl && ev.propertyName === "transform") {
+            settleVaultSpin();
+          }
+        }
+
+        try {
+          trackEl.addEventListener("transitionend", onVaultEnd);
+          trackEl.style.transition = "transform " + durMs + "ms cubic-bezier(0.08, 0.88, 0.14, 1)";
+          trackEl.style.transform = "translate3d(" + translateX + "px, 0, 0)";
+          if (!reduced && window.VCS_JUICE && typeof window.VCS_JUICE.playChime === "function") {
+            for (var tk = 1; tk <= 18; tk++) {
+              (function (s) {
+                var f = s / 18;
+                tickIds.push(setTimeout(function () {
+                  if (locks.vaultSpin) window.VCS_JUICE.playChime("tick", { pitch: 0.9 + f * 0.25 });
+                }, Math.round(durMs * (1 - Math.pow(1 - f, 2.3)))));
+              })(tk);
+            }
+          }
+          setManagedTimeout("vaultDone", settleVaultSpin, durMs + 100);
+        } catch (err) {
+          settleVaultSpin();
+        }
       });
     }
   }
@@ -959,8 +999,9 @@ window.VCS_EXP_ZONE = (function () {
             ? 'Shattering previous tier crest and forging ' + esc(newRank.name) + '!'
             : 'Unlocked <strong>+1 Free XP Reward Track Claim</strong>' + (passReward ? ' &amp; Mastery Track Tier ' + newLv + ' (' + esc(passReward.label) + ')!' : '!')) +
         '</p>' +
-        '<div style="display:flex;flex-direction:column;align-items:center;">' +
-          '<button type="button" class="ez-cta-primary" id="ez-cine-claim" style="width:100%;">CLAIM &amp; CONTINUE</button>' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.55rem;">' +
+          '<button type="button" class="ez-cta-primary" id="ez-cine-claim" style="flex:1 1 180px;">CLAIM &amp; CONTINUE</button>' +
+          '<button type="button" class="ez-cta-primary ez-cta-trophy" id="ez-cine-trophy" style="flex:1 1 160px;background:linear-gradient(135deg,#7c3aed,#4f46e5);border-color:#a78bfa;">🏆 View Trophy Room</button>' +
         '</div>' +
       '</div>';
 
@@ -976,10 +1017,21 @@ window.VCS_EXP_ZONE = (function () {
     var flashEl = backdrop.querySelector("#ez-cine-flash");
     var closeBtn = backdrop.querySelector(".ez-modal-close");
     var claimBtn = backdrop.querySelector("#ez-cine-claim");
+    var trophyBtn = backdrop.querySelector("#ez-cine-trophy");
 
     var doClose = function () { closeLevelUpCinematic(); };
     if (closeBtn) closeBtn.addEventListener("click", doClose);
     if (claimBtn) claimBtn.addEventListener("click", doClose);
+    if (trophyBtn) {
+      trophyBtn.addEventListener("click", function () {
+        closeLevelUpCinematic();
+        if (window.VCS_SHELL && typeof window.VCS_SHELL.openTrophyRoom === "function") {
+          window.VCS_SHELL.openTrophyRoom("trophies");
+        } else if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.open === "function") {
+          window.VCS_STATS_AWARDS.open("trophies");
+        }
+      });
+    }
     backdrop.addEventListener("click", function (ev) { if (ev.target === backdrop) doClose(); });
 
     if (isReducedMotion()) {
@@ -1036,12 +1088,14 @@ window.VCS_EXP_ZONE = (function () {
       if (!badge) {
         badge = document.createElement("span");
         badge.className = "ez-nav-badge";
-        badge.setAttribute("aria-label", count + " unclaimed EXP Zone rewards");
+        badge.setAttribute("aria-label", count + " EXP Zone rewards ready to claim");
         navExp.appendChild(badge);
       }
       badge.textContent = count > 9 ? "9+" : String(count);
-    } else if (badge) {
-      badge.remove();
+      navExp.title = count === 1 ? "1 EXP Zone reward ready to claim" : count + " EXP Zone rewards ready to claim";
+    } else {
+      if (badge) badge.remove();
+      navExp.title = "EXP Zone — Thoughtful Streak Focus Arena & Reward Track";
     }
   }
 
@@ -1077,7 +1131,7 @@ window.VCS_EXP_ZONE = (function () {
           '</div>' +
           '<div style="font-size:0.84rem;font-weight:700;line-height:1.38;">Your <strong>EXP Zone Reward Track</strong> has unclaimed study bonuses &amp; an active multiplier!</div>' +
           '<div class="ez-flash-actions">' +
-            '<a class="ez-cta-primary ez-cta-sm" href="pets.html?tab=exp">Enter EXP Zone &rarr;</a>' +
+            '<a class="ez-cta-primary ez-cta-sm" href="pets.html?tab=exp" id="ez-flash-enter">Enter EXP Zone &rarr;</a>' +
             '<button type="button" class="ez-muted-link" id="ez-flash-dismiss">Not now</button>' +
           '</div>';
 
@@ -1086,6 +1140,16 @@ window.VCS_EXP_ZONE = (function () {
           if (toast.parentNode) toast.parentNode.removeChild(toast);
           if (done) done();
         };
+        var enterLink = toast.querySelector("#ez-flash-enter");
+        if (enterLink) {
+          enterLink.addEventListener("click", function (ev) {
+            if (window.VCS_PETS_ROUTER && typeof window.VCS_PETS_ROUTER.navigate === "function") {
+              ev.preventDefault();
+              removeToast();
+              window.VCS_PETS_ROUTER.navigate("exp", { history: "push" });
+            }
+          });
+        }
         var dismiss = toast.querySelector("#ez-flash-dismiss");
         if (dismiss) {
           dismiss.addEventListener("click", function () {
@@ -1371,9 +1435,15 @@ window.VCS_EXP_ZONE = (function () {
   }
 
   function wireCommandCenterEvents(host) {
-    /* 1. Battle Pass Claims (Locked against spam-click!) */
-    host.querySelectorAll("[data-ez-claim-pass]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+    if (!host || host._ezDelegated) return;
+    host._ezDelegated = true;
+
+    host.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn || !host.contains(btn) || btn.disabled) return;
+
+      /* 1. Battle Pass Claims (Locked against spam-click with try/finally) */
+      if (btn.hasAttribute("data-ez-claim-pass")) {
         if (locks.claim) return;
         var lv = Number(btn.getAttribute("data-ez-claim-pass"));
         var node = BATTLE_PASS.find(function (n) { return n.lv === lv; });
@@ -1385,90 +1455,89 @@ window.VCS_EXP_ZONE = (function () {
 
         locks.claim = true;
         btn.disabled = true;
-        updateEzState(function (s) {
-          if (s.claimedPassLevels.indexOf(lv) === -1) s.claimedPassLevels.push(lv);
-          if (node.kind === "spin") s.vaultSpins = (s.vaultSpins || 0) + (node.amount || 1);
-        });
+        try {
+          updateEzState(function (s) {
+            if (s.claimedPassLevels.indexOf(lv) === -1) s.claimedPassLevels.push(lv);
+            if (node.kind === "spin") s.vaultSpins = (s.vaultSpins || 0) + (node.amount || 1);
+          });
 
-        if (node.kind === "coins") awardCoreRewards(0, node.amount, 0, null);
-        else if (node.kind === "drops") awardCoreRewards(0, 0, node.amount, null);
-        else if (node.kind === "egg") awardCoreRewards(0, 0, 0, node.eggId);
-        else if (node.kind === "jackpot") awardCoreRewards(0, node.amount, 0, node.eggId);
+          if (node.kind === "coins") awardCoreRewards(0, node.amount, 0, null);
+          else if (node.kind === "drops") awardCoreRewards(0, 0, node.amount, null);
+          else if (node.kind === "egg") awardCoreRewards(0, 0, 0, node.eggId);
+          else if (node.kind === "jackpot") awardCoreRewards(0, node.amount, 0, node.eggId);
 
-        if (window.VCS_JUICE && typeof window.VCS_JUICE.celebrate === "function") {
-          window.VCS_JUICE.celebrate(btn, "Claimed Tier " + lv + ": " + node.label + "!");
+          if (window.VCS_JUICE && typeof window.VCS_JUICE.celebrate === "function") {
+            window.VCS_JUICE.celebrate(btn, "Claimed Tier " + lv + ": " + node.label + "!");
+          }
+          burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.35, 30);
+          triggerCriticalXpSurge(30, btn, false);
+        } finally {
+          setTimeout(function () {
+            locks.claim = false;
+            syncAllViews();
+          }, 320);
         }
-        burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.35, 30);
-        triggerCriticalXpSurge(30, btn, false);
-        setTimeout(function () {
-          locks.claim = false;
-          syncAllViews();
-        }, 320);
-      });
-    });
+        return;
+      }
 
-    /* 2. Bounty Claims (Locked against spam-click!) */
-    host.querySelectorAll("[data-ez-claim-bounty]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      /* 2. Bounty Claims (Locked against spam-click with try/finally) */
+      if (btn.hasAttribute("data-ez-claim-bounty")) {
         if (locks.bounty) return;
         var bid = btn.getAttribute("data-ez-claim-bounty");
-        var ez = loadEzState();
-        var bounty = (ez.bounties || []).find(function (b) { return b.id === bid; });
+        var ezB = loadEzState();
+        var bounty = (ezB.bounties || []).find(function (b) { return b.id === bid; });
         if (!bounty || bounty.cur < bounty.target) return;
 
         locks.bounty = true;
         btn.disabled = true;
-        awardCoreRewards(bounty.rewardXp, bounty.rewardCoins, 1, null);
+        try {
+          awardCoreRewards(bounty.rewardXp, bounty.rewardCoins, 1, null);
 
-        /* Immediately replace with a fresh endowed-progress bounty (66%-85% full) */
-        updateEzState(function (s) {
-          s.bountyCycle = (s.bountyCycle || 0) + 1;
-          var idx = s.bounties.findIndex(function (x) { return x.id === bid; });
-          if (idx !== -1) {
-            if (bounty.kind === "skill") {
-              s.bounties[idx] = { id: "b_skill_" + s.bountyCycle, title: "Verify 1 More Skill Card", cur: 2, target: 3, rewardXp: 35, rewardCoins: 30, kind: "skill", claimed: false };
-            } else if (bounty.kind === "xp") {
-              s.bounties[idx] = { id: "b_xp_" + s.bountyCycle, title: "20 XP Away from Arcane Stash", cur: 80, target: 100, rewardXp: 45, rewardCoins: 35, kind: "xp", claimed: false };
-            } else {
-              s.bounties[idx] = { id: "b_exp_" + s.bountyCycle, title: "Answer 1 More EXP Question", cur: 4, target: 5, rewardXp: 30, rewardCoins: 25, kind: "exp", claimed: false };
+          /* Immediately replace with a fresh endowed-progress bounty (66%-85% full) */
+          updateEzState(function (s) {
+            s.bountyCycle = (s.bountyCycle || 0) + 1;
+            var idx = s.bounties.findIndex(function (x) { return x.id === bid; });
+            if (idx !== -1) {
+              if (bounty.kind === "skill") {
+                s.bounties[idx] = { id: "b_skill_" + s.bountyCycle, title: "Verify 1 More Skill Card", cur: 2, target: 3, rewardXp: 35, rewardCoins: 30, kind: "skill", claimed: false };
+              } else if (bounty.kind === "xp") {
+                s.bounties[idx] = { id: "b_xp_" + s.bountyCycle, title: "20 XP Away from Arcane Stash", cur: 80, target: 100, rewardXp: 45, rewardCoins: 35, kind: "xp", claimed: false };
+              } else {
+                s.bounties[idx] = { id: "b_exp_" + s.bountyCycle, title: "Answer 1 More EXP Question", cur: 4, target: 5, rewardXp: 30, rewardCoins: 25, kind: "exp", claimed: false };
+              }
             }
+          });
+
+          if (window.VCS_JUICE && typeof window.VCS_JUICE.celebrate === "function") {
+            window.VCS_JUICE.celebrate(btn, "Bounty Claimed! +" + bounty.rewardXp + " XP · +" + bounty.rewardCoins + "c!");
           }
-        });
-
-        if (window.VCS_JUICE && typeof window.VCS_JUICE.celebrate === "function") {
-          window.VCS_JUICE.celebrate(btn, "Bounty Claimed! +" + bounty.rewardXp + " XP · +" + bounty.rewardCoins + "c!");
+          triggerCriticalXpSurge(bounty.rewardXp, btn, false);
+        } finally {
+          setTimeout(function () {
+            locks.bounty = false;
+            syncAllViews();
+          }, 320);
         }
-        triggerCriticalXpSurge(bounty.rewardXp, btn, false);
-        setTimeout(function () {
-          locks.bounty = false;
-          syncAllViews();
-        }, 320);
-      });
-    });
+        return;
+      }
 
-    /* 3. XP Vault Spinner */
-    var vaultBtn = host.querySelector("#ez-open-vault-btn");
-    if (vaultBtn) vaultBtn.addEventListener("click", openXpVaultModal);
+      /* 3. XP Reward Track Spinner */
+      if (btn.id === "ez-open-vault-btn") {
+        openXpVaultModal();
+        return;
+      }
 
-    /* 4. Preview Rank-Up Cinematic */
-    var cineBtn = host.querySelector("#ez-preview-cine-btn");
-    if (cineBtn) {
-      cineBtn.addEventListener("click", function () {
-        var lv = getRpgProgress(getCoreState().xp).level;
-        openLevelUpCinematic(lv, Math.min(20, lv + 1), true);
-      });
-    }
+      /* 4. Preview Rank-Up Cinematic */
+      if (btn.id === "ez-preview-cine-btn") {
+        var lvNow = getRpgProgress(getCoreState().xp).level;
+        openLevelUpCinematic(lvNow, Math.min(20, lvNow + 1), true);
+        return;
+      }
 
-    /* 5. Test Critical XP Surge (gives players a tactile peek on demand without free exploit: 0 bonus if not unlocked, wait—actually let's keep it a clean visual showcase or link to Quick Check! Better: make it "Jump to Next Quick Check" or only preview visual pop — let's trigger a real Crit Surge on XP gain, and make the muted link "Jump to Skills Hub" so there's zero infinite-XP exploit!) */
-    var critBtn = host.querySelector("#ez-test-crit-btn");
-    if (critBtn) {
-      critBtn.textContent = "Jump to Next Quick Check →";
-      critBtn.addEventListener("click", jumpToNextQuickCheck);
-    }
-
-    /* 6. Frictionless Jump Buttons */
-    host.querySelectorAll("[data-ez-jump-check]").forEach(function (btn) {
-      btn.addEventListener("click", jumpToNextQuickCheck);
+      /* 5. Frictionless Jump Buttons */
+      if (btn.id === "ez-test-crit-btn" || btn.hasAttribute("data-ez-jump-check")) {
+        jumpToNextQuickCheck();
+      }
     });
   }
 

@@ -1039,6 +1039,27 @@
   box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9);
 }
 
+.ba-spinner-window::before,
+.ba-spinner-window::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ba-spinner-window::before {
+  left: 0;
+  background: linear-gradient(90deg, #06040f 15%, transparent 100%);
+}
+
+.ba-spinner-window::after {
+  right: 0;
+  background: linear-gradient(270deg, #06040f 15%, transparent 100%);
+}
+
 .ba-spinner-pointer {
   position: absolute;
   top: 0;
@@ -1057,12 +1078,14 @@
   align-items: center;
   height: 100%;
   gap: 8px;
-  padding: 0 8px;
+  padding: 0 18px;
   transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
 .ba-loot-tile {
+  position: relative;
+  overflow: hidden;
   flex: 0 0 124px;
   height: 86px;
   border-radius: 12px;
@@ -1075,6 +1098,23 @@
   border: 1.5px solid rgba(148, 163, 184, 0.35);
   background: rgba(30, 24, 56, 0.9);
   color: #ffffff;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.ba-loot-tile.is-winner {
+  border-color: #fde047;
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.65), 0 0 24px rgba(250, 204, 21, 0.72);
+}
+
+.ba-loot-tile.is-winner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.44) 50%, transparent 78%);
+  transform: translate3d(-130%, 0, 0);
+  animation: ba-shimmer-sweep 1.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .ba-loot-tile strong { font-size: 0.76rem; line-height: 1.2; }
@@ -1084,6 +1124,45 @@
   border-color: #fde047;
   background: linear-gradient(135deg, #b45309 0%, #ec4899 52%, #38bdf8 100%);
   box-shadow: 0 0 22px rgba(250, 204, 21, 0.72);
+}
+
+/* Crisp 36ms Hit-Stop Flash, Micro Screen-Shake & Higher-Tier Embers */
+.ba-arena-wrap.is-hitstop .ba-levitate,
+.ba-arena-wrap.is-hitstop .ba-charm {
+  animation-play-state: paused;
+}
+
+.ba-fighter-sprite.is-hitstop-flash {
+  filter: brightness(2.35) contrast(1.15);
+}
+
+.ba-arena-wrap.is-micro-shake {
+  animation: ba-micro-shake 210ms ease-in-out;
+}
+
+.ba-tier-block--embers {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(249, 115, 22, 0.34);
+}
+
+.ba-tier-block--embers::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle 2px at 14% 85%, rgba(251, 146, 60, 0.65) 0 100%, transparent),
+    radial-gradient(circle 1.6px at 36% 72%, rgba(253, 224, 71, 0.55) 0 100%, transparent),
+    radial-gradient(circle 2.2px at 62% 88%, rgba(244, 63, 94, 0.55) 0 100%, transparent),
+    radial-gradient(circle 1.8px at 84% 78%, rgba(251, 191, 36, 0.6) 0 100%, transparent);
+  animation: ba-tier-embers 5.5s ease-in-out infinite;
+}
+
+.ba-tier-block--embers > * {
+  position: relative;
+  z-index: 1;
 }
 
 .ba-end-actions {
@@ -1109,6 +1188,18 @@
 /* --------------------------------------------------------------------------
    7. GPU-ONLY KEYFRAMES (transform, opacity, filter, clip-path ONLY)
    -------------------------------------------------------------------------- */
+@keyframes ba-tier-embers {
+  0%   { transform: translate3d(0, 14px, 0); opacity: 0.15; }
+  40%  { opacity: 0.72; }
+  100% { transform: translate3d(6px, -42px, 0); opacity: 0; }
+}
+
+@keyframes ba-micro-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25%      { transform: translate3d(-3px, 1px, 0); }
+  65%      { transform: translate3d(3px, -1px, 0); }
+}
+
 @keyframes ba-shimmer-sweep {
   0%, 58% { transform: translate3d(-120%, 0, 0); }
   100%    { transform: translate3d(140%, 0, 0); }
@@ -1242,11 +1333,13 @@ body.ba-paused .ba-levitate,
 body.ba-paused .ba-aura-ring,
 body.ba-paused .ba-charm,
 body.ba-paused .ba-mote,
+body.ba-paused .ba-tier-block--embers::after,
 body.is-calm-mode .ba-nav-shimmer,
 body.is-calm-mode .ba-levitate,
 body.is-calm-mode .ba-aura-ring,
 body.is-calm-mode .ba-charm,
 body.is-calm-mode .ba-mote,
+body.is-calm-mode .ba-tier-block--embers::after,
 body.is-calm-mode .ba-ult-btn.is-ready {
   animation: none !important;
 }
@@ -1262,6 +1355,7 @@ body.is-calm-mode .ba-ult-btn.is-ready {
   .ba-charm-glint,
   .ba-mote,
   .ba-eye-flame,
+  .ba-tier-block--embers::after,
   .ba-ult-btn.is-ready {
     animation: none !important;
   }

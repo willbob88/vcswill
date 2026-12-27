@@ -101,7 +101,7 @@ window.PET_DATA = (function () {
     { id: "none",   name: "Unchosen",        unlockLevel: 1, desc: "Reach Level 8 (Stage 3) to choose Solar, Lunar, or Astral Ascension!" },
     { id: "solar",  name: "☀ Solar Path",    unlockLevel: 8, bonusStat: "power", pct: 0.14, color: "#f59e0b", desc: "+14% Power & golden sun-sigil burst on attacks." },
     { id: "lunar",  name: "☾ Lunar Path",    unlockLevel: 8, bonusStat: "focus", pct: 0.14, color: "#38bdf8", desc: "+14% Focus & +15% stronger Shields and Heals." },
-    { id: "astral", name: "✦ Astral Path",   unlockLevel: 8, bonusStat: "speed", pct: 0.14, color: "#c084fc", desc: "+14% Speed & +15% stronger Lightning Crit hits." }
+    { id: "astral", name: "★ Astral Path",   unlockLevel: 8, bonusStat: "speed", pct: 0.14, color: "#c084fc", desc: "+14% Speed & +15% stronger Lightning Crit hits." }
   ];
 
   /* ------------------------------------------------------------------------

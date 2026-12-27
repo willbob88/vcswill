@@ -155,6 +155,9 @@ window.VCS_BOSS_ARENA = (function () {
   }
 
   function isDailyBountyActive() {
+    if (window.VCS_STATE && typeof window.VCS_STATE.getSharedBossState === "function") {
+      return window.VCS_STATE.getSharedBossState().dailyBountyActive;
+    }
     return bState && bState.dailyBountyDate !== getLocalDateKey();
   }
 
@@ -760,12 +763,20 @@ window.VCS_BOSS_ARENA = (function () {
      ------------------------------------------------------------------------ */
   function updateNavBadge() {
     var badge = document.getElementById("ba-nav-badge");
-    if (!badge) return;
-    if (isDailyBountyActive()) {
-      badge.textContent = "1";
-      badge.hidden = false;
-    } else {
-      badge.hidden = true;
+    var btn = document.getElementById("ba-nav-btn");
+    var active = isDailyBountyActive();
+    if (badge) {
+      if (active) {
+        badge.textContent = "1";
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+    }
+    if (btn) {
+      btn.title = active
+        ? "1 Daily Boss Bounty ready to claim (+50 bonus coins)"
+        : "Boss Battles — 21 VCS Faculty & Staff Boss Tower";
     }
   }
 
@@ -774,9 +785,10 @@ window.VCS_BOSS_ARENA = (function () {
       updateNavBadge();
       return true;
     }
-    var nav = document.querySelector(".vcs-dest-tabs");
+    var stripHost = document.getElementById("vcs-arena-launchers");
+    var nav = stripHost || document.querySelector(".vcs-dest-tabs");
     if (!nav) return false;
-    nav.classList.add("ba-has-nav");
+    if (!stripHost) nav.classList.add("ba-has-nav");
 
     var btn = document.createElement("button");
     btn.type = "button";
@@ -798,18 +810,31 @@ window.VCS_BOSS_ARENA = (function () {
 
   function injectPetArenaBossBanner() {
     var panel = document.getElementById("panel-bosses");
-    if (!panel || panel.hidden || panel.querySelector("#ba-inline-tower-banner")) return;
-    var defeated = getDefeatedCount();
+    if (!panel || panel.hidden) return;
+    var existing = panel.querySelector("#ba-inline-tower-banner");
+    var shared = window.VCS_STATE && typeof window.VCS_STATE.getSharedBossState === "function"
+      ? window.VCS_STATE.getSharedBossState()
+      : { towerCount: getDefeatedCount(), towerTotal: 21, arenaCount: 0, arenaTotal: 6, combinedDefeated: getDefeatedCount(), combinedTotal: 27, dailyBountyActive: isDailyBountyActive(), badges: [] };
+
+    var html =
+      '<div>' +
+        '<span class="ba-kicker">UNIFIED BOSS RECORD · ' + shared.combinedDefeated + ' / ' + shared.combinedTotal + ' TOTAL DEFEATED · ' + (shared.dailyBountyActive ? 'DAILY BOUNTY ACTIVE (+50c)' : '✓ DAILY BOUNTY CLAIMED') + '</span>' +
+        '<h3>VCS Faculty Boss Tower (' + shared.towerCount + ' / ' + shared.towerTotal + ' Defeated)</h3>' +
+        '<p style="margin:0;font-size:0.84rem;color:#cbd5e1;">Shared progress with Pet Arena Bosses (' + shared.arenaCount + '/' + shared.arenaTotal + ' defeated · ' + shared.badges.length + ' Relics &amp; Emblems). Battle 21 VCS faculty companions with Ultimate Pet Finishers!</p>' +
+      '</div>' +
+      '<button type="button" class="ba-battle-cta" id="ba-open-from-pets" style="width:auto;padding:0.65rem 1.25rem;">⚔️ Enter VCS Boss Tower &rarr;</button>';
+
+    if (existing) {
+      existing.innerHTML = html;
+      var btnEx = existing.querySelector("#ba-open-from-pets");
+      if (btnEx) btnEx.addEventListener("click", function () { openBossTower(); });
+      return;
+    }
+
     var banner = document.createElement("div");
     banner.id = "ba-inline-tower-banner";
     banner.className = "ba-inline-banner";
-    banner.innerHTML =
-      '<div>' +
-        '<span class="ba-kicker">NEW · AAA Faculty &amp; Staff RPG Gauntlet</span>' +
-        '<h3>VCS Boss Tower (21 Teachers &amp; Mythical Beasts)</h3>' +
-        '<p style="margin:0;font-size:0.84rem;color:#cbd5e1;">Defeated <strong>' + defeated + ' / 21</strong> VCS Bosses — battle faculty companions with Ultimate Pet Finishers &amp; Boss Loot Spins!</p>' +
-      '</div>' +
-      '<button type="button" class="ba-battle-cta" id="ba-open-from-pets" style="width:auto;padding:0.65rem 1.25rem;">⚔️ Enter VCS Boss Tower &rarr;</button>';
+    banner.innerHTML = html;
     panel.insertBefore(banner, panel.firstChild);
     banner.querySelector("#ba-open-from-pets").addEventListener("click", function () { openBossTower(); });
   }
@@ -829,16 +854,22 @@ window.VCS_BOSS_ARENA = (function () {
 
   function renderTopBarHtml() {
     var defeated = getDefeatedCount();
+    var shared = window.VCS_STATE && typeof window.VCS_STATE.getSharedBossState === "function"
+      ? window.VCS_STATE.getSharedBossState()
+      : { towerCount: defeated, arenaCount: 0, combinedDefeated: defeated, combinedTotal: 27 };
     var pct = Math.round((defeated / 21) * 100);
     var hint = getNextTierHint(defeated);
-    return '<header class="ba-glass ba-topbar">' +
-      '<div>' +
-        '<span class="ba-kicker">Vermont Commons School · RPG Gauntlet</span>' +
-        '<h1 class="ba-title">VCS Faculty &amp; Staff Boss Tower</h1>' +
+    return '<header class="ba-glass ba-topbar" style="position:sticky;top:0;z-index:20;">' +
+      '<div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">' +
+        '<button type="button" class="ba-hud-btn" id="ba-back-skills-btn" aria-label="Return to Skills Hub">&larr; Back to Skills</button>' +
+        '<div>' +
+          '<span class="ba-kicker">Vermont Commons School · RPG Gauntlet · ' + shared.combinedDefeated + '/' + shared.combinedTotal + ' Total Bosses</span>' +
+          '<h1 class="ba-title">VCS Faculty &amp; Staff Boss Tower</h1>' +
+        '</div>' +
       '</div>' +
       '<div class="ba-gauntlet-wrap">' +
         '<div class="ba-gauntlet-head">' +
-          '<span>' + defeated + ' / 21 VCS Bosses Defeated</span>' +
+          '<span>' + defeated + ' / 21 Tower' + (shared.arenaCount > 0 ? ' · ' + shared.arenaCount + '/6 Arena' : '') + '</span>' +
           '<span style="color:#fde047;">' + esc(hint) + '</span>' +
         '</div>' +
         '<div class="ba-bar-track">' +
@@ -847,6 +878,7 @@ window.VCS_BOSS_ARENA = (function () {
         '</div>' +
       '</div>' +
       '<div class="ba-top-actions">' +
+        '<button type="button" class="ba-hud-btn" id="ba-switch-pet-bosses" title="Back to Skill-Clustered Pet Arena Bosses">&larr; Back to Pet Arena Bosses</button>' +
         '<button type="button" class="ba-hud-btn' + (bState.freeChallengeAll ? ' is-active' : '') + '" id="ba-freeplay-toggle" title="Toggle Free Challenge to battle any Tier immediately">' +
           (bState.freeChallengeAll ? "🔓 All Tiers Open" : "🔒 Tier Progression") +
         '</button>' +
@@ -881,8 +913,9 @@ window.VCS_BOSS_ARENA = (function () {
       var unlocked = bState.freeChallengeAll || defeatedCount >= t.unlockAt;
       var tierDefeated = tierBosses.filter(function (b) { return Boolean(bState.defeated[b.id]); }).length;
       var remBosses = Math.max(1, t.unlockAt - defeatedCount);
+      var emberCls = t.tier >= 3 ? " ba-tier-block--embers" : "";
 
-      return '<section class="ba-glass ba-tier-block">' +
+      return '<section class="ba-glass ba-tier-block' + emberCls + '" data-tier="' + t.tier + '">' +
         '<div class="ba-tier-head">' +
           '<div>' +
             '<span class="ba-kicker" style="color:' + t.accent + ';">' + esc(t.subtitle) + '</span>' +
@@ -949,6 +982,25 @@ window.VCS_BOSS_ARENA = (function () {
   }
 
   function bindCommonTopbarEvents() {
+    var backBtn = document.getElementById("ba-back-skills-btn");
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        var onPets = (window.location.pathname || "").toLowerCase().indexOf("pets.html") !== -1;
+        closeBossTower();
+        if (onPets) window.location.href = "index.html";
+      });
+    }
+    var switchPetBtn = document.getElementById("ba-switch-pet-bosses");
+    if (switchPetBtn) {
+      switchPetBtn.addEventListener("click", function () {
+        closeBossTower();
+        if (window.VCS_PETS_ROUTER && typeof window.VCS_PETS_ROUTER.navigate === "function") {
+          window.VCS_PETS_ROUTER.navigate("bosses", { history: "push" });
+        } else {
+          window.location.href = "pets.html?tab=bosses";
+        }
+      });
+    }
     var closeBtn = document.getElementById("ba-close-btn");
     if (closeBtn) closeBtn.addEventListener("click", closeBossTower);
     var freeBtn = document.getElementById("ba-freeplay-toggle");
@@ -1137,6 +1189,23 @@ window.VCS_BOSS_ARENA = (function () {
     if (uFill) uFill.style.transform = "scaleX(" + uPct.toFixed(3) + ")";
   }
 
+  function triggerHitStop(arenaEl, targetSprite, strongShake) {
+    if (isQuietMotion() || !arenaEl) return;
+    arenaEl.classList.add("is-hitstop");
+    if (targetSprite) targetSprite.classList.add("is-hitstop-flash");
+    addTimer(function () {
+      if (arenaEl) {
+        arenaEl.classList.remove("is-hitstop", "is-arena-shake", "is-micro-shake");
+        void arenaEl.offsetWidth;
+        arenaEl.classList.add(strongShake ? "is-arena-shake" : "is-micro-shake");
+      }
+      if (targetSprite) {
+        targetSprite.classList.remove("is-hitstop-flash");
+        targetSprite.classList.add("is-hit-recoil");
+      }
+    }, 36);
+  }
+
   function executeUltimateFinisher() {
     if (!activeBattle || activeBattle.done || isTurnAnimating || activeBattle.ultCharge < 3) return;
     isTurnAnimating = true;
@@ -1163,8 +1232,7 @@ window.VCS_BOSS_ARENA = (function () {
     playChime("celebrate");
 
     addTimer(function () {
-      if (bSprite) bSprite.classList.add("is-hit-recoil");
-      if (arena) arena.classList.add("is-arena-shake");
+      triggerHitStop(arena, bSprite, true);
       showDamagePop(bSprite, "🔥 MYTHIC FINISHER! -" + dmg + " DMG!", "crit");
       if (quipEl) quipEl.textContent = '"' + activeBattle.quip + '"';
       if (fb) {
@@ -1172,7 +1240,7 @@ window.VCS_BOSS_ARENA = (function () {
         fb.innerHTML = '<span><strong>🔥 MYTHIC PET FINISHER UNLEASHED!</strong> Dealt a devastating <strong>-' + dmg + ' DMG</strong>!</span>';
       }
       syncCombatBars();
-    }, 240);
+    }, 220);
 
     addTimer(function () {
       isTurnAnimating = false;
@@ -1229,6 +1297,7 @@ window.VCS_BOSS_ARENA = (function () {
       var mult = (isCrit ? 2.5 : 1.0) * (activeBattle.furyBoost ? 1.1 : 1.0);
       var dmg = Math.round(baseDmg * mult);
       activeBattle.bossHp = Math.max(0, activeBattle.bossHp - dmg);
+      var isLethal = activeBattle.bossHp <= 0;
 
       if (isCrit) {
         activeBattle.quip = activeBattle.boss.quips.playerCrit;
@@ -1241,8 +1310,7 @@ window.VCS_BOSS_ARENA = (function () {
       playChime(isCrit ? "celebrate" : Math.min(6, activeBattle.combo));
 
       addTimer(function () {
-        if (bSprite) bSprite.classList.add("is-hit-recoil");
-        if (isCrit && arena) arena.classList.add("is-arena-shake");
+        triggerHitStop(arena, bSprite, isCrit || isLethal);
         showDamagePop(bSprite, (isCrit ? "⚡ CRIT! 2.5x " : "") + "-" + dmg + " DMG!", isCrit ? "crit" : "");
         if (quipEl) quipEl.textContent = '"' + activeBattle.quip + '"';
         if (fb) {
@@ -1250,7 +1318,7 @@ window.VCS_BOSS_ARENA = (function () {
           fb.innerHTML = '<span><strong>' + (isCrit ? '⚡ OVERDRIVE CRIT (2.5x DMG)! ' : 'Direct Hit! ') + '</strong>' + esc(q.explain) + '</span>';
         }
         syncCombatBars();
-      }, 210);
+      }, 195);
 
       addTimer(function () {
         isTurnAnimating = false;
@@ -1274,8 +1342,7 @@ window.VCS_BOSS_ARENA = (function () {
       playChime("miss");
 
       addTimer(function () {
-        if (pSprite) pSprite.classList.add("is-hit-recoil");
-        if (arena) arena.classList.add("is-arena-shake");
+        triggerHitStop(arena, pSprite, true);
         showDamagePop(pSprite, "-" + bossDmg + " HP!", "boss");
         if (quipEl) quipEl.textContent = '"' + activeBattle.quip + '"';
         if (fb) {
@@ -1283,7 +1350,7 @@ window.VCS_BOSS_ARENA = (function () {
           fb.innerHTML = '<span><strong>Counter-Attack! </strong>Correct answer: <em>' + esc(q.choices[q.answer]) + '</em> — ' + esc(q.explain) + '</span>';
         }
         syncCombatBars();
-      }, 220);
+      }, 205);
 
       addTimer(function () {
         isTurnAnimating = false;
@@ -1323,6 +1390,11 @@ window.VCS_BOSS_ARENA = (function () {
       bountyBonus = 50;
     }
     saveBossState(true);
+    if (window.VCS_STATE && typeof window.VCS_STATE.recordSharedBossWin === "function") {
+      window.VCS_STATE.recordSharedBossWin("tower", boss.id, {
+        claimDailyBounty: bountyBonus > 0
+      });
+    }
 
     var totalCoins = boss.coins + bountyBonus;
     awardBossRewards(boss.xp, totalCoins, {
@@ -1380,8 +1452,9 @@ window.VCS_BOSS_ARENA = (function () {
 
         /* ZERO-FRICTION LOOP CTAS */
         '<div class="ba-end-actions" style="margin-top:0.5rem;">' +
-          '<button type="button" class="ba-battle-cta" id="ba-next-boss-btn" style="flex:1 1 250px;">⚔️ Challenge Next Boss: ' + esc(nextBoss.name) + '</button>' +
-          '<a class="ba-hud-btn" href="pets.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:1 1 220px;">🐾 Spend Boss Coins in Pet Arena</a>' +
+          '<button type="button" class="ba-battle-cta" id="ba-next-boss-btn" style="flex:1 1 220px;">⚔️ Challenge Next Boss: ' + esc(nextBoss.name) + '</button>' +
+          '<button type="button" class="ba-hud-btn" id="ba-victory-trophy-btn" style="flex:0 1 auto;">🏆 View Trophy Room</button>' +
+          '<a class="ba-hud-btn" href="pets.html?tab=bosses" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;">🐾 Pet Arena Bosses</a>' +
         '</div>' +
         '<button type="button" class="ba-muted-link" id="ba-back-tower">Return to VCS Tower</button>' +
       '</section>';
@@ -1402,42 +1475,83 @@ window.VCS_BOSS_ARENA = (function () {
         var winEl = document.getElementById("ba-loot-window");
         if (!track || !winEl) { isLootSpinning = false; return; }
 
+        track.querySelectorAll(".ba-loot-tile.is-winner").forEach(function (t) { t.classList.remove("is-winner"); });
         track.style.transition = "none";
         track.style.transform = "translate3d(0, 0, 0)";
         void track.getBoundingClientRect();
 
-        var tilePitch = 132;
-        var padLeft = 8;
+        var tiles = track.querySelectorAll(".ba-loot-tile");
         var winCenter = winEl.clientWidth / 2;
-        var isJackpot = Math.random() < 0.14;
-        var landed = strip[isJackpot ? 26 : 27];
-        var stopX = isJackpot
-          ? (padLeft + 26 * tilePitch + 62 - winCenter)
-          : (padLeft + 27 * tilePitch + 5 - winCenter); /* 1–2px past Holographic Boss Emblem! */
+        var isJackpot = Math.random() < 0.16;
+        var targetIdx = isJackpot ? 26 : 27;
+        var landed = strip[targetIdx];
+        var targetTileEl = tiles[targetIdx];
+        var stopX = targetTileEl
+          ? (targetTileEl.offsetLeft + targetTileEl.offsetWidth / 2 - winCenter)
+          : (8 + targetIdx * 132 + 62 - winCenter);
 
-        var dur = isQuietMotion() ? 220 : 3200;
-        track.style.transition = "transform " + dur + "ms cubic-bezier(0.08, 0.88, 0.14, 1)";
-        track.style.transform = "translate3d(-" + Math.round(stopX) + "px, 0, 0)";
-        playChime(3);
+        var reduced = isQuietMotion();
+        var dur = reduced ? 200 : 3200;
+        var settled = false;
+        var tickIds = [];
 
-        addTimer(function () {
-          isLootSpinning = false;
-          if (landed.emblem) {
-            bState.trophies[boss.id] = { bossName: boss.name, unlockedAt: getLocalDateKey() };
-            if (bState.defeated[boss.id]) bState.defeated[boss.id].emblem = true;
-            saveBossState(true);
+        function clearTicks() {
+          tickIds.forEach(function (id) { clearTimeout(id); });
+          tickIds = [];
+        }
+
+        function settleLootSpin() {
+          if (settled) return;
+          settled = true;
+          clearTicks();
+          track.removeEventListener("transitionend", onLootEnd);
+          try {
+            if (targetTileEl) targetTileEl.classList.add("is-winner");
+            if (landed.emblem) {
+              bState.trophies[boss.id] = { bossName: boss.name, unlockedAt: getLocalDateKey() };
+              if (bState.defeated[boss.id]) bState.defeated[boss.id].emblem = true;
+              saveBossState(true);
+            }
+            awardBossRewards(landed.xp || 0, landed.coins || 0, { bonusDrop: landed.drop || 0, flyCoins: isJackpot, anchorEl: winEl });
+            playChime("celebrate");
+            spawnFxBurst(window.innerWidth * 0.5, window.innerHeight * 0.48, isJackpot ? 45 : 22);
+            var resEl = document.getElementById("ba-loot-result");
+            if (resEl) {
+              resEl.textContent = isJackpot
+                ? "★ GRAND BONUS! Unlocked " + boss.name + "'s HOLOGRAPHIC BOSS EMBLEM (" + landed.sub + ")!"
+                : "Boss Reward Claimed: " + landed.title + " (" + landed.sub + ")!";
+            }
+            if (spinBtn && document.body.contains(spinBtn)) {
+              spinBtn.textContent = "✓ Reward Claimed!";
+            }
+          } finally {
+            isLootSpinning = false;
           }
-          awardBossRewards(landed.xp || 0, landed.coins || 0, { bonusDrop: landed.drop || 0, flyCoins: isJackpot, anchorEl: winEl });
-          playChime("celebrate");
-          spawnFxBurst(window.innerWidth * 0.5, window.innerHeight * 0.48, isJackpot ? 45 : 22);
-          var resEl = document.getElementById("ba-loot-result");
-          if (resEl) {
-            resEl.textContent = isJackpot
-              ? "★ GRAND BONUS! Unlocked " + boss.name + "'s HOLOGRAPHIC BOSS EMBLEM (" + landed.sub + ")!"
-              : "Boss Reward Claimed: " + landed.title + " (" + landed.sub + ")!";
+        }
+
+        function onLootEnd(ev) {
+          if (ev && ev.target === track && ev.propertyName === "transform") settleLootSpin();
+        }
+
+        try {
+          track.addEventListener("transitionend", onLootEnd);
+          track.style.transition = "transform " + dur + "ms cubic-bezier(0.08, 0.88, 0.14, 1)";
+          track.style.transform = "translate3d(-" + Math.round(stopX) + "px, 0, 0)";
+          playChime(3);
+          if (!reduced && window.VCS_JUICE && typeof window.VCS_JUICE.playChime === "function") {
+            for (var tk = 1; tk <= 18; tk++) {
+              (function (s) {
+                var f = s / 18;
+                tickIds.push(setTimeout(function () {
+                  if (isLootSpinning) window.VCS_JUICE.playChime("tick", { pitch: 0.9 + f * 0.25 });
+                }, Math.round(dur * (1 - Math.pow(1 - f, 2.3)))));
+              })(tk);
+            }
           }
-          spinBtn.textContent = "✓ Reward Claimed!";
-        }, dur + 70);
+          addTimer(settleLootSpin, dur + 100);
+        } catch (err) {
+          settleLootSpin();
+        }
       });
     }
 
@@ -1445,6 +1559,18 @@ window.VCS_BOSS_ARENA = (function () {
     if (nextBtn) {
       nextBtn.addEventListener("click", function () {
         if (!isLootSpinning) startBattle(nextBoss.id, false);
+      });
+    }
+    var trophyBtn = document.getElementById("ba-victory-trophy-btn");
+    if (trophyBtn) {
+      trophyBtn.addEventListener("click", function () {
+        if (isLootSpinning) return;
+        closeBossTower();
+        if (window.VCS_SHELL && typeof window.VCS_SHELL.openTrophyRoom === "function") {
+          window.VCS_SHELL.openTrophyRoom("trophies");
+        } else if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.open === "function") {
+          window.VCS_STATS_AWARDS.open("trophies");
+        }
       });
     }
     var backBtn = document.getElementById("ba-back-tower");
@@ -1582,7 +1708,7 @@ window.VCS_BOSS_ARENA = (function () {
     else renderTowerView();
 
     requestAnimationFrame(function () {
-      if (overlayEl) overlayEl.classList.add("is-open");
+      if (overlayEl && isOpen) overlayEl.classList.add("is-open");
     });
   }
 
@@ -1609,12 +1735,8 @@ window.VCS_BOSS_ARENA = (function () {
     if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
       window.VCS_NOTIFY.onModalClosed("ba-overlay");
     }
-    if (wasOpen && !o.fromHistory && isBossUrlActive()) {
-      if (window.history && window.history.state && window.history.state.vcsOverlay === "boss-tower") {
-        window.history.back();
-      } else {
-        cleanBossUrl();
-      }
+    if ((wasOpen || isBossUrlActive()) && !o.fromHistory) {
+      cleanBossUrl();
     }
   }
 
@@ -1636,6 +1758,7 @@ window.VCS_BOSS_ARENA = (function () {
     if (!isOpen) return;
     if (ev.key === "Escape" && !isLootSpinning) {
       ev.preventDefault();
+      ev.stopImmediatePropagation();
       closeBossTower();
       return;
     }
@@ -1647,7 +1770,7 @@ window.VCS_BOSS_ARENA = (function () {
         executeTurnAnswer(idx, btn);
       }
     }
-  });
+  }, true);
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {

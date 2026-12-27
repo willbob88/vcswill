@@ -212,7 +212,7 @@ window.VCS_FARM_PETS = (function () {
     { day: 4, coins: 30, drops: 2, label: "+30 Coins · +2 Drops" },
     { day: 5, coins: 40, drops: 2, label: "+40 Coins · +2 Drops" },
     { day: 6, coins: 45, drops: 3, label: "+45 Coins · +3 Drops" },
-    { day: 7, coins: 75, drops: 3, egg: "meadow", label: "+75 Coins · +1 Meadow Egg!" }
+    { day: 7, coins: 75, drops: 3, egg: "meadow", label: "+75c · Meadow\u00A0Egg!" }
   ];
 
   var DAILY_QUESTS = [

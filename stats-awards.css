@@ -53,6 +53,23 @@
   justify-content: space-between;
 }
 
+.sa-strip-trigger {
+  min-height: 34px;
+  padding: 0.28rem 0.68rem;
+  font-size: 0.76rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(250, 204, 21, 0.72);
+  background: linear-gradient(135deg, #1d1638 0%, #342158 55%, #4a3018 100%);
+  box-shadow: 0 3px 12px rgba(234, 179, 8, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.sa-sym-ico {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.14em;
+  flex-shrink: 0;
+}
+
 .sa-red-dot {
   position: absolute;
   top: -6px;
@@ -137,6 +154,53 @@
   display: flex;
   flex-direction: column;
   gap: 0.95rem;
+}
+
+.sa-embedded-host {
+  border-radius: 20px;
+  padding: 1rem;
+  background:
+    radial-gradient(ellipse 80% 55% at 15% 8%, rgba(168, 85, 247, 0.22), transparent 60%),
+    radial-gradient(ellipse 75% 55% at 88% 15%, rgba(250, 204, 21, 0.16), transparent 60%),
+    linear-gradient(165deg, #070a18 0%, #0b1024 55%, #050712 100%);
+  color: #f1f5f9;
+  border: 1.5px solid rgba(168, 85, 247, 0.32);
+  box-shadow: 0 18px 42px rgba(7, 10, 24, 0.28);
+}
+
+.sa-embedded-host h1,
+.sa-embedded-host h2,
+.sa-embedded-host h3,
+.sa-embedded-host h4 {
+  color: #ffffff;
+  margin: 0;
+}
+
+.sa-shell--embedded {
+  width: 100%;
+  padding: 0;
+}
+
+.sa-hud-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(148, 163, 184, 0.4);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 150ms ease, background-color 150ms ease;
+}
+.sa-hud-close:hover {
+  border-color: #facc15;
+  background: rgba(239, 68, 68, 0.25);
+  color: #ffffff;
 }
 
 /* Frosted-Glass Obsidian Card with Cursor-Tracking Rim Spotlight (--sa-mx, --sa-my) */
@@ -571,6 +635,11 @@
   perspective: 1000px;
 }
 
+.sa-tier-section--ribbon .sa-trophy-grid,
+.sa-tier-section--medal .sa-trophy-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .sa-award-card {
   position: relative;
   padding: 0.9rem 0.78rem;
@@ -590,11 +659,16 @@
 }
 
 .sa-award-card.is-locked {
-  opacity: 0.64;
+  opacity: 0.84;
+  border-color: rgba(148, 163, 184, 0.34);
 }
 
 .sa-award-card.is-locked .sa-award-art {
-  filter: grayscale(0.85) brightness(0.68);
+  filter: grayscale(0.75) brightness(0.78);
+}
+
+.sa-award-card.is-locked .sa-award-desc {
+  color: #e2e8f0;
 }
 
 .sa-award-card.is-unlocked {

@@ -385,12 +385,97 @@ main,
    7. PART 5: STAGGERED ENTRANCES, LIQUID PROGRESS BARS & TACTILE BUTTONS
    ========================================================================== */
 .fx-stagger-in {
-  animation: fx-card-enter 380ms var(--fx-spring-pop) both;
-  animation-delay: calc(var(--fx-i, 0) * 26ms);
+  animation: fx-card-enter 340ms var(--fx-spring-pop) both;
+  animation-delay: calc(var(--fx-i, 0) * 30ms);
 }
 @keyframes fx-card-enter {
-  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.98); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Pointer-Tracked Collectible Holographic Foil (--mx / --my via rAF) */
+.fx-collectible-foil,
+.sa-award-card.is-unlocked {
+  position: relative;
+  overflow: hidden;
+}
+.fx-collectible-foil::before,
+.sa-award-card.is-unlocked::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(253, 224, 71, 0.2) 26%,
+    rgba(56, 189, 248, 0.16) 52%,
+    rgba(168, 85, 247, 0.12) 70%,
+    transparent 84%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 200ms ease;
+}
+.fx-collectible-foil.fx-foil-active::before,
+.sa-award-card.is-unlocked.fx-foil-active::before,
+.sa-award-card.is-unlocked:hover::before {
+  opacity: 1;
+}
+
+/* Header Coin/XP Pill Impact Pulse on Bezier Arc Arrival */
+.fx-pill-hit {
+  animation: fx-pill-pop 340ms var(--fx-spring-pop);
+}
+@keyframes fx-pill-pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.12); filter: brightness(1.12); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* Lumi Happy-Hop + Blink Micro-Reaction on Reward Earn */
+.fx-pet-happy-hop > svg {
+  animation: fx-lumi-hop 580ms var(--fx-spring-pop);
+  transform-origin: center bottom;
+}
+@keyframes fx-lumi-hop {
+  0%   { transform: translate3d(0, 0, 0) scale(1, 1); }
+  22%  { transform: translate3d(0, 4px, 0) scale(1.06, 0.92); }
+  52%  { transform: translate3d(0, -14px, 0) scale(0.95, 1.07); }
+  78%  { transform: translate3d(0, 2px, 0) scale(1.03, 0.97); }
+  100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+}
+
+/* Subtle Sky / Cloud Parallax Layer Behind Lumi */
+.hero-diorama::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 90px 26px at 18% 20%, rgba(255, 255, 255, 0.52) 0%, transparent 72%),
+    radial-gradient(ellipse 110px 28px at 78% 15%, rgba(255, 255, 255, 0.42) 0%, transparent 74%),
+    radial-gradient(ellipse 70px 20px at 52% 26%, rgba(255, 255, 255, 0.34) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: fx-cloud-drift 22s ease-in-out infinite alternate;
+}
+@keyframes fx-cloud-drift {
+  0%   { transform: translate3d(-10px, 0, 0); }
+  100% { transform: translate3d(12px, -3px, 0); }
+}
+
+/* Vermont Maple Tree Gentle Idle Sway */
+.pa-card--tree .pa-tree-sway,
+.pa-maple-tree-icon {
+  display: inline-flex;
+  transform-origin: center bottom;
+  animation: fx-maple-sway 4.6s ease-in-out infinite;
+}
+@keyframes fx-maple-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2.4deg); }
 }
 
 /* Liquid Progress Bars: GPU-composited shimmer fill + glowing leading edge + bubbles */
@@ -502,6 +587,8 @@ body.is-calm-mode .pa-endowed-fill::after,
 body.is-calm-mode .pa-levelup-bar-fill::after,
 body.is-calm-mode .fx-liquid-fill::after,
 body.is-calm-mode .fx-pet-aura,
+body.is-calm-mode .hero-diorama::after,
+body.is-calm-mode .pa-maple-tree-icon,
 body.is-calm-mode .fx-stagger-in,
 body.is-calm-mode .fx-volumetric-rays,
 body.is-calm-mode .fx-bloom-flash {
@@ -525,6 +612,8 @@ body.is-calm-mode .fx-tactile-btn {
   .pa-levelup-bar-fill::after,
   .fx-liquid-fill::after,
   .fx-pet-aura,
+  .hero-diorama::after,
+  .pa-maple-tree-icon,
   .fx-stagger-in,
   .fx-volumetric-rays,
   .fx-bloom-flash {

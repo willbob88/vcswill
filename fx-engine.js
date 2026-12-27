@@ -27,6 +27,12 @@ window.VCS_FX = (function () {
   var lastTs = 0;
   var elapsed = 0;
 
+  /* Adaptive Chromebook FPS Guard (throttles ONLY passive ambient particles below ~45fps) */
+  var frameMsRing = [];
+  var ambientThrottle = 1;
+  var backdropTick = 0;
+  var farmAmbientAcc = 0;
+
   /* Pointer & Scroll state (throttled through single rAF) */
   var pointer = { x: -999, y: -999, active: false };
   var scrollY = 0;
@@ -34,14 +40,16 @@ window.VCS_FX = (function () {
   var hoveredTiltEl = null;
   var hoveredMagnetEl = null;
   var hoveredSpotlightEl = null;
+  var hoveredFoilEl = null;
   var supportsHover = false;
 
   /* Ambient Backdrop Entities */
   var bokehOrbs = [];
   var constNodes = [];
 
-  /* Unified Physics Particle Pool (capped at MAX_VFX_PARTICLES = 150) */
+  /* Unified Recycled Physics Particle Pool (capped at MAX_VFX_PARTICLES = 150) */
   var particles = [];
+  var particlePool = [];
   var neglectedEmitAcc = 0;
   var counterSnapshots = {};
 
@@ -170,10 +178,15 @@ window.VCS_FX = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     2. AMBIENT ARCANE-AURORA BACKDROP RENDERER (HIGH-CONTRAST READABLE)
+     2. AMBIENT ARCANE-AURORA BACKDROP RENDERER (ADAPTIVE FPS-GUARDED)
      ------------------------------------------------------------------------ */
   function drawBackdrop(dt, staticFrame) {
     if (!backdropCtx) return;
+    /* Under low-FPS throttle, render passive backdrop at half frame rate */
+    if (!staticFrame && ambientThrottle < 0.6) {
+      backdropTick = (backdropTick + 1) % 2;
+      if (backdropTick === 1) return;
+    }
     var ctx = backdropCtx;
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -216,8 +229,9 @@ window.VCS_FX = (function () {
       ctx.fillRect(0, 0, vw, vh);
     }
 
-    /* 2. Slow-drifting bokeh light orbs with gentle parallax */
-    for (var i = 0; i < bokehOrbs.length; i++) {
+    /* 2. Slow-drifting bokeh light orbs with gentle parallax (scaled by adaptive FPS guard) */
+    var orbCount = Math.max(6, Math.round(bokehOrbs.length * ambientThrottle));
+    for (var i = 0; i < orbCount; i++) {
       var orb = bokehOrbs[i];
       if (!staticFrame) {
         orb.phase += dt * 0.8;
@@ -242,7 +256,8 @@ window.VCS_FX = (function () {
     }
 
     /* 3. Subtle constellation starlight mesh with scroll parallax + cursor repulsion */
-    for (var n = 0; n < constNodes.length; n++) {
+    var nodeCount = Math.max(10, Math.round(constNodes.length * ambientThrottle));
+    for (var n = 0; n < nodeCount; n++) {
       var nd = constNodes[n];
       if (!staticFrame) {
         nd.bx += nd.vx * dt;
@@ -275,9 +290,9 @@ window.VCS_FX = (function () {
     }
 
     ctx.lineWidth = 1;
-    for (var a = 0; a < constNodes.length; a++) {
+    for (var a = 0; a < nodeCount; a++) {
       var na = constNodes[a];
-      for (var c = a + 1; c < constNodes.length; c++) {
+      for (var c = a + 1; c < nodeCount; c++) {
         var nc = constNodes[c];
         var ldx = na.x - nc.x;
         var ldy = na.y - nc.y;
@@ -301,13 +316,89 @@ window.VCS_FX = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     3. PART 4.1: HIGH-DPI PHYSICS VFX ENGINE (CAP = 150 PARTICLES)
+     3. PART 4.1: RECYCLED HIGH-DPI PHYSICS VFX POOL (CAP = 150 PARTICLES)
      ------------------------------------------------------------------------ */
-  function pushParticle(p) {
-    if (particles.length >= MAX_VFX_PARTICLES) {
-      particles.shift();
+  function allocParticle(props) {
+    var p = particlePool.length ? particlePool.pop() : {};
+    p.kind = props.kind || "spark";
+    p.x = props.x || 0;
+    p.y = props.y || 0;
+    p.vx = props.vx || 0;
+    p.vy = props.vy || 0;
+    p.gravity = props.gravity || 0;
+    p.drag = props.drag != null ? props.drag : 1;
+    p.size = props.size || 4;
+    p.w = props.w || 6;
+    p.h = props.h || 4;
+    p.rot = props.rot || 0;
+    p.spin = props.spin || 0;
+    p.flip = props.flip || 0;
+    p.flipSpd = props.flipSpd || 0;
+    p.len = props.len || 9;
+    p.maxR = props.maxR || 48;
+    p.life = props.life || 0;
+    p.maxLife = props.maxLife || 0.6;
+    p.delay = props.delay || 0;
+    p.color = props.color || "#fde047";
+    p.p0x = props.p0x || 0;
+    p.p0y = props.p0y || 0;
+    p.p1x = props.p1x || 0;
+    p.p1y = props.p1y || 0;
+    p.p2x = props.p2x || 0;
+    p.p2y = props.p2y || 0;
+    p.trailAcc = 0;
+    p.phase = props.phase || 0;
+    p.onImpactSelector = props.onImpactSelector || "";
+    p.passive = Boolean(props.passive);
+    return p;
+  }
+
+  function recycleParticle(p) {
+    if (p && particlePool.length < MAX_VFX_PARTICLES) {
+      particlePool.push(p);
     }
-    particles.push(p);
+  }
+
+  function pushParticle(props) {
+    if (particles.length >= MAX_VFX_PARTICLES) {
+      /* Prefer evicting passive ambient particles before interactive bursts */
+      var evictIdx = -1;
+      for (var i = 0; i < particles.length; i++) {
+        if (particles[i].passive) { evictIdx = i; break; }
+      }
+      var evicted = particles.splice(evictIdx >= 0 ? evictIdx : 0, 1)[0];
+      recycleParticle(evicted);
+    }
+    particles.push(allocParticle(props));
+  }
+
+  function pulsePillTarget(selector, color) {
+    if (!selector) return;
+    var el = document.querySelector(selector);
+    if (!el) return;
+    el.classList.remove("fx-pill-hit");
+    void el.offsetWidth;
+    el.classList.add("fx-pill-hit");
+    setTimeout(function () { if (el) el.classList.remove("fx-pill-hit"); }, 380);
+    var r = el.getBoundingClientRect();
+    if (r.width > 0) {
+      pushParticle({
+        kind: "shockwave",
+        x: r.left + r.width * 0.5,
+        y: r.top + r.height * 0.5,
+        life: 0, maxLife: 0.34, maxR: 32,
+        color: color || "#fde047"
+      });
+    }
+  }
+
+  function triggerLumiHappyHop() {
+    var hero = document.getElementById("hero-pet-tap");
+    if (!hero || isReducedMotion()) return;
+    hero.classList.remove("fx-pet-happy-hop");
+    void hero.offsetWidth;
+    hero.classList.add("fx-pet-happy-hop");
+    setTimeout(function () { if (hero) hero.classList.remove("fx-pet-happy-hop"); }, 640);
   }
 
   function burstPetClick(x, y, isCrit) {
@@ -351,11 +442,14 @@ window.VCS_FX = (function () {
     }
   }
 
-  function launchArcingCoins(sourceEl, count) {
+  function launchRewardArc(sourceEl, targetSelector, kind, count) {
     if (isReducedMotion()) return;
-    var targetEl = document.getElementById("vcs-header-coins") || document.getElementById("vcs-nav-third-tab");
+    var isXp = kind === "xp";
+    var sel = targetSelector || (isXp ? "#vcs-header-xp-pill" : "#vcs-header-coins");
+    var targetEl = document.querySelector(sel) || document.getElementById("vcs-header-coins") || document.getElementById("vcs-nav-third-tab");
     if (!targetEl) return;
     var tr = targetEl.getBoundingClientRect();
+    if (tr.width <= 0) return;
     var tx = tr.left + tr.width * 0.5;
     var ty = tr.top + tr.height * 0.5;
 
@@ -369,24 +463,30 @@ window.VCS_FX = (function () {
       }
     }
 
-    var n = Math.min(count || 7, 10);
+    var n = Math.min(count || (isXp ? 5 : 7), 10);
     for (var i = 0; i < n; i++) {
-      var jx = rand(-32, 32);
+      var jx = rand(-30, 30);
       var jy = rand(-18, 18);
-      var midX = (sx + tx) * 0.5 + rand(-90, 90);
-      var midY = Math.min(sy, ty) - rand(65, 135);
+      var midX = (sx + tx) * 0.5 + rand(-95, 95);
+      var midY = Math.min(sy, ty) - rand(65, 140);
       pushParticle({
-        kind: "arcCoin",
+        kind: isXp ? "arcXp" : "arcCoin",
         p0x: sx + jx, p0y: sy + jy,
         p1x: midX,    p1y: midY,
         p2x: tx,      p2y: ty,
-        delay: i * 0.055,
+        delay: i * 0.052,
         life: 0,
-        maxLife: 0.68 + i * 0.03,
+        maxLife: 0.64 + i * 0.028,
         spin: rand(0, Math.PI * 2),
-        trailAcc: 0
+        onImpactSelector: i === n - 1 ? sel : ""
       });
     }
+  }
+
+  function launchArcingCoins(sourceEl, count) {
+    launchRewardArc(sourceEl, "#vcs-header-coins", "coin", count || 7);
+    launchRewardArc(sourceEl, "#vcs-header-xp-pill", "xp", Math.min(4, Math.max(2, Math.round((count || 6) * 0.55))));
+    triggerLumiHappyHop();
   }
 
   function triggerRevealFanfare(originEl) {
@@ -446,6 +546,7 @@ window.VCS_FX = (function () {
     if (r.width <= 0 || r.bottom < 0 || r.top > vh) return;
     pushParticle({
       kind: "mistDrop",
+      passive: true,
       x: r.left + rand(r.width * 0.25, r.width * 0.75),
       y: r.top + 28,
       vx: rand(-8, -2),
@@ -453,6 +554,55 @@ window.VCS_FX = (function () {
       len: rand(7, 13),
       life: 0, maxLife: rand(0.6, 0.95)
     });
+  }
+
+  /* Ambient Maple Leaves / Fireflies on pets.html matched to active lighting toggle (FPS-guarded) */
+  function stepFarmAmbientParticles(dt) {
+    if (ambientThrottle < 0.5) return;
+    var hero = document.querySelector(".hero-diorama, .farm-meadow-stage");
+    if (!hero) return;
+    var hr = hero.getBoundingClientRect();
+    if (hr.width <= 0 || hr.bottom < 0 || hr.top > vh) return;
+
+    farmAmbientAcc += dt * ambientThrottle;
+    if (farmAmbientAcc < 0.65) return;
+    farmAmbientAcc = 0;
+
+    var farmStage = document.querySelector("[data-lighting], .farm-lighting-night, .farm-lighting-dusk, .lighting-night, .lighting-dusk");
+    var lightMode = (farmStage && farmStage.getAttribute("data-lighting")) || "";
+    var isNight = /night|dusk|evening|star/i.test(lightMode) ||
+      Boolean(document.querySelector(".farm-lighting-night, .farm-lighting-dusk, .lighting-night, .lighting-dusk, .is-night-sky"));
+
+    if (isNight) {
+      pushParticle({
+        kind: "firefly",
+        passive: true,
+        x: hr.left + rand(20, Math.max(40, hr.width - 20)),
+        y: hr.top + rand(30, Math.max(60, hr.height - 20)),
+        vx: rand(-14, 14),
+        vy: rand(-18, -4),
+        size: rand(2.2, 3.8),
+        phase: rand(0, Math.PI * 2),
+        life: 0, maxLife: rand(2.2, 3.6),
+        color: "#fde047"
+      });
+    } else {
+      var leafCols = ["#d97706", "#ea580c", "#dc2626", "#f59e0b"];
+      pushParticle({
+        kind: "mapleLeaf",
+        passive: true,
+        x: hr.left + rand(16, Math.max(40, hr.width - 16)),
+        y: Math.max(54, hr.top + 8),
+        vx: rand(12, 28),
+        vy: rand(24, 44),
+        size: rand(4.5, 6.8),
+        rot: rand(0, Math.PI * 2),
+        spin: rand(-2.2, 2.2),
+        phase: rand(0, Math.PI * 2),
+        life: 0, maxLife: rand(2.6, 4.2),
+        color: leafCols[Math.floor(Math.random() * leafCols.length)]
+      });
+    }
   }
 
   function drawVfxParticles(dt) {
@@ -463,6 +613,7 @@ window.VCS_FX = (function () {
     ctx.clearRect(0, 0, vw, vh);
 
     stepNeglectedMist(dt);
+    stepFarmAmbientParticles(dt);
 
     for (var i = particles.length - 1; i >= 0; i--) {
       var p = particles[i];
@@ -473,7 +624,11 @@ window.VCS_FX = (function () {
       p.life += dt;
       var prog = p.life / p.maxLife;
       if (prog >= 1) {
+        if (p.onImpactSelector) {
+          pulsePillTarget(p.onImpactSelector, p.kind === "arcXp" ? "#34d399" : "#facc15");
+        }
         particles.splice(i, 1);
+        recycleParticle(p);
         continue;
       }
 
@@ -522,7 +677,7 @@ window.VCS_FX = (function () {
         var y = u * u * p.p0y + 2 * u * prog * p.p1y + prog * prog * p.p2y;
         p.spin += dt * 16;
         p.trailAcc += dt;
-        if (p.trailAcc >= 0.032) {
+        if (p.trailAcc >= 0.036) {
           p.trailAcc = 0;
           pushParticle({
             kind: "spark",
@@ -530,7 +685,7 @@ window.VCS_FX = (function () {
             vx: rand(-18, 18), vy: rand(-18, 18),
             gravity: 30, drag: 0.94,
             size: rand(2.2, 4.2),
-            life: 0, maxLife: 0.34,
+            life: 0, maxLife: 0.32,
             color: "#fde047"
           });
         }
@@ -547,6 +702,35 @@ window.VCS_FX = (function () {
         ctx.fillStyle = "#fef9c3";
         ctx.beginPath();
         ctx.ellipse(-rx * 0.25, -2.5, rx * 0.3, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (p.kind === "arcXp") {
+        var ux = 1 - prog;
+        var xx = ux * ux * p.p0x + 2 * ux * prog * p.p1x + prog * prog * p.p2x;
+        var yy = ux * ux * p.p0y + 2 * ux * prog * p.p1y + prog * prog * p.p2y;
+        p.trailAcc += dt;
+        if (p.trailAcc >= 0.045) {
+          p.trailAcc = 0;
+          pushParticle({
+            kind: "spark",
+            x: xx, y: yy,
+            vx: rand(-14, 14), vy: rand(-14, 14),
+            gravity: 12, drag: 0.94,
+            size: rand(2, 3.6),
+            life: 0, maxLife: 0.28,
+            color: "#34d399"
+          });
+        }
+        ctx.save();
+        ctx.translate(xx, yy);
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = "#10b981";
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#d1fae5";
+        ctx.beginPath();
+        ctx.arc(-1.5, -1.5, 2.4, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       } else if (p.kind === "confetti") {
@@ -576,14 +760,62 @@ window.VCS_FX = (function () {
         ctx.lineTo(p.x - 2, p.y + p.len);
         ctx.stroke();
         ctx.restore();
+      } else if (p.kind === "mapleLeaf") {
+        p.phase += dt * 2.6;
+        p.x += (p.vx + Math.sin(p.phase) * 18) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.spin * dt;
+        var leafAlpha = prog < 0.15 ? prog / 0.15 : (1 - prog);
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, leafAlpha * 0.72);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.lineTo(p.size * 0.65, -p.size * 0.15);
+        ctx.lineTo(p.size * 0.25, p.size * 0.85);
+        ctx.lineTo(-p.size * 0.25, p.size * 0.85);
+        ctx.lineTo(-p.size * 0.65, -p.size * 0.15);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      } else if (p.kind === "firefly") {
+        p.phase += dt * 4.5;
+        p.x += (p.vx + Math.sin(p.phase) * 10) * dt;
+        p.y += p.vy * dt;
+        var glow = Math.sin(prog * Math.PI) * (0.55 + 0.45 * Math.sin(p.phase * 1.4));
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = Math.max(0, glow * 0.85);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
     }
     ctx.restore();
   }
 
   /* ------------------------------------------------------------------------
-     4. MASTER 60FPS LOOP (PAUSES AUTOMATICALLY ON HIDDEN TAB / CALM MODE)
+     4. MASTER 60FPS LOOP WITH ADAPTIVE CHROMEBOOK FPS GUARD (<45FPS THROTTLE)
      ------------------------------------------------------------------------ */
+  function updateAdaptiveFpsGuard(rawMs) {
+    if (rawMs <= 0 || rawMs > 250) return;
+    frameMsRing.push(rawMs);
+    if (frameMsRing.length < 30) return;
+    if (frameMsRing.length > 30) frameMsRing.shift();
+    var sum = 0;
+    for (var i = 0; i < frameMsRing.length; i++) sum += frameMsRing[i];
+    var avgMs = sum / frameMsRing.length;
+    if (avgMs > 22.4 && ambientThrottle > 0.35) {
+      ambientThrottle = Math.max(0.35, ambientThrottle - 0.25);
+    } else if (avgMs < 18.8 && ambientThrottle < 1) {
+      ambientThrottle = Math.min(1, ambientThrottle + 0.15);
+    }
+  }
+
   function masterFrame(ts) {
     if (document.hidden || isReducedMotion()) {
       rafId = null;
@@ -600,7 +832,9 @@ window.VCS_FX = (function () {
       return;
     }
 
-    var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    var rawMs = lastTs ? (ts - lastTs) : 16.6;
+    updateAdaptiveFpsGuard(rawMs);
+    var dt = lastTs ? Math.min(0.05, rawMs / 1000) : 0.016;
     lastTs = ts;
     elapsed += dt;
 
@@ -628,11 +862,12 @@ window.VCS_FX = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     5. CURSOR SPOTLIGHT, 3D PERSPECTIVE TILT, MAGNETIC BUTTONS & RIPPLES
+     5. CURSOR SPOTLIGHT, HOLOGRAPHIC FOIL, 3D PERSPECTIVE TILT & MAGNETS
      ------------------------------------------------------------------------ */
   var SPOTLIGHT_SEL = ".skill-item, .grade-card, .pa-card, .hero-diorama, .card-panel, .shop-card, .boss-card, .mission-card";
   var TILT_SEL = ".grade-card, .pa-card, .shop-card, .boss-card, .incubator-box, #egg-tap-target, .pa-crate-icon";
   var TACTILE_BTN_SEL = ".pa-cta-primary, .action-btn--primary, .action-btn--gold, .vcs-primary-btn, .visitor-pass-btn";
+  var FOIL_SEL = ".sa-award-card.is-unlocked, .skill-item.is-done-card, .fx-holo-foil, .gz-spin-tile.is-winner, .ez-strip-tile.is-winner, .ba-loot-tile.is-winner, .pa-wheel-wrap.has-winner";
 
   function decorateInteractiveElements() {
     document.querySelectorAll(SPOTLIGHT_SEL).forEach(function (el) {
@@ -643,6 +878,9 @@ window.VCS_FX = (function () {
     });
     document.querySelectorAll(TACTILE_BTN_SEL).forEach(function (el) {
       el.classList.add("fx-tactile-btn");
+    });
+    document.querySelectorAll(".sa-award-card.is-unlocked").forEach(function (el) {
+      el.classList.add("fx-collectible-foil");
     });
     syncPetAura();
     syncRollingCounters();
@@ -686,6 +924,23 @@ window.VCS_FX = (function () {
       spot.style.setProperty("--fx-my", Math.round(pointer.y - sr.top) + "px");
     }
     hoveredSpotlightEl = spot;
+
+    /* 1b. Pointer-tracked Collectible Holographic Foil (--mx / --my %) */
+    var foil = elUnder && elUnder.closest ? elUnder.closest(FOIL_SEL) : null;
+    if (hoveredFoilEl && hoveredFoilEl !== foil) {
+      hoveredFoilEl.classList.remove("fx-foil-active");
+    }
+    hoveredFoilEl = foil;
+    if (foil) {
+      var fr = foil.getBoundingClientRect();
+      if (fr.width > 0 && fr.height > 0) {
+        var fmx = Math.max(0, Math.min(100, ((pointer.x - fr.left) / fr.width) * 100));
+        var fmy = Math.max(0, Math.min(100, ((pointer.y - fr.top) / fr.height) * 100));
+        foil.style.setProperty("--mx", fmx.toFixed(1) + "%");
+        foil.style.setProperty("--my", fmy.toFixed(1) + "%");
+        foil.classList.add("fx-foil-active");
+      }
+    }
 
     /* 2. 3D Perspective Tilt Card + Moving Glossy Glare */
     var tilt = elUnder && elUnder.closest ? elUnder.closest(".fx-tilt-card") : null;
@@ -769,21 +1024,30 @@ window.VCS_FX = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     7. PART 5: STAGGERED SKILL CARD ENTRANCES & ROLLING ODOMETER COUNTERS
+     7. PART 5: STAGGERED CARD ENTRANCES (CAPPED AT 8) & ROLLING ODOMETER COUNTERS
      ------------------------------------------------------------------------ */
-  function staggerVisibleSkillCards() {
-    if (isReducedMotion()) return;
-    var cards = document.querySelectorAll(".grade-block:not(.is-hidden) .skill-column:not(.is-hidden) .skill-item:not(.is-hidden)");
-    var cap = Math.min(cards.length, 16);
+  function staggerCardList(nodeList) {
+    if (isReducedMotion() || !nodeList || !nodeList.length) return;
+    var cap = Math.min(nodeList.length, 8);
     for (var i = 0; i < cap; i++) {
       (function (card, idx) {
         card.classList.remove("fx-stagger-in");
         card.style.setProperty("--fx-i", String(idx));
         void card.offsetWidth;
         card.classList.add("fx-stagger-in");
-        setTimeout(function () { card.classList.remove("fx-stagger-in"); }, 450 + idx * 28);
-      })(cards[i], i);
+        setTimeout(function () { card.classList.remove("fx-stagger-in"); }, 420 + idx * 32);
+      })(nodeList[i], i);
     }
+  }
+
+  function staggerVisibleSkillCards() {
+    var cards = document.querySelectorAll(".grade-block:not(.is-hidden) .skill-column:not(.is-hidden) .skill-item:not(.is-hidden)");
+    if (cards.length) {
+      staggerCardList(cards);
+      return;
+    }
+    var arenaCards = document.querySelectorAll(".arena-panel:not([hidden]) .pa-card, .arena-panel:not([hidden]) .boss-card, .arena-panel:not([hidden]) .shop-card, .arena-panel:not([hidden]) .quest-card, .sa-award-card");
+    if (arenaCards.length) staggerCardList(arenaCards);
   }
 
   function animateRollingCounter(el, key) {
@@ -811,6 +1075,8 @@ window.VCS_FX = (function () {
   }
 
   function syncRollingCounters() {
+    animateRollingCounter(document.getElementById("vcs-header-coins-val"), "headerCoins");
+    animateRollingCounter(document.getElementById("vcs-header-xp-val"), "headerXp");
     animateRollingCounter(document.getElementById("visitor-drops-chip"), "drops");
     animateRollingCounter(document.getElementById("visitor-checked-chip"), "checked");
     animateRollingCounter(document.getElementById("exp-stat-drops"), "expDrops");
@@ -868,7 +1134,7 @@ window.VCS_FX = (function () {
       }
     });
 
-    /* Capture clicks for tactile ripples, pet spark shockwaves & staggered skill filtering */
+    /* Capture clicks for tactile ripples, pet spark shockwaves & staggered card entrances */
     document.addEventListener("click", function (ev) {
       var target = ev.target;
       if (!target || !target.closest) return;
@@ -884,13 +1150,14 @@ window.VCS_FX = (function () {
         var cx = ev.clientX || (r.left + r.width * 0.5);
         var cy = ev.clientY || (r.top + r.height * 0.4);
         burstPetClick(cx, cy, Math.random() < 0.25);
+        triggerLumiHappyHop();
       }
 
-      if (target.closest(".grade-card, .domain-btn, #clear-constellation-btn, #reset-filters, .constellation-pill")) {
+      if (target.closest(".grade-card, .domain-btn, #clear-constellation-btn, #reset-filters, .constellation-pill, .arena-tab, .hub-view-btn")) {
         setTimeout(function () {
           decorateInteractiveElements();
           staggerVisibleSkillCards();
-        }, 30);
+        }, 35);
       }
 
       if (target.closest("#pa-open-crate-coins, #pa-open-crate-shards")) {
@@ -922,6 +1189,7 @@ window.VCS_FX = (function () {
 
     window.addEventListener("vcs:farm-harvest", function (ev) {
       var d = (ev && ev.detail) || {};
+      triggerLumiHappyHop();
       if (d.crit && d.crit.mult >= 2) {
         launchArcingCoins(d.anchorEl, 6);
         triggerRevealFanfare(d.anchorEl);
@@ -929,6 +1197,9 @@ window.VCS_FX = (function () {
     });
 
     document.addEventListener("vcs:statechange", function () {
+      setTimeout(decorateInteractiveElements, 45);
+    });
+    window.addEventListener("vcs:state-changed", function () {
       setTimeout(decorateInteractiveElements, 45);
     });
   }
@@ -951,8 +1222,12 @@ window.VCS_FX = (function () {
   return {
     burstPetClick: burstPetClick,
     launchArcingCoins: launchArcingCoins,
+    launchRewardArc: launchRewardArc,
     triggerRevealFanfare: triggerRevealFanfare,
+    triggerLumiHappyHop: triggerLumiHappyHop,
     staggerVisibleSkillCards: staggerVisibleSkillCards,
+    staggerCardList: staggerCardList,
+    getAmbientThrottle: function () { return ambientThrottle; },
     refresh: decorateInteractiveElements
   };
 })();

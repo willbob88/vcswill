@@ -900,8 +900,10 @@ function renderNavAccountPill() {
     pill = document.createElement("button");
     pill.type = "button";
     pill.id = "as-nav-pill";
-    pill.className = "as-nav-pill";
+    pill.className = "as-nav-pill as-nav-pill--icon";
     wrap.insertBefore(pill, wrap.firstChild);
+  } else {
+    pill.classList.add("as-nav-pill--icon");
   }
   if (!pill._asBound) {
     pill._asBound = true;
@@ -911,27 +913,28 @@ function renderNavAccountPill() {
   const session = getSession();
   if (!session) {
     pill.classList.remove("is-signed-in");
-    pill.title = "Save your XP, Coins, Pets & Progress with a Nickname + 3-Emoji PIN";
-    pill.innerHTML = ICONS.cloud + '<span>Save<span class="as-guest-extra"> Progress</span></span>';
+    pill.setAttribute("aria-label", "Saved on this device. Click to set up 3-emoji passcode cloud sync.");
+    pill.title = "Saved on this device ✓ — Click to sync on any computer";
+    pill.innerHTML = ICONS.cloud + '<span class="as-sync-dot is-offline" aria-hidden="true" title="Saved on this device ✓"></span>';
     return;
   }
 
   pill.classList.add("is-signed-in");
-  let tagCls = "as-sync-tag";
-  let tagHtml = ICONS.check + " Saved";
+  let dotCls = "as-sync-dot";
+  let statusText = "Cloud synced ✓";
   if (syncStatus === "syncing") {
-    tagCls += " as-sync-tag--syncing";
-    tagHtml = ICONS.sync + " Syncing...";
+    dotCls += " is-syncing";
+    statusText = "Syncing...";
   } else if (syncStatus === "offline" || (!isFirebaseConfigured() && syncStatus === "local")) {
-    tagCls += " as-sync-tag--offline";
-    tagHtml = isFirebaseConfigured() ? "Offline" : "Saved Locally";
+    dotCls += " is-offline";
+    statusText = "Saved on this device ✓";
   }
 
-  pill.title = `Signed in as ${session.displayName} — click to sync or switch users`;
+  pill.setAttribute("aria-label", `Account: ${session.displayName} (${statusText})`);
+  pill.title = `${session.displayName} · ${statusText} — click to sync or switch users`;
   pill.innerHTML =
-    '<span aria-hidden="true">' + esc(session.avatarEmoji || "🦊") + '</span>' +
-    '<span class="as-nav-name">' + esc(session.displayName) + '</span>' +
-    '<span class="' + tagCls + '">' + tagHtml + '</span>';
+    '<span class="as-nav-avatar" aria-hidden="true">' + esc(session.avatarEmoji || "🦊") + '</span>' +
+    '<span class="' + dotCls + '" aria-hidden="true"></span>';
 }
 
 /* --------------------------------------------------------------------------
@@ -1052,8 +1055,8 @@ function openAuthModal(initialMode = "signup") {
   let mode = initialMode === "login" ? "login" : "signup";
   const dlg = mountModal(
     '<h2 class="as-modal-title" id="as-auth-title">Save &amp; Sync Your Progress</h2>' +
-    '<p class="as-modal-sub">Pick a fun nickname and a 3-Emoji PIN to carry your XP, Coins, Pets &amp; Farm to any device.</p>' +
-    '<div class="as-privacy-note">' + ICONS.shield + '<span>Zero-PII K-12 Privacy: No email, real name, or Google login required.</span></div>' +
+    '<p class="as-modal-sub">Your secret 3-emoji passcode saves your pet &amp; XP on any computer.</p>' +
+    '<div class="as-privacy-note">' + ICONS.shield + '<span>Saved on this device ✓ &middot; No email or real name needed to sync across computers.</span></div>' +
     '<div class="as-tabs" role="tablist">' +
       '<button type="button" class="as-tab-btn" id="as-tab-signup" role="tab">New Profile</button>' +
       '<button type="button" class="as-tab-btn" id="as-tab-login" role="tab">Log In</button>' +
@@ -1464,7 +1467,7 @@ function openTeacherResetModal() {
         '</div>' +
         '<div class="sa-ta-dive-grid">' +
           '<div class="sa-ta-metric"><span>Overall Accuracy</span><strong>' + row.accuracyPct + '%</strong></div>' +
-          '<div class="sa-ta-metric"><span>Right / Wrong</span><strong>' + row.totalCorrect + ' ✓ / ' + row.totalWrong + ' ✗</strong></div>' +
+          '<div class="sa-ta-metric"><span>Right / Wrong</span><strong>' + row.totalCorrect + ' <svg width="12" height="12" viewBox="0 0 20 20" fill="none" style="vertical-align:-0.12em;"><path d="M4.2 10.6L8.1 14.4L16 6.2" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> / ' + row.totalWrong + ' <svg width="12" height="12" viewBox="0 0 20 20" fill="none" style="vertical-align:-0.12em;"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="#f87171" stroke-width="2.8" stroke-linecap="round"/></svg></strong></div>' +
           '<div class="sa-ta-metric"><span>Active Study Time</span><strong>' + esc(row.activeTimeStr) + '</strong></div>' +
           '<div class="sa-ta-metric"><span>Skills Completed</span><strong>' + row.skillsDone + ' / 72</strong></div>' +
           '<div class="sa-ta-metric"><span>GEO Conquest</span><strong>' + row.geoPct + '%</strong></div>' +
@@ -1514,7 +1517,7 @@ function openTeacherResetModal() {
               '<td>' + esc(r.lastActiveStr) + '</td>' +
               '<td>' + esc(r.activeTimeStr) + '</td>' +
               '<td><strong>' + r.accuracyPct + '%</strong></td>' +
-              '<td>' + r.totalCorrect + ' ✓ / ' + r.totalWrong + ' ✗</td>' +
+              '<td>' + r.totalCorrect + ' <svg width="11" height="11" viewBox="0 0 20 20" fill="none" style="vertical-align:-0.12em;"><path d="M4.2 10.6L8.1 14.4L16 6.2" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> / ' + r.totalWrong + ' <svg width="11" height="11" viewBox="0 0 20 20" fill="none" style="vertical-align:-0.12em;"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="#f87171" stroke-width="2.8" stroke-linecap="round"/></svg></td>' +
               '<td>' + r.skillsDone + '</td>' +
               '<td>' + r.trophiesCount + '</td>' +
             '</tr>';

@@ -12,15 +12,15 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23185746'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fde047' font-family='Georgia,serif' font-size='13' font-weight='700'%3EVCS%3C/text%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="css/vcs-shared.css?v=4">
-  <link rel="stylesheet" href="pets/pets.css?v=18">
-  <link rel="stylesheet" href="pet-arena.css?v=1">
+  <link rel="stylesheet" href="css/vcs-shared.css?v=5">
+  <link rel="stylesheet" href="pets/pets.css?v=20">
+  <link rel="stylesheet" href="pet-arena.css?v=2">
   <link rel="stylesheet" href="fx-graphics.css?v=2">
   <link rel="stylesheet" href="pet-beasts.css?v=1">
   <link rel="stylesheet" href="exp-zone.css?v=2">
-  <link rel="stylesheet" href="auth-sync.css?v=2">
+  <link rel="stylesheet" href="auth-sync.css?v=3">
   <link rel="stylesheet" href="geo-zone.css?v=2">
-  <link rel="stylesheet" href="stats-awards.css?v=2">
+  <link rel="stylesheet" href="stats-awards.css?v=3">
   <link rel="stylesheet" href="boss-arena.css?v=2">
 </head>
 <body>
@@ -30,10 +30,19 @@
   <header id="vcs-unified-header"></header>
 
   <main id="main-content" class="pets-main">
+    <!-- PERSISTENT PETS.HTML SUB-TAB BAR (VISIBLE ACROSS COMPANION, FARM, QUESTS, BOSSES, SHOP, EXP ZONE & TROPHIES) -->
+    <div class="container pets-subtabs-wrap">
+      <nav class="arena-tabs" role="tablist" aria-label="Pet Arena, Farm, EXP Zone &amp; Trophy Room sections" id="arena-tabs"></nav>
+    </div>
+
     <!-- =====================================================================
          VIEW 1: EXP ZONE — DISTRACTION-FREE 35% / 65% FOCUS ARENA (?tab=exp)
          ===================================================================== -->
     <section id="view-exp" class="container exp-view" hidden>
+      <div class="exp-sticky-backbar" id="exp-sticky-backbar">
+        <a class="vcs-sm-btn vcs-sm-btn--accent exp-back-skills-btn" href="index.html" aria-label="Return to Skills Hub">&larr; Back to Skills</a>
+        <span class="exp-backbar-note">EXP Zone · Press <strong>Esc</strong> or click <strong>Back to Skills</strong> anytime</span>
+      </div>
       <div class="exp-arena">
         <!-- LEFT 35%: FILTERS + GLOWING MOMENTUM ORB -->
         <aside class="exp-left-panel">
@@ -46,7 +55,7 @@
 
           <div class="exp-orb-card" id="exp-orb-card" data-tier="1">
             <div class="exp-orb-top">
-              <span class="exp-orb-kicker">Thoughtful Streak</span>
+              <span class="exp-orb-kicker">EXP Zone Thoughtful Streak</span>
               <button type="button" class="exp-blitz-btn" id="exp-blitz-toggle" aria-pressed="false" title="Optional 12-second speed challenge">Blitz Timer: Off</button>
             </div>
 
@@ -60,7 +69,7 @@
             </div>
 
             <div class="exp-orb-caption" id="exp-orb-caption">
-              Read carefully — accuracy grows your multiplier up to 2.5x!
+              Read carefully — accuracy grows your EXP Zone multiplier up to 2.5x!
             </div>
 
             <div class="exp-sprint-strip">
@@ -133,12 +142,9 @@
     </section>
 
     <!-- =====================================================================
-         VIEW 3: PET ARENA & COZY FARM (STRICT 5-TAB LAYOUT)
+         VIEW 3: PET ARENA, COZY FARM & TROPHY ROOM
          ===================================================================== -->
     <section id="view-pets" class="container pets-view" hidden>
-      <!-- STRICT 5 TOP-LEVEL TABS WITH CRISP INLINE SVGS -->
-      <nav class="arena-tabs" role="tablist" aria-label="Pet Arena & Farm sections" id="arena-tabs"></nav>
-
       <!-- TAB 1: COMPANION -->
       <div id="panel-companion" class="arena-panel" role="tabpanel"></div>
 
@@ -148,11 +154,14 @@
       <!-- TAB 3: QUESTS (DAILY GOALS, 7-DAY LOGIN & SKILL MILESTONE BRIDGES) -->
       <div id="panel-quests" class="arena-panel" role="tabpanel" hidden></div>
 
-      <!-- TAB 4: BOSSES (6 SKILL-CLUSTERED GAUNTLETS + HEROIC WAGER MODE) -->
+      <!-- TAB 4: BOSSES (6 SKILL-CLUSTERED GAUNTLETS + BONUS CHALLENGE MODE) -->
       <div id="panel-bosses" class="arena-panel" role="tabpanel" hidden></div>
 
       <!-- TAB 5: SHOP (EGGS, WEEKLY VAULT, CHESTS, COSMETICS & PROPS) -->
       <div id="panel-shop" class="arena-panel" role="tabpanel" hidden></div>
+
+      <!-- TAB 6: TROPHIES & STATS (EMBEDDED HALL OF FAME & 3D TROPHY ROOM) -->
+      <div id="panel-stats" class="arena-panel" role="tabpanel" hidden></div>
     </section>
   </main>
 
@@ -167,9 +176,9 @@
   </dialog>
 
   <!-- SHARED CORE, DATA & ART SCRIPTS -->
-  <script src="js/vcs-state.js?v=5"></script>
-  <script src="js/juice.js?v=5"></script>
-  <script src="js/vcs-shell.js?v=4"></script>
+  <script src="js/vcs-state.js?v=6"></script>
+  <script src="js/juice.js?v=6"></script>
+  <script src="js/vcs-shell.js?v=5"></script>
   <script src="data/skills-g6.js?v=3"></script>
   <script src="data/skills-g8.js?v=3"></script>
   <script src="data/skills-g9.js?v=3"></script>
@@ -180,15 +189,15 @@
   <script src="pets/pet-art.js?v=11"></script>
   <script src="pet-beasts.js?v=2"></script>
   <script src="js/farm-atmosphere.js?v=1"></script>
-  <script src="pets/pet-game.js?v=21"></script>
-  <script src="pet-arena.js?v=2"></script>
-  <script src="fx-engine.js?v=1"></script>
-  <script src="exp-zone.js?v=2"></script>
-  <script src="data-geo.js?v=1"></script>
-  <script src="geo-zone.js?v=3"></script>
-  <script src="stats-awards.js?v=2"></script>
+  <script src="pets/pet-game.js?v=23"></script>
+  <script src="pet-arena.js?v=4"></script>
+  <script src="fx-engine.js?v=2"></script>
+  <script src="exp-zone.js?v=4"></script>
+  <script src="data-geo.js?v=2"></script>
+  <script src="geo-zone.js?v=5"></script>
+  <script src="stats-awards.js?v=4"></script>
   <script src="data-bosses.js?v=1"></script>
-  <script src="boss-arena.js?v=2"></script>
-  <script type="module" src="auth-sync.js?v=7"></script>
+  <script src="boss-arena.js?v=4"></script>
+  <script type="module" src="auth-sync.js?v=9"></script>
 </body>
 </html>

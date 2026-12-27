@@ -15,7 +15,7 @@
   var SKILLS = window.VCS_SKILLS_DATA;
   if (!STATE || !SHELL || !ART || !FP) return;
 
-  var VALID_ARENA_TABS = ["companion", "farm", "quests", "bosses", "shop"];
+  var VALID_ARENA_TABS = ["companion", "farm", "quests", "bosses", "shop", "stats"];
 
   function parseRouteFromUrl() {
     var p = new URLSearchParams(window.location.search || "");
@@ -28,6 +28,7 @@
   var initialRoute = parseRouteFromUrl();
   var isExpRoute = initialRoute.isExp;
   var activeArenaTab = initialRoute.arenaTab || "companion";
+  var activeStatsSubTab = "trophies";
   var activeMarketTab = "buy";
   var plantingTileIndex = null;
   var selectedMeadowPetId = null;
@@ -113,6 +114,9 @@
     } else {
       isExpRoute = false;
       activeArenaTab = VALID_ARENA_TABS.indexOf(normalized) !== -1 ? normalized : "companion";
+      if (activeArenaTab === "stats" && (o.statsSubTab === "overview" || o.statsSubTab === "trophies")) {
+        activeStatsSubTab = o.statsSubTab;
+      }
       normalized = activeArenaTab;
     }
 
@@ -121,7 +125,7 @@
     }
 
     if (typeof SHELL.updateHeaderActivePage === "function") {
-      SHELL.updateHeaderActivePage(isExpRoute ? "exp" : "pets");
+      SHELL.updateHeaderActivePage(isExpRoute ? "exp" : (activeArenaTab === "stats" ? "stats" : "pets"));
     }
 
     var st = STATE.getState();
@@ -139,14 +143,22 @@
     }
   }
 
+  window.VCS_PETS_ROUTER = {
+    navigate: navigateToRoute,
+    getActiveRoute: function () { return isExpRoute ? "exp" : activeArenaTab; }
+  };
+
   /* ========================================================================
-     1. ROUTER: EXP ZONE vs SCHOLAR MODE vs 5-TAB PET ARENA & FARM
+     1. ROUTER: EXP ZONE vs SCHOLAR MODE vs 6-TAB PET ARENA, FARM & TROPHIES
      ======================================================================== */
   function renderCurrentView(explicitState) {
     var st = explicitState || STATE.getState();
     var expSec = document.getElementById("view-exp");
     var schSec = document.getElementById("view-scholar");
     var petSec = document.getElementById("view-pets");
+
+    /* Keep persistent sub-tab bar visible & synced across EXP Zone, Scholar Mode & Pet Arena */
+    renderArenaTabs(st);
 
     if (isExpRoute) {
       expSec.hidden = false;
@@ -159,7 +171,7 @@
     }
 
     expSec.hidden = true;
-    if (st.scholarMode) {
+    if (st.scholarMode && activeArenaTab !== "stats") {
       schSec.hidden = false;
       petSec.hidden = true;
       stopMeadowLoop();
@@ -170,7 +182,6 @@
 
     schSec.hidden = true;
     petSec.hidden = false;
-    renderArenaTabs(st);
     renderActiveArenaPanel(st);
   }
 
@@ -212,20 +223,26 @@
       return '<button type="button" class="exp-filter-pill' + ((ez.domainFilter || "all") === d.id ? " is-active" : "") + '" data-exp-d="' + d.id + '">' + d.label + '</button>';
     }).join("");
 
-    gHost.querySelectorAll("[data-exp-g]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+    if (!gHost._expDelegated) {
+      gHost._expDelegated = true;
+      gHost.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("[data-exp-g]") : null;
+        if (!btn) return;
         var val = btn.getAttribute("data-exp-g");
         STATE.updateState(function (s) { s.expZone.gradeFilter = val; });
         loadNextExpQuestion();
       });
-    });
-    dHost.querySelectorAll("[data-exp-d]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+    }
+    if (!dHost._expDelegated) {
+      dHost._expDelegated = true;
+      dHost.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("[data-exp-d]") : null;
+        if (!btn) return;
         var val = btn.getAttribute("data-exp-d");
         STATE.updateState(function (s) { s.expZone.domainFilter = val; });
         loadNextExpQuestion();
       });
-    });
+    }
 
     syncExpOrbAndStats(st);
     if (!expState.current) loadNextExpQuestion();
@@ -689,35 +706,74 @@
   }
 
   /* ========================================================================
-     4. VIEW C: STRICT 5-TAB PET ARENA & COZY FARM
+     4. VIEW C: 6-TAB PET ARENA, COZY FARM & TROPHY ROOM
      ======================================================================== */
+  function getTrophyTabSummary() {
+    if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.getSummary === "function") {
+      return window.VCS_STATS_AWARDS.getSummary();
+    }
+    try {
+      var raw = localStorage.getItem("vcs_stats_awards_v1");
+      if (raw) {
+        var p = JSON.parse(raw);
+        var keys = Object.keys((p && p.awards) || {});
+        return { unlocked: keys.length, total: 21, unclaimed: 0 };
+      }
+    } catch (e) { /* ignore */ }
+    return { unlocked: 0, total: 21, unclaimed: 0 };
+  }
+
   function renderArenaTabs(st) {
     var nav = document.getElementById("arena-tabs");
     if (!nav) return;
     var urg = STATE.getFarmUrgency(st);
+    var trSum = getTrophyTabSummary();
+    var currentTabId = isExpRoute ? "exp" : activeArenaTab;
     var tabs = [
       { id: "companion", label: "Companion", icon: SHELL.ICONS.pet },
       { id: "farm",      label: "My Farm",   icon: SHELL.ICONS.farm, pulse: urg.hasBadge },
       { id: "quests",    label: "Quests",    icon: SHELL.ICONS.quests },
       { id: "bosses",    label: "Bosses",    icon: SHELL.ICONS.boss },
-      { id: "shop",      label: "Shop",      icon: SHELL.ICONS.shop }
+      { id: "shop",      label: "Shop",      icon: SHELL.ICONS.shop },
+      { id: "exp",       label: "EXP Zone",  icon: SHELL.ICONS.exp },
+      { id: "stats",     label: "Trophies",  icon: SHELL.ICONS.trophy, badge: trSum.unlocked + "/" + trSum.total, pulse: trSum.unclaimed > 0 }
     ];
     nav.innerHTML = tabs.map(function (t) {
-      return '<button type="button" class="arena-tab-btn' + (activeArenaTab === t.id ? " is-active" : "") + '" role="tab" aria-selected="' + (activeArenaTab === t.id) + '" data-arena-tab="' + t.id + '">' +
+      var isAct = currentTabId === t.id;
+      return '<button type="button" class="arena-tab-btn' + (isAct ? " is-active" : "") + '" role="tab" aria-selected="' + isAct + '" data-arena-tab="' + t.id + '">' +
         t.icon + '<span>' + t.label + '</span>' +
-        (t.pulse ? '<span class="tab-pulse-dot" title="Unused Water Drops, wilting crops, or ripe harvest ready!"></span>' : '') +
+        (t.badge ? '<span class="pill-badge pill-badge--gold" style="padding:0.06rem 0.36rem;font-size:0.68rem;">🏆 ' + t.badge + '</span>' : '') +
+        (t.pulse ? '<span class="tab-pulse-dot" title="Reward or action ready!"></span>' : '') +
       '</button>';
     }).join("");
 
-    nav.querySelectorAll("[data-arena-tab]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        navigateToRoute(b.getAttribute("data-arena-tab"), { history: "push" });
+    if (!nav._arenaDelegated) {
+      nav._arenaDelegated = true;
+      nav.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("[data-arena-tab]") : null;
+        if (!btn || !nav.contains(btn)) return;
+        navigateToRoute(btn.getAttribute("data-arena-tab"), { history: "push" });
       });
-    });
+    }
+  }
+
+  function renderStatsTab() {
+    var host = document.getElementById("panel-stats");
+    if (!host) return;
+    if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.renderEmbedded === "function") {
+      window.VCS_STATS_AWARDS.renderEmbedded(host, activeStatsSubTab);
+    } else {
+      host.innerHTML = '<div class="card-panel"><p style="margin:0;">Loading Stats &amp; 3D Trophy Room...</p></div>';
+      setTimeout(function () {
+        if (activeArenaTab === "stats" && window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.renderEmbedded === "function") {
+          window.VCS_STATS_AWARDS.renderEmbedded(host, activeStatsSubTab);
+        }
+      }, 150);
+    }
   }
 
   function renderActiveArenaPanel(st) {
-    ["companion", "farm", "quests", "bosses", "shop"].forEach(function (t) {
+    ["companion", "farm", "quests", "bosses", "shop", "stats"].forEach(function (t) {
       var el = document.getElementById("panel-" + t);
       if (el) el.hidden = t !== activeArenaTab;
     });
@@ -731,10 +787,11 @@
     else if (activeArenaTab === "quests") renderQuestsTab(st);
     else if (activeArenaTab === "bosses") renderBossesInto(document.getElementById("panel-bosses"), st);
     else if (activeArenaTab === "shop") renderShopTab(st);
+    else if (activeArenaTab === "stats") renderStatsTab();
   }
 
   /* ------------------------------------------------------------------------
-     TAB 1: COMPANION (HERO DIORAMA, PROGRESSIVE DISCLOSURE, INCUBATOR, PETPEDIA)
+     TAB 1: COMPANION (SIDE-BY-SIDE LUMI + 2x2 REWARD DOCK FOR 1280x650 FIT)
      ------------------------------------------------------------------------ */
   function renderCompanionTab(st) {
     var host = document.getElementById("panel-companion");
@@ -821,14 +878,14 @@
       : sp.name + ' · ' + sp.region + ' · Stage ' + stage;
 
     host.innerHTML =
-      '<div class="companion-grid">' +
-        '<div class="hero-diorama' + cardFxClass + '">' +
+      '<div class="companion-top-split">' +
+        '<div class="hero-diorama hero-diorama--compact' + cardFxClass + '">' +
           '<div class="hero-top">' +
             '<div>' +
               '<h2 class="hero-name">' + SHELL.escapeHtml(pet.name) + '</h2>' +
               '<div class="hero-meta">' + SHELL.escapeHtml(heroSubtitle) + '</div>' +
             '</div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end;">' +
+            '<div style="display:flex;flex-wrap:wrap;gap:0.32rem;justify-content:flex-end;">' +
               '<span class="pill-badge" style="background:' + rarityObj.bg + ';color:' + rarityObj.color + ';" title="Companion rarity hatched from Mystery Eggs">' + rarityObj.label + '</span>' +
               '<span class="pill-badge pill-badge--accent" title="Explorer & Companion Level earned from verified skills and EXP Zone">Lv. ' + prog.level + '</span>' +
             '</div>' +
@@ -838,7 +895,7 @@
 
           '<div class="hero-stage-art" id="hero-pet-tap" title="Tap your companion to pet them and ignite their burning eyes!">' +
             ART.renderCompanionSvg(pet.species, {
-              size: 240,
+              size: 168,
               scenic: true,
               rarity: pet.rarity,
               stage: stage,
@@ -849,7 +906,7 @@
 
           '<div class="pet-speech-bubble">' +
             '<div><strong>' + SHELL.escapeHtml(pet.name) + ':</strong> ' + SHELL.escapeHtml(activeNote) + '</div>' +
-            (notes.length > 1 ? '<button type="button" class="action-btn" id="next-note-btn" style="padding:0.25rem 0.6rem;font-size:0.74rem;">Next Note</button>' : '') +
+            (notes.length > 1 ? '<button type="button" class="action-btn" id="next-note-btn" style="padding:0.2rem 0.55rem;font-size:0.72rem;min-height:30px;">Next Note</button>' : '') +
           '</div>' +
 
           '<div class="care-meters">' +
@@ -876,7 +933,7 @@
           '</div>' +
 
           '<div>' +
-            '<div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;margin-bottom:0.25rem;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:700;margin-bottom:0.2rem;">' +
               '<span>Lv. ' + prog.level + ' · ' + SHELL.escapeHtml(prog.title) + '</span>' +
               '<span>' + (prog.next ? prog.xpToNext + ' XP to Lv. ' + prog.next.level : 'MAX LEVEL') + '</span>' +
             '</div>' +
@@ -884,25 +941,27 @@
           '</div>' +
         '</div>' +
 
-        '<div class="companion-side">' +
-          '<div class="card-panel">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">' +
-              '<h3 style="margin:0;font-size:1.06rem;">Egg Incubator</h3>' +
-              '<span class="pill-badge pill-badge--sky" title="Earned from verified skills and EXP Zone">' + (st.waterDrops || 0) + ' Water Drops</span>' +
-            '</div>' +
-            incHtml +
+        '<div id="pa-arena-deck-host" class="companion-reward-dock"></div>' +
+      '</div>' +
+
+      '<div class="companion-lower-row">' +
+        '<div class="card-panel">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">' +
+            '<h3 style="margin:0;font-size:1.04rem;">Egg Incubator</h3>' +
+            '<span class="pill-badge pill-badge--sky" title="Earned from verified skills and EXP Zone">' + (st.waterDrops || 0) + ' Water Drops</span>' +
           '</div>' +
+          incHtml +
+        '</div>' +
 
-          petpediaHtml +
+        petpediaHtml +
 
-          '<div class="card-panel">' +
-            '<h3 style="margin:0 0 0.4rem;font-size:1.02rem;">Fastest Way to Grow</h3>' +
-            '<p style="margin:0 0 0.65rem;font-size:0.83rem;color:var(--muted);">Quick Checks give <strong>+35 XP, +40 Coins, +2 Water Drops &amp; +2 Egg Warmth</strong> every time!</p>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;">' +
-              '<a class="action-btn action-btn--primary" href="index.html">Go to Skills Hub &rarr;</a>' +
-              '<a class="action-btn action-btn--gold" href="pets.html?tab=exp">Open EXP Zone</a>' +
-              (unlockedBosses ? '<button type="button" class="action-btn" id="comp-go-boss">Face Bosses</button>' : '') +
-            '</div>' +
+        '<div class="card-panel">' +
+          '<h3 style="margin:0 0 0.4rem;font-size:1.02rem;">Fastest Way to Grow</h3>' +
+          '<p style="margin:0 0 0.65rem;font-size:0.83rem;color:var(--muted);">Quick Checks give <strong>+35 XP, +40 Coins, +2 Water Drops &amp; +2 Egg Warmth</strong> every time!</p>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;">' +
+            '<a class="action-btn action-btn--primary" href="index.html">Go to Skills Hub &rarr;</a>' +
+            '<a class="action-btn action-btn--gold" href="pets.html?tab=exp">Open EXP Zone</a>' +
+            (unlockedBosses ? '<button type="button" class="action-btn" id="comp-go-boss">Face Bosses</button>' : '') +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -2005,13 +2064,24 @@
     }
     var verifiedCount = Object.keys(st.verifiedSkills || {}).length;
     var canStake = st.coins >= 25;
+    var sharedBoss = typeof STATE.getSharedBossState === "function"
+      ? STATE.getSharedBossState(st)
+      : { towerCount: 0, towerTotal: 21, arenaCount: Object.keys(st.bossesDefeated || {}).length, arenaTotal: 6, combinedDefeated: Object.keys(st.bossesDefeated || {}).length, combinedTotal: 27, dailyBountyActive: true, badges: st.bossRelics || [] };
 
     host.innerHTML =
+      '<div class="ba-inline-banner" id="ba-inline-tower-banner">' +
+        '<div>' +
+          '<span class="ba-kicker">UNIFIED BOSS RECORD · ' + sharedBoss.combinedDefeated + ' / ' + sharedBoss.combinedTotal + ' TOTAL DEFEATED · ' + (sharedBoss.dailyBountyActive ? 'DAILY BOUNTY ACTIVE (+50c)' : '✓ DAILY BOUNTY CLAIMED') + '</span>' +
+          '<h3>VCS Faculty Boss Tower (' + sharedBoss.towerCount + ' / ' + sharedBoss.towerTotal + ' Defeated)</h3>' +
+          '<p style="margin:0;font-size:0.84rem;color:#cbd5e1;">Shared progress with Pet Arena Bosses (' + sharedBoss.arenaCount + '/' + sharedBoss.arenaTotal + ' defeated · ' + sharedBoss.badges.length + ' Relics &amp; Emblems). Battle 21 VCS faculty companions with Ultimate Pet Finishers!</p>' +
+        '</div>' +
+        '<button type="button" class="ba-battle-cta" id="ba-open-from-pets" style="width:auto;padding:0.65rem 1.25rem;">⚔️ Enter VCS Faculty Boss Tower &rarr;</button>' +
+      '</div>' +
       '<div class="card-panel">' +
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">' +
           '<div>' +
-            '<h2 style="margin:0;font-size:1.3rem;">Skill-Clustered Boss Gauntlets</h2>' +
-            '<p style="margin:0.15rem 0 0;font-size:0.84rem;color:var(--muted);">Each Boss tests a themed 5-question multi-format gauntlet (Spot the Fix, Tap the Error &amp; Scenarios).</p>' +
+            '<h2 style="margin:0;font-size:1.3rem;">Skill-Clustered Boss Gauntlets (' + sharedBoss.arenaCount + '/' + sharedBoss.arenaTotal + ')</h2>' +
+            '<p style="margin:0.15rem 0 0;font-size:0.84rem;color:var(--muted);">Each Boss tests a themed 5-question multi-format gauntlet. Wins count toward your shared Daily Boss Bounty &amp; Relic count!</p>' +
           '</div>' +
           '<button type="button" class="action-btn' + (heroicWager ? " action-btn--gold" : "") + '" id="boss-heroic-toggle" aria-pressed="' + heroicWager + '" title="Optional Bonus Challenge Mode: spend 25 Coins entry to earn a 3x reward (+360 Coins) + exclusive Boss Relic if you score 4/5 or better.">' +
             (heroicWager ? "⭐ Bonus Challenge Mode: ON (25c Entry → +360c!)" : "⭐ Bonus Challenge Mode: Off (25c Entry for 3×)") +
@@ -2037,6 +2107,15 @@
           '</div>';
         }).join("") + '</div>' +
       '</div>';
+
+    var openTowerBtn = host.querySelector("#ba-open-from-pets");
+    if (openTowerBtn) {
+      openTowerBtn.addEventListener("click", function () {
+        if (window.VCS_BOSS_ARENA && typeof window.VCS_BOSS_ARENA.open === "function") {
+          window.VCS_BOSS_ARENA.open();
+        }
+      });
+    }
 
     host.querySelector("#boss-heroic-toggle").addEventListener("click", function () {
       heroicWager = !heroicWager;
@@ -2075,9 +2154,12 @@
       var won = run.playerHp > 0 && run.correct >= 4;
       var coinsWon = 0;
       var xpWon = 0;
+      var bountyBonus = 0;
       if (won) {
         var nuzMult = st.nuzlockeMode ? 2 : 1;
-        coinsWon = (run.heroic ? 360 : b.baseCoins) * nuzMult;
+        var sharedBefore = typeof STATE.getSharedBossState === "function" ? STATE.getSharedBossState(st) : { dailyBountyActive: false };
+        bountyBonus = sharedBefore.dailyBountyActive ? 50 : 0;
+        coinsWon = (run.heroic ? 360 : b.baseCoins) * nuzMult + bountyBonus;
         xpWon = b.baseXp;
         STATE.updateState(function (s) {
           s.coins += coinsWon;
@@ -2086,6 +2168,13 @@
           s.bossesDefeated[b.id] = { heroic: run.heroic, defeatedAt: Date.now() };
           if (s.bossRelics.indexOf(b.relic) === -1) s.bossRelics.push(b.relic);
         });
+        if (typeof STATE.recordSharedBossWin === "function") {
+          STATE.recordSharedBossWin("arena", b.id, {
+            heroic: run.heroic,
+            relic: b.relic,
+            claimDailyBounty: bountyBonus > 0
+          });
+        }
         if (JUICE) JUICE.playChime("levelup");
       } else {
         if (st.nuzlockeMode) {
@@ -2100,7 +2189,7 @@
           '<h2 style="margin:0.5rem 0 0.25rem;">' + (won ? "Victory! " + SHELL.escapeHtml(b.name) + " Defeated!" : "Defeated — Regroup & Review!") + '</h2>' +
           '<p style="font-size:0.92rem;color:var(--muted);">Score: <strong>' + run.correct + ' / 5</strong>' +
             (won
-              ? ' · Earned <strong>+' + coinsWon + ' Coins, +' + xpWon + ' XP, +3 Water Drops</strong> &amp; Relic: <strong>' + SHELL.escapeHtml(b.relic) + '</strong>!'
+              ? ' · Earned <strong>+' + coinsWon + ' Coins' + (bountyBonus ? ' (includes +50 Daily Bounty!)' : '') + ', +' + xpWon + ' XP, +3 Water Drops</strong> &amp; Relic: <strong>' + SHELL.escapeHtml(b.relic) + '</strong>!'
               : (run.heroic ? ' · Bonus Challenge entry used. Score 4/5 or better next time to earn the 3× reward!' : ' · Score at least 4/5 to topple the Boss!')) +
           '</p>' +
           '<button type="button" class="action-btn action-btn--primary" id="boss-finish-btn">Return to Boss Lobby</button>' +
@@ -2421,9 +2510,16 @@
   var keepGoingBtn = document.getElementById("exp-keep-going-btn");
   if (keepGoingBtn) keepGoingBtn.addEventListener("click", loadNextExpQuestion);
 
-  /* Keyboard 1-4 in EXP Zone */
+  /* Keyboard 1-4 + Escape back to Skills Hub in EXP Zone */
   document.addEventListener("keydown", function (ev) {
     if (!isExpRoute) return;
+    if (ev.key === "Escape") {
+      if (SHELL.hasBlockingOverlayOpen && SHELL.hasBlockingOverlayOpen()) return;
+      var pop = document.getElementById("vcs-settings-popover");
+      if (pop && !pop.hidden) return;
+      window.location.href = "index.html";
+      return;
+    }
     if (["1", "2", "3", "4"].indexOf(ev.key) === -1) return;
     var tag = document.activeElement && document.activeElement.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -2434,21 +2530,36 @@
     }
   });
 
+  /* Intercept same-page pets.html links so clicking EXP Zone / Pet Arena / Farm / etc. switches cleanly without reload */
+  document.addEventListener("click", function (ev) {
+    if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+    var anchor = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!anchor) return;
+    var href = anchor.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#" || /^https?:\/\//i.test(href)) return;
+    var cleanPath = href.split("?")[0].split("#")[0].replace(/^\.\//, "").toLowerCase();
+    if (cleanPath !== "pets.html" && cleanPath !== "") return;
+    if (cleanPath === "" && href.indexOf("?tab=") === -1) return;
+    try {
+      var parsed = new URL(href, window.location.href);
+      var targetTab = (parsed.searchParams.get("tab") || "companion").toLowerCase();
+      ev.preventDefault();
+      if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.close === "function") window.VCS_GEO_ZONE.close();
+      if (window.VCS_BOSS_ARENA && typeof window.VCS_BOSS_ARENA.close === "function") window.VCS_BOSS_ARENA.close();
+      if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.close === "function") window.VCS_STATS_AWARDS.close();
+      navigateToRoute(targetTab, { history: "push" });
+    } catch (_) {}
+  });
+
   /* Browser Back/Forward URL routing across EXP Zone and Pet Arena tabs */
   window.addEventListener("popstate", function () {
     var route = parseRouteFromUrl();
     navigateToRoute(route.isExp ? "exp" : route.arenaTab, { history: "none" });
   });
 
-  /* Seamless client-side routing between EXP Zone and Pet Arena header tabs on pets.html */
-  document.addEventListener("click", function (ev) {
-    if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    var tabLink = ev.target && ev.target.closest ? ev.target.closest('a.vcs-dest-tab[data-dest="exp"], a.vcs-dest-tab[data-dest="pets"]') : null;
-    if (!tabLink) return;
-    var dest = tabLink.getAttribute("data-dest");
-    ev.preventDefault();
-    if (dest === "exp") navigateToRoute("exp", { history: "push" });
-    else navigateToRoute(activeArenaTab || "companion", { history: "push" });
+  /* Live Trophy tab badge sync on award unlock/claim */
+  window.addEventListener("vcs:awardschange", function () {
+    renderArenaTabs(STATE.getState());
   });
 
   /* Cross-tab & state reactive re-render */
@@ -2458,6 +2569,6 @@
     else renderCurrentView(st);
   });
 
-  SHELL.mountHeader(isExpRoute ? "exp" : "pets");
+  SHELL.mountHeader(isExpRoute ? "exp" : (activeArenaTab === "stats" ? "stats" : "pets"));
   renderCurrentView(STATE.getState());
 })();

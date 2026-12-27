@@ -21,7 +21,7 @@
     skill: "all",
     constellation: "",
     query: "",
-    missionsCollapsed: false,
+    missionsCollapsed: true,
     activeCardId: null,
     speakingSkillId: null
   };
@@ -318,11 +318,11 @@
         qcBox.appendChild(surgeEl);
         if (JUICE && !JUICE.isQuietMotion()) {
           JUICE.playAnticipation(surgeEl, function () {
-            surgeEl.textContent = "✦ " + outcome.surge.label;
+            surgeEl.textContent = "★ " + outcome.surge.label;
             JUICE.playChime("mythic");
           }, "mythic");
         } else {
-          surgeEl.textContent = "✦ " + outcome.surge.label;
+          surgeEl.textContent = "★ " + outcome.surge.label;
         }
       }
     }
@@ -433,10 +433,15 @@
         }));
       } catch (e) { /* ignore */ }
 
+      var frameClue = sk.template
+        ? '<div style="margin-top:0.3rem;font-size:0.79rem;color:#78350f;"><strong>Re-check the Formula / Frame above:</strong> ' + SHELL.formatRichText(sk.template) + '</div>'
+        : (sk.tip ? '<div style="margin-top:0.3rem;font-size:0.79rem;color:#78350f;"><strong>Skill Tip:</strong> ' + SHELL.formatRichText(sk.tip) + '</div>' : '');
+
       fbEl.hidden = false;
       fbEl.className = "qc-feedback is-wrong";
       fbEl.innerHTML =
-        '<div><strong>Not quite yet — good try!</strong> ' + SHELL.formatRichText(q.hint || q.explain) + '</div>' +
+        '<div><strong>Nice try — you\'ve got this!</strong> ' + SHELL.formatRichText(q.hint || q.explain) + '</div>' +
+        frameClue +
         '<button type="button" class="qc-retry-btn">Try a Fresh Question →</button>';
 
       fbEl.querySelector(".qc-retry-btn").addEventListener("click", function () {
@@ -558,7 +563,7 @@
     var c = DATA.constellationById[cId];
     if (!c) return "";
     var done = c.skills.filter(function (id) { return Boolean(st.verifiedSkills && st.verifiedSkills[id]); }).length;
-    return "✦ " + c.name + ": " + done + "/" + c.skills.length;
+    return "◆ " + c.name + ": " + done + "/" + c.skills.length;
   }
 
   function buildSkillCard(sk, st, featuredMap) {
@@ -660,13 +665,13 @@
       var plainTemplate = sk.template.replace(/\*/g, "");
       var copyFn = JUICE ? JUICE.copyText : function (t) { return navigator.clipboard.writeText(t); };
       copyFn(plainTemplate).then(function () {
-        copyBtn.textContent = "✓ Copied!";
-        setTimeout(function () { copyBtn.textContent = "Copy Frame"; }, 1800);
+        copyBtn.textContent = "✓ Copied! Paste in Doc";
+        setTimeout(function () { copyBtn.textContent = "Copy Frame"; }, 2200);
       }).catch(function () { /* ignore */ });
       if (JUICE) {
         var r = copyBtn.getBoundingClientRect();
         var tr = tplBox ? tplBox.getBoundingClientRect() : r;
-        JUICE.floatBadge({ x: r.left + r.width / 2, y: tr.top - 6 }, "✓ Frame Copied!", "cobalt");
+        JUICE.floatBadge({ x: r.left + r.width / 2, y: tr.top - 6 }, "✓ Copied! Paste in Doc", "cobalt");
       }
     });
 
@@ -753,7 +758,7 @@
         var done = c.skills.filter(function (id) { return Boolean(st.verifiedSkills && st.verifiedSkills[id]); }).length;
         var isComplete = done === c.skills.length;
         return '<button type="button" class="constellation-pill' + (isComplete ? " is-complete" : "") + '" data-const-filter="' + c.id + '">' +
-          '<span>' + (isComplete ? "★ " : "✦ ") + SHELL.escapeHtml(c.name) + '</span>' +
+          '<span>' + (isComplete ? "★ " : "◆ ") + SHELL.escapeHtml(c.name) + '</span>' +
           '<span class="constellation-count">' + (isComplete ? "Complete" : done + "/" + c.skills.length) + '</span>' +
         '</button>';
       }).join("");
@@ -836,7 +841,7 @@
       var complete = done === c.skills.length;
       btn.classList.toggle("is-complete", complete);
       btn.classList.toggle("is-active", ui.constellation === cid);
-      btn.innerHTML = '<span>' + (complete ? "★ " : "✦ ") + SHELL.escapeHtml(c.name) + '</span>' +
+      btn.innerHTML = '<span>' + (complete ? "★ " : "◆ ") + SHELL.escapeHtml(c.name) + '</span>' +
         '<span class="constellation-count">' + (complete ? "Complete" : done + "/" + c.skills.length) + '</span>';
     });
   }
@@ -1059,7 +1064,7 @@
     if (statusEl) {
       var gradeNames = { all: "All 4 Grades", "6": "Grade 6", "8": "Grade 8", "9": "Grade 9", "11-12": "Grades 11/12" };
       var parts = ["Showing " + totalVisible + (totalVisible === 1 ? " skill" : " skills"), gradeNames[ui.grade] || "All Grades"];
-      if (ui.constellation && DATA.constellationById[ui.constellation]) parts.push("✦ " + DATA.constellationById[ui.constellation].name);
+      if (ui.constellation && DATA.constellationById[ui.constellation]) parts.push("◆ " + DATA.constellationById[ui.constellation].name);
       if (ui.skill !== "all") parts.push(ui.skill.charAt(0).toUpperCase() + ui.skill.slice(1));
       if (q) parts.push("“" + ui.query.trim() + "”");
       statusEl.textContent = parts.join(" · ");
@@ -1103,10 +1108,10 @@
     if (streakEl) {
       streakEl.classList.toggle("is-at-risk", atRisk);
       streakEl.textContent = atRisk
-        ? "Streak at Risk! (" + s.streak.days + "d)"
-        : ((s.streak && s.streak.days) || 0) + "d · " + mult.toFixed(2).replace(/\.00$/, ".0") + "x";
+        ? "🔥 At Risk (" + s.streak.days + "d)"
+        : "🔥 " + ((s.streak && s.streak.days) || 0) + "d · " + mult.toFixed(2).replace(/\.00$/, ".0") + "x";
     }
-    if (dropsEl) dropsEl.textContent = (s.waterDrops || 0) + " Drops";
+    if (dropsEl) dropsEl.textContent = "💧 " + (s.waterDrops || 0);
     if (checkedEl) checkedEl.textContent = "✓ " + checkedCount + "/" + DATA.skills.length;
     if (footerPetBtn) footerPetBtn.textContent = s.scholarMode ? "Open Scholar Hub →" : "Open Pet Arena & Farm →";
 
@@ -1420,13 +1425,26 @@
   }
 
   var toggleMissionsBtn = document.getElementById("toggle-missions-btn");
+  var closeMissionsBtn = document.getElementById("close-missions-btn");
+  var missionSectionEl = document.getElementById("mission-section");
+  function syncMissionsDrawer() {
+    if (missionSectionEl) missionSectionEl.hidden = ui.missionsCollapsed;
+    if (toggleMissionsBtn) {
+      toggleMissionsBtn.setAttribute("aria-expanded", String(!ui.missionsCollapsed));
+      toggleMissionsBtn.textContent = ui.missionsCollapsed ? "Missions" : "Missions ▾";
+    }
+  }
+  syncMissionsDrawer();
   if (toggleMissionsBtn) {
     toggleMissionsBtn.addEventListener("click", function () {
       ui.missionsCollapsed = !ui.missionsCollapsed;
-      toggleMissionsBtn.textContent = ui.missionsCollapsed ? "Show Missions" : "Hide";
-      toggleMissionsBtn.setAttribute("aria-expanded", String(!ui.missionsCollapsed));
-      var g = document.getElementById("mission-grid");
-      if (g) g.hidden = ui.missionsCollapsed;
+      syncMissionsDrawer();
+    });
+  }
+  if (closeMissionsBtn) {
+    closeMissionsBtn.addEventListener("click", function () {
+      ui.missionsCollapsed = true;
+      syncMissionsDrawer();
     });
   }
 

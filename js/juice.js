@@ -177,6 +177,12 @@ window.VCS_JUICE = (function () {
         return;
       }
 
+      if (stepOrKind === "tick") {
+        var pitchBoost = Number(o.pitch) || 1;
+        playToneVoice(ctx, 840 * pitchBoost, 0, 0.038, 0.09, "triangle", 620 * pitchBoost);
+        return;
+      }
+
       if (stepOrKind === "tap" || stepOrKind === "open") {
         playToneVoice(ctx, 523.25, 0, 0.09, 0.10, "sine", 587.33);
         return;

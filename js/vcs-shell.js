@@ -23,12 +23,15 @@ window.VCS_SHELL = (function () {
     coin: '<svg viewBox="0 0 18 18" width="14" height="14" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="#fbbf24" stroke="#92400e" stroke-width="1.4"/><path d="M9 4.6L10.3 7.3L13.2 7.7L11.1 9.7L11.6 12.6L9 11.2L6.4 12.6L6.9 9.7L4.8 7.7L7.7 7.3L9 4.6Z" fill="#78350f"/></svg>',
     drop: '<svg viewBox="0 0 18 18" width="14" height="14" fill="none" aria-hidden="true"><path d="M9 2.2C9 2.2 4 7.8 4 11.2C4 14 6.2 16 9 16C11.8 16 14 14 14 11.2C14 7.8 9 2.2 9 2.2Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.3"/><path d="M7.2 11.2C7.2 12.4 7.9 13.3 9 13.5" stroke="#e0f2fe" stroke-width="1.4" stroke-linecap="round"/></svg>',
     speaker: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8H7.2L11.5 4.5V15.5L7.2 12H4V8Z"/><path d="M14.3 7.3C15.2 8.1 15.7 9 15.7 10C15.7 11 15.2 11.9 14.3 12.7"/><path d="M16.4 5.4C17.7 6.6 18.4 8.2 18.4 10C18.4 11.8 17.7 13.4 16.4 14.6"/></svg>',
+    speakerOff: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8H7.2L11.5 4.5V15.5L7.2 12H4V8Z"/><path d="M14.2 7.8L18 12.2M18 7.8L14.2 12.2"/></svg>',
+    trophy: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5H14V8.2C14 10.6 12.2 12.4 10 12.4C7.8 12.4 6 10.6 6 8.2V3.5Z"/><path d="M6 5H3.8C3.8 7.5 4.8 9 6.3 9.4"/><path d="M14 5H16.2C16.2 7.5 15.2 9 13.7 9.4"/><path d="M10 12.4V15.5"/><path d="M7.2 16.5H12.8"/></svg>',
+    backArrow: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 10H5"/><path d="M9.5 5.5L5 10L9.5 14.5"/></svg>',
     clipboard: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="13.5" rx="2"/><path d="M7.5 4V2.8C7.5 2.4 7.8 2 8.3 2H11.7C12.2 2 12.5 2.4 12.5 2.8V4"/><path d="M7.2 9.5H12.8M7.2 12.8H11"/></svg>',
     spark: '<svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.1 7.9L18.5 10L12.1 12.1L10 18.5L7.9 12.1L1.5 10L7.9 7.9L10 1.5Z"/></svg>'
   };
 
   var lastDisplayedCoins = null;
-  var activePage = "skills"; // "skills" | "exp" | "pets"
+  var activePage = "skills"; // "skills" | "exp" | "pets" | "stats"
   var backupBannerDismissed = false;
 
   function escapeHtml(str) {
@@ -53,9 +56,33 @@ window.VCS_SHELL = (function () {
     var path = (window.location.pathname || "").toLowerCase();
     var params = new URLSearchParams(window.location.search || "");
     if (path.indexOf("pets.html") !== -1) {
-      return params.get("tab") === "exp" ? "exp" : "pets";
+      var t = (params.get("tab") || "").toLowerCase();
+      if (t === "exp") return "exp";
+      if (t === "stats") return "stats";
+      return "pets";
     }
     return "skills";
+  }
+
+  function isPetsDocument() {
+    return (window.location.pathname || "").toLowerCase().indexOf("pets.html") !== -1;
+  }
+
+  function getTrophyCountSummary() {
+    if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.getSummary === "function") {
+      return window.VCS_STATS_AWARDS.getSummary();
+    }
+    try {
+      var raw = localStorage.getItem("vcs_stats_awards_v1");
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        var aw = (parsed && parsed.awards) || {};
+        var keys = Object.keys(aw);
+        var unclaimed = keys.filter(function (k) { return aw[k] && !aw[k].claimed; }).length;
+        return { unlocked: keys.length, total: 21, unclaimed: unclaimed };
+      }
+    } catch (e) { /* ignore */ }
+    return { unlocked: 0, total: 21, unclaimed: 0 };
   }
 
   function renderArchetypeCrestSvg(archetypeId, size) {
@@ -70,8 +97,8 @@ window.VCS_SHELL = (function () {
   }
 
   var CLOUD_ICONS = {
-    cloud: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 15.5H15a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 6 7.4 3.5 3.5 0 0 0 5.5 15.5Z"/></svg>',
-    check: '<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L8.2 14.2L15.8 6.4"/></svg>'
+    cloud: '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 15.5H15a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 6 7.4 3.5 3.5 0 0 0 5.5 15.5Z"/></svg>',
+    check: '<svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L8.2 14.2L15.8 6.4"/></svg>'
   };
 
   function readCachedCloudSession() {
@@ -89,22 +116,49 @@ window.VCS_SHELL = (function () {
     var session = readCachedCloudSession();
     if (!session) {
       return '<div id="as-nav-wrap" class="as-nav-wrap">' +
-        '<button type="button" id="as-nav-pill" class="as-nav-pill" title="Save your XP, Coins, Pets &amp; Progress with a Nickname + 3-Emoji PIN">' +
-          CLOUD_ICONS.cloud + '<span>Save<span class="as-guest-extra"> Progress</span></span>' +
+        '<button type="button" id="as-nav-pill" class="as-nav-pill as-nav-pill--icon" aria-label="Save Progress with Nickname and 3-Emoji PIN" title="Save Progress (Nickname + 3-Emoji PIN)">' +
+          CLOUD_ICONS.cloud +
         '</button>' +
       '</div>';
     }
     return '<div id="as-nav-wrap" class="as-nav-wrap">' +
-      '<button type="button" id="as-nav-pill" class="as-nav-pill is-signed-in" title="Signed in as ' + escapeHtml(session.displayName) + ' — click to sync or switch users">' +
-        '<span aria-hidden="true">' + escapeHtml(session.avatarEmoji || "🦊") + '</span>' +
-        '<span class="as-nav-name">' + escapeHtml(session.displayName) + '</span>' +
-        '<span class="as-sync-tag">' + CLOUD_ICONS.check + ' Saved</span>' +
+      '<button type="button" id="as-nav-pill" class="as-nav-pill as-nav-pill--icon is-signed-in" aria-label="Account: ' + escapeHtml(session.displayName) + ' (Saved)" title="Signed in as ' + escapeHtml(session.displayName) + ' — click to sync or switch users">' +
+        '<span class="as-nav-avatar" aria-hidden="true">' + escapeHtml(session.avatarEmoji || "🦊") + '</span>' +
+        '<span class="as-sync-dot" aria-hidden="true"></span>' +
       '</button>' +
     '</div>';
   }
 
+  function buildPetsStatusStripHtml(st) {
+    var prog = window.VCS_STATE.getExplorerProgress(st);
+    var mult = window.VCS_STATE.getStreakMultiplier(st);
+    var atRisk = window.VCS_STATE.isStreakAtRisk(st);
+    var checkedCount = Object.keys(st.verifiedSkills || {}).length;
+    var streakDays = (st.streak && st.streak.days) || 0;
+    var streakLabel = atRisk
+      ? "🔥 At Risk (" + streakDays + "d)"
+      : "🔥 " + streakDays + "d · " + mult.toFixed(2).replace(/\.00$/, ".0") + "x";
+
+    return '<div class="vcs-status-strip" id="vcs-pets-status-strip" aria-label="Mastery status and arena launchers">' +
+      '<div class="vcs-status-strip-inner">' +
+        '<div class="vcs-strip-left">' +
+          '<span class="vcs-strip-crest" id="vcs-strip-crest">' + renderArchetypeCrestSvg(st.archetype, 22) + '</span>' +
+          '<strong class="vcs-strip-rank" id="vcs-strip-rank">Lv. ' + prog.level + ' · ' + escapeHtml(prog.title) + '</strong>' +
+          '<div class="vcs-strip-bar-wrap" title="Mastery &amp; Level progress">' +
+            '<div class="vcs-strip-bar-track"><div class="vcs-strip-bar-fill" id="vcs-strip-bar-fill" style="width:' + prog.pct + '%"></div></div>' +
+          '</div>' +
+          '<span class="vcs-strip-verified" id="vcs-strip-verified" title="Verified Skills Mastery">✓ ' + checkedCount + '/72</span>' +
+        '</div>' +
+        '<div class="vcs-strip-right">' +
+          '<span class="visitor-streak-chip' + (atRisk ? " is-at-risk" : "") + '" id="vcs-strip-streak" title="Daily Streak Coin Multiplier">' + escapeHtml(streakLabel) + '</span>' +
+          '<div class="vcs-arena-launchers" id="vcs-arena-launchers"></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
   /* ------------------------------------------------------------------------
-     1. MOUNT IDENTICAL STICKY TOP BAR ON EVERY PAGE
+     1. MOUNT IDENTICAL 52PX SLIM STICKY TOP BAR ON EVERY PAGE
      ------------------------------------------------------------------------ */
   function mountHeader(pageOverride) {
     activePage = pageOverride || detectActivePage();
@@ -114,44 +168,65 @@ window.VCS_SHELL = (function () {
     var st = window.VCS_STATE.getState();
     applyUserPrefsToBody(st);
 
+    var prog = window.VCS_STATE.getExplorerProgress(st);
+    var trophySum = getTrophyCountSummary();
+    var soundOn = window.VCS_JUICE ? window.VCS_JUICE.isSoundEnabled() : false;
+    var onPets = isPetsDocument();
+
+    var skillsLabel = onPets ? "Skills Hub" : "Skills";
+    var skillsIcon = onPets ? ICONS.backArrow : ICONS.skills;
     var thirdLabel = st.scholarMode ? "Scholar Hub" : "Pet Arena";
     var thirdIcon = st.scholarMode ? ICONS.scholar : ICONS.pet;
 
     host.innerHTML =
       '<div class="vcs-header-bar">' +
         '<div class="vcs-header-inner">' +
-          '<a class="vcs-brand" href="index.html" aria-label="VCS Skills Help Home">' +
-            ICONS.logo +
-            '<span class="vcs-brand-text">VCS Skills Help</span>' +
+          '<a class="vcs-brand" href="index.html" aria-label="VCS Skills Hub Home">' +
+            '<span class="vcs-brand-icon" aria-hidden="true">' + ICONS.logo + '</span>' +
+            '<span class="vcs-brand-text">VCS Skills Hub</span>' +
           '</a>' +
           '<nav class="vcs-dest-tabs" aria-label="Primary navigation">' +
-            '<a class="vcs-dest-tab' + (activePage === "skills" ? " is-active" : "") + '" href="index.html" data-dest="skills">' +
-              ICONS.skills + '<span>Skills Hub</span>' +
-            '</a>' +
-            '<a class="vcs-dest-tab' + (activePage === "exp" ? " is-active" : "") + '" href="pets.html?tab=exp" data-dest="exp">' +
-              ICONS.exp + '<span>EXP Zone</span>' +
+            '<a class="vcs-dest-tab' + (activePage === "skills" ? " is-active" : "") + (onPets ? " vcs-dest-tab--back" : "") + '" href="index.html" data-dest="skills">' +
+              skillsIcon + '<span>' + skillsLabel + '</span>' +
             '</a>' +
             '<a class="vcs-dest-tab' + (activePage === "pets" ? " is-active" : "") + '" href="pets.html" data-dest="pets" id="vcs-nav-third-tab">' +
               thirdIcon + '<span id="vcs-nav-third-label">' + thirdLabel + '</span>' +
             '</a>' +
+            '<a class="vcs-dest-tab' + (activePage === "exp" ? " is-active" : "") + '" href="pets.html?tab=exp" data-dest="exp">' +
+              ICONS.exp + '<span>EXP Zone</span>' +
+            '</a>' +
+            '<a class="vcs-dest-tab vcs-dest-tab--trophies' + (activePage === "stats" ? " is-active" : "") + '" href="pets.html?tab=stats" data-dest="stats" id="vcs-nav-trophies-tab" title="Open Trophy Room &amp; Stats">' +
+              ICONS.trophy + '<span>Trophies</span>' +
+              '<span class="vcs-trophy-count" id="vcs-nav-trophies-count">' + trophySum.unlocked + '/' + trophySum.total + '</span>' +
+              '<span class="sa-red-dot" data-sa-red-dot' + (trophySum.unclaimed > 0 ? '' : ' hidden') + '>' + (trophySum.unclaimed > 9 ? '9+' : (trophySum.unclaimed || '')) + '</span>' +
+            '</a>' +
           '</nav>' +
           '<div class="vcs-header-right">' +
+            '<button type="button" class="vcs-xp-pill" id="vcs-header-xp-pill" title="Lv. ' + prog.level + ' ' + escapeHtml(prog.title) + ' (' + prog.xp + ' XP) — Click to open Trophy Room &amp; Stats" aria-label="Level ' + prog.level + ', ' + prog.xp + ' XP — Open Trophy Room and Stats">' +
+              '<span class="vcs-xp-lv" id="vcs-header-xp-lv">Lv.' + prog.level + '</span>' +
+              '<span class="vcs-xp-val" id="vcs-header-xp-val">' + prog.xp + ' XP</span>' +
+              '<span class="vcs-xp-mini-track" aria-hidden="true"><span class="vcs-xp-mini-fill" id="vcs-header-xp-fill" style="width:' + prog.pct + '%"></span></span>' +
+            '</button>' +
             '<span class="vcs-coin-pill" id="vcs-header-coins" title="Star Coins earned from Quick Checks, EXP Zone, Farm harvests, and Bosses">' +
               ICONS.coin + ' <strong id="vcs-header-coins-val">' + st.coins + '</strong>' +
             '</span>' +
+            '<button type="button" class="vcs-icon-btn' + (soundOn ? " is-active" : "") + '" id="vcs-header-sound-btn" aria-pressed="' + soundOn + '" aria-label="' + (soundOn ? "Mute Sound Effects" : "Enable Sound Effects") + '" title="Sound Effects: ' + (soundOn ? "On" : "Off") + '">' +
+              (soundOn ? ICONS.speaker : ICONS.speakerOff) +
+            '</button>' +
             '<button type="button" class="vcs-id-chip" id="vcs-header-id-btn" hidden aria-hidden="true" title="Enter or switch your Student ID">' +
               ICONS.idBadge + ' <span id="vcs-header-id-text">' + escapeHtml(st.studentId === "guest" ? "Set ID" : st.studentDisplay) + '</span>' +
             '</button>' +
             buildInitialAuthPillHtml() +
             '<div class="vcs-settings-wrap">' +
-              '<button type="button" class="vcs-settings-btn" id="vcs-settings-toggle" aria-expanded="false" aria-haspopup="dialog" aria-label="Open Settings & Backup">' +
+              '<button type="button" class="vcs-icon-btn vcs-settings-btn" id="vcs-settings-toggle" aria-expanded="false" aria-haspopup="dialog" aria-label="Open Settings and Save Backup" title="Settings &amp; Save Backup">' +
                 ICONS.settings +
               '</button>' +
               '<div class="vcs-settings-popover" id="vcs-settings-popover" hidden role="dialog" aria-label="Settings and Backup"></div>' +
             '</div>' +
           '</div>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      (onPets ? buildPetsStatusStripHtml(st) : '');
 
     lastDisplayedCoins = st.coins;
     ensureSharedModals();
@@ -163,9 +238,32 @@ window.VCS_SHELL = (function () {
   function updateHeaderActivePage(nextPage) {
     if (!nextPage) return;
     activePage = nextPage;
-    document.querySelectorAll('.vcs-dest-tab[data-dest="skills"], .vcs-dest-tab[data-dest="exp"], .vcs-dest-tab[data-dest="pets"]').forEach(function (tab) {
+    document.querySelectorAll('.vcs-dest-tab[data-dest="skills"], .vcs-dest-tab[data-dest="exp"], .vcs-dest-tab[data-dest="pets"], .vcs-dest-tab[data-dest="stats"]').forEach(function (tab) {
       tab.classList.toggle("is-active", tab.getAttribute("data-dest") === activePage);
     });
+  }
+
+  function syncHeaderTrophies() {
+    var sum = getTrophyCountSummary();
+    var countEl = document.getElementById("vcs-nav-trophies-count");
+    if (countEl) countEl.textContent = sum.unlocked + "/" + sum.total;
+    var tabEl = document.getElementById("vcs-nav-trophies-tab");
+    if (tabEl) {
+      tabEl.title = sum.unclaimed > 0
+        ? (sum.unclaimed === 1 ? "1 trophy reward ready to claim" : sum.unclaimed + " trophy rewards ready to claim")
+        : "Open Trophy Room & Stats (" + sum.unlocked + "/" + sum.total + " unlocked)";
+    }
+  }
+
+  function syncSoundButton() {
+    var btn = document.getElementById("vcs-header-sound-btn");
+    if (!btn) return;
+    var soundOn = window.VCS_JUICE ? window.VCS_JUICE.isSoundEnabled() : false;
+    btn.classList.toggle("is-active", soundOn);
+    btn.setAttribute("aria-pressed", String(soundOn));
+    btn.setAttribute("aria-label", soundOn ? "Mute Sound Effects" : "Enable Sound Effects");
+    btn.title = "Sound Effects: " + (soundOn ? "On" : "Off");
+    btn.innerHTML = soundOn ? ICONS.speaker : ICONS.speakerOff;
   }
 
   function applyUserPrefsToBody(st) {
@@ -178,14 +276,49 @@ window.VCS_SHELL = (function () {
     var st = explicitState || window.VCS_STATE.getState();
     applyUserPrefsToBody(st);
 
+    var prog = window.VCS_STATE.getExplorerProgress(st);
     var coinValEl = document.getElementById("vcs-header-coins-val");
     if (coinValEl) {
       if (lastDisplayedCoins !== null && lastDisplayedCoins !== st.coins && window.VCS_JUICE) {
         window.VCS_JUICE.animateCounter(coinValEl, lastDisplayedCoins, st.coins);
+        var coinPill = document.getElementById("vcs-header-coins");
+        if (coinPill && st.coins > lastDisplayedCoins) {
+          coinPill.classList.remove("is-earned");
+          void coinPill.offsetWidth;
+          coinPill.classList.add("is-earned");
+        }
       } else {
         coinValEl.textContent = String(st.coins);
       }
       lastDisplayedCoins = st.coins;
+    }
+
+    var xpLvEl = document.getElementById("vcs-header-xp-lv");
+    var xpValEl = document.getElementById("vcs-header-xp-val");
+    var xpFillEl = document.getElementById("vcs-header-xp-fill");
+    var xpPill = document.getElementById("vcs-header-xp-pill");
+    if (xpLvEl) xpLvEl.textContent = "Lv." + prog.level;
+    if (xpValEl) xpValEl.textContent = prog.xp + " XP";
+    if (xpFillEl) xpFillEl.style.width = prog.pct + "%";
+    if (xpPill) xpPill.title = "Lv. " + prog.level + " " + prog.title + " (" + prog.xp + " XP) — Click to open Trophy Room & Stats";
+
+    var stripCrest = document.getElementById("vcs-strip-crest");
+    var stripRank = document.getElementById("vcs-strip-rank");
+    var stripFill = document.getElementById("vcs-strip-bar-fill");
+    var stripVer = document.getElementById("vcs-strip-verified");
+    var stripStreak = document.getElementById("vcs-strip-streak");
+    if (stripCrest) stripCrest.innerHTML = renderArchetypeCrestSvg(st.archetype, 22);
+    if (stripRank) stripRank.textContent = "Lv. " + prog.level + " · " + prog.title;
+    if (stripFill) stripFill.style.width = prog.pct + "%";
+    if (stripVer) stripVer.textContent = "✓ " + Object.keys(st.verifiedSkills || {}).length + "/72";
+    if (stripStreak) {
+      var mult = window.VCS_STATE.getStreakMultiplier(st);
+      var atRisk = window.VCS_STATE.isStreakAtRisk(st);
+      var days = (st.streak && st.streak.days) || 0;
+      stripStreak.classList.toggle("is-at-risk", atRisk);
+      stripStreak.textContent = atRisk
+        ? "🔥 At Risk (" + days + "d)"
+        : "🔥 " + days + "d · " + mult.toFixed(2).replace(/\.00$/, ".0") + "x";
     }
 
     var idTextEl = document.getElementById("vcs-header-id-text");
@@ -198,6 +331,9 @@ window.VCS_SHELL = (function () {
       thirdTab.innerHTML = (st.scholarMode ? ICONS.scholar : ICONS.pet) +
         '<span id="vcs-nav-third-label">' + (st.scholarMode ? "Scholar Hub" : "Pet Arena") + '</span>';
     }
+
+    syncHeaderTrophies();
+    syncSoundButton();
 
     var pop = document.getElementById("vcs-settings-popover");
     if (pop && !pop.hidden) {
@@ -459,11 +595,69 @@ window.VCS_SHELL = (function () {
 
   var globalHeaderListenersBound = false;
 
+  function openTrophyRoom(subTab) {
+    closeSettingsPopover();
+    if (isPetsDocument() && window.VCS_PETS_ROUTER && typeof window.VCS_PETS_ROUTER.navigate === "function") {
+      window.VCS_PETS_ROUTER.navigate("stats", { statsSubTab: subTab || "trophies" });
+      return;
+    }
+    if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.open === "function") {
+      window.VCS_STATS_AWARDS.open(subTab || "trophies");
+      return;
+    }
+    window.location.href = "pets.html?tab=stats";
+  }
+
   function wireHeaderEvents() {
     var toggleBtn = document.getElementById("vcs-settings-toggle");
     var pop = document.getElementById("vcs-settings-popover");
     var idBtn = document.getElementById("vcs-header-id-btn");
+    var xpPill = document.getElementById("vcs-header-xp-pill");
+    var soundBtn = document.getElementById("vcs-header-sound-btn");
     var earlyAuthPill = document.getElementById("as-nav-pill");
+    var destTabs = document.querySelector(".vcs-dest-tabs");
+
+    if (xpPill) {
+      xpPill.addEventListener("click", function () {
+        openTrophyRoom("overview");
+      });
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        if (!window.VCS_JUICE) return;
+        var next = window.VCS_JUICE.setSoundEnabled(!window.VCS_JUICE.isSoundEnabled());
+        if (next) window.VCS_JUICE.playChime("open");
+        syncSoundButton();
+        if (pop && !pop.hidden) renderSettingsPopover();
+      });
+    }
+
+    if (destTabs) {
+      destTabs.addEventListener("click", function (ev) {
+        var tab = ev.target && ev.target.closest ? ev.target.closest(".vcs-dest-tab[data-dest]") : null;
+        if (!tab) return;
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+        var dest = tab.getAttribute("data-dest");
+        if (dest === "stats") {
+          ev.preventDefault();
+          if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.close === "function") window.VCS_GEO_ZONE.close({ fromHistory: true });
+          if (window.VCS_BOSS_ARENA && typeof window.VCS_BOSS_ARENA.close === "function") window.VCS_BOSS_ARENA.close({ fromHistory: true });
+          openTrophyRoom("trophies");
+          return;
+        }
+        if (isPetsDocument() && window.VCS_PETS_ROUTER && typeof window.VCS_PETS_ROUTER.navigate === "function") {
+          if (dest === "pets" || dest === "exp") {
+            ev.preventDefault();
+            if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.close === "function") window.VCS_GEO_ZONE.close({ fromHistory: true });
+            if (window.VCS_BOSS_ARENA && typeof window.VCS_BOSS_ARENA.close === "function") window.VCS_BOSS_ARENA.close({ fromHistory: true });
+            if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.close === "function") window.VCS_STATS_AWARDS.close({ fromHistory: true });
+            window.VCS_PETS_ROUTER.navigate(dest === "exp" ? "exp" : "companion", { history: "push" });
+          }
+        }
+      });
+    }
 
     if (toggleBtn && pop) {
       toggleBtn.addEventListener("click", function (ev) {
@@ -912,10 +1106,10 @@ window.VCS_SHELL = (function () {
     bar.className = "vcs-backup-reminder";
     bar.innerHTML =
       '<div class="vcs-backup-reminder-inner">' +
-        '<span>Nice work hitting <strong>Level ' + prog.level + '</strong>! Save a 1-click backup file so you never lose your progress on shared Chromebooks.</span>' +
+        '<span>Level <strong>' + prog.level + '</strong> reached! Save a quick backup so your pet &amp; XP stay safe on shared Chromebooks.</span>' +
         '<div class="vcs-backup-reminder-actions">' +
-          '<button type="button" class="vcs-sm-btn vcs-sm-btn--accent" id="vcs-quick-backup-btn">Download .vcs Backup</button>' +
-          '<button type="button" class="vcs-sm-btn" id="vcs-dismiss-backup-btn">Later</button>' +
+          '<button type="button" class="vcs-sm-btn vcs-sm-btn--accent" id="vcs-quick-backup-btn">Save Backup (.vcs)</button>' +
+          '<button type="button" class="vcs-sm-btn" id="vcs-dismiss-backup-btn" aria-label="Dismiss backup reminder">&times;</button>' +
         '</div>' +
       '</div>';
     header.insertAdjacentElement("afterend", bar);
@@ -934,6 +1128,18 @@ window.VCS_SHELL = (function () {
     syncHeader(ev.detail && ev.detail.state);
   });
 
+  document.addEventListener("vcs:soundchange", function () {
+    syncSoundButton();
+  });
+
+  window.addEventListener("vcs:awardschange", function () {
+    syncHeaderTrophies();
+  });
+
+  window.addEventListener("vcs:state-changed", function () {
+    syncHeaderTrophies();
+  });
+
   return {
     ICONS: ICONS,
     escapeHtml: escapeHtml,
@@ -943,6 +1149,9 @@ window.VCS_SHELL = (function () {
     mountHeader: mountHeader,
     updateHeaderActivePage: updateHeaderActivePage,
     syncHeader: syncHeader,
+    syncHeaderTrophies: syncHeaderTrophies,
+    syncSoundButton: syncSoundButton,
+    openTrophyRoom: openTrophyRoom,
     syncScrollLock: syncScrollLock,
     hasBlockingOverlayOpen: hasBlockingOverlayOpen,
     closeSettingsPopover: closeSettingsPopover,

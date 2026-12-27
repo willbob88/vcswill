@@ -260,23 +260,34 @@ window.VCS_STATS_AWARDS = (function () {
   /* ------------------------------------------------------------------------
      3. 21 COLLECTIBLE AWARDS CATALOG (RIBBONS, MEDALS, GRAND TROPHIES, SECRETS)
      ------------------------------------------------------------------------ */
+  function getTotalSkillCount() {
+    if (window.VCS_SKILLS_DATA && Array.isArray(window.VCS_SKILLS_DATA.skills) && window.VCS_SKILLS_DATA.skills.length) {
+      return window.VCS_SKILLS_DATA.skills.length;
+    }
+    return 72;
+  }
+
   function getAwardCatalog() {
+    var totalSkills = getTotalSkillCount();
     return [
       /* TIER 1: RIBBONS (Easy Early Wins) */
       {
         id: "rib-first-blood", tier: "ribbon", name: "First Blood",
+        hint: "Pass 1 Quick Check",
         desc: "Answer your very first Quick Check, GEO question, or Study Deck quiz correctly.",
         coins: 20, xp: 30, color1: "#ef4444", color2: "#f59e0b",
         progress: function (st) { return { cur: Math.min(1, st.totalCorrect), target: 1, unit: "right answer" }; }
       },
       {
         id: "rib-sharp-eye", tier: "ribbon", name: "Sharp Eye",
+        hint: "Reach a 5-answer streak",
         desc: "Chain 5 correct answers in a row without guessing.",
         coins: 20, xp: 30, color1: "#38bdf8", color2: "#6366f1",
         progress: function (st) { return { cur: Math.min(5, st.bestStreak), target: 5, unit: "streak" }; }
       },
       {
         id: "rib-15m-scholar", tier: "ribbon", name: "15-Minute Scholar",
+        hint: "Study 15 active minutes",
         desc: "Log 15 minutes of active, non-idle study time.",
         coins: 25, xp: 35, color1: "#10b981", color2: "#0ea5e9",
         progress: function (st) {
@@ -286,12 +297,14 @@ window.VCS_STATS_AWARDS = (function () {
       },
       {
         id: "rib-map-explorer", tier: "ribbon", name: "Map Explorer",
+        hint: "Light up 5 GEO nations",
         desc: "Illuminate 5 or more nations on the GEO Zone World Map.",
         coins: 25, xp: 30, color1: "#0d9488", color2: "#eab308",
         progress: function (st, ext) { return { cur: Math.min(5, ext.geoConquered), target: 5, unit: "nations" }; }
       },
       {
         id: "rib-deck-rookie", tier: "ribbon", name: "Deck Rookie",
+        hint: "Answer 5 Study Deck Qs",
         desc: "Answer 5 Study Deck quiz questions or finish a Timed Match.",
         coins: 20, xp: 30, color1: "#a855f7", color2: "#ec4899",
         progress: function (st) {
@@ -301,6 +314,7 @@ window.VCS_STATS_AWARDS = (function () {
       },
       {
         id: "rib-balanced", tier: "ribbon", name: "Triple Domain Spark",
+        hint: "Score in 3 study zones",
         desc: "Score accurately across at least 3 different study domains.",
         coins: 25, xp: 35, color1: "#f59e0b", color2: "#ec4899",
         progress: function (st) {
@@ -314,6 +328,7 @@ window.VCS_STATS_AWARDS = (function () {
       /* TIER 2: MEDALS & CRESTS (Skill & Accuracy Mastery) */
       {
         id: "med-sniper", tier: "medal", name: "Sniper Medal",
+        hint: "Hold 90%+ over 25 Qs",
         desc: "Hold 90%+ overall accuracy across at least 25 answered questions.",
         coins: 40, xp: 50, color1: "#facc15", color2: "#ef4444",
         progress: function (st) {
@@ -325,24 +340,28 @@ window.VCS_STATS_AWARDS = (function () {
       },
       {
         id: "med-first-try", tier: "medal", name: "First-Try Master",
+        hint: "Earn 10 first-try passes",
         desc: "Earn 10 First-Try passes with zero guessing.",
         coins: 35, xp: 45, color1: "#34d399", color2: "#0284c7",
         progress: function (st) { return { cur: Math.min(10, st.firstTryPasses), target: 10, unit: "1st-try passes" }; }
       },
       {
         id: "med-polyglot", tier: "medal", name: "Polyglot Crest",
+        hint: "Master GEO Languages mode",
         desc: "Master the GEO Zone Languages & Scripts Expedition (80%+).",
         coins: 40, xp: 50, color1: "#ec4899", color2: "#8b5cf6",
         progress: function (st, ext) { return { cur: ext.geoMasteredLang ? 1 : 0, target: 1, unit: "mastery" }; }
       },
       {
         id: "med-zero-miss", tier: "medal", name: "Zero-Mistake Expedition",
+        hint: "Score 100% in GEO run",
         desc: "Complete a full 10-question GEO Zone expedition at 100% accuracy.",
         coins: 45, xp: 55, color1: "#38bdf8", color2: "#fde047",
         progress: function (st) { return { cur: Math.min(1, st.perfectGeoExpeditions), target: 1, unit: "perfect run" }; }
       },
       {
         id: "med-speed-match", tier: "medal", name: "Lightning Matcher",
+        hint: "Finish Match under 25s",
         desc: "Clear a Social Studies Timed Match board in under 25 seconds.",
         coins: 35, xp: 45, color1: "#f97316", color2: "#facc15",
         progress: function (st) {
@@ -352,6 +371,7 @@ window.VCS_STATS_AWARDS = (function () {
       },
       {
         id: "med-hour-hero", tier: "medal", name: "Dedicated Scholar",
+        hint: "Study 60 active minutes",
         desc: "Accumulate 60 active minutes of focused study.",
         coins: 40, xp: 55, color1: "#6366f1", color2: "#38bdf8",
         progress: function (st) {
@@ -363,6 +383,7 @@ window.VCS_STATS_AWARDS = (function () {
       /* TIER 3: GRAND TROPHIES (Bronze -> Silver -> Gold -> Prismatic Shelf Upgrades) */
       {
         id: "tr-cartographer", tier: "trophy", name: "Grand Cartographer",
+        hint: "Light up 10+ GEO nations",
         desc: "Illuminate nations on the World Map (Bronze 10 · Silver 20 · Gold 32 · Prismatic 40+).",
         coins: 65, xp: 80,
         metalLevels: [10, 20, 32, 40],
@@ -373,18 +394,20 @@ window.VCS_STATS_AWARDS = (function () {
         }
       },
       {
-        id: "tr-vcs-legend", tier: "trophy", name: "48/48 VCS Legend",
-        desc: "Verify core VCS Skills (Bronze 8 · Silver 20 · Gold 48 · Prismatic 72).",
+        id: "tr-vcs-legend", tier: "trophy", name: totalSkills + "/" + totalSkills + " VCS Legend",
+        hint: "Verify 8+ VCS Skills",
+        desc: "Verify core VCS Skills (Bronze 8 · Silver 20 · Gold 48 · Prismatic " + totalSkills + ").",
         coins: 75, xp: 95,
-        metalLevels: [8, 20, 48, 72],
+        metalLevels: [8, 20, 48, totalSkills],
         progress: function (st, ext) {
           var v = ext.verifiedSkills;
-          var next = v < 8 ? 8 : v < 20 ? 20 : v < 48 ? 48 : 72;
+          var next = v < 8 ? 8 : v < 20 ? 20 : v < 48 ? 48 : totalSkills;
           return { cur: Math.min(next, v), target: next, raw: v, unit: "skills" };
         }
       },
       {
         id: "tr-hour-sage", tier: "trophy", name: "10-Hour Sage",
+        hint: "Log 30+ study minutes",
         desc: "Log active study time (Bronze 30m · Silver 2h · Gold 5h · Prismatic 10h).",
         coins: 70, xp: 90,
         metalLevels: [30, 120, 300, 600],
@@ -396,6 +419,7 @@ window.VCS_STATS_AWARDS = (function () {
       },
       {
         id: "tr-perfectionist", tier: "trophy", name: "95% Perfectionist",
+        hint: "Hold 85%+ over 20 Qs",
         desc: "Elite precision across volume (Bronze 85%/20Q · Silver 90%/40Q · Gold 93%/75Q · Prismatic 95%/100Q).",
         coins: 80, xp: 100,
         metalLevels: [1, 2, 3, 4],
@@ -414,28 +438,28 @@ window.VCS_STATS_AWARDS = (function () {
       /* MYSTERY / SECRET TROPHIES (5 Silhouetted Curiosity-Gap Collectibles) */
       {
         id: "sec-flawless-geo", tier: "secret", name: "Phantom Navigator",
-        hint: "Achieve perfection in the GEO Zone without a single miss.",
+        hint: "Ace a GEO expedition",
         desc: "Completed a 10-question GEO Zone expedition at 100% accuracy.",
         coins: 45, xp: 55,
         progress: function (st) { return { cur: Math.min(1, st.perfectGeoExpeditions), target: 1, unit: "perfect GEO" }; }
       },
       {
         id: "sec-focus-10", tier: "secret", name: "Deep Flow Scholar",
-        hint: "Study for 10 focused minutes in one unbroken session.",
+        hint: "Study 10 mins non-stop",
         desc: "Maintained 10 active, non-idle minutes inside a single study session.",
         coins: 40, xp: 50,
         progress: function () { return { cur: Math.min(10, Math.floor(sessionActiveSec / 60)), target: 10, unit: "session mins" }; }
       },
       {
         id: "sec-streak-15", tier: "secret", name: "Unstoppable Comet",
-        hint: "Chain 15 consecutive right answers without a single slip.",
+        hint: "Hit a 15-answer streak",
         desc: "Reached a blazing 15-question accuracy streak!",
         coins: 50, xp: 60,
         progress: function (st) { return { cur: Math.min(15, st.bestStreak), target: 15, unit: "streak" }; }
       },
       {
         id: "sec-speed-15", tier: "secret", name: "Chrono Matcher",
-        hint: "Clear a Social Studies Match board in under 15 seconds.",
+        hint: "Clear Match under 15s",
         desc: "Mastered a 6-pair Timed Match board in under 15 seconds.",
         coins: 45, xp: 55,
         progress: function (st) {
@@ -445,7 +469,7 @@ window.VCS_STATS_AWARDS = (function () {
       },
       {
         id: "sec-omni-scholar", tier: "secret", name: "Renaissance Polymath",
-        hint: "Score accurately in Reading, Writing, Thinking, GEO Zone, and Study Decks.",
+        hint: "Score in all 5 zones",
         desc: "Conquered questions across every single domain on vcswill.com!",
         coins: 55, xp: 65,
         progress: function (st) {
@@ -800,7 +824,10 @@ window.VCS_STATS_AWARDS = (function () {
 
     setTimeout(function () {
       isAnimating = false;
-      if (isOpen) renderOverlayBody();
+      if (isOpen && overlayEl) renderOverlayBody(overlayEl, false);
+      if (embeddedHostEl && !embeddedHostEl.hidden && document.body.contains(embeddedHostEl)) {
+        renderOverlayBody(embeddedHostEl, true);
+      }
     }, 420);
   }
 
@@ -1102,8 +1129,11 @@ window.VCS_STATS_AWARDS = (function () {
   /* ------------------------------------------------------------------------
      8. RENDER OBSIDIAN HALL OF FAME & 3D TROPHY ROOM OVERLAY
      ------------------------------------------------------------------------ */
-  function renderOverlayBody() {
-    if (!overlayEl) return;
+  var embeddedHostEl = null;
+
+  function renderOverlayBody(targetHost, isEmbedded) {
+    var host = targetHost || overlayEl;
+    if (!host) return;
     evaluateAllAwards(true);
 
     var st = store.stats;
@@ -1123,14 +1153,19 @@ window.VCS_STATS_AWARDS = (function () {
       if (d.pct < weakest.pct || (d.pct === weakest.pct && d.total < weakest.total)) weakest = d;
     });
 
+    var SYM_CHECK_LG = '<span class="sa-sym-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4.2 10.6L8.1 14.4L16 6.2" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    var SYM_CROSS_LG = '<span class="sa-sym-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="#f87171" stroke-width="2.6" stroke-linecap="round"/></svg></span>';
+    var SYM_CHECK_SM = '<span class="sa-sym-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M4.2 10.6L8.1 14.4L16 6.2" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    var SYM_CROSS_SM = '<span class="sa-sym-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="#f87171" stroke-width="2.8" stroke-linecap="round"/></svg></span>';
+
     var pinboardHtml = closest.length
-      ? '<section class="sa-glass sa-pinboard" aria-label="Almost There Pinboard">' +
+      ? '<section class="sa-glass sa-pinboard" aria-label="Almost There Next Milestones">' +
           '<div class="sa-section-head">' +
             '<div>' +
-              '<span class="sa-kicker">Almost There · Zeigarnik Pinboard</span>' +
+              '<span class="sa-kicker">Almost There · Next Milestones</span>' +
               '<h2 style="font-size:1.08rem;">Your 3 Closest Unlocks</h2>' +
             '</div>' +
-            '<span class="sa-section-sub">Close the pulsing dashed gap to claim bonus Coins &amp; XP!</span>' +
+            '<span class="sa-section-sub">Finish the dashed bar to claim bonus Coins &amp; XP!</span>' +
           '</div>' +
           '<div class="sa-pin-grid">' +
             closest.map(function (c) {
@@ -1162,12 +1197,12 @@ window.VCS_STATS_AWARDS = (function () {
           '<div class="sa-kpi-row">' +
             '<span class="sa-kpi-val">' + esc(formatActiveTime(getEffectiveActiveSeconds())) + '</span>' +
           '</div>' +
-          '<span class="sa-kpi-sub">Anti-idle verified · Sessions: ' + st.sessionsCount + '</span>' +
+          '<span class="sa-kpi-sub">Active timer · Sessions: ' + st.sessionsCount + '</span>' +
         '</div>' +
         '<div class="sa-glass sa-kpi-card">' +
           '<span class="sa-kpi-label">Right : Wrong Ratio</span>' +
           '<div class="sa-kpi-row">' +
-            '<span class="sa-kpi-val"><span style="color:#34d399;">' + st.totalCorrect + ' &#10003;</span> / <span style="color:#f87171;">' + st.totalWrong + ' &#10007;</span></span>' +
+            '<span class="sa-kpi-val" aria-label="' + st.totalCorrect + ' right, ' + st.totalWrong + ' wrong"><span style="color:#34d399;">' + st.totalCorrect + ' ' + SYM_CHECK_LG + '</span> / <span style="color:#f87171;">' + st.totalWrong + ' ' + SYM_CROSS_LG + '</span></span>' +
           '</div>' +
           '<span class="sa-kpi-sub">' + (st.fastestMatchSec ? ('Fastest Match: ' + st.fastestMatchSec.toFixed(1) + 's') : 'Complete a Match to log PB!') + '</span>' +
         '</div>' +
@@ -1202,8 +1237,8 @@ window.VCS_STATS_AWARDS = (function () {
         '<div class="sa-glass sa-bars-card">' +
           '<div class="sa-section-head" style="margin-bottom:0.2rem;">' +
             '<div>' +
-              '<span class="sa-kicker">Domain Breakdown</span>' +
-              '<h3 style="font-size:1.05rem;">Strongest Domain vs. Next Target</h3>' +
+              '<span class="sa-kicker">Reading, Writing &amp; Thinking</span>' +
+              '<h3 style="font-size:1.05rem;">Strongest Area vs. Next Target</h3>' +
             '</div>' +
           '</div>' +
           '<div class="sa-domain-list">' +
@@ -1212,7 +1247,7 @@ window.VCS_STATS_AWARDS = (function () {
               var isWeak = d.id === weakest.id;
               return '<div class="sa-domain-row' + (isStrong ? ' is-strongest' : (isWeak ? ' is-target' : '')) + '">' +
                 '<div class="sa-domain-head">' +
-                  '<span>' + esc(d.label) + ' <span style="color:#94a3b8;font-weight:600;">(' + d.correct + '✓ / ' + d.wrong + '✗)</span></span>' +
+                  '<span>' + esc(d.label) + ' <span style="color:#cbd5e1;font-weight:600;">(' + d.correct + ' ' + SYM_CHECK_SM + ' / ' + d.wrong + ' ' + SYM_CROSS_SM + ')</span></span>' +
                   '<div style="display:flex;align-items:center;gap:0.4rem;">' +
                     (isStrong ? '<span class="sa-domain-tag sa-domain-tag--gold">★ Strongest</span>' : '') +
                     (isWeak ? '<span class="sa-domain-tag sa-domain-tag--cyan">⚡ Next Target</span>' : '') +
@@ -1223,7 +1258,7 @@ window.VCS_STATS_AWARDS = (function () {
               '</div>';
             }).join("") +
           '</div>' +
-          '<button type="button" class="sa-weakest-cta" id="sa-weakest-cta">⚡ Improve My Weakest Stat Now (' + esc(weakest.label) + ')</button>' +
+          '<button type="button" class="sa-weakest-cta" id="sa-weakest-cta">⚡ Practice My Weakest Area (' + esc(weakest.label) + ')</button>' +
         '</div>' +
       '</div>';
 
@@ -1233,7 +1268,7 @@ window.VCS_STATS_AWARDS = (function () {
       var metalNames = ["Locked", "Bronze", "Silver", "Gold", "Prismatic"];
       var metalCls = ["", "sa-metal--bronze", "sa-metal--silver", "sa-metal--gold", "sa-metal--prismatic"];
 
-      return '<section class="sa-glass sa-tier-section">' +
+      return '<section class="sa-glass sa-tier-section sa-tier-section--' + tierKey + '">' +
         '<div class="sa-section-head">' +
           '<div>' +
             '<span class="sa-kicker">' + esc(kicker) + '</span>' +
@@ -1258,9 +1293,11 @@ window.VCS_STATS_AWARDS = (function () {
 
             var actionHtml = unlocked
               ? (rec.claimed
-                  ? '<span class="sa-claimed-tag">&#10003; Claimed · ' + esc(rec.unlockedAt || "") + '</span>'
+                  ? '<span class="sa-claimed-tag">' + SYM_CHECK_SM + ' Claimed · ' + esc(rec.unlockedAt || "") + '</span>'
                   : '<button type="button" class="sa-claim-btn" data-sa-claim="' + aw.id + '">CLAIM +' + aw.coins + 'c · +' + aw.xp + ' XP</button>')
-              : '<span style="font-family:JetBrains Mono,monospace;font-size:0.68rem;color:#94a3b8;margin-top:auto;">Reward: +' + aw.coins + 'c · +' + aw.xp + ' XP</span>';
+              : '<span style="font-family:JetBrains Mono,monospace;font-size:0.68rem;color:#cbd5e1;margin-top:auto;">Reward: +' + aw.coins + 'c · +' + aw.xp + ' XP</span>';
+
+            var descText = unlocked ? aw.desc : (isSecretLocked ? ("Hint: " + aw.hint) : (aw.hint || aw.desc));
 
             return '<div class="' + cardCls + '">' +
               '<span class="sa-award-tier-pill">' + esc(badgeLabel) + '</span>' +
@@ -1269,7 +1306,7 @@ window.VCS_STATS_AWARDS = (function () {
                 renderAwardSvg(aw, metalLv, !unlocked) +
               '</div>' +
               '<div class="sa-award-name">' + (isSecretLocked ? "??? Secret Trophy" : esc(aw.name)) + '</div>' +
-              '<div class="sa-award-desc">' + esc(isSecretLocked ? ("Hint: " + aw.hint) : aw.desc) + '</div>' +
+              '<div class="sa-award-desc">' + esc(descText) + '</div>' +
               actionHtml +
             '</div>';
           }).join("") +
@@ -1283,11 +1320,16 @@ window.VCS_STATS_AWARDS = (function () {
       renderTierSection("trophy", "Tier 3 · Long-Term Prestige", "Grand Trophies (Bronze → Silver → Gold → Prismatic)", "Sculpted chalices that visually upgrade on your shelf as your stats climb!") +
       renderTierSection("secret", "Curiosity Vault", "??? Mystery & Secret Trophies", "Hidden feats unlocked by exceptional focus, speed, or perfection.");
 
-    overlayEl.innerHTML =
-      '<div class="sa-shell">' +
-        '<header class="sa-glass sa-header">' +
+    var headerActions = isEmbedded
+      ? '<a class="sa-tab-btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;">&larr; Back to Skills</a>'
+      : '<button type="button" class="sa-tab-btn" id="sa-back-skills-btn">&larr; Back to Skills</button>' +
+        '<button type="button" class="sa-hud-close" id="sa-close-btn" aria-label="Close Stats and Trophy Room">&times;</button>';
+
+    host.innerHTML =
+      '<div class="sa-shell' + (isEmbedded ? ' sa-shell--embedded' : '') + '">' +
+        '<header class="sa-glass sa-header"' + (isEmbedded ? '' : ' style="position:sticky;top:0;z-index:20;"') + '>' +
           '<div class="sa-header-left">' +
-            '<div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#d97706,#a855f7);display:flex;align-items:center;justify-content:center;color:#ffffff;">' + ICONS.trophy + '</div>' +
+            '<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#d97706,#a855f7);display:flex;align-items:center;justify-content:center;color:#ffffff;flex-shrink:0;">' + ICONS.trophy + '</div>' +
             '<div>' +
               '<span class="sa-kicker">Hall of Fame · Player Telemetry</span>' +
               '<h1 class="sa-title">Stats &amp; 3D Trophy Room</h1>' +
@@ -1298,37 +1340,52 @@ window.VCS_STATS_AWARDS = (function () {
             '<button type="button" class="sa-tab-btn' + (activeTab === "trophies" ? " is-active" : "") + '" data-sa-tab="trophies">Trophy Room (' + unlockedTotal + '/' + catalog.length + ')' +
               (unclaimed > 0 ? ' <span class="sa-red-dot sa-red-dot--inline">' + unclaimed + '</span>' : '') +
             '</button>' +
-            '<button type="button" class="sa-muted-close" id="sa-close-btn">Close</button>' +
+            headerActions +
           '</div>' +
         '</header>' +
         pinboardHtml +
         (activeTab === "overview" ? overviewHtml : trophiesHtml) +
       '</div>';
 
-    /* Bind tabs, close, weakest-stat CTA, claims & 3D hover tilt */
-    overlayEl.querySelectorAll("[data-sa-tab]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        activeTab = b.getAttribute("data-sa-tab");
-        renderOverlayBody();
+    host._saWeakestId = weakest ? weakest.id : "reading";
+    host._saIsEmbedded = Boolean(isEmbedded);
+
+    /* Single delegated click listener on stable host so dynamic re-renders never lose clicks */
+    if (!host._saDelegated) {
+      host._saDelegated = true;
+      host.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+        if (!btn || !host.contains(btn)) return;
+
+        if (btn.hasAttribute("data-sa-tab")) {
+          activeTab = btn.getAttribute("data-sa-tab");
+          renderOverlayBody(host, host._saIsEmbedded);
+          return;
+        }
+        if (btn.id === "sa-close-btn") {
+          closeStatsModal();
+          return;
+        }
+        if (btn.id === "sa-back-skills-btn") {
+          var onPets = (window.location.pathname || "").toLowerCase().indexOf("pets.html") !== -1;
+          closeStatsModal();
+          if (onPets) window.location.href = "index.html";
+          return;
+        }
+        if (btn.id === "sa-weakest-cta") {
+          jumpToWeakestDomain(host._saWeakestId || "reading");
+          return;
+        }
+        if (btn.hasAttribute("data-sa-claim")) {
+          claimAwardBonus(btn.getAttribute("data-sa-claim"), btn);
+        }
       });
-    });
+    }
 
-    var closeBtn = document.getElementById("sa-close-btn");
-    if (closeBtn) closeBtn.addEventListener("click", closeStatsModal);
-
-    var weakBtn = document.getElementById("sa-weakest-cta");
-    if (weakBtn) weakBtn.addEventListener("click", function () { jumpToWeakestDomain(weakest.id); });
-
-    overlayEl.querySelectorAll("[data-sa-claim]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        claimAwardBonus(btn.getAttribute("data-sa-claim"), btn);
-      });
-    });
-
-    if (activeTab === "overview") animateOdometers(overlayEl);
+    if (activeTab === "overview") animateOdometers(host);
 
     if (!isQuietMotion()) {
-      overlayEl.querySelectorAll(".sa-award-card.is-unlocked").forEach(function (card) {
+      host.querySelectorAll(".sa-award-card.is-unlocked").forEach(function (card) {
         card.addEventListener("mousemove", function (ev) {
           var rect = card.getBoundingClientRect();
           var rx = ((ev.clientY - rect.top) / rect.height - 0.5) * -14;
@@ -1338,6 +1395,28 @@ window.VCS_STATS_AWARDS = (function () {
         card.addEventListener("mouseleave", function () { card.style.transform = ""; });
       });
     }
+  }
+
+  function renderEmbedded(hostEl, subTab) {
+    if (!hostEl) return;
+    embeddedHostEl = hostEl;
+    store = loadStore();
+    if (subTab === "overview" || subTab === "trophies") activeTab = subTab;
+    hostEl.classList.add("sa-embedded-host");
+    renderOverlayBody(hostEl, true);
+  }
+
+  function getSummary() {
+    var s = loadStore();
+    var catalog = getAwardCatalog();
+    var aw = (s && s.awards) || {};
+    var keys = Object.keys(aw);
+    var unclaimed = keys.filter(function (k) { return aw[k] && !aw[k].claimed; }).length;
+    return {
+      unlocked: keys.length,
+      total: catalog.length,
+      unclaimed: unclaimed
+    };
   }
 
   function ensureOverlayDom() {
@@ -1367,7 +1446,26 @@ window.VCS_STATS_AWARDS = (function () {
     document.body.appendChild(overlayEl);
   }
 
-  function openStatsModal(tabName) {
+  function isStatsUrlActive() {
+    var hash = (window.location.hash || "").toLowerCase();
+    var ov = (new URLSearchParams(window.location.search || "").get("overlay") || "").toLowerCase();
+    return hash === "#trophies" || hash === "#stats" || ov === "stats" || ov === "trophies";
+  }
+
+  function cleanStatsUrl() {
+    try {
+      var u = new URL(window.location.href);
+      var changed = false;
+      var h = (u.hash || "").toLowerCase();
+      if (h === "#trophies" || h === "#stats") { u.hash = ""; changed = true; }
+      var ov = (u.searchParams.get("overlay") || "").toLowerCase();
+      if (ov === "stats" || ov === "trophies") { u.searchParams.delete("overlay"); changed = true; }
+      if (changed) window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) { /* ignore */ }
+  }
+
+  function openStatsModal(tabName, opts) {
+    var o = opts || {};
     store = loadStore();
     ensureOverlayDom();
     if (tabName === "overview" || tabName === "trophies") activeTab = tabName;
@@ -1378,18 +1476,29 @@ window.VCS_STATS_AWARDS = (function () {
     } else if (document.body) {
       document.body.style.overflow = "hidden";
     }
-    renderOverlayBody();
+    if (!o.fromHistory && window.history && typeof window.history.pushState === "function") {
+      try {
+        if (!isStatsUrlActive()) {
+          var u = new URL(window.location.href);
+          u.hash = "#trophies";
+          window.history.pushState({ vcsOverlay: "stats" }, "", u.pathname + u.search + u.hash);
+        }
+      } catch (e) { /* ignore */ }
+    }
+    renderOverlayBody(overlayEl, false);
     requestAnimationFrame(function () {
       if (overlayEl) overlayEl.classList.add("is-open");
     });
   }
 
-  function closeStatsModal() {
+  function closeStatsModal(opts) {
+    var o = opts || {};
     isOpen = false;
     if (overlayEl) {
       overlayEl.classList.remove("is-open");
       overlayEl.hidden = true;
     }
+    if (!o.fromHistory) cleanStatsUrl();
     if (window.VCS_SHELL && typeof window.VCS_SHELL.syncScrollLock === "function") {
       window.VCS_SHELL.syncScrollLock();
     } else if (document.body) {
@@ -1401,10 +1510,11 @@ window.VCS_STATS_AWARDS = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     9. MOUNT ENTRY TRIGGERS (EXP ZONE CHAMBER + VISITOR BAR + LIVE RED DOTS)
+     9. MOUNT ENTRY TRIGGERS (EXP ZONE CHAMBER + LIVE RED DOTS & BADGES)
      ------------------------------------------------------------------------ */
   function updateAllRedDots() {
     var count = getUnclaimedAwardCount();
+    var sum = getSummary();
     document.querySelectorAll("[data-sa-red-dot]").forEach(function (dot) {
       if (count > 0) {
         dot.textContent = count > 9 ? "9+" : String(count);
@@ -1413,9 +1523,34 @@ window.VCS_STATS_AWARDS = (function () {
         dot.hidden = true;
       }
     });
+    var stripBtn = document.getElementById("sa-strip-trigger");
+    if (stripBtn) {
+      stripBtn.title = count > 0
+        ? (count === 1 ? "1 trophy reward ready to claim (" + sum.unlocked + "/" + sum.total + " unlocked)" : count + " trophy rewards ready to claim (" + sum.unlocked + "/" + sum.total + " unlocked)")
+        : "Open Stats & 3D Trophy Room (" + sum.unlocked + "/" + sum.total + " unlocked)";
+    }
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncHeaderTrophies === "function") {
+      window.VCS_SHELL.syncHeaderTrophies();
+    }
+    try {
+      window.dispatchEvent(new CustomEvent("vcs:awardschange", { detail: sum }));
+    } catch (e) { /* ignore */ }
   }
 
   function injectEntryTriggers() {
+    /* 0. Always-visible "Stats & Trophies" button in Row 2 Arena Launcher strip (visible on EVERY pets.html tab & index.html!) */
+    var stripHost = document.getElementById("vcs-arena-launchers");
+    if (stripHost && !document.getElementById("sa-strip-trigger")) {
+      var stripBtn = document.createElement("button");
+      stripBtn.type = "button";
+      stripBtn.id = "sa-strip-trigger";
+      stripBtn.className = "vcs-dest-tab sa-strip-trigger";
+      stripBtn.setAttribute("aria-label", "Open Stats and 3D Trophy Room");
+      stripBtn.innerHTML = ICONS.trophy + '<span>Stats &amp; Trophies</span><span class="sa-red-dot" data-sa-red-dot hidden></span>';
+      stripBtn.addEventListener("click", function () { openStatsModal("overview"); });
+      stripHost.appendChild(stripBtn);
+    }
+
     /* 1. Glowing "Stats & Trophies" button inside EXP Zone Command Center */
     var ezRankCard = document.querySelector("#ez-command-chamber .ez-rank-card");
     if (ezRankCard && !document.getElementById("sa-exp-trigger")) {
@@ -1443,16 +1578,9 @@ window.VCS_STATS_AWARDS = (function () {
       expLeft.appendChild(btn2);
     }
 
-    /* 3. Compact chip inside index.html sticky visitor-bar so Guests & signed-in users both have 1-click access */
-    var visitorMeta = document.querySelector("#visitor-bar .visitor-bar-meta");
-    if (visitorMeta && !document.getElementById("sa-visitor-trigger")) {
-      var btn3 = document.createElement("button");
-      btn3.type = "button";
-      btn3.id = "sa-visitor-trigger";
-      btn3.className = "sa-trigger-btn sa-trigger-btn--compact";
-      btn3.innerHTML = ICONS.trophy + '<span>Stats &amp; Trophies</span><span class="sa-red-dot" data-sa-red-dot hidden></span>';
-      btn3.addEventListener("click", function () { openStatsModal("overview"); });
-      visitorMeta.insertBefore(btn3, visitorMeta.firstChild);
+    /* 3. Sync unified header Trophies tab badge & Level/XP counter */
+    if (window.VCS_SHELL && typeof window.VCS_SHELL.syncHeaderTrophies === "function") {
+      window.VCS_SHELL.syncHeaderTrophies();
     }
 
     updateAllRedDots();
@@ -1563,7 +1691,10 @@ window.VCS_STATS_AWARDS = (function () {
     store = loadStore();
     evaluateAllAwards(true);
     updateAllRedDots();
-    if (isOpen) renderOverlayBody();
+    if (isOpen && overlayEl) renderOverlayBody(overlayEl, false);
+    if (embeddedHostEl && !embeddedHostEl.hidden && document.body.contains(embeddedHostEl)) {
+      renderOverlayBody(embeddedHostEl, true);
+    }
   }
 
   function init() {
@@ -1592,9 +1723,20 @@ window.VCS_STATS_AWARDS = (function () {
       }
     });
 
+    window.addEventListener("popstate", function () {
+      if (isStatsUrlActive()) {
+        if (!isOpen) openStatsModal("trophies", { fromHistory: true });
+      } else if (isOpen) {
+        closeStatsModal({ fromHistory: true });
+      }
+    });
+
     injectEntryTriggers();
     setTimeout(injectEntryTriggers, 350);
     setTimeout(injectEntryTriggers, 1100);
+    if (isStatsUrlActive()) {
+      setTimeout(function () { openStatsModal("trophies", { fromHistory: true }); }, 140);
+    }
   }
 
   if (document.readyState === "loading") {
@@ -1606,6 +1748,8 @@ window.VCS_STATS_AWARDS = (function () {
   return {
     open: openStatsModal,
     close: closeStatsModal,
+    renderEmbedded: renderEmbedded,
+    getSummary: getSummary,
     refresh: refreshFromSync,
     flushActiveSeconds: flushActiveSeconds,
     getStore: function () { return loadStore(); },

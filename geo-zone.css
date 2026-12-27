@@ -461,6 +461,48 @@
   box-shadow: 0 0 12px rgba(14, 165, 233, 0.42);
 }
 
+.gz-toolbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.gz-proj-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  gap: 2px;
+}
+
+.gz-proj-btn {
+  min-height: 28px;
+  padding: 0.16rem 0.56rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.67rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, transform 140ms ease;
+}
+
+.gz-proj-btn:hover {
+  color: #f8fafc;
+}
+
+.gz-proj-btn.is-active {
+  background: linear-gradient(135deg, #0284c7, #0d9488);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.42);
+}
+
 .gz-map-legend {
   display: flex;
   align-items: center;
@@ -497,8 +539,8 @@
   overflow: hidden;
   border: 1px solid rgba(56, 189, 248, 0.3);
   background:
-    radial-gradient(ellipse 90% 80% at 50% 45%, #0c2244 0%, #07142b 65%, #040b18 100%);
-  box-shadow: inset 0 0 32px rgba(2, 6, 23, 0.75);
+    radial-gradient(ellipse 90% 80% at 50% 45%, #071327 0%, #050c1b 70%, #030711 100%);
+  box-shadow: inset 0 0 32px rgba(2, 6, 23, 0.78);
 }
 
 #gz-world-svg {
@@ -509,23 +551,57 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.gz-globe-ocean {
+  fill: url(#gz-ocean-grad);
+  stroke: none;
+}
+
+.gz-ocean-sheen {
+  fill: url(#gz-sheen-grad);
+  opacity: 0.85;
+  animation: gz-ocean-shimmer 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.gz-globe-rim {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.34);
+  stroke-width: 1.25;
+}
+
 .gz-grid-line {
   stroke: rgba(56, 189, 248, 0.11);
-  stroke-width: 0.7;
+  stroke-width: 0.65;
   fill: none;
 }
 
+.gz-tropic-line {
+  stroke: rgba(125, 211, 252, 0.22);
+  stroke-width: 0.7;
+  stroke-dasharray: 2.5 3.5;
+  fill: none;
+}
+
+.gz-tropic-label {
+  fill: rgba(148, 197, 255, 0.44);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 6.2px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
 .gz-axis-line {
-  stroke: rgba(253, 224, 71, 0.28);
-  stroke-width: 0.9;
+  stroke: rgba(253, 224, 71, 0.3);
+  stroke-width: 0.85;
   stroke-dasharray: 4 4;
   fill: none;
 }
 
 .gz-axis-label {
-  fill: rgba(253, 224, 71, 0.55);
+  fill: rgba(253, 224, 71, 0.58);
   font-family: "JetBrains Mono", monospace;
-  font-size: 7.5px;
+  font-size: 7px;
   font-weight: 700;
   pointer-events: none;
 }
@@ -536,19 +612,68 @@
   stroke-width: 1.1;
 }
 
+.gz-bg-land {
+  fill: #10182b;
+  stroke: rgba(56, 189, 248, 0.2);
+  stroke-width: 0.55;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.gz-route-arc {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.26);
+  stroke-width: 0.9;
+  stroke-dasharray: 3.2 4.2;
+  stroke-linecap: round;
+  animation: gz-route-dash 18s linear infinite;
+}
+
+.gz-route-arc.is-lit {
+  stroke: rgba(253, 224, 71, 0.55);
+  stroke-width: 1.15;
+}
+
+.gz-mission-pin .gz-pin-core {
+  fill: #fde047;
+  stroke: #0f172a;
+  stroke-width: 0.7;
+}
+
+.gz-mission-pin .gz-pin-pulse {
+  fill: none;
+  stroke: rgba(52, 211, 153, 0.65);
+  stroke-width: 1.1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gz-pin-ring 2.6s ease-out infinite;
+}
+
+.gz-mission-pin.is-active-mission .gz-pin-core {
+  fill: #38bdf8;
+  stroke: #ffffff;
+  stroke-width: 0.9;
+}
+
+.gz-mission-pin.is-active-mission .gz-pin-pulse {
+  stroke: rgba(56, 189, 248, 0.9);
+  stroke-width: 1.5;
+  animation-duration: 1.7s;
+}
+
 .gz-country {
-  fill: #161b2e;
-  stroke: rgba(56, 189, 248, 0.38);
-  stroke-width: 0.95;
+  fill: #18233d;
+  stroke: rgba(56, 189, 248, 0.42);
+  stroke-width: 0.72;
   stroke-linejoin: round;
   cursor: pointer;
   transition: fill 200ms ease, stroke 200ms ease, filter 200ms ease, opacity 200ms ease;
 }
 
 .gz-country:hover {
-  fill: #1f3354;
+  fill: #1f365c;
   stroke: #7dd3fc;
-  stroke-width: 1.35;
+  stroke-width: 1.15;
 }
 
 .gz-country.is-mastered {
@@ -1437,6 +1562,27 @@
   box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85);
 }
 
+.gz-spinner-window::before,
+.gz-spinner-window::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.gz-spinner-window::before {
+  left: 0;
+  background: linear-gradient(90deg, #050a17 15%, transparent 100%);
+}
+
+.gz-spinner-window::after {
+  right: 0;
+  background: linear-gradient(270deg, #050a17 15%, transparent 100%);
+}
+
 .gz-spinner-pointer {
   position: absolute;
   top: 0;
@@ -1466,12 +1612,14 @@
   align-items: center;
   height: 100%;
   gap: 8px;
-  padding: 0 8px;
+  padding: 0 18px;
   transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
 .gz-spin-tile {
+  position: relative;
+  overflow: hidden;
   flex: 0 0 124px;
   height: 92px;
   border-radius: 13px;
@@ -1485,6 +1633,23 @@
   border: 1.5px solid rgba(148, 163, 184, 0.35);
   background: rgba(30, 41, 59, 0.88);
   color: #f8fafc;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.gz-spin-tile.is-winner {
+  border-color: #fde047;
+  transform: scale(1.05);
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.65), 0 0 24px rgba(250, 204, 21, 0.65);
+}
+
+.gz-spin-tile.is-winner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.42) 50%, transparent 78%);
+  transform: translate3d(-130%, 0, 0);
+  animation: gz-shimmer-sweep 1.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .gz-spin-tile strong {
@@ -1559,6 +1724,21 @@
 /* --------------------------------------------------------------------------
    9. GPU-ONLY KEYFRAMES (transform, opacity, filter, stroke-dashoffset ONLY)
    -------------------------------------------------------------------------- */
+@keyframes gz-ocean-shimmer {
+  0%   { opacity: 0.52; }
+  100% { opacity: 0.96; }
+}
+
+@keyframes gz-route-dash {
+  0%   { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -74; }
+}
+
+@keyframes gz-pin-ring {
+  0%   { transform: scale(0.55); opacity: 0.9; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+
 @keyframes gz-shimmer-sweep {
   0%, 58% { transform: translate3d(-120%, 0, 0); }
   100%    { transform: translate3d(140%, 0, 0); }
@@ -1664,11 +1844,17 @@ body.gz-paused .gz-nav-badge,
 body.gz-paused .gz-zeig-gap,
 body.gz-paused .gz-primary-cta,
 body.gz-paused .gz-combo-pill,
+body.gz-paused .gz-ocean-sheen,
+body.gz-paused .gz-route-arc,
+body.gz-paused .gz-pin-pulse,
 body.is-calm-mode .gz-nav-shimmer,
 body.is-calm-mode .gz-nav-badge,
 body.is-calm-mode .gz-zeig-gap,
 body.is-calm-mode .gz-primary-cta,
-body.is-calm-mode .gz-combo-pill {
+body.is-calm-mode .gz-combo-pill,
+body.is-calm-mode .gz-ocean-sheen,
+body.is-calm-mode .gz-route-arc,
+body.is-calm-mode .gz-pin-pulse {
   animation: none !important;
 }
 
@@ -1678,6 +1864,9 @@ body.is-calm-mode .gz-combo-pill {
   .gz-zeig-gap,
   .gz-primary-cta,
   .gz-combo-pill,
+  .gz-ocean-sheen,
+  .gz-route-arc,
+  .gz-pin-pulse,
   .gz-country.is-igniting,
   .gz-ping-circle,
   .gz-stamp-card.is-fresh-slam .gz-stamp-ink {

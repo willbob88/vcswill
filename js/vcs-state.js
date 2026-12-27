@@ -1315,6 +1315,108 @@ window.VCS_STATE = (function () {
     return candidates[0] || { pct: 1, label: "All milestones mastered!", type: "done" };
   }
 
+  /* ------------------------------------------------------------------------
+     UNIFIED SHARED BOSS STATE (SYNCS VCS BOSS TOWER + PET ARENA BOSSES)
+     ------------------------------------------------------------------------ */
+  var BOSS_TOWER_KEY = "vcs_boss_arena_v1";
+
+  function readTowerBossStore() {
+    try {
+      var raw = localStorage.getItem(BOSS_TOWER_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === "object") ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getSharedBossState(explicitState) {
+    var st = explicitState || readFreshState();
+    var tower = readTowerBossStore() || {};
+    var sharedMeta = (st && st.sharedBossMeta) || {};
+    var today = getLocalDateKey(0);
+
+    var towerDefeated = tower.defeated && typeof tower.defeated === "object" ? tower.defeated : {};
+    var arenaDefeated = st && st.bossesDefeated && typeof st.bossesDefeated === "object" ? st.bossesDefeated : {};
+    var towerCount = Object.keys(towerDefeated).length;
+    var arenaCount = Object.keys(arenaDefeated).length;
+
+    var dailyDate = (tower.dailyBountyDate === today || sharedMeta.dailyBountyDate === today) ? today : (tower.dailyBountyDate || sharedMeta.dailyBountyDate || "");
+    var dailyBountyDoneToday = dailyDate === today;
+
+    var badgeSet = {};
+    (st.bossRelics || []).forEach(function (r) { if (r) badgeSet[r] = true; });
+    Object.keys(tower.trophies || {}).forEach(function (bid) {
+      var t = tower.trophies[bid];
+      if (t && t.bossName) badgeSet[t.bossName + " Emblem"] = true;
+    });
+
+    return {
+      towerDefeated: towerDefeated,
+      arenaDefeated: arenaDefeated,
+      towerCount: towerCount,
+      towerTotal: 21,
+      arenaCount: arenaCount,
+      arenaTotal: 6,
+      combinedDefeated: towerCount + arenaCount,
+      combinedTotal: 27,
+      dailyBountyDate: dailyDate,
+      dailyBountyActive: !dailyBountyDoneToday,
+      dailyBountyDoneToday: dailyBountyDoneToday,
+      lastCooldownUntil: Math.max(Number(sharedMeta.cooldownUntil) || 0, Number(tower.cooldownUntil) || 0),
+      totalWins: Math.max(Number(tower.totalWins) || 0, Number(sharedMeta.totalWins) || 0, towerCount + arenaCount),
+      badges: Object.keys(badgeSet)
+    };
+  }
+
+  function recordSharedBossWin(source, bossId, meta) {
+    var m = meta || {};
+    var today = getLocalDateKey(0);
+    var bountyClaimedNow = Boolean(m.claimDailyBounty);
+
+    /* 1. Sync into VCS_STATE */
+    var updated = updateState(function (s) {
+      if (!s.sharedBossMeta || typeof s.sharedBossMeta !== "object") {
+        s.sharedBossMeta = { dailyBountyDate: "", totalWins: 0, cooldownUntil: 0, towerDefeatedIds: {} };
+      }
+      if (!s.sharedBossMeta.towerDefeatedIds || typeof s.sharedBossMeta.towerDefeatedIds !== "object") {
+        s.sharedBossMeta.towerDefeatedIds = {};
+      }
+      if (source === "tower" && bossId) {
+        s.sharedBossMeta.towerDefeatedIds[bossId] = today;
+      }
+      if (source === "arena" && bossId) {
+        if (!s.bossesDefeated) s.bossesDefeated = {};
+        s.bossesDefeated[bossId] = { heroic: Boolean(m.heroic), defeatedAt: Date.now() };
+      }
+      if (m.relic && s.bossRelics.indexOf(m.relic) === -1) {
+        s.bossRelics.push(m.relic);
+      }
+      if (bountyClaimedNow) {
+        s.sharedBossMeta.dailyBountyDate = today;
+      }
+      s.sharedBossMeta.totalWins = (Number(s.sharedBossMeta.totalWins) || 0) + 1;
+      s.sharedBossMeta.lastWinAt = Date.now();
+      if (m.cooldownMs) {
+        s.sharedBossMeta.cooldownUntil = Date.now() + Number(m.cooldownMs);
+      }
+    });
+
+    /* 2. Mirror shared daily bounty & total wins into vcs_boss_arena_v1 */
+    try {
+      var tower = readTowerBossStore() || { version: 1, defeated: {}, trophies: {}, dailyBountyDate: "", freeChallengeAll: false, totalWins: 0, totalBattles: 0 };
+      if (bountyClaimedNow) tower.dailyBountyDate = today;
+      if (source === "arena") {
+        tower.totalWins = Math.max(Number(tower.totalWins) || 0, Number(updated.sharedBossMeta && updated.sharedBossMeta.totalWins) || 0);
+      }
+      if (m.cooldownMs) tower.cooldownUntil = Date.now() + Number(m.cooldownMs);
+      localStorage.setItem(BOSS_TOWER_KEY, JSON.stringify(tower));
+    } catch (e) { /* ignore */ }
+
+    return getSharedBossState(updated);
+  }
+
   return {
     SCHEMA_VERSION: SCHEMA_VERSION,
     EXPLORER_LEVELS: EXPLORER_LEVELS,
@@ -1362,6 +1464,8 @@ window.VCS_STATE = (function () {
     getDominantSkillColumn: getDominantSkillColumn,
     getUnlockedTitles: getUnlockedTitles,
     getTitleLabel: getTitleLabel,
-    getClosestMilestone: getClosestMilestone
+    getClosestMilestone: getClosestMilestone,
+    getSharedBossState: getSharedBossState,
+    recordSharedBossWin: recordSharedBossWin
   };
 })();

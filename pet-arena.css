@@ -698,7 +698,87 @@
   100% { opacity: 1; transform: scale(1); }
 }
 
-/* Near-Miss Horizontal Foraging Loot-Strip */
+/* Circular SVG Daily Foraging Spin Wheel */
+.pa-wheel-stage {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 0.75rem auto 0.65rem;
+  display: grid;
+  place-items: center;
+}
+
+.pa-wheel-svg {
+  display: block;
+  width: 272px;
+  height: 272px;
+  filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.28));
+}
+
+.pa-wheel-rotator {
+  transform-box: view-box;
+  transform-origin: 150px 150px;
+  will-change: transform;
+}
+
+.pa-wheel-slice {
+  transition: filter 200ms ease;
+}
+
+.pa-wheel-slice.is-winner {
+  filter: brightness(1.24) drop-shadow(0 0 8px rgba(253, 224, 71, 0.9));
+}
+
+.pa-wheel-label {
+  fill: #ffffff;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgba(15, 23, 42, 0.55);
+  stroke-width: 2.2px;
+}
+
+.pa-wheel-pointer {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-top: 24px solid #ef4444;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.45));
+  z-index: 6;
+  pointer-events: none;
+  transform-origin: 50% 4px;
+}
+
+.pa-wheel-pointer::after {
+  content: "";
+  position: absolute;
+  top: -26px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fde047;
+  border: 2px solid #78350f;
+}
+
+.pa-wheel-pointer.is-ticking {
+  animation: pa-pointer-tick 90ms ease-out;
+}
+
+@keyframes pa-pointer-tick {
+  0% { transform: translateX(-50%) rotate(0deg); }
+  45% { transform: translateX(-50%) rotate(-16deg); }
+  100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+/* Legacy strip styles preserved for compatibility */
 .pa-forage-viewport {
   position: relative;
   width: 100%;
@@ -864,11 +944,12 @@
   100% { transform: translate(var(--pa-dx), var(--pa-dy)) rotate(var(--pa-rot, 360deg)) scale(0.45); opacity: 0; }
 }
 
-/* Phantom Non-Intrusive Toast (45s reading nudge) */
+/* Phantom Non-Intrusive Toast (45s reading nudge) — bottom-left so it never covers right-side dropdowns or decks */
 .pa-toast {
   position: fixed;
-  right: 16px;
-  bottom: 18px;
+  left: 16px;
+  right: auto;
+  bottom: 16px;
   z-index: var(--pa-z-toast);
   width: min(calc(100vw - 32px), 340px);
   background: #ffffff;
@@ -880,6 +961,85 @@
   flex-direction: column;
   gap: 0.55rem;
   animation: pa-toast-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Side-by-side 2x2 Reward Dock next to Lumi on pets.html (1280x650 Chromebook fold) */
+.companion-reward-dock .pa-arena-deck {
+  margin-bottom: 0;
+  padding: 0.62rem 0.78rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.companion-reward-dock .pa-deck-top {
+  gap: 0.35rem;
+  margin-bottom: 0.38rem;
+}
+.companion-reward-dock .pa-speech-live {
+  padding: 0.32rem 0.62rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.77rem;
+  min-height: 0;
+}
+.companion-reward-dock .pa-endowed-box {
+  padding: 0.42rem 0.65rem;
+  margin-bottom: 0.48rem;
+}
+.companion-reward-dock .pa-endowed-head {
+  font-size: 0.74rem;
+  margin-bottom: 0.26rem;
+}
+.companion-reward-dock .pa-endowed-track {
+  height: 10px;
+}
+.companion-reward-dock .pa-cards-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.companion-reward-dock .pa-card {
+  padding: 0.56rem 0.64rem;
+  gap: 0.38rem;
+  border-radius: 12px;
+}
+.companion-reward-dock .pa-card-kicker {
+  font-size: 0.64rem;
+}
+.companion-reward-dock .pa-card-title {
+  font-size: 0.86rem;
+  margin: 0.08rem 0 0.14rem;
+}
+.companion-reward-dock .pa-card-desc {
+  font-size: 0.72rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.companion-reward-dock .pa-cta-primary {
+  min-height: 36px;
+  padding: 0.34rem 0.65rem;
+  font-size: 0.77rem;
+  border-radius: 10px;
+}
+.companion-reward-dock .pa-convert-btn {
+  min-height: 30px;
+  padding: 0.22rem 0.5rem;
+  font-size: 0.71rem;
+}
+.companion-reward-dock .pa-flash-timer {
+  font-size: 0.64rem;
+  padding: 0.12rem 0.4rem;
+}
+.companion-reward-dock .pa-next-action-bar {
+  margin-top: 0.48rem;
+  padding: 0.48rem 0.7rem;
+}
+@media (max-width: 560px) {
+  .companion-reward-dock .pa-cards-grid {
+    grid-template-columns: 1fr;
+  }
 }
 @keyframes pa-toast-in {
   from { opacity: 0; transform: translateY(18px) scale(0.95); }

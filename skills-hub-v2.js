@@ -93,7 +93,7 @@ window.VCS_SKILLS_HUB_V2 = (function () {
       if (old) old.remove();
       var toast = document.createElement("span");
       toast.className = "sh-copied-toast";
-      toast.textContent = "✓ Frame Copied!";
+      toast.textContent = "✓ Copied! Paste in Doc";
       btnEl.parentNode.appendChild(toast);
       setTimeout(function () { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 1450);
     };
@@ -219,7 +219,7 @@ window.VCS_SKILLS_HUB_V2 = (function () {
     activeHubTab = normalized;
     stopMatchTimer();
 
-    var coreIds = ["grade-sections"];
+    var coreIds = ["grade-sections", "finder-dock"];
     var finderContainer = document.querySelector("#finder > .container");
     if (finderContainer) {
       [".grade-picker", ".finder-toolbar", ".results-bar"].forEach(function (sel) {
@@ -253,9 +253,10 @@ window.VCS_SKILLS_HUB_V2 = (function () {
 
   function mountHubSwitcher() {
     var finderContainer = document.querySelector("#finder > .container");
-    var gradePicker = finderContainer && finderContainer.querySelector(".grade-picker");
+    var headRow = document.getElementById("finder-head-row");
+    var finderDock = document.getElementById("finder-dock") || (finderContainer && finderContainer.querySelector(".grade-picker"));
     var gradeSections = document.getElementById("grade-sections");
-    if (!finderContainer || !gradePicker || !gradeSections) return;
+    if (!finderContainer || !finderDock || !gradeSections) return;
 
     var coreCount = (window.VCS_SKILLS_DATA && window.VCS_SKILLS_DATA.skills && window.VCS_SKILLS_DATA.skills.length) || 72;
     var pzCount = (window.VCS_PZ_ROUTINES && window.VCS_PZ_ROUTINES.ROUTINES && window.VCS_PZ_ROUTINES.ROUTINES.length) || 83;
@@ -271,13 +272,17 @@ window.VCS_SKILLS_HUB_V2 = (function () {
         ICONS.core + '<span>Core Skills</span><span class="sh-tab-count">' + coreCount + '</span>' +
       '</button>' +
       '<button type="button" class="sh-hub-tab" role="tab" aria-selected="false" data-sh-tab="pz" id="sh-tab-pz">' +
-        ICONS.pz + '<span>Project Zero Toolbox</span><span class="sh-tab-count">' + pzCount + '</span>' +
+        ICONS.pz + '<span>Project Zero</span><span class="sh-tab-count">' + pzCount + '</span>' +
       '</button>' +
       '<button type="button" class="sh-hub-tab" role="tab" aria-selected="false" data-sh-tab="decks" id="sh-tab-decks">' +
-        ICONS.decks + '<span>Social Studies Decks</span><span class="sh-tab-count" id="sh-deck-tab-count">' + deckCount + '</span>' +
+        ICONS.decks + '<span>Study Decks</span><span class="sh-tab-count" id="sh-deck-tab-count">' + deckCount + '</span>' +
       '</button>';
 
-    finderContainer.insertBefore(tabsBar, gradePicker);
+    if (headRow) {
+      headRow.insertBefore(tabsBar, headRow.firstChild);
+    } else {
+      finderContainer.insertBefore(tabsBar, finderDock);
+    }
 
     var pzPanel = document.createElement("section");
     pzPanel.id = "sh-pz-panel";

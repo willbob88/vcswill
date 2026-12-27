@@ -35,6 +35,7 @@ window.VCS_GEO_ZONE = (function () {
   var activeSubModal = null;
 
   var selectedRegion = "world";
+  var mapProjection = "equalEarth";
   var selectedAtlasTarget = null;
   var round = null;
   var fuseRafId = null;
@@ -403,13 +404,20 @@ window.VCS_GEO_ZONE = (function () {
 
   function updateNavBadge() {
     var badge = document.getElementById("gz-nav-badge");
-    if (!badge) return;
+    var btn = document.getElementById("gz-nav-btn");
     var count = getUnclaimedAttentionCount();
-    if (count > 0) {
-      badge.textContent = count > 9 ? "9+" : String(count);
-      badge.hidden = false;
-    } else {
-      badge.hidden = true;
+    if (badge) {
+      if (count > 0) {
+        badge.textContent = count > 9 ? "9+" : String(count);
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+    }
+    if (btn) {
+      btn.title = count > 0
+        ? (count === 1 ? "1 GEO reward ready to claim" : count + " GEO rewards ready to claim")
+        : "GEO Zone — Interactive World Map & Geography Expeditions";
     }
   }
 
@@ -418,9 +426,10 @@ window.VCS_GEO_ZONE = (function () {
       updateNavBadge();
       return true;
     }
-    var nav = document.querySelector(".vcs-dest-tabs");
+    var stripHost = document.getElementById("vcs-arena-launchers");
+    var nav = stripHost || document.querySelector(".vcs-dest-tabs");
     if (!nav) return false;
-    nav.classList.add("gz-has-nav");
+    if (!stripHost) nav.classList.add("gz-has-nav");
 
     var btn = document.createElement("button");
     btn.type = "button";
@@ -443,52 +452,149 @@ window.VCS_GEO_ZONE = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     4. INTERACTIVE WORLD MAP RENDERING, ZOOM & TERRITORY IGNITION
+     4. INTERACTIVE NATURAL EARTH WORLD MAP (EQUAL EARTH + MERCATOR TOGGLE)
      ------------------------------------------------------------------------ */
+  function getCountryXY(c) {
+    if (!c) return [500, 250];
+    if (DATA && typeof DATA.getCountryGeom === "function") {
+      var g = DATA.getCountryGeom(c, mapProjection);
+      return [g.cx, g.cy];
+    }
+    return [c.cx, c.cy];
+  }
+
+  function getWaterXY(item) {
+    if (!item) return [500, 250];
+    if (DATA && typeof DATA.getWaterPos === "function") {
+      return DATA.getWaterPos(item, mapProjection);
+    }
+    return [item.x, item.y];
+  }
+
+  function buildExpeditionRoutesHtml() {
+    if (!DATA || !Array.isArray(DATA.EXPEDITION_ROUTES)) return "";
+    var out = [];
+    DATA.EXPEDITION_ROUTES.forEach(function (pair, idx) {
+      var c1 = DATA.countryById[pair[0]];
+      var c2 = DATA.countryById[pair[1]];
+      if (!c1 || !c2) return;
+      var p1 = getCountryXY(c1);
+      var p2 = getCountryXY(c2);
+      var mx = (p1[0] + p2[0]) / 2;
+      var my = (p1[1] + p2[1]) / 2;
+      var dx = p2[0] - p1[0];
+      var dy = p2[1] - p1[1];
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist > 620) return;
+      var lift = Math.min(34, dist * 0.14);
+      var ctrlX = Math.round(mx * 10) / 10;
+      var ctrlY = Math.round((my - lift) * 10) / 10;
+      var bothLit = state.conquered[c1.id] && state.conquered[c2.id];
+      out.push(
+        '<path class="gz-route-arc' + (bothLit ? ' is-lit' : '') + '" ' +
+        'd="M' + p1[0] + ' ' + p1[1] + ' Q' + ctrlX + ' ' + ctrlY + ' ' + p2[0] + ' ' + p2[1] + '" ' +
+        'style="animation-delay:' + ((idx % 6) * -0.9).toFixed(1) + 's"/>'
+      );
+    });
+    return out.join("");
+  }
+
+  function buildMissionPinsHtml() {
+    if (!DATA) return "";
+    var hideNames = round && !round.done && (round.modeId === "pinpoint" || round.modeId === "continents");
+    var refCid = round && !round.done && round.questions && round.questions[round.idx] ? round.questions[round.idx].refCountryId : "";
+    var out = [];
+    DATA.COUNTRIES.forEach(function (c) {
+      var isLit = Boolean(state.conquered[c.id]);
+      var isRef = Boolean(refCid && refCid === c.id);
+      if (!isLit && !isRef) return;
+      var xy = getCountryXY(c);
+      out.push(
+        '<g class="gz-mission-pin' + (isRef ? ' is-active-mission' : '') + '" transform="translate(' + xy[0] + ' ' + xy[1] + ')" pointer-events="none">' +
+          '<circle class="gz-pin-pulse" r="' + (isRef ? 8.5 : 5.2) + '"/>' +
+          '<circle class="gz-pin-core" r="' + (isRef ? 3.2 : 2.1) + '"/>' +
+          (!hideNames && isRef ? '<title>' + esc(c.name) + '</title>' : '') +
+        '</g>'
+      );
+    });
+    return out.join("");
+  }
+
   function buildWorldMapSvgHtml() {
     if (!DATA) return "";
+    var grat = typeof DATA.getGraticule === "function" ? DATA.getGraticule(mapProjection) : null;
+    var bgLandD = mapProjection === "mercator" ? (DATA.BG_LAND_MERCATOR_D || DATA.BG_LAND_D || "") : (DATA.BG_LAND_D || "");
+    var antD = mapProjection === "mercator" ? (DATA.ANTARCTICA_MERCATOR_D || DATA.ANTARCTICA_D || "") : (DATA.ANTARCTICA_D || "");
     var lines = [];
-    /* Faint ocean bathymetry ellipses */
-    lines.push('<ellipse class="gz-bathymetry" cx="120" cy="275" rx="95" ry="62"/>');
-    lines.push('<ellipse class="gz-bathymetry" cx="390" cy="220" rx="68" ry="88"/>');
-    lines.push('<ellipse class="gz-bathymetry" cx="700" cy="325" rx="84" ry="58"/>');
 
-    /* Blueprint Latitude / Longitude Graticule */
-    [95, 178, 345, 425].forEach(function (y) {
-      lines.push('<line class="gz-grid-line" x1="0" y1="' + y + '" x2="1000" y2="' + y + '"/>');
-    });
-    [125, 250, 375, 625, 750, 875].forEach(function (x) {
-      lines.push('<line class="gz-grid-line" x1="' + x + '" y1="0" x2="' + x + '" y2="500"/>');
-    });
+    /* Curved Equal Earth / Mercator Ocean Globe Backdrop + Sheen */
+    if (grat && grat.globePath) {
+      lines.push('<path class="gz-globe-ocean" d="' + grat.globePath + '"/>');
+      lines.push('<path class="gz-ocean-sheen" d="' + grat.globePath + '" clip-path="url(#gz-globe-clip)"/>');
+    }
 
-    /* Equator (y=262) & Prime Meridian (x=500) */
-    lines.push('<line class="gz-axis-line" x1="0" y1="262" x2="1000" y2="262"/>');
-    lines.push('<text class="gz-axis-label" x="12" y="257">EQUATOR 0°</text>');
-    lines.push('<line class="gz-axis-line" x1="500" y1="0" x2="500" y2="500"/>');
-    lines.push('<text class="gz-axis-label" x="505" y="14">PRIME MERIDIAN 0°</text>');
+    /* Faint ocean bathymetry contours clipped to globe */
+    var pacPos = DATA.project ? DATA.project(-142, 0, mapProjection) : [120, 250];
+    var atlPos = DATA.project ? DATA.project(-36, 12, mapProjection) : [390, 220];
+    var indPos = DATA.project ? DATA.project(76, -22, mapProjection) : [700, 325];
+    lines.push('<g clip-path="url(#gz-globe-clip)">');
+    lines.push('<ellipse class="gz-bathymetry" cx="' + pacPos[0] + '" cy="' + pacPos[1] + '" rx="92" ry="60"/>');
+    lines.push('<ellipse class="gz-bathymetry" cx="' + atlPos[0] + '" cy="' + atlPos[1] + '" rx="64" ry="86"/>');
+    lines.push('<ellipse class="gz-bathymetry" cx="' + indPos[0] + '" cy="' + indPos[1] + '" rx="78" ry="56"/>');
 
-    /* Antarctica */
+    /* Projected Cartographic Graticule + Equator / Tropics / Prime Meridian */
+    if (grat) {
+      grat.gridPaths.forEach(function (d) {
+        lines.push('<path class="gz-grid-line" d="' + d + '"/>');
+      });
+      lines.push('<path class="gz-tropic-line" d="' + grat.tropicCancerPath + '"/>');
+      lines.push('<text class="gz-tropic-label" x="' + grat.labels.cancer.x + '" y="' + grat.labels.cancer.y + '">TROPIC OF CANCER 23.5°N</text>');
+      lines.push('<path class="gz-tropic-line" d="' + grat.tropicCapricornPath + '"/>');
+      lines.push('<text class="gz-tropic-label" x="' + grat.labels.capricorn.x + '" y="' + grat.labels.capricorn.y + '">TROPIC OF CAPRICORN 23.5°S</text>');
+      lines.push('<path class="gz-axis-line" d="' + grat.equatorPath + '"/>');
+      lines.push('<text class="gz-axis-label" x="' + grat.labels.equator.x + '" y="' + grat.labels.equator.y + '">EQUATOR 0°</text>');
+      lines.push('<path class="gz-axis-line" d="' + grat.primeMeridianPath + '"/>');
+      lines.push('<text class="gz-axis-label" x="' + grat.labels.primeMeridian.x + '" y="' + grat.labels.primeMeridian.y + '">PRIME MERIDIAN 0°</text>');
+    }
+    lines.push('</g>');
+
+    /* Accurate Natural Earth 110m Background Landmasses (Greenland, Iceland, Ireland, Philippines, Caribbean, etc.) */
+    if (bgLandD) {
+      lines.push('<path id="gz-bg-land" class="gz-bg-land" d="' + bgLandD + '" aria-hidden="true"/>');
+    }
+
+    /* Natural Earth Antarctica */
     var antLit = state.conqueredWater && state.conqueredWater.CONT_AN ? " is-mastered" : "";
     lines.push(
-      '<path id="gz-antarctica" class="gz-antarctica' + antLit + '" d="' + DATA.ANTARCTICA_D + '" ' +
+      '<path id="gz-antarctica" class="gz-antarctica' + antLit + '" d="' + antD + '" ' +
       'data-territory="ANTARCTICA" role="button" tabindex="0" aria-label="Antarctica"/>'
     );
 
-    /* 45 Clickable Countries (pathLength=100 for uniform stroke-dashoffset ignition!) */
+    /* 45 Interactive Natural Earth Nations (pathLength=100 for stroke-dashoffset ignition) */
     var ISLAND_HIT_IDS = { CU: 13, GB: 14, GR: 13, KR: 13, JP: 18, ID: 20, MG: 14, NZ: 18 };
     DATA.COUNTRIES.forEach(function (c) {
       var lit = state.conquered[c.id] ? " is-mastered" : "";
+      var g = DATA.getCountryGeom ? DATA.getCountryGeom(c, mapProjection) : { d: c.d, cx: c.cx, cy: c.cy };
       if (ISLAND_HIT_IDS[c.id]) {
         lines.push(
-          '<circle cx="' + c.cx + '" cy="' + c.cy + '" r="' + ISLAND_HIT_IDS[c.id] + '" ' +
+          '<circle cx="' + g.cx + '" cy="' + g.cy + '" r="' + ISLAND_HIT_IDS[c.id] + '" ' +
           'fill="rgba(56,189,248,0.001)" style="cursor:pointer" data-country="' + c.id + '" aria-hidden="true"/>'
         );
       }
       lines.push(
-        '<path class="gz-country' + lit + '" id="gz-c-' + c.id + '" d="' + c.d + '" ' +
+        '<path class="gz-country' + lit + '" id="gz-c-' + c.id + '" d="' + g.d + '" ' +
         'pathLength="100" data-country="' + c.id + '" role="button" tabindex="0" aria-label="' + esc(c.name) + '"/>'
       );
     });
+
+    /* Animated Dashed Expedition Paths & Mission Pins */
+    lines.push('<g id="gz-routes-layer" pointer-events="none">' + buildExpeditionRoutesHtml() + '</g>');
+    lines.push('<g id="gz-pins-layer" pointer-events="none">' + buildMissionPinsHtml() + '</g>');
+
+    /* Outer Globe Rim Highlight */
+    if (grat && grat.globePath) {
+      lines.push('<path class="gz-globe-rim" d="' + grat.globePath + '" pointer-events="none"/>');
+    }
 
     /* Ocean & Sea Sonar Nodes (shown in Continents & Oceans mode and Study Atlas) */
     var showWater = isStudyAtlas || (round && round.modeId === "continents");
@@ -497,17 +603,25 @@ window.VCS_GEO_ZONE = (function () {
       if (w.kind === "continent") return;
       var wLit = state.conqueredWater[w.id] ? " is-mastered" : "";
       var showLabel = isStudyAtlas;
+      var wxy = getWaterXY(w);
       waterHtml +=
         '<g class="gz-water-node' + wLit + '" id="gz-w-' + w.id + '" data-water="' + w.id + '" role="button" tabindex="0" aria-label="' + esc(w.name) + '">' +
-          '<circle class="gz-water-ring" cx="' + w.x + '" cy="' + w.y + '" r="' + (w.r || 26) + '"/>' +
-          '<circle cx="' + w.x + '" cy="' + w.y + '" r="3.4" fill="#38bdf8"/>' +
-          (showLabel ? '<text class="gz-water-label" x="' + w.x + '" y="' + (w.y + 14) + '">' + esc(w.name.replace(" Ocean", "").replace(" Sea", "")) + '</text>' : '') +
+          '<circle class="gz-water-ring" cx="' + wxy[0] + '" cy="' + wxy[1] + '" r="' + (w.r || 26) + '"/>' +
+          '<circle cx="' + wxy[0] + '" cy="' + wxy[1] + '" r="3.4" fill="#38bdf8"/>' +
+          (showLabel ? '<text class="gz-water-label" x="' + wxy[0] + '" y="' + (wxy[1] + 14) + '">' + esc(w.name.replace(" Ocean", "").replace(" Sea", "")) + '</text>' : '') +
         '</g>';
     });
     waterHtml += '</g>';
 
-    return '<svg id="gz-world-svg" viewBox="' + currentViewBox.join(" ") + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive Illuminated World Map">' +
+    return '<svg id="gz-world-svg" viewBox="' + currentViewBox.join(" ") + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive Natural Earth World Map (' + (mapProjection === "mercator" ? "Mercator" : "Equal Earth") + ' projection)">' +
       '<defs>' +
+        (grat && grat.globePath ? '<clipPath id="gz-globe-clip"><path d="' + grat.globePath + '"/></clipPath>' : '') +
+        '<radialGradient id="gz-ocean-grad" cx="50%" cy="44%" r="65%">' +
+          '<stop offset="0%" stop-color="#0f2a52"/><stop offset="60%" stop-color="#081834"/><stop offset="100%" stop-color="#040d1f"/>' +
+        '</radialGradient>' +
+        '<linearGradient id="gz-sheen-grad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="rgba(125,211,252,0)"/><stop offset="48%" stop-color="rgba(125,211,252,0.09)"/><stop offset="100%" stop-color="rgba(56,189,248,0)"/>' +
+        '</linearGradient>' +
         '<linearGradient id="gz-mastered-grad" x1="0" y1="0" x2="1" y2="1">' +
           '<stop offset="0%" stop-color="#059669"/><stop offset="65%" stop-color="#10b981"/><stop offset="100%" stop-color="#facc15"/>' +
         '</linearGradient>' +
@@ -517,14 +631,56 @@ window.VCS_GEO_ZONE = (function () {
       '</defs>' +
       lines.join("") +
       waterHtml +
-      '<g id="gz-ping-layer"></g>' +
+      '<g id="gz-ping-layer" pointer-events="none"></g>' +
     '</svg>';
+  }
+
+  function refreshMissionPinsLayer() {
+    var pins = document.getElementById("gz-pins-layer");
+    if (pins) pins.innerHTML = buildMissionPinsHtml();
+    var routes = document.getElementById("gz-routes-layer");
+    if (routes) routes.innerHTML = buildExpeditionRoutesHtml();
+  }
+
+  function setMapProjection(projMode) {
+    var next = projMode === "mercator" ? "mercator" : "equalEarth";
+    if (next === mapProjection) return;
+    mapProjection = next;
+    if (overlayEl) {
+      overlayEl.querySelectorAll(".gz-proj-btn").forEach(function (btn) {
+        var active = btn.getAttribute("data-proj") === mapProjection;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+    var vp = overlayEl ? overlayEl.querySelector(".gz-map-viewport") : null;
+    if (vp) {
+      var targetVb = (DATA && typeof DATA.getRegionViewBox === "function")
+        ? DATA.getRegionViewBox(selectedRegion, mapProjection).split(" ").map(Number)
+        : [0, 0, 1000, 500];
+      currentViewBox = targetVb;
+      var oldSvg = document.getElementById("gz-world-svg");
+      if (oldSvg && oldSvg.parentNode) oldSvg.parentNode.removeChild(oldSvg);
+      vp.insertAdjacentHTML("beforeend", buildWorldMapSvgHtml());
+      wireMapInteractions();
+      if (round && !round.done && round.questions && round.questions[round.idx] && round.questions[round.idx].refCountryId) {
+        var refEl = document.getElementById("gz-c-" + round.questions[round.idx].refCountryId);
+        if (refEl) refEl.classList.add("is-ref-focus");
+      }
+      if (isStudyAtlas && selectedAtlasTarget && selectedAtlasTarget.kind === "country") {
+        var selEl = document.getElementById("gz-c-" + selectedAtlasTarget.item.id);
+        if (selEl) selEl.classList.add("is-selected-atlas");
+      }
+    }
+    playGeoChime("click");
   }
 
   function animateViewBoxTo(regionId) {
     if (!DATA) return;
-    var reg = DATA.REGIONS.find(function (r) { return r.id === regionId; }) || DATA.REGIONS[0];
-    var target = reg.viewBox.split(" ").map(Number);
+    var vbStr = typeof DATA.getRegionViewBox === "function"
+      ? DATA.getRegionViewBox(regionId, mapProjection)
+      : ((DATA.REGIONS.find(function (r) { return r.id === regionId; }) || DATA.REGIONS[0]).viewBox);
+    var target = vbStr.split(" ").map(Number);
     var svg = document.getElementById("gz-world-svg");
     if (!svg) {
       currentViewBox = target;
@@ -582,6 +738,7 @@ window.VCS_GEO_ZONE = (function () {
     var wasNew = !state.conquered[countryId];
     state.conquered[countryId] = true;
     var c = DATA.countryById[countryId];
+    var xy = getCountryXY(c);
     var pathEl = document.getElementById("gz-c-" + countryId);
     if (pathEl) {
       pathEl.classList.remove("is-igniting", "is-amber-teach");
@@ -591,9 +748,10 @@ window.VCS_GEO_ZONE = (function () {
         if (pathEl) pathEl.classList.remove("is-igniting");
       }, 950);
     }
-    spawnMapRadarPing(c.cx, c.cy, false);
-    spawnMapRadarPing(c.cx, c.cy, true);
-    var scr = getScreenCoordsOfSvgPoint(c.cx, c.cy);
+    refreshMissionPinsLayer();
+    spawnMapRadarPing(xy[0], xy[1], false);
+    spawnMapRadarPing(xy[0], xy[1], true);
+    var scr = getScreenCoordsOfSvgPoint(xy[0], xy[1]);
     spawnCanvasBurst(scr.x, scr.y, isGolden ? 34 : 20, isGolden ? ["#fde047", "#f59e0b", "#ffffff", "#34d399"] : ["#38bdf8", "#34d399", "#fde047", "#ffffff"]);
     return wasNew;
   }
@@ -615,8 +773,9 @@ window.VCS_GEO_ZONE = (function () {
       var wEl = document.getElementById("gz-w-" + item.id);
       if (wEl) wEl.classList.add("is-mastered");
     }
-    spawnMapRadarPing(item.x, item.y, false);
-    var scr = getScreenCoordsOfSvgPoint(item.x, item.y);
+    var wxy = getWaterXY(item);
+    spawnMapRadarPing(wxy[0], wxy[1], false);
+    var scr = getScreenCoordsOfSvgPoint(wxy[0], wxy[1]);
     spawnCanvasBurst(scr.x, scr.y, isGolden ? 32 : 18);
     return wasNew;
   }
@@ -633,12 +792,16 @@ window.VCS_GEO_ZONE = (function () {
         var wEl = document.getElementById("gz-w-" + waterItem.id);
         if (wEl) wEl.classList.add("is-amber-teach");
       }
-      spawnMapRadarPing(waterItem.x, waterItem.y, false);
+      var wxy = getWaterXY(waterItem);
+      spawnMapRadarPing(wxy[0], wxy[1], false);
     } else if (countryId) {
       var el2 = document.getElementById("gz-c-" + countryId);
       if (el2) el2.classList.add("is-amber-teach");
       var c = DATA && DATA.countryById[countryId];
-      if (c) spawnMapRadarPing(c.cx, c.cy, false);
+      if (c) {
+        var cxy = getCountryXY(c);
+        spawnMapRadarPing(cxy[0], cxy[1], false);
+      }
     }
     if (amberTimerId) clearTimeout(amberTimerId);
     amberTimerId = setTimeout(clearAmberHighlights, 1550);
@@ -671,11 +834,12 @@ window.VCS_GEO_ZONE = (function () {
           var id = node.getAttribute("data-water");
           var item = DATA.WATER_AND_CONTINENTS.find(function (x) { return x.id === id; });
           if (item) {
+            var wxy = getWaterXY(item);
             var ns = "http://www.w3.org/2000/svg";
             var t = document.createElementNS(ns, "text");
             t.setAttribute("class", "gz-water-label");
-            t.setAttribute("x", String(item.x));
-            t.setAttribute("y", String(item.y + 14));
+            t.setAttribute("x", String(wxy[0]));
+            t.setAttribute("y", String(wxy[1] + 14));
             t.textContent = item.name.replace(" Ocean", "").replace(" Sea", "");
             node.appendChild(t);
           }
@@ -991,6 +1155,7 @@ window.VCS_GEO_ZONE = (function () {
       var refEl = document.getElementById("gz-c-" + q.refCountryId);
       if (refEl) refEl.classList.add("is-ref-focus");
     }
+    refreshMissionPinsLayer();
 
     var modeMeta = DATA.MODES.find(function (m) { return m.id === round.modeId; }) || { title: "Expedition" };
     var combo = getComboInfo(round.streak);
@@ -1171,10 +1336,12 @@ window.VCS_GEO_ZONE = (function () {
       /* Pop-up float coordinates */
       var popPos = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.36 };
       if (q.waterTarget) {
-        popPos = getScreenCoordsOfSvgPoint(q.waterTarget.x, q.waterTarget.y);
+        var wxy = getWaterXY(q.waterTarget);
+        popPos = getScreenCoordsOfSvgPoint(wxy[0], wxy[1]);
       } else if (q.countryId && DATA.countryById[q.countryId]) {
         var cc = DATA.countryById[q.countryId];
-        popPos = getScreenCoordsOfSvgPoint(cc.cx, cc.cy);
+        var cxy = getCountryXY(cc);
+        popPos = getScreenCoordsOfSvgPoint(cxy[0], cxy[1]);
       } else if (anchorEl && anchorEl.getBoundingClientRect) {
         var r = anchorEl.getBoundingClientRect();
         popPos = { x: r.left + r.width / 2, y: r.top };
@@ -1740,69 +1907,98 @@ window.VCS_GEO_ZONE = (function () {
         if (!track || !winEl) { isSpinning = false; return; }
 
         /* Reset track cleanly before spinning */
+        track.querySelectorAll(".gz-spin-tile.is-winner").forEach(function (t) { t.classList.remove("is-winner"); });
         track.style.transition = "none";
         track.style.transform = "translate3d(0, 0, 0)";
         void track.getBoundingClientRect();
 
-        var tilePitch = 132; // 124px tile + 8px gap
-        var padLeft = 8;
+        var tiles = track.querySelectorAll(".gz-spin-tile");
         var winCenter = winEl.clientWidth / 2;
 
-        /* 14% true Jackpot on slot 26; 86% Near-Miss stopping 1–2px past slot 26 onto slot 27! */
-        var isJackpot = Math.random() < 0.14;
+        /* Determine winning tile BEFORE animating and center it squarely under pointer */
+        var isJackpot = Math.random() < 0.16;
         var targetIndex = isJackpot ? 26 : 27;
         var landedPrize = strip[targetIndex];
+        var targetTileEl = tiles[targetIndex];
+        var stopX = targetTileEl
+          ? (targetTileEl.offsetLeft + targetTileEl.offsetWidth / 2 - winCenter)
+          : (8 + targetIndex * 132 + 62 - winCenter);
 
-        /* Near-miss precision: land on the leading edge of slot 27 — just 2px past Legendary's edge! */
-        var stopX;
-        if (isJackpot) {
-          stopX = padLeft + 26 * tilePitch + 62 - winCenter;
-        } else {
-          /* Trailing edge of slot 26 is padLeft + 26*132 + 124; gap is 8px; slot 27 starts at +132.
-             Position pointer 2px inside slot 27 right past the glowing Legendary edge! */
-          stopX = padLeft + 27 * tilePitch + 6 - winCenter;
+        var reduced = isQuietMotion();
+        var spinDur = reduced ? 200 : 3400;
+        var settled = false;
+        var tickIds = [];
+
+        function clearTicks() {
+          tickIds.forEach(function (id) { clearTimeout(id); });
+          tickIds = [];
         }
 
-        var spinDur = isQuietMotion() ? 250 : 3400;
-        track.style.transition = "transform " + spinDur + "ms cubic-bezier(0.08, 0.88, 0.14, 1)";
-        track.style.transform = "translate3d(-" + Math.round(stopX) + "px, 0, 0)";
+        function settleAtlasSpin() {
+          if (settled) return;
+          settled = true;
+          clearTicks();
+          track.removeEventListener("transitionend", onAtlasEnd);
+          try {
+            if (targetTileEl) targetTileEl.classList.add("is-winner");
+            state.geoPoints += landedPrize.xp || 15;
+            saveGeoState();
+            refreshTopConquestAndContinents();
 
-        playGeoChime(2);
+            awardGlobalRewards(landedPrize.xp || 0, landedPrize.coins || 0, {
+              bonusDrop: landedPrize.drop || 0,
+              goldenCoins: isJackpot,
+              anchorEl: winEl
+            });
 
-        setTimeout(function () {
-          isSpinning = false;
-          state.geoPoints += landedPrize.xp || 15;
-          saveGeoState();
-          refreshTopConquestAndContinents();
+            playGeoChime("celebrate");
+            spawnCanvasBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, isJackpot ? 45 : 24);
 
-          awardGlobalRewards(landedPrize.xp || 0, landedPrize.coins || 0, {
-            bonusDrop: landedPrize.drop || 0,
-            goldenCoins: isJackpot,
-            anchorEl: winEl
-          });
-
-          playGeoChime("celebrate");
-          spawnCanvasBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, isJackpot ? 45 : 24);
-
-          var resEl = document.getElementById("gz-chest-result");
-          if (resEl) {
-            resEl.textContent = isJackpot
-              ? "LEGENDARY WORLD STAMP BONUS! Claimed " + landedPrize.title + " (" + landedPrize.sub + ")!"
-              : "Atlas Chest Reward! You claimed " + landedPrize.title + " (" + landedPrize.sub + ")!";
-          }
-
-          if (spinBtn) {
-            if (state.chestSpins > 0) {
-              spinBtn.disabled = false;
-              spinBtn.textContent = "SPIN AGAIN (" + state.chestSpins + " Left)";
-            } else {
-              spinBtn.disabled = true;
-              spinBtn.style.opacity = "0.5";
-              spinBtn.style.animation = "none";
-              spinBtn.textContent = "Earn 80%+ in an Expedition for More Spins";
+            var resEl = document.getElementById("gz-chest-result");
+            if (resEl) {
+              resEl.textContent = isJackpot
+                ? "LEGENDARY WORLD STAMP BONUS! Claimed " + landedPrize.title + " (" + landedPrize.sub + ")!"
+                : "Atlas Chest Reward! You claimed " + landedPrize.title + " (" + landedPrize.sub + ")!";
+            }
+          } finally {
+            isSpinning = false;
+            if (spinBtn && document.body.contains(spinBtn)) {
+              if (state.chestSpins > 0) {
+                spinBtn.disabled = false;
+                spinBtn.textContent = "SPIN AGAIN (" + state.chestSpins + " Left)";
+              } else {
+                spinBtn.disabled = true;
+                spinBtn.style.opacity = "0.5";
+                spinBtn.style.animation = "none";
+                spinBtn.textContent = "Earn 80%+ in an Expedition for More Spins";
+              }
             }
           }
-        }, spinDur + 80);
+        }
+
+        function onAtlasEnd(ev) {
+          if (ev && ev.target === track && ev.propertyName === "transform") settleAtlasSpin();
+        }
+
+        try {
+          track.addEventListener("transitionend", onAtlasEnd);
+          track.style.transition = "transform " + spinDur + "ms cubic-bezier(0.08, 0.88, 0.14, 1)";
+          track.style.transform = "translate3d(-" + Math.round(stopX) + "px, 0, 0)";
+          playGeoChime(2);
+          if (!reduced && window.VCS_JUICE && typeof window.VCS_JUICE.playChime === "function") {
+            for (var tk = 1; tk <= 18; tk++) {
+              (function (s) {
+                var f = s / 18;
+                tickIds.push(setTimeout(function () {
+                  if (isSpinning) window.VCS_JUICE.playChime("tick", { pitch: 0.9 + f * 0.25 });
+                }, Math.round(spinDur * (1 - Math.pow(1 - f, 2.3)))));
+              })(tk);
+            }
+          }
+          setTimeout(settleAtlasSpin, spinDur + 100);
+        } catch (err) {
+          settleAtlasSpin();
+        }
       });
     }
   }
@@ -1841,7 +2037,7 @@ window.VCS_GEO_ZONE = (function () {
     var crest = document.getElementById("gz-rank-crest");
     if (crest) crest.innerHTML = renderRankCrestSvg(rank);
     var rTitle = document.getElementById("gz-rank-title");
-    if (rTitle) rTitle.textContent = "Lv. " + rank.lv + " " + rank.title;
+    if (rTitle) rTitle.textContent = "Geo Rank · Lv. " + rank.lv + " " + rank.title;
     var pctEl = document.getElementById("gz-world-pct");
     if (pctEl) pctEl.textContent = conq.pct + "% (" + conq.lit + "/" + conq.total + ")";
     var barEl = document.getElementById("gz-world-bar-fill");
@@ -1972,12 +2168,13 @@ window.VCS_GEO_ZONE = (function () {
     overlayEl.innerHTML =
       '<canvas id="gz-fx-canvas" aria-hidden="true"></canvas>' +
       '<div class="gz-shell">' +
-        '<header class="gz-glass gz-topbar">' +
+        '<header class="gz-glass gz-topbar" style="position:sticky;top:0;z-index:20;">' +
           '<div class="gz-brand-group">' +
+            '<button type="button" class="gz-hud-btn gz-hud-btn--back" id="gz-back-skills-btn" aria-label="Return to Skills Hub">&larr; Back to Skills</button>' +
             '<div class="gz-rank-crest" id="gz-rank-crest">' + renderRankCrestSvg(rank) + '</div>' +
             '<div class="gz-rank-meta">' +
               '<span class="gz-kicker">GEO Zone · Illuminate the World</span>' +
-              '<h1 class="gz-rank-title" id="gz-rank-title">Lv. ' + rank.lv + ' ' + esc(rank.title) + '</h1>' +
+              '<h1 class="gz-rank-title" id="gz-rank-title">Geo Rank · Lv. ' + rank.lv + ' ' + esc(rank.title) + '</h1>' +
             '</div>' +
           '</div>' +
           '<div class="gz-conquest-wrap">' +
@@ -2006,9 +2203,15 @@ window.VCS_GEO_ZONE = (function () {
                   return '<button type="button" class="gz-region-pill' + (r.id === selectedRegion ? ' is-active' : '') + '" data-region="' + r.id + '">' + esc(r.label) + '</button>';
                 }).join("") +
               '</div>' +
-              '<div class="gz-map-legend">' +
-                '<span><i class="gz-legend-dot gz-legend-dot--fog"></i>Uncharted</span>' +
-                '<span><i class="gz-legend-dot gz-legend-dot--lit"></i>Illuminated</span>' +
+              '<div class="gz-toolbar-right">' +
+                '<div class="gz-proj-toggle" role="group" aria-label="Compare map projections" title="Compare true relative land area (Equal Earth) with Mercator distortion">' +
+                  '<button type="button" class="gz-proj-btn' + (mapProjection === "equalEarth" ? ' is-active' : '') + '" data-proj="equalEarth" aria-pressed="' + String(mapProjection === "equalEarth") + '">Equal Earth</button>' +
+                  '<button type="button" class="gz-proj-btn' + (mapProjection === "mercator" ? ' is-active' : '') + '" data-proj="mercator" aria-pressed="' + String(mapProjection === "mercator") + '">Mercator</button>' +
+                '</div>' +
+                '<div class="gz-map-legend">' +
+                  '<span><i class="gz-legend-dot gz-legend-dot--fog"></i>Uncharted</span>' +
+                  '<span><i class="gz-legend-dot gz-legend-dot--lit"></i>Illuminated</span>' +
+                '</div>' +
               '</div>' +
             '</div>' +
             '<div class="gz-map-viewport">' +
@@ -2045,7 +2248,12 @@ window.VCS_GEO_ZONE = (function () {
       });
     });
 
-    /* Header & Region Controls */
+    /* Header, Projection & Region Controls */
+    document.getElementById("gz-back-skills-btn").addEventListener("click", function () {
+      var onPets = (window.location.pathname || "").toLowerCase().indexOf("pets.html") !== -1;
+      closeGeoZone();
+      if (onPets) window.location.href = "index.html";
+    });
     document.getElementById("gz-atlas-toggle").addEventListener("click", function () { toggleStudyAtlas(); });
     document.getElementById("gz-passport-btn").addEventListener("click", openPassportModal);
     document.getElementById("gz-chest-btn").addEventListener("click", openAtlasChestModal);
@@ -2054,6 +2262,11 @@ window.VCS_GEO_ZONE = (function () {
     overlayEl.querySelectorAll(".gz-region-pill").forEach(function (btn) {
       btn.addEventListener("click", function () {
         setRegionFocus(btn.getAttribute("data-region"));
+      });
+    });
+    overlayEl.querySelectorAll(".gz-proj-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setMapProjection(btn.getAttribute("data-proj"));
       });
     });
     overlayEl.querySelectorAll("[data-cont-zoom]").forEach(function (btn) {
@@ -2123,6 +2336,7 @@ window.VCS_GEO_ZONE = (function () {
     });
     var antEl = document.getElementById("gz-antarctica");
     if (antEl) antEl.classList.toggle("is-mastered", Boolean(state.conqueredWater.CONT_AN));
+    refreshMissionPinsLayer();
 
     refreshTopConquestAndContinents();
 
@@ -2136,7 +2350,7 @@ window.VCS_GEO_ZONE = (function () {
     }
 
     requestAnimationFrame(function () {
-      if (overlayEl) overlayEl.classList.add("is-open");
+      if (overlayEl && isOpen) overlayEl.classList.add("is-open");
     });
   }
 
@@ -2160,12 +2374,8 @@ window.VCS_GEO_ZONE = (function () {
     if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.onModalClosed === "function") {
       window.VCS_NOTIFY.onModalClosed("gz-overlay");
     }
-    if (wasOpen && !o.fromHistory && isGeoUrlActive()) {
-      if (window.history && window.history.state && window.history.state.vcsOverlay === "geo") {
-        window.history.back();
-      } else {
-        cleanGeoUrl();
-      }
+    if ((wasOpen || isGeoUrlActive()) && !o.fromHistory) {
+      cleanGeoUrl();
     }
   }
 
@@ -2185,15 +2395,17 @@ window.VCS_GEO_ZONE = (function () {
         var el = document.getElementById("gz-c-" + c.id);
         if (el) el.classList.toggle("is-mastered", Boolean(state.conquered[c.id]));
       });
+      refreshMissionPinsLayer();
       refreshTopConquestAndContinents();
     }
   }
 
-  /* Global Keyboard Shortcuts (Escape to close, 1-4 for rapid-fire choices) */
+  /* Global Keyboard Shortcuts (Escape to close in capture phase, 1-4 for rapid-fire choices) */
   document.addEventListener("keydown", function (ev) {
     if (!isOpen) return;
     if (ev.key === "Escape") {
       ev.preventDefault();
+      ev.stopImmediatePropagation();
       if (activeSubModal && !isSpinning) {
         closeSubModal();
       } else if (!isSpinning) {
@@ -2210,7 +2422,7 @@ window.VCS_GEO_ZONE = (function () {
         submitChoiceAnswer(idx, btn);
       }
     }
-  });
+  }, true);
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
