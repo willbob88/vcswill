@@ -90,7 +90,28 @@
      2. PICK AN UNSEEN QUESTION FROM SKILL'S 3-ITEM ROTATING POOL
      ------------------------------------------------------------------------ */
   function pickQuestionForSkill(sk, st, excludeIndices) {
-    var pool = sk.quizzes || [];
+    var pool = (sk.quizzes || []).slice();
+    if (window.VCS_CURRICULUM_EXPANSION && typeof window.VCS_CURRICULUM_EXPANSION.getSortedBank === "function") {
+      var expGrade = sk.gradeGroup === "11-12" ? "12" : String(sk.gradeGroup || "");
+      var expItems = window.VCS_CURRICULUM_EXPANSION.getSortedBank({ grade: expGrade });
+      var domMap = { civics: "civics", geography: "geography", history: "history", economics: "history" };
+      var targetDom = domMap[sk.ssDomain] || "";
+      var matched = expItems.filter(function (it) {
+        return !targetDom || (it.domain || "").toLowerCase().indexOf(targetDom) !== -1;
+      });
+      (matched.length ? matched : expItems).slice(0, 2).forEach(function (it) {
+        var qc = window.VCS_CURRICULUM_EXPANSION.asQuickCheck(it);
+        pool.push({
+          type: "mcq",
+          q: qc.prompt,
+          choices: qc.options,
+          answer: qc.correctIndex,
+          hint: qc.hint,
+          explain: qc.hint + (qc.source ? " (" + qc.source.institution + " · " + qc.source.framework + ")" : ""),
+          isExpansion: true
+        });
+      });
+    }
     if (!pool.length) return { idx: 0, item: null };
     var seen = ((st.seenQuestions && st.seenQuestions[sk.id]) || []).slice();
     var excl = excludeIndices || [];

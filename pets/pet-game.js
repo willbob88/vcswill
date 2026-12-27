@@ -328,8 +328,13 @@
     var domNames = { civics: "Civics", economics: "Economics", geography: "Geography", history: "History" };
     document.getElementById("exp-q-domain").textContent = "Grade " + q.grade + " · " + (domNames[q.ssDomain] || "Social Studies");
     var ctTag = document.getElementById("exp-q-ct");
-    ctTag.hidden = !q.criticalThinking;
-    ctTag.textContent = q.fallacyTag ? "Logic: " + q.fallacyTag : "Critical Thinking";
+    if (q.isExpansion && q.source && q.source.framework) {
+      ctTag.hidden = false;
+      ctTag.textContent = q.source.framework;
+    } else {
+      ctTag.hidden = !q.criticalThinking;
+      ctTag.textContent = q.fallacyTag ? "Logic: " + q.fallacyTag : "Critical Thinking";
+    }
 
     var graceBadge = document.getElementById("exp-grace-badge");
     graceBadge.classList.remove("is-ready");
