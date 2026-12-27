@@ -89,6 +89,13 @@ function mapSsDomain(item) {
   return "history";
 }
 
+function normalizeWithRegistry(obj, kind) {
+  if (typeof window !== "undefined" && window.VCS_CURRICULUM_REGISTRY && typeof window.VCS_CURRICULUM_REGISTRY.normalizeItem === "function") {
+    return window.VCS_CURRICULUM_REGISTRY.normalizeItem(obj, kind);
+  }
+  return obj;
+}
+
 function buildExpansionDecks() {
   return GRADE_DECK_CONFIG.map((cfg) => {
     const items = BY_GRADE[cfg.grade] || [];
@@ -102,24 +109,30 @@ function buildExpansionDecks() {
       isExpansion: true,
       cards: items.map((item) => {
         const fc = asFlashcard(item);
-        return {
+        return normalizeWithRegistry({
           id: fc.id,
           term: item.topic + ": " + fc.front,
           def: fc.back + (item.source && item.source.institution ? " [" + item.source.institution + "]" : ""),
           hint: fc.hint,
           source: fc.source,
-          grade: cfg.siteGrade
-        };
+          grade: cfg.siteGrade,
+          domain: item.domain,
+          difficulty: item.difficulty,
+          sourceType: item.sourceType
+        }, "study_deck");
       })
     };
   });
 }
 
 function buildExpansionExpQuestions() {
-  return EXPANSION_QUESTIONS.map((item) => ({
+  return EXPANSION_QUESTIONS.map((item) => normalizeWithRegistry({
     id: item.id,
     grade: mapSiteGrade(item.grade),
     ssDomain: mapSsDomain(item),
+    domain: item.domain,
+    difficulty: item.difficulty,
+    sourceType: item.sourceType,
     criticalThinking: Number(item.difficulty) >= 2,
     fallacyTag: item.source ? item.source.framework : "",
     area: item.domain + " · " + item.topic,
@@ -132,16 +145,19 @@ function buildExpansionExpQuestions() {
     region: item.region,
     tags: item.tags,
     isExpansion: true
-  }));
+  }, item.sourceType || "exp_zone"));
 }
 
 function buildExpansionGeoQuestions() {
   const geoItems = getGeoLinkedItems();
-  return geoItems.map((item) => ({
+  return geoItems.map((item) => normalizeWithRegistry({
     id: item.id,
     grade: mapSiteGrade(item.grade),
     region: item.region,
     topic: item.topic,
+    domain: item.domain,
+    difficulty: item.difficulty,
+    sourceType: "geo_zone",
     countryId: GEO_COUNTRY_HINTS[item.id] || "US",
     q: item.prompt,
     choices: [item.answer].concat(item.distractors),
@@ -149,7 +165,7 @@ function buildExpansionGeoQuestions() {
     explain: item.hint + (item.source ? " (" + item.source.institution + ")" : ""),
     source: item.source,
     isExpansion: true
-  }));
+  }, "geo_zone"));
 }
 
 const EXPANSION_DECKS = buildExpansionDecks();

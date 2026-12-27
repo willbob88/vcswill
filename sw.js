@@ -3,13 +3,15 @@
    Stale-While-Revalidate cache for core pages, Study Decks, Skills, & Map
    so students can keep studying seamlessly even when school Wi-Fi drops.
    ========================================================================== */
-const CACHE_NAME = "vcswill-pwa-v1";
+const CACHE_NAME = "vcswill-pwa-v2";
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/pets.html",
   "/classroom.html",
   "/site-schedule.json",
+  "/data/curriculum-taxonomy.json",
+  "/js/curriculum-registry.js",
   "/styles.css",
   "/css/vcs-shared.css",
   "/css/v2/v2-core.css",

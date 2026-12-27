@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "3.0.0",
+  "description": "Centralized Grades 6-12 U.S. curriculum taxonomy, multi-framework standard sets, Bloom's Revised Taxonomy climbing engine, and approved Public-Domain / OER repositories for vcswill.com.",
+  "lastUpdated": "2026-12-27",
+  "gradeBands": [
+    { "id": "6-8", "label": "Middle School (Grades 6-8)", "grades": ["6", "7", "8"] },
+    { "id": "9-12", "label": "High School (Grades 9-12)", "grades": ["9", "10", "11", "12"] }
+  ],
+  "subjectCategories": {
+    "Core": {
+      "label": "Core Academic",
+      "subjects": {
+        "English Language Arts": [
+          "Literature",
+          "Informational Text",
+          "Rhetoric",
+          "Composition",
+          "Creative Writing",
+          "Grammar",
+          "Public Speaking/Speech"
+        ],
+        "Mathematics": [
+          "Pre-Algebra",
+          "Algebra I",
+          "Algebra II",
+          "Geometry",
+          "Trigonometry",
+          "Pre-Calculus",
+          "Calculus",
+          "Statistics & Probability",
+          "Integrated Math"
+        ],
+        "Science": [
+          "Earth & Space Science",
+          "Life Science/Biology",
+          "Physical Science",
+          "Chemistry",
+          "Physics",
+          "Environmental Science",
+          "Anatomy & Physiology"
+        ],
+        "Social Studies": [
+          "Geography",
+          "Civics & Government",
+          "U.S. History",
+          "World History",
+          "Economics",
+          "Sociology",
+          "Psychology",
+          "Anthropology"
+        ]
+      }
+    },
+    "Non-Core/Enrichment": {
+      "label": "Standard Non-Core & Enrichment",
+      "subjects": {
+        "World Languages": [
+          "Spanish",
+          "French",
+          "Mandarin",
+          "German",
+          "Latin",
+          "ASL",
+          "Arabic"
+        ],
+        "Visual & Performing Arts": [
+          "Studio Art",
+          "Ceramics",
+          "Photography",
+          "Graphic Design",
+          "Band",
+          "Orchestra",
+          "Choir",
+          "Music Theory",
+          "Theater/Drama",
+          "Dance"
+        ],
+        "Physical Education & Health": [
+          "Fitness",
+          "Sports",
+          "Nutrition",
+          "Mental Health",
+          "Human Development",
+          "Sexual Health"
+        ]
+      }
+    },
+    "Modern/Technical/Elective": {
+      "label": "Modern, Technical & Electives",
+      "subjects": {
+        "Computer Science & Digital Literacy": [
+          "Coding/Programming",
+          "Web Design",
+          "Cybersecurity",
+          "Data Science",
+          "Robotics",
+          "Media Literacy"
+        ],
+        "Career & Technical Education": [
+          "Agriculture",
+          "Automotive Tech",
+          "Culinary Arts",
+          "Engineering/CAD",
+          "Woodshop/Construction",
+          "Healthcare/Nursing Prep",
+          "Business/Marketing"
+        ],
+        "Life Skills & Interdisciplinary": [
+          "Personal Finance/Financial Literacy",
+          "Journalism/Yearbook",
+          "Debate",
+          "Study Skills",
+          "Driver's Education"
+        ]
+      }
+    }
+  },
+  "standardSets": {
+    "mainstream": {
+      "CCSS": { "name": "Common Core State Standards (ELA & Math)", "domains": ["English Language Arts", "Mathematics", "Social Studies", "Science"], "tier": "national" },
+      "TEKS": { "name": "Texas Essential Knowledge and Skills", "domains": ["English Language Arts", "Mathematics", "Science", "Social Studies"], "tier": "state" },
+      "SOL": { "name": "Virginia Standards of Learning", "domains": ["English Language Arts", "Mathematics", "Science", "Social Studies"], "tier": "state" },
+      "B.E.S.T.": { "name": "Florida B.E.S.T. Standards", "domains": ["English Language Arts", "Mathematics"], "tier": "state" },
+      "OAS": { "name": "Oklahoma Academic Standards", "domains": ["English Language Arts", "Mathematics", "Science", "Social Studies"], "tier": "state" },
+      "NE_Standards": { "name": "Nebraska Academic Standards", "domains": ["English Language Arts", "Mathematics", "Science", "Social Studies"], "tier": "state" },
+      "IN_Standards": { "name": "Indiana Academic Standards", "domains": ["English Language Arts", "Mathematics", "Science", "Social Studies"], "tier": "state" },
+      "NGSS": { "name": "Next Generation Science Standards", "domains": ["Science"], "tier": "national" },
+      "NRC_Framework": { "name": "NRC Framework for K-12 Science Education", "domains": ["Science"], "tier": "national" },
+      "FL_NGSSS": { "name": "Florida Next Generation Sunshine State Standards (Science)", "domains": ["Science"], "tier": "state" },
+      "C3": { "name": "NCSS C3 Framework (College, Career, and Civic Life)", "domains": ["Social Studies"], "tier": "national" },
+      "NCSS": { "name": "NCSS National Curriculum Standards for Social Studies", "domains": ["Social Studies"], "tier": "national" },
+      "NCHS": { "name": "National Center for History in the Schools Standards", "domains": ["Social Studies"], "tier": "national" },
+      "CEE": { "name": "Council for Economic Education Standards", "domains": ["Social Studies", "Life Skills & Interdisciplinary"], "tier": "national" },
+      "Geography_for_Life": { "name": "Geography for Life (NCGE National Geography Standards)", "domains": ["Social Studies"], "tier": "national" },
+      "CA_HSS": { "name": "California History-Social Science Framework", "domains": ["Social Studies"], "tier": "state" },
+      "NY_SS": { "name": "New York State Social Studies Framework", "domains": ["Social Studies"], "tier": "state" },
+      "MA_HSS": { "name": "Massachusetts History and Social Science Framework", "domains": ["Social Studies"], "tier": "state" },
+      "ACTFL": { "name": "ACTFL World-Readiness Standards for Learning Languages", "domains": ["World Languages"], "tier": "national" },
+      "NCSSFL_ACTFL": { "name": "NCSSFL-ACTFL Can-Do Statements", "domains": ["World Languages"], "tier": "national" },
+      "NCAS": { "name": "National Core Arts Standards", "domains": ["Visual & Performing Arts"], "tier": "national" },
+      "SHAPE_America": { "name": "SHAPE America National Physical Education Standards", "domains": ["Physical Education & Health"], "tier": "national" },
+      "NHES": { "name": "National Health Education Standards", "domains": ["Physical Education & Health"], "tier": "national" },
+      "CSTA": { "name": "CSTA K-12 Computer Science Standards", "domains": ["Computer Science & Digital Literacy"], "tier": "national" },
+      "ISTE": { "name": "ISTE Standards for Students", "domains": ["Computer Science & Digital Literacy", "Life Skills & Interdisciplinary"], "tier": "national" },
+      "Advance_CTE": { "name": "Advance CTE Common Career Technical Core & Career Clusters", "domains": ["Career & Technical Education"], "tier": "national" },
+      "OSHA": { "name": "OSHA Safety Industry Certification", "domains": ["Career & Technical Education"], "tier": "industry" },
+      "CompTIA": { "name": "CompTIA IT & Cybersecurity Certification", "domains": ["Computer Science & Digital Literacy", "Career & Technical Education"], "tier": "industry" },
+      "ServSafe": { "name": "ServSafe Food Safety Certification", "domains": ["Career & Technical Education"], "tier": "industry" },
+      "AWS": { "name": "AWS Cloud Practitioner / Technical Certification", "domains": ["Computer Science & Digital Literacy", "Career & Technical Education"], "tier": "industry" },
+      "JumpStart_CEE": { "name": "Jump$tart Coalition / CEE National Standards for Personal Financial Education", "domains": ["Life Skills & Interdisciplinary", "Social Studies"], "tier": "national" }
+    },
+    "nicheAndOverlays": {
+      "AP": { "name": "College Board AP Course & Exam Descriptions (CEDs)", "category": "Advanced & International" },
+      "IB_MYP": { "name": "International Baccalaureate Middle Years Programme (Grades 6-10)", "category": "Advanced & International" },
+      "IB_DP": { "name": "International Baccalaureate Diploma Programme (Grades 11-12)", "category": "Advanced & International" },
+      "Cambridge_IGCSE": { "name": "Cambridge International IGCSE", "category": "Advanced & International" },
+      "Cambridge_A_Level": { "name": "Cambridge International AS & A-Level", "category": "Advanced & International" },
+      "Montessori_Erdkinder": { "name": "Montessori AMI/AMS Erdkinder Adolescent Model", "category": "Alternative Pedagogical Models" },
+      "Waldorf_AWSNA": { "name": "Waldorf/Steiner AWSNA Curriculum", "category": "Alternative Pedagogical Models" },
+      "Classical_Trivium": { "name": "Classical Education (Trivium: Grammar, Logic, Rhetoric)", "category": "Alternative Pedagogical Models" },
+      "ACCS": { "name": "Association of Classical Christian Schools", "category": "Alternative Pedagogical Models" },
+      "Hillsdale_1776": { "name": "Hillsdale 1776 Classical Civics Curriculum", "category": "Alternative Pedagogical Models" },
+      "NAAEE": { "name": "NAAEE Environmental & Place-Based Education Guidelines", "category": "Alternative Pedagogical Models" },
+      "EL_Education": { "name": "EL Education / Expeditionary Learning", "category": "Alternative Pedagogical Models" },
+      "PBLWorks": { "name": "PBLWorks Gold Standard Project-Based Learning", "category": "Alternative Pedagogical Models" },
+      "CASEL": { "name": "CASEL Social and Emotional Learning (SEL) Framework", "category": "Cross-Disciplinary, SEL & Equity Overlays" },
+      "Learning_for_Justice": { "name": "Learning for Justice Social Justice Standards (Identity, Diversity, Justice, Action)", "category": "Cross-Disciplinary, SEL & Equity Overlays" },
+      "UDL": { "name": "CAST Universal Design for Learning (UDL)", "category": "Cross-Disciplinary, SEL & Equity Overlays" },
+      "NAMLE": { "name": "NAMLE Core Principles of Media Literacy Education", "category": "Cross-Disciplinary, SEL & Equity Overlays" },
+      "AASL": { "name": "AASL National School Library Standards", "category": "Cross-Disciplinary, SEL & Equity Overlays" },
+      "WIDA": { "name": "WIDA English Language Development Standards", "category": "Specialized Learner Populations" },
+      "ELPA21": { "name": "ELPA21 English Language Proficiency Standards", "category": "Specialized Learner Populations" },
+      "DLM": { "name": "Dynamic Learning Maps Alternate Achievement Standards", "category": "Specialized Learner Populations" },
+      "NCSC": { "name": "National Center and State Collaborative Alternate Standards", "category": "Specialized Learner Populations" },
+      "ECC": { "name": "Expanded Core Curriculum (Blind / Visually Impaired)", "category": "Specialized Learner Populations" },
+      "NSBECS": { "name": "National Standards and Benchmarks for Effective Catholic Elementary and Secondary Schools", "category": "Religious & Parochial" },
+      "ACSI": { "name": "Association of Christian Schools International", "category": "Religious & Parochial" },
+      "DIG_SHEG": { "name": "Digital Inquiry Group / Stanford History Education Group (Historical Thinking & SIFT)", "category": "Cross-Disciplinary, SEL & Equity Overlays" },
+      "Project_Zero": { "name": "Harvard Project Zero Visible Thinking Routines", "category": "Alternative Pedagogical Models" }
+    }
+  },
+  "bloomTaxonomy": [
+    {
+      "level": 1,
+      "tier": "Remember",
+      "shortLabel": "L1 Remember",
+      "xpMultiplier": 1.0,
+      "color": "#64748b",
+      "description": "Recall facts, dates, terms, definitions, and basic geography.",
+      "verbs": ["define", "identify", "label", "list", "locate", "match", "name", "recall", "recognize", "state"],
+      "recommendedModes": ["Quick Check", "Study Deck Flashcards", "Match"]
+    },
+    {
+      "level": 2,
+      "tier": "Understand",
+      "shortLabel": "L2 Understand",
+      "xpMultiplier": 1.15,
+      "color": "#0284c7",
+      "description": "Explain concepts, summarize primary sources, classify, and compare/contrast.",
+      "verbs": ["classify", "compare", "contrast", "describe", "explain", "interpret", "paraphrase", "summarize", "translate"],
+      "recommendedModes": ["Quick Check", "Study Deck Quiz", "EXP Zone"]
+    },
+    {
+      "level": 3,
+      "tier": "Apply",
+      "shortLabel": "L3 Apply",
+      "xpMultiplier": 1.3,
+      "color": "#059669",
+      "description": "Use skills, formulas, or concepts in new scenarios, map/model data, and solve novel problems.",
+      "verbs": ["apply", "calculate", "construct", "demonstrate", "execute", "illustrate", "map", "model", "solve", "use"],
+      "recommendedModes": ["GEO Zone", "Applied Scenarios", "Skills Hub"]
+    },
+    {
+      "level": 4,
+      "tier": "Analyze",
+      "shortLabel": "L4 Analyze",
+      "xpMultiplier": 1.5,
+      "color": "#7c3aed",
+      "description": "Draw connections, detect bias or perspective, evaluate cause-and-effect, and dissect primary vs. secondary evidence.",
+      "verbs": ["analyze", "attribute", "corroborate", "deconstruct", "detect", "differentiate", "distinguish", "examine", "investigate", "source"],
+      "recommendedModes": ["GEO Zone", "EXP Zone Triage", "Project Zero", "Boss Battles"]
+    },
+    {
+      "level": 5,
+      "tier": "Evaluate",
+      "shortLabel": "L5 Evaluate",
+      "xpMultiplier": 1.75,
+      "color": "#d97706",
+      "description": "Critique arguments, weigh competing historical or scientific claims, and justify a position with evidence.",
+      "verbs": ["appraise", "argue", "assess", "critique", "defend", "evaluate", "judge", "justify", "prioritize", "weigh"],
+      "recommendedModes": ["Boss Battles", "Project Zero", "Debate / Evidence Trial"]
+    },
+    {
+      "level": 6,
+      "tier": "Create",
+      "shortLabel": "L6 Create",
+      "xpMultiplier": 2.0,
+      "color": "#be123c",
+      "description": "Formulate original compelling questions, design solutions or models, and synthesize new arguments or artifacts.",
+      "verbs": ["compose", "create", "design", "develop", "formulate", "generate", "hypothesize", "invent", "propose", "synthesize"],
+      "recommendedModes": ["Stump the Class Bounties", "Project Zero", "Original Inquiry"]
+    }
+  ],
+  "approvedLicenses": [
+    "Public Domain",
+    "CC0",
+    "CC-BY-4.0",
+    "CC-BY-3.0",
+    "CC-BY-SA-4.0",
+    "CC-BY-SA-3.0",
+    "USGov-Public-Domain",
+    "OER-Open"
+  ],
+  "oerRepositories": {
+    "primarySourcesHistoryCivics": [
+      { "id": "LOC", "name": "Library of Congress", "baseUrl": "https://www.loc.gov", "apiEndpoint": "https://www.loc.gov/search/?fo=json", "defaultLicense": "Public Domain" },
+      { "id": "NARA", "name": "National Archives (NARA)", "baseUrl": "https://www.archives.gov", "apiEndpoint": "https://catalog.archives.gov/api/v2/records/search", "defaultLicense": "USGov-Public-Domain" },
+      { "id": "Smithsonian_Open_Access", "name": "Smithsonian Open Access", "baseUrl": "https://www.si.edu/openaccess", "apiEndpoint": "https://api.si.edu/openaccess/api/v1.0/search", "defaultLicense": "CC0" },
+      { "id": "DPLA", "name": "Digital Public Library of America", "baseUrl": "https://dp.la", "defaultLicense": "Public Domain" },
+      { "id": "Europeana", "name": "Europeana", "baseUrl": "https://www.europeana.eu", "defaultLicense": "Public Domain" },
+      { "id": "Chronicling_America", "name": "Chronicling America (LOC)", "baseUrl": "https://chroniclingamerica.loc.gov", "apiEndpoint": "https://chroniclingamerica.loc.gov/search/pages/results/?format=json", "defaultLicense": "Public Domain" },
+      { "id": "Avalon_Project", "name": "Yale Avalon Project", "baseUrl": "https://avalon.law.yale.edu", "defaultLicense": "Public Domain" },
+      { "id": "US_Census_GovInfo", "name": "U.S. Census / GovInfo", "baseUrl": "https://www.govinfo.gov", "defaultLicense": "USGov-Public-Domain" }
+    ],
+    "literatureHumanities": [
+      { "id": "Project_Gutenberg", "name": "Project Gutenberg", "baseUrl": "https://www.gutenberg.org", "apiEndpoint": "https://gutendex.com/books/", "defaultLicense": "Public Domain" },
+      { "id": "Internet_Archive", "name": "Internet Archive", "baseUrl": "https://archive.org", "defaultLicense": "Public Domain" },
+      { "id": "Standard_Ebooks", "name": "Standard Ebooks", "baseUrl": "https://standardebooks.org", "defaultLicense": "CC0" },
+      { "id": "Perseus_Digital_Library", "name": "Perseus Digital Library", "baseUrl": "https://www.perseus.tufts.edu", "defaultLicense": "CC-BY-SA-3.0" },
+      { "id": "Public_Domain_Review", "name": "The Public Domain Review", "baseUrl": "https://publicdomainreview.org", "defaultLicense": "Public Domain" }
+    ],
+    "stemGeography": [
+      { "id": "NASA", "name": "NASA Open Data & Images", "baseUrl": "https://images.nasa.gov", "apiEndpoint": "https://images-api.nasa.gov/search", "defaultLicense": "USGov-Public-Domain" },
+      { "id": "NOAA", "name": "NOAA National Centers for Environmental Information", "baseUrl": "https://www.noaa.gov", "defaultLicense": "USGov-Public-Domain" },
+      { "id": "USGS", "name": "U.S. Geological Survey", "baseUrl": "https://www.usgs.gov", "defaultLicense": "USGov-Public-Domain" },
+      { "id": "NIH_PMC", "name": "NIH / PubMed Central Open Access", "baseUrl": "https://pmc.ncbi.nlm.nih.gov", "defaultLicense": "CC-BY-4.0" },
+      { "id": "OpenStax", "name": "OpenStax", "baseUrl": "https://openstax.org", "defaultLicense": "CC-BY-4.0" },
+      { "id": "CK12", "name": "CK-12 Foundation", "baseUrl": "https://www.ck12.org", "defaultLicense": "OER-Open" },
+      { "id": "PhET", "name": "PhET Interactive Simulations", "baseUrl": "https://phet.colorado.edu", "defaultLicense": "CC-BY-4.0" },
+      { "id": "Natural_Earth_OSM", "name": "Natural Earth / OpenStreetMap", "baseUrl": "https://www.naturalearthdata.com", "defaultLicense": "Public Domain" }
+    ],
+    "crossDisciplinaryOerMedia": [
+      { "id": "OER_Commons", "name": "OER Commons", "baseUrl": "https://oercommons.org", "defaultLicense": "CC-BY-4.0" },
+      { "id": "Wikimedia_Commons", "name": "Wikimedia Commons", "baseUrl": "https://commons.wikimedia.org", "apiEndpoint": "https://commons.wikimedia.org/w/api.php", "defaultLicense": "CC-BY-SA-4.0" },
+      { "id": "Wikisource", "name": "Wikisource", "baseUrl": "https://en.wikisource.org", "apiEndpoint": "https://en.wikisource.org/w/api.php", "defaultLicense": "Public Domain" },
+      { "id": "MIT_OCW", "name": "MIT OpenCourseWare", "baseUrl": "https://ocw.mit.edu", "defaultLicense": "CC-BY-4.0" },
+      { "id": "Khan_Academy_Open", "name": "Khan Academy Open-Licensed Curricula", "baseUrl": "https://www.khanacademy.org", "defaultLicense": "CC-BY-4.0" }
+    ]
+  }
+}

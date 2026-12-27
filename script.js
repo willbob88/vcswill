@@ -613,7 +613,15 @@
       return "<li>" + SHELL.formatRichText(s) + "</li>";
     }).join("");
 
-    var ssLabel = { civics: "Civics", economics: "Economics", geography: "Geography", history: "History" }[sk.ssDomain] || "Social Studies";
+    var reg = window.VCS_CURRICULUM_REGISTRY;
+    if (reg && typeof reg.normalizeItem === "function") {
+      reg.normalizeItem(sk, "core_skill");
+    }
+    var bloomInfo = reg && typeof reg.getBloomInfo === "function"
+      ? reg.getBloomInfo(sk.bloom_level)
+      : { level: 3, tier: "Apply", shortLabel: "L3 Apply", xpMultiplier: 1.3 };
+
+    var ssLabel = sk.sub_discipline || ({ civics: "Civics", economics: "Economics", geography: "Geography", history: "History" }[sk.ssDomain] || "Social Studies");
     var fwChips = ["C3"];
     var hay = ((sk.title || "") + " " + (sk.tag || "") + " " + (sk.summary || "") + " " + (sk.template || "")).toLowerCase();
     if (hay.indexOf("sift") !== -1 || hay.indexOf("corroborat") !== -1 || hay.indexOf("sourc") !== -1 || hay.indexOf("lateral") !== -1) fwChips.push("DIG/SHEG");
@@ -625,6 +633,7 @@
     var fwChipsHtml = fwChips.slice(0, 3).map(function (fw) {
       return '<span class="skill-fw-chip" title="Aligned framework: ' + SHELL.escapeHtml(fw) + '">' + SHELL.escapeHtml(fw) + '</span>';
     }).join("");
+    var bloomChipHtml = '<span class="v2-bloom-chip v2-bloom-chip--l' + bloomInfo.level + '" title="Bloom\'s Taxonomy: ' + SHELL.escapeHtml(bloomInfo.tier) + ' (' + bloomInfo.xpMultiplier + 'x mastery weight)">' + SHELL.escapeHtml(bloomInfo.shortLabel) + '</span>';
 
     details.innerHTML =
       '<summary class="skill-summary">' +
@@ -642,7 +651,8 @@
       '<div class="skill-body">' +
         '<div class="skill-body-toolbar">' +
           '<div class="skill-toolbar-pills">' +
-            '<span class="skill-ss-pill">Domain: ' + ssLabel + '</span>' +
+            '<span class="skill-ss-pill">Domain: ' + SHELL.escapeHtml(ssLabel) + '</span>' +
+            bloomChipHtml +
             fwChipsHtml +
           '</div>' +
           '<button type="button" class="read-aloud-btn" data-speak-id="' + SHELL.escapeHtml(sk.id) + '" aria-pressed="false">' +

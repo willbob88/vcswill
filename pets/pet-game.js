@@ -330,13 +330,18 @@
     if (sumCard) sumCard.hidden = true;
 
     var q = pickExpQuestion(st);
+    var reg = window.VCS_CURRICULUM_REGISTRY;
+    if (reg && typeof reg.normalizeItem === "function") {
+      reg.normalizeItem(q, "exp_zone");
+    }
     expState.current = q;
     expState.order = shuffleIndices(q.choices.length);
     expState.answered = false;
     expState.graceReady = false;
 
     var domNames = { civics: "Civics", economics: "Economics", geography: "Geography", history: "History" };
-    document.getElementById("exp-q-domain").textContent = "Grade " + q.grade + " · " + (domNames[q.ssDomain] || "Social Studies");
+    var domainLabel = q.sub_discipline || domNames[q.ssDomain] || q.subject_area || "Social Studies";
+    document.getElementById("exp-q-domain").textContent = "Grade " + q.grade + " · " + domainLabel;
     var ctTag = document.getElementById("exp-q-ct");
     if (q.isExpansion && q.source && q.source.framework) {
       ctTag.hidden = false;
@@ -344,6 +349,14 @@
     } else {
       ctTag.hidden = !q.criticalThinking;
       ctTag.textContent = q.fallacyTag ? "Logic: " + q.fallacyTag : "Critical Thinking";
+    }
+    var bloomEl = document.getElementById("exp-q-bloom");
+    if (bloomEl && reg && typeof reg.getBloomInfo === "function") {
+      var bInfo = reg.getBloomInfo(q.bloom_level);
+      bloomEl.hidden = false;
+      bloomEl.className = "v2-bloom-chip v2-bloom-chip--l" + bInfo.level;
+      bloomEl.textContent = bInfo.shortLabel;
+      bloomEl.title = "Bloom's Taxonomy: " + bInfo.tier + " (" + bInfo.xpMultiplier + "x XP bonus)";
     }
 
     var graceBadge = document.getElementById("exp-grace-badge");
@@ -461,8 +474,11 @@
           ? window.VCS_ROTATION.getActiveBonusEvent()
           : null;
         var eventMult = activeEv ? (Number(activeEv.multiplier) || 1) : 1;
+        var bloomMult = (window.VCS_CURRICULUM_REGISTRY && typeof window.VCS_CURRICULUM_REGISTRY.getBloomMultiplier === "function")
+          ? window.VCS_CURRICULUM_REGISTRY.getBloomMultiplier(q.bloom_level)
+          : 1.0;
 
-        xpGain = Math.round(18 * multInfo.mult * blitzBonus * eventMult);
+        xpGain = Math.round(18 * multInfo.mult * blitzBonus * eventMult * bloomMult);
         coinGain = Math.round(12 * multInfo.mult * STATE.getStreakMultiplier(s));
         dropGain = 1;
 
