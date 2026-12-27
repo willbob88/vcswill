@@ -53,16 +53,20 @@ service cloud.firestore {
 
       allow create: if isSignedIn()
         && isValidNickname(studentId)
+        && request.resource.data.keys().size() <= 40
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.pinHash is string
         && request.resource.data.pinHash.size() == 64
         && request.resource.data.xp <= 100
         && request.resource.data.coins <= 100
-        && request.resource.data.teacherSealedNodes.size() == 0;
+        && request.resource.data.teacherSealedNodes is list
+        && request.resource.data.teacherSealedNodes.size() == 0
+        && request.resource.data.curriculumArchitect == false;
 
       allow update: if isTeacher() || (
         isSignedIn()
         && isValidNickname(studentId)
+        && request.resource.data.keys().size() <= 40
         && (
           resource.data.ownerUid == request.auth.uid
           || request.resource.data.pinHash == resource.data.pinHash

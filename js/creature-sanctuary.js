@@ -22,6 +22,7 @@ import {
   isDeviceUnlocked,
   verifyDevicePasscode,
   loginOrCreateStudent,
+  restoreStudentSession,
   saveStudentDebounced,
   exportSaveCrystal,
   importSaveCrystal,
@@ -101,6 +102,18 @@ const EASTER_EGGS = [
     title: "Secret of the 1777 Vermont Constitution",
     fact: "Vermont's 1777 Constitution was the first in North America to explicitly ban adult slavery and establish universal manhood suffrage!",
     charm: "🧭 Explorer's Brass Compass"
+  },
+  {
+    id: "egg-turtle",
+    title: "Bitawbagok — The Waters Between",
+    fact: "Long before 1609, the Abenaki people named Lake Champlain 'Bitawbagok' (The Waters Between) and navigated its islands by birchbark canoe.",
+    charm: "🐢 Abenaki Star Shell"
+  },
+  {
+    id: "egg-tambora",
+    title: "1816: Vermont's Year Without a Summer",
+    fact: "After Mount Tambora erupted in Indonesia in 1815, volcanic ash cooled the globe so much that snow fell across Vermont in June 1816!",
+    charm: "❄️ Volcanic Frost Prism"
   }
 ];
 
@@ -114,6 +127,44 @@ let qWallItems = [];
 let entryPin = [];
 let entryGrade = "6";
 let compassClicks = 0;
+let turtleClicks = 0;
+let raidClicks = 0;
+
+function showToast(msg, isError = false) {
+  let stack = document.getElementById("vcs-toast-stack");
+  if (!stack) {
+    stack = document.createElement("div");
+    stack.id = "vcs-toast-stack";
+    stack.className = "vcs-toast-stack";
+    stack.setAttribute("aria-live", "polite");
+    document.body.appendChild(stack);
+  }
+  const el = document.createElement("div");
+  el.className = "vcs-toast" + (isError ? " vcs-toast--error" : "");
+  el.textContent = msg;
+  stack.appendChild(el);
+  setTimeout(() => { el.remove(); }, 3800);
+}
+
+function unlockEasterEgg(eggIndex) {
+  const egg = EASTER_EGGS[eggIndex];
+  if (!egg || !profile) return;
+  profile.easterEggs = Array.isArray(profile.easterEggs) ? profile.easterEggs : [];
+  const isNew = !profile.easterEggs.includes(egg.id);
+  if (isNew) {
+    profile.easterEggs.push(egg.id);
+    profile.coins = (profile.coins || 0) + 25;
+    saveStudentDebounced(profile);
+  }
+  window.VCS_CREATURE_ENGINE?.playSfx("evolve");
+  openModal(`
+    <h2>✨ Secret Historical Easter Egg (${profile.easterEggs.length}/3)!</h2>
+    <h3>${esc(egg.title)}</h3>
+    <p>${esc(egg.fact)}</p>
+    <p style="color:var(--vcs-accent-2);font-weight:800;">Unlocked Charm: ${esc(egg.charm)}${isNew ? " (+25 Coins)" : " (Already Collected)"}</p>
+    <button type="button" class="vcs-btn" id="egg-close">Awesome!</button>
+  `, (panel) => panel.querySelector("#egg-close")?.addEventListener("click", closeModal));
+}
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -277,13 +328,28 @@ function renderEntryGate() {
   });
 
   root.querySelector("#gate-import-crystal")?.addEventListener("click", () => {
-    const code = prompt("Paste your VCS Save Crystal backup code:");
-    if (!code) return;
-    const res = importSaveCrystal(code);
-    if (!res.ok) { alert("Could not import Save Crystal: " + res.error); return; }
-    profile = res.profile;
-    applyTheme(profile.theme);
-    renderAppShell();
+    openModal(`
+      <h2 style="margin-top:0;">💎 Import Save Crystal</h2>
+      <p style="font-size:0.84rem;color:var(--vcs-muted);">Paste your emergency Save Crystal code below to restore your creature on this browser:</p>
+      <textarea id="imp-crystal-input" class="vcs-input" rows="4" placeholder="VCS-CRYSTAL-V2:..."></textarea>
+      <div id="imp-crystal-err" class="vcs-error-msg"></div>
+      <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+        <button type="button" class="vcs-btn vcs-btn--gold" id="imp-crystal-go">Restore Creature</button>
+        <button type="button" class="vcs-btn vcs-btn--ghost" id="imp-crystal-cancel">Cancel</button>
+      </div>
+    `, (panel) => {
+      panel.querySelector("#imp-crystal-cancel")?.addEventListener("click", closeModal);
+      panel.querySelector("#imp-crystal-go")?.addEventListener("click", () => {
+        const res = importSaveCrystal(panel.querySelector("#imp-crystal-input").value);
+        if (!res.ok) { panel.querySelector("#imp-crystal-err").textContent = res.error; return; }
+        profile = res.profile;
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({ studentId: profile.studentId, pinHash: profile.pinHash }));
+        applyTheme(profile.theme);
+        closeModal();
+        showToast("💎 Save Crystal restored cleanly!");
+        renderAppShell();
+      });
+    });
   });
 
   root.querySelector("#gate-teacher-btn")?.addEventListener("click", openTeacherModal);
@@ -296,13 +362,14 @@ function renderAppShell() {
   const root = document.getElementById("vcs-app-root");
   const fogRemaining = Math.max(0.1, (raidState.currentHp || 0) / Math.max(1, raidState.maxHp || 5000));
   window.VCS_CREATURE_ENGINE?.setStaticFogLevel(fogRemaining);
+  const soundOff = localStorage.getItem("vcs_v2_sound") === "off";
 
   root.innerHTML = `
     <div class="vcs-app-shell">
       <header class="vcs-hud-bar">
         <div class="vcs-container vcs-hud-inner">
-          <button type="button" class="vcs-hud-brand" id="hud-home-btn">
-            <span>🐢</span> <span>Vermont Creature School</span>
+          <button type="button" class="vcs-hud-brand" id="hud-home-btn" title="Vermont Creature School Sanctuary">
+            <span id="hud-turtle-icon">🐢</span> <span>Vermont Creature School</span>
           </button>
 
           <nav class="vcs-hud-nav" aria-label="Sanctuary Navigation">
@@ -315,11 +382,12 @@ function renderAppShell() {
           </nav>
 
           <div class="vcs-hud-stats">
-            <span class="vcs-stat-chip" title="Grade ${esc(profile.grade)}">Gr.${esc(profile.grade)}</span>
+            <button type="button" class="vcs-stat-chip" id="hud-grade-btn" title="Click to switch Grade Level (6 / 8 / 9 / 12)" style="cursor:pointer;">Gr.${esc(profile.grade)}</button>
             <span class="vcs-stat-chip" title="Mastery Experience">⚡ ${profile.xp || 0} XP</span>
             <span class="vcs-stat-chip" title="Vault Coins" data-hide-on-focus-lock="true">🪙 ${profile.coins || 0}</span>
             <span class="vcs-stat-chip" title="Flame Aura Streak">🔥 ${profile.streak || 1}d</span>
-            <button type="button" class="vcs-nav-pill" id="hud-theme-btn" title="Switch Vibrant Arcane / Obsidian Vanguard theme">🎨</button>
+            <button type="button" class="vcs-nav-pill" id="hud-sound-btn" title="${soundOff ? "Unmute sound effects" : "Mute sound effects"}" aria-label="Toggle sound">${soundOff ? "🔇" : "🔊"}</button>
+            <button type="button" class="vcs-nav-pill" id="hud-theme-btn" title="Switch Vibrant Arcane / Obsidian Vanguard theme" aria-label="Switch theme">🎨</button>
             <button type="button" class="vcs-nav-pill" id="hud-logout-btn" title="Switch Explorer / Log Out">Log Out</button>
           </div>
         </div>
@@ -331,7 +399,7 @@ function renderAppShell() {
 
       <footer class="vcs-footer">
         <div class="vcs-container vcs-footer-inner">
-          <span><strong>Vermont Creature School</strong> · Vermont Commons School · Signed in as <strong>${esc(profile.displayName)}</strong></span>
+          <span><strong>Vermont Creature School</strong> · Vermont Commons School · Signed in as <strong>${esc(profile.displayName)}</strong>${profile.curriculumArchitect ? " · 🏛️ Curriculum Architect" : ""}</span>
           <div style="display:flex;gap:0.5rem;align-items:center;">
             <button type="button" class="vcs-easter-compass" id="footer-easter-compass" title="An ancient brass compass...">🧭</button>
             <button type="button" class="vcs-nav-pill" id="footer-teacher-btn">🛡️ Teacher Panel</button>
@@ -345,16 +413,40 @@ function renderAppShell() {
     </div>
   `;
 
-  root.querySelector("#hud-home-btn")?.addEventListener("click", () => { currentView = "sanctuary"; renderAppShell(); });
+  root.querySelector("#hud-home-btn")?.addEventListener("click", () => {
+    turtleClicks += 1;
+    if (turtleClicks === 5) {
+      turtleClicks = 0;
+      unlockEasterEgg(1);
+      return;
+    }
+    currentView = "sanctuary";
+    renderAppShell();
+  });
   root.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.addEventListener("click", () => {
       currentView = btn.dataset.nav;
       renderAppShell();
     });
   });
+  root.querySelector("#hud-grade-btn")?.addEventListener("click", () => {
+    const order = ["6", "8", "9", "12"];
+    const nextG = order[(order.indexOf(String(profile.grade)) + 1) % order.length];
+    profile.grade = nextG;
+    saveStudentDebounced(profile);
+    showToast(`Switched active curriculum filter to Grade ${nextG}`);
+    renderAppShell();
+  });
+  root.querySelector("#hud-sound-btn")?.addEventListener("click", () => {
+    const nextOff = localStorage.getItem("vcs_v2_sound") !== "off";
+    localStorage.setItem("vcs_v2_sound", nextOff ? "off" : "on");
+    showToast(nextOff ? "🔇 Sound effects muted" : "🔊 Sound effects enabled");
+    renderAppShell();
+  });
   root.querySelector("#hud-theme-btn")?.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "obsidian-vanguard" ? "vibrant-arcane" : "obsidian-vanguard";
     applyTheme(next);
+    showToast(next === "obsidian-vanguard" ? "🎨 Theme: Obsidian Vanguard (9–12)" : "🎨 Theme: Vibrant Arcane (6–8)");
   });
   root.querySelector("#hud-logout-btn")?.addEventListener("click", () => {
     sessionStorage.removeItem(SESSION_KEY);
@@ -366,22 +458,8 @@ function renderAppShell() {
   root.querySelector("#footer-easter-compass")?.addEventListener("click", () => {
     compassClicks += 1;
     if (compassClicks === 3) {
-      const egg = EASTER_EGGS[0];
-      profile.easterEggs = Array.isArray(profile.easterEggs) ? profile.easterEggs : [];
-      if (!profile.easterEggs.includes(egg.id)) {
-        profile.easterEggs.push(egg.id);
-        profile.coins = (profile.coins || 0) + 25;
-        saveStudentDebounced(profile);
-      }
-      window.VCS_CREATURE_ENGINE?.playSfx("evolve");
-      openModal(`
-        <h2>🧭 Secret Historical Easter Egg Unlocked!</h2>
-        <h3>${esc(egg.title)}</h3>
-        <p>${esc(egg.fact)}</p>
-        <p style="color:var(--vcs-accent-2);font-weight:800;">Unlocked Charm: ${esc(egg.charm)} (+25 Coins)</p>
-        <button type="button" class="vcs-btn" id="egg-close">Awesome!</button>
-      `, (panel) => panel.querySelector("#egg-close")?.addEventListener("click", closeModal));
       compassClicks = 0;
+      unlockEasterEgg(0);
     }
   });
 
@@ -417,11 +495,11 @@ function renderSanctuaryView(host) {
       <div class="vcs-raid-top">
         <div>
           <span style="font-family:var(--vcs-font-mono);font-size:0.72rem;color:var(--vcs-accent-2);text-transform:uppercase;">Live Co-op Class Raid · ${esc(raidState.title)}</span>
-          <h2 style="margin:0.15rem 0 0;font-size:1.1rem;">${esc(raidState.bossName)} — Static Fog Cleared: ${clearedPct}%</h2>
+          <h2 id="raid-cleared-title" style="margin:0.15rem 0 0;font-size:1.1rem;cursor:pointer;" title="The Static weakens as your class answers accurately">${esc(raidState.bossName)} — Static Fog Cleared: ${clearedPct}%</h2>
         </div>
-        <span class="vcs-stat-chip">HP ${raidState.currentHp} / ${raidState.maxHp} · ${raidState.totalHits} Class Hits</span>
+        <span class="vcs-stat-chip" id="raid-hp-text">HP ${raidState.currentHp} / ${raidState.maxHp} · ${raidState.totalHits} Class Hits</span>
       </div>
-      <div class="vcs-bar-track"><div class="vcs-bar-fill" style="width:${raidPct}%;"></div></div>
+      <div class="vcs-bar-track"><div class="vcs-bar-fill" id="raid-hp-fill" style="width:${raidPct}%;"></div></div>
       <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--vcs-muted);margin-top:0.35rem;flex-wrap:wrap;gap:0.4rem;">
         <span>Every mastered node &amp; boss hit weakens the World Boss across all classmates' screens!</span>
         <span>Class Perk: <strong>${esc(raidState.unlockedPerk)}</strong></span>
@@ -462,6 +540,14 @@ function renderSanctuaryView(host) {
       }).join("")}
     </div>
   `;
+
+  host.querySelector("#raid-cleared-title")?.addEventListener("click", () => {
+    raidClicks += 1;
+    if (raidClicks === 3) {
+      raidClicks = 0;
+      unlockEasterEgg(2);
+    }
+  });
 
   host.querySelector("#sanctuary-resume-btn")?.addEventListener("click", () => {
     activeCreatureId = profile.lastActivity.creatureId || "sovereign-sphinx";
@@ -552,12 +638,13 @@ function renderDomainView(host) {
     if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.open === "function") {
       window.VCS_GEO_ZONE.open();
     } else {
-      alert("GEO Zone Map is loading—please try again in a moment.");
+      showToast("GEO Zone Map is loading—please try again in a moment.", true);
     }
   });
 
   /* Harvard Project Zero routine completion -> grants +15% Clarity Aura for 20 min */
   host.querySelector("#pz-complete-clarity-btn")?.addEventListener("click", () => {
+    const prevStage = profile.creatures["focus-fox"].stage || 1;
     profile.clarityAuraUntil = Date.now() + 20 * 60 * 1000;
     profile.playstyleStats.reflectionWins = (profile.playstyleStats.reflectionWins || 0) + 1;
     profile.xp = (profile.xp || 0) + 35;
@@ -565,8 +652,11 @@ function renderDomainView(host) {
     profile.creatures["focus-fox"].stage = window.VCS_CREATURE_ENGINE.getStageFromXp(profile.creatures["focus-fox"].xp);
     saveStudentDebounced(profile);
     window.VCS_CREATURE_ENGINE?.playSfx("evolve");
-    alert("🔮 +15% Clarity Aura activated for 20 minutes on all Social Studies battles!");
+    showToast("🔮 +15% Clarity Aura active for 20 min on all Social Studies battles!");
     renderAppShell();
+    if (profile.creatures["focus-fox"].stage > prevStage) {
+      showEvolutionModal("focus-fox", profile.creatures["focus-fox"].stage);
+    }
   });
 
   function getGradeFilteredQuestions(subDom) {
@@ -594,8 +684,9 @@ function renderDomainView(host) {
           profile.masteredNodes[currentTree.nodes[0].id] = true;
           profile.masteredNodes[currentTree.nodes[1].id] = true;
         }
-        applyTrialRewards(res, node);
+        const evolvedStage = applyTrialRewards(res, node);
         renderAppShell();
+        if (evolvedStage) showEvolutionModal(activeCreatureId, evolvedStage);
       }
     });
   });
@@ -617,8 +708,9 @@ function renderDomainView(host) {
         onCancel: () => { slot.innerHTML = ""; },
         onComplete: (res) => {
           if (res.won) profile.masteredNodes[node.id] = true;
-          applyTrialRewards(res, node);
+          const evolvedStage = applyTrialRewards(res, node);
           renderAppShell();
+          if (evolvedStage) showEvolutionModal(activeCreatureId, evolvedStage);
         }
       });
     });
@@ -647,7 +739,27 @@ function renderProjectZeroQuickStrip() {
   `;
 }
 
+function showEvolutionModal(creatureId, newStage) {
+  const engine = window.VCS_CREATURE_ENGINE;
+  const creature = SUBJECT_CREATURES.find((c) => c.id === creatureId);
+  const stageName = engine ? engine.STAGE_NAMES[newStage - 1] : `Stage ${newStage}`;
+  const branch = engine ? engine.getBranchIdentity(profile.playstyleStats, newStage) : null;
+  engine?.playSfx("evolve");
+  openModal(`
+    <div style="text-align:center;">
+      <span class="vcs-stat-chip">⚡ CREATURE EVOLUTION!</span>
+      <h2 style="margin:0.5rem 0 0.25rem;font-family:var(--vcs-font-display);">${esc(creature?.name || "Your Creature")} evolved to Stage ${newStage}: ${esc(stageName)}!</h2>
+      ${branch ? `<p style="color:${branch.color};font-weight:800;margin:0.2rem 0 0.6rem;">★ Playstyle Branch Awakened: ${esc(branch.label)}</p>` : ""}
+      <div class="vcs-creature-stage" style="margin:0.75rem auto;max-width:260px;">
+        ${engine ? engine.renderCreatureSvg(creatureId, { stage: newStage, halos: profile.halos || [], flameLevel: profile.flameAura?.level || 1, branch }) : ""}
+      </div>
+      <button type="button" class="vcs-btn vcs-btn--gold" id="evo-ok-btn">Continue Adventure!</button>
+    </div>
+  `, (p) => p.querySelector("#evo-ok-btn")?.addEventListener("click", closeModal));
+}
+
 function applyTrialRewards(res, node) {
+  let evolvedStage = null;
   profile.xp = (profile.xp || 0) + res.xpEarned;
   profile.coins = (profile.coins || 0) + res.coinsEarned;
   profile.nodeAttempts[node.id] = (profile.nodeAttempts[node.id] || 0) + (res.won ? 1 : 0);
@@ -658,13 +770,16 @@ function applyTrialRewards(res, node) {
   }
   const cObj = profile.creatures[activeCreatureId];
   if (cObj) {
+    const prevStage = cObj.stage || 1;
     cObj.xp = (cObj.xp || 0) + res.xpEarned;
     cObj.stage = window.VCS_CREATURE_ENGINE.getStageFromXp(cObj.xp);
+    if (cObj.stage > prevStage) evolvedStage = cObj.stage;
   }
   if (res.haloUnlocked && !(profile.halos || []).some((h) => h.id === res.haloUnlocked.id)) {
     profile.halos.push(res.haloUnlocked);
   }
   saveStudentDebounced(profile);
+  return evolvedStage;
 }
 
 /* Tier 5-6 Hybrid Verification: Self-Rubric -> Pending EXP -> Peer Guild Gate -> 4-Digit Teacher Seal */
@@ -710,7 +825,7 @@ function openCapstoneModal(node) {
       const text = panel.querySelector("#cap-text").value.trim();
       const checks = Array.from(panel.querySelectorAll(".cap-rubric")).map((c) => c.checked);
       if (text.length < 20 || checks.some((c) => !c)) {
-        alert("Please write at least 20 characters and check all 3 self-audit boxes.");
+        showToast("Write at least 20 characters and check all 3 self-audit boxes.", true);
         return;
       }
       await submitCapstoneOrBounty({
@@ -728,6 +843,7 @@ function openCapstoneModal(node) {
       saveStudentDebounced(profile);
       window.VCS_CREATURE_ENGINE?.playSfx("evolve");
       closeModal();
+      showToast("✍️ Capstone submitted! +90 Pending EXP earned (awaiting Teacher Seal).");
       renderAppShell();
     });
     panel.querySelector("#cap-seal-btn")?.addEventListener("click", async () => {
@@ -740,6 +856,7 @@ function openCapstoneModal(node) {
         if (!profile.teacherSealedNodes.includes(node.id)) profile.teacherSealedNodes.push(node.id);
         saveStudentDebounced(profile);
         panel.querySelector("#cap-seal-msg").textContent = "✓ Teacher Seal Verified! Pending EXP locked in as Mythic credit!";
+        showToast("🔏 Teacher Seal verified! Mythic credit unlocked!");
       } else {
         panel.querySelector("#cap-seal-msg").textContent = "Code did not match the current Teacher Seal. Ask your teacher for today's 4-digit code.";
       }
@@ -748,7 +865,7 @@ function openCapstoneModal(node) {
       await addPeerReview(subs[0].id, profile.displayName, [true, true, true]);
       profile.coins = (profile.coins || 0) + 25;
       saveStudentDebounced(profile);
-      alert("✓ Peer review logged! You earned +25 Scribe Coins.");
+      showToast("✓ Peer review logged! You earned +25 Scribe Coins.");
       closeModal();
       renderAppShell();
     });
@@ -775,6 +892,8 @@ function renderHallOfLegends(host) {
       </div>
     </div>
 
+    <div id="leg-redemption-slot" style="margin-bottom:0.85rem;"></div>
+
     <div class="vcs-tree-grid">
       <div class="vcs-node-card">
         <span style="font-size:0.74rem;color:var(--vcs-accent-2);font-weight:800;">👻 PERSONAL GHOST PACING</span>
@@ -790,7 +909,7 @@ function renderHallOfLegends(host) {
       <div class="vcs-node-card">
         <span style="font-size:0.74rem;color:var(--vcs-accent-2);font-weight:800;">💎 TROPHY HALOS &amp; MASTERY</span>
         <h3 style="margin:0.2rem 0 0;">${(profile.halos || []).length} Crystalline Halos · ${masteredCount} Nodes</h3>
-        <p style="margin:0;font-size:0.8rem;color:var(--vcs-muted);">Pending Tier 5–6 EXP: <strong>${profile.pendingXp || 0} XP</strong> · Teacher-Sealed: <strong>${(profile.teacherSealedNodes || []).length}</strong></p>
+        <p style="margin:0;font-size:0.8rem;color:var(--vcs-muted);">Pending Tier 5–6 EXP: <strong>${profile.pendingXp || 0} XP</strong> · Teacher-Sealed: <strong>${(profile.teacherSealedNodes || []).length}</strong> · Easter Eggs: <strong>${(profile.easterEggs || []).length}/3</strong></p>
       </div>
     </div>
   `;
@@ -807,14 +926,31 @@ function renderHallOfLegends(host) {
     `, (p) => p.querySelector("#crys-ok")?.addEventListener("click", closeModal));
   });
   host.querySelector("#leg-redemption-btn")?.addEventListener("click", () => {
-    profile.missedQueue = [];
-    profile.flameAura.gritPoints = (profile.flameAura.gritPoints || 0) + 40;
-    profile.flameAura.level = Math.min(5, 1 + Math.floor(profile.flameAura.gritPoints / 60));
-    profile.xp = (profile.xp || 0) + 40;
-    saveStudentDebounced(profile);
-    window.VCS_CREATURE_ENGINE?.playSfx("evolve");
-    alert("🔥 Redemption Quest complete! Your Flame Aura burned brighter (+40 XP)!");
-    renderAppShell();
+    const missedIds = new Set(profile.missedQueue || []);
+    const missedQs = (bank.questions || []).filter((q) => missedIds.has(q.id));
+    const slot = host.querySelector("#leg-redemption-slot");
+    launchBossOrNodeTrial({
+      hostEl: slot,
+      profile,
+      creatureId: "sovereign-sphinx",
+      node: { id: "redemption-quest", bloomsTier: 3, bloomsName: "Redemption", title: "Flame Aura Redemption Quest" },
+      boss: null,
+      questions: missedQs.length ? missedQs : (bank.questions || []).slice(0, 4),
+      onCancel: () => { slot.innerHTML = ""; },
+      onComplete: (res) => {
+        if (res.won) {
+          profile.missedQueue = [];
+          profile.flameAura.gritPoints = (profile.flameAura.gritPoints || 0) + 45;
+          profile.flameAura.redemptions = (profile.flameAura.redemptions || 0) + 1;
+          profile.flameAura.level = Math.min(5, 1 + Math.floor(profile.flameAura.gritPoints / 60));
+          showToast("🔥 Redemption Quest conquered! Your Flame Aura burned brighter!");
+        }
+        profile.xp = (profile.xp || 0) + res.xpEarned;
+        profile.coins = (profile.coins || 0) + res.coinsEarned;
+        saveStudentDebounced(profile);
+        renderAppShell();
+      }
+    });
   });
 }
 
@@ -843,13 +979,17 @@ function renderCreatureVault(host) {
   host.querySelectorAll("[data-buy]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = VAULT_ITEMS.find((x) => x.id === btn.dataset.buy);
-      if (!item || (profile.coins || 0) < item.cost) { alert("Not enough Coins yet—master a node or beat a Boss!"); return; }
+      if (!item || (profile.coins || 0) < item.cost) {
+        showToast("Not enough Coins yet—master a node or beat a Grandmaster!", true);
+        return;
+      }
       profile.coins -= item.cost;
       if (item.id === "perk-freeze") profile.perks.streakFreeze = (profile.perks.streakFreeze || 0) + 1;
       else if (item.id === "perk-5050") profile.perks.hint5050 = (profile.perks.hint5050 || 0) + 1;
       else profile.ownedCosmetics.push(item.id);
       saveStudentDebounced(profile);
       window.VCS_CREATURE_ENGINE?.playSfx("hit");
+      showToast(`✓ Acquired ${item.name}!`);
       renderAppShell();
     });
   });
@@ -886,6 +1026,7 @@ function renderQuestionWallView(host) {
     const val = host.querySelector("#qw-input").value.trim();
     if (!val) return;
     qWallItems = await postToQuestionWall({ text: val, author: profile.displayName, grade: profile.grade });
+    showToast("💬 Question posted to the live board!");
     renderQuestionWallView(host);
   });
   host.querySelectorAll("[data-upvote]").forEach((btn) => {
@@ -896,7 +1037,7 @@ function renderQuestionWallView(host) {
   });
   host.querySelector("#bounty-submit-btn")?.addEventListener("click", async () => {
     const val = host.querySelector("#bounty-text").value.trim();
-    if (val.length < 15) { alert("Please include both a question and answer!"); return; }
+    if (val.length < 15) { showToast("Include both your question and answer (15+ chars).", true); return; }
     await submitCapstoneOrBounty({
       type: "bounty",
       studentId: profile.studentId,
@@ -906,7 +1047,7 @@ function renderQuestionWallView(host) {
       content: val
     });
     host.querySelector("#bounty-text").value = "";
-    alert("✓ Sent to the Teacher Review Queue!");
+    showToast("🏛️ Sent to the Teacher Review Queue! Approve = Curriculum Architect badge!");
   });
 }
 
@@ -938,19 +1079,7 @@ function renderCodexView(host) {
 /* ==========================================================================
    MODAL & TEACHER ADMIN HELPERS
    ========================================================================== */
-function openModal(html, wireFn) {
-  const bd = document.getElementById("vcs-modal-backdrop");
-  const panel = document.getElementById("vcs-modal-panel");
-  if (!bd || !panel) return;
-  panel.innerHTML = html;
-  bd.hidden = false;
-  if (typeof wireFn === "function") wireFn(panel);
-}
-function closeModal() {
-  const bd = document.getElementById("vcs-modal-backdrop");
-  if (bd) bd.hidden = true;
-}
-function openTeacherModal() {
+function ensureModalNodes() {
   let bd = document.getElementById("vcs-modal-backdrop");
   let panel = document.getElementById("vcs-modal-panel");
   if (!bd) {
@@ -962,14 +1091,32 @@ function openTeacherModal() {
     bd = wrap;
     panel = wrap.querySelector("#vcs-modal-panel");
   }
+  return { bd, panel };
+}
+function openModal(html, wireFn) {
+  const { bd, panel } = ensureModalNodes();
+  panel.innerHTML = html;
+  bd.hidden = false;
+  if (typeof wireFn === "function") wireFn(panel);
+}
+function closeModal() {
+  const bd = document.getElementById("vcs-modal-backdrop");
+  if (bd) bd.hidden = true;
+}
+function openTeacherModal() {
+  const { bd, panel } = ensureModalNodes();
   bd.hidden = false;
   renderTeacherAdminPanel(panel, closeModal);
 }
 
 /* ==========================================================================
-   BOOT SEQUENCE
+   BOOT SEQUENCE (Session Restore + Offline PWA Service Worker + Live Sync)
    ========================================================================== */
 async function boot() {
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+
   window.VCS_CREATURE_ENGINE?.startAmbientCanvas("vcs-ambient-canvas");
   await Promise.all([loadBank(), probePluginSubjects(), initFirebase()]);
 
@@ -980,6 +1127,14 @@ async function boot() {
     raidState = r;
     const fogRem = Math.max(0.1, (r.currentHp || 0) / Math.max(1, r.maxHp || 5000));
     window.VCS_CREATURE_ENGINE?.setStaticFogLevel(fogRem);
+    /* Reactive live DOM update on Sanctuary Raid bar */
+    const raidPct = Math.round(((r.currentHp || 0) / Math.max(1, r.maxHp || 5000)) * 100);
+    const fill = document.getElementById("raid-hp-fill");
+    const hpText = document.getElementById("raid-hp-text");
+    const titleEl = document.getElementById("raid-cleared-title");
+    if (fill) fill.style.width = raidPct + "%";
+    if (hpText) hpText.textContent = `HP ${r.currentHp} / ${r.maxHp} · ${r.totalHits} Class Hits`;
+    if (titleEl) titleEl.textContent = `${r.bossName} — Static Fog Cleared: ${100 - raidPct}%`;
   });
   subscribeQuestionWall("vcs-main-room", (items) => { qWallItems = items; });
 
@@ -992,13 +1147,25 @@ async function boot() {
     }
   });
 
-  if (window.location.hash === "#teacher-admin") {
-    renderEntryGate();
-    openTeacherModal();
-    return;
-  }
+  /* Restore active student session cleanly on page refresh */
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+    if (saved && saved.studentId && saved.pinHash) {
+      const restored = await restoreStudentSession(saved.studentId, saved.pinHash);
+      if (restored) {
+        profile = restored;
+        applyTheme(profile.theme);
+        renderAppShell();
+        if (window.location.hash === "#teacher-admin") openTeacherModal();
+        return;
+      }
+    }
+  } catch { /* fallback to Entry Gate */ }
 
   renderEntryGate();
+  if (window.location.hash === "#teacher-admin") {
+    openTeacherModal();
+  }
 }
 
 boot();

@@ -258,6 +258,31 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade }) {
   return { ok: true, isNew: true, mode: "local", profile };
 }
 
+/* Restore active student session cleanly on page refresh */
+export async function restoreStudentSession(studentId, pinHash) {
+  if (!studentId || !pinHash) return null;
+  const vault = readLocal(LOCAL_VAULT_KEY, {});
+  const localMatch = vault[studentId] && vault[studentId].pinHash === pinHash ? vault[studentId] : null;
+  const ok = await initFirebase();
+  if (ok) {
+    try {
+      const ref = fb.fsMod.doc(fb.db, "students", studentId);
+      const snap = await fb.fsMod.getDoc(ref);
+      if (snap.exists() && snap.data().pinHash === pinHash) {
+        const data = snap.data();
+        lastSyncSnapshot = { xp: data.xp || 0, coins: data.coins || 0, ts: Date.now() };
+        vault[studentId] = data;
+        writeLocal(LOCAL_VAULT_KEY, vault);
+        return data;
+      }
+    } catch { /* fallback to localMatch */ }
+  }
+  if (localMatch) {
+    lastSyncSnapshot = { xp: localMatch.xp || 0, coins: localMatch.coins || 0, ts: Date.now() };
+  }
+  return localMatch;
+}
+
 function createDefaultProfile(normId, displayName, pinHash, ownerUid, grade) {
   const g = String(grade || "6");
   const defaultTheme = (g === "9" || g === "12") ? "obsidian-vanguard" : "vibrant-arcane";
@@ -536,13 +561,48 @@ export async function addPeerReview(submissionId, reviewerName, checks) {
 
 export async function sealSubmissionAsTeacher(submissionId) {
   const subs = readLocal(LOCAL_SUBS_KEY, []);
-  const next = subs.map((s) => s.id === submissionId ? { ...s, teacherSealed: true, sealedAt: new Date().toISOString() } : s);
+  let targetSub = null;
+  const next = subs.map((s) => {
+    if (s.id !== submissionId) return s;
+    targetSub = { ...s, teacherSealed: true, sealedAt: new Date().toISOString() };
+    return targetSub;
+  });
   writeLocal(LOCAL_SUBS_KEY, next);
+
+  /* Automatically award Curriculum Architect badge + bonus XP/Coins to the author student */
+  if (targetSub && targetSub.studentId) {
+    const vault = readLocal(LOCAL_VAULT_KEY, {});
+    const stu = vault[targetSub.studentId];
+    if (stu) {
+      if (targetSub.type === "bounty") {
+        stu.curriculumArchitect = true;
+        stu.xp = (stu.xp || 0) + 100;
+        stu.coins = (stu.coins || 0) + 50;
+      } else {
+        stu.xp = (stu.xp || 0) + (stu.pendingXp || 90);
+        stu.pendingXp = 0;
+        stu.teacherSealedNodes = Array.isArray(stu.teacherSealedNodes) ? stu.teacherSealedNodes : [];
+        if (targetSub.nodeId && !stu.teacherSealedNodes.includes(targetSub.nodeId)) {
+          stu.teacherSealedNodes.push(targetSub.nodeId);
+        }
+      }
+      vault[targetSub.studentId] = stu;
+      writeLocal(LOCAL_VAULT_KEY, vault);
+    }
+  }
+
   const ok = await initFirebase();
   if (ok) {
     try {
       const ref = fb.fsMod.doc(fb.db, "submissions", submissionId);
       await fb.fsMod.updateDoc(ref, { teacherSealed: true, sealedAt: new Date().toISOString() });
+      if (targetSub && targetSub.studentId) {
+        const sRef = fb.fsMod.doc(fb.db, "students", targetSub.studentId);
+        const patch = targetSub.type === "bounty"
+          ? { curriculumArchitect: true, xp: fb.fsMod.increment(100), coins: fb.fsMod.increment(50) }
+          : { pendingXp: 0, xp: fb.fsMod.increment(90) };
+        await fb.fsMod.updateDoc(sRef, patch).catch(() => {});
+      }
     } catch { /* ignore */ }
   }
   return next;

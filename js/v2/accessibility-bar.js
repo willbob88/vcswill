@@ -45,8 +45,8 @@ window.VCS_A11Y = (function () {
     var sel = (window.getSelection && window.getSelection().toString().trim()) || "";
     var targetText = sel;
     if (!targetText) {
-      var activeEl = document.querySelector("#exp-q-prompt, .skill-item[open] .skill-body, .gz-q-prompt, .cs-pz-name, main h1, main h2");
-      targetText = activeEl ? (activeEl.innerText || activeEl.textContent || "").slice(0, 600) : "Select any text or open a skill card to read aloud.";
+      var activeEl = document.querySelector(".vcs-combat-arena h3, .vcs-modal-panel:not([hidden]), #exp-q-prompt, .skill-item[open] .skill-body, .gz-q-prompt, .cs-pz-name, .vcs-creature-speech, main h2");
+      targetText = activeEl ? (activeEl.innerText || activeEl.textContent || "").slice(0, 600) : "Select any text or open a battle prompt to read aloud.";
     }
     var utter = new SpeechSynthesisUtterance(targetText);
     utter.rate = 0.95;

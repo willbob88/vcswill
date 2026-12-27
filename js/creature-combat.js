@@ -15,6 +15,36 @@ function esc(s) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+function shuffleChoices(q) {
+  const indexed = (q.choices || []).map((text, origIdx) => ({ text, isCorrect: origIdx === Number(q.answerIndex) }));
+  for (let i = indexed.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+  }
+  return {
+    ...q,
+    choices: indexed.map((x) => x.text),
+    answerIndex: Math.max(0, indexed.findIndex((x) => x.isCorrect))
+  };
+}
+
+function prioritizeUnseen(list, limit) {
+  let seen = {};
+  try { seen = JSON.parse(localStorage.getItem("vcs_seen_bank_v1") || "{}"); } catch { seen = {}; }
+  const unseen = list.filter((q) => !seen[q.id]);
+  const repeat = list.filter((q) => seen[q.id]);
+  return [...unseen, ...repeat].slice(0, limit).map(shuffleChoices);
+}
+
+function markSeen(qId) {
+  if (!qId) return;
+  try {
+    const seen = JSON.parse(localStorage.getItem("vcs_seen_bank_v1") || "{}");
+    seen[qId] = Date.now();
+    localStorage.setItem("vcs_seen_bank_v1", JSON.stringify(seen));
+  } catch { /* ignore */ }
+}
+
 export function launchBossOrNodeTrial({
   hostEl,
   profile,
@@ -27,15 +57,14 @@ export function launchBossOrNodeTrial({
   onCancel
 }) {
   const engine = window.VCS_CREATURE_ENGINE;
-  const pool = (questions || []).slice(0, isSkipTrial ? 5 : 6);
+  const pool = prioritizeUnseen(questions || [], isSkipTrial ? 5 : 6);
   if (!pool.length) {
-    hostEl.innerHTML = '<div class="vcs-combat-arena"><p>No questions found for this grade & node yet.</p><button class="vcs-btn" id="cb-exit">Return</button></div>';
+    hostEl.innerHTML = '<div class="vcs-combat-arena"><p>No questions found for this grade &amp; node yet.</p><button class="vcs-btn" id="cb-exit">Return</button></div>';
     hostEl.querySelector("#cb-exit")?.addEventListener("click", onCancel);
     return;
   }
 
   let wagerActive = false;
-  let started = false;
   let idx = 0;
   let playerHp = isSkipTrial ? 1 : 100;
   let playerMaxHp = isSkipTrial ? 1 : 100;
@@ -43,6 +72,7 @@ export function launchBossOrNodeTrial({
   let bossMaxHp = bossHp;
   let streak = 0;
   let mistakes = 0;
+  let turnAnswered = false;
   let shieldWallCharges = ((profile.creatures?.["focus-fox"]?.stage || 1) >= 2) ? 1 : 0;
   let hint5050UsedOnQ = false;
   let clickTimestamps = [];
@@ -52,6 +82,32 @@ export function launchBossOrNodeTrial({
     : (isSkipTrial
       ? "Diagnostic Skip Trial: 5 questions, 1 life. Pass to leapfrog Tiers 1–2!"
       : `Mastering ${node.title}. Answer accurately to push back The Static!`);
+
+  function onKey(e) {
+    if (!hostEl.isConnected || !hostEl.querySelector(".vcs-combat-arena")) {
+      window.removeEventListener("keydown", onKey);
+      return;
+    }
+    if (e.target && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+    if (turnAnswered && e.key === "Enter") {
+      hostEl.querySelector("#cb-next-btn")?.click();
+      return;
+    }
+    if (!turnAnswered) {
+      const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+      const k = map[String(e.key || "").toLowerCase()];
+      if (k !== undefined) {
+        const btn = hostEl.querySelector(`.vcs-choice-btn[data-ci="${k}"]:not(:disabled)`);
+        if (btn) btn.click();
+      }
+    }
+  }
+  window.addEventListener("keydown", onKey);
+
+  function cleanupAnd(fn) {
+    window.removeEventListener("keydown", onKey);
+    if (typeof fn === "function") fn();
+  }
 
   function renderPreBattle() {
     const canWager = !isSkipTrial && (profile.coins || 0) >= 25;
@@ -80,11 +136,10 @@ export function launchBossOrNodeTrial({
         <button type="button" class="vcs-btn vcs-btn--gold" id="cb-start-btn">⚔️ Begin ${boss ? "Grandmaster Trial" : isSkipTrial ? "Diagnostic Skip Trial" : "Mastery Battle"}</button>
       </div>
     `;
-    hostEl.querySelector("#cb-cancel")?.addEventListener("click", onCancel);
+    hostEl.querySelector("#cb-cancel")?.addEventListener("click", () => cleanupAnd(onCancel));
     hostEl.querySelector("#cb-wager-check")?.addEventListener("change", (e) => { wagerActive = e.target.checked; });
     hostEl.querySelector("#cb-start-btn")?.addEventListener("click", () => {
       if (wagerActive) profile.coins = Math.max(0, (profile.coins || 0) - 25);
-      started = true;
       engine?.playSfx("hit");
       renderTurn();
     });
@@ -95,7 +150,9 @@ export function launchBossOrNodeTrial({
       finishBattle();
       return;
     }
+    turnAnswered = false;
     const q = pool[idx];
+    markSeen(q.id);
     const pPct = Math.round((playerHp / playerMaxHp) * 100);
     const bPct = Math.round((bossHp / bossMaxHp) * 100);
     const combatMechanic = q.subDomain === "primary-sources" ? "📜 Primary Source Evidence Card"
@@ -133,7 +190,7 @@ export function launchBossOrNodeTrial({
         <div class="vcs-choice-grid" id="cb-choices">
           ${(q.choices || []).map((ch, ci) => `
             <button type="button" class="vcs-choice-btn" data-ci="${ci}">
-              <strong>${String.fromCharCode(65 + ci)}.</strong> ${esc(ch)}
+              <span class="vcs-kbd-hint">${ci + 1}</span> ${esc(ch)}
             </button>
           `).join("")}
         </div>
@@ -141,7 +198,7 @@ export function launchBossOrNodeTrial({
       </div>
     `;
 
-    hostEl.querySelector("#cb-retreat")?.addEventListener("click", onCancel);
+    hostEl.querySelector("#cb-retreat")?.addEventListener("click", () => cleanupAnd(onCancel));
     hostEl.querySelector("#cb-5050-btn")?.addEventListener("click", () => {
       if (hint5050UsedOnQ || (profile.perks?.hint5050 || 0) <= 0) return;
       hint5050UsedOnQ = true;
@@ -159,6 +216,7 @@ export function launchBossOrNodeTrial({
   }
 
   function handleChoice(q, chosenIdx) {
+    if (turnAnswered) return;
     const now = Date.now();
     /* Anti-Farm speed-click guard: 3 clicks in < 3 seconds triggers 5s scroll cooldown */
     if (now < cooldownUntil) {
@@ -176,6 +234,7 @@ export function launchBossOrNodeTrial({
       return;
     }
 
+    turnAnswered = true;
     /* Disable all choice buttons for this turn */
     hostEl.querySelectorAll(".vcs-choice-btn").forEach((b) => { b.disabled = true; });
     const isRight = chosenIdx === Number(q.answerIndex);
@@ -287,7 +346,7 @@ export function launchBossOrNodeTrial({
     `;
 
     hostEl.querySelector("#cb-finish-btn")?.addEventListener("click", () => {
-      onComplete({
+      cleanupAnd(() => onComplete({
         won,
         accuracy,
         mistakes,
@@ -295,7 +354,7 @@ export function launchBossOrNodeTrial({
         coinsEarned,
         haloUnlocked,
         isSkipTrial
-      });
+      }));
     });
   }
 

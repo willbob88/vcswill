@@ -352,3 +352,45 @@ html.vcs-reduced-motion *, html.vcs-reduced-motion *::before, html.vcs-reduced-m
   .vcs-combat-versus { grid-template-columns: 1fr; }
   .vcs-emoji-grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* Non-blocking Arcane Toast Stack (replaces jarring browser alert() pop-ups) */
+.vcs-toast-stack {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: min(360px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+.vcs-toast {
+  pointer-events: auto;
+  padding: 0.7rem 0.95rem;
+  border-radius: 12px;
+  background: var(--vcs-surface-solid);
+  border: 1.5px solid var(--vcs-accent-2);
+  color: var(--vcs-text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  animation: vcs-toast-in 220ms ease-out;
+}
+.vcs-toast--error { border-color: var(--vcs-danger); color: #fecdd3; }
+@keyframes vcs-toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.vcs-kbd-hint {
+  display: inline-block;
+  font-family: var(--vcs-font-mono);
+  font-size: 0.7rem;
+  padding: 0.08rem 0.34rem;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--vcs-border);
+  margin-right: 0.35rem;
+}
+

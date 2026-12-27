@@ -85,10 +85,15 @@ export async function renderTeacherAdminPanel(hostEl, onClose) {
           <input type="checkbox" id="ta-roster-mode" ${cfg.rosterModeEnabled ? "checked" : ""}>
           <span><strong>Teacher-Seeded Roster Mode</strong> (allow only approved nicknames)</span>
         </label>
+        <div style="display:flex;gap:0.4rem;margin-top:0.25rem;">
+          <input type="text" id="ta-roster-list" class="vcs-input" placeholder="Allowed nicknames (comma-separated)" value="${esc((cfg.allowedNicknames || []).join(", "))}">
+          <button type="button" class="vcs-btn vcs-btn--ghost" id="ta-save-roster">Save Roster</button>
+        </div>
         <div style="display:flex;gap:0.4rem;margin-top:0.3rem;">
           <input type="text" id="ta-device-pass" class="vcs-input" placeholder="Set VCS Device Passcode (leave blank = open)">
           <button type="button" class="vcs-btn" id="ta-save-pass">Save</button>
         </div>
+        <div id="ta-ctrl-msg" style="font-size:0.78rem;color:#6ee7b7;min-height:1rem;"></div>
       </div>
 
       <!-- Rotating 4-Digit Teacher Seal Code -->
@@ -172,13 +177,23 @@ export async function renderTeacherAdminPanel(hostEl, onClose) {
     await updateLiveConfig({ focusLock: on });
   });
   hostEl.querySelector("#ta-roster-mode")?.addEventListener("change", async (e) => {
+    const msg = hostEl.querySelector("#ta-ctrl-msg");
+    if (msg) msg.textContent = e.target.checked ? "✓ Roster Mode enabled." : "✓ Roster Mode disabled.";
     await updateLiveConfig({ rosterModeEnabled: e.target.checked });
+  });
+  hostEl.querySelector("#ta-save-roster")?.addEventListener("click", async () => {
+    const raw = hostEl.querySelector("#ta-roster-list").value || "";
+    const list = raw.split(/[\n,]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+    const msg = hostEl.querySelector("#ta-ctrl-msg");
+    if (msg) msg.textContent = `✓ Saved ${list.length} allowed nickname(s) to liveConfig.`;
+    await updateLiveConfig({ allowedNicknames: list });
   });
   hostEl.querySelector("#ta-save-pass")?.addEventListener("click", async () => {
     const raw = hostEl.querySelector("#ta-device-pass").value.trim();
+    const msg = hostEl.querySelector("#ta-ctrl-msg");
+    if (msg) msg.textContent = raw ? "✓ VCS Device Passcode updated in liveConfig." : "✓ Device Passcode cleared (open access).";
     const hash = raw ? await sha256Hex("vcs_device:" + raw.toLowerCase()) : "";
     await updateLiveConfig({ devicePasscodeHash: hash });
-    alert(raw ? "VCS Device Passcode updated in liveConfig!" : "Device Passcode cleared (open access).");
   });
   hostEl.querySelector("#ta-gen-seal")?.addEventListener("click", async () => {
     const code = String(Math.floor(1000 + Math.random() * 9000));
