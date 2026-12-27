@@ -1878,3 +1878,42 @@ body.is-calm-mode .gz-pin-pulse {
     transition: none !important;
   }
 }
+
+/* GEO Zone Grade Focus Filter Bar (Prompt 36) */
+.gz-grade-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-bottom: 0.65rem;
+}
+.gz-grade-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-right: 0.18rem;
+}
+.gz-grade-pill {
+  min-height: 28px;
+  padding: 0.18rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.gz-grade-pill:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+.gz-grade-pill.is-active {
+  background: linear-gradient(135deg, #0284c7, #0d9488);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}

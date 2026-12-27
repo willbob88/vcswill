@@ -35,6 +35,7 @@ window.VCS_GEO_ZONE = (function () {
   var activeSubModal = null;
 
   var selectedRegion = "world";
+  var selectedGeoGrade = "all";
   var mapProjection = "equalEarth";
   var selectedAtlasTarget = null;
   var round = null;
@@ -984,7 +985,12 @@ window.VCS_GEO_ZONE = (function () {
     }
 
     if (modeId === "physical") {
-      var pItems = shuffle(DATA.PHYSICAL_GEO_QS).slice(0, ROUND_LENGTH);
+      var allPhys = DATA.PHYSICAL_GEO_QS || [];
+      var pPool = selectedGeoGrade === "all"
+        ? shuffle(allPhys)
+        : shuffle(allPhys.filter(function (x) { return x.grade === selectedGeoGrade; }))
+            .concat(shuffle(allPhys.filter(function (x) { return x.grade !== selectedGeoGrade; })));
+      var pItems = pPool.slice(0, ROUND_LENGTH);
       pItems.forEach(function (item) {
         var s = shuffleChoicesWithAnswer(item.choices, item.answer);
         qs.push({
@@ -1573,12 +1579,25 @@ window.VCS_GEO_ZONE = (function () {
     var dailyReady = state.dailyDoneDate !== getLocalDateKey();
     var recMode = pickRecommendedNextMode("");
 
+    var gradeOpts = [
+      { id: "all", label: "All Grades" },
+      { id: "6", label: "Grade 6" },
+      { id: "8", label: "Grade 8" },
+      { id: "9", label: "Grade 9" }
+    ];
+
     side.innerHTML =
       '<div class="gz-panel-header">' +
         '<div>' +
           '<span class="gz-kicker">8 Geography Expeditions</span>' +
           '<h2 style="font-family:Fraunces,Georgia,serif;font-size:1.25rem;">Choose Your Mission</h2>' +
         '</div>' +
+      '</div>' +
+      '<div class="gz-grade-bar" role="group" aria-label="Filter GEO expeditions by grade">' +
+        '<span class="gz-grade-label">Grade Focus:</span>' +
+        gradeOpts.map(function (g) {
+          return '<button type="button" class="gz-grade-pill' + (selectedGeoGrade === g.id ? ' is-active' : '') + '" data-gz-grade="' + g.id + '">' + esc(g.label) + '</button>';
+        }).join("") +
       '</div>' +
       (dailyReady
         ? '<div class="gz-daily-banner">' +
@@ -1602,6 +1621,13 @@ window.VCS_GEO_ZONE = (function () {
           '</button>';
         }).join("") +
       '</div>';
+
+    side.querySelectorAll("[data-gz-grade]").forEach(function (gBtn) {
+      gBtn.addEventListener("click", function () {
+        selectedGeoGrade = gBtn.getAttribute("data-gz-grade") || "all";
+        renderLauncherPanel();
+      });
+    });
 
     var dailyBtn = document.getElementById("gz-daily-go-btn");
     if (dailyBtn) {

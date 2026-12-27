@@ -705,20 +705,46 @@ window.VCS_BOSS_ARENA = (function () {
       });
     }
 
-    /* 5. EXP Bank (on pets.html) */
-    if (Array.isArray(window.VCS_EXP_BANK)) {
-      window.VCS_EXP_BANK.forEach(function (eq, ei) {
-        if (eq && Array.isArray(eq.choices)) {
-          pool.push({
-            key: "exp-" + (eq.id || ei),
-            source: "EXP Zone · " + (eq.ssDomain || "Social Studies"),
-            zone: eq.skillDomain || "thinking",
-            q: eq.q,
-            choices: eq.choices.slice(0, 4),
-            answer: eq.answer,
-            explain: eq.explain || "Strong critical thinking!"
-          });
-        }
+    /* 5. EXP Bank (on pets.html / merged expansion) */
+    var seenKeys = {};
+    pool.forEach(function (item) { if (item && item.key) seenKeys[item.key] = true; });
+    var expList = Array.isArray(window.VCS_EXP_BANK)
+      ? window.VCS_EXP_BANK
+      : (window.VCS_EXP_BANK && Array.isArray(window.VCS_EXP_BANK.questions) ? window.VCS_EXP_BANK.questions : []);
+    expList.forEach(function (eq, ei) {
+      var k = "exp-" + (eq.id || ei);
+      if (eq && Array.isArray(eq.choices) && !seenKeys[k]) {
+        seenKeys[k] = true;
+        pool.push({
+          key: k,
+          source: (eq.source && eq.source.framework) ? ("Expansion · " + eq.source.framework) : ("EXP Zone · " + (eq.ssDomain || "Social Studies")),
+          zone: eq.skillDomain || "thinking",
+          q: eq.q,
+          choices: eq.choices.slice(0, 4),
+          answer: eq.answer,
+          damageType: eq.bossDamageType || "",
+          explain: eq.explain || "Strong critical thinking!"
+        });
+      }
+    });
+
+    /* 6. Curriculum Expansion v2.0 Boss Phases (Prompt 36, deduplicated) */
+    if (window.VCS_CURRICULUM_EXPANSION && Array.isArray(window.VCS_CURRICULUM_EXPANSION.EXPANSION_QUESTIONS)) {
+      window.VCS_CURRICULUM_EXPANSION.EXPANSION_QUESTIONS.forEach(function (item) {
+        var k = "exp-" + item.id;
+        if (seenKeys[k]) return;
+        seenKeys[k] = true;
+        var bp = window.VCS_CURRICULUM_EXPANSION.asBossPhase(item);
+        pool.push({
+          key: k,
+          source: "G" + item.grade + " · " + (item.source ? item.source.framework : item.topic),
+          zone: item.domain === "Geography" ? "geo" : "thinking",
+          q: bp.prompt,
+          choices: bp.options.slice(0, 4),
+          answer: bp.correctIndex,
+          damageType: bp.damageType || item.bossDamageType || "Crit",
+          explain: item.hint + (item.source ? " (" + item.source.institution + ")" : "")
+        });
       });
     }
 

@@ -593,6 +593,17 @@
     }).join("");
 
     var ssLabel = { civics: "Civics", economics: "Economics", geography: "Geography", history: "History" }[sk.ssDomain] || "Social Studies";
+    var fwChips = ["C3"];
+    var hay = ((sk.title || "") + " " + (sk.tag || "") + " " + (sk.summary || "") + " " + (sk.template || "")).toLowerCase();
+    if (hay.indexOf("sift") !== -1 || hay.indexOf("corroborat") !== -1 || hay.indexOf("sourc") !== -1 || hay.indexOf("lateral") !== -1) fwChips.push("DIG/SHEG");
+    if (hay.indexOf("chicago") !== -1 || hay.indexOf("footnote") !== -1 || hay.indexOf("cit") !== -1) fwChips.push("Chicago");
+    if (hay.indexOf("map") !== -1 || hay.indexOf("todals") !== -1 || hay.indexOf("projection") !== -1 || sk.ssDomain === "geography") fwChips.push("USGS/Geo");
+    if (hay.indexOf("ccot") !== -1 || hay.indexOf("empires") !== -1 || hay.indexOf("silk") !== -1 || hay.indexOf("trade") !== -1 || hay.indexOf("historiog") !== -1) fwChips.push("OER/AP");
+    if (hay.indexOf("see") !== -1 && hay.indexOf("wonder") !== -1 || hay.indexOf("routine") !== -1 || hay.indexOf("harkness") !== -1 || hay.indexOf("debate") !== -1) fwChips.push("Harkness");
+    if (sk.domain === "writing") fwChips.push("CCSS");
+    var fwChipsHtml = fwChips.slice(0, 3).map(function (fw) {
+      return '<span class="skill-fw-chip" title="Aligned framework: ' + SHELL.escapeHtml(fw) + '">' + SHELL.escapeHtml(fw) + '</span>';
+    }).join("");
 
     details.innerHTML =
       '<summary class="skill-summary">' +
@@ -609,7 +620,10 @@
       '</summary>' +
       '<div class="skill-body">' +
         '<div class="skill-body-toolbar">' +
-          '<span class="skill-ss-pill">Domain: ' + ssLabel + '</span>' +
+          '<div class="skill-toolbar-pills">' +
+            '<span class="skill-ss-pill">Domain: ' + ssLabel + '</span>' +
+            fwChipsHtml +
+          '</div>' +
           '<button type="button" class="read-aloud-btn" data-speak-id="' + SHELL.escapeHtml(sk.id) + '" aria-pressed="false">' +
             SHELL.ICONS.speaker + ' <span>Read Aloud</span>' +
           '</button>' +

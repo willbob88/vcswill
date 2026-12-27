@@ -312,6 +312,12 @@ window.VCS_SKILLS_HUB_V2 = (function () {
         setActiveHubTab(nextTab, { history: "none" });
       }
     });
+
+    window.addEventListener("vcs:curriculum-expanded", function () {
+      var deckBadge = document.getElementById("sh-deck-tab-count");
+      if (deckBadge) deckBadge.textContent = String(getAllDecks().length);
+      if (activeHubTab === "decks") renderDecksPanel();
+    });
   }
 
   /* ------------------------------------------------------------------------
