@@ -87,7 +87,7 @@ window.VCS_GROWTH_SNAPSHOT = (function () {
 
     var boxes = [
       ["SKILLS MASTERED", d.mastered + " / " + d.totalSkills, "#34d399"],
-      ["ACCURACY", d.accPct + "% (" + d.correct + "✓ / " + d.wrong + "✗)", "#38bdf8"],
+      ["ACCURACY", d.accPct + "% (" + d.correct + " right / " + d.wrong + " miss)", "#38bdf8"],
       ["ACTIVE STUDY TIME", d.activeMins + " mins", "#fde047"],
       ["TROPHIES EARNED", d.trophies + " / 21", "#c084fc"],
       ["GEO NATIONS LIT", d.geoCount + " / 45", "#fb923c"],
