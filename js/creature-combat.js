@@ -172,6 +172,7 @@ export function launchBossOrNodeTrial({
 
         <div class="vcs-combat-versus">
           <div class="vcs-fighter-box">
+            <div style="display:flex;justify-content:center;">${engine ? engine.renderCreatureSvg(creatureId, { stage: cData.stage, equipped: cData.equipped, halos: profile.halos || [], flameLevel: profile.flameAura?.level || 1, width: 96, height: 80 }) : ""}</div>
             <div style="font-weight:800;font-size:0.9rem;">${creatureId === "sovereign-sphinx" ? "Sovereign Sphinx" : "Focus Fox"} (Stage ${cData.stage})</div>
             <div class="vcs-bar-track" style="margin:0.35rem 0;"><div class="vcs-bar-fill" style="width:${pPct}%;background:linear-gradient(90deg,#10b981,#2dd4bf);"></div></div>
             <div style="font-size:0.76rem;color:var(--vcs-muted);">HP ${playerHp}/${playerMaxHp} · Streak ${streak} ${shieldWallCharges > 0 ? "· 🛡️ Shield Ready" : ""}</div>
@@ -329,21 +330,47 @@ export function launchBossOrNodeTrial({
       color: boss.pal?.secondary || "#fde047"
     } : null;
 
+    const cPrevXp = profile.creatures?.[creatureId]?.xp || 0;
+    const cNextXp = cPrevXp + xpEarned;
+    const thresholds = engine?.STAGE_THRESHOLDS || [0, 120, 350, 700, 1200];
+    const stageNames = engine?.STAGE_NAMES || ["Hatchling", "Apprentice", "Guardian", "Ascendant", "Mythic"];
+    const nextStageIdx = thresholds.findIndex((t) => cNextXp < t);
+    const nextGoal = nextStageIdx === -1 ? 1200 : thresholds[nextStageIdx];
+    const nextStageName = nextStageIdx === -1 ? "Mythic (Max)" : stageNames[nextStageIdx];
+    const remainingXp = Math.max(0, nextGoal - cNextXp);
+    const prevPct = Math.min(100, Math.round((cPrevXp / Math.max(1, nextGoal)) * 100));
+    const nextPct = Math.min(100, Math.round((cNextXp / Math.max(1, nextGoal)) * 100));
+
     hostEl.innerHTML = `
       <div class="vcs-combat-arena" style="text-align:center;">
         <h2 style="margin:0 0 0.35rem;">${won ? "🏆 Victory! The Static Retreats!" : "🛡️ Tactical Retreat — Keep Training!"}</h2>
         <p style="color:var(--vcs-muted);margin:0 0 0.85rem;">
           ${won && boss ? `"${esc(boss.quips?.defeat || "Your creature is ready for the next tier!")}"` : `Accuracy: ${accuracy}% (${pool.length - mistakes}/${pool.length})`}
         </p>
-        <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:1rem;">
-          <span class="vcs-stat-chip">+${xpEarned} EXP</span>
-          <span class="vcs-stat-chip">+${coinsEarned} Coins</span>
+        <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+          <span class="vcs-stat-chip">⚡ +${xpEarned} XP</span>
+          <span class="vcs-stat-chip">🪙 +${coinsEarned} Coins</span>
           ${haloUnlocked ? `<span class="vcs-stat-chip">💎 Halo Unlocked: ${esc(haloUnlocked.name)}</span>` : ""}
           ${won && wagerActive && mistakes === 0 ? `<span class="vcs-stat-chip">👑 Flawless Wager Won!</span>` : ""}
         </div>
+
+        <div style="max-width:440px;margin:0 auto 1rem;padding:0.75rem 0.9rem;border-radius:12px;background:rgba(2,6,23,0.65);border:1px solid var(--vcs-border);">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:0.3rem;">
+            <strong>${creatureId === "sovereign-sphinx" ? "Sovereign Sphinx" : "Focus Fox"} Growth</strong>
+            <span style="color:var(--vcs-accent-2);font-weight:800;">${remainingXp === 0 ? "⚡ EVOLUTION READY!" : `Only ${remainingXp} XP away from ${nextStageName}!`}</span>
+          </div>
+          <div class="vcs-bar-track" style="height:12px;">
+            <div class="vcs-bar-fill" id="cb-reward-xp-fill" style="width:${prevPct}%;background:linear-gradient(90deg,#2dd4bf,#fde047);transition:width 750ms cubic-bezier(0.22,1,0.36,1);"></div>
+          </div>
+        </div>
+
         <button type="button" class="vcs-btn vcs-btn--gold" id="cb-finish-btn">Claim Rewards &amp; Return</button>
       </div>
     `;
+    setTimeout(() => {
+      const fill = hostEl.querySelector("#cb-reward-xp-fill");
+      if (fill) fill.style.width = nextPct + "%";
+    }, 80);
 
     hostEl.querySelector("#cb-finish-btn")?.addEventListener("click", () => {
       cleanupAnd(() => onComplete({
