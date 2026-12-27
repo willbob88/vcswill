@@ -997,6 +997,48 @@ html.vcs-reduced-motion *, html.vcs-reduced-motion *::before, html.vcs-reduced-m
   .vcs-standards-vault-layout { grid-template-columns: 1fr; }
 }
 
+/* Subtle Faculty Portal Footer Link & Prominent Shared-Chromebook Log Out Pill */
+.vcs-entry-footer {
+  width: min(1080px, 100%);
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--vcs-muted);
+}
+.vcs-faculty-link {
+  background: none;
+  border: none;
+  color: var(--vcs-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0.25rem 0.4rem;
+  opacity: 0.78;
+  transition: opacity 140ms ease, color 140ms ease;
+}
+.vcs-faculty-link:hover,
+.vcs-faculty-link:focus-visible {
+  opacity: 1;
+  color: var(--vcs-accent-2);
+}
+.vcs-logout-pill {
+  border-color: rgba(251, 113, 133, 0.55) !important;
+  background: rgba(244, 63, 94, 0.16) !important;
+  color: #fecdd3 !important;
+  font-weight: 700;
+}
+.vcs-logout-pill:hover {
+  background: rgba(244, 63, 94, 0.28) !important;
+  border-color: #fb7185 !important;
+}
+
 /* Clean Black-on-White Print Stylesheet for Growth Snapshots & Study Guides */
 @media print {
   html, body {

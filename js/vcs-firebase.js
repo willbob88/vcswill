@@ -22,19 +22,36 @@ export const FIREBASE_CONFIG = {
 };
 
 const PIN_SALT = "vcs_creature_school_v2_salt";
-const DEVICE_UNLOCK_KEY = "vcs_v2_device_unlocked";
+const DEVICE_VERIFIED_KEY = "vcs_device_verified";
 const LOCAL_VAULT_KEY = "vcs_v2_local_students";
 const LOCAL_RAID_KEY = "vcs_v2_local_raid";
 const LOCAL_QWALL_KEY = "vcs_v2_local_qwall";
 const LOCAL_SUBS_KEY = "vcs_v2_local_submissions";
 const LOCAL_CONFIG_KEY = "vcs_v2_local_liveconfig";
+const LOCAL_GATE_KEY = "vcs_v2_local_accessgate";
 
-export const EMOJI_PALETTE = [
-  "🐢", "🦊", "🐉", "🦉",
-  "⚡", "🔥", "🌙", "⭐",
-  "🛡️", "🗡️", "💎", "🔮",
-  "🌲", "🌊", "🧭", "👑"
+export const VALID_GRADES = ["6", "8", "9", "12"];
+
+export const EMOJI_ITEMS = [
+  { em: "🐢", label: "Turtle" },
+  { em: "🦊", label: "Fox" },
+  { em: "🐉", label: "Dragon" },
+  { em: "🦉", label: "Owl" },
+  { em: "⚡", label: "Lightning" },
+  { em: "🔥", label: "Fire" },
+  { em: "🌙", label: "Moon" },
+  { em: "⭐", label: "Star" },
+  { em: "🛡️", label: "Shield" },
+  { em: "🗡️", label: "Sword" },
+  { em: "💎", label: "Gem" },
+  { em: "🔮", label: "Crystal" },
+  { em: "🌲", label: "Pine Tree" },
+  { em: "🌊", label: "Wave" },
+  { em: "🧭", label: "Compass" },
+  { em: "👑", label: "Crown" }
 ];
+
+export const EMOJI_PALETTE = EMOJI_ITEMS.map((x) => x.em);
 
 const BLOCKED_WORDS = [
   "fuck", "shit", "bitch", "asshole", "bastard", "dick", "cock", "pussy",
@@ -46,13 +63,16 @@ let saveTimer = null;
 let lastSyncSnapshot = { xp: 0, coins: 0, ts: Date.now() };
 let liveConfigCache = {
   focusLock: false,
-  devicePasscodeHash: "",
-  rosterModeEnabled: false,
-  allowedNicknames: [],
   activeTeacherSealHash: "",
   doubleExpActive: false,
   bossOfTheWeekId: "char-danis",
   campaignId: "campaign-spring-2026"
+};
+let accessGateCache = {
+  codeHash: "",
+  gateVersion: 1,
+  rosterOnlyMode: false,
+  allowedRoster: []
 };
 
 function readLocal(key, fallback) {
@@ -80,18 +100,32 @@ export async function sha256Hex(text) {
   return ("00000000" + (h >>> 0).toString(16)).slice(-8).repeat(8);
 }
 
-export async function hashPin(normNickname, pinArray) {
+export function normalizeGrade(raw) {
+  const s = String(raw || "6").trim();
+  return VALID_GRADES.includes(s) ? s : "6";
+}
+
+export function buildCompositeId(grade, normNickname) {
+  return `${normalizeGrade(grade)}_${String(normNickname || "").trim().toLowerCase()}`;
+}
+
+export async function hashPin(grade, normNickname, pinArray) {
   const str = Array.isArray(pinArray) ? pinArray.join("") : String(pinArray || "");
-  return sha256Hex(`${normNickname}:${str}:${PIN_SALT}`);
+  return sha256Hex(`${normalizeGrade(grade)}:${String(normNickname || "").toLowerCase()}:${str}:${PIN_SALT}`);
+}
+
+export async function hashLegacyPin(normNickname, pinArray) {
+  const str = Array.isArray(pinArray) ? pinArray.join("") : String(pinArray || "");
+  return sha256Hex(`${String(normNickname || "").toLowerCase()}:${str}:${PIN_SALT}`);
 }
 
 export function validateNickname(raw) {
   const clean = String(raw || "").trim();
-  if (clean.length < 3 || clean.length > 16) {
-    return { ok: false, error: "Nickname must be 3–16 characters." };
+  if (clean.length < 2 || clean.length > 16) {
+    return { ok: false, error: "Nickname must be 2–16 characters (letters and numbers only)." };
   }
-  if (!/^[a-zA-Z0-9_]+$/.test(clean)) {
-    return { ok: false, error: "Use only letters, numbers, and underscores." };
+  if (!/^[a-zA-Z0-9]+$/.test(clean)) {
+    return { ok: false, error: "Use only letters and numbers (no spaces or symbols)." };
   }
   const lower = clean.toLowerCase();
   for (const bad of BLOCKED_WORDS) {
@@ -141,31 +175,46 @@ export function getFirebaseStatus() {
 }
 
 /* --------------------------------------------------------------------------
-   1. LIVE CONFIG (Focus Lock, Device Passcode, Roster Mode, Teacher Seal)
+   1. LIVE CONFIG (liveConfig/global + liveConfig/accessGate)
    -------------------------------------------------------------------------- */
 export async function subscribeLiveConfig(onChange) {
   const localCfg = readLocal(LOCAL_CONFIG_KEY, liveConfigCache);
   liveConfigCache = { ...liveConfigCache, ...localCfg };
-  if (typeof onChange === "function") onChange(liveConfigCache);
+  const localGate = readLocal(LOCAL_GATE_KEY, accessGateCache);
+  accessGateCache = { ...accessGateCache, ...localGate };
+  if (typeof onChange === "function") onChange(getLiveConfig());
 
   const ok = await initFirebase();
   if (!ok) return () => {};
+  const unsubs = [];
   try {
-    const ref = fb.fsMod.doc(fb.db, "liveConfig", "global");
-    return fb.fsMod.onSnapshot(ref, (snap) => {
+    const globalRef = fb.fsMod.doc(fb.db, "liveConfig", "global");
+    unsubs.push(fb.fsMod.onSnapshot(globalRef, (snap) => {
       if (snap.exists()) {
         liveConfigCache = { ...liveConfigCache, ...snap.data() };
         writeLocal(LOCAL_CONFIG_KEY, liveConfigCache);
-        if (typeof onChange === "function") onChange(liveConfigCache);
+        if (typeof onChange === "function") onChange(getLiveConfig());
       }
-    }, () => {});
-  } catch {
-    return () => {};
-  }
+    }, () => {}));
+
+    const gateRef = fb.fsMod.doc(fb.db, "liveConfig", "accessGate");
+    unsubs.push(fb.fsMod.onSnapshot(gateRef, (snap) => {
+      if (snap.exists()) {
+        accessGateCache = { ...accessGateCache, ...snap.data() };
+        writeLocal(LOCAL_GATE_KEY, accessGateCache);
+        if (typeof onChange === "function") onChange(getLiveConfig());
+      }
+    }, () => {}));
+  } catch { /* ignore */ }
+  return () => unsubs.forEach((u) => { try { u(); } catch { /* ignore */ } });
 }
 
 export function getLiveConfig() {
-  return { ...liveConfigCache };
+  return { ...liveConfigCache, accessGate: { ...accessGateCache } };
+}
+
+export function getAccessGateConfig() {
+  return { ...accessGateCache };
 }
 
 export async function updateLiveConfig(patch) {
@@ -182,31 +231,51 @@ export async function updateLiveConfig(patch) {
   }
 }
 
-/* Device Passcode Gate (First-Time per browser, validated against Firestore liveConfig) */
+export async function updateAccessGateConfig(patch) {
+  const next = { ...accessGateCache, ...patch, updatedAt: new Date().toISOString() };
+  accessGateCache = next;
+  writeLocal(LOCAL_GATE_KEY, accessGateCache);
+  const ok = await initFirebase();
+  if (!ok) return { ok: true, mode: "local", gate: accessGateCache };
+  try {
+    const ref = fb.fsMod.doc(fb.db, "liveConfig", "accessGate");
+    await fb.fsMod.setDoc(ref, accessGateCache, { merge: true });
+    return { ok: true, mode: "cloud", gate: accessGateCache };
+  } catch (err) {
+    return { ok: false, error: err.message, mode: "local", gate: accessGateCache };
+  }
+}
+
+/* VCS-Only Device Gatekeeper (validated against Firestore liveConfig/accessGate) */
 export function isDeviceUnlocked() {
-  if (!liveConfigCache.devicePasscodeHash) return true;
-  return localStorage.getItem(DEVICE_UNLOCK_KEY) === liveConfigCache.devicePasscodeHash;
+  if (!accessGateCache.codeHash) return true;
+  const saved = readLocal(DEVICE_VERIFIED_KEY, null);
+  if (!saved || typeof saved !== "object") return false;
+  return saved.hash === accessGateCache.codeHash && Number(saved.gateVersion || 0) >= Number(accessGateCache.gateVersion || 1);
 }
 
 export async function verifyDevicePasscode(rawCode) {
   const clean = String(rawCode || "").trim();
-  if (!liveConfigCache.devicePasscodeHash) {
-    localStorage.setItem(DEVICE_UNLOCK_KEY, "open");
+  if (!clean) {
+    return { ok: false, error: "Please enter the VCS Access Code from your teacher." };
+  }
+  if (!accessGateCache.codeHash) {
+    writeLocal(DEVICE_VERIFIED_KEY, { hash: "open", gateVersion: accessGateCache.gateVersion || 1, verifiedAt: new Date().toISOString() });
     return { ok: true };
   }
-  const hashed = await sha256Hex("vcs_device:" + clean.toLowerCase());
-  if (hashed === liveConfigCache.devicePasscodeHash) {
-    localStorage.setItem(DEVICE_UNLOCK_KEY, hashed);
+  const hashed = await sha256Hex("vcs_gate:" + clean.toLowerCase());
+  if (hashed === accessGateCache.codeHash) {
+    writeLocal(DEVICE_VERIFIED_KEY, { hash: hashed, gateVersion: accessGateCache.gateVersion || 1, verifiedAt: new Date().toISOString() });
     return { ok: true };
   }
-  return { ok: false, error: "Incorrect VCS School Passcode. Ask your teacher for today's code." };
+  return { ok: false, error: "Incorrect VCS Access Code. Ask your teacher for today's code." };
 }
 
 /* --------------------------------------------------------------------------
-   2. STUDENT LOGIN, CLOUD SYNC & ANTI-CHEAT ANOMALY DETECTOR
+   2. STUDENT LOGIN, REGISTRATION, PIN RESET & 60s BRUTE-FORCE RATE LIMITING
    -------------------------------------------------------------------------- */
 const LAST_EXPLORER_KEY = "vcs_v2_last_explorer";
-const LOCKOUT_KEY = "vcs_v2_pin_lockout";
+const SESSION_LOCKOUT_KEY = "vcs_v2_pin_lockout_session";
 const NICK_PREFIXES = ["Maple", "Summit", "Astral", "Ember", "Solar", "Frost", "Jade", "Nova", "River", "Moss", "Storm", "Dawn"];
 const NICK_SUFFIXES = ["Fox", "Turtle", "Sphinx", "Owl", "Lynx", "Hawk", "Sage", "Scout", "Spark", "Wisp", "Peak", "Knight"];
 
@@ -222,118 +291,226 @@ export function getLastExplorer() {
 }
 
 export function createGuestProfile(grade) {
+  const g = normalizeGrade(grade);
   const nick = "Guest" + Math.floor(1000 + Math.random() * 8999);
-  const p = createDefaultProfile(nick.toLowerCase(), nick, "guest".repeat(12).slice(0, 64), "guest-local", grade);
+  const cid = buildCompositeId(g, nick.toLowerCase());
+  const p = createDefaultProfile(cid, nick, "guest".repeat(12).slice(0, 64), "guest-local", g);
   p.isGuest = true;
   return p;
 }
 
-function checkPinLockout() {
-  const lk = readLocal(LOCKOUT_KEY, { fails: 0, until: 0 });
+function readSessionLockout() {
+  try {
+    const raw = sessionStorage.getItem(SESSION_LOCKOUT_KEY);
+    return raw ? JSON.parse(raw) : { fails: 0, until: 0 };
+  } catch { return { fails: 0, until: 0 }; }
+}
+function writeSessionLockout(obj) {
+  try { sessionStorage.setItem(SESSION_LOCKOUT_KEY, JSON.stringify(obj)); } catch { /* ignore */ }
+}
+
+export function getPinLockoutState() {
+  const lk = readSessionLockout();
   if (lk.until && Date.now() < lk.until) {
-    return { locked: true, secs: Math.ceil((lk.until - Date.now()) / 1000) };
+    return { locked: true, secs: Math.max(1, Math.ceil((lk.until - Date.now()) / 1000)), fails: 5 };
   }
-  return { locked: false, fails: lk.fails || 0 };
+  return { locked: false, secs: 0, fails: lk.fails || 0 };
 }
 
 function recordPinFailure() {
-  const lk = readLocal(LOCKOUT_KEY, { fails: 0, until: 0 });
+  const lk = readSessionLockout();
   const fails = (lk.fails || 0) + 1;
-  const until = fails >= 5 ? Date.now() + 30000 : 0;
-  writeLocal(LOCKOUT_KEY, { fails: fails >= 5 ? 0 : fails, until });
-  return fails >= 5 ? 30 : 0;
+  if (fails >= 5) {
+    const until = Date.now() + 60000;
+    writeSessionLockout({ fails: 0, until });
+    return { locked: true, secs: 60, attemptsLeft: 0 };
+  }
+  writeSessionLockout({ fails, until: 0 });
+  return { locked: false, secs: 0, attemptsLeft: 5 - fails };
 }
 
 function clearPinFailures() {
-  writeLocal(LOCKOUT_KEY, { fails: 0, until: 0 });
+  writeSessionLockout({ fails: 0, until: 0 });
 }
 
-export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "auto" }) {
-  const lock = checkPinLockout();
+/* Helper to look up a student doc by composite key (grade_nickname) with legacy fallback */
+async function fetchStudentDoc(grade, normNick) {
+  const compId = buildCompositeId(grade, normNick);
+  const ok = await initFirebase();
+  if (ok) {
+    try {
+      const compRef = fb.fsMod.doc(fb.db, "students", compId);
+      const compSnap = await fb.fsMod.getDoc(compRef);
+      if (compSnap.exists()) return { exists: true, source: "cloud", docId: compId, isLegacy: false, data: compSnap.data() };
+      const legRef = fb.fsMod.doc(fb.db, "students", normNick);
+      const legSnap = await fb.fsMod.getDoc(legRef);
+      if (legSnap.exists()) return { exists: true, source: "cloud", docId: normNick, isLegacy: true, data: legSnap.data() };
+    } catch { /* fallback local */ }
+  }
+  const vault = readLocal(LOCAL_VAULT_KEY, {});
+  if (vault[compId]) return { exists: true, source: "local", docId: compId, isLegacy: false, data: vault[compId] };
+  if (vault[normNick]) return { exists: true, source: "local", docId: normNick, isLegacy: true, data: vault[normNick] };
+  return { exists: false, source: ok ? "cloud" : "local", docId: compId, isLegacy: false, data: null };
+}
+
+/* Detect whether a teacher has flagged this student for a PIN reset */
+export async function checkPinResetRequired(grade, nickname) {
+  const check = validateNickname(nickname);
+  if (!check.ok) return { required: false };
+  const found = await fetchStudentDoc(grade, check.normId);
+  if (found.exists && found.data?.pinResetRequired === true) {
+    return {
+      required: true,
+      studentId: found.docId,
+      displayName: found.data.displayName || check.displayName,
+      grade: normalizeGrade(found.data.grade || grade),
+      xp: found.data.xp || 0
+    };
+  }
+  return { required: false };
+}
+
+/* Complete a Teacher-authorized PIN reset without touching any student XP/Coins/Creatures */
+export async function completeStudentPinReset({ grade, nickname, newPinArray }) {
+  const check = validateNickname(nickname);
+  if (!check.ok) return check;
+  const g = normalizeGrade(grade);
+  const found = await fetchStudentDoc(g, check.normId);
+  if (!found.exists || found.data?.pinResetRequired !== true) {
+    return { ok: false, error: "PIN reset is not enabled for this account. Ask your teacher to click Reset PIN first." };
+  }
+  const ok = await initFirebase();
+  const uid = fb.auth?.currentUser?.uid || "local-" + found.docId;
+  const newHash = await hashPin(g, check.normId, newPinArray);
+
+  const updated = sanitizeProfile({
+    ...found.data,
+    studentId: found.docId,
+    pinHash: newHash,
+    pinResetRequired: false,
+    ownerUid: uid
+  });
+
+  if (ok) {
+    try {
+      const ref = fb.fsMod.doc(fb.db, "students", found.docId);
+      await fb.fsMod.updateDoc(ref, { pinHash: newHash, pinResetRequired: false, ownerUid: uid });
+    } catch { /* keep local fallback */ }
+  }
+  const vault = readLocal(LOCAL_VAULT_KEY, {});
+  vault[found.docId] = updated;
+  writeLocal(LOCAL_VAULT_KEY, vault);
+  clearPinFailures();
+  writeLocal(LAST_EXPLORER_KEY, { studentId: found.docId, displayName: updated.displayName, grade: g });
+  lastSyncSnapshot = { xp: updated.xp || 0, coins: updated.coins || 0, ts: Date.now() };
+  return { ok: true, profile: updated };
+}
+
+export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "returning" }) {
+  const lock = getPinLockoutState();
   if (lock.locked) {
-    return { ok: false, error: `Too many wrong PINs. Wait ${lock.secs}s before trying again.` };
+    return { ok: false, locked: true, secs: lock.secs, error: `Too many tries—take a breath and try again in ${lock.secs}s.` };
   }
 
   const check = validateNickname(nickname);
   if (!check.ok) return check;
 
-  if (liveConfigCache.rosterModeEnabled && Array.isArray(liveConfigCache.allowedNicknames) && liveConfigCache.allowedNicknames.length > 0) {
-    const allowed = liveConfigCache.allowedNicknames.map((n) => String(n).trim().toLowerCase());
-    if (!allowed.includes(check.normId)) {
-      return { ok: false, error: "Roster Mode is active. Ask your teacher to add your nickname to the class list." };
+  const g = normalizeGrade(grade);
+  const compId = buildCompositeId(g, check.normId);
+
+  /* Optional Roster-Only Mode check for new registrations */
+  if (mode === "new" && accessGateCache.rosterOnlyMode && Array.isArray(accessGateCache.allowedRoster) && accessGateCache.allowedRoster.length > 0) {
+    const allowed = accessGateCache.allowedRoster.map((n) => String(n).trim().toLowerCase());
+    if (!allowed.includes(compId) && !allowed.includes(check.normId)) {
+      return { ok: false, error: `Roster-Only Mode is active. Ask your teacher to add "${compId}" to the approved class roster.` };
     }
   }
 
-  const pinHash = await hashPin(check.normId, pinArray);
   const ok = await initFirebase();
-  const uid = fb.auth?.currentUser?.uid || "local-" + check.normId;
+  const uid = fb.auth?.currentUser?.uid || "local-" + compId;
+  const pinHash = await hashPin(g, check.normId, pinArray);
+  const legacyHash = await hashLegacyPin(check.normId, pinArray);
+  const found = await fetchStudentDoc(g, check.normId);
 
-  /* Try Firestore first */
+  if (mode === "new") {
+    /* Strict composite key collision check in this Grade */
+    if (found.exists && !found.isLegacy) {
+      return {
+        ok: false,
+        duplicate: true,
+        error: `That name is already claimed in Grade ${g}—try adding your last initial (like ${check.displayName}M)!`
+      };
+    }
+    const profile = createDefaultProfile(compId, check.displayName, pinHash, uid, g);
+    if (ok) {
+      try {
+        const ref = fb.fsMod.doc(fb.db, "students", compId);
+        await fb.fsMod.setDoc(ref, profile);
+      } catch { /* fallback local */ }
+    }
+    const vault = readLocal(LOCAL_VAULT_KEY, {});
+    vault[compId] = profile;
+    writeLocal(LOCAL_VAULT_KEY, vault);
+    clearPinFailures();
+    writeLocal(LAST_EXPLORER_KEY, { studentId: compId, displayName: check.displayName, grade: g });
+    lastSyncSnapshot = { xp: profile.xp, coins: profile.coins, ts: Date.now() };
+    return { ok: true, isNew: true, mode: ok ? "cloud" : "local", profile };
+  }
+
+  /* Returning Student Flow */
+  if (!found.exists) {
+    return { ok: false, error: `We couldn't find "${check.displayName}" in Grade ${g}. Check your Grade & spelling, or switch to New Student!` };
+  }
+
+  const data = found.data;
+  if (data.pinResetRequired === true) {
+    return {
+      ok: false,
+      pinResetRequired: true,
+      studentId: found.docId,
+      displayName: data.displayName || check.displayName,
+      grade: g,
+      xp: data.xp || 0
+    };
+  }
+
+  const hashMatches = data.pinHash === pinHash || (found.isLegacy && data.pinHash === legacyHash);
+  if (!hashMatches) {
+    const failRes = recordPinFailure();
+    if (failRes.locked) {
+      return { ok: false, locked: true, secs: failRes.secs, error: `Too many tries—take a breath and try again in ${failRes.secs}s.` };
+    }
+    return {
+      ok: false,
+      error: `That 3-Emoji PIN does not match (${failRes.attemptsLeft} ${failRes.attemptsLeft === 1 ? "try" : "tries"} left).`
+    };
+  }
+
+  clearPinFailures();
+  const clean = sanitizeProfile({ ...data, studentId: found.docId, ownerUid: uid });
   if (ok) {
     try {
-      const ref = fb.fsMod.doc(fb.db, "students", check.normId);
-      const snap = await fb.fsMod.getDoc(ref);
-      if (snap.exists()) {
-        if (mode === "new") {
-          return { ok: false, error: `"${check.displayName}" is already taken! Switch to Returning Explorer if it's yours, or tap 🎲 Random.` };
-        }
-        const data = snap.data();
-        if (data.pinHash !== pinHash) {
-          const secs = recordPinFailure();
-          return { ok: false, error: secs ? `Too many wrong PINs. Wait ${secs}s.` : "That 3-Emoji PIN does not match. Tap 👁️ Peek to check your emojis." };
-        }
-        clearPinFailures();
-        writeLocal(LAST_EXPLORER_KEY, { studentId: check.normId, displayName: data.displayName || check.displayName });
-        lastSyncSnapshot = { xp: data.xp || 0, coins: data.coins || 0, ts: Date.now() };
-        return { ok: true, isNew: false, mode: "cloud", profile: { ...data, ownerUid: uid } };
-      }
-      if (mode === "returning") {
-        return { ok: false, error: `We couldn't find "${check.displayName}". Check spelling or switch to New Explorer to create it!` };
-      }
-      const profile = createDefaultProfile(check.normId, check.displayName, pinHash, uid, grade);
-      await fb.fsMod.setDoc(ref, profile);
-      clearPinFailures();
-      writeLocal(LAST_EXPLORER_KEY, { studentId: check.normId, displayName: check.displayName });
-      lastSyncSnapshot = { xp: profile.xp, coins: profile.coins, ts: Date.now() };
-      return { ok: true, isNew: true, mode: "cloud", profile };
-    } catch {
-      /* Fallback to local vault below */
-    }
+      const ref = fb.fsMod.doc(fb.db, "students", found.docId);
+      await fb.fsMod.setDoc(ref, { ownerUid: uid, lastActiveDate: clean.lastActiveDate, streak: clean.streak }, { merge: true });
+    } catch { /* ignore */ }
   }
-
   const vault = readLocal(LOCAL_VAULT_KEY, {});
-  if (vault[check.normId]) {
-    if (mode === "new") {
-      return { ok: false, error: `"${check.displayName}" is already taken! Switch to Returning Explorer if it's yours, or tap 🎲 Random.` };
-    }
-    if (vault[check.normId].pinHash !== pinHash) {
-      const secs = recordPinFailure();
-      return { ok: false, error: secs ? `Too many wrong PINs. Wait ${secs}s.` : "That 3-Emoji PIN does not match. Tap 👁️ Peek to check your emojis." };
-    }
-    clearPinFailures();
-    writeLocal(LAST_EXPLORER_KEY, { studentId: check.normId, displayName: vault[check.normId].displayName || check.displayName });
-    lastSyncSnapshot = { xp: vault[check.normId].xp || 0, coins: vault[check.normId].coins || 0, ts: Date.now() };
-    return { ok: true, isNew: false, mode: "local", profile: vault[check.normId] };
-  }
-  if (mode === "returning") {
-    return { ok: false, error: `We couldn't find "${check.displayName}". Check spelling or switch to New Explorer to create it!` };
-  }
-  const profile = createDefaultProfile(check.normId, check.displayName, pinHash, uid, grade);
-  vault[check.normId] = profile;
+  vault[found.docId] = clean;
   writeLocal(LOCAL_VAULT_KEY, vault);
-  clearPinFailures();
-  writeLocal(LAST_EXPLORER_KEY, { studentId: check.normId, displayName: check.displayName });
-  lastSyncSnapshot = { xp: profile.xp, coins: profile.coins, ts: Date.now() };
-  return { ok: true, isNew: true, mode: "local", profile };
+  writeLocal(LAST_EXPLORER_KEY, { studentId: found.docId, displayName: clean.displayName, grade: g });
+  lastSyncSnapshot = { xp: clean.xp || 0, coins: clean.coins || 0, ts: Date.now() };
+  return { ok: true, isNew: false, mode: found.source, profile: clean };
 }
 
 function sanitizeProfile(raw) {
   if (!raw || typeof raw !== "object") return raw;
-  const g = String(raw.grade || "6");
-  const base = createDefaultProfile(raw.studentId || "explorer", raw.displayName || "Explorer", raw.pinHash || "", raw.ownerUid || "local", g);
+  const g = normalizeGrade(raw.grade || "6");
+  const base = createDefaultProfile(raw.studentId || "6_explorer", raw.displayName || "Explorer", raw.pinHash || "", raw.ownerUid || "local", g);
   const merged = {
     ...base,
     ...raw,
+    grade: g,
+    pinResetRequired: Boolean(raw.pinResetRequired),
     xp: Math.max(0, Math.round(Number(raw.xp) || 0)),
     pendingXp: Math.max(0, Math.round(Number(raw.pendingXp) || 0)),
     coins: Math.max(0, Math.round(Number(raw.coins) || 0)),
@@ -398,7 +575,7 @@ export async function restoreStudentSession(studentId, pinHash) {
     try {
       const ref = fb.fsMod.doc(fb.db, "students", studentId);
       const snap = await fb.fsMod.getDoc(ref);
-      if (snap.exists() && snap.data().pinHash === pinHash) {
+      if (snap.exists() && snap.data().pinHash === pinHash && snap.data().pinResetRequired !== true) {
         const data = sanitizeProfile(snap.data());
         lastSyncSnapshot = { xp: data.xp || 0, coins: data.coins || 0, ts: Date.now() };
         vault[studentId] = data;
@@ -407,7 +584,7 @@ export async function restoreStudentSession(studentId, pinHash) {
       }
     } catch { /* fallback to localMatch */ }
   }
-  if (localMatch) {
+  if (localMatch && localMatch.pinResetRequired !== true) {
     const clean = sanitizeProfile(localMatch);
     lastSyncSnapshot = { xp: clean.xp || 0, coins: clean.coins || 0, ts: Date.now() };
     return clean;
@@ -415,19 +592,20 @@ export async function restoreStudentSession(studentId, pinHash) {
   return null;
 }
 
-function createDefaultProfile(normId, displayName, pinHash, ownerUid, grade) {
-  const g = String(grade || "6");
+function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade) {
+  const g = normalizeGrade(grade);
   const defaultTheme = (g === "9" || g === "12") ? "obsidian-vanguard" : "vibrant-arcane";
   return {
-    studentId: normId,
+    studentId: compId,
     displayName,
     pinHash,
+    pinResetRequired: false,
     ownerUid,
     grade: g,
     theme: defaultTheme,
     xp: 0,
     pendingXp: 0,
-    coins: 50,
+    coins: 0,
     streak: 1,
     lastActiveDate: new Date().toISOString().slice(0, 10),
     activeMinutes: 0,
@@ -436,8 +614,8 @@ function createDefaultProfile(normId, displayName, pinHash, ownerUid, grade) {
     flameAura: { level: 1, gritPoints: 0, redemptions: 0 },
     halos: [],
     creatures: {
-      "sovereign-sphinx": { xp: 0, stage: 1, branch: null, equipped: [] },
-      "focus-fox": { xp: 0, stage: 1, branch: null, equipped: [] }
+      "sovereign-sphinx": { xp: 0, stage: 1, branch: null, equipped: { headgear: null, armor: null, aura: null, charm: null } },
+      "focus-fox": { xp: 0, stage: 1, branch: null, equipped: { headgear: null, armor: null, aura: null, charm: null } }
     },
     masteredNodes: {},
     nodeAttempts: {},
@@ -453,6 +631,22 @@ function createDefaultProfile(normId, displayName, pinHash, ownerUid, grade) {
     anomalies: [],
     updatedAt: new Date().toISOString()
   };
+}
+
+export async function saveStudentImmediate(profile) {
+  if (!profile || !profile.studentId || profile.isGuest) return;
+  clearTimeout(saveTimer);
+  const vault = readLocal(LOCAL_VAULT_KEY, {});
+  profile.updatedAt = new Date().toISOString();
+  vault[profile.studentId] = profile;
+  writeLocal(LOCAL_VAULT_KEY, vault);
+  lastSyncSnapshot = { xp: profile.xp || 0, coins: profile.coins || 0, ts: Date.now() };
+  const ok = await initFirebase();
+  if (!ok) return;
+  try {
+    const ref = fb.fsMod.doc(fb.db, "students", profile.studentId);
+    await fb.fsMod.setDoc(ref, profile, { merge: true });
+  } catch { /* offline / rules rejected */ }
 }
 
 export function saveStudentDebounced(profile) {
@@ -477,14 +671,8 @@ export function saveStudentDebounced(profile) {
   writeLocal(LOCAL_VAULT_KEY, vault);
 
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => {
-    lastSyncSnapshot = { xp: profile.xp || 0, coins: profile.coins || 0, ts: Date.now() };
-    const ok = await initFirebase();
-    if (!ok) return;
-    try {
-      const ref = fb.fsMod.doc(fb.db, "students", profile.studentId);
-      await fb.fsMod.setDoc(ref, profile, { merge: true });
-    } catch { /* offline / rules rejected */ }
+  saveTimer = setTimeout(() => {
+    saveStudentImmediate(profile);
   }, 3000);
 }
 
@@ -781,19 +969,27 @@ export async function listAllStudentsForTeacher() {
   }
 }
 
-export async function resetStudentPinAsTeacher(normNickname, newPinArray) {
-  const newHash = await hashPin(normNickname, newPinArray);
+export async function flagStudentPinResetAsTeacher(studentId) {
+  const id = String(studentId || "").trim().toLowerCase();
+  if (!id) return { ok: false, error: "Missing student ID." };
   const vault = readLocal(LOCAL_VAULT_KEY, {});
-  if (vault[normNickname]) {
-    vault[normNickname].pinHash = newHash;
+  if (vault[id]) {
+    vault[id].pinResetRequired = true;
     writeLocal(LOCAL_VAULT_KEY, vault);
   }
   const ok = await initFirebase();
   if (ok) {
     try {
-      const ref = fb.fsMod.doc(fb.db, "students", normNickname);
-      await fb.fsMod.updateDoc(ref, { pinHash: newHash });
-    } catch { /* local fallback */ }
+      const ref = fb.fsMod.doc(fb.db, "students", id);
+      await fb.fsMod.updateDoc(ref, { pinResetRequired: true });
+      return { ok: true, studentId: id, mode: "cloud" };
+    } catch (err) {
+      return { ok: Boolean(vault[id]), studentId: id, mode: "local", error: err.message };
+    }
   }
-  return { ok: true, normNickname };
+  return { ok: true, studentId: id, mode: "local" };
+}
+
+export async function resetStudentPinAsTeacher(studentId) {
+  return flagStudentPinResetAsTeacher(studentId);
 }

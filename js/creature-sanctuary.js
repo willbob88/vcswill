@@ -15,18 +15,24 @@
      - Phase 6: Firebase Teacher Command Center (Ctrl+Shift+T / #teacher-admin)
    ========================================================================== */
 import {
+  EMOJI_ITEMS,
   EMOJI_PALETTE,
   initFirebase,
   subscribeLiveConfig,
   getLiveConfig,
+  getAccessGateConfig,
   isDeviceUnlocked,
   verifyDevicePasscode,
+  getPinLockoutState,
+  checkPinResetRequired,
+  completeStudentPinReset,
   loginOrCreateStudent,
   restoreStudentSession,
   generateRandomNickname,
   getLastExplorer,
   createGuestProfile,
   saveStudentDebounced,
+  saveStudentImmediate,
   exportSaveCrystal,
   importSaveCrystal,
   subscribeClassRaid,
@@ -37,9 +43,9 @@ import {
   getLocalSubmissions,
   addPeerReview,
   sha256Hex
-} from "./vcs-firebase.js";
+} from "./vcs-firebase.js?v=5";
 import { launchBossOrNodeTrial } from "./creature-combat.js";
-import { renderTeacherAdminPanel } from "./v2-teacher-admin.js";
+import { renderTeacherAdminPanel } from "./v2-teacher-admin.js?v=5";
 import { mountBloomsPyramid } from "./blooms-pyramid.js?v=4";
 
 const SESSION_KEY = "vcs_v2_active_student";
@@ -253,149 +259,452 @@ function navigateTo(view, opts = {}) {
 }
 
 /* ==========================================================================
-   PHASE 2: CRYSTAL-CLEAR ENTRY GATE (NEW vs RETURNING + RANDOM + PEEK + GUEST)
+   LOGIN & AUTHENTICATION ENGINE — VCS GATEKEEPER, MASKED PIN & AUTO-LOGOUT
    ========================================================================== */
-let entryMode = "new"; /* "new" | "returning" */
+let entryMode = "returning"; /* "returning" (default) | "new" */
 let entryNickDraft = "";
-let pinPeek = false;
+let entryPinConfirm = [];
+let entryConfirmStep = false; /* true during step 2 of New Student or PIN Reset confirmation */
+let pinResetTarget = null; /* { studentId, displayName, grade, xp } when teacher flagged pinResetRequired */
+let forgotPinVisible = false;
+let lockoutInterval = null;
+let heroTurtleClicks = 0;
+let heroTurtleTimer = null;
 
-function renderPinSlotsHtml() {
+/* 45-Minute Shared Chromebook Inactivity Auto-Logout (44m warn -> 60s countdown -> save & logout) */
+let idleWarnTimer = null;
+let idleCountdownInterval = null;
+let idleListenersAttached = false;
+
+function stopIdleMonitor() {
+  clearTimeout(idleWarnTimer);
+  clearInterval(idleCountdownInterval);
+  idleWarnTimer = null;
+  idleCountdownInterval = null;
+}
+
+async function performStudentLogout(reasonMsg) {
+  stopIdleMonitor();
+  closeModal();
+  if (profile && !profile.isGuest) {
+    await saveStudentImmediate(profile);
+  }
+  const wasGuest = Boolean(profile?.isGuest);
+  sessionStorage.removeItem(SESSION_KEY);
+  profile = null;
+  currentView = "sanctuary";
+  entryPin = [];
+  entryPinConfirm = [];
+  entryConfirmStep = false;
+  pinResetTarget = null;
+  entryNickDraft = "";
+  entryMode = wasGuest ? "new" : "returning";
+  renderEntryGate();
+  if (reasonMsg) showToast(reasonMsg);
+}
+
+function resetIdleTimer() {
+  if (!profile) { stopIdleMonitor(); return; }
+  clearTimeout(idleWarnTimer);
+  clearInterval(idleCountdownInterval);
+  const warnMs = typeof window.__VCS_IDLE_WARN_MS === "number" ? window.__VCS_IDLE_WARN_MS : (44 * 60 * 1000);
+  idleWarnTimer = setTimeout(() => {
+    if (!profile) return;
+    let secsLeft = typeof window.__VCS_IDLE_COUNTDOWN_SECS === "number" ? window.__VCS_IDLE_COUNTDOWN_SECS : 60;
+    openModal(`
+      <div style="text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.3rem;">🛡️</div>
+        <h2 style="margin:0 0 0.4rem;">Still there?</h2>
+        <p id="idle-warn-text" style="font-size:0.9rem;color:var(--vcs-muted);margin:0 0 0.9rem;">
+          Logging out in <strong id="idle-secs">${secsLeft}s</strong> to protect your creatures on this shared device...
+        </p>
+        <div style="display:flex;gap:0.55rem;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="vcs-btn vcs-btn--gold" id="idle-stay-btn">Stay Logged In</button>
+          <button type="button" class="vcs-btn vcs-btn--ghost" id="idle-logout-now">Save &amp; Log Out Now</button>
+        </div>
+      </div>
+    `, (panel) => {
+      panel.querySelector("#idle-stay-btn")?.addEventListener("click", () => {
+        clearInterval(idleCountdownInterval);
+        closeModal();
+        resetIdleTimer();
+      });
+      panel.querySelector("#idle-logout-now")?.addEventListener("click", () => {
+        performStudentLogout("✓ Progress saved! Ready for the next explorer.");
+      });
+      idleCountdownInterval = setInterval(() => {
+        secsLeft -= 1;
+        const el = document.getElementById("idle-secs");
+        if (el) el.textContent = `${Math.max(0, secsLeft)}s`;
+        if (secsLeft <= 0) {
+          clearInterval(idleCountdownInterval);
+          performStudentLogout("⏱️ Auto-saved & logged out after 45 minutes of inactivity.");
+        }
+      }, 1000);
+    });
+  }, warnMs);
+}
+
+function ensureIdleActivityListeners() {
+  if (idleListenersAttached) return;
+  idleListenersAttached = true;
+  let lastTouch = 0;
+  const onActivity = () => {
+    if (!profile) return;
+    const now = Date.now();
+    if (now - lastTouch < 4000) return;
+    lastTouch = now;
+    if (!idleCountdownInterval) resetIdleTimer();
+  };
+  ["pointerdown", "keydown", "touchstart", "click"].forEach((evt) => {
+    window.addEventListener(evt, onActivity, { passive: true });
+  });
+}
+
+function renderMaskedPinSlotsHtml(arr) {
   return [0, 1, 2].map((i) => {
-    const filled = i < entryPin.length;
-    const ch = filled ? (pinPeek ? entryPin[i] : "●") : "○";
-    return `<span class="vcs-pin-slot ${filled ? "is-filled" : ""}">${ch}</span>`;
+    const filled = i < arr.length;
+    return `<span class="vcs-pin-slot ${filled ? "is-filled" : ""}" aria-hidden="true">${filled ? "●" : "○"}</span>`;
   }).join("");
 }
 
 function renderEntryGate() {
+  stopIdleMonitor();
+  clearInterval(lockoutInterval);
   const root = document.getElementById("vcs-app-root");
-  const cfg = getLiveConfig();
-  const needsDeviceCode = Boolean(cfg.devicePasscodeHash) && !isDeviceUnlocked();
+  const gateCfg = getAccessGateConfig();
+  const needsDeviceCode = !isDeviceUnlocked();
   const engine = window.VCS_CREATURE_ENGINE;
   const lastExp = getLastExplorer();
+  const lockState = getPinLockoutState();
 
-  if (!entryNickDraft && lastExp && lastExp.displayName) {
-    entryMode = "returning";
+  if (!entryNickDraft && entryMode === "returning" && lastExp && lastExp.displayName) {
     entryNickDraft = lastExp.displayName;
+    if (lastExp.grade) entryGrade = String(lastExp.grade);
   }
+
+  const activePinArr = entryConfirmStep ? entryPinConfirm : entryPin;
 
   root.innerHTML = `
     <section class="vcs-entry-gate" id="vcs-entry-gate">
       <div class="vcs-entry-grid">
         <div class="vcs-entry-hero">
-          <div class="vcs-turtle-stage">${engine ? engine.renderFlyingTurtleSvg() : ""}</div>
           <h1 class="vcs-wordmark">Vermont Creature School</h1>
+          <div class="vcs-turtle-stage" id="hero-flying-turtle" title="Vermont Creature School Emblem" style="cursor:pointer;">
+            ${engine ? engine.renderFlyingTurtleSvg() : ""}
+          </div>
           <p class="vcs-tagline">Bond with your academy creature, climb Bloom's Mastery Chains, and push back <strong>The Static</strong>.</p>
           <div class="vcs-hero-pills">
             <span class="vcs-stat-chip">🛡️ Zero-PII Nickname</span>
             <span class="vcs-stat-chip">☁️ Any-Device Cloud Save</span>
-            <span class="vcs-stat-chip">🎓 Grades 6–12</span>
+            <span class="vcs-stat-chip">🎓 Grades 6, 8, 9 &amp; 12</span>
           </div>
         </div>
 
         <div class="vcs-login-card">
           ${needsDeviceCode ? `
             <div id="gate-device-box">
-              <label class="vcs-field-label" for="gate-device-input">First-Time VCS School Passcode</label>
-              <p style="font-size:0.8rem;color:var(--vcs-muted);margin:0.25rem 0 0.6rem;">Ask your teacher for today's one-time classroom passcode to unlock this browser.</p>
-              <input type="password" id="gate-device-input" class="vcs-input" placeholder="Enter passcode from your teacher" autocomplete="off">
-              <div class="vcs-error-msg" id="gate-device-err"></div>
-              <button type="button" class="vcs-btn vcs-btn--gold vcs-btn--full" id="gate-device-btn">🔓 Unlock Vermont Creature School</button>
+              <div style="text-align:center;margin-bottom:0.65rem;">
+                <span class="vcs-stat-chip">🔒 Vermont Commons School Gate</span>
+                <h2 style="margin:0.45rem 0 0.2rem;font-size:1.15rem;">Verify This Classroom Device</h2>
+                <p style="font-size:0.8rem;color:var(--vcs-muted);margin:0;">Enter the <strong>VCS Access Code</strong> from your teacher (only needed once on this browser).</p>
+              </div>
+              <label class="vcs-field-label" for="gate-device-input">VCS Access Code</label>
+              <input type="password" id="gate-device-input" class="vcs-input" placeholder="e.g. VCS-TURTLE-26" autocomplete="off">
+              <div class="vcs-error-msg" id="gate-device-err" role="alert"></div>
+              <button type="button" class="vcs-btn vcs-btn--gold vcs-btn--full" id="gate-device-btn">🔓 Verify Classroom Device</button>
+            </div>
+          ` : pinResetTarget ? `
+            <div id="gate-reset-box">
+              <div style="padding:0.55rem 0.75rem;border-radius:10px;background:rgba(45,212,191,0.14);border:1px solid var(--vcs-border-strong);margin-bottom:0.75rem;">
+                <strong style="color:#fde047;">🔑 Teacher PIN Reset Active</strong>
+                <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--vcs-text);">
+                  Welcome back, <strong>${esc(pinResetTarget.displayName)}</strong> (Grade ${esc(pinResetTarget.grade)} · ${pinResetTarget.xp} XP safe!).
+                  ${entryConfirmStep ? "Tap your <strong>same 3 emojis again</strong> to confirm your new PIN." : "Choose a brand-new <strong>3-Emoji Secret PIN</strong> below."}
+                </p>
+              </div>
+              <div class="vcs-step-head">
+                <label class="vcs-field-label">${entryConfirmStep ? "Step 2: Confirm New 3-Emoji PIN" : "Step 1: Choose New 3-Emoji PIN"}</label>
+                <span class="vcs-field-hint" id="gate-pin-hint">${activePinArr.length}/3 picked</span>
+              </div>
+              <div class="vcs-pin-display">
+                <div class="vcs-pin-slots" id="gate-pin-slots" aria-label="Masked PIN slots (${activePinArr.length} of 3 entered)">${renderMaskedPinSlotsHtml(activePinArr)}</div>
+                <div style="display:flex;gap:0.25rem;">
+                  <button type="button" class="vcs-nav-pill" id="gate-pin-back" aria-label="Remove last emoji" style="min-height:30px;padding:0.2rem 0.5rem;font-size:0.74rem;">⌫</button>
+                  <button type="button" class="vcs-nav-pill" id="gate-pin-clear" style="min-height:30px;padding:0.2rem 0.5rem;font-size:0.74rem;">Clear</button>
+                </div>
+              </div>
+              <div class="vcs-emoji-grid" id="gate-emoji-grid" role="group" aria-label="16-Emoji PIN Keyboard">
+                ${EMOJI_ITEMS.map((item) => `<button type="button" class="vcs-emoji-btn" data-em="${item.em}" aria-label="Select ${item.label} emoji">${item.em}</button>`).join("")}
+              </div>
+              <div class="vcs-error-msg" id="gate-login-err" role="alert"></div>
+              <div style="display:flex;gap:0.45rem;">
+                <button type="button" class="vcs-btn vcs-btn--ghost" id="gate-reset-cancel">Cancel</button>
+                <button type="button" class="vcs-btn vcs-btn--gold" id="gate-reset-submit" style="flex:1;">
+                  ${entryConfirmStep ? "✓ Save New PIN & Enter Sanctuary" : "Next: Confirm PIN &rarr;"}
+                </button>
+              </div>
             </div>
           ` : `
             <div id="gate-login-box">
               <div class="vcs-gate-tabs" role="tablist" aria-label="Account Mode">
-                <button type="button" role="tab" class="vcs-gate-tab ${entryMode === "new" ? "is-active" : ""}" data-gate-mode="new" aria-selected="${entryMode === "new"}">✨ New Explorer</button>
-                <button type="button" role="tab" class="vcs-gate-tab ${entryMode === "returning" ? "is-active" : ""}" data-gate-mode="returning" aria-selected="${entryMode === "returning"}">🔑 Returning Explorer</button>
+                <button type="button" role="tab" class="vcs-gate-tab ${entryMode === "returning" ? "is-active" : ""}" data-gate-mode="returning" aria-selected="${entryMode === "returning"}">🔑 Returning Student</button>
+                <button type="button" role="tab" class="vcs-gate-tab ${entryMode === "new" ? "is-active" : ""}" data-gate-mode="new" aria-selected="${entryMode === "new"}">✨ New Student</button>
               </div>
 
-              ${entryMode === "returning" && lastExp ? `
-                <div style="padding:0.42rem 0.65rem;border-radius:9px;background:rgba(45,212,191,0.14);border:1px solid var(--vcs-border-strong);font-size:0.78rem;margin-bottom:0.65rem;">
-                  👋 Welcome back, <strong>${esc(lastExp.displayName)}</strong>! Just tap your 3 secret emojis below.
+              ${gateCfg.rosterOnlyMode ? `
+                <div style="padding:0.38rem 0.6rem;border-radius:8px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);font-size:0.75rem;margin-bottom:0.55rem;">
+                  📋 <strong>Roster-Only Mode:</strong> New registrations must match your teacher's Grade + Nickname list.
                 </div>
               ` : ""}
 
               <div class="vcs-step-head">
-                <label class="vcs-field-label" for="gate-nick-input">1. ${entryMode === "new" ? "Pick a Fun Nickname (No real names)" : "Your Explorer Nickname"}</label>
-                <span class="vcs-field-hint" id="gate-nick-hint">${entryNickDraft.length >= 3 ? "✓ Ready" : "3–16 letters"}</span>
+                <label class="vcs-field-label">1. Select Your Grade (${entryGrade === "9" || entryGrade === "12" ? "Obsidian Vanguard" : "Vibrant Arcane"})</label>
               </div>
-              <div class="vcs-input-row" style="margin-bottom:0.65rem;">
-                <input type="text" id="gate-nick-input" class="vcs-input" value="${esc(entryNickDraft)}" placeholder="e.g. MapleFox88" maxlength="16" autocomplete="off">
+              <div class="vcs-grade-row" role="group" aria-label="Grade Level">
+                ${["6", "8", "9", "12"].map((g) => `
+                  <button type="button" class="vcs-grade-btn ${entryGrade === g ? "is-active" : ""}" data-entry-grade="${g}" aria-pressed="${entryGrade === g}">
+                    Gr. ${g}
+                  </button>
+                `).join("")}
+              </div>
+
+              <div class="vcs-step-head">
+                <label class="vcs-field-label" for="gate-nick-input">2. ${entryMode === "new" ? "Choose a Nickname (No real last names)" : "Your Nickname"}</label>
+                <span class="vcs-field-hint" id="gate-nick-hint">${entryNickDraft.length >= 2 ? "✓ Ready" : "2–16 letters/numbers"}</span>
+              </div>
+              <div class="vcs-input-row" style="margin-bottom:0.6rem;">
+                <input type="text" id="gate-nick-input" class="vcs-input" value="${esc(entryNickDraft)}" placeholder="e.g. AlexM" maxlength="16" autocomplete="off">
                 ${entryMode === "new" ? `<button type="button" class="vcs-nav-pill" id="gate-random-nick" title="Roll a fun random nickname" style="white-space:nowrap;">🎲 Random</button>` : ""}
               </div>
 
-              ${entryMode === "new" ? `
-                <div class="vcs-step-head">
-                  <label class="vcs-field-label">2. Grade Level (${entryGrade === "9" || entryGrade === "12" ? "Obsidian Vanguard" : "Vibrant Arcane"} Theme)</label>
-                </div>
-                <div class="vcs-grade-row" role="group" aria-label="Grade Level">
-                  ${["6", "8", "9", "12"].map((g) => `
-                    <button type="button" class="vcs-grade-btn ${entryGrade === g ? "is-active" : ""}" data-entry-grade="${g}">
-                      Gr. ${g}
-                    </button>
-                  `).join("")}
-                </div>
-              ` : ""}
-
               <div class="vcs-step-head">
-                <label class="vcs-field-label">${entryMode === "new" ? "3. Create" : "2. Tap"} Your 3-Emoji Secret PIN</label>
-                <span class="vcs-field-hint" id="gate-pin-hint">${entryPin.length}/3 picked</span>
+                <label class="vcs-field-label">
+                  3. ${entryMode === "new"
+                    ? (entryConfirmStep ? "Confirm Your 3-Emoji Secret PIN (Step 2 of 2)" : "Create Your 3-Emoji Secret PIN (Step 1 of 2)")
+                    : "Tap Your 3-Emoji Secret PIN (Masked)"}
+                </label>
+                <span class="vcs-field-hint" id="gate-pin-hint">${activePinArr.length}/3 picked</span>
               </div>
               <div class="vcs-pin-display">
-                <div class="vcs-pin-slots" id="gate-pin-slots" aria-label="PIN slots">${renderPinSlotsHtml()}</div>
+                <div class="vcs-pin-slots" id="gate-pin-slots" aria-label="Masked PIN slots (${activePinArr.length} of 3 entered)">${renderMaskedPinSlotsHtml(activePinArr)}</div>
                 <div style="display:flex;gap:0.25rem;">
-                  <button type="button" class="vcs-nav-pill" id="gate-pin-peek" title="Show or hide your 3 emojis" style="min-height:30px;padding:0.2rem 0.5rem;font-size:0.74rem;">${pinPeek ? "🙈 Hide" : "👁️ Peek"}</button>
-                  <button type="button" class="vcs-nav-pill" id="gate-pin-back" title="Remove last emoji" style="min-height:30px;padding:0.2rem 0.5rem;font-size:0.74rem;">⌫</button>
+                  ${entryMode === "new" && entryConfirmStep ? `<button type="button" class="vcs-nav-pill" id="gate-pin-step1" style="min-height:30px;padding:0.2rem 0.5rem;font-size:0.74rem;">&larr; Redo</button>` : ""}
+                  <button type="button" class="vcs-nav-pill" id="gate-pin-back" aria-label="Remove last emoji" title="Backspace" style="min-height:30px;padding:0.2rem 0.5rem;font-size:0.74rem;">⌫</button>
                   <button type="button" class="vcs-nav-pill" id="gate-pin-clear" style="min-height:30px;padding:0.2rem 0.5rem;font-size:0.74rem;">Clear</button>
                 </div>
               </div>
-              <div class="vcs-emoji-grid" id="gate-emoji-grid">
-                ${EMOJI_PALETTE.map((em) => `<button type="button" class="vcs-emoji-btn" data-em="${em}" aria-label="Select emoji ${em}">${em}</button>`).join("")}
+              <div class="vcs-emoji-grid" id="gate-emoji-grid" role="group" aria-label="16-Emoji PIN Keyboard">
+                ${EMOJI_ITEMS.map((item) => `<button type="button" class="vcs-emoji-btn" data-em="${item.em}" aria-label="Select ${item.label} emoji">${item.em}</button>`).join("")}
               </div>
 
-              <div class="vcs-error-msg" id="gate-login-err"></div>
-              <button type="button" class="vcs-btn vcs-btn--gold vcs-btn--full" id="gate-enter-btn">
-                ${entryMode === "new" ? "✨ Hatch My Creature & Start" : "🔑 Welcome Back — Enter Sanctuary"}
+              <div class="vcs-error-msg" id="gate-login-err" role="alert">${lockState.locked ? `Too many tries—take a breath and try again in ${lockState.secs}s.` : ""}</div>
+
+              <button type="button" class="vcs-btn vcs-btn--gold vcs-btn--full" id="gate-enter-btn" ${lockState.locked ? "disabled" : ""}>
+                ${lockState.locked
+                  ? `⏳ Locked (${lockState.secs}s)`
+                  : entryMode === "new"
+                    ? (entryConfirmStep ? "✨ Confirm PIN & Hatch My Creature" : "Next: Confirm 3-Emoji PIN &rarr;")
+                    : "🔑 Enter Sanctuary"}
               </button>
 
-              <button type="button" class="vcs-btn vcs-btn--ghost vcs-btn--full" id="gate-guest-btn" style="margin-top:0.45rem;min-height:36px;font-size:0.8rem;">
-                🚀 Just Exploring? Try as Guest (No PIN Needed)
-              </button>
+              ${entryMode === "returning" ? `
+                <div style="text-align:center;margin-top:0.45rem;">
+                  <button type="button" class="vcs-link-btn" id="gate-forgot-pin-btn" style="background:none;border:none;color:var(--vcs-accent-2);font-size:0.78rem;cursor:pointer;text-decoration:underline;">Forgot PIN?</button>
+                  ${forgotPinVisible ? `
+                    <div id="gate-forgot-pin-msg" style="margin-top:0.35rem;padding:0.45rem 0.65rem;border-radius:8px;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.35);font-size:0.77rem;color:var(--vcs-text);">
+                      Ask your teacher to reset your PIN—your creatures and XP are completely safe!
+                    </div>
+                  ` : ""}
+                </div>
+              ` : ""}
 
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.6rem;font-size:0.74rem;color:var(--vcs-muted);">
-                <button type="button" class="vcs-nav-pill" id="gate-import-crystal" style="min-height:32px;font-size:0.74rem;">💎 Save Crystal</button>
-                <button type="button" class="vcs-nav-pill" id="gate-teacher-btn" style="min-height:32px;font-size:0.74rem;">🛡️ Teacher Admin</button>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--vcs-border);font-size:0.74rem;">
+                <button type="button" class="vcs-nav-pill" id="gate-guest-btn" style="min-height:32px;font-size:0.74rem;">🚀 Try as Guest</button>
+                <button type="button" class="vcs-nav-pill" id="gate-import-crystal" style="min-height:32px;font-size:0.74rem;">💎 Import Save Code</button>
               </div>
             </div>
           `}
         </div>
       </div>
+
+      <footer class="vcs-entry-footer">
+        <span>Vermont Creature School · Vermont Commons School</span>
+        <button type="button" id="gate-faculty-link" class="vcs-faculty-link">Faculty Portal</button>
+      </footer>
     </section>
+
+    <div class="vcs-modal-backdrop" id="vcs-modal-backdrop" hidden>
+      <div class="vcs-modal-panel" id="vcs-modal-panel"></div>
+    </div>
   `;
 
+  /* Hidden Teacher Entry: Triple-click Flying Turtle OR subtle footer "Faculty Portal" link */
+  root.querySelector("#hero-flying-turtle")?.addEventListener("click", () => {
+    heroTurtleClicks += 1;
+    clearTimeout(heroTurtleTimer);
+    if (heroTurtleClicks >= 3) {
+      heroTurtleClicks = 0;
+      openTeacherModal();
+      return;
+    }
+    heroTurtleTimer = setTimeout(() => { heroTurtleClicks = 0; }, 900);
+  });
+  root.querySelector("#gate-faculty-link")?.addEventListener("click", openTeacherModal);
+
+  /* Live 60s Brute-Force Lockout Countdown */
+  if (lockState.locked) {
+    lockoutInterval = setInterval(() => {
+      const st = getPinLockoutState();
+      const errEl = root.querySelector("#gate-login-err");
+      const btnEl = root.querySelector("#gate-enter-btn");
+      if (!st.locked) {
+        clearInterval(lockoutInterval);
+        if (errEl) errEl.textContent = "";
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = entryMode === "new" ? "✨ Confirm PIN & Hatch My Creature" : "🔑 Enter Sanctuary";
+        }
+      } else {
+        if (errEl) errEl.textContent = `Too many tries—take a breath and try again in ${st.secs}s.`;
+        if (btnEl) btnEl.textContent = `⏳ Locked (${st.secs}s)`;
+      }
+    }, 1000);
+  }
+
+  /* 1. VCS Access Code Gate Handler */
   if (needsDeviceCode) {
-    root.querySelector("#gate-device-btn")?.addEventListener("click", async () => {
-      const val = root.querySelector("#gate-device-input").value;
-      const res = await verifyDevicePasscode(val);
-      if (res.ok) renderEntryGate();
-      else root.querySelector("#gate-device-err").textContent = res.error;
+    const devInput = root.querySelector("#gate-device-input");
+    const submitDev = async () => {
+      const res = await verifyDevicePasscode(devInput ? devInput.value : "");
+      if (res.ok) {
+        window.VCS_CREATURE_ENGINE?.playSfx("evolve");
+        renderEntryGate();
+      } else {
+        const err = root.querySelector("#gate-device-err");
+        if (err) err.textContent = res.error;
+      }
+    };
+    root.querySelector("#gate-device-btn")?.addEventListener("click", submitDev);
+    devInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") submitDev(); });
+    return;
+  }
+
+  /* Shared Emoji Grid & Backspace Keyboard Support */
+  const updatePinUI = () => {
+    const arr = entryConfirmStep ? entryPinConfirm : entryPin;
+    const slots = root.querySelector("#gate-pin-slots");
+    const hint = root.querySelector("#gate-pin-hint");
+    if (slots) {
+      slots.innerHTML = renderMaskedPinSlotsHtml(arr);
+      slots.setAttribute("aria-label", `Masked PIN slots (${arr.length} of 3 entered)`);
+    }
+    if (hint) hint.textContent = arr.length === 3 ? "✓ 3/3 ready!" : `${arr.length}/3 picked`;
+  };
+
+  root.querySelectorAll("[data-em]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const arr = entryConfirmStep ? entryPinConfirm : entryPin;
+      if (arr.length >= 3) return;
+      arr.push(btn.dataset.em);
+      updatePinUI();
+      window.VCS_CREATURE_ENGINE?.playSfx("click");
+    });
+  });
+
+  root.querySelector("#gate-pin-back")?.addEventListener("click", () => {
+    const arr = entryConfirmStep ? entryPinConfirm : entryPin;
+    arr.pop();
+    updatePinUI();
+  });
+  root.querySelector("#gate-pin-clear")?.addEventListener("click", () => {
+    if (entryConfirmStep) entryPinConfirm = [];
+    else entryPin = [];
+    updatePinUI();
+  });
+  root.querySelector("#gate-emoji-grid")?.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace") {
+      e.preventDefault();
+      const arr = entryConfirmStep ? entryPinConfirm : entryPin;
+      arr.pop();
+      updatePinUI();
+    }
+  });
+
+  /* 2. Teacher-Authorized PIN Reset Flow */
+  if (pinResetTarget) {
+    root.querySelector("#gate-reset-cancel")?.addEventListener("click", () => {
+      pinResetTarget = null;
+      entryPin = [];
+      entryPinConfirm = [];
+      entryConfirmStep = false;
+      renderEntryGate();
+    });
+    root.querySelector("#gate-reset-submit")?.addEventListener("click", async () => {
+      const errEl = root.querySelector("#gate-login-err");
+      if (!entryConfirmStep) {
+        if (entryPin.length !== 3) {
+          errEl.textContent = "Tap 3 emojis to choose your new Secret PIN.";
+          return;
+        }
+        entryConfirmStep = true;
+        entryPinConfirm = [];
+        renderEntryGate();
+        return;
+      }
+      if (entryPinConfirm.length !== 3) {
+        errEl.textContent = "Tap all 3 emojis again to confirm your new PIN.";
+        return;
+      }
+      if (entryPin.join("") !== entryPinConfirm.join("")) {
+        entryPinConfirm = [];
+        updatePinUI();
+        errEl.textContent = "Those 3 emojis didn't match your first entry. Try confirming again!";
+        return;
+      }
+      const res = await completeStudentPinReset({
+        grade: pinResetTarget.grade,
+        nickname: pinResetTarget.displayName,
+        newPinArray: entryPin
+      });
+      if (!res.ok) {
+        errEl.textContent = res.error;
+        return;
+      }
+      profile = res.profile;
+      pinResetTarget = null;
+      entryPin = [];
+      entryPinConfirm = [];
+      entryConfirmStep = false;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ studentId: profile.studentId, pinHash: profile.pinHash }));
+      applyTheme(profile.theme);
+      window.VCS_CREATURE_ENGINE?.playSfx("evolve");
+      showToast(`🔑 New PIN saved! Welcome back, ${profile.displayName} — all ${profile.xp} XP intact!`);
+      renderAppShell();
     });
     return;
   }
 
+  /* 3. Returning & New Student Flows */
   const nickInput = root.querySelector("#gate-nick-input");
-  const updatePinUI = () => {
-    const slots = root.querySelector("#gate-pin-slots");
-    const hint = root.querySelector("#gate-pin-hint");
-    if (slots) slots.innerHTML = renderPinSlotsHtml();
-    if (hint) hint.textContent = entryPin.length === 3 ? "✓ 3/3 ready!" : `${entryPin.length}/3 picked`;
-  };
 
   root.querySelectorAll("[data-gate-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
       entryMode = btn.dataset.gateMode;
       entryNickDraft = nickInput ? nickInput.value.trim() : entryNickDraft;
+      entryPin = [];
+      entryPinConfirm = [];
+      entryConfirmStep = false;
+      forgotPinVisible = false;
       if (entryMode === "new" && lastExp && entryNickDraft === lastExp.displayName) entryNickDraft = "";
+      renderEntryGate();
+    });
+  });
+
+  root.querySelectorAll("[data-entry-grade]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      entryGrade = btn.dataset.entryGrade;
+      applyTheme((entryGrade === "9" || entryGrade === "12") ? "obsidian-vanguard" : "vibrant-arcane");
       renderEntryGate();
     });
   });
@@ -403,7 +712,7 @@ function renderEntryGate() {
   nickInput?.addEventListener("input", () => {
     entryNickDraft = nickInput.value.trim();
     const h = root.querySelector("#gate-nick-hint");
-    if (h) h.textContent = entryNickDraft.length >= 3 ? "✓ Ready" : "3–16 letters";
+    if (h) h.textContent = entryNickDraft.length >= 2 ? "✓ Ready" : "2–16 letters/numbers";
   });
   nickInput?.addEventListener("keydown", (e) => {
     if (e.key === "Enter") root.querySelector("#gate-enter-btn")?.click();
@@ -417,57 +726,95 @@ function renderEntryGate() {
     window.VCS_CREATURE_ENGINE?.playSfx("click");
   });
 
-  root.querySelectorAll("[data-entry-grade]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      entryGrade = btn.dataset.entryGrade;
-      applyTheme((entryGrade === "9" || entryGrade === "12") ? "obsidian-vanguard" : "vibrant-arcane");
-      renderEntryGate();
-    });
-  });
-
-  root.querySelectorAll("[data-em]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (entryPin.length >= 3) return;
-      entryPin.push(btn.dataset.em);
-      updatePinUI();
-      window.VCS_CREATURE_ENGINE?.playSfx("click");
-    });
-  });
-
-  root.querySelector("#gate-pin-peek")?.addEventListener("click", () => {
-    pinPeek = !pinPeek;
-    const peekBtn = root.querySelector("#gate-pin-peek");
-    if (peekBtn) peekBtn.textContent = pinPeek ? "🙈 Hide" : "👁️ Peek";
-    updatePinUI();
-  });
-  root.querySelector("#gate-pin-back")?.addEventListener("click", () => {
-    entryPin.pop();
-    updatePinUI();
-  });
-  root.querySelector("#gate-pin-clear")?.addEventListener("click", () => {
+  root.querySelector("#gate-pin-step1")?.addEventListener("click", () => {
+    entryConfirmStep = false;
     entryPin = [];
-    updatePinUI();
+    entryPinConfirm = [];
+    renderEntryGate();
+  });
+
+  root.querySelector("#gate-forgot-pin-btn")?.addEventListener("click", () => {
+    forgotPinVisible = !forgotPinVisible;
+    renderEntryGate();
   });
 
   root.querySelector("#gate-enter-btn")?.addEventListener("click", async () => {
     const errEl = root.querySelector("#gate-login-err");
     const nick = (nickInput ? nickInput.value : "").trim();
-    if (nick.length < 3) {
-      errEl.textContent = "Step 1: Type a nickname (3+ letters) or tap 🎲 Random!";
+    entryNickDraft = nick;
+
+    if (nick.length < 2) {
+      errEl.textContent = "Step 2: Type your nickname (2–16 letters/numbers).";
       nickInput?.focus();
       return;
     }
-    if (entryPin.length !== 3) {
+
+    /* Check if Teacher flagged pinResetRequired BEFORE asking for old PIN */
+    if (entryMode === "returning") {
+      const resetCheck = await checkPinResetRequired(entryGrade, nick);
+      if (resetCheck.required) {
+        pinResetTarget = resetCheck;
+        entryPin = [];
+        entryPinConfirm = [];
+        entryConfirmStep = false;
+        renderEntryGate();
+        return;
+      }
+    }
+
+    /* New Student 2-Step PIN Confirmation */
+    if (entryMode === "new") {
+      if (!entryConfirmStep) {
+        if (entryPin.length !== 3) {
+          errEl.textContent = `Tap ${3 - entryPin.length} more emoji${3 - entryPin.length === 1 ? "" : "s"} to create your 3-Emoji PIN.`;
+          return;
+        }
+        entryConfirmStep = true;
+        entryPinConfirm = [];
+        renderEntryGate();
+        return;
+      }
+      if (entryPinConfirm.length !== 3) {
+        errEl.textContent = `Confirm your PIN: tap ${3 - entryPinConfirm.length} more emoji${3 - entryPinConfirm.length === 1 ? "" : "s"}.`;
+        return;
+      }
+      if (entryPin.join("") !== entryPinConfirm.join("")) {
+        entryPinConfirm = [];
+        updatePinUI();
+        errEl.textContent = "Your confirmation emojis didn't match. Tap your 3 emojis again (or click Redo).";
+        return;
+      }
+    } else if (entryPin.length !== 3) {
       errEl.textContent = `Tap ${3 - entryPin.length} more emoji${3 - entryPin.length === 1 ? "" : "s"} to complete your 3-Emoji PIN.`;
       return;
     }
+
     errEl.textContent = "Opening the Sanctuary gates...";
     const res = await loginOrCreateStudent({ nickname: nick, pinArray: entryPin, grade: entryGrade, mode: entryMode });
+    if (res.pinResetRequired) {
+      pinResetTarget = res;
+      entryPin = [];
+      entryPinConfirm = [];
+      entryConfirmStep = false;
+      renderEntryGate();
+      return;
+    }
     if (!res.ok) {
+      if (res.locked) {
+        renderEntryGate();
+        return;
+      }
+      if (res.duplicate) {
+        entryConfirmStep = false;
+        entryPinConfirm = [];
+      }
       errEl.textContent = res.error;
       return;
     }
     profile = res.profile;
+    entryPin = [];
+    entryPinConfirm = [];
+    entryConfirmStep = false;
     sessionStorage.setItem(SESSION_KEY, JSON.stringify({ studentId: profile.studentId, pinHash: profile.pinHash }));
     applyTheme(profile.theme);
     window.VCS_CREATURE_ENGINE?.playSfx("evolve");
@@ -479,13 +826,13 @@ function renderEntryGate() {
     profile = createGuestProfile(entryGrade);
     applyTheme(profile.theme);
     window.VCS_CREATURE_ENGINE?.playSfx("hit");
-    showToast("🚀 Playing as Guest — log in anytime to save progress across devices!");
+    showToast("🚀 Playing as Guest — register anytime to save across devices!");
     renderAppShell();
   });
 
   root.querySelector("#gate-import-crystal")?.addEventListener("click", () => {
     openModal(`
-      <h2 style="margin-top:0;">💎 Import Save Crystal</h2>
+      <h2 style="margin-top:0;">💎 Import Save Code</h2>
       <p style="font-size:0.84rem;color:var(--vcs-muted);">Paste your emergency Save Crystal code below to restore your creature on this browser:</p>
       <textarea id="imp-crystal-input" class="vcs-input" rows="4" placeholder="VCS-CRYSTAL-V2:..."></textarea>
       <div id="imp-crystal-err" class="vcs-error-msg"></div>
@@ -502,19 +849,19 @@ function renderEntryGate() {
         sessionStorage.setItem(SESSION_KEY, JSON.stringify({ studentId: profile.studentId, pinHash: profile.pinHash }));
         applyTheme(profile.theme);
         closeModal();
-        showToast("💎 Save Crystal restored cleanly!");
+        showToast("💎 Save Code restored cleanly!");
         renderAppShell();
       });
     });
   });
-
-  root.querySelector("#gate-teacher-btn")?.addEventListener("click", openTeacherModal);
 }
 
 /* ==========================================================================
    MAIN SANCTUARY APP SHELL & ROUTING
    ========================================================================== */
 function renderAppShell() {
+  ensureIdleActivityListeners();
+  resetIdleTimer();
   const root = document.getElementById("vcs-app-root");
   const fogRemaining = Math.max(0.1, (raidState.currentHp || 0) / Math.max(1, raidState.maxHp || 5000));
   window.VCS_CREATURE_ENGINE?.setStaticFogLevel(fogRemaining);
@@ -545,7 +892,7 @@ function renderAppShell() {
             <span class="vcs-stat-chip" title="Flame Aura Streak">🔥 ${profile.streak || 1}d</span>
             <button type="button" class="vcs-nav-pill" id="hud-sound-btn" title="${soundOff ? "Unmute sound effects" : "Mute sound effects"}" aria-label="Toggle sound">${soundOff ? "🔇" : "🔊"}</button>
             <button type="button" class="vcs-nav-pill" id="hud-theme-btn" title="Switch Vibrant Arcane / Obsidian Vanguard theme" aria-label="Switch theme">🎨</button>
-            <button type="button" class="vcs-nav-pill" id="hud-logout-btn" title="${profile.isGuest ? "Create a Nickname + 3-Emoji PIN to save progress" : "Switch Explorer / Log Out"}">${profile.isGuest ? "Save Progress" : "Log Out"}</button>
+            <button type="button" class="vcs-nav-pill vcs-logout-pill" id="hud-logout-btn" title="${profile.isGuest ? "Register a Nickname + 3-Emoji PIN to save progress" : "Save progress and log out on this Chromebook"}">${profile.isGuest ? "Save Progress" : "🚪 Log Out"}</button>
           </div>
         </div>
       </header>
@@ -557,9 +904,9 @@ function renderAppShell() {
       <footer class="vcs-footer">
         <div class="vcs-container vcs-footer-inner">
           <span><strong>Vermont Creature School</strong> · Vermont Commons School · Signed in as <strong>${esc(profile.displayName)}</strong>${profile.curriculumArchitect ? " · 🏛️ Curriculum Architect" : ""}</span>
-          <div style="display:flex;gap:0.5rem;align-items:center;">
+          <div style="display:flex;gap:0.65rem;align-items:center;">
             <button type="button" class="vcs-easter-compass" id="footer-easter-compass" title="An ancient brass compass...">🧭</button>
-            <button type="button" class="vcs-nav-pill" id="footer-teacher-btn">🛡️ Teacher Panel</button>
+            <button type="button" class="vcs-faculty-link" id="footer-teacher-btn">Faculty Portal</button>
           </div>
         </div>
       </footer>
@@ -604,14 +951,7 @@ function renderAppShell() {
     showToast(next === "obsidian-vanguard" ? "🎨 Theme: Obsidian Vanguard (9–12)" : "🎨 Theme: Vibrant Arcane (6–8)");
   });
   root.querySelector("#hud-logout-btn")?.addEventListener("click", () => {
-    const wasGuest = Boolean(profile?.isGuest);
-    sessionStorage.removeItem(SESSION_KEY);
-    profile = null;
-    currentView = "sanctuary";
-    entryPin = [];
-    entryNickDraft = "";
-    entryMode = wasGuest ? "new" : "returning";
-    renderEntryGate();
+    performStudentLogout("✓ Saved & logged out cleanly! Ready for the next student.");
   });
   root.querySelector("#footer-teacher-btn")?.addEventListener("click", openTeacherModal);
   root.querySelector("#footer-easter-compass")?.addEventListener("click", () => {

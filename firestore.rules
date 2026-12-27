@@ -3,25 +3,24 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // =========================================================================
-    // REPLACE WITH YOUR FIREBASE TEACHER UID (from Firebase Console -> Auth -> Users)
+    // REPLACE '<TEACHER_UID>' WITH YOUR FIREBASE TEACHER UID
+    // (Find it in Firebase Console -> Authentication -> Users -> User UID)
     // =========================================================================
     function isTeacher() {
-      return request.auth != null
-        && (
-          request.auth.uid == 'REPLACE_WITH_YOUR_FIREBASE_TEACHER_UID'
-          || request.auth.token.email == 'wshield@vermontcommons.org'
-        );
+      return request.auth != null && request.auth.uid == '<TEACHER_UID>';
     }
 
     function isSignedIn() {
       return request.auth != null;
     }
 
-    function isValidNickname(nick) {
-      return nick.matches('^[a-z0-9_]{3,16}$');
+    // Supports composite keys (e.g., "6_alexm", "12_samk") and legacy keys
+    function isValidStudentId(studentId) {
+      return studentId.matches('^(6|8|9|12)_[a-z0-9]{2,16}$')
+        || studentId.matches('^[a-z0-9_]{3,16}$');
     }
 
-    // Strict integer-enforced anti-cheat deltas (prevents float bypasses & F12 DevTools tampering)
+    // Strict integer-enforced anti-cheat deltas (blocks F12 DevTools spikes)
     function validStudentDeltas() {
       let prevXp = resource.data.xp is int ? resource.data.xp : 0;
       let prevCoins = resource.data.coins is int ? resource.data.coins : 0;
@@ -40,44 +39,63 @@ service cloud.firestore {
         && (request.resource.data.halos.size() - prevHalos) <= 1;
     }
 
-    // Prevent students from modifying Teacher-only sealed fields or changing their PIN hash
+    // Prevent students from modifying Teacher-only fields or altering their PIN hash
     function teacherFieldsUnchanged() {
       return request.resource.data.teacherSealedNodes == resource.data.teacherSealedNodes
         && request.resource.data.curriculumArchitect == resource.data.curriculumArchitect
-        && request.resource.data.pinHash == resource.data.pinHash;
+        && request.resource.data.pinHash == resource.data.pinHash
+        && request.resource.data.pinResetRequired == resource.data.pinResetRequired;
     }
 
-    // -------------------------------------------------------------------------
-    // 1. STUDENTS COLLECTION (Zero-PII Nickname + Salted 3-Emoji PIN + Anon UID)
-    // -------------------------------------------------------------------------
-    match /students/{studentId} {
-      // Single-doc lookup by exact nickname; NEVER allow bulk listing by students
-      allow get: if isSignedIn() && isValidNickname(studentId);
-      allow list: if isTeacher();
-
-      allow create: if isSignedIn()
-        && isValidNickname(studentId)
-        && request.resource.data.keys().size() <= 40
+    // Teacher-authorized Forgotten PIN Reset:
+    // ONLY allowed when Teacher set pinResetRequired == true; locks all XP/Coin fields!
+    function isAuthorizedPinReset() {
+      return resource.data.pinResetRequired == true
+        && request.resource.data.pinResetRequired == false
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.pinHash is string
         && request.resource.data.pinHash.size() == 64
-        && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp <= 100
-        && request.resource.data.coins is int && request.resource.data.coins >= 0 && request.resource.data.coins <= 100
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['pinHash', 'pinResetRequired', 'ownerUid', 'updatedAt']);
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. STUDENTS COLLECTION (Composite grade_nickname + Salted SHA-256 PIN)
+    // -------------------------------------------------------------------------
+    match /students/{studentId} {
+      // Single-doc lookup by exact composite key; NEVER allow students to list roster
+      allow get: if isSignedIn() && isValidStudentId(studentId);
+      allow list: if isTeacher();
+
+      allow create: if isSignedIn()
+        && isValidStudentId(studentId)
+        && request.resource.data.keys().size() <= 42
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.pinHash is string
+        && request.resource.data.pinHash.size() == 64
+        && request.resource.data.pinResetRequired == false
+        && request.resource.data.xp is int && request.resource.data.xp == 0
+        && request.resource.data.coins is int && request.resource.data.coins == 0
         && request.resource.data.pendingXp is int && request.resource.data.pendingXp == 0
         && request.resource.data.teacherSealedNodes is list && request.resource.data.teacherSealedNodes.size() == 0
         && request.resource.data.curriculumArchitect == false;
 
       allow update: if isTeacher() || (
         isSignedIn()
-        && isValidNickname(studentId)
-        && request.resource.data.keys().size() <= 40
+        && isValidStudentId(studentId)
+        && request.resource.data.keys().size() <= 42
         && (
-          resource.data.ownerUid == request.auth.uid
-          || request.resource.data.pinHash == resource.data.pinHash
+          isAuthorizedPinReset()
+          || (
+            (
+              resource.data.ownerUid == request.auth.uid
+              || request.resource.data.pinHash == resource.data.pinHash
+            )
+            && request.resource.data.ownerUid == request.auth.uid
+            && validStudentDeltas()
+            && teacherFieldsUnchanged()
+          )
         )
-        && request.resource.data.ownerUid == request.auth.uid
-        && validStudentDeltas()
-        && teacherFieldsUnchanged()
       );
 
       allow delete: if isTeacher();
@@ -85,7 +103,7 @@ service cloud.firestore {
 
     // Legacy compatibility collection (read-only migration fallback)
     match /users/{nickname} {
-      allow get: if isSignedIn() && isValidNickname(nickname);
+      allow get: if isSignedIn() && isValidStudentId(nickname);
       allow list, write: if isTeacher();
     }
 
@@ -144,14 +162,15 @@ service cloud.firestore {
     }
 
     // -------------------------------------------------------------------------
-    // 5. LIVE CONFIG (Focus Lock, Device Passcode Hash, Roster Mode, Seal Hash)
+    // 5. LIVE CONFIG (liveConfig/global + liveConfig/accessGate)
+    //    Students may read hashed Access Gate & Focus Lock; ONLY Teacher writes!
     // -------------------------------------------------------------------------
     match /liveConfig/{docId} {
       allow read: if isSignedIn();
       allow write: if isTeacher();
     }
 
-    // Default deny everything else
+    // Default deny for any other collection
     match /{document=**} {
       allow read, write: if false;
     }
