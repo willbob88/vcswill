@@ -114,7 +114,31 @@ for (const rel of jsonFiles) {
   }
 }
 
-/* 3. Syntax check all classic & automation JS files */
+/* 3. Validate v2-curriculum-bank.json & Bloom's prerequisite chains */
+const v2BankPath = path.join(ROOT, "data", "v2-curriculum-bank.json");
+if (!fs.existsSync(v2BankPath)) {
+  fail("Missing data/v2-curriculum-bank.json");
+} else {
+  try {
+    const v2Bank = JSON.parse(fs.readFileSync(v2BankPath, "utf8"));
+    const nodeIds = new Set();
+    for (const tree of v2Bank.skillTrees || []) {
+      for (const n of tree.nodes || []) nodeIds.add(n.id);
+    }
+    for (const tree of v2Bank.skillTrees || []) {
+      for (const n of tree.nodes || []) {
+        if (n.prerequisiteId && !nodeIds.has(n.prerequisiteId)) {
+          fail(`Broken prerequisiteId '${n.prerequisiteId}' on node '${n.id}'`);
+        }
+      }
+    }
+    pass(`Validated data/v2-curriculum-bank.json (${(v2Bank.skillTrees || []).length} trees, ${nodeIds.size} nodes, ${(v2Bank.questions || []).length} Qs)`);
+  } catch (err) {
+    fail(`Invalid data/v2-curriculum-bank.json: ${err.message}`);
+  }
+}
+
+/* 4. Syntax check all classic, V2 ES modules & automation JS files */
 const jsFiles = [
   "script.js", "skills-data.js", "skills-hub-v2.js", "data-ss-decks.js",
   "data-pz-routines.js", "data-geo.js", "geo-zone.js", "data-bosses.js",
@@ -122,10 +146,13 @@ const jsFiles = [
   "fx-engine.js", "data/exp-bank.js", "data/farm-pets.js",
   "data/skills-g6.js", "data/skills-g8.js", "data/skills-g9.js", "data/skills-g12.js",
   "js/vcs-state.js", "js/vcs-shell.js", "js/juice.js", "js/curriculum-registry.js",
+  "js/creature-renderer.js", "js/vcs-firebase.js", "js/creature-combat.js",
+  "js/creature-sanctuary.js", "js/v2-teacher-admin.js",
   "js/v2/rotation-engine.js", "js/v2/engagement-joy.js", "js/v2/question-wall.js",
   "js/v2/growth-snapshot.js", "js/v2/accessibility-bar.js", "js/v2/resume-banner.js",
   "js/v2/teacher-tools.js", "js/v2/classroom-screen.js", "pets/pet-game.js",
-  "scripts/oer-sourcer.mjs", "scripts/curriculum-explorer.mjs", "scripts/health-check.mjs"
+  "scripts/oer-sourcer.mjs", "scripts/curriculum-explorer.mjs", "scripts/health-check.mjs",
+  "scripts/migrate-legacy-curriculum.mjs"
 ];
 
 for (const rel of jsFiles) {

@@ -1,204 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="vibrant-arcane">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vermont Creature School — vcswill.com V2</title>
+  <meta name="description" content="Vermont Creature School: Bond with anime/fantasy subject creatures, climb Bloom's Mastery Chains, battle VCS Faculty Trial Grandmasters, and push back The Static.">
+  <meta name="theme-color" content="#081c24">
 
-  <title>VCS Skills Help — Grades 6, 8, 9 &amp; 11/12 Reading, Writing &amp; Thinking</title>
-  <meta name="description" content="72 Vermont Commons School Social Studies & ELA skill guides across Grades 6, 8, 9, and 11/12 with interactive Quick Checks, Constellations, Critical Thinking & Fallacy training, and Mastery Pass.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fde047' font-family='Georgia,serif' font-size='13' font-weight='700'%3EVCS%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@600;700;800&family=Lexend:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23185746'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fde047' font-family='Georgia,serif' font-size='13' font-weight='700'%3EVCS%3C/text%3E%3C/svg%3E">
-
-  <link rel="stylesheet" href="css/vcs-shared.css?v=5">
-  <link rel="stylesheet" href="styles.css?v=16">
-  <link rel="stylesheet" href="pet-arena.css?v=2">
-  <link rel="stylesheet" href="fx-graphics.css?v=2">
-  <link rel="stylesheet" href="exp-zone.css?v=2">
-  <link rel="stylesheet" href="auth-sync.css?v=3">
-  <link rel="stylesheet" href="skills-hub-v2.css?v=2">
-  <link rel="stylesheet" href="geo-zone.css?v=2">
-  <link rel="stylesheet" href="stats-awards.css?v=3">
-  <link rel="stylesheet" href="boss-arena.css?v=2">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/creature-school.css?v=1">
   <link rel="stylesheet" href="css/v2/v2-core.css?v=2">
   <link rel="stylesheet" href="css/v2/accessibility.css?v=1">
+  <link rel="stylesheet" href="geo-zone.css?v=2">
 </head>
 <body>
-  <a class="skip-link" href="#grade-sections">Skip to skill guides</a>
+  <canvas id="vcs-ambient-canvas" aria-hidden="true"></canvas>
+  <div id="vcs-app-root"></div>
 
-  <!-- IDENTICAL STICKY TOP BAR (mounted by js/vcs-shell.js) -->
-  <header id="vcs-unified-header"></header>
-
-  <!-- ROW 2: COMPACT HORIZONTAL STATUS & ARENA STRIP (~46px) -->
-  <div class="visitor-bar" id="visitor-bar" aria-label="Explorer progress and arena launchers">
-    <div class="container visitor-bar-inner">
-      <div class="visitor-identity">
-        <span id="visitor-crest" class="visitor-crest"></span>
-        <strong id="visitor-level-text">Lv. 1 · Trail Scout</strong>
-        <span id="visitor-title-tag" class="visitor-title-tag sr-only">Commons Learner</span>
-      </div>
-
-      <div class="visitor-meter-wrap" title="Mastery &amp; Level progress">
-        <div class="visitor-meter-head">
-          <span id="visitor-goal-prompt" class="visitor-goal-prompt">Pass 1 Quick Check to reach Lv. 2!</span>
-          <span id="visitor-combo-pill" class="visitor-combo-pill" title="Session Combo grows with consecutive accurate checks (1.0x to 3.0x)">Combo 1.0x</span>
-        </div>
-        <div class="visitor-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="visitor-progressbar">
-          <div class="visitor-meter-fill" id="visitor-meter-fill" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div class="visitor-bar-meta">
-        <span class="visitor-checked-chip" id="visitor-checked-chip" title="Verified skills mastered">✓ 0/72</span>
-        <span class="visitor-drops-chip" id="visitor-drops-chip" title="Sun &amp; Water Drops for My Farm">💧 0</span>
-        <span class="visitor-streak-chip" id="visitor-streak-chip" title="Daily Streak Coin Multiplier">🔥 0d · 1.0x</span>
-        <div class="vcs-arena-launchers" id="vcs-arena-launchers"></div>
-        <button type="button" class="visitor-missions-btn" id="toggle-missions-btn" aria-expanded="false" aria-controls="mission-section" title="Show 3-Card Next Mission Launcher &amp; Challenge a Friend">
-          Missions
-        </button>
-        <button type="button" class="visitor-pass-btn" id="open-mastery-pass-btn" title="Show teacher your verified progress today">
-          Pass
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <main id="top">
-    <!-- COLLAPSIBLE "PICK YOUR NEXT MISSION" 3-CARD DRAWER (TOGGLED FROM ROW 2) -->
-    <section class="mission-section" id="mission-section" hidden>
-      <div class="container">
-        <div class="mission-bar-head">
-          <span class="mission-kicker">Pick Your Next Mission</span>
-          <div class="mission-head-actions">
-            <button type="button" class="mission-action-btn" id="open-gauntlet-builder-btn">Challenge a Friend</button>
-            <button type="button" class="mission-toggle-btn" id="close-missions-btn">Hide</button>
-          </div>
-        </div>
-        <div class="mission-grid" id="mission-grid"></div>
-      </div>
-    </section>
-
-    <!-- ROW 3: COMPACT HUB SWITCHER + SINGLE-ROW FILTER & SEARCH DOCK -->
-    <section class="finder-section" id="finder">
-      <div class="container">
-        <h1 class="sr-only">VCS Skills Hub — Find the Skill Help You Need</h1>
-
-        <div class="finder-head-row" id="finder-head-row">
-          <div class="results-bar">
-            <span id="filter-status" aria-live="polite">Showing 18 skills · Grade 6</span>
-            <div class="results-actions">
-              <button type="button" class="text-action" id="clear-constellation-btn" hidden>Clear Constellation</button>
-              <button type="button" class="text-action" id="toggle-all-skills">Expand all</button>
-              <button type="button" class="text-action" id="reset-filters" hidden>Show all</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="finder-dock" id="finder-dock">
-          <div class="grade-picker" role="group" aria-label="Choose your grade">
-            <button type="button" class="grade-pill" data-grade-filter="all" id="grade-btn-all" title="View all 72 skills across all 4 grades">
-              <span>All</span><span class="grade-pill-count" data-grade-progress="all">0/72</span>
-            </button>
-            <button type="button" class="grade-pill" data-grade-filter="6" id="grade-btn-6" title="Grade 6 Foundations — Maps, RACE, CER &amp; Civics">
-              <span>6</span><span class="grade-pill-count" data-grade-progress="6">0/18</span>
-            </button>
-            <button type="button" class="grade-pill" data-grade-filter="8" id="grade-btn-8" title="Grade 8 Middle School — EMPIRES, Sources &amp; Fallacies">
-              <span>8</span><span class="grade-pill-count" data-grade-progress="8">0/18</span>
-            </button>
-            <button type="button" class="grade-pill" data-grade-filter="9" id="grade-btn-9" title="Grade 9 High School — Lenses, SIFT, CCOT &amp; Debate">
-              <span>9</span><span class="grade-pill-count" data-grade-progress="9">0/18</span>
-            </button>
-            <button type="button" class="grade-pill" data-grade-filter="11-12" id="grade-btn-11-12" title="Grades 11/12 Elective — Historiography, Media &amp; Systems">
-              <span>11/12</span><span class="grade-pill-count" data-grade-progress="11-12">0/18</span>
-            </button>
-          </div>
-
-          <div class="dock-divider" aria-hidden="true"></div>
-
-          <div class="domain-group" role="group" aria-label="Choose skill column">
-            <button type="button" class="domain-btn is-active" data-skill-filter="all" id="domain-btn-all" title="Show all Reading, Writing &amp; Thinking skills">All</button>
-            <button type="button" class="domain-btn domain-btn--reading" data-skill-filter="reading" id="domain-btn-reading" title="Filter Reading skills">📖 <span class="domain-label">Reading</span></button>
-            <button type="button" class="domain-btn domain-btn--writing" data-skill-filter="writing" id="domain-btn-writing" title="Filter Writing skills">✍️ <span class="domain-label">Writing</span></button>
-            <button type="button" class="domain-btn domain-btn--thinking" data-skill-filter="thinking" id="domain-btn-thinking" title="Filter Thinking skills">🧠 <span class="domain-label">Thinking</span></button>
-          </div>
-
-          <div class="search-wrap">
-            <label class="sr-only" for="skill-search">Search for any skill</label>
-            <input type="search" id="skill-search" class="skill-search-input" placeholder="Search skills, Chicago, RACE, maps...">
-            <button type="button" id="skill-search-clear" class="search-clear-btn" aria-label="Clear search" hidden>&times;</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GRADE SECTIONS & CONSTELLATION STRIPS -->
-    <div class="container grade-sections" id="grade-sections">
-      <p class="empty-state" id="empty-state" hidden>
-        No skills matched that filter. Click <strong>Show all</strong> to see every skill.
-      </p>
-      <div id="grade-sections-host"></div>
-    </div>
-  </main>
-
-  <!-- PEER GAUNTLET BUILDER & CHALLENGE MODAL -->
-  <dialog class="vcs-modal vcs-modal--wide" id="gauntlet-dialog" aria-labelledby="gauntlet-dialog-title">
-    <div class="vcs-modal-inner">
-      <div class="vcs-modal-head">
-        <h2 id="gauntlet-dialog-title">Skill Gauntlet Challenge</h2>
-        <button type="button" class="vcs-pop-close" id="close-gauntlet-dialog" aria-label="Close">&times;</button>
-      </div>
-      <div id="gauntlet-dialog-body"></div>
-    </div>
-  </dialog>
-
-  <footer class="site-footer" id="contact">
-    <div class="container footer-grid">
-      <p class="footer-note">
-        <strong>Vermont Commons School</strong> &middot; Grades 6, 8, 9 &amp; 11/12 Social Studies &amp; ELA Toolkit (72 Skills · 24 Constellations).
-      </p>
-      <div class="footer-actions">
-        <a class="btn-minimal btn-minimal--accent" href="pets.html" id="footer-pet-btn">Open Pet Arena &amp; Farm &rarr;</a>
-        <button type="button" class="btn-minimal" id="copy-email-btn" data-email="wshield@vermontcommons.org">Copy Teacher Email</button>
-        <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- MODULAR CORE & DATA SCRIPTS -->
+  <!-- Core Shared Modules (Zero-PII, 60fps Chromebook, Offline GEO Zone & Bosses) -->
   <script src="js/vcs-state.js?v=7"></script>
   <script src="js/juice.js?v=7"></script>
-  <script src="js/vcs-shell.js?v=6"></script>
   <script src="js/curriculum-registry.js?v=1"></script>
-  <script src="data/skills-g6.js?v=3"></script>
-  <script src="data/skills-g8.js?v=3"></script>
-  <script src="data/skills-g9.js?v=3"></script>
-  <script src="data/skills-g12.js?v=3"></script>
-  <script src="skills-data.js?v=10"></script>
-  <script src="data/farm-pets.js?v=4"></script>
-  <script src="script.js?v=19"></script>
-  <script src="pet-arena.js?v=4"></script>
-  <script src="fx-engine.js?v=2"></script>
-  <script src="exp-zone.js?v=4"></script>
-  <script src="data-pz-routines.js?v=1"></script>
-  <script src="data-ss-decks.js?v=1"></script>
-  <script src="skills-hub-v2.js?v=5"></script>
   <script src="data-geo.js?v=2"></script>
   <script src="geo-zone.js?v=5"></script>
-  <script src="stats-awards.js?v=4"></script>
   <script src="data-bosses.js?v=1"></script>
-  <script src="boss-arena.js?v=6"></script>
-  <script src="js/v2/rotation-engine.js?v=1"></script>
-  <script src="js/v2/engagement-joy.js?v=1"></script>
-  <script src="js/v2/question-wall.js?v=1"></script>
-  <script src="js/v2/growth-snapshot.js?v=1"></script>
+  <script src="js/creature-renderer.js?v=1"></script>
   <script src="js/v2/accessibility-bar.js?v=1"></script>
-  <script src="js/v2/resume-banner.js?v=1"></script>
-  <script src="js/v2/teacher-tools.js?v=1"></script>
-  <script type="module" src="js/curriculum-expansion-integration.js?v=1"></script>
-  <script type="module" src="auth-sync.js?v=9"></script>
+  <script type="module" src="js/creature-sanctuary.js?v=1"></script>
 </body>
 </html>
