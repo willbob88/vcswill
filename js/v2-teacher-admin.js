@@ -1,25 +1,27 @@
 /* ==========================================================================
    VERMONT CREATURE SCHOOL — TEACHER ADMIN SUITE (FIREBASE UID SECURED)
    - Authenticated via Firebase Auth (Google or Email/Password — Teacher UID)
-   - Question-Level >40% Sticking Point Heatmap
+   - VCS Access Gate Manager (rotate Access Code + gateVersion + Roster-Only Mode)
    - Real-Time Focus Lock Toggle (syncs liveConfig/global to all Chromebooks)
    - Rotating 4-Digit Teacher Seal Code Generator (Tiers 5-6 Mythic Credit)
-   - Peer-Review & Stump-the-Class Approval Queue (+Curriculum Architect badge)
-   - Instant Emoji PIN Reset, Anomaly Flags, VCS Device Passcode & CSV Export
+   - Student Roster with 1-Click "Reset PIN" (sets pinResetRequired: true)
+   - Question-Level >40% Sticking Point Heatmap, Anomaly Flags & CSV Export
    ========================================================================== */
 import {
-  EMOJI_PALETTE,
   getFirebaseStatus,
   getLiveConfig,
+  getAccessGateConfig,
   updateLiveConfig,
+  updateAccessGateConfig,
+  buildCompositeId,
   sha256Hex,
   signInTeacherGoogle,
   signInTeacherEmail,
   listAllStudentsForTeacher,
-  resetStudentPinAsTeacher,
+  flagStudentPinResetAsTeacher,
   getLocalSubmissions,
   sealSubmissionAsTeacher
-} from "./vcs-firebase.js";
+} from "./vcs-firebase.js?v=5";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -29,6 +31,7 @@ function esc(s) {
 export async function renderTeacherAdminPanel(hostEl, onClose) {
   const fbStatus = getFirebaseStatus();
   const cfg = getLiveConfig();
+  const gate = getAccessGateConfig();
   const students = await listAllStudentsForTeacher();
   const submissions = getLocalSubmissions();
   const heatmap = (() => {
@@ -52,9 +55,9 @@ export async function renderTeacherAdminPanel(hostEl, onClose) {
   hostEl.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
       <div>
-        <h2 style="margin:0;">🛡️ Teacher Command Center</h2>
+        <h2 style="margin:0;">🛡️ Faculty Command Center</h2>
         <p style="margin:0.15rem 0 0;font-size:0.8rem;color:var(--vcs-muted);">
-          Auth Status: <strong>${fbStatus.isTeacher ? `Firebase Teacher (${esc(fbStatus.teacherEmail || fbStatus.uid)})` : "Local Preview (Sign in with Firebase Teacher Account to push live Firestore updates)"}</strong>
+          Auth Status: <strong>${fbStatus.isTeacher ? `Firebase Teacher (${esc(fbStatus.teacherEmail || fbStatus.uid)})` : "Sign in with Firebase Teacher Account to push live Firestore updates"}</strong>
         </p>
       </div>
       <button type="button" class="vcs-btn vcs-btn--ghost" id="ta-close">&times; Close</button>
@@ -62,7 +65,7 @@ export async function renderTeacherAdminPanel(hostEl, onClose) {
 
     ${!fbStatus.isTeacher ? `
       <div style="padding:0.75rem;border-radius:12px;background:rgba(250,204,21,0.12);border:1px solid var(--vcs-accent-2);margin-bottom:0.9rem;">
-        <strong style="font-size:0.85rem;">Firebase Teacher Sign-In (Enforced by firestore.rules)</strong>
+        <strong style="font-size:0.85rem;">Firebase Faculty Sign-In (Enforced by firestore.rules)</strong>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.5rem;">
           <button type="button" class="vcs-btn vcs-btn--gold" id="ta-google-btn">Sign in with Google</button>
           <input type="email" id="ta-email" class="vcs-input" style="max-width:210px;" placeholder="teacher@vermontcommons.org">
@@ -73,25 +76,31 @@ export async function renderTeacherAdminPanel(hostEl, onClose) {
       </div>
     ` : ""}
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.8rem;margin-bottom:0.95rem;">
-      <!-- Real-Time Focus Lock & Roster Mode -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0.8rem;margin-bottom:0.95rem;">
+      <!-- VCS Access Gate & Roster-Only Mode (liveConfig/accessGate) -->
       <div class="vcs-node-card">
-        <h3 style="margin:0;font-size:0.95rem;">⚡ Real-Time Classroom Controls</h3>
-        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.84rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="margin:0;font-size:0.95rem;">🔒 VCS Access Gate &amp; Roster</h3>
+          <span class="vcs-stat-chip">Gate v${gate.gateVersion || 1}</span>
+        </div>
+        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.83rem;">
           <input type="checkbox" id="ta-focus-lock" ${cfg.focusLock ? "checked" : ""}>
-          <span><strong>Focus Lock</strong> (hides Vault/cosmetics &amp; mutes audio on all devices)</span>
-        </label>
-        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.84rem;">
-          <input type="checkbox" id="ta-roster-mode" ${cfg.rosterModeEnabled ? "checked" : ""}>
-          <span><strong>Teacher-Seeded Roster Mode</strong> (allow only approved nicknames)</span>
+          <span><strong>Focus Lock</strong> (hides Vault &amp; mutes audio on all devices)</span>
         </label>
         <div style="display:flex;gap:0.4rem;margin-top:0.25rem;">
-          <input type="text" id="ta-roster-list" class="vcs-input" placeholder="Allowed nicknames (comma-separated)" value="${esc((cfg.allowedNicknames || []).join(", "))}">
-          <button type="button" class="vcs-btn vcs-btn--ghost" id="ta-save-roster">Save Roster</button>
+          <input type="text" id="ta-device-pass" class="vcs-input" placeholder="New VCS Access Code (e.g. VCS-TURTLE-26)">
+          <button type="button" class="vcs-btn vcs-btn--gold" id="ta-save-pass" style="white-space:nowrap;">Rotate Code</button>
         </div>
-        <div style="display:flex;gap:0.4rem;margin-top:0.3rem;">
-          <input type="text" id="ta-device-pass" class="vcs-input" placeholder="Set VCS Device Passcode (leave blank = open)">
-          <button type="button" class="vcs-btn" id="ta-save-pass">Save</button>
+        <div style="font-size:0.72rem;color:var(--vcs-muted);">
+          ${gate.codeHash ? "✓ Access Gate active (rotating increments Gate version)." : "Gate is currently open. Enter a code above to require verification."}
+        </div>
+        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.83rem;margin-top:0.35rem;">
+          <input type="checkbox" id="ta-roster-mode" ${gate.rosterOnlyMode ? "checked" : ""}>
+          <span><strong>Roster-Only Mode</strong> (allow only approved Grade_Nickname)</span>
+        </label>
+        <div style="display:flex;gap:0.4rem;margin-top:0.2rem;">
+          <input type="text" id="ta-roster-list" class="vcs-input" placeholder="e.g. 6_alexm, 8_samk, 9_maplefox" value="${esc((gate.allowedRoster || []).join(", "))}">
+          <button type="button" class="vcs-btn vcs-btn--ghost" id="ta-save-roster" style="white-space:nowrap;">Save Roster</button>
         </div>
         <div id="ta-ctrl-msg" style="font-size:0.78rem;color:#6ee7b7;min-height:1rem;"></div>
       </div>
@@ -104,15 +113,57 @@ export async function renderTeacherAdminPanel(hostEl, onClose) {
           <strong id="ta-seal-display" style="font-family:var(--vcs-font-mono);font-size:1.35rem;color:var(--vcs-accent-2);letter-spacing:0.18em;">----</strong>
           <button type="button" class="vcs-btn vcs-btn--gold" id="ta-gen-seal">Generate New Code</button>
         </div>
+        <div style="margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--vcs-border);">
+          <strong style="font-size:0.82rem;">🚨 Anti-Cheat Anomaly Flags (${anomalies.length})</strong>
+          ${anomalies.length ? anomalies.slice(0, 4).map((a) => `
+            <div style="font-size:0.75rem;color:#fda4af;margin-top:0.2rem;">${esc(a.student)}: ${esc(a.detail)} (${esc(a.ts).slice(0, 10)})</div>
+          `).join("") : '<p style="margin:0.2rem 0 0;font-size:0.76rem;color:#6ee7b7;">✓ Zero suspicious XP/Coin jumps detected.</p>'}
+        </div>
       </div>
+    </div>
+
+    <!-- Student Roster & Teacher-Controlled PIN Reset (pinResetRequired: true) -->
+    <div class="vcs-node-card" style="margin-bottom:0.85rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <h3 style="margin:0;font-size:0.95rem;">🔑 Student Accounts &amp; Forgotten PIN Reset (${students.length})</h3>
+        <button type="button" class="vcs-btn vcs-btn--ghost" id="ta-csv-btn">📥 Export Student Stats CSV</button>
+      </div>
+      <p style="margin:0.15rem 0 0.45rem;font-size:0.76rem;color:var(--vcs-muted);">
+        Clicking <strong>Reset PIN</strong> sets <code>pinResetRequired: true</code>. Next time the student enters their Grade + Nickname, they choose &amp; confirm a brand-new 3-Emoji PIN with 100% of their XP intact.
+      </p>
+
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+        <select id="ta-reset-grade" class="vcs-input" style="max-width:110px;">
+          <option value="6">Grade 6</option>
+          <option value="8">Grade 8</option>
+          <option value="9">Grade 9</option>
+          <option value="12">Grade 12</option>
+        </select>
+        <input type="text" id="ta-reset-nick" class="vcs-input" style="flex:1;min-width:160px;" placeholder="Student nickname (e.g. AlexM)">
+        <button type="button" class="vcs-btn vcs-btn--gold" id="ta-reset-pin-btn">Flag PIN Reset</button>
+      </div>
+      <div id="ta-reset-msg" style="font-size:0.78rem;color:#6ee7b7;margin-bottom:0.45rem;"></div>
+
+      ${students.length ? `
+        <div style="display:grid;gap:0.35rem;max-height:210px;overflow-y:auto;">
+          ${students.slice(0, 30).map((s) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.42rem 0.65rem;border-radius:8px;background:rgba(15,23,42,0.62);border:1px solid var(--vcs-border);font-size:0.8rem;">
+              <span>
+                <strong>${esc(s.displayName)}</strong>
+                <span style="color:var(--vcs-muted);">· Gr.${esc(s.grade)} · ${s.xp || 0} XP · ${(s.halos || []).length} Halos</span>
+              </span>
+              ${s.pinResetRequired
+                ? `<span class="vcs-stat-chip" style="border-color:#fde047;color:#fde047;">⏳ Reset Pending</span>`
+                : `<button type="button" class="vcs-nav-pill" data-reset-student="${esc(s.studentId)}" style="min-height:30px;font-size:0.74rem;">🔑 Reset PIN</button>`}
+            </div>
+          `).join("")}
+        </div>
+      ` : '<p style="margin:0;font-size:0.78rem;color:var(--vcs-muted);">No students found yet on this device/cloud view.</p>'}
     </div>
 
     <!-- >40% Sticking Point Heatmap -->
     <div class="vcs-node-card" style="margin-bottom:0.85rem;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
-        <h3 style="margin:0;font-size:0.95rem;">🔥 Question-Level Sticking Point Heatmap (&gt;40% Missed Flagged)</h3>
-        <button type="button" class="vcs-btn vcs-btn--ghost" id="ta-csv-btn">📥 Export Student Stats CSV</button>
-      </div>
+      <h3 style="margin:0;font-size:0.95rem;">🔥 Question-Level Sticking Point Heatmap (&gt;40% Missed Flagged)</h3>
       ${flaggedQuestions.length ? flaggedQuestions.slice(0, 8).map((q) => `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:0.45rem 0.65rem;border-radius:8px;background:${q.missPct > 40 ? "rgba(244,63,94,0.18)" : "rgba(15,23,42,0.55)"};border:1px solid ${q.missPct > 40 ? "#fb7185" : "var(--vcs-border)"};font-size:0.8rem;">
           <span><strong>${esc(q.topic)}</strong>: ${esc(q.prompt)}</span>
@@ -122,7 +173,7 @@ export async function renderTeacherAdminPanel(hostEl, onClose) {
     </div>
 
     <!-- Peer-Review & Stump the Class Queue -->
-    <div class="vcs-node-card" style="margin-bottom:0.85rem;">
+    <div class="vcs-node-card">
       <h3 style="margin:0;font-size:0.95rem;">📜 Tier 5–6 Capstones &amp; Stump-the-Class Bounties (${submissions.length})</h3>
       ${submissions.length ? submissions.slice(0, 8).map((s) => `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;padding:0.5rem 0.65rem;border-radius:8px;background:rgba(15,23,42,0.6);border:1px solid var(--vcs-border);font-size:0.8rem;">
@@ -136,24 +187,6 @@ export async function renderTeacherAdminPanel(hostEl, onClose) {
             : `<button type="button" class="vcs-btn vcs-btn--gold" data-seal-id="${esc(s.id)}">Seal &amp; Award</button>`}
         </div>
       `).join("") : '<p style="margin:0.25rem 0 0;font-size:0.8rem;color:var(--vcs-muted);">No student submissions waiting.</p>'}
-    </div>
-
-    <!-- Instant Emoji PIN Reset + Anomaly Flags -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.8rem;">
-      <div class="vcs-node-card">
-        <h3 style="margin:0;font-size:0.95rem;">🔑 Instant 3-Emoji PIN Reset</h3>
-        <input type="text" id="ta-reset-nick" class="vcs-input" placeholder="Student nickname (e.g. maplefox)">
-        <p style="margin:0;font-size:0.76rem;color:var(--vcs-muted);">Resets PIN to 🐢⚡⭐ cleanly without losing XP or Halos.</p>
-        <button type="button" class="vcs-btn" id="ta-reset-pin-btn">Reset PIN to 🐢⚡⭐</button>
-        <div id="ta-reset-msg" style="font-size:0.78rem;color:#6ee7b7;"></div>
-      </div>
-
-      <div class="vcs-node-card">
-        <h3 style="margin:0;font-size:0.95rem;">🚨 Anti-Cheat Anomaly Flags (${anomalies.length})</h3>
-        ${anomalies.length ? anomalies.slice(0, 5).map((a) => `
-          <div style="font-size:0.78rem;color:#fda4af;">${esc(a.student)}: ${esc(a.detail)} (${esc(a.ts).slice(0, 10)})</div>
-        `).join("") : '<p style="margin:0;font-size:0.8rem;color:#6ee7b7;">✓ Zero suspicious XP/Coin jumps detected.</p>'}
-      </div>
     </div>
   `;
 
@@ -178,22 +211,27 @@ export async function renderTeacherAdminPanel(hostEl, onClose) {
   });
   hostEl.querySelector("#ta-roster-mode")?.addEventListener("change", async (e) => {
     const msg = hostEl.querySelector("#ta-ctrl-msg");
-    if (msg) msg.textContent = e.target.checked ? "✓ Roster Mode enabled." : "✓ Roster Mode disabled.";
-    await updateLiveConfig({ rosterModeEnabled: e.target.checked });
+    if (msg) msg.textContent = e.target.checked ? "✓ Roster-Only Mode enabled in liveConfig/accessGate." : "✓ Roster-Only Mode disabled.";
+    await updateAccessGateConfig({ rosterOnlyMode: e.target.checked });
   });
   hostEl.querySelector("#ta-save-roster")?.addEventListener("click", async () => {
     const raw = hostEl.querySelector("#ta-roster-list").value || "";
     const list = raw.split(/[\n,]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
     const msg = hostEl.querySelector("#ta-ctrl-msg");
-    if (msg) msg.textContent = `✓ Saved ${list.length} allowed nickname(s) to liveConfig.`;
-    await updateLiveConfig({ allowedNicknames: list });
+    if (msg) msg.textContent = `✓ Saved ${list.length} approved roster entr${list.length === 1 ? "y" : "ies"} to liveConfig/accessGate.`;
+    await updateAccessGateConfig({ allowedRoster: list });
   });
   hostEl.querySelector("#ta-save-pass")?.addEventListener("click", async () => {
     const raw = hostEl.querySelector("#ta-device-pass").value.trim();
+    const nextVer = (Number(gate.gateVersion) || 1) + 1;
+    const hash = raw ? await sha256Hex("vcs_gate:" + raw.toLowerCase()) : "";
+    await updateAccessGateConfig({ codeHash: hash, gateVersion: nextVer });
     const msg = hostEl.querySelector("#ta-ctrl-msg");
-    if (msg) msg.textContent = raw ? "✓ VCS Device Passcode updated in liveConfig." : "✓ Device Passcode cleared (open access).";
-    const hash = raw ? await sha256Hex("vcs_device:" + raw.toLowerCase()) : "";
-    await updateLiveConfig({ devicePasscodeHash: hash });
+    if (msg) {
+      msg.textContent = raw
+        ? `✓ VCS Access Code rotated (Gate v${nextVer}). Old devices will re-verify!`
+        : `✓ Access Gate cleared (open access · Gate v${nextVer}).`;
+    }
   });
   hostEl.querySelector("#ta-gen-seal")?.addEventListener("click", async () => {
     const code = String(Math.floor(1000 + Math.random() * 9000));
@@ -209,18 +247,29 @@ export async function renderTeacherAdminPanel(hostEl, onClose) {
     });
   });
 
+  hostEl.querySelectorAll("[data-reset-student]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const sid = btn.dataset.resetStudent;
+      await flagStudentPinResetAsTeacher(sid);
+      renderTeacherAdminPanel(hostEl, onClose);
+    });
+  });
+
   hostEl.querySelector("#ta-reset-pin-btn")?.addEventListener("click", async () => {
+    const g = hostEl.querySelector("#ta-reset-grade")?.value || "6";
     const nick = hostEl.querySelector("#ta-reset-nick").value.trim().toLowerCase();
     if (!nick) return;
-    await resetStudentPinAsTeacher(nick, [EMOJI_PALETTE[0], EMOJI_PALETTE[4], EMOJI_PALETTE[7]]);
-    hostEl.querySelector("#ta-reset-msg").textContent = `✓ Reset PIN for ${nick} to 🐢⚡⭐.`;
+    const compId = nick.includes("_") ? nick : buildCompositeId(g, nick);
+    await flagStudentPinResetAsTeacher(compId);
+    const msg = hostEl.querySelector("#ta-reset-msg");
+    if (msg) msg.textContent = `✓ Flagged PIN reset for ${compId}. Next login will prompt them to pick a new 3-Emoji PIN!`;
   });
 
   hostEl.querySelector("#ta-csv-btn")?.addEventListener("click", () => {
-    const rows = [["Nickname", "Grade", "XP", "Coins", "Streak", "Halos", "MasteredNodes", "Anomalies"]];
+    const rows = [["StudentID", "Nickname", "Grade", "XP", "Coins", "Streak", "Halos", "MasteredNodes", "Anomalies"]];
     students.forEach((s) => {
       rows.push([
-        s.displayName, s.grade, s.xp || 0, s.coins || 0, s.streak || 0,
+        s.studentId, s.displayName, s.grade, s.xp || 0, s.coins || 0, s.streak || 0,
         (s.halos || []).length, Object.keys(s.masteredNodes || {}).length, (s.anomalies || []).length
       ]);
     });
