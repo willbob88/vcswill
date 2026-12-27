@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   "/site-schedule.json",
   "/data/curriculum-taxonomy.json",
   "/data/v2-curriculum-bank.json",
+  "/data/oer-primary-sources.json",
   "/css/creature-school.css",
   "/css/v2/v2-core.css",
   "/css/v2/accessibility.css",

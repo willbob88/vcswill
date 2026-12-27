@@ -138,6 +138,27 @@ if (!fs.existsSync(v2BankPath)) {
   }
 }
 
+const oerPath = path.join(ROOT, "data", "oer-primary-sources.json");
+if (!fs.existsSync(oerPath)) {
+  fail("Missing data/oer-primary-sources.json");
+} else {
+  try {
+    const oer = JSON.parse(fs.readFileSync(oerPath, "utf8"));
+    const items = Array.isArray(oer.items) ? oer.items : [];
+    const seenOer = new Set();
+    for (const it of items) {
+      if (!it.id || seenOer.has(it.id)) fail(`oer-primary-sources.json: duplicate/missing id ${it.id}`);
+      seenOer.add(it.id);
+      if (!approvedLicenses.has(it.provenance?.license_type)) fail(`oer-primary-sources.json: unapproved license on ${it.id}`);
+      if (!/^https?:\/\//.test(it.provenance?.source_url || "")) fail(`oer-primary-sources.json: invalid source_url on ${it.id}`);
+      if (!Array.isArray(it.choices) || it.choices.length !== 4) fail(`oer-primary-sources.json: ${it.id} must have 4 choices`);
+    }
+    pass(`Validated data/oer-primary-sources.json (${items.length} verified Public-Domain/OER primary sources)`);
+  } catch (err) {
+    fail(`Invalid data/oer-primary-sources.json: ${err.message}`);
+  }
+}
+
 /* 4. Syntax check all classic, V2 ES modules & automation JS files */
 const jsFiles = [
   "script.js", "skills-data.js", "skills-hub-v2.js", "data-ss-decks.js",

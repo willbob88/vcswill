@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Class Screen · VCS Skills Hub Projector Mode</title>
+  <title>Class Screen · Vermont Creature School Projector Mode</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23185746'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fde047' font-family='Georgia,serif' font-size='13' font-weight='700'%3EVCS%3C/text%3E%3C/svg%3E">
   <meta name="theme-color" content="#0b1120">
@@ -17,7 +17,7 @@
 <body class="cs-body">
   <header class="cs-topbar">
     <div class="cs-brand">
-      <a href="index.html" class="cs-back-link">&larr; Skills Hub</a>
+      <a href="index.html" class="cs-back-link">&larr; Back to Sanctuary</a>
       <div>
         <span class="cs-kicker">Vermont Commons School · Projector Mode</span>
         <h1 class="cs-title">Class Screen</h1>
@@ -98,5 +98,31 @@
   <script src="js/v2/question-wall.js?v=1"></script>
   <script src="js/v2/accessibility-bar.js?v=1"></script>
   <script src="js/v2/classroom-screen.js?v=1"></script>
+  <script type="module">
+    import { subscribeClassRaid, dealClassRaidDamage } from "./js/vcs-firebase.js";
+    const host = document.getElementById("cs-raid-host");
+    const bonusBtn = document.getElementById("cs-raid-bonus-btn");
+    function renderLiveRaid(r) {
+      if (!host || !r) return;
+      const pct = Math.max(0, Math.round(((r.currentHp || 0) / Math.max(1, r.maxHp || 5000)) * 100));
+      host.innerHTML = `
+        <div class="v2-raid-card" style="margin:0;">
+          <div class="v2-raid-head">
+            <div><span class="v2-raid-kicker">Live Firestore Co-op Raid · Static Cleared ${100 - pct}%</span><strong class="v2-raid-name">${r.bossName || "The Static Leviathan"}</strong></div>
+            <span class="v2-raid-hp-text">HP ${r.currentHp} / ${r.maxHp}</span>
+          </div>
+          <div class="v2-raid-track"><div class="v2-raid-fill" style="width:${pct}%"></div></div>
+          <div class="v2-raid-meta"><span>Class Hits: <strong>${r.totalHits || 0}</strong></span><span>Reward: <strong>${r.unlockedPerk || "10% Vault Discount"}</strong></span></div>
+        </div>
+      `;
+    }
+    subscribeClassRaid(null, renderLiveRaid);
+    if (bonusBtn) {
+      bonusBtn.addEventListener("click", async () => {
+        const updated = await dealClassRaidDamage(50);
+        renderLiveRaid(updated);
+      });
+    }
+  </script>
 </body>
 </html>

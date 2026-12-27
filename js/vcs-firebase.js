@@ -205,7 +205,55 @@ export async function verifyDevicePasscode(rawCode) {
 /* --------------------------------------------------------------------------
    2. STUDENT LOGIN, CLOUD SYNC & ANTI-CHEAT ANOMALY DETECTOR
    -------------------------------------------------------------------------- */
-export async function loginOrCreateStudent({ nickname, pinArray, grade }) {
+const LAST_EXPLORER_KEY = "vcs_v2_last_explorer";
+const LOCKOUT_KEY = "vcs_v2_pin_lockout";
+const NICK_PREFIXES = ["Maple", "Summit", "Astral", "Ember", "Solar", "Frost", "Jade", "Nova", "River", "Moss", "Storm", "Dawn"];
+const NICK_SUFFIXES = ["Fox", "Turtle", "Sphinx", "Owl", "Lynx", "Hawk", "Sage", "Scout", "Spark", "Wisp", "Peak", "Knight"];
+
+export function generateRandomNickname() {
+  const p = NICK_PREFIXES[Math.floor(Math.random() * NICK_PREFIXES.length)];
+  const s = NICK_SUFFIXES[Math.floor(Math.random() * NICK_SUFFIXES.length)];
+  const n = Math.floor(10 + Math.random() * 89);
+  return `${p}${s}${n}`.slice(0, 16);
+}
+
+export function getLastExplorer() {
+  return readLocal(LAST_EXPLORER_KEY, null);
+}
+
+export function createGuestProfile(grade) {
+  const nick = "Guest" + Math.floor(1000 + Math.random() * 8999);
+  const p = createDefaultProfile(nick.toLowerCase(), nick, "guest".repeat(12).slice(0, 64), "guest-local", grade);
+  p.isGuest = true;
+  return p;
+}
+
+function checkPinLockout() {
+  const lk = readLocal(LOCKOUT_KEY, { fails: 0, until: 0 });
+  if (lk.until && Date.now() < lk.until) {
+    return { locked: true, secs: Math.ceil((lk.until - Date.now()) / 1000) };
+  }
+  return { locked: false, fails: lk.fails || 0 };
+}
+
+function recordPinFailure() {
+  const lk = readLocal(LOCKOUT_KEY, { fails: 0, until: 0 });
+  const fails = (lk.fails || 0) + 1;
+  const until = fails >= 5 ? Date.now() + 30000 : 0;
+  writeLocal(LOCKOUT_KEY, { fails: fails >= 5 ? 0 : fails, until });
+  return fails >= 5 ? 30 : 0;
+}
+
+function clearPinFailures() {
+  writeLocal(LOCKOUT_KEY, { fails: 0, until: 0 });
+}
+
+export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "auto" }) {
+  const lock = checkPinLockout();
+  if (lock.locked) {
+    return { ok: false, error: `Too many wrong PINs. Wait ${lock.secs}s before trying again.` };
+  }
+
   const check = validateNickname(nickname);
   if (!check.ok) return check;
 
@@ -226,16 +274,26 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade }) {
       const ref = fb.fsMod.doc(fb.db, "students", check.normId);
       const snap = await fb.fsMod.getDoc(ref);
       if (snap.exists()) {
+        if (mode === "new") {
+          return { ok: false, error: `"${check.displayName}" is already taken! Switch to Returning Explorer if it's yours, or tap 🎲 Random.` };
+        }
         const data = snap.data();
         if (data.pinHash !== pinHash) {
-          return { ok: false, error: "That 3-Emoji PIN does not match this nickname." };
+          const secs = recordPinFailure();
+          return { ok: false, error: secs ? `Too many wrong PINs. Wait ${secs}s.` : "That 3-Emoji PIN does not match. Tap 👁️ Peek to check your emojis." };
         }
+        clearPinFailures();
+        writeLocal(LAST_EXPLORER_KEY, { studentId: check.normId, displayName: data.displayName || check.displayName });
         lastSyncSnapshot = { xp: data.xp || 0, coins: data.coins || 0, ts: Date.now() };
         return { ok: true, isNew: false, mode: "cloud", profile: { ...data, ownerUid: uid } };
       }
-      /* Create fresh student profile */
+      if (mode === "returning") {
+        return { ok: false, error: `We couldn't find "${check.displayName}". Check spelling or switch to New Explorer to create it!` };
+      }
       const profile = createDefaultProfile(check.normId, check.displayName, pinHash, uid, grade);
       await fb.fsMod.setDoc(ref, profile);
+      clearPinFailures();
+      writeLocal(LAST_EXPLORER_KEY, { studentId: check.normId, displayName: check.displayName });
       lastSyncSnapshot = { xp: profile.xp, coins: profile.coins, ts: Date.now() };
       return { ok: true, isNew: true, mode: "cloud", profile };
     } catch {
@@ -245,15 +303,26 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade }) {
 
   const vault = readLocal(LOCAL_VAULT_KEY, {});
   if (vault[check.normId]) {
-    if (vault[check.normId].pinHash !== pinHash) {
-      return { ok: false, error: "That 3-Emoji PIN does not match this nickname." };
+    if (mode === "new") {
+      return { ok: false, error: `"${check.displayName}" is already taken! Switch to Returning Explorer if it's yours, or tap 🎲 Random.` };
     }
+    if (vault[check.normId].pinHash !== pinHash) {
+      const secs = recordPinFailure();
+      return { ok: false, error: secs ? `Too many wrong PINs. Wait ${secs}s.` : "That 3-Emoji PIN does not match. Tap 👁️ Peek to check your emojis." };
+    }
+    clearPinFailures();
+    writeLocal(LAST_EXPLORER_KEY, { studentId: check.normId, displayName: vault[check.normId].displayName || check.displayName });
     lastSyncSnapshot = { xp: vault[check.normId].xp || 0, coins: vault[check.normId].coins || 0, ts: Date.now() };
     return { ok: true, isNew: false, mode: "local", profile: vault[check.normId] };
+  }
+  if (mode === "returning") {
+    return { ok: false, error: `We couldn't find "${check.displayName}". Check spelling or switch to New Explorer to create it!` };
   }
   const profile = createDefaultProfile(check.normId, check.displayName, pinHash, uid, grade);
   vault[check.normId] = profile;
   writeLocal(LOCAL_VAULT_KEY, vault);
+  clearPinFailures();
+  writeLocal(LAST_EXPLORER_KEY, { studentId: check.normId, displayName: check.displayName });
   lastSyncSnapshot = { xp: profile.xp, coins: profile.coins, ts: Date.now() };
   return { ok: true, isNew: true, mode: "local", profile };
 }

@@ -1,0 +1,391 @@
+{
+  "schemaVersion": "3.0.0",
+  "description": "Verified Public-Domain & Open-Access (OER) Primary Sources and Inquiry Questions for Vermont Creature School (Grades 6, 8, 9, 12).",
+  "lastVerified": "2026-12-27",
+  "items": [
+    {
+      "id": "oer-g6-usgs-watershed",
+      "grade": "6",
+      "grade_band": "6-8",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "geography",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "Geography",
+      "bloom_level": 3,
+      "bloom_tier": "Apply",
+      "standard_sets": [{ "framework": "C3", "code": "D2.Geo.4.6-8" }, { "framework": "Geography_for_Life" }, { "framework": "NAAEE", "overlay": true }],
+      "topic": "Watersheds & Human-Environment Interaction",
+      "title": "USGS Water Science School: Watersheds & Drainage Basins",
+      "excerpt": "A watershed is an area of land that drains all the streams and rainfall to a common outlet such as the outflow of a reservoir, mouth of a bay, or any point along a stream channel.",
+      "prompt": "According to the USGS definition of a watershed, why must towns upstream and downstream cooperate on water protection?",
+      "choices": [
+        "Rainwater and runoff from upstream land flow downhill into the same shared outlet downstream.",
+        "Watersheds stop at county and state borders so upstream runoff stays inside one town.",
+        "Downstream lakes pump fresh water uphill to supply mountain streams during dry seasons.",
+        "Rainfall only enters a river at its mouth where it meets the ocean or a bay."
+      ],
+      "answerIndex": 0,
+      "explain": "Because gravity pulls surface runoff and tributary streams toward a single shared outlet, land-use choices upstream directly affect water quality downstream.",
+      "provenance": {
+        "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/watersheds-and-drainage-basins",
+        "source_repository": "USGS",
+        "license_type": "USGov-Public-Domain",
+        "attribution": "U.S. Geological Survey Water Science School (Public Domain)",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g6-nara-preamble",
+      "grade": "6",
+      "grade_band": "6-8",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "civics",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "Civics & Government",
+      "bloom_level": 2,
+      "bloom_tier": "Understand",
+      "standard_sets": [{ "framework": "C3", "code": "D2.Civ.4.6-8" }, { "framework": "CCSS", "code": "RH.6-8.2" }],
+      "topic": "Popular Sovereignty & Purposes of Government",
+      "title": "Preamble of the U.S. Constitution (1787)",
+      "excerpt": "We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty...",
+      "prompt": "Why did the framers open the 1787 Constitution with the phrase 'We the People' rather than listing individual monarchs or state governors?",
+      "choices": [
+        "To state the principle of popular sovereignty: government power comes from the consent of the governed.",
+        "To announce that all existing state governments would be abolished immediately upon ratification.",
+        "To require every citizen to serve as a full-time judge in the federal Supreme Court.",
+        "To establish that only international treaties could create laws inside the United States."
+      ],
+      "answerIndex": 0,
+      "explain": "'We the People' signals popular sovereignty — the idea that legitimate political authority originates with citizens rather than a hereditary ruler.",
+      "provenance": {
+        "source_url": "https://www.archives.gov/founding-docs/constitution-transcript",
+        "source_repository": "NARA",
+        "license_type": "USGov-Public-Domain",
+        "attribution": "National Archives and Records Administration — Charters of Freedom (Public Domain)",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g6-loc-townmeeting",
+      "grade": "6",
+      "grade_band": "6-8",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "civics",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "Civics & Government",
+      "bloom_level": 3,
+      "bloom_tier": "Apply",
+      "standard_sets": [{ "framework": "C3", "code": "D2.Civ.2.6-8" }, { "framework": "UDL", "overlay": true }],
+      "topic": "Direct Democracy & Local Civics",
+      "title": "New England Town Meetings (Library of Congress)",
+      "excerpt": "In traditional New England town meetings, eligible residents gather in person each spring to debate town budgets, elect local officers, and vote directly on community bylaws.",
+      "prompt": "How does a traditional Vermont Town Meeting differ from how laws are passed in the U.S. Congress?",
+      "choices": [
+        "Residents debate and vote directly on local policies instead of only through elected national representatives.",
+        "Town meetings forbid citizens from speaking unless they hold a federal Senate seat.",
+        "Town meetings pass international trade treaties while Congress manages local school buses.",
+        "Only appointed royal governors are permitted to cast ballots at annual town meetings."
+      ],
+      "answerIndex": 0,
+      "explain": "New England town meetings are a classic example of direct local democracy, whereas the U.S. Congress operates as a representative republic.",
+      "provenance": {
+        "source_url": "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/",
+        "source_repository": "LOC",
+        "license_type": "Public Domain",
+        "attribution": "Library of Congress Primary Source Timeline (Public Domain)",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g8-ws-ibnbattuta",
+      "grade": "8",
+      "grade_band": "6-8",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "world-history",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "World History",
+      "bloom_level": 4,
+      "bloom_tier": "Analyze",
+      "standard_sets": [{ "framework": "C3", "code": "D2.His.4.6-8" }, { "framework": "DIG_SHEG", "overlay": true }],
+      "topic": "Dar al-Islam & Afro-Eurasian Travel Networks",
+      "title": "Ibn Battuta's Travels (Rihla, c. 1355)",
+      "excerpt": "Over nearly thirty years, Moroccan jurist Ibn Battuta traveled roughly 75,000 miles across North Africa, Mali, the Middle East, India, and China, finding shared legal customs and scholarly hospitality across Dar al-Islam.",
+      "prompt": "What does Ibn Battuta's ability to work as a judge in both Delhi and the Maldives reveal about the 14th-century Afro-Eurasian world?",
+      "choices": [
+        "Shared Islamic legal traditions and Arabic scholarship connected distant regions into a mobile cultural network.",
+        "Every medieval kingdom across Asia and Africa was ruled by a single unified emperor in Morocco.",
+        "Long-distance travel was impossible by sea before the invention of coal-powered steamships.",
+        "Medieval merchants refused to trade with travelers who spoke more than one language."
+      ],
+      "answerIndex": 0,
+      "explain": "Ibn Battuta's career shows how shared legal training (Sharia) and scholarly networks allowed educated travelers to move and work across vast regions of Dar al-Islam.",
+      "provenance": {
+        "source_url": "https://en.wikisource.org/wiki/Author:Ibn_Battuta",
+        "source_repository": "Wikisource",
+        "license_type": "Public Domain",
+        "attribution": "Wikisource — Public Domain Translations of Ibn Battuta",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g8-loc-magnacarta",
+      "grade": "8",
+      "grade_band": "6-8",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "primary-sources",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "World History",
+      "bloom_level": 4,
+      "bloom_tier": "Analyze",
+      "standard_sets": [{ "framework": "C3", "code": "D2.Civ.8.6-8" }, { "framework": "CCSS", "code": "RH.6-8.1" }],
+      "topic": "Middle Ages Europe & Rule of Law",
+      "title": "Magna Carta (1215), Clause 39",
+      "excerpt": "No free man shall be seized or imprisoned, or stripped of his rights or possessions... except by the lawful judgment of his equals or by the law of the land.",
+      "prompt": "When historians analyze Clause 39 of the 1215 Magna Carta, why do they note both its significance and its original limits?",
+      "choices": [
+        "It established that even a king is bound by law, though in 1215 'free men' excluded most serfs and women.",
+        "It immediately granted every peasant and serf in medieval Europe equal seats in Parliament.",
+        "It abolished all medieval monarchies and replaced England with a direct democracy overnight.",
+        "It applied strictly to overseas shipping tariffs along the Silk Road and Indian Ocean."
+      ],
+      "answerIndex": 0,
+      "explain": "Magna Carta planted the seed of due process and rule of law, while historically applying first to feudal barons and 'free men' rather than the entire population.",
+      "provenance": {
+        "source_url": "https://www.loc.gov/exhibits/magna-carta-muse-and-mentor/",
+        "source_repository": "LOC",
+        "license_type": "Public Domain",
+        "attribution": "Library of Congress — Magna Carta: Muse and Mentor (Public Domain)",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g8-si-songmoney",
+      "grade": "8",
+      "grade_band": "6-8",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "world-history",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "World History",
+      "bloom_level": 3,
+      "bloom_tier": "Apply",
+      "standard_sets": [{ "framework": "C3", "code": "D2.Eco.5.6-8" }, { "framework": "NCHS" }],
+      "topic": "Song Dynasty China & Commercial Innovation",
+      "title": "Song Dynasty Paper Currency (Jiaozi)",
+      "excerpt": "As trade boomed in 11th-century Song China, merchants adopted lightweight government-backed paper notes (jiaozi) instead of hauling heavy strings of copper coins across provinces.",
+      "prompt": "Why did the introduction of paper currency (jiaozi) accelerate commercial growth in Song Dynasty China?",
+      "choices": [
+        "Lighter, portable notes lowered the cost and physical risk of transporting wealth over long distances.",
+        "Paper notes replaced the need for rice farming along the Yangtze River valley.",
+        "Song officials banned all overland and maritime commerce with neighboring kingdoms.",
+        "Copper coins were outlawed solely so artisans could melt them into printing presses."
+      ],
+      "answerIndex": 0,
+      "explain": "Carrying thousands of heavy metal coins slowed long-distance merchants down; portable paper currency made large-scale commercial exchange far more efficient.",
+      "provenance": {
+        "source_url": "https://www.si.edu/openaccess",
+        "source_repository": "Smithsonian_Open_Access",
+        "license_type": "CC0",
+        "attribution": "Smithsonian Open Access — National Numismatic Collection (CC0)",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g9-ws-equiano",
+      "grade": "9",
+      "grade_band": "9-12",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "primary-sources",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "World History",
+      "bloom_level": 4,
+      "bloom_tier": "Analyze",
+      "standard_sets": [{ "framework": "C3", "code": "D2.His.6.9-12" }, { "framework": "DIG_SHEG", "overlay": true }, { "framework": "Learning_for_Justice", "overlay": true }],
+      "topic": "The Atlantic World & Abolitionist Primary Sources",
+      "title": "The Interesting Narrative of the Life of Olaudah Equiano (1789)",
+      "excerpt": "Published in London in 1789, Olaudah Equiano's autobiography documented the brutality of the Middle Passage and became a powerful force in the British movement to abolish the slave trade.",
+      "prompt": "When sourcing Olaudah Equiano's 1789 Narrative, why is identifying his intended audience essential for historical analysis?",
+      "choices": [
+        "He wrote directly to persuade British readers and Parliament to end the transatlantic slave trade.",
+        "He wrote strictly as a private ship's ledger never meant to be read by the public.",
+        "He composed the narrative as a fictional medieval poem about ancient Roman trade routes.",
+        "He wrote exclusively to defend royal monopolies over Caribbean sugar plantations."
+      ],
+      "answerIndex": 0,
+      "explain": "Sourcing a text means asking who wrote it and why: Equiano crafted his firsthand testimony to build moral and political pressure in Britain for abolition.",
+      "provenance": {
+        "source_url": "https://en.wikisource.org/wiki/The_Interesting_Narrative_of_the_Life_of_Olaudah_Equiano",
+        "source_repository": "Wikisource",
+        "license_type": "Public Domain",
+        "attribution": "Wikisource — The Interesting Narrative of Olaudah Equiano (1789, Public Domain)",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g9-avalon-rights",
+      "grade": "9",
+      "grade_band": "9-12",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "civics",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "World History",
+      "bloom_level": 5,
+      "bloom_tier": "Evaluate",
+      "standard_sets": [{ "framework": "C3", "code": "D2.His.14.9-12" }, { "framework": "AP", "code": "WHAP-Unit5" }],
+      "topic": "Age of Revolutions & Universal Rights",
+      "title": "Declaration of the Rights of Man and of the Citizen (1789)",
+      "excerpt": "Article 1: Men are born and remain free and equal in rights. Social distinctions may be founded only upon the general good.",
+      "prompt": "How did revolutionary thinkers like Olympe de Gouges and Haitian revolutionaries evaluate the 1789 Declaration of the Rights of Man?",
+      "choices": [
+        "They challenged its contradiction: claiming 'universal' natural rights while excluding women and enslaved people.",
+        "They praised it for immediately granting full voting rights to women and abolishing colonial slavery in 1789.",
+        "They argued that feudal nobility should be restored with hereditary tax exemptions across France.",
+        "They rejected written constitutions entirely in favor of unchecked absolute monarchy."
+      ],
+      "answerIndex": 0,
+      "explain": "Both Olympe de Gouges (1791) and leaders in Saint-Domingue/Haiti exposed the gap between Enlightenment rhetoric of universal rights and the reality of legal exclusion.",
+      "provenance": {
+        "source_url": "https://avalon.law.yale.edu/18th_century/rightsof.asp",
+        "source_repository": "Avalon_Project",
+        "license_type": "Public Domain",
+        "attribution": "Yale Law School Avalon Project — Declaration of the Rights of Man (1789, Public Domain)",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g9-si-monsoon",
+      "grade": "9",
+      "grade_band": "9-12",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "geography",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "Geography",
+      "bloom_level": 3,
+      "bloom_tier": "Apply",
+      "standard_sets": [{ "framework": "C3", "code": "D2.Geo.7.9-12" }, { "framework": "Geography_for_Life" }],
+      "topic": "Indian Ocean Monsoon Networks",
+      "title": "Seasonal Monsoon Winds & Maritime Trade",
+      "excerpt": "Predictable seasonal monsoon winds reverse direction twice each year across the Indian Ocean, allowing sailing vessels to cross reliably between East Africa, Arabia, India, and Southeast Asia.",
+      "prompt": "How did predictable monsoon wind reversals shape coastal port cities like Kilwa, Calicut, and Malacca?",
+      "choices": [
+        "Merchants waited months for winds to shift, fostering cosmopolitan diasporic communities and cultural exchange.",
+        "Ships could only sail in one direction forever and were dismantled upon reaching port.",
+        "Coastal cities banned foreign sailors from staying ashore during the rainy season.",
+        "Monsoon winds prevented any spices, textiles, or porcelain from crossing the Indian Ocean."
+      ],
+      "answerIndex": 0,
+      "explain": "Waiting for seasonal wind reversals created vibrant multicultural merchant quarters where languages, religions, and maritime technologies blended.",
+      "provenance": {
+        "source_url": "https://www.si.edu/openaccess",
+        "source_repository": "Smithsonian_Open_Access",
+        "license_type": "CC0",
+        "attribution": "Smithsonian Open Access — Maritime & Asian Collections (CC0)",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g12-nara-eisenhower",
+      "grade": "12",
+      "grade_band": "9-12",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "primary-sources",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "U.S. History",
+      "bloom_level": 5,
+      "bloom_tier": "Evaluate",
+      "standard_sets": [{ "framework": "C3", "code": "D2.Civ.10.9-12" }, { "framework": "AP", "code": "APUSH-Period8" }, { "framework": "DIG_SHEG", "overlay": true }],
+      "topic": "Costs of War & Democratic Oversight",
+      "title": "President Dwight D. Eisenhower's Farewell Address (1961)",
+      "excerpt": "In the councils of government, we must guard against the acquisition of unwarranted influence, whether sought or unsought, by the military-industrial complex.",
+      "prompt": "Why does Eisenhower's 1961 Farewell Address carry unusual weight for historians studying the institutional costs of permanent defense spending?",
+      "choices": [
+        "As a five-star general and Cold War president, he warned from firsthand experience that unchecked defense lobbies could distort democracy.",
+        "He was a lifelong pacifist who demanded the immediate disbanding of every branch of the U.S. military.",
+        "He delivered the speech secretly to foreign ambassadors rather than to the American public.",
+        "He argued that Congress should never review or audit federal military budgets."
+      ],
+      "answerIndex": 0,
+      "explain": "Eisenhower acknowledged the need for defense during the Cold War, making his warning about the 'military-industrial complex' especially credible as a call for alert, informed citizenship.",
+      "provenance": {
+        "source_url": "https://www.archives.gov/milestone-documents/president-dwight-d-eisenhowers-farewell-address",
+        "source_repository": "NARA",
+        "license_type": "USGov-Public-Domain",
+        "attribution": "National Archives and Records Administration — Milestone Documents (Public Domain)",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g12-loc-fed51",
+      "grade": "12",
+      "grade_band": "9-12",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "civics",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "Civics & Government",
+      "bloom_level": 4,
+      "bloom_tier": "Analyze",
+      "standard_sets": [{ "framework": "C3", "code": "D2.Civ.4.9-12" }, { "framework": "AP", "code": "APGov-Unit1" }],
+      "topic": "Early U.S. History & Constitutional Checks",
+      "title": "Federalist No. 51 (James Madison, 1788)",
+      "excerpt": "Ambition must be made to counteract ambition... If men were angels, no government would be necessary.",
+      "prompt": "In Federalist No. 51, how does James Madison argue the U.S. Constitution prevents any single branch of government from becoming tyrannical?",
+      "choices": [
+        "By dividing power across separate branches and giving each branch constitutional tools to check the others.",
+        "By assuming elected leaders will always act like selfless angels without institutional limits.",
+        "By concentrating all legislative, executive, and judicial powers inside a single national council.",
+        "By eliminating elections so officials never face competing political ambitions."
+      ],
+      "answerIndex": 0,
+      "explain": "Madison's core institutional insight is that structural separation of powers and mutual checks channel competing ambitions into protecting liberty.",
+      "provenance": {
+        "source_url": "https://guides.loc.gov/federalist-papers/text-51-60",
+        "source_repository": "LOC",
+        "license_type": "Public Domain",
+        "attribution": "Library of Congress — The Federalist Papers (1788, Public Domain)",
+        "last_verified_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "oer-g12-nara-lincoln",
+      "grade": "12",
+      "grade_band": "9-12",
+      "creatureId": "sovereign-sphinx",
+      "subDomain": "world-history",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "U.S. History",
+      "bloom_level": 5,
+      "bloom_tier": "Evaluate",
+      "standard_sets": [{ "framework": "C3", "code": "D2.His.5.9-12" }, { "framework": "CCSS", "code": "RH.11-12.6" }],
+      "topic": "Costs of War & Moral Reckoning",
+      "title": "President Abraham Lincoln's Second Inaugural Address (1865)",
+      "excerpt": "With malice toward none; with charity for all... let us strive on to finish the work we are in; to bind up the nation's wounds; to care for him who shall have borne the battle...",
+      "prompt": "What makes Lincoln's 1865 Second Inaugural Address a landmark text for evaluating the human and moral costs of war?",
+      "choices": [
+        "Rather than boasting of military triumph, Lincoln emphasizes shared national responsibility, long-term care for veterans and families, and reconciliation.",
+        "Lincoln celebrates war as an inexpensive way to settle constitutional disagreements quickly.",
+        "Lincoln announces that the federal government bears zero responsibility for injured soldiers or widows.",
+        "Lincoln argues that slavery had no connection to the outbreak of the American Civil War."
+      ],
+      "answerIndex": 0,
+      "explain": "Lincoln explicitly names slavery as the war's root cause while reminding citizens that war's true costs endure long after battles end — in wounds, widows, orphans, and civic rebuilding.",
+      "provenance": {
+        "source_url": "https://www.archives.gov/milestone-documents/president-abraham-lincolns-second-inaugural-address",
+        "source_repository": "NARA",
+        "license_type": "USGov-Public-Domain",
+        "attribution": "National Archives and Records Administration — Milestone Documents (Public Domain)",
+        "last_verified_date": "2026-12-27"
+      }
+    }
+  ]
+}
