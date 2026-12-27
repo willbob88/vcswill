@@ -1,0 +1,254 @@
+/* ==========================================================================
+   PROJECTOR "CLASS SCREEN" MODE (classroom.html — Phase 4)
+   High-contrast obsidian whiteboard layout fitting all 4 tools cleanly
+   on one 1280x720 / 1920x1080 classroom display with zero clutter.
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+.cs-body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 18% 12%, #172554 0%, #0b1120 55%, #050814 100%);
+  color: #f8fafc;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1.4rem;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1.5px solid rgba(148, 163, 184, 0.25);
+}
+
+.cs-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.cs-back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(148, 163, 184, 0.38);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.cs-back-link:hover { border-color: #fde047; }
+
+.cs-kicker {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fde047;
+}
+
+.cs-title {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.45rem;
+  color: #ffffff;
+}
+
+.cs-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.cs-clock {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #7dd3fc;
+  padding: 0.25rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(2, 132, 199, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.cs-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1rem 1.4rem 1.4rem;
+}
+
+.cs-panel {
+  background: rgba(15, 23, 42, 0.86);
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  border-radius: 20px;
+  padding: 1.15rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
+}
+
+.cs-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cs-mode-pills {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.cs-pill {
+  min-height: 34px;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  background: rgba(30, 41, 59, 0.8);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cs-pill.is-active {
+  background: #0284c7;
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+.cs-timer-display {
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(3.4rem, 7vw, 5.4rem);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.cs-timer-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.9);
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+.cs-timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #34d399, #38bdf8, #fde047);
+  transition: width 350ms linear;
+}
+
+.cs-timer-controls {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(148, 163, 184, 0.4);
+  background: rgba(30, 41, 59, 0.9);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cs-btn--primary { background: linear-gradient(135deg, #059669, #0d9488); border-color: #6ee7b7; }
+.cs-btn--gold    { background: linear-gradient(135deg, #d97706, #eab308); border-color: #fef08a; color: #1c1917; }
+.cs-btn--sky     { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: #93c5fd; }
+
+.cs-pz-name {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  color: #fef08a;
+}
+
+.cs-pz-purpose {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.cs-pz-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  font-size: 1rem;
+  color: #f8fafc;
+}
+
+.cs-picked-box {
+  padding: 1.15rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.26), rgba(2, 132, 199, 0.24));
+  border: 2px solid rgba(196, 181, 253, 0.55);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.8rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+}
+
+.cs-picked-sub {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.cs-roster-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+.cs-roster-editor textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1.5px solid #475569;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.55rem;
+  font: inherit;
+}
+
+.cs-raid-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+@media (max-width: 960px) {
+  .cs-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+}

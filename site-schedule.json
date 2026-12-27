@@ -1,0 +1,99 @@
+{
+  "_comment": "Plain-English Control Panel for vcswill.com automations. Edit dates or flip true/false switches without touching core code.",
+  "schemaVersion": "1.0.0",
+  "automation": {
+    "dailyRotation": true,
+    "noRepeatShuffle": true,
+    "scheduledDrops": true,
+    "bossOfTheWeek": true,
+    "doubleExpWeekends": true,
+    "bonusEvents": true,
+    "weeklyFeaturedGoal": true,
+    "seasonalVibes": true
+  },
+  "bossOfTheWeek": {
+    "epochMonday": "2026-01-05",
+    "bonusCoinPct": 50,
+    "bonusXpPct": 50,
+    "overrideBossId": ""
+  },
+  "bonusEvents": {
+    "weekendDoubleExp": {
+      "enabled": true,
+      "multiplier": 2.0,
+      "title": "Double EXP Weekend!",
+      "subtitle": "All EXP Zone answers award 2x XP all Saturday & Sunday."
+    },
+    "scheduledEvents": [
+      {
+        "id": "winter-break-sprint",
+        "title": "Winter Scholar Surge (2x XP)",
+        "subtitle": "Celebrate the end of the term with 2x EXP Zone rewards!",
+        "multiplier": 2.0,
+        "startDate": "2026-12-20",
+        "endDate": "2027-01-04",
+        "badge": "2x EVENT"
+      },
+      {
+        "id": "spring-showcase-week",
+        "title": "Spring Humanities Showcase (1.5x XP)",
+        "subtitle": "Bonus XP across EXP Zone & Quick Checks all week.",
+        "multiplier": 1.5,
+        "startDate": "2027-04-12",
+        "endDate": "2027-04-18",
+        "badge": "1.5x SHOWCASE"
+      }
+    ]
+  },
+  "weeklyGoals": [
+    {
+      "id": "goal-geo-explorer",
+      "hub": "geo",
+      "badgeId": "rib-map-explorer",
+      "title": "GEO Zone Cartographer Week",
+      "desc": "Illuminate 5 nations on the Equal Earth World Map to unlock the Map Explorer Ribbon!",
+      "ctaLabel": "Open GEO Zone →"
+    },
+    {
+      "id": "goal-pz-thinker",
+      "hub": "pz",
+      "badgeId": "rib-balanced",
+      "title": "Project Zero Thinking Week",
+      "desc": "Try today's featured Harvard Project Zero routine and score across 3 study domains.",
+      "ctaLabel": "Open Project Zero →"
+    },
+    {
+      "id": "goal-decks-speed",
+      "hub": "decks",
+      "badgeId": "med-speed-match",
+      "title": "Study Decks Speed-Match Week",
+      "desc": "Clear any Social Studies Timed Match board under 25 seconds for the Lightning Matcher Medal!",
+      "ctaLabel": "Open Study Decks →"
+    },
+    {
+      "id": "goal-skills-streak",
+      "hub": "core",
+      "badgeId": "rib-sharp-eye",
+      "title": "Skills Hub Precision Week",
+      "desc": "Chain 5 careful, accurate Quick Check answers in a row to claim the Sharp Eye Ribbon!",
+      "ctaLabel": "Explore Skills Hub →"
+    },
+    {
+      "id": "goal-exp-focus",
+      "hub": "exp",
+      "badgeId": "rib-15m-scholar",
+      "title": "EXP Zone Deep Focus Week",
+      "desc": "Log 15 active minutes of thoughtful study in EXP Zone to unlock the 15-Minute Scholar Ribbon!",
+      "ctaLabel": "Enter EXP Zone →"
+    }
+  ],
+  "scheduledDrops": {
+    "enabled": true,
+    "previewFutureItemsForTeacher": false
+  },
+  "seasonalVibes": {
+    "winterMonths": [12, 1, 2],
+    "autumnMonths": [10],
+    "breakConfettiDates": ["2026-12-22", "2027-02-19", "2027-04-16", "2027-06-11"]
+  }
+}

@@ -1,0 +1,35 @@
+name: Weekly Broken-Link & Asset Health Check
+
+on:
+  schedule:
+    # Runs every Sunday at 7:00 AM UTC
+    - cron: "0 7 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Scan internal assets and external links
+        id: scan
+        continue-on-error: true
+        run: node scripts/health-check.mjs --check-external=true
+      - name: Open GitHub Issue if broken links or assets found
+        if: steps.scan.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          gh issue create \
+            --title "Weekly Health Check ($TODAY): Broken Links or Missing Assets Detected" \
+            --body-file health-report.md

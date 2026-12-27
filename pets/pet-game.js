@@ -295,17 +295,27 @@
     var df = ez.domainFilter || "all";
 
     var filtered = pool.filter(function (q) {
+      if (window.VCS_ROTATION && typeof window.VCS_ROTATION.isReleased === "function" && !window.VCS_ROTATION.isReleased(q)) {
+        return false;
+      }
       var gOk = gf === "all" || q.grade === gf;
       var dOk = df === "all" ? true : df === "ct" ? Boolean(q.criticalThinking) : q.ssDomain === df;
       return gOk && dOk;
     });
     if (!filtered.length) filtered = pool;
-    var fresh = filtered.filter(function (q) { return expState.recentIds.indexOf(q.id) === -1; });
-    if (!fresh.length) {
-      expState.recentIds = [];
-      fresh = filtered;
+    var picked = null;
+    if (window.VCS_ROTATION && typeof window.VCS_ROTATION.pickUnseen === "function") {
+      var ordered = window.VCS_ROTATION.pickUnseen("exp-zone:" + gf + ":" + df, filtered, function (q) { return q.id; });
+      picked = ordered[0] || filtered[0];
+      if (picked && picked.id) window.VCS_ROTATION.markSeen("exp-zone:" + gf + ":" + df, picked.id);
+    } else {
+      var fresh = filtered.filter(function (q) { return expState.recentIds.indexOf(q.id) === -1; });
+      if (!fresh.length) {
+        expState.recentIds = [];
+        fresh = filtered;
+      }
+      picked = fresh[Math.floor(Math.random() * fresh.length)];
     }
-    var picked = fresh[Math.floor(Math.random() * fresh.length)];
     expState.recentIds.push(picked.id);
     if (expState.recentIds.length > 24) expState.recentIds.shift();
     return picked;
@@ -358,6 +368,21 @@
       btn.addEventListener("click", function () { handleExpAnswer(origIdx, btn); });
       cHost.appendChild(btn);
     });
+
+    window.__vcsExp5050Apply = function () {
+      if (expState.answered) return false;
+      var wrongEls = [];
+      cHost.querySelectorAll(".exp-choice-card").forEach(function (b, idx) {
+        if (!b.disabled && expState.order[idx] !== q.answer) wrongEls.push(b);
+      });
+      if (wrongEls.length < 2) return false;
+      wrongEls.slice(0, 2).forEach(function (b) {
+        b.disabled = true;
+        b.style.opacity = "0.34";
+        b.style.textDecoration = "line-through";
+      });
+      return true;
+    };
 
     /* 2-second "Read Carefully" grace window */
     expState.graceTimer = setTimeout(function () {
@@ -432,8 +457,12 @@
         ez.bestStreak = Math.max(ez.bestStreak || 0, ez.streak);
         ez.totalCorrect = (ez.totalCorrect || 0) + 1;
         var blitzBonus = ez.blitzTimer && expState.blitzRem > 4 ? 1.2 : 1.0;
+        var activeEv = (window.VCS_ROTATION && typeof window.VCS_ROTATION.getActiveBonusEvent === "function")
+          ? window.VCS_ROTATION.getActiveBonusEvent()
+          : null;
+        var eventMult = activeEv ? (Number(activeEv.multiplier) || 1) : 1;
 
-        xpGain = Math.round(18 * multInfo.mult * blitzBonus);
+        xpGain = Math.round(18 * multInfo.mult * blitzBonus * eventMult);
         coinGain = Math.round(12 * multInfo.mult * STATE.getStreakMultiplier(s));
         dropGain = 1;
 

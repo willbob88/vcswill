@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Screen · VCS Skills Hub Projector Mode</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v2/v2-core.css?v=2">
+  <link rel="stylesheet" href="css/v2/classroom.css?v=1">
+  <link rel="stylesheet" href="css/v2/accessibility.css?v=1">
+</head>
+<body class="cs-body">
+  <header class="cs-topbar">
+    <div class="cs-brand">
+      <a href="index.html" class="cs-back-link">&larr; Skills Hub</a>
+      <div>
+        <span class="cs-kicker">Vermont Commons School · Projector Mode</span>
+        <h1 class="cs-title">Class Screen</h1>
+      </div>
+    </div>
+    <div class="cs-top-actions">
+      <span class="cs-clock" id="cs-live-clock" aria-live="off">--:--</span>
+      <button type="button" class="cs-btn cs-btn--sky" id="cs-open-qwall">💬 Live Question Wall</button>
+      <button type="button" class="cs-btn" id="cs-fullscreen-btn">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <main class="cs-grid" aria-label="Classroom Projector Dashboard">
+    <!-- PANEL 1: 20-MINUTE WORK / 5-MINUTE BREAK TIMER -->
+    <section class="cs-panel cs-panel--timer" aria-label="Work Interval Timer">
+      <div class="cs-panel-head">
+        <span class="cs-kicker">Focus Interval Timer</span>
+        <div class="cs-mode-pills">
+          <button type="button" class="cs-pill is-active" data-cs-preset="1200">20m Work</button>
+          <button type="button" class="cs-pill" data-cs-preset="300">5m Break</button>
+          <button type="button" class="cs-pill" data-cs-preset="600">10m Sprint</button>
+        </div>
+      </div>
+      <div class="cs-timer-display" id="cs-timer-display">20:00</div>
+      <div class="cs-timer-bar"><div class="cs-timer-fill" id="cs-timer-fill" style="width:100%"></div></div>
+      <div class="cs-timer-controls">
+        <button type="button" class="cs-btn cs-btn--primary" id="cs-timer-toggle">▶ Start Timer</button>
+        <button type="button" class="cs-btn" id="cs-timer-reset">↺ Reset</button>
+      </div>
+    </section>
+
+    <!-- PANEL 2: DAILY HARVARD PROJECT ZERO THINKING ROUTINE -->
+    <section class="cs-panel cs-panel--pz" aria-label="Daily Thinking Routine">
+      <div class="cs-panel-head">
+        <span class="cs-kicker">Today's Harvard Project Zero Routine</span>
+        <button type="button" class="cs-pill" id="cs-pz-next">Next Routine &rarr;</button>
+      </div>
+      <h2 class="cs-pz-name" id="cs-pz-name">Loading today's routine...</h2>
+      <p class="cs-pz-purpose" id="cs-pz-purpose"></p>
+      <ol class="cs-pz-steps" id="cs-pz-steps"></ol>
+    </section>
+
+    <!-- PANEL 3: FAIR STUDENT NAME RANDOMIZER -->
+    <section class="cs-panel cs-panel--names" aria-label="Fair Student Name Randomizer">
+      <div class="cs-panel-head">
+        <span class="cs-kicker">Fair Student Randomizer (No Repeats)</span>
+        <button type="button" class="cs-pill" id="cs-roster-edit-btn">Edit Roster</button>
+      </div>
+      <div class="cs-picked-box" id="cs-picked-name">Ready to Pick</div>
+      <div class="cs-picked-sub" id="cs-picked-meta">Everyone gets called once before the bag resets.</div>
+      <div class="cs-timer-controls">
+        <button type="button" class="cs-btn cs-btn--gold" id="cs-pick-btn">🎲 Pick Next Student</button>
+        <button type="button" class="cs-btn" id="cs-bag-reset-btn">Reset Bag</button>
+      </div>
+      <div id="cs-roster-editor" class="cs-roster-editor" hidden>
+        <label for="cs-roster-input">One student name per line (stored only on this teacher device):</label>
+        <textarea id="cs-roster-input" rows="4" placeholder="Alex&#10;Jordan&#10;Maya&#10;Sam"></textarea>
+        <button type="button" class="cs-btn cs-btn--primary" id="cs-roster-save-btn">Save Class Roster</button>
+      </div>
+    </section>
+
+    <!-- PANEL 4: LIVE CO-OP CLASS RAID HEALTH BAR -->
+    <section class="cs-panel cs-panel--raid" aria-label="Live Co-op Class Raid">
+      <div class="cs-panel-head">
+        <span class="cs-kicker">Live Weekly Class Co-op Raid</span>
+        <button type="button" class="cs-pill" id="cs-raid-bonus-btn">+50 Class Check-In Hit</button>
+      </div>
+      <div id="cs-raid-host" data-v2-raid-host="full"></div>
+      <p class="cs-raid-note">Students chip away at this shared boss every time they pass a Quick Check, EXP Zone question, GEO mission, or Study Deck!</p>
+    </section>
+  </main>
+
+  <script src="data-pz-routines.js?v=1"></script>
+  <script src="data-bosses.js?v=1"></script>
+  <script src="js/v2/rotation-engine.js?v=1"></script>
+  <script src="js/v2/engagement-joy.js?v=1"></script>
+  <script src="js/v2/question-wall.js?v=1"></script>
+  <script src="js/v2/accessibility-bar.js?v=1"></script>
+  <script src="js/v2/classroom-screen.js?v=1"></script>
+</body>
+</html>
