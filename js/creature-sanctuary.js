@@ -42,11 +42,97 @@ import {
   submitCapstoneOrBounty,
   getLocalSubmissions,
   addPeerReview,
-  sha256Hex
 } from "./vcs-firebase.js?v=5";
-import { launchBossOrNodeTrial } from "./creature-combat.js";
-import { renderTeacherAdminPanel } from "./v2-teacher-admin.js?v=5";
 import { mountBloomsPyramid } from "./blooms-pyramid.js?v=4";
+import {
+  startLoadingOverlay,
+  setLoadingProgress,
+  finishLoadingOverlay,
+  hideLoadingOverlay,
+  isLoadingOverlayVisible
+} from "./loading-overlay.js?v=1";
+
+/* Dynamic On-Demand Module & Asset Loaders (cached in memory once fetched) */
+let combatModPromise = null;
+let teacherModPromise = null;
+let bossesLoadPromise = null;
+let geoLoadPromise = null;
+let bankLoadPromise = null;
+const loadedScripts = new Set();
+const loadedStyles = new Set();
+
+function loadClassicScript(src) {
+  if (loadedScripts.has(src)) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    s.onload = () => { loadedScripts.add(src); resolve(); };
+    s.onerror = () => reject(new Error("Failed to load " + src));
+    document.head.appendChild(s);
+  });
+}
+
+function loadStylesheet(href) {
+  if (loadedStyles.has(href)) return Promise.resolve();
+  return new Promise((resolve) => {
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = href;
+    l.onload = () => { loadedStyles.add(href); resolve(); };
+    l.onerror = () => resolve();
+    document.head.appendChild(l);
+  });
+}
+
+async function launchBossOrNodeTrial(opts) {
+  if (!combatModPromise) {
+    startLoadingOverlay({ initialPct: 30, status: "Summoning Battle Arena..." });
+    combatModPromise = import("./creature-combat.js?v=5");
+  }
+  try {
+    const mod = await combatModPromise;
+    finishLoadingOverlay();
+    return mod.launchBossOrNodeTrial(opts);
+  } catch (err) {
+    combatModPromise = null;
+    hideLoadingOverlay();
+    showToast("Could not load Battle Arena. Check connection and try again.", true);
+  }
+}
+
+async function ensureBossesLoaded() {
+  if (window.VCS_BOSS_DATA) return;
+  if (!bossesLoadPromise) {
+    bossesLoadPromise = loadClassicScript("data-bosses.js?v=1").catch(() => { bossesLoadPromise = null; });
+  }
+  await bossesLoadPromise;
+}
+
+async function ensureGeoZoneLoaded() {
+  if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.open === "function") return true;
+  if (!geoLoadPromise) {
+    startLoadingOverlay({ initialPct: 20, status: "Charting Equal Earth World Map..." });
+    geoLoadPromise = (async () => {
+      await loadStylesheet("geo-zone.css?v=2");
+      setLoadingProgress(40, "Summoning Cartography Engine...");
+      await Promise.all([
+        loadClassicScript("js/vcs-state.js?v=7"),
+        loadClassicScript("data-geo.js?v=2")
+      ]);
+      setLoadingProgress(75, "Calibrating GEO Expeditions...");
+      await loadClassicScript("geo-zone.js?v=5");
+      setLoadingProgress(100, "Clearing The Static...");
+      finishLoadingOverlay();
+      return true;
+    })().catch(() => {
+      geoLoadPromise = null;
+      hideLoadingOverlay();
+      return false;
+    });
+  }
+  return geoLoadPromise;
+}
 
 const SESSION_KEY = "vcs_v2_active_student";
 
@@ -127,10 +213,11 @@ const EASTER_EGGS = [
   }
 ];
 
-let bank = null;
+let bank = { skillTrees: [], questions: [], pzRoutines: [], decks: [] };
+let bankLoaded = false;
 let oerSources = [];
 let profile = null;
-let currentView = "sanctuary"; /* sanctuary | domain | legends | vault | qwall | codex */
+let currentView = "sanctuary"; /* sanctuary | domain | tower | legends | vault | qwall | codex */
 let activeCreatureId = "sovereign-sphinx";
 let activeSubDomain = "geography";
 let raidState = { title: "6-Week Campaign: Pushing Back The Static", bossName: "The Static Leviathan", maxHp: 5000, currentHp: 3850, totalHits: 42, unlockedPerk: "10% Vault Discount" };
@@ -140,6 +227,7 @@ let entryGrade = "6";
 let compassClicks = 0;
 let turtleClicks = 0;
 let raidClicks = 0;
+let watchdogTimer = null;
 
 function showToast(msg, isError = false) {
   let stack = document.getElementById("vcs-toast-stack");
@@ -205,8 +293,8 @@ function getReactionLine(creatureId) {
 }
 
 async function probePluginSubjects() {
-  for (const c of SUBJECT_CREATURES) {
-    if (c.active || !c.pluginPath) continue;
+  /* Parallel non-blocking background probe — never delays first paint */
+  await Promise.all(SUBJECT_CREATURES.filter((c) => !c.active && c.pluginPath).map(async (c) => {
     try {
       const res = await fetch(c.pluginPath, { method: "HEAD" });
       if (res.ok) {
@@ -214,34 +302,100 @@ async function probePluginSubjects() {
         c.tagline = `Hatched! Faculty Guardian module loaded from ${c.pluginPath}`;
       }
     } catch { /* remains dormant egg */ }
-  }
+  }));
 }
 
-async function loadBank() {
-  try {
-    const [bankRes, oerRes] = await Promise.all([
-      fetch("data/v2-curriculum-bank.json?v=1"),
-      fetch("data/oer-primary-sources.json?v=1").catch(() => null)
-    ]);
-    if (bankRes && bankRes.ok) bank = await bankRes.json();
-    if (oerRes && oerRes.ok) {
-      const oerJson = await oerRes.json();
-      oerSources = Array.isArray(oerJson.items) ? oerJson.items : [];
-    }
-  } catch { /* offline fallback */ }
-  if (!bank) bank = { skillTrees: [], questions: [], pzRoutines: [], decks: [] };
-  if (oerSources.length) {
-    const seen = new Set((bank.questions || []).map((q) => q.id));
-    oerSources.forEach((item) => {
-      if (item && item.id && !seen.has(item.id)) {
-        seen.add(item.id);
-        bank.questions.push(item);
+async function ensureBankLoaded(showOverlay = false) {
+  if (bankLoaded) return bank;
+  if (!bankLoadPromise) {
+    if (showOverlay) startLoadingOverlay({ initialPct: 35, status: "Syncing Mastery & Curriculum..." });
+    bankLoadPromise = (async () => {
+      try {
+        const [bankRes, oerRes] = await Promise.all([
+          fetch("data/v2-curriculum-bank.json?v=1"),
+          fetch("data/oer-primary-sources.json?v=1").catch(() => null)
+        ]);
+        if (bankRes && bankRes.ok) bank = await bankRes.json();
+        if (oerRes && oerRes.ok) {
+          const oerJson = await oerRes.json();
+          oerSources = Array.isArray(oerJson.items) ? oerJson.items : [];
+        }
+      } catch { /* offline fallback */ }
+      if (!bank || !Array.isArray(bank.skillTrees)) bank = { skillTrees: [], questions: [], pzRoutines: [], decks: [] };
+      if (oerSources.length) {
+        const seen = new Set((bank.questions || []).map((q) => q.id));
+        oerSources.forEach((item) => {
+          if (item && item.id && !seen.has(item.id)) {
+            seen.add(item.id);
+            bank.questions.push(item);
+          }
+        });
       }
-    });
+      bankLoaded = true;
+      if (showOverlay) finishLoadingOverlay();
+      return bank;
+    })();
   }
+  return bankLoadPromise;
+}
+
+/* Phase 2: Clean Teardown & Blank-Screen Watchdog (eliminates Back-button freezes) */
+function teardownActiveOverlays() {
+  try {
+    if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.close === "function") {
+      window.VCS_GEO_ZONE.close({ fromHistory: true });
+    }
+  } catch { /* ignore */ }
+  const backdrop = document.getElementById("vcs-modal-backdrop");
+  if (backdrop) backdrop.hidden = true;
+  document.body.style.overflow = "";
+  document.body.classList.remove("gz-paused");
+  hideLoadingOverlay();
+}
+
+function renderRecoveryCard(reason) {
+  teardownActiveOverlays();
+  const root = document.getElementById("vcs-app-root");
+  if (!root) return;
+  root.innerHTML = `
+    <section class="vcs-entry-gate" style="min-height:80vh;display:flex;align-items:center;justify-content:center;">
+      <div class="vcs-login-card" style="max-width:460px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:0.4rem;">🐢</div>
+        <h2 style="margin:0 0 0.4rem;font-family:var(--vcs-font-display);">The Static Interrupted This Portal</h2>
+        <p style="font-size:0.86rem;color:var(--vcs-muted);margin:0 0 0.9rem;">
+          ${esc(reason || "Don't worry—your creatures and XP are safe.")}
+        </p>
+        <button type="button" class="vcs-btn vcs-btn--gold vcs-btn--full" id="vcs-recovery-btn">✨ Click to Re-Enter Sanctuary</button>
+      </div>
+    </section>
+  `;
+  root.querySelector("#vcs-recovery-btn")?.addEventListener("click", () => {
+    if (profile) navigateTo("sanctuary");
+    else renderEntryGate();
+  });
+}
+
+function scheduleBlankScreenWatchdog() {
+  clearTimeout(watchdogTimer);
+  watchdogTimer = setTimeout(() => {
+    const root = document.getElementById("vcs-app-root");
+    if (!root) return;
+    if (root.innerHTML.trim() === "" && !isLoadingOverlayVisible()) {
+      if (profile) {
+        currentView = "sanctuary";
+        renderAppShell();
+      } else {
+        renderEntryGate();
+      }
+      if (root.innerHTML.trim() === "") {
+        renderRecoveryCard("The Static briefly blocked this view — tap below to restore it.");
+      }
+    }
+  }, 1500);
 }
 
 function navigateTo(view, opts = {}) {
+  if (!opts.keepOverlays) teardownActiveOverlays();
   currentView = view || "sanctuary";
   if (opts.creatureId) activeCreatureId = opts.creatureId;
   if (opts.subDomain) activeSubDomain = opts.subDomain;
@@ -256,6 +410,7 @@ function navigateTo(view, opts = {}) {
     } catch { /* ignore */ }
   }
   renderAppShell();
+  scheduleBlankScreenWatchdog();
 }
 
 /* ==========================================================================
@@ -963,13 +1118,37 @@ function renderAppShell() {
   });
 
   const host = root.querySelector("#vcs-view-host");
-  if (currentView === "sanctuary") renderSanctuaryView(host);
-  else if (currentView === "domain") renderDomainView(host);
-  else if (currentView === "tower") renderGrandmasterTower(host);
-  else if (currentView === "legends") renderHallOfLegends(host);
-  else if (currentView === "vault") renderCreatureVault(host);
-  else if (currentView === "qwall") renderQuestionWallView(host);
-  else if (currentView === "codex") renderCodexView(host);
+  const needsBank = ["domain", "legends", "codex"].includes(currentView);
+  const needsBosses = ["domain", "tower"].includes(currentView);
+
+  const mountTargetView = () => {
+    if (currentView === "sanctuary") renderSanctuaryView(host);
+    else if (currentView === "domain") renderDomainView(host);
+    else if (currentView === "tower") renderGrandmasterTower(host);
+    else if (currentView === "legends") renderHallOfLegends(host);
+    else if (currentView === "vault") renderCreatureVault(host);
+    else if (currentView === "qwall") renderQuestionWallView(host);
+    else if (currentView === "codex") renderCodexView(host);
+  };
+
+  if ((needsBank && !bankLoaded) || (needsBosses && !window.VCS_BOSS_DATA)) {
+    const viewSnapshot = currentView;
+    startLoadingOverlay({ initialPct: 30, status: "Syncing Mastery & Halos..." });
+    Promise.all([
+      needsBank ? ensureBankLoaded(false) : Promise.resolve(),
+      needsBosses ? ensureBossesLoaded() : Promise.resolve()
+    ]).then(() => {
+      finishLoadingOverlay();
+      if (currentView === viewSnapshot && document.body.contains(host)) {
+        mountTargetView();
+      }
+    }).catch(() => {
+      hideLoadingOverlay();
+      mountTargetView();
+    });
+  } else {
+    mountTargetView();
+  }
 }
 
 /* ==========================================================================
@@ -1208,14 +1387,15 @@ function renderDomainView(host) {
   host.querySelectorAll("[data-sd]").forEach((btn) => {
     btn.addEventListener("click", () => { navigateTo("domain", { creatureId: activeCreatureId, subDomain: btn.dataset.sd }); });
   });
-  host.querySelector("#dom-launch-geo")?.addEventListener("click", () => {
+  host.querySelector("#dom-launch-geo")?.addEventListener("click", async () => {
     profile.lastActivity = { creatureId: "sovereign-sphinx", subDomain: "geography", label: "GEO Zone World Map Expedition" };
     profile.playstyleStats.speedGeoWins = (profile.playstyleStats.speedGeoWins || 0) + 1;
     saveStudentDebounced(profile);
-    if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.open === "function") {
+    const loaded = await ensureGeoZoneLoaded();
+    if (loaded && window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.open === "function") {
       window.VCS_GEO_ZONE.open();
     } else {
-      showToast("GEO Zone Map is loading—please try again in a moment.", true);
+      showToast("GEO Zone Map could not load right now — check your connection and try again.", true);
     }
   });
 
@@ -2445,49 +2625,82 @@ function closeModal() {
   const bd = document.getElementById("vcs-modal-backdrop");
   if (bd) bd.hidden = true;
 }
-function openTeacherModal() {
+async function openTeacherModal() {
   const { bd, panel } = ensureModalNodes();
   panel.setAttribute("tabindex", "-1");
   bd.hidden = false;
-  renderTeacherAdminPanel(panel, closeModal);
-  panel.focus();
+  panel.innerHTML = `<p style="text-align:center;padding:1rem;color:var(--vcs-muted);">Opening Faculty Command Center...</p>`;
+  try {
+    if (!teacherModPromise) {
+      teacherModPromise = import("./v2-teacher-admin.js?v=5");
+    }
+    const mod = await teacherModPromise;
+    await mod.renderTeacherAdminPanel(panel, closeModal);
+    panel.focus();
+  } catch (err) {
+    teacherModPromise = null;
+    panel.innerHTML = `<p class="vcs-error-msg">Could not load Faculty Command Center. Check your connection and try again.</p><button type="button" class="vcs-btn" id="ta-err-close">Close</button>`;
+    panel.querySelector("#ta-err-close")?.addEventListener("click", closeModal);
+  }
 }
 
 /* ==========================================================================
-   BOOT SEQUENCE (Session Restore + Offline PWA Service Worker + Live Sync)
+   GLOBAL CRASH RECOVERY, BFCACHE (pageshow) & NON-BLOCKING COLD BOOT
    ========================================================================== */
+window.addEventListener("error", () => {
+  const root = document.getElementById("vcs-app-root");
+  if (root && root.innerHTML.trim() === "") {
+    renderRecoveryCard("A portal hiccup occurred — tap below to return safely.");
+  }
+});
+window.addEventListener("unhandledrejection", () => {
+  const root = document.getElementById("vcs-app-root");
+  if (root && root.innerHTML.trim() === "") {
+    renderRecoveryCard("A network hiccup occurred — tap below to continue offline or retry.");
+  }
+});
+
+/* bfcache restoration (e.g., returning via browser Back from classroom.html or external link) */
+window.addEventListener("pageshow", (ev) => {
+  if (ev.persisted) {
+    teardownActiveOverlays();
+    window.VCS_CREATURE_ENGINE?.startAmbientCanvas("vcs-ambient-canvas");
+    if (profile) renderAppShell();
+    else renderEntryGate();
+    scheduleBlankScreenWatchdog();
+  }
+});
+
+/* Clean teardown before leaving page so bfcache snapshots are crisp */
+window.addEventListener("pagehide", () => {
+  window.VCS_CREATURE_ENGINE?.stopAmbientCanvas?.();
+  hideLoadingOverlay();
+});
+
 async function boot() {
+  /* Phase 4: Honest 0%-100% Loading Bar on Cold Boot */
+  startLoadingOverlay({
+    immediate: true,
+    initialPct: 15,
+    status: "Opening the Sanctuary Gate...",
+    onTimeout: () => {
+      /* 8-second never-stuck fail-safe: immediately paint local UI */
+      hideLoadingOverlay();
+      if (profile) renderAppShell();
+      else renderEntryGate();
+      showToast("📶 Slow connection detected — running in fast offline mode!");
+    }
+  });
+
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 
+  /* Stage 2 (25-55%): Graphics Engine */
+  setLoadingProgress(38, "Summoning Creatures & Graphics...");
   window.VCS_CREATURE_ENGINE?.startAmbientCanvas("vcs-ambient-canvas");
-  await Promise.all([loadBank(), probePluginSubjects(), initFirebase()]);
 
-  subscribeLiveConfig((cfg) => {
-    const locked = Boolean(cfg.focusLock);
-    document.documentElement.classList.toggle("vcs-focus-lock", locked);
-    if (locked && profile && currentView === "vault") {
-      navigateTo("sanctuary");
-      showToast("🔇 Teacher Focus Lock active — Creature Vault paused.");
-    }
-  });
-  subscribeClassRaid(null, (r) => {
-    raidState = r;
-    const fogRem = Math.max(0.1, (r.currentHp || 0) / Math.max(1, r.maxHp || 5000));
-    window.VCS_CREATURE_ENGINE?.setStaticFogLevel(fogRem);
-    /* Reactive live DOM update on Sanctuary Raid bar */
-    const raidPct = Math.round(((r.currentHp || 0) / Math.max(1, r.maxHp || 5000)) * 100);
-    const fill = document.getElementById("raid-hp-fill");
-    const hpText = document.getElementById("raid-hp-text");
-    const titleEl = document.getElementById("raid-cleared-title");
-    if (fill) fill.style.width = raidPct + "%";
-    if (hpText) hpText.textContent = `HP ${r.currentHp} / ${r.maxHp} · ${r.totalHits} Class Hits`;
-    if (titleEl) titleEl.textContent = `${r.bossName} — Static Fog Cleared: ${100 - raidPct}%`;
-  });
-  subscribeQuestionWall("vcs-main-room", (items) => { qWallItems = items; });
-
-  /* Bridge XP/Coins earned inside the Natural Earth GEO Zone overlay back into V2 profile */
+  /* Wire Global Event Listeners BEFORE rendering */
   window.addEventListener("vcs:state-changed", (ev) => {
     if (!profile || !ev?.detail || ev.detail.source !== "geo-zone") return;
     profile.xp = (profile.xp || 0) + 15;
@@ -2500,22 +2713,32 @@ async function boot() {
     saveStudentDebounced(profile);
   });
 
-  /* Browser Back / Forward navigation keeps students inside the Sanctuary cleanly */
+  /* Bulletproof Browser Back / Forward Handler — NEVER freezes on a blank page */
   window.addEventListener("popstate", (ev) => {
-    if (!profile) return;
-    const st = ev.state;
-    if (st && st.view) {
-      navigateTo(st.view, { creatureId: st.creatureId, subDomain: st.subDomain, fromPopstate: true });
+    const h = (window.location.hash || "").replace(/^#/, "");
+    /* If returning to #geo-zone, let geo-zone.js reopen without tearing it down */
+    if (h === "geo-zone") {
+      if (!profile) renderEntryGate();
       return;
     }
-    const h = (window.location.hash || "#sanctuary").replace(/^#/, "");
+    teardownActiveOverlays();
+    if (!profile) {
+      renderEntryGate();
+      scheduleBlankScreenWatchdog();
+      return;
+    }
+    const st = ev.state;
+    if (st && st.view) {
+      navigateTo(st.view, { creatureId: st.creatureId, subDomain: st.subDomain, fromPopstate: true, keepOverlays: true });
+      return;
+    }
     if (h.startsWith("domain/")) {
       const parts = h.split("/");
-      navigateTo("domain", { creatureId: parts[1] || "sovereign-sphinx", subDomain: parts[2] || "geography", fromPopstate: true });
+      navigateTo("domain", { creatureId: parts[1] || "sovereign-sphinx", subDomain: parts[2] || "geography", fromPopstate: true, keepOverlays: true });
     } else if (["sanctuary", "tower", "legends", "vault", "qwall", "codex"].includes(h)) {
-      navigateTo(h, { fromPopstate: true });
+      navigateTo(h, { fromPopstate: true, keepOverlays: true });
     } else {
-      navigateTo("sanctuary", { fromPopstate: true });
+      navigateTo("sanctuary", { fromPopstate: true, keepOverlays: true });
     }
   });
 
@@ -2528,29 +2751,80 @@ async function boot() {
     }
   });
 
-  /* Restore active student session cleanly on page refresh */
+  /* Stage 3 (55-85%): Fast Local Session Restore (Non-Blocking Firebase Hydration!) */
+  setLoadingProgress(68, "Syncing Mastery & Halos...");
+  let restoredLocal = false;
   try {
     const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
     if (saved && saved.studentId && saved.pinHash) {
-      const restored = await restoreStudentSession(saved.studentId, saved.pinHash);
-      if (restored) {
-        profile = restored;
+      /* Instant local cache paint if available, then hydrate from Firestore in background */
+      const localVault = JSON.parse(localStorage.getItem("vcs_v2_local_students") || "{}");
+      const cached = localVault[saved.studentId];
+      if (cached && cached.pinHash === saved.pinHash && cached.pinResetRequired !== true) {
+        profile = cached;
         applyTheme(profile.theme);
-        renderAppShell();
-        if (profile._streakFreezeUsed) {
-          delete profile._streakFreezeUsed;
-          showToast("❄️ Streak Freeze protected your study streak while you were away!");
-        }
-        if (window.location.hash === "#teacher-admin") openTeacherModal();
-        return;
+        restoredLocal = true;
       }
+      /* Background Firestore refresh without blocking initial paint */
+      restoreStudentSession(saved.studentId, saved.pinHash).then((fresh) => {
+        if (fresh) {
+          profile = fresh;
+          applyTheme(profile.theme);
+          renderAppShell();
+          if (profile._streakFreezeUsed) {
+            delete profile._streakFreezeUsed;
+            showToast("❄️ Streak Freeze protected your study streak while you were away!");
+          }
+        }
+      }).catch(() => {});
     }
   } catch { /* fallback to Entry Gate */ }
 
-  renderEntryGate();
+  /* Stage 4 (85-100%): Final Render Immediately (< 1.5s Chromebook Target) */
+  setLoadingProgress(92, "Clearing The Static...");
+  if (restoredLocal && profile) {
+    renderAppShell();
+  } else {
+    renderEntryGate();
+  }
+  finishLoadingOverlay();
+  scheduleBlankScreenWatchdog();
+
   if (window.location.hash === "#teacher-admin") {
     openTeacherModal();
   }
+
+  /* Non-Blocking Background Hydration (Firebase subscriptions + parallel dormant-egg probes) */
+  initFirebase().then(() => {
+    subscribeLiveConfig((cfg) => {
+      const locked = Boolean(cfg.focusLock);
+      document.documentElement.classList.toggle("vcs-focus-lock", locked);
+      if (locked && profile && currentView === "vault") {
+        navigateTo("sanctuary");
+        showToast("🔇 Teacher Focus Lock active — Creature Vault paused.");
+      }
+      /* If Access Gate was just activated while on Login screen, re-render gate */
+      if (!profile && !isDeviceUnlocked() && document.getElementById("gate-login-box")) {
+        renderEntryGate();
+      }
+    });
+    subscribeClassRaid(null, (r) => {
+      raidState = r;
+      const fogRem = Math.max(0.1, (r.currentHp || 0) / Math.max(1, r.maxHp || 5000));
+      window.VCS_CREATURE_ENGINE?.setStaticFogLevel(fogRem);
+      const raidPct = Math.round(((r.currentHp || 0) / Math.max(1, r.maxHp || 5000)) * 100);
+      const fill = document.getElementById("raid-hp-fill");
+      const hpText = document.getElementById("raid-hp-text");
+      const titleEl = document.getElementById("raid-cleared-title");
+      if (fill) fill.style.width = raidPct + "%";
+      if (hpText) hpText.textContent = `HP ${r.currentHp} / ${r.maxHp} · ${r.totalHits} Class Hits`;
+      if (titleEl) titleEl.textContent = `${r.bossName} — Static Fog Cleared: ${100 - raidPct}%`;
+    });
+    subscribeQuestionWall("vcs-main-room", (items) => { qWallItems = items; });
+  }).catch(() => {});
+
+  /* Parallel background probe for dormant subject plugins (never blocks boot) */
+  probePluginSubjects();
 }
 
 boot();

@@ -512,24 +512,49 @@
     });
   }
 
-  /* Ambient Canvas: The Static fog + Seasonal Vermont Vibes */
+  /* Ambient Canvas: The Static fog + Seasonal Vermont Vibes
+     Clean rAF teardown + automatic pause when tab hidden or canvas offscreen */
   var fogStrength = 0.65;
+  var ambientRafId = null;
+  var ambientCleanup = null;
 
   function setStaticFogLevel(pctRemaining) {
     fogStrength = Math.max(0.08, Math.min(0.85, Number(pctRemaining) || 0.5));
   }
 
+  function stopAmbientCanvas() {
+    if (ambientRafId) {
+      cancelAnimationFrame(ambientRafId);
+      ambientRafId = null;
+    }
+    if (typeof ambientCleanup === "function") {
+      try { ambientCleanup(); } catch (e) { /* ignore */ }
+      ambientCleanup = null;
+    }
+  }
+
   function startAmbientCanvas(canvasId) {
+    stopAmbientCanvas();
     var canvas = document.getElementById(canvasId || "vcs-ambient-canvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
     var w = 0, h = 0;
+    var isOnScreen = true;
+
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
     }
     resize();
     window.addEventListener("resize", resize);
+
+    var io = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(function (entries) {
+        isOnScreen = entries[0] ? entries[0].isIntersecting : true;
+      });
+      io.observe(canvas);
+    }
 
     var month = new Date().getMonth();
     var season = (month === 11 || month === 0 || month === 1 || month === 2) ? "snow"
@@ -548,8 +573,11 @@
     }
 
     var lastTs = performance.now();
+    var running = true;
     function tick(now) {
-      requestAnimationFrame(tick);
+      if (!running) { ambientRafId = null; return; }
+      ambientRafId = requestAnimationFrame(tick);
+      if (document.visibilityState === "hidden" || !isOnScreen) return;
       if (document.documentElement.classList.contains("vcs-reduced-motion")) {
         ctx.clearRect(0, 0, w, h);
         return;
@@ -583,7 +611,13 @@
         ctx.fill();
       }
     }
-    requestAnimationFrame(tick);
+    ambientRafId = requestAnimationFrame(tick);
+
+    ambientCleanup = function () {
+      running = false;
+      window.removeEventListener("resize", resize);
+      if (io) io.disconnect();
+    };
   }
 
   global.VCS_CREATURE_ENGINE = {
@@ -598,6 +632,7 @@
     triggerCreatureReaction: triggerCreatureReaction,
     setStaticFogLevel: setStaticFogLevel,
     startAmbientCanvas: startAmbientCanvas,
+    stopAmbientCanvas: stopAmbientCanvas,
     playSfx: playSfx,
     triggerScreenShake: triggerScreenShake
   };
