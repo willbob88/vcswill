@@ -167,7 +167,7 @@ const jsFiles = [
   "fx-engine.js", "data/exp-bank.js", "data/farm-pets.js",
   "data/skills-g6.js", "data/skills-g8.js", "data/skills-g9.js", "data/skills-g12.js",
   "js/vcs-state.js", "js/vcs-shell.js", "js/juice.js", "js/curriculum-registry.js",
-  "js/creature-renderer.js", "js/vcs-firebase.js", "js/creature-combat.js",
+  "js/creature-renderer.js", "js/blooms-pyramid.js", "js/vcs-firebase.js", "js/creature-combat.js",
   "js/creature-sanctuary.js", "js/v2-teacher-admin.js",
   "js/v2/rotation-engine.js", "js/v2/engagement-joy.js", "js/v2/question-wall.js",
   "js/v2/growth-snapshot.js", "js/v2/accessibility-bar.js", "js/v2/resume-banner.js",

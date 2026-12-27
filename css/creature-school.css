@@ -511,6 +511,492 @@ html.vcs-reduced-motion *, html.vcs-reduced-motion *::before, html.vcs-reduced-m
   .vcs-vault-preview { position: static; }
 }
 
+/* ==========================================================================
+   ANIME CREATURES: LIVING IDLE MOTION, ELEMENTAL MOTES & CLICK REACTIONS
+   (Automatically paused when html.vcs-reduced-motion is active!)
+   ========================================================================== */
+.vcs-creature-svg[data-vcs-creature-interactive="true"] {
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+  outline: none;
+}
+.vcs-creature-svg[data-vcs-creature-interactive="true"]:hover,
+.vcs-creature-svg[data-vcs-creature-interactive="true"]:focus-visible {
+  transform: translateY(-4px) scale(1.04);
+  filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.35));
+}
+.vcs-creature-alive .vcs-creature-body {
+  animation: vcs-creature-breathe 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vcs-creature-alive .vcs-wing-flap {
+  animation: vcs-wing-pulse 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vcs-creature-alive .vcs-tail-sway {
+  animation: vcs-tail-sway 3.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: left bottom;
+}
+.vcs-creature-alive .vcs-ear-twitch {
+  animation: vcs-ear-twitch 5.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.vcs-creature-alive .vcs-creature-eyes {
+  animation: vcs-eye-blink 4.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vcs-creature-alive .vcs-creature-mote {
+  animation: vcs-mote-float 2.8s ease-in-out infinite;
+}
+.vcs-creature-alive .vcs-creature-mote--2 { animation-delay: 0.9s; }
+.vcs-creature-alive .vcs-creature-mote--3 { animation-delay: 1.7s; }
+
+.vcs-creature-svg.is-reacting {
+  animation: vcs-creature-hop 480ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.72));
+}
+.vcs-creature-svg.is-reacting .vcs-creature-eyes {
+  filter: brightness(1.45);
+}
+
+@keyframes vcs-creature-breathe {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(0, -4px); }
+}
+@keyframes vcs-wing-pulse {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.05); }
+}
+@keyframes vcs-tail-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes vcs-ear-twitch {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-4deg); }
+  96% { transform: rotate(3deg); }
+}
+@keyframes vcs-eye-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.12); }
+}
+@keyframes vcs-mote-float {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-7px); opacity: 1; }
+}
+@keyframes vcs-creature-hop {
+  0% { transform: scale(1) translateY(0); }
+  35% { transform: scale(1.12, 0.92) translateY(-12px); }
+  68% { transform: scale(0.96, 1.04) translateY(2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+/* ==========================================================================
+   INTERACTIVE BLOOM'S TAXONOMY ASCENDANT PYRAMID
+   ========================================================================== */
+.vcs-bloom-pyramid-card {
+  background: var(--vcs-surface);
+  border: 1.5px solid var(--vcs-border-strong);
+  border-radius: var(--vcs-radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--vcs-glow);
+}
+.vcs-bloom-pyramid-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+.vcs-bloom-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem 0.25rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.76);
+  border: 1.5px solid var(--vcs-accent-2);
+  font-size: 0.78rem;
+}
+.vcs-bloom-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 28px;
+}
+.vcs-pyramid-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+}
+.vcs-pyramid-tier {
+  position: relative;
+  width: var(--tier-width, 100%);
+  min-height: 44px;
+  border-radius: 11px;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.vcs-pyramid-tier:hover,
+.vcs-pyramid-tier:focus-visible {
+  border-color: var(--tier-color);
+  transform: scale(1.012);
+  outline: none;
+}
+.vcs-pyramid-tier.is-selected {
+  border-color: var(--tier-color);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--tier-color) 36%, transparent);
+}
+.vcs-pyramid-tier.is-climbing {
+  border-color: var(--tier-color);
+}
+.vcs-pyramid-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  pointer-events: none;
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vcs-pyramid-tier-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.42rem 0.72rem;
+  flex-wrap: wrap;
+}
+.vcs-pyramid-tier-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-size: 0.82rem;
+  min-width: 155px;
+}
+.vcs-pyramid-tier-num {
+  font-family: var(--vcs-font-mono);
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+.vcs-pyramid-rank {
+  font-size: 0.72rem;
+  color: var(--vcs-muted);
+}
+.vcs-pyramid-avatar-pin {
+  display: inline-flex;
+  align-items: center;
+  animation: vcs-creature-breathe 2.4s ease-in-out infinite;
+}
+.vcs-pyramid-verbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  flex: 1;
+  justify-content: center;
+}
+.vcs-power-verb {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--vcs-muted);
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 26px;
+  transition: transform 110ms ease, border-color 130ms ease, color 130ms ease, background 130ms ease;
+}
+.vcs-power-verb:hover {
+  border-color: var(--tier-color);
+  color: #f8fafc;
+  transform: translateY(-1px);
+}
+.vcs-power-verb.is-lit {
+  background: rgba(250, 204, 21, 0.18);
+  border-color: #fde047;
+  color: #fef08a;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.28);
+}
+.vcs-power-verb.is-picked {
+  background: var(--tier-color);
+  border-color: #ffffff;
+  color: #020617;
+}
+.vcs-pyramid-pct {
+  font-family: var(--vcs-font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  min-width: 36px;
+  text-align: right;
+}
+.vcs-bloom-inspector {
+  margin-top: 0.85rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.68);
+  border: 1px solid var(--vcs-border-strong);
+}
+.vcs-bloom-inspector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.vcs-bloom-quest-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.5rem;
+}
+.vcs-bloom-quest-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--vcs-border);
+}
+.vcs-bloom-quest-row.is-mastered {
+  border-color: #34d399;
+}
+
+/* ==========================================================================
+   3-WING VISUAL MASTERY TROPHY ROOM ("HALL OF LEGENDS")
+   ========================================================================== */
+.vcs-breakthrough-box {
+  padding: 0.9rem 1rem;
+  border-radius: var(--vcs-radius);
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(45, 212, 191, 0.12));
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  margin-bottom: 1rem;
+}
+.vcs-breakthrough-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 0.65rem;
+}
+.vcs-breakthrough-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+.vcs-wing-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+.vcs-wing-tab {
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--vcs-border);
+  background: rgba(15, 23, 42, 0.75);
+  color: var(--vcs-text);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: transform 110ms ease, border-color 140ms ease, background 140ms ease;
+}
+.vcs-wing-tab.is-active {
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.24), rgba(250, 204, 21, 0.22));
+  border-color: var(--vcs-accent-2);
+  color: #fef08a;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.22);
+}
+
+/* Wing 1: Curriculum Campaigns */
+.vcs-campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 0.75rem;
+}
+.vcs-campaign-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: var(--vcs-radius);
+  background: var(--vcs-surface);
+  border: 1.5px solid color-mix(in srgb, var(--camp-color, #2dd4bf) 42%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.vcs-gem-socket-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  padding: 0.4rem 0.55rem;
+  border-radius: 9px;
+  background: rgba(2, 6, 23, 0.56);
+}
+.vcs-gem-socket {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  color: var(--vcs-muted);
+}
+.vcs-gem-socket.is-lit {
+  border-style: solid;
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+  color: #e0f2fe;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+/* Wing 2: Core Skills Constellations / Relic Medallions */
+.vcs-skill-constellation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+.vcs-skill-medallion {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem;
+  border-radius: var(--vcs-radius);
+  background: var(--vcs-surface);
+  border: 1.5px solid var(--vcs-border);
+  position: relative;
+  overflow: hidden;
+}
+.vcs-skill-medallion.is-locked {
+  border-style: dashed;
+  opacity: 0.76;
+}
+.vcs-skill-medallion.is-in-progress {
+  border-color: #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+}
+.vcs-skill-medallion.is-mastered {
+  border-color: #fde047;
+  background: linear-gradient(145deg, rgba(250, 204, 21, 0.14), rgba(15, 23, 42, 0.92));
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.26);
+}
+.vcs-medallion-badge {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.vcs-medallion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  background: rgba(2, 6, 23, 0.72);
+  border: 2px solid var(--vcs-border-strong);
+}
+.vcs-skill-medallion.is-mastered .vcs-medallion-icon {
+  border-color: #fde047;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+}
+.vcs-medallion-state {
+  font-family: var(--vcs-font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--vcs-accent-2);
+}
+
+/* Wing 3: Standards Vault Seals + Inspection Panel */
+.vcs-standards-vault-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0.9rem;
+  align-items: start;
+}
+.vcs-seal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.65rem;
+}
+.vcs-mastery-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+  padding: 0.85rem 0.65rem;
+  border-radius: 14px;
+  background: var(--vcs-surface);
+  border: 1.5px solid var(--vcs-border);
+  color: var(--vcs-text);
+  cursor: pointer;
+  transition: transform 130ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.vcs-mastery-seal:hover {
+  transform: translateY(-2px);
+  border-color: var(--vcs-accent-2);
+}
+.vcs-mastery-seal.is-selected {
+  border-color: var(--vcs-accent-2);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.28);
+}
+.vcs-mastery-seal.is-unlocked {
+  border-color: #34d399;
+}
+.vcs-seal-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  background: rgba(2, 6, 23, 0.78);
+  border: 2px solid rgba(148, 163, 184, 0.45);
+  flex-shrink: 0;
+}
+.vcs-seal-orb--lg { width: 54px; height: 54px; font-size: 1.6rem; }
+.vcs-seal-orb.is-lit {
+  border-color: #fde047;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.35), rgba(15, 23, 42, 0.9));
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+}
+.vcs-seal-inspector {
+  background: var(--vcs-surface);
+  border: 1.5px solid var(--vcs-border-strong);
+  border-radius: var(--vcs-radius);
+  padding: 1rem;
+  box-shadow: var(--vcs-glow);
+}
+.vcs-seal-code-box {
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid var(--vcs-border);
+}
+
+@media (max-width: 860px) {
+  .vcs-pyramid-tier { width: 100% !important; }
+  .vcs-standards-vault-layout { grid-template-columns: 1fr; }
+}
+
 /* Clean Black-on-White Print Stylesheet for Growth Snapshots & Study Guides */
 @media print {
   html, body {
