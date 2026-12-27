@@ -1,0 +1,140 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // REPLACE WITH YOUR FIREBASE TEACHER UID (from Firebase Console -> Auth -> Users)
+    // =========================================================================
+    function isTeacher() {
+      return request.auth != null
+        && (
+          request.auth.uid == 'REPLACE_WITH_YOUR_FIREBASE_TEACHER_UID'
+          || request.auth.token.email == 'wshield@vermontcommons.org'
+        );
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidNickname(nick) {
+      return nick.matches('^[a-z0-9_]{3,16}$');
+    }
+
+    // Anti-cheat bounded deltas (prevents F12 DevTools from faking 999,999 coins/XP)
+    function validStudentDeltas() {
+      let prevXp = resource.data.xp is int ? resource.data.xp : 0;
+      let nextXp = request.resource.data.xp is int ? request.resource.data.xp : 0;
+      let prevCoins = resource.data.coins is int ? resource.data.coins : 0;
+      let nextCoins = request.resource.data.coins is int ? request.resource.data.coins : 0;
+      let prevHalos = resource.data.halos is list ? resource.data.halos.size() : 0;
+      let nextHalos = request.resource.data.halos is list ? request.resource.data.halos.size() : 0;
+
+      return (nextXp - prevXp) <= 250
+        && (nextXp >= prevXp)
+        && (nextCoins - prevCoins) <= 150
+        && (nextCoins >= 0)
+        && (nextHalos - prevHalos) <= 1;
+    }
+
+    // Prevent students from modifying Teacher-only sealed fields
+    function teacherFieldsUnchanged() {
+      return request.resource.data.teacherSealedNodes == resource.data.teacherSealedNodes
+        && request.resource.data.curriculumArchitect == resource.data.curriculumArchitect;
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. STUDENTS COLLECTION (Zero-PII Nickname + Salted 3-Emoji PIN + Anon UID)
+    // -------------------------------------------------------------------------
+    match /students/{studentId} {
+      // Single-doc lookup by exact nickname; NEVER allow bulk listing by students
+      allow get: if isSignedIn() && isValidNickname(studentId);
+      allow list: if isTeacher();
+
+      allow create: if isSignedIn()
+        && isValidNickname(studentId)
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.pinHash is string
+        && request.resource.data.pinHash.size() == 64
+        && request.resource.data.xp <= 100
+        && request.resource.data.coins <= 100
+        && request.resource.data.teacherSealedNodes.size() == 0;
+
+      allow update: if isTeacher() || (
+        isSignedIn()
+        && isValidNickname(studentId)
+        && (
+          resource.data.ownerUid == request.auth.uid
+          || request.resource.data.pinHash == resource.data.pinHash
+        )
+        && request.resource.data.ownerUid == request.auth.uid
+        && validStudentDeltas()
+        && teacherFieldsUnchanged()
+      );
+
+      allow delete: if isTeacher();
+    }
+
+    // Legacy compatibility collection (read-only migration fallback)
+    match /users/{nickname} {
+      allow get: if isSignedIn() && isValidNickname(nickname);
+      allow list, write: if isTeacher();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. CLASS RAIDS (Single-Document Aggregation per 6-Week Campaign)
+    // -------------------------------------------------------------------------
+    match /classRaids/{campaignId} {
+      allow read: if isSignedIn();
+      allow create, delete: if isTeacher();
+      allow update: if isTeacher() || (
+        isSignedIn()
+        && request.resource.data.maxHp == resource.data.maxHp
+        && (resource.data.currentHp - request.resource.data.currentHp) >= 0
+        && (resource.data.currentHp - request.resource.data.currentHp) <= 200
+        && request.resource.data.currentHp >= 0
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. LIVE QUESTION WALL (Single-Document Aggregation per Room)
+    // -------------------------------------------------------------------------
+    match /questionWall/{roomId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 80;
+      allow delete: if isTeacher();
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. TIER 5-6 CAPSTONE SUBMISSIONS & STUMP-THE-CLASS BOUNTIES
+    // -------------------------------------------------------------------------
+    match /submissions/{submissionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.teacherSealed == false;
+      allow update: if isTeacher() || (
+        isSignedIn()
+        && request.resource.data.teacherSealed == resource.data.teacherSealed
+        && request.resource.data.peerReviews is list
+        && request.resource.data.peerReviews.size() <= 5
+      );
+      allow delete: if isTeacher();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. LIVE CONFIG (Focus Lock, Device Passcode Hash, Roster Mode, Seal Hash)
+    // -------------------------------------------------------------------------
+    match /liveConfig/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isTeacher();
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
