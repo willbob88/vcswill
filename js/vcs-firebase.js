@@ -343,8 +343,20 @@ function sanitizeProfile(raw) {
     flameAura: { ...base.flameAura, ...(raw.flameAura || {}) },
     halos: Array.isArray(raw.halos) ? raw.halos : [],
     creatures: {
-      "sovereign-sphinx": { ...base.creatures["sovereign-sphinx"], ...(raw.creatures?.["sovereign-sphinx"] || {}) },
-      "focus-fox": { ...base.creatures["focus-fox"], ...(raw.creatures?.["focus-fox"] || {}) }
+      "sovereign-sphinx": {
+        ...base.creatures["sovereign-sphinx"],
+        ...(raw.creatures?.["sovereign-sphinx"] || {}),
+        equipped: (raw.creatures?.["sovereign-sphinx"]?.equipped && !Array.isArray(raw.creatures["sovereign-sphinx"].equipped))
+          ? raw.creatures["sovereign-sphinx"].equipped
+          : { headgear: null, armor: null, aura: null, charm: null }
+      },
+      "focus-fox": {
+        ...base.creatures["focus-fox"],
+        ...(raw.creatures?.["focus-fox"] || {}),
+        equipped: (raw.creatures?.["focus-fox"]?.equipped && !Array.isArray(raw.creatures["focus-fox"].equipped))
+          ? raw.creatures["focus-fox"].equipped
+          : { headgear: null, armor: null, aura: null, charm: null }
+      }
     },
     masteredNodes: raw.masteredNodes && typeof raw.masteredNodes === "object" ? raw.masteredNodes : {},
     nodeAttempts: raw.nodeAttempts && typeof raw.nodeAttempts === "object" ? raw.nodeAttempts : {},

@@ -533,7 +533,7 @@ function renderAppShell() {
             <button type="button" class="vcs-nav-pill ${currentView === "legends" ? "is-active" : ""}" data-nav="legends">🏆 Legends</button>
             <button type="button" class="vcs-nav-pill ${currentView === "vault" ? "is-active" : ""}" data-nav="vault" data-hide-on-focus-lock="true">🪙 Vault</button>
             <button type="button" class="vcs-nav-pill ${currentView === "qwall" ? "is-active" : ""}" data-nav="qwall">💬 Wall</button>
-            <button type="button" class="vcs-nav-pill ${currentView === "codex" ? "is-active" : ""}" data-nav="codex">📖 Codex</button>
+            <button type="button" class="vcs-nav-pill ${currentView === "codex" ? "is-active" : ""}" data-nav="codex">📖 Study Guide</button>
             <a class="vcs-nav-pill" href="classroom.html" style="text-decoration:none;">📽️ Class</a>
           </nav>
 
@@ -684,7 +684,7 @@ function renderSanctuaryView(host) {
             </div>
 
             <div class="vcs-creature-stage">
-              ${engine ? engine.renderCreatureSvg(c.id, { stage, halos: cHalos, flameLevel: profile.flameAura?.level || 1, branch, dormant: !c.active }) : ""}
+              ${engine ? engine.renderCreatureSvg(c.id, { stage, equipped: cState.equipped, halos: cHalos, flameLevel: profile.flameAura?.level || 1, branch, dormant: !c.active }) : ""}
             </div>
 
             ${c.active ? (() => {
@@ -766,6 +766,54 @@ function renderDomainView(host) {
         </button>
       `).join("")}
     </div>
+
+    ${(() => {
+      const engine = window.VCS_CREATURE_ENGINE;
+      const cState = profile.creatures?.[activeCreatureId] || { xp: 0, stage: 1, equipped: {} };
+      const curXp = cState.xp || 0;
+      const curStage = engine ? engine.getStageFromXp(curXp) : 1;
+      const thresholds = engine?.STAGE_THRESHOLDS || [0, 120, 350, 700, 1200];
+      const names = engine?.STAGE_NAMES || ["Hatchling", "Apprentice", "Guardian", "Ascendant", "Mythic"];
+      const trending = engine?.getTrendingBranch?.(profile.playstyleStats) || { id: "sage", label: "Sage / Oracle" };
+      const branches = [
+        { id: "sage", label: "Sage / Oracle", icon: "✨", desc: "High Accuracy & Primary Sources" },
+        { id: "vanguard", label: "Vanguard / Striker", icon: "⚡", desc: "GEO Zone & Speed Mastery" },
+        { id: "architect", label: "Architect / Tactician", icon: "🔮", desc: "Project Zero & Inquiry" }
+      ];
+      return `
+        <section class="vcs-evo-roadmap" aria-label="Creature Evolution Roadmap">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+            <strong style="font-size:0.92rem;">🧬 ${esc(creature.name)} 5-Stage Evolution Roadmap</strong>
+            <span class="vcs-stat-chip">Current XP: ${curXp} · Stage ${curStage}/5 (${names[curStage - 1]})</span>
+          </div>
+          <div class="vcs-evo-steps">
+            ${names.map((stName, i) => {
+              const sNum = i + 1;
+              const req = thresholds[i];
+              const unlocked = curXp >= req;
+              const isCur = sNum === curStage;
+              return `
+                <div class="vcs-evo-step ${unlocked ? "is-unlocked" : "is-locked"} ${isCur ? "is-current" : ""}">
+                  ${engine ? engine.renderCreatureSvg(activeCreatureId, { stage: sNum, silhouette: !unlocked, equipped: unlocked ? cState.equipped : null, width: 78, height: 64 }) : ""}
+                  <strong style="font-size:0.78rem;">Stage ${sNum} · ${stName}</strong>
+                  <span style="font-size:0.7rem;color:${unlocked ? "#6ee7b7" : "var(--vcs-accent-2)"};">
+                    ${unlocked ? "✓ Unlocked" : `${curXp} / ${req} XP`}
+                  </span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="vcs-branch-row">
+            ${branches.map((br) => `
+              <div class="vcs-branch-pill ${trending.id === br.id ? "is-trending" : ""}">
+                <strong>${br.icon} ${br.label}</strong> ${trending.id === br.id ? '<span style="color:var(--vcs-accent-2);">(Trending!)</span>' : ""}<br>
+                <span style="color:var(--vcs-muted);font-size:0.72rem;">Stage 3+ · ${br.desc}</span>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    })()}
 
     <div id="dom-combat-slot"></div>
 
@@ -960,16 +1008,27 @@ function renderProjectZeroQuickStrip() {
 function showEvolutionModal(creatureId, newStage) {
   const engine = window.VCS_CREATURE_ENGINE;
   const creature = SUBJECT_CREATURES.find((c) => c.id === creatureId);
+  const prevStage = Math.max(1, newStage - 1);
+  const prevName = engine ? engine.STAGE_NAMES[prevStage - 1] : `Stage ${prevStage}`;
   const stageName = engine ? engine.STAGE_NAMES[newStage - 1] : `Stage ${newStage}`;
   const branch = engine ? engine.getBranchIdentity(profile.playstyleStats, newStage) : null;
+  const eq = profile.creatures?.[creatureId]?.equipped || {};
   engine?.playSfx("evolve");
   openModal(`
     <div style="text-align:center;">
-      <span class="vcs-stat-chip">⚡ CREATURE EVOLUTION!</span>
+      <span class="vcs-stat-chip">⚡ CREATURE EVOLUTION UNLOCKED!</span>
       <h2 style="margin:0.5rem 0 0.25rem;font-family:var(--vcs-font-display);">${esc(creature?.name || "Your Creature")} evolved to Stage ${newStage}: ${esc(stageName)}!</h2>
       ${branch ? `<p style="color:${branch.color};font-weight:800;margin:0.2rem 0 0.6rem;">★ Playstyle Branch Awakened: ${esc(branch.label)}</p>` : ""}
-      <div class="vcs-creature-stage" style="margin:0.75rem auto;max-width:260px;">
-        ${engine ? engine.renderCreatureSvg(creatureId, { stage: newStage, halos: profile.halos || [], flameLevel: profile.flameAura?.level || 1, branch }) : ""}
+      <div style="display:flex;align-items:center;justify-content:center;gap:0.9rem;flex-wrap:wrap;margin:0.75rem 0;">
+        <div style="opacity:0.72;">
+          ${engine ? engine.renderCreatureSvg(creatureId, { stage: prevStage, equipped: eq, width: 110, height: 92 }) : ""}
+          <div style="font-size:0.74rem;color:var(--vcs-muted);">Before: ${esc(prevName)}</div>
+        </div>
+        <div style="font-size:1.6rem;color:var(--vcs-accent-2);font-weight:900;">&rarr;</div>
+        <div>
+          ${engine ? engine.renderCreatureSvg(creatureId, { stage: newStage, equipped: eq, halos: profile.halos || [], flameLevel: profile.flameAura?.level || 1, branch, width: 155, height: 130 }) : ""}
+          <div style="font-size:0.82rem;color:#6ee7b7;font-weight:800;">Now: ${esc(stageName)}!</div>
+        </div>
       </div>
       <button type="button" class="vcs-btn vcs-btn--gold" id="evo-ok-btn">Continue Adventure!</button>
     </div>
@@ -1185,19 +1244,44 @@ function renderGrandmasterTower(host) {
 }
 
 /* ==========================================================================
-   HALL OF LEGENDS (PERSONAL GHOST + GROWTH SNAPSHOT + SAVE CRYSTAL)
+   TASK 3: RPG-STYLE HALL OF LEGENDS (PROGRESSION + NEEDS WORK + TROPHIES)
    ========================================================================== */
 function renderHallOfLegends(host) {
-  const masteredCount = Object.keys(profile.masteredNodes || {}).length;
+  const trees = bank.skillTrees || [];
+  const masteredMap = profile.masteredNodes || {};
   const ghostXp = profile.weeklyGhostXp || Math.max(50, Math.round((profile.xp || 0) * 0.8));
   const deltaGhost = (profile.xp || 0) - ghostXp;
+
+  /* Compute per-subdomain Mastery % and highest Bloom's Tier (1-6) */
+  const domainStats = trees.map((t) => {
+    const nodes = t.nodes || [];
+    const done = nodes.filter((n) => Boolean(masteredMap[n.id]));
+    const pct = Math.round((done.length / Math.max(1, nodes.length)) * 100);
+    const highestTier = done.length ? Math.max(...done.map((n) => n.bloomsTier || 1)) : 0;
+    return { ...t, doneCount: done.length, totalNodes: nodes.length, pct, highestTier };
+  });
+
+  /* Automatically identify the 2 weakest / least-practiced skill areas */
+  const priorityAreas = domainStats.slice().sort((a, b) => a.pct - b.pct || a.doneCount - b.doneCount).slice(0, 2);
+
+  /* Visual Trophy & Accolade Case (unlocked + locked silhouettes with tooltips) */
+  const trophies = [
+    { id: "tr-first", icon: "⚡", name: "First Mastery", unlocked: Object.keys(masteredMap).length >= 1, hint: "Master your first Bloom's Skill Tree node" },
+    { id: "tr-halo", icon: "💎", name: "Grandmaster Challenger", unlocked: (profile.halos || []).length >= 1, hint: "Defeat any VCS Faculty Trial Grandmaster" },
+    { id: "tr-halos5", icon: "👑", name: "Council Conqueror", unlocked: (profile.halos || []).length >= 5, hint: "Collect 5 Crystalline Boss Halo Gems" },
+    { id: "tr-streak", icon: "🔥", name: "Streak Guardian", unlocked: (profile.streak || 1) >= 3, hint: "Reach a 3-day active study streak" },
+    { id: "tr-arch", icon: "🏛️", name: "Curriculum Architect", unlocked: Boolean(profile.curriculumArchitect), hint: "Have a Stump-the-Class question approved by your teacher" },
+    { id: "tr-eggs", icon: "🧭", name: "Vermont Historian", unlocked: (profile.easterEggs || []).length >= 3, hint: "Discover all 3 hidden historical Easter Eggs" },
+    { id: "tr-stage3", icon: "🐉", name: "Guardian Awakening", unlocked: (profile.creatures?.["sovereign-sphinx"]?.stage || 1) >= 3 || (profile.creatures?.["focus-fox"]?.stage || 1) >= 3, hint: "Evolve any creature to Stage 3 (Guardian)" },
+    { id: "tr-mythic", icon: "🌟", name: "Mythic Scholar", unlocked: (profile.creatures?.["sovereign-sphinx"]?.stage || 1) >= 5 || (profile.creatures?.["focus-fox"]?.stage || 1) >= 5, hint: "Evolve any creature to Stage 5 (Mythic · 1,200 XP)" }
+  ];
 
   host.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.9rem;">
       <div>
         <button type="button" class="vcs-nav-pill" id="leg-back-btn">&larr; Back to Sanctuary</button>
-        <h2 style="margin:0.45rem 0 0;font-family:var(--vcs-font-display);">🏆 Hall of Legends · ${esc(profile.displayName)}</h2>
-        <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--vcs-muted);">Dual Prestige: Crown Halos (Mastery) + Flame Aura (Grit &amp; Growth)</p>
+        <h2 style="margin:0.45rem 0 0;font-family:var(--vcs-font-display);">🏆 Hall of Legends · ${esc(profile.displayName)} (Grade ${esc(profile.grade)})</h2>
+        <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--vcs-muted);">RPG Character Sheet · Domain Mastery, Priority Training &amp; Trophy Case</p>
       </div>
       <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
         <button type="button" class="vcs-btn vcs-btn--gold" id="leg-snapshot-btn">📸 Print Growth Snapshot</button>
@@ -1207,27 +1291,79 @@ function renderHallOfLegends(host) {
 
     <div id="leg-redemption-slot" style="margin-bottom:0.85rem;"></div>
 
-    <div class="vcs-tree-grid">
+    <!-- PRIORITY TRAINING (NEEDS WORK) -->
+    <section class="vcs-priority-box" aria-label="Priority Training Needs Work">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.55rem;">
+        <strong style="font-size:0.96rem;color:#fecdd3;">🎯 Priority Training (Needs Work — 2 Least-Practiced Areas)</strong>
+        <span style="font-size:0.76rem;color:var(--vcs-muted);">Jump straight in to balance your scholar build!</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0.65rem;">
+        ${priorityAreas.map((area) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;padding:0.65rem 0.8rem;border-radius:12px;background:rgba(2,6,23,0.68);border:1px solid rgba(251,113,133,0.45);">
+            <div>
+              <strong>${area.icon} ${esc(area.label)}</strong>
+              <div style="font-size:0.75rem;color:var(--vcs-muted);">${area.pct}% mastered · Bloom's Tier ${area.highestTier}/6</div>
+            </div>
+            <button type="button" class="vcs-btn vcs-btn--gold" data-train-creature="${esc(area.creatureId)}" data-train-sd="${esc(area.id)}" style="white-space:nowrap;">Train Now &rarr;</button>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <!-- MASTERY DOMAIN PROGRESS BARS -->
+    <h3 style="margin:0 0 0.5rem;font-size:1rem;">📊 Domain Mastery &amp; Bloom's Tier Progress</h3>
+    <div class="vcs-tree-grid" style="margin-bottom:1.1rem;">
+      ${domainStats.map((d) => `
+        <div class="vcs-node-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;">
+            <strong>${d.icon} ${esc(d.label)}</strong>
+            <span class="v2-bloom-chip v2-bloom-chip--l${Math.max(1, d.highestTier)}">Bloom T${d.highestTier}/6</span>
+          </div>
+          <div class="vcs-bar-track" style="height:10px;">
+            <div class="vcs-bar-fill" style="width:${d.pct}%;background:linear-gradient(90deg,#2dd4bf,#fde047);"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--vcs-muted);">
+            <span>${d.doneCount}/${d.totalNodes} Nodes Mastered</span>
+            <strong>${d.pct}%</strong>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+
+    <!-- PERSONAL GHOST + FLAME AURA REDEMPTION -->
+    <div class="vcs-tree-grid" style="margin-bottom:1.1rem;">
       <div class="vcs-node-card">
         <span style="font-size:0.74rem;color:var(--vcs-accent-2);font-weight:800;">👻 PERSONAL GHOST PACING</span>
         <h3 style="margin:0.2rem 0 0;">${deltaGhost >= 0 ? `+${deltaGhost} XP Ahead` : `${Math.abs(deltaGhost)} XP Behind`}</h3>
-        <p style="margin:0;font-size:0.8rem;color:var(--vcs-muted);">Comparing your current ${profile.xp || 0} XP against your Personal Ghost (${ghostXp} XP). Beat your own best—never a public bottom-tier leaderboard.</p>
+        <p style="margin:0;font-size:0.8rem;color:var(--vcs-muted);">Current: ${profile.xp || 0} XP vs. Personal Ghost (${ghostXp} XP). Beat your own best!</p>
       </div>
       <div class="vcs-node-card">
         <span style="font-size:0.74rem;color:var(--vcs-accent-2);font-weight:800;">🔥 FLAME AURA (GRIT &amp; GROWTH)</span>
         <h3 style="margin:0.2rem 0 0;">Flame Tier ${profile.flameAura?.level || 1} · ${profile.streak || 1}-Day Streak</h3>
-        <p style="margin:0;font-size:0.8rem;color:var(--vcs-muted);">Missed questions waiting for Redemption: <strong>${(profile.missedQueue || []).length}</strong></p>
+        <p style="margin:0;font-size:0.8rem;color:var(--vcs-muted);">Missed questions ready for Redemption: <strong>${(profile.missedQueue || []).length}</strong></p>
         ${(profile.missedQueue || []).length ? `<button type="button" class="vcs-btn" id="leg-redemption-btn" style="margin-top:0.35rem;">🔥 Start Redemption Quest</button>` : ""}
       </div>
-      <div class="vcs-node-card">
-        <span style="font-size:0.74rem;color:var(--vcs-accent-2);font-weight:800;">💎 TROPHY HALOS &amp; MASTERY</span>
-        <h3 style="margin:0.2rem 0 0;">${(profile.halos || []).length} Crystalline Halos · ${masteredCount} Nodes</h3>
-        <p style="margin:0;font-size:0.8rem;color:var(--vcs-muted);">Pending Tier 5–6 EXP: <strong>${profile.pendingXp || 0} XP</strong> · Teacher-Sealed: <strong>${(profile.teacherSealedNodes || []).length}</strong> · Easter Eggs: <strong>${(profile.easterEggs || []).length}/3</strong></p>
-      </div>
+    </div>
+
+    <!-- VISUAL TROPHY & HALO CASE (UNLOCKED + LOCKED SILHOUETTES) -->
+    <h3 style="margin:0 0 0.55rem;font-size:1rem;">💎 Visual Trophy &amp; Halo Case (${trophies.filter((t) => t.unlocked).length}/${trophies.length} Accolades · ${(profile.halos || []).length} Boss Halos)</h3>
+    <div class="vcs-trophy-grid">
+      ${trophies.map((t) => `
+        <div class="vcs-trophy-tile ${t.unlocked ? "" : "is-locked"}" title="${esc(t.hint)}">
+          <div style="font-size:1.7rem;">${t.unlocked ? t.icon : "🔒"}</div>
+          <strong style="display:block;font-size:0.84rem;margin-top:0.2rem;">${esc(t.name)}</strong>
+          <div style="font-size:0.72rem;color:var(--vcs-muted);margin-top:0.2rem;">${t.unlocked ? "✓ Unlocked" : esc(t.hint)}</div>
+        </div>
+      `).join("")}
     </div>
   `;
 
   host.querySelector("#leg-back-btn")?.addEventListener("click", () => navigateTo("sanctuary"));
+  host.querySelectorAll("[data-train-sd]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      navigateTo("domain", { creatureId: btn.dataset.trainCreature, subDomain: btn.dataset.trainSd });
+    });
+  });
   host.querySelector("#leg-snapshot-btn")?.addEventListener("click", () => window.print());
   host.querySelector("#leg-crystal-btn")?.addEventListener("click", () => {
     const code = exportSaveCrystal(profile);
@@ -1269,45 +1405,201 @@ function renderHallOfLegends(host) {
 }
 
 /* ==========================================================================
-   CREATURE VAULT, LIVE QUESTION WALL + STUMP THE CLASS, AND CODEX OF MASTERY
+   TASK 4: STOCKED CREATURE VAULT (24 COSMETICS + LIVE TRY-ON + PERKS)
    ========================================================================== */
+let vaultTab = "headgear"; /* headgear | armor | aura | charm | perks */
+let vaultCreatureId = "sovereign-sphinx";
+let vaultPreviewItem = null;
+
 function renderCreatureVault(host) {
+  const engine = window.VCS_CREATURE_ENGINE;
+  const catalog = engine?.VAULT_CATALOG || [];
+  const cState = profile.creatures?.[vaultCreatureId] || { xp: 0, stage: 1, equipped: {} };
+  if (!cState.equipped || Array.isArray(cState.equipped)) {
+    cState.equipped = { headgear: null, armor: null, aura: null, charm: null };
+  }
+
+  /* Merge equipped items with live try-on preview item */
+  const previewEquipped = { ...cState.equipped };
+  if (vaultPreviewItem && vaultPreviewItem.slot) {
+    previewEquipped[vaultPreviewItem.slot] = vaultPreviewItem.id;
+  }
+
+  const tabs = [
+    { id: "headgear", label: "👑 Headgear (6)" },
+    { id: "armor", label: "🛡️ Armor & Cloaks (6)" },
+    { id: "aura", label: "✨ Auras & Trails (6)" },
+    { id: "charm", label: "🧭 Relic Charms (6)" },
+    { id: "perks", label: "⚡ Strategic Perks" }
+  ];
+
+  const itemsInTab = catalog.filter((it) => it.slot === vaultTab);
+
   host.innerHTML = `
-    <div style="margin-bottom:0.85rem;">
-      <button type="button" class="vcs-nav-pill" id="vault-back-btn">&larr; Back to Sanctuary</button>
-      <h2 style="margin:0.45rem 0 0;font-family:var(--vcs-font-display);">🪙 Creature Vault · ${profile.coins || 0} Coins Available</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.85rem;">
+      <div>
+        <button type="button" class="vcs-nav-pill" id="vault-back-btn">&larr; Back to Sanctuary</button>
+        <h2 style="margin:0.45rem 0 0;font-family:var(--vcs-font-display);">🪙 Creature Vault · ${profile.coins || 0} Coins Available</h2>
+      </div>
+      <span class="vcs-stat-chip">Tap any item for a Live Try-On before buying!</span>
     </div>
-    <div class="vcs-tree-grid">
-      ${VAULT_ITEMS.map((item) => {
-        const owned = item.type === "cosmetic" && (profile.ownedCosmetics || []).includes(item.id);
-        return `
-          <div class="vcs-node-card">
-            <div style="font-size:1.6rem;">${item.icon}</div>
-            <h3 style="margin:0.15rem 0 0;font-size:1rem;">${esc(item.name)}</h3>
-            <p style="margin:0;font-size:0.8rem;color:var(--vcs-muted);">${esc(item.desc)}</p>
-            <button type="button" class="vcs-btn ${owned ? "vcs-btn--ghost" : "vcs-btn--gold"} vcs-btn--full" data-buy="${item.id}" ${owned ? "disabled" : ""} style="margin-top:auto;">
-              ${owned ? "✓ Owned" : `Buy for ${item.cost} Coins`}
-            </button>
+
+    <div class="vcs-vault-layout">
+      <!-- LEFT: LIVE TRY-ON CREATURE STAGE -->
+      <aside class="vcs-vault-preview" aria-label="Live Creature Try-On Preview">
+        <div style="display:flex;justify-content:center;gap:0.35rem;margin-bottom:0.6rem;">
+          <button type="button" class="vcs-nav-pill ${vaultCreatureId === "sovereign-sphinx" ? "is-active" : ""}" data-vc="sovereign-sphinx">Sovereign Sphinx</button>
+          <button type="button" class="vcs-nav-pill ${vaultCreatureId === "focus-fox" ? "is-active" : ""}" data-vc="focus-fox">Focus Fox</button>
+        </div>
+        <div class="vcs-creature-stage" style="height:175px;">
+          ${engine ? engine.renderCreatureSvg(vaultCreatureId, {
+            stage: engine.getStageFromXp(cState.xp || 0),
+            equipped: previewEquipped,
+            halos: (profile.halos || []).filter((h) => h.subject === vaultCreatureId),
+            flameLevel: profile.flameAura?.level || 1,
+            width: 175, height: 150
+          }) : ""}
+        </div>
+        <div style="margin-top:0.55rem;font-size:0.8rem;">
+          ${vaultPreviewItem
+            ? `<strong style="color:var(--vcs-accent-2);">👀 Previewing: ${esc(vaultPreviewItem.name)}</strong><br><button type="button" class="vcs-nav-pill" id="vault-clear-preview" style="margin-top:0.35rem;">Reset Preview</button>`
+            : `<span style="color:var(--vcs-muted);">Click any accessory to try it on live!</span>`}
+        </div>
+        <div style="margin-top:0.65rem;font-size:0.74rem;color:var(--vcs-muted);text-align:left;border-top:1px solid var(--vcs-border);padding-top:0.5rem;">
+          <div><strong>Equipped Slots:</strong></div>
+          <div>Headgear: ${esc(cState.equipped.headgear || "None")}</div>
+          <div>Armor: ${esc(cState.equipped.armor || "None")}</div>
+          <div>Aura: ${esc(cState.equipped.aura || "None")}</div>
+          <div>Charm: ${esc(cState.equipped.charm || "None")}</div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: CATEGORY TABS + 24 COSMETICS / PERKS -->
+      <div>
+        <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+          ${tabs.map((tb) => `
+            <button type="button" class="vcs-nav-pill ${vaultTab === tb.id ? "is-active" : ""}" data-vtab="${tb.id}">${tb.label}</button>
+          `).join("")}
+        </div>
+
+        ${vaultTab === "perks" ? `
+          <div class="vcs-tree-grid">
+            <div class="vcs-node-card">
+              <div style="font-size:1.7rem;">❄️</div>
+              <h3 style="margin:0.15rem 0 0;">Streak Freeze</h3>
+              <p style="margin:0;font-size:0.8rem;color:var(--vcs-muted);">Automatically protects your study streak if you miss a day (sick day or absence).</p>
+              <div class="vcs-stat-chip" style="align-self:flex-start;">In Inventory: ${profile.perks?.streakFreeze || 0}</div>
+              <button type="button" class="vcs-btn vcs-btn--gold vcs-btn--full" data-buy-perk="freeze" style="margin-top:auto;">Buy for 40 Coins</button>
+            </div>
+            <div class="vcs-node-card">
+              <div style="font-size:1.7rem;">🔍</div>
+              <h3 style="margin:0.15rem 0 0;">50/50 Battle Hint</h3>
+              <p style="margin:0;font-size:0.8rem;color:var(--vcs-muted);">Eliminates 2 wrong choices during any Mastery Battle or Grandmaster Trial.</p>
+              <div class="vcs-stat-chip" style="align-self:flex-start;">In Inventory: ${profile.perks?.hint5050 || 0}</div>
+              <button type="button" class="vcs-btn vcs-btn--gold vcs-btn--full" data-buy-perk="5050" style="margin-top:auto;">Buy for 30 Coins</button>
+            </div>
           </div>
-        `;
-      }).join("")}
+        ` : `
+          <div class="vcs-tree-grid">
+            ${itemsInTab.map((item) => {
+              const owned = (profile.ownedCosmetics || []).includes(item.id);
+              const isEquipped = cState.equipped[item.slot] === item.id;
+              const isPreview = vaultPreviewItem && vaultPreviewItem.id === item.id;
+              return `
+                <div class="vcs-node-card ${isPreview ? "is-mastered" : ""}" data-preview-id="${esc(item.id)}" style="cursor:pointer;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:1.5rem;">${item.icon}</span>
+                    <span class="vcs-rarity-chip vcs-rarity--${esc(item.rarity)}">${esc(item.rarity)}</span>
+                  </div>
+                  <h3 style="margin:0.15rem 0 0;font-size:0.96rem;">${esc(item.name)}</h3>
+                  <p style="margin:0;font-size:0.78rem;color:var(--vcs-muted);">${esc(item.desc)}</p>
+                  <div style="display:flex;gap:0.35rem;margin-top:auto;padding-top:0.4rem;">
+                    ${owned ? `
+                      <button type="button" class="vcs-btn ${isEquipped ? "vcs-btn--ghost" : "vcs-btn--gold"} vcs-btn--full" data-equip-id="${esc(item.id)}">
+                        ${isEquipped ? "✓ Equipped (Unequip)" : "Equip Now"}
+                      </button>
+                    ` : `
+                      <button type="button" class="vcs-btn vcs-btn--ghost" data-try-id="${esc(item.id)}" style="flex:1;">👀 Try On</button>
+                      <button type="button" class="vcs-btn vcs-btn--gold" data-buy-cos="${esc(item.id)}" style="flex:1;">🪙 ${item.cost}</button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `}
+      </div>
     </div>
   `;
-  host.querySelector("#vault-back-btn")?.addEventListener("click", () => navigateTo("sanctuary"));
-  host.querySelectorAll("[data-buy]").forEach((btn) => {
+
+  host.querySelector("#vault-back-btn")?.addEventListener("click", () => { vaultPreviewItem = null; navigateTo("sanctuary"); });
+  host.querySelectorAll("[data-vc]").forEach((b) => {
+    b.addEventListener("click", () => { vaultCreatureId = b.dataset.vc; renderCreatureVault(host); });
+  });
+  host.querySelectorAll("[data-vtab]").forEach((b) => {
+    b.addEventListener("click", () => { vaultTab = b.dataset.vtab; renderCreatureVault(host); });
+  });
+  host.querySelector("#vault-clear-preview")?.addEventListener("click", () => {
+    vaultPreviewItem = null;
+    renderCreatureVault(host);
+  });
+
+  host.querySelectorAll("[data-try-id], [data-preview-id]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("[data-buy-cos], [data-equip-id]")) return;
+      const id = el.dataset.tryId || el.dataset.previewId;
+      const found = catalog.find((x) => x.id === id);
+      if (found) {
+        vaultPreviewItem = found;
+        window.VCS_CREATURE_ENGINE?.playSfx("click");
+        renderCreatureVault(host);
+      }
+    });
+  });
+
+  host.querySelectorAll("[data-buy-cos]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const item = VAULT_ITEMS.find((x) => x.id === btn.dataset.buy);
-      if (!item || (profile.coins || 0) < item.cost) {
-        showToast("Not enough Coins yet—master a node or beat a Grandmaster!", true);
+      const item = catalog.find((x) => x.id === btn.dataset.buyCos);
+      if (!item) return;
+      if ((profile.coins || 0) < item.cost) {
+        showToast(`Need ${item.cost - (profile.coins || 0)} more Coins — master a node or challenge a Grandmaster!`, true);
         return;
       }
       profile.coins -= item.cost;
-      if (item.id === "perk-freeze") profile.perks.streakFreeze = (profile.perks.streakFreeze || 0) + 1;
-      else if (item.id === "perk-5050") profile.perks.hint5050 = (profile.perks.hint5050 || 0) + 1;
-      else profile.ownedCosmetics.push(item.id);
+      if (!profile.ownedCosmetics.includes(item.id)) profile.ownedCosmetics.push(item.id);
+      cState.equipped[item.slot] = item.id;
+      vaultPreviewItem = null;
+      saveStudentDebounced(profile);
+      window.VCS_CREATURE_ENGINE?.playSfx("evolve");
+      showToast(`✨ Purchased & equipped ${item.name}!`);
+      renderAppShell();
+    });
+  });
+
+  host.querySelectorAll("[data-equip-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = catalog.find((x) => x.id === btn.dataset.equipId);
+      if (!item) return;
+      cState.equipped[item.slot] = (cState.equipped[item.slot] === item.id) ? null : item.id;
+      vaultPreviewItem = null;
+      saveStudentDebounced(profile);
+      window.VCS_CREATURE_ENGINE?.playSfx("click");
+      showToast(cState.equipped[item.slot] ? `✓ Equipped ${item.name}!` : `Unequipped ${item.name}.`);
+      renderCreatureVault(host);
+    });
+  });
+
+  host.querySelectorAll("[data-buy-perk]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.buyPerk;
+      const cost = kind === "freeze" ? 40 : 30;
+      if ((profile.coins || 0) < cost) { showToast("Not enough Coins yet!", true); return; }
+      profile.coins -= cost;
+      if (kind === "freeze") profile.perks.streakFreeze = (profile.perks.streakFreeze || 0) + 1;
+      else profile.perks.hint5050 = (profile.perks.hint5050 || 0) + 1;
       saveStudentDebounced(profile);
       window.VCS_CREATURE_ENGINE?.playSfx("hit");
-      showToast(`✓ Acquired ${item.name}!`);
+      showToast(kind === "freeze" ? "❄️ Streak Freeze added to inventory!" : "🔍 50/50 Battle Hint added to inventory!");
       renderAppShell();
     });
   });
@@ -1383,8 +1675,8 @@ function renderCodexView(host) {
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
       <div>
         <button type="button" class="vcs-nav-pill" id="codex-back-btn">&larr; Back to Sanctuary</button>
-        <h2 style="margin:0.45rem 0 0;font-family:var(--vcs-font-display);">📖 Codex of Mastery (Printable Exam Study Guide)</h2>
-        <p style="margin:0.15rem 0 0;font-size:0.82rem;color:var(--vcs-muted);">Grade ${esc(profile.grade)} lore entries &amp; verified Public-Domain / Open-Access (OER) primary sources.</p>
+        <h2 style="margin:0.45rem 0 0;font-family:var(--vcs-font-display);">📖 Printable Study Guide &amp; Primary Sources</h2>
+        <p style="margin:0.15rem 0 0;font-size:0.82rem;color:var(--vcs-muted);">Grade ${esc(profile.grade)} exam study notes &amp; verified Public-Domain / Open-Access (OER) primary sources.</p>
       </div>
       <button type="button" class="vcs-btn vcs-btn--gold" id="codex-print-btn">🖨️ Print Study Guide</button>
     </div>

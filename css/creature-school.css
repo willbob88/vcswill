@@ -441,7 +441,77 @@ html.vcs-reduced-motion *, html.vcs-reduced-motion *::before, html.vcs-reduced-m
   margin-right: 0.35rem;
 }
 
-/* Clean Black-on-White Print Stylesheet for Growth Snapshots & Codex Study Guides */
+/* ==========================================================================
+   FINAL POLISH: EVOLUTION ROADMAP, RPG HALL OF LEGENDS & LIVE TRY-ON VAULT
+   ========================================================================== */
+.vcs-evo-roadmap {
+  background: var(--vcs-surface); border: 1.5px solid var(--vcs-border);
+  border-radius: var(--vcs-radius); padding: 0.9rem 1rem; margin-bottom: 1rem;
+}
+.vcs-evo-steps {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem; margin-top: 0.6rem;
+}
+.vcs-evo-step {
+  text-align: center; padding: 0.55rem 0.4rem; border-radius: 12px;
+  background: rgba(2, 6, 23, 0.58); border: 1.5px solid var(--vcs-border);
+  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+}
+.vcs-evo-step.is-unlocked { border-color: #34d399; background: rgba(16, 185, 129, 0.12); }
+.vcs-evo-step.is-current { border-color: var(--vcs-accent-2); box-shadow: 0 0 18px rgba(250, 204, 21, 0.25); }
+.vcs-evo-step.is-locked { opacity: 0.78; border-style: dashed; }
+
+.vcs-branch-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; margin-top: 0.7rem;
+}
+.vcs-branch-pill {
+  padding: 0.5rem 0.65rem; border-radius: 10px; background: rgba(2, 6, 23, 0.6);
+  border: 1px solid var(--vcs-border); font-size: 0.76rem;
+}
+.vcs-branch-pill.is-trending { border-color: var(--vcs-accent-2); background: rgba(250, 204, 21, 0.12); }
+
+/* RPG Hall of Legends: Priority Training & Trophy Silhouettes */
+.vcs-priority-box {
+  padding: 0.9rem 1rem; border-radius: var(--vcs-radius);
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.14), rgba(245, 158, 11, 0.12));
+  border: 1.5px solid #fb7185; margin-bottom: 1rem;
+}
+.vcs-trophy-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 0.65rem;
+}
+.vcs-trophy-tile {
+  padding: 0.75rem; border-radius: 12px; text-align: center;
+  background: var(--vcs-surface); border: 1.5px solid var(--vcs-accent-2);
+}
+.vcs-trophy-tile.is-locked {
+  border-color: var(--vcs-border); border-style: dashed; opacity: 0.62; filter: grayscale(0.7);
+}
+
+/* Stocked Creature Vault: Split Live Try-On + 4 Rarity Tiers */
+.vcs-vault-layout {
+  display: grid; grid-template-columns: 300px 1fr; gap: 1rem; align-items: start;
+}
+.vcs-vault-preview {
+  position: sticky; top: 72px; background: var(--vcs-surface);
+  border: 1.5px solid var(--vcs-border-strong); border-radius: var(--vcs-radius);
+  padding: 1rem; text-align: center; box-shadow: var(--vcs-glow);
+}
+.vcs-rarity-chip {
+  font-family: var(--vcs-font-mono); font-size: 0.68rem; font-weight: 800;
+  padding: 0.12rem 0.48rem; border-radius: 999px; text-transform: uppercase;
+}
+.vcs-rarity--Common { background: rgba(148, 163, 184, 0.22); color: #e2e8f0; border: 1px solid #94a3b8; }
+.vcs-rarity--Rare { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border: 1px solid #38bdf8; }
+.vcs-rarity--Epic { background: rgba(168, 85, 247, 0.24); color: #d8b4fe; border: 1px solid #a855f7; }
+.vcs-rarity--Mythic { background: rgba(250, 204, 21, 0.24); color: #fde047; border: 1px solid #facc15; }
+
+@media (max-width: 860px) {
+  .vcs-evo-steps { grid-template-columns: repeat(2, 1fr); }
+  .vcs-branch-row { grid-template-columns: 1fr; }
+  .vcs-vault-layout { grid-template-columns: 1fr; }
+  .vcs-vault-preview { position: static; }
+}
+
+/* Clean Black-on-White Print Stylesheet for Growth Snapshots & Study Guides */
 @media print {
   html, body {
     background: #ffffff !important;

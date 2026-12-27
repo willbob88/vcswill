@@ -1,9 +1,11 @@
 /* ==========================================================================
-   VCS OFFLINE / SPOTTY WI-FI SERVICE WORKER (sw.js — Phase 4 PWA)
-   Stale-While-Revalidate cache for core pages, Study Decks, Skills, & Map
-   so students can keep studying seamlessly even when school Wi-Fi drops.
+   VCS OFFLINE / SPOTTY WI-FI SERVICE WORKER (sw.js — v3 Cache-Busting Fix)
+   - Uses NETWORK-FIRST for HTML pages & navigation requests so returning
+     browsers NEVER get stuck on cached legacy V1 pages after a deploy!
+   - Uses Stale-While-Revalidate for JS/CSS/JSON static assets.
+   - Bumps CACHE_NAME to "vcswill-creature-v3" to purge all old V1/V2 caches.
    ========================================================================== */
-const CACHE_NAME = "vcswill-creature-v2";
+const CACHE_NAME = "vcswill-creature-v3";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -49,6 +51,25 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isHtmlNav = req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html");
+
+  /* NETWORK-FIRST for HTML pages so live deploys always beat stale V1 caches */
+  if (isHtmlNav) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  /* Stale-While-Revalidate for static JS/CSS/JSON data */
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(req).then((cached) => {
