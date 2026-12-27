@@ -529,11 +529,12 @@ function renderAppShell() {
 
           <nav class="vcs-hud-nav" aria-label="Sanctuary Navigation">
             <button type="button" class="vcs-nav-pill ${currentView === "sanctuary" ? "is-active" : ""}" data-nav="sanctuary">Sanctuary</button>
-            <button type="button" class="vcs-nav-pill ${currentView === "legends" ? "is-active" : ""}" data-nav="legends">🏆 Hall of Legends</button>
+            <button type="button" class="vcs-nav-pill ${currentView === "tower" ? "is-active" : ""}" data-nav="tower">⚔️ Grandmasters</button>
+            <button type="button" class="vcs-nav-pill ${currentView === "legends" ? "is-active" : ""}" data-nav="legends">🏆 Legends</button>
             <button type="button" class="vcs-nav-pill ${currentView === "vault" ? "is-active" : ""}" data-nav="vault" data-hide-on-focus-lock="true">🪙 Vault</button>
-            <button type="button" class="vcs-nav-pill ${currentView === "qwall" ? "is-active" : ""}" data-nav="qwall">💬 Question Wall</button>
+            <button type="button" class="vcs-nav-pill ${currentView === "qwall" ? "is-active" : ""}" data-nav="qwall">💬 Wall</button>
             <button type="button" class="vcs-nav-pill ${currentView === "codex" ? "is-active" : ""}" data-nav="codex">📖 Codex</button>
-            <a class="vcs-nav-pill" href="classroom.html" style="text-decoration:none;">📽️ Class Screen</a>
+            <a class="vcs-nav-pill" href="classroom.html" style="text-decoration:none;">📽️ Class</a>
           </nav>
 
           <div class="vcs-hud-stats">
@@ -623,6 +624,7 @@ function renderAppShell() {
   const host = root.querySelector("#vcs-view-host");
   if (currentView === "sanctuary") renderSanctuaryView(host);
   else if (currentView === "domain") renderDomainView(host);
+  else if (currentView === "tower") renderGrandmasterTower(host);
   else if (currentView === "legends") renderHallOfLegends(host);
   else if (currentView === "vault") renderCreatureVault(host);
   else if (currentView === "qwall") renderQuestionWallView(host);
@@ -999,8 +1001,15 @@ function applyTrialRewards(res, node) {
 }
 
 /* Tier 5-6 Hybrid Verification: Self-Rubric -> Pending EXP -> Peer Guild Gate -> 4-Digit Teacher Seal */
+let sealFails = 0;
+let sealLockUntil = 0;
+
 function openCapstoneModal(node) {
-  const subs = getLocalSubmissions().filter((s) => s.studentId !== profile.studentId && (s.peerReviews || []).length < 2);
+  const subs = getLocalSubmissions().filter((s) =>
+    s.studentId !== profile.studentId &&
+    (s.peerReviews || []).length < 2 &&
+    !(s.peerReviews || []).some((r) => r.reviewer === profile.displayName)
+  );
   openModal(`
     <h2 style="margin-top:0;">✍️ ${esc(node.title)}</h2>
     <p style="color:var(--vcs-muted);font-size:0.86rem;">${esc(node.capstonePrompt)}</p>
@@ -1063,18 +1072,31 @@ function openCapstoneModal(node) {
       renderAppShell();
     });
     panel.querySelector("#cap-seal-btn")?.addEventListener("click", async () => {
+      const msgEl = panel.querySelector("#cap-seal-msg");
+      if (Date.now() < sealLockUntil) {
+        msgEl.textContent = `Too many failed codes. Wait ${Math.ceil((sealLockUntil - Date.now()) / 1000)}s.`;
+        return;
+      }
       const code = panel.querySelector("#cap-seal-input").value.trim();
       const cfg = getLiveConfig();
       const h = await sha256Hex("vcs_seal:" + code);
       if (cfg.activeTeacherSealHash && h === cfg.activeTeacherSealHash) {
+        sealFails = 0;
         profile.xp = (profile.xp || 0) + (profile.pendingXp || 90);
         profile.pendingXp = 0;
         if (!profile.teacherSealedNodes.includes(node.id)) profile.teacherSealedNodes.push(node.id);
         saveStudentDebounced(profile);
-        panel.querySelector("#cap-seal-msg").textContent = "✓ Teacher Seal Verified! Pending EXP locked in as Mythic credit!";
+        msgEl.textContent = "✓ Teacher Seal Verified! Pending EXP locked in as Mythic credit!";
         showToast("🔏 Teacher Seal verified! Mythic credit unlocked!");
       } else {
-        panel.querySelector("#cap-seal-msg").textContent = "Code did not match the current Teacher Seal. Ask your teacher for today's 4-digit code.";
+        sealFails += 1;
+        if (sealFails >= 5) {
+          sealFails = 0;
+          sealLockUntil = Date.now() + 60000;
+          msgEl.textContent = "5 incorrect codes. Teacher Seal locked for 60s.";
+        } else {
+          msgEl.textContent = "Code did not match the current Teacher Seal. Ask your teacher for today's 4-digit code.";
+        }
       }
     });
     panel.querySelector("#cap-peer-approve")?.addEventListener("click", async () => {
@@ -1084,6 +1106,80 @@ function openCapstoneModal(node) {
       showToast("✓ Peer review logged! You earned +25 Scribe Coins.");
       closeModal();
       renderAppShell();
+    });
+  });
+}
+
+/* ==========================================================================
+   VCS FACULTY TRIAL GRANDMASTER TOWER (ALL 21 FACULTY/STAFF BOSSES)
+   ========================================================================== */
+function renderGrandmasterTower(host) {
+  const bosses = (window.VCS_BOSS_DATA && window.VCS_BOSS_DATA.BOSSES) || [];
+  const tiers = (window.VCS_BOSS_DATA && window.VCS_BOSS_DATA.TIERS) || [];
+  const haloIds = new Set((profile.halos || []).map((h) => h.id));
+
+  host.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.85rem;">
+      <div>
+        <button type="button" class="vcs-nav-pill" id="tower-back-btn">&larr; Back to Sanctuary</button>
+        <h2 style="margin:0.45rem 0 0;font-family:var(--vcs-font-display);">⚔️ VCS Faculty Trial Grandmaster Tower (${haloIds.size}/${bosses.length} Halos)</h2>
+        <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--vcs-muted);">Challenge all 21 Vermont Commons School Trial Grandmasters to earn orbiting Crystalline Halo Gems!</p>
+      </div>
+    </div>
+
+    <div id="tower-combat-slot" style="margin-bottom:0.9rem;"></div>
+
+    ${tiers.map((t) => {
+      const tierBosses = bosses.filter((b) => b.tier === t.tier);
+      return `
+        <h3 style="margin:0.9rem 0 0.5rem;font-size:0.98rem;color:${esc(t.accent || "#fde047")};">${esc(t.name)} — ${esc(t.subtitle)}</h3>
+        <div class="vcs-tree-grid">
+          ${tierBosses.map((b) => {
+            const defeated = haloIds.has("halo-" + b.id);
+            return `
+              <div class="vcs-node-card ${defeated ? "is-mastered" : ""}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.35rem;">
+                  <span style="font-size:0.72rem;font-weight:800;color:${esc(b.pal?.secondary || "#fde047")};">${esc(b.element)}</span>
+                  <span style="font-size:0.74rem;font-weight:800;">${defeated ? "💎 Halo Earned" : `HP ${b.maxHp}`}</span>
+                </div>
+                <h4 style="margin:0.15rem 0 0;font-size:0.98rem;">${esc(b.name)}</h4>
+                <div style="font-size:0.78rem;color:var(--vcs-muted);">${esc(b.title)} · <em>${esc(b.beastName)}</em></div>
+                <div style="font-size:0.76rem;font-style:italic;color:var(--vcs-text);margin:0.25rem 0;">"${esc(b.quips?.intro || "")}"</div>
+                <button type="button" class="vcs-btn ${defeated ? "vcs-btn--ghost" : "vcs-btn--gold"} vcs-btn--full" data-tower-boss="${esc(b.id)}" style="margin-top:auto;">
+                  ${defeated ? "⚔️ Rematch Grandmaster" : "⚔️ Challenge Grandmaster"}
+                </button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }).join("")}
+  `;
+
+  host.querySelector("#tower-back-btn")?.addEventListener("click", () => navigateTo("sanctuary"));
+  host.querySelectorAll("[data-tower-boss]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const boss = bosses.find((b) => b.id === btn.dataset.towerBoss);
+      if (!boss) return;
+      const g = String(profile.grade || "6");
+      let pool = (bank.questions || []).filter((q) => String(q.grade) === g);
+      if (pool.length < 6) pool = bank.questions || [];
+      const slot = host.querySelector("#tower-combat-slot");
+      slot?.scrollIntoView({ behavior: "smooth", block: "start" });
+      launchBossOrNodeTrial({
+        hostEl: slot,
+        profile,
+        creatureId: "sovereign-sphinx",
+        node: { id: "tower-" + boss.id, bloomsTier: Math.min(5, boss.tier + 1), bloomsName: "Grandmaster", title: boss.name },
+        boss,
+        questions: pool.slice().sort(() => Math.random() - 0.5),
+        onCancel: () => { slot.innerHTML = ""; },
+        onComplete: (res) => {
+          const evolvedStage = applyTrialRewards(res, { id: "tower-" + boss.id, bloomsTier: boss.tier + 1 });
+          renderAppShell();
+          if (evolvedStage) showEvolutionModal("sovereign-sphinx", evolvedStage);
+        }
+      });
     });
   });
 }
@@ -1353,8 +1449,10 @@ function ensureModalNodes() {
 }
 function openModal(html, wireFn) {
   const { bd, panel } = ensureModalNodes();
+  panel.setAttribute("tabindex", "-1");
   panel.innerHTML = html;
   bd.hidden = false;
+  panel.focus();
   if (typeof wireFn === "function") wireFn(panel);
 }
 function closeModal() {
@@ -1363,8 +1461,10 @@ function closeModal() {
 }
 function openTeacherModal() {
   const { bd, panel } = ensureModalNodes();
+  panel.setAttribute("tabindex", "-1");
   bd.hidden = false;
   renderTeacherAdminPanel(panel, closeModal);
+  panel.focus();
 }
 
 /* ==========================================================================
@@ -1379,7 +1479,12 @@ async function boot() {
   await Promise.all([loadBank(), probePluginSubjects(), initFirebase()]);
 
   subscribeLiveConfig((cfg) => {
-    document.documentElement.classList.toggle("vcs-focus-lock", Boolean(cfg.focusLock));
+    const locked = Boolean(cfg.focusLock);
+    document.documentElement.classList.toggle("vcs-focus-lock", locked);
+    if (locked && profile && currentView === "vault") {
+      navigateTo("sanctuary");
+      showToast("🔇 Teacher Focus Lock active — Creature Vault paused.");
+    }
   });
   subscribeClassRaid(null, (r) => {
     raidState = r;
@@ -1421,7 +1526,7 @@ async function boot() {
     if (h.startsWith("domain/")) {
       const parts = h.split("/");
       navigateTo("domain", { creatureId: parts[1] || "sovereign-sphinx", subDomain: parts[2] || "geography", fromPopstate: true });
-    } else if (["sanctuary", "legends", "vault", "qwall", "codex"].includes(h)) {
+    } else if (["sanctuary", "tower", "legends", "vault", "qwall", "codex"].includes(h)) {
       navigateTo(h, { fromPopstate: true });
     } else {
       navigateTo("sanctuary", { fromPopstate: true });
@@ -1446,6 +1551,10 @@ async function boot() {
         profile = restored;
         applyTheme(profile.theme);
         renderAppShell();
+        if (profile._streakFreezeUsed) {
+          delete profile._streakFreezeUsed;
+          showToast("❄️ Streak Freeze protected your study streak while you were away!");
+        }
         if (window.location.hash === "#teacher-admin") openTeacherModal();
         return;
       }

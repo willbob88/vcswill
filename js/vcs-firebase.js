@@ -327,6 +327,55 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "
   return { ok: true, isNew: true, mode: "local", profile };
 }
 
+function sanitizeProfile(raw) {
+  if (!raw || typeof raw !== "object") return raw;
+  const g = String(raw.grade || "6");
+  const base = createDefaultProfile(raw.studentId || "explorer", raw.displayName || "Explorer", raw.pinHash || "", raw.ownerUid || "local", g);
+  const merged = {
+    ...base,
+    ...raw,
+    xp: Math.max(0, Math.round(Number(raw.xp) || 0)),
+    pendingXp: Math.max(0, Math.round(Number(raw.pendingXp) || 0)),
+    coins: Math.max(0, Math.round(Number(raw.coins) || 0)),
+    streak: Math.max(1, Math.round(Number(raw.streak) || 1)),
+    accuracyHistory: { ...base.accuracyHistory, ...(raw.accuracyHistory || {}) },
+    playstyleStats: { ...base.playstyleStats, ...(raw.playstyleStats || {}) },
+    flameAura: { ...base.flameAura, ...(raw.flameAura || {}) },
+    halos: Array.isArray(raw.halos) ? raw.halos : [],
+    creatures: {
+      "sovereign-sphinx": { ...base.creatures["sovereign-sphinx"], ...(raw.creatures?.["sovereign-sphinx"] || {}) },
+      "focus-fox": { ...base.creatures["focus-fox"], ...(raw.creatures?.["focus-fox"] || {}) }
+    },
+    masteredNodes: raw.masteredNodes && typeof raw.masteredNodes === "object" ? raw.masteredNodes : {},
+    nodeAttempts: raw.nodeAttempts && typeof raw.nodeAttempts === "object" ? raw.nodeAttempts : {},
+    missedQueue: Array.isArray(raw.missedQueue) ? raw.missedQueue : [],
+    teacherSealedNodes: Array.isArray(raw.teacherSealedNodes) ? raw.teacherSealedNodes : [],
+    perks: { ...base.perks, ...(raw.perks || {}) },
+    ownedCosmetics: Array.isArray(raw.ownedCosmetics) ? raw.ownedCosmetics : [],
+    easterEggs: Array.isArray(raw.easterEggs) ? raw.easterEggs : [],
+    anomalies: Array.isArray(raw.anomalies) ? raw.anomalies : []
+  };
+
+  /* Real Daily Streak progression + automatic Streak Freeze consumption */
+  const today = new Date().toISOString().slice(0, 10);
+  const last = merged.lastActiveDate || today;
+  if (last !== today) {
+    const diffDays = Math.round((new Date(today) - new Date(last)) / 86400000);
+    if (diffDays === 1) {
+      merged.streak = (merged.streak || 1) + 1;
+    } else if (diffDays > 1) {
+      if ((merged.perks.streakFreeze || 0) > 0) {
+        merged.perks.streakFreeze -= 1;
+        merged._streakFreezeUsed = true;
+      } else {
+        merged.streak = 1;
+      }
+    }
+    merged.lastActiveDate = today;
+  }
+  return merged;
+}
+
 /* Restore active student session cleanly on page refresh */
 export async function restoreStudentSession(studentId, pinHash) {
   if (!studentId || !pinHash) return null;
@@ -338,7 +387,7 @@ export async function restoreStudentSession(studentId, pinHash) {
       const ref = fb.fsMod.doc(fb.db, "students", studentId);
       const snap = await fb.fsMod.getDoc(ref);
       if (snap.exists() && snap.data().pinHash === pinHash) {
-        const data = snap.data();
+        const data = sanitizeProfile(snap.data());
         lastSyncSnapshot = { xp: data.xp || 0, coins: data.coins || 0, ts: Date.now() };
         vault[studentId] = data;
         writeLocal(LOCAL_VAULT_KEY, vault);
@@ -347,9 +396,11 @@ export async function restoreStudentSession(studentId, pinHash) {
     } catch { /* fallback to localMatch */ }
   }
   if (localMatch) {
-    lastSyncSnapshot = { xp: localMatch.xp || 0, coins: localMatch.coins || 0, ts: Date.now() };
+    const clean = sanitizeProfile(localMatch);
+    lastSyncSnapshot = { xp: clean.xp || 0, coins: clean.coins || 0, ts: Date.now() };
+    return clean;
   }
-  return localMatch;
+  return null;
 }
 
 function createDefaultProfile(normId, displayName, pinHash, ownerUid, grade) {
@@ -437,7 +488,7 @@ export function importSaveCrystal(crystalStr) {
     const clean = String(crystalStr || "").trim();
     if (!clean.startsWith("VCS-CRYSTAL-V2:")) throw new Error("Invalid Save Crystal prefix.");
     const json = decodeURIComponent(escape(atob(clean.slice("VCS-CRYSTAL-V2:".length))));
-    const parsed = JSON.parse(json);
+    const parsed = sanitizeProfile(JSON.parse(json));
     if (!parsed.studentId || !parsed.pinHash) throw new Error("Corrupted Save Crystal.");
     const vault = readLocal(LOCAL_VAULT_KEY, {});
     vault[parsed.studentId] = parsed;

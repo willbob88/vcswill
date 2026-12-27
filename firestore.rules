@@ -21,26 +21,30 @@ service cloud.firestore {
       return nick.matches('^[a-z0-9_]{3,16}$');
     }
 
-    // Anti-cheat bounded deltas (prevents F12 DevTools from faking 999,999 coins/XP)
+    // Strict integer-enforced anti-cheat deltas (prevents float bypasses & F12 DevTools tampering)
     function validStudentDeltas() {
       let prevXp = resource.data.xp is int ? resource.data.xp : 0;
-      let nextXp = request.resource.data.xp is int ? request.resource.data.xp : 0;
       let prevCoins = resource.data.coins is int ? resource.data.coins : 0;
-      let nextCoins = request.resource.data.coins is int ? request.resource.data.coins : 0;
       let prevHalos = resource.data.halos is list ? resource.data.halos.size() : 0;
-      let nextHalos = request.resource.data.halos is list ? request.resource.data.halos.size() : 0;
 
-      return (nextXp - prevXp) <= 250
-        && (nextXp >= prevXp)
-        && (nextCoins - prevCoins) <= 150
-        && (nextCoins >= 0)
-        && (nextHalos - prevHalos) <= 1;
+      return request.resource.data.xp is int
+        && request.resource.data.coins is int
+        && request.resource.data.pendingXp is int
+        && request.resource.data.halos is list
+        && (request.resource.data.xp - prevXp) <= 250
+        && (request.resource.data.xp >= prevXp)
+        && (request.resource.data.coins - prevCoins) <= 150
+        && (request.resource.data.coins >= 0)
+        && (request.resource.data.pendingXp <= 500)
+        && (request.resource.data.pendingXp >= 0)
+        && (request.resource.data.halos.size() - prevHalos) <= 1;
     }
 
-    // Prevent students from modifying Teacher-only sealed fields
+    // Prevent students from modifying Teacher-only sealed fields or changing their PIN hash
     function teacherFieldsUnchanged() {
       return request.resource.data.teacherSealedNodes == resource.data.teacherSealedNodes
-        && request.resource.data.curriculumArchitect == resource.data.curriculumArchitect;
+        && request.resource.data.curriculumArchitect == resource.data.curriculumArchitect
+        && request.resource.data.pinHash == resource.data.pinHash;
     }
 
     // -------------------------------------------------------------------------
@@ -57,10 +61,10 @@ service cloud.firestore {
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.pinHash is string
         && request.resource.data.pinHash.size() == 64
-        && request.resource.data.xp <= 100
-        && request.resource.data.coins <= 100
-        && request.resource.data.teacherSealedNodes is list
-        && request.resource.data.teacherSealedNodes.size() == 0
+        && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp <= 100
+        && request.resource.data.coins is int && request.resource.data.coins >= 0 && request.resource.data.coins <= 100
+        && request.resource.data.pendingXp is int && request.resource.data.pendingXp == 0
+        && request.resource.data.teacherSealedNodes is list && request.resource.data.teacherSealedNodes.size() == 0
         && request.resource.data.curriculumArchitect == false;
 
       allow update: if isTeacher() || (
@@ -93,7 +97,8 @@ service cloud.firestore {
       allow create, delete: if isTeacher();
       allow update: if isTeacher() || (
         isSignedIn()
-        && request.resource.data.maxHp == resource.data.maxHp
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['currentHp', 'totalHits'])
+        && request.resource.data.currentHp is int
         && (resource.data.currentHp - request.resource.data.currentHp) >= 0
         && (resource.data.currentHp - request.resource.data.currentHp) <= 200
         && request.resource.data.currentHp >= 0
@@ -105,9 +110,16 @@ service cloud.firestore {
     // -------------------------------------------------------------------------
     match /questionWall/{roomId} {
       allow read: if isSignedIn();
-      allow create, update: if isSignedIn()
+      allow create: if isSignedIn()
         && request.resource.data.items is list
         && request.resource.data.items.size() <= 80;
+      allow update: if isTeacher() || (
+        isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['items'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= resource.data.items.size()
+        && request.resource.data.items.size() <= 80
+      );
       allow delete: if isTeacher();
     }
 
@@ -118,11 +130,14 @@ service cloud.firestore {
       allow read: if isSignedIn();
       allow create: if isSignedIn()
         && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.teacherSealed == false;
+        && request.resource.data.teacherSealed == false
+        && request.resource.data.peerReviews is list
+        && request.resource.data.peerReviews.size() == 0;
       allow update: if isTeacher() || (
         isSignedIn()
-        && request.resource.data.teacherSealed == resource.data.teacherSealed
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['peerReviews'])
         && request.resource.data.peerReviews is list
+        && request.resource.data.peerReviews.size() == resource.data.peerReviews.size() + 1
         && request.resource.data.peerReviews.size() <= 5
       );
       allow delete: if isTeacher();

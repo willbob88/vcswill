@@ -441,3 +441,34 @@ html.vcs-reduced-motion *, html.vcs-reduced-motion *::before, html.vcs-reduced-m
   margin-right: 0.35rem;
 }
 
+/* Clean Black-on-White Print Stylesheet for Growth Snapshots & Codex Study Guides */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  #vcs-ambient-canvas,
+  .vcs-hud-bar,
+  .vcs-footer,
+  .vcs-toast-stack,
+  #v2-a11y-wrap,
+  button,
+  .vcs-btn,
+  .vcs-nav-pill {
+    display: none !important;
+  }
+  .vcs-node-card,
+  .vcs-creature-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .vcs-node-card *,
+  .vcs-creature-card * {
+    color: #0f172a !important;
+  }
+}
+
+
