@@ -459,7 +459,7 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "
 
   /* Returning Student Flow */
   if (!found.exists) {
-    return { ok: false, error: `We couldn't find "${check.displayName}" in Grade ${g}. Check your Grade & spelling, or switch to New Student!` };
+    return { ok: false, error: `We couldn't find "${check.displayName}" in Grade ${g}. Check your Grade & spelling, or switch to New Scholar!` };
   }
 
   const data = found.data;

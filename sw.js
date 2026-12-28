@@ -5,7 +5,7 @@
    - Uses Stale-While-Revalidate for JS/CSS/JSON static assets.
    - Bumps CACHE_NAME to "vcswill-creature-v3" to purge all old V1/V2 caches.
    ========================================================================== */
-const CACHE_NAME = "vcswill-social-studies-v16";
+const CACHE_NAME = "vcswill-social-studies-v17";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -65,7 +65,7 @@ self.addEventListener("fetch", (event) => {
 
   const isHtmlNav = req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html");
 
-  /* NETWORK-FIRST for HTML pages so live deploys always beat stale V1 caches */
+  /* NETWORK-FIRST for HTML pages so live deploys always beat stale caches */
   if (isHtmlNav) {
     event.respondWith(
       fetch(req)
@@ -73,22 +73,26 @@ self.addEventListener("fetch", (event) => {
           if (res && res.ok) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+            return res;
           }
-          return res;
+          return caches.match(req, { ignoreSearch: true }).then((c) => c || res);
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.match(req, { ignoreSearch: true }))
     );
     return;
   }
 
-  /* Stale-While-Revalidate for static JS/CSS/JSON data */
+  /* Stale-While-Revalidate for static JS/CSS/JSON data with ignoreSearch & non-OK cache fallback */
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
-      cache.match(req).then((cached) => {
+      cache.match(req, { ignoreSearch: true }).then((cached) => {
         const fetched = fetch(req)
           .then((res) => {
-            if (res && res.ok) cache.put(req, res.clone());
-            return res;
+            if (res && res.ok) {
+              cache.put(req, res.clone());
+              return res;
+            }
+            return cached || res;
           })
           .catch(() => cached);
         return cached || fetched;

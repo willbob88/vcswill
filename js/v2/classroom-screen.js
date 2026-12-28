@@ -126,8 +126,8 @@
   function renderPz() {
     var r = pzList[pzIdx];
     if (!r) return;
-    document.getElementById("cs-pz-name").textContent = r.name || "Thinking Routine";
-    document.getElementById("cs-pz-purpose").textContent = r.purpose || r.summary || "";
+    document.getElementById("cs-pz-name").textContent = r.title || r.name || "Thinking Routine";
+    document.getElementById("cs-pz-purpose").textContent = r.purpose || r.summary || r.example || r.frame || "";
     var stepsEl = document.getElementById("cs-pz-steps");
     var steps = Array.isArray(r.prompts) ? r.prompts : (Array.isArray(r.steps) ? r.steps : []);
     stepsEl.innerHTML = steps.slice(0, 4).map(function (st) {

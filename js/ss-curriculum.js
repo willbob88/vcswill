@@ -849,6 +849,147 @@ export const QUICK_CHECKS = [
     ],
     answerIndex: 0,
     explain: "Historiography reminds us that history is an active, evidence-based conversation—not a fixed list of facts carved in stone."
+  },
+  /* Grade-Calibrated Honors & Middle/Upper Expansion (Balanced Distractors + Subfield Tags) */
+  {
+    id: "qc-civ-g8-1", domain_id: "civics", topic_id: "civ-rights", grade_band: "8", bloom_level: 3, c3_dimension: "D2",
+    subfield_tags: ["law_jurisprudence"],
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "How did the Fourteenth Amendment reshape the balance between federal and state authority over civil rights?",
+    choices: [
+      "It barred states from denying equal protection or due process, allowing federal courts to review state laws.",
+      "It transferred all state criminal courts into the federal judiciary and abolished state legislatures.",
+      "It restricted voting eligibility to property owners while granting governors veto power over Congress.",
+      "It required every state constitution to be rewritten by the Senate before ratifying federal treaties."
+    ],
+    answerIndex: 0,
+    explain: "The 14th Amendment's Due Process and Equal Protection Clauses became the constitutional foundation for applying Bill of Rights protections against state governments."
+  },
+  {
+    id: "qc-civ-g9-1", domain_id: "civics", topic_id: "civ-federalism", grade_band: "9", bloom_level: 3, c3_dimension: "D2",
+    subfield_tags: ["law_jurisprudence", "global_issues_leadership"],
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "In Federalist No. 10, why did James Madison argue that a large republic controls 'factions' better than a small direct democracy?",
+    choices: [
+      "A larger republic spans more competing interests, making it harder for one majority faction to dominate.",
+      "A larger republic eliminates political parties by requiring unanimous votes in every state assembly.",
+      "A larger republic lets the Supreme Court appoint representatives whenever local disputes turn partisan.",
+      "A larger republic replaces elected legislatures with a permanent council of hereditary landholders."
+    ],
+    answerIndex: 0,
+    explain: "Madison argued that 'extending the sphere' multiplies competing factions so no single narrow interest can easily capture government power."
+  },
+  {
+    id: "qc-civ-g12-1", domain_id: "civics", topic_id: "civ-jurisprudence", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
+    subfield_tags: ["law_jurisprudence"],
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "How does the doctrine of 'selective incorporation' differ from original 1791 interpretations of the Bill of Rights?",
+    choices: [
+      "It applies most Bill of Rights protections to state governments via the 14th Amendment, not just Congress.",
+      "It allows state governors to suspend specific constitutional amendments during local fiscal emergencies.",
+      "It limits judicial review strictly to federal commerce statutes while exempting criminal procedure cases.",
+      "It requires two-thirds of state supreme courts to approve any federal ruling before it takes legal effect."
+    ],
+    answerIndex: 0,
+    explain: "Originally (Barron v. Baltimore, 1833), the Bill of Rights constrained only the federal government; 20th-century courts incorporated most guarantees against states through the 14th Amendment."
+  },
+  {
+    id: "qc-civ-g12-2", domain_id: "civics", topic_id: "civ-democracy", grade_band: "12", bloom_level: 4, c3_dimension: "D2",
+    subfield_tags: ["law_jurisprudence", "public_history"],
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "Why do political scientists distinguish between 'procedural democracy' and 'substantive democracy' when evaluating institutions?",
+    choices: [
+      "Regular elections alone do not guarantee minority rights, rule of law, or equitable civic participation.",
+      "Procedural democracies rely on written constitutions, whereas substantive democracies use direct monarchy.",
+      "Substantive democracies forbid political parties so voters evaluate every ballot measure independently.",
+      "Procedural democracies require parliamentary cabinets, whereas substantive democracies require federalism."
+    ],
+    answerIndex: 0,
+    explain: "A state can hold competitive elections (procedural) yet still erode press freedom, judicial independence, or minority protections (substantive)."
+  },
+  {
+    id: "qc-we-g12-1", domain_id: "world_early", topic_id: "we-historiography", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
+    subfield_tags: ["archaeology", "historiography_oral"],
+    source_provenance: { badge: "World History OER", license: "CC BY 4.0" },
+    prompt: "Why do modern archaeologists combine material artifacts with oral traditions when reconstructing Great Zimbabwe and Mali?",
+    choices: [
+      "Written chronicles often came from outsiders, so archaeology and oral history correct external biases.",
+      "Oral traditions replace physical excavations by providing exact radiocarbon dates for stone architecture.",
+      "Material artifacts alone reveal spoken languages and legal debates without requiring any regional context.",
+      "Outside travelogues were banned across the Sahara, leaving zero written records of West African kingdoms."
+    ],
+    answerIndex: 0,
+    explain: "Cross-referencing archaeological strata, local griot/oral histories, and external Arabic or European texts produces a far more accurate historical reconstruction."
+  },
+  {
+    id: "qc-wm-g12-1", domain_id: "world_modern", topic_id: "wm-imperialism", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
+    subfield_tags: ["environmental_history", "global_issues_leadership"],
+    source_provenance: { badge: "World History OER", license: "CC BY 4.0" },
+    prompt: "How did the 16th-century Potosí silver boom link Andean labor systems directly to Ming Dynasty fiscal policy?",
+    choices: [
+      "Ming tax reforms demanded silver payments, driving global demand that intensified forced mita labor in Peru.",
+      "Andean silver miners exported finished porcelain to Beijing in exchange for European coal and iron.",
+      "Ming emperors banned foreign silver imports, forcing Spanish galleons to trade exclusively in West Africa.",
+      "Potosí silver devalued European gold reserves so sharply that Spain abandoned maritime trade in Asia."
+    ],
+    answerIndex: 0,
+    explain: "China's Single Whip tax reform created massive silver demand, tying Manila galleon trade and coercive Andean mita labor into the first truly global silver circuit."
+  },
+  {
+    id: "qc-ei-g12-1", domain_id: "econ_inquiry", topic_id: "ei-macro", grade_band: "12", bloom_level: 4, c3_dimension: "D2",
+    subfield_tags: ["global_issues_leadership", "demography_urban"],
+    source_provenance: { badge: "C3 Economics", license: "Open Educational Resource" },
+    prompt: "Why does a sharp rise in GDP per capita sometimes fail to reflect improvements in household economic well-being?",
+    choices: [
+      "Averages can mask rising income inequality, unpaid care work, and unpriced environmental degradation.",
+      "GDP per capita measures only agricultural exports and excludes all manufacturing and service sectors.",
+      "Rising GDP per capita automatically lowers median wages by increasing federal reserve requirements.",
+      "GDP per capita counts government tax revenue twice while ignoring private consumer spending."
+    ],
+    answerIndex: 0,
+    explain: "Economists pair GDP with Gini coefficients, median household income, and Human Development indicators because averages hide distribution and ecological costs."
+  },
+  {
+    id: "qc-ei-g12-2", domain_id: "econ_inquiry", topic_id: "ei-media", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
+    subfield_tags: ["cultural_media_history", "historiography_oral"],
+    source_provenance: { badge: "Civic Online Reasoning", license: "Open Educational Resource" },
+    prompt: "When evaluating an online policy study cited in a heated debate, which verification step best exposes hidden funding bias?",
+    choices: [
+      "Trace the publishing institute's board, donors, and tax filings through independent outside reporting.",
+      "Inspect the study's visual design, citation count, and whether its web address ends in .org or .edu.",
+      "Read the organization's own mission statement to confirm whether it describes itself as nonpartisan.",
+      "Check how many social media accounts reposted the study's executive summary within 24 hours."
+    ],
+    answerIndex: 0,
+    explain: "Lateral reading investigates the source's backing and credibility outside its own website, catching astroturfing and undisclosed industry funding."
+  },
+  {
+    id: "qc-ei-g12-3", domain_id: "econ_inquiry", topic_id: "ei-externalities", grade_band: "12", bloom_level: 4, c3_dimension: "D2",
+    subfield_tags: ["environmental_history", "global_issues_leadership"],
+    source_provenance: { badge: "C3 Economics", license: "Open Educational Resource" },
+    prompt: "How does a 'negative externality' such as industrial river pollution cause a competitive market to misallocate resources?",
+    choices: [
+      "Market prices omit third-party ecological damages, leading firms to overproduce relative to social cost.",
+      "Market prices include full cleanup costs automatically, causing firms to underproduce essential goods.",
+      "Negative externalities eliminate consumer demand until local governments nationalize the entire sector.",
+      "Pollution raises firm production costs immediately, preventing any private company from earning profit."
+    ],
+    answerIndex: 0,
+    explain: "When third parties bear unpriced health or watershed costs, private marginal cost sits below social marginal cost, resulting in overproduction."
+  },
+  {
+    id: "qc-us-g12-1", domain_id: "us_conflict", topic_id: "us-historiography", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
+    subfield_tags: ["peace_conflict_studies", "public_history"],
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "Why did President Eisenhower's 1961 Farewell Address warn specifically about the 'military-industrial complex'?",
+    choices: [
+      "Permanent peacetime defense contracting could align corporate and Pentagon interests against democratic oversight.",
+      "Eisenhower argued that the United States should disband all standing armed forces and exit NATO immediately.",
+      "Defense contractors had refused to build interstate highways unless Congress repealed federal income taxes.",
+      "Cold War treaties required the federal government to transfer nuclear weapons to private aerospace firms."
+    ],
+    answerIndex: 0,
+    explain: "Eisenhower warned that a permanent arms industry of unprecedented scale could exert unwarranted political influence over public priorities and foreign policy."
   }
 ];
 
@@ -1161,7 +1302,7 @@ export const PRIMARY_SOURCE_CASES = [
   {
     id: "psd-we-3", domain_id: "world_early", topic_id: "we-mongols", grade_band: "8", bloom_level: 4, c3_dimension: "D3",
     historical_thinking: "Corroboration",
-    title: "Two Views of the Mongol Empire: Persian Chronicler vs. European Friar",
+    title: "Two Views of the Mongol Empire: Mosul Chronicler vs. Florentine Merchant Guide",
     source_provenance: { badge: "OER Project", license: "Public Domain Translation" },
     sourceA: {
       label: "Source A — Ibn al-Athir, Muslim Chronicler (c. 1221)",
