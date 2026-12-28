@@ -76,7 +76,7 @@ body.is-shaking .vcs-app-shell { animation: vcs-shake 280ms ease-out; }
    PHASE 2: HERO FLYING TURTLE ENTRY GATE (1280x650 ABOVE-THE-FOLD SPLIT HERO)
    ========================================================================== */
 .vcs-entry-gate {
-  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 1rem; position: relative; z-index: 5;
   background: radial-gradient(circle at 32% 35%, rgba(45, 212, 191, 0.18), transparent 56%);
 }

@@ -77,17 +77,25 @@ window.VCS_A11Y = (function () {
     var pop = document.getElementById("v2-a11y-pop");
     function setOpen(open) {
       pop.hidden = !open;
+      pop.style.display = open ? "flex" : "none";
       btn.setAttribute("aria-expanded", String(open));
     }
+    setOpen(false);
 
     btn.addEventListener("click", function (ev) {
       ev.stopPropagation();
       setOpen(pop.hidden);
     });
     pop.addEventListener("click", function (ev) { ev.stopPropagation(); });
-    document.getElementById("v2-a11y-close").addEventListener("click", function () { setOpen(false); });
-    document.addEventListener("click", function (ev) {
+    document.getElementById("v2-a11y-close").addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      setOpen(false);
+    });
+    document.addEventListener("pointerdown", function (ev) {
       if (!pop.hidden && !wrap.contains(ev.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !pop.hidden) setOpen(false);
     });
 
     document.getElementById("v2-a11y-dys").addEventListener("change", function (ev) {
