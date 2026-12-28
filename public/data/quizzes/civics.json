@@ -1,0 +1,2153 @@
+{
+  "schema_version": "1.0.0",
+  "primary_domain": "civics",
+  "count": 72,
+  "items": [
+    {
+      "id": "qc-civ-1",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What principle is expressed by the opening three words of the U.S. Constitution, 'We the People'?",
+      "choices": [
+        "Popular sovereignty—government's authority comes from the consent of the governed.",
+        "Divine right of kings—rulers inherit power from royal bloodlines.",
+        "Parliamentary supremacy—only a prime minister can interpret laws.",
+        "Mercantilism—the state controls all overseas shipping companies."
+      ],
+      "answerIndex": 0,
+      "explain": "Opening with 'We the People' anchored the 1787 Constitution in popular sovereignty rather than monarchy or a loose treaty of sovereign states.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-civ-2",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which action is an example of the Legislative Branch checking the power of the Executive Branch?",
+      "choices": [
+        "Congress voting by a two-thirds supermajority in both chambers to override a presidential veto.",
+        "The President issuing an executive order to reorganize a federal agency.",
+        "The Supreme Court ruling a state statute unconstitutional.",
+        "A governor pardoning a citizen convicted under state law."
+      ],
+      "answerIndex": 0,
+      "explain": "Under Article I, Section 7, Congress can override a presidential veto with a two-thirds vote in both the House and the Senate.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-civ-3",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D4",
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How does a traditional Vermont Town Meeting Day illustrate direct democracy?",
+      "choices": [
+        "Eligible town residents gather to debate local budgets and vote directly on community articles.",
+        "Residents elect a hereditary mayor who serves for life without public debate.",
+        "The U.S. Senate directly sets each Vermont town's snowplow and school budget.",
+        "Only business owners are permitted to speak during public comment."
+      ],
+      "answerIndex": 0,
+      "explain": "New England Town Meetings are a living model of direct local democracy, complementing representative government at the state and federal levels.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-civ-4",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why is 'due process of law' a cornerstone of constitutional justice?",
+      "choices": [
+        "It requires the government to follow fair, public legal procedures before depriving anyone of life, liberty, or property.",
+        "It allows police officers to convict suspects on the spot without a court hearing.",
+        "It exempts elected officials from ever appearing in a courtroom.",
+        "It guarantees that every civil lawsuit ends in a unanimous jury verdict within one hour."
+      ],
+      "answerIndex": 0,
+      "explain": "Protected by the 5th and 14th Amendments, due process ensures fair notice, an impartial hearing, and protection against arbitrary state power.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-civ-5",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_early"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did the Roman Republic's structure differ from Athenian direct democracy?",
+      "choices": [
+        "Rome elected representatives (such as consuls and tribunes) to govern a large state, whereas Athens had eligible citizens vote directly in the Assembly.",
+        "Rome allowed every enslaved resident and woman to sit in the Senate.",
+        "Athens was ruled by an absolute emperor who abolished all citizen voting.",
+        "Neither Athens nor Rome ever wrote down public laws."
+      ],
+      "answerIndex": 0,
+      "explain": "Both classical models excluded women and enslaved people, yet Athens pioneered direct citizen assemblies while Rome developed representative institutions and veto checks.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-civ-6",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How does a federal system of government differ from a unitary system?",
+      "choices": [
+        "Federalism constitutionally divides sovereignty between a national government and regional/state governments.",
+        "Federalism concentrates all legislative and judicial power in a single central capital.",
+        "Unitary states never hold elections or maintain local police departments.",
+        "Federalism forbids national governments from collecting taxes or raising a military."
+      ],
+      "answerIndex": 0,
+      "explain": "In a federal republic (like the U.S., Germany, or India), subnational states hold constitutionally protected powers, whereas unitary states delegate power from the center.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-civ-7",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did Anti-Federalists insist on adding a Bill of Rights to the U.S. Constitution?",
+      "choices": [
+        "They feared a stronger national government could infringe on individual liberties and state protections without explicit written limits.",
+        "They wanted to abolish the House of Representatives in favor of a monarchy.",
+        "They sought to prevent states from printing local newspapers.",
+        "They wanted to remove the President's title as Commander in Chief."
+      ],
+      "answerIndex": 0,
+      "explain": "Anti-Federalist critiques during the 1787–1788 ratification debates directly led James Madison and the First Congress to draft the first ten amendments.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-civ-8",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "us_conflict",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "peace_conflict_studies",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "United Nations / Public Domain",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why was the United Nations founded in 1945 after World War II?",
+      "choices": [
+        "To provide a permanent diplomatic forum for preventing global war, advancing human rights, and coordinating international cooperation.",
+        "To replace every national constitution with a single global monarch.",
+        "To ban international trade between Europe and Asia.",
+        "To dissolve all regional courts and treaties."
+      ],
+      "answerIndex": 0,
+      "explain": "Learning from the failure of the League of Nations and the devastation of WWII, 51 founding nations signed the UN Charter to build collective security and diplomacy.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "exp-g6-civ-001",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In a government classified as 'rule by a few' (oligarchy), who holds primary decision-making power?",
+      "choices": [
+        "A small, concentrated group defined by wealth, military rank, or elite status.",
+        "A single hereditary monarch holding unchecked authority over every law.",
+        "All eligible citizens voting directly on every policy and municipal budget.",
+        "No central authority exists, leaving decisions entirely to informal custom."
+      ],
+      "answerIndex": 0,
+      "explain": "Contrast 'a few' against 'one' (autocracy), 'many' (democracy), and 'none' (anarchy).",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g6-civ-002",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which statement qualifies as an evidence-backed Civics Claim rather than a personal opinion or bare fact?",
+      "choices": [
+        "Our town should add crosswalk beacons near the school because foot traffic rose 22%.",
+        "Burlington maintains about 12 miles of paved multi-use bike path along Lake Champlain.",
+        "Winter is unquestionably the most enjoyable season for living in northern Vermont.",
+        "Standard crosswalk stripes are commonly painted in bright reflective white lines."
+      ],
+      "answerIndex": 0,
+      "explain": "A Civics Claim pairs a debatable public action with measurable evidence.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g6-civ-003",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_early"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why is 'Ancient Egyptian Nile Flooding' NOT yet a complete Main Idea sentence?",
+      "choices": [
+        "It names only the topic without stating the specific point the author proves about it.",
+        "It contains too many concrete statistics and historical primary-source dates.",
+        "It expresses a universal life lesson that applies only to fictional novels.",
+        "It relies on Chicago Style footnote formatting inside the opening sentence."
+      ],
+      "answerIndex": 0,
+      "explain": "Ask: 'What is the #1 point the author proves about this topic?'",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g6-wri-001",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In the RACE short-response formula, which component should take up the MOST space in your paragraph?",
+      "choices": [
+        "Explain — connecting your cited evidence directly back to your answer in your own words.",
+        "Restate — copying the exact wording of the teacher's prompt question verbatim.",
+        "Cite — pasting the longest available quotation directly from the textbook passage.",
+        "Answer — writing a single yes-or-no word without adding supporting reasoning."
+      ],
+      "answerIndex": 0,
+      "explain": "Quotes never speak for themselves; your reasoning carries the proof.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g6-thk-001",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In Harvard Project Zero's 'See, Think, Wonder' routine, what belongs strictly in the 'See' step?",
+      "choices": [
+        "Neutral, observable details anyone looking at the source can directly point to.",
+        "Deep interpretations about the creator's hidden political motives and bias.",
+        "Open-ended research questions you want to investigate after class ends.",
+        "Personal feelings about whether you agree or disagree with the image's message."
+      ],
+      "answerIndex": 0,
+      "explain": "Separate pure observation from interpretation and questioning.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g6-thk-002",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which to-do item is correctly chunked using the '5-Minute Launch' method?",
+      "choices": [
+        "Open the project doc, write the title, and list two source URLs to check.",
+        "Finish the entire five-page Civics research report before dinner tonight.",
+        "Think deeply about government power for an hour without taking any notes.",
+        "Become an expert on global geography before next Friday's unit quiz."
+      ],
+      "answerIndex": 0,
+      "explain": "Good micro-actions are concrete, physical, and start in under five minutes.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g8-his-007",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What shared historical role did monasteries, madrasas, and Buddhist sanghas often play across Afro-Eurasia?",
+      "choices": [
+        "They served as hubs for preserving texts, educating scholars, and aiding travelers.",
+        "They prohibited all written manuscripts and discouraged cross-cultural learning.",
+        "They functioned strictly as royal naval shipyards along oceanic trade routes.",
+        "They operated only inside capital cities and avoided rural farming communities."
+      ],
+      "answerIndex": 0,
+      "explain": "Look beyond doctrine to see their practical civic and educational roles.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g9-his-005",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_modern",
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What made the Haitian Revolution (1791–1804) uniquely transformative among the Atlantic Revolutions?",
+      "choices": [
+        "Enslaved people overthrew colonial rule and slavery to create an independent republic.",
+        "Plantation owners preserved slavery by signing a peaceful trade deal with France.",
+        "European monarchs restored direct feudal estates throughout Saint-Domingue.",
+        "British naval treaties prevented Haiti from declaring independence until 1900."
+      ],
+      "answerIndex": 0,
+      "explain": "Compare who claimed Enlightenment rights in Haiti versus the U.S. or France.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g9-civ-001",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which statement demonstrates a 'straw man' fallacy during a classroom debate?",
+      "choices": [
+        "Distorting an opponent's narrow proposal into an extreme claim that is easy to mock.",
+        "Quoting a peer-reviewed economic study to challenge a policy's projected cost.",
+        "Asking a clarifying question about what data supports a speaker's claim.",
+        "Conceding a minor point before presenting stronger counter-evidence."
+      ],
+      "answerIndex": 0,
+      "explain": "Think about replacing the real argument with a weaker dummy target.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g12-us-002",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What was the central concern voiced by Anti-Federalists opposing ratification of the 1787 U.S. Constitution?",
+      "choices": [
+        "A strong central government lacked explicit protections for individual liberties and state power.",
+        "The document gave state legislatures complete veto power over federal treaties.",
+        "The proposed president lacked authority to command military forces during crises.",
+        "The Constitution mandated direct popular voting on every federal tax bill."
+      ],
+      "answerIndex": 0,
+      "explain": "Their pressure directly led to the Bill of Rights.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-c1",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why is Vermont's traditional Town Meeting Day described as an example of direct democracy?",
+      "choices": [
+        "Local residents gather to debate budgets and vote directly on town rules themselves.",
+        "Only federal senators from Washington travel north to pass town school budgets.",
+        "Town clerks pick every municipal ordinance randomly from sealed envelopes each March.",
+        "State governors appoint every local road commissioner without holding any public elections."
+      ],
+      "answerIndex": 0,
+      "explain": "Direct democracy lets citizens debate and vote on local policies face-to-face rather than only through distant representatives.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-c2",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What is the main reason the U.S. Constitution divides power among Legislative, Executive, and Judicial branches?",
+      "choices": [
+        "Checks and balances stop any single branch from accumulating unchecked authority over citizens.",
+        "Dividing branches makes passing routine road budgets take three times longer every autumn.",
+        "Each branch governs a separate geographic time zone across the fifty American states.",
+        "Three branches ensure the military decides every courtroom dispute before judges hear evidence."
+      ],
+      "answerIndex": 0,
+      "explain": "Separating powers allows each branch to check the others and protect constitutional rights.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-c3",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which statement is an evidence-ready Civics Claim rather than a verifiable Fact or Personal Opinion?",
+      "choices": [
+        "Our school should add crosswalk signals because afternoon traffic volume rose 30% this fall.",
+        "The crosswalk in front of the school library was repainted white last August.",
+        "Bright neon yellow crosswalk signs look much prettier than plain silver metal poles.",
+        "Every student walks out the main front doors at exactly three-fifteen each weekday."
+      ],
+      "answerIndex": 0,
+      "explain": "A civics claim makes a debatable public proposal backed by concrete, testable community reasoning.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-c4",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Before voting to close a downtown street for a summer pedestrian mall, which stakeholder group is easiest to overlook?",
+      "choices": [
+        "Delivery drivers, older residents with mobility needs, and upstairs apartment renters.",
+        "Shopkeepers who already placed big posters inside their main front storefront windows.",
+        "City council members who wrote the original proposal and spoke first at the hearing.",
+        "Event organizers who already designed colorful flyers announcing the weekend street fair."
+      ],
+      "answerIndex": 0,
+      "explain": "Strong civic analysis deliberately asks who bears daily access costs even if they didn't speak loudest.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-c5",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which pairing correctly matches a constitutional right with a related civic responsibility?",
+      "choices": [
+        "Freedom of speech paired with listening respectfully and checking facts before sharing claims.",
+        "Right to a fair jury trial paired with skipping jury notices whenever weekdays feel busy.",
+        "Freedom of the press paired with banning local newspapers that criticize town budgets.",
+        "Right to petition leaders paired with refusing to learn which officials oversee local roads."
+      ],
+      "answerIndex": 0,
+      "explain": "Democratic freedoms thrive when citizens pair personal rights with informed, responsible participation.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-c6",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which question about a town library curfew is a Costa's Level 3 discussion question?",
+      "choices": [
+        "When should communities prioritize teen gathering spaces over quiet evening neighborhood curfews?",
+        "What exact evening hour does the public library currently lock its front entrance doors?",
+        "How many reading tables sit inside the second-floor teen room on weekday afternoons?",
+        "Which town official signed the library operating schedule back in September 2021?"
+      ],
+      "answerIndex": 0,
+      "explain": "Level 3 questions ask citizens to weigh values, fairness, and real community trade-offs beyond the page.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-c7",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A political cartoon draws a tiny ballot box dwarfed by giant sacks labeled 'Lobbyist Cash.' What is the creator's likely conclusion?",
+      "choices": [
+        "Heavy outside spending threatens to overshadow ordinary voters' influence in local elections.",
+        "Town clerks need larger wooden ballot boxes so paper ballots stop spilling onto desks.",
+        "Citizens should stop casting ballots because scale drawings prove voting is illegal.",
+        "Lobbyists are donating free canvas bags to help polling sites carry extra pencils."
+      ],
+      "answerIndex": 0,
+      "explain": "In OPTIC, extreme scale contrast between labeled symbols expresses the cartoonist's civic critique.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-c8",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do towns fund services like fire departments, bridges, and public libraries through shared local taxes?",
+      "choices": [
+        "Shared public goods protect everyone in the community more reliably than individual pay-per-use fees.",
+        "Private households are legally forbidden from buying books, ladders, or garden hoses themselves.",
+        "Local taxes are collected strictly to pay for interstate highways located in other countries.",
+        "Fire trucks only respond to homes owned by members of the elected selectboard."
+      ],
+      "answerIndex": 0,
+      "explain": "Public goods benefit the whole community together, making shared civic funding fairer and more dependable.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h2",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_early"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How many years separate the founding of Rome's Republic (509 BCE) from the building of the Great Pyramid (2560 BCE)?",
+      "choices": [
+        "2,051 years—subtract the smaller BCE year from the larger BCE year.",
+        "3,069 years—add both BCE dates together because they precede the Common Era.",
+        "2,051 years, with Rome's Republic occurring two millennia earlier than the Great Pyramid.",
+        "509 years, because ancient BCE timelines reset every thousand years automatically."
+      ],
+      "answerIndex": 0,
+      "explain": "When both dates are BCE, subtract to find the span (2560 − 509 = 2,051 years), with the larger BCE number earlier.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h3",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which interview question avoids leading the narrator during a Vermont History Day oral history?",
+      "choices": [
+        "How did your neighborhood adapt during the week without power in the 1998 Ice Storm?",
+        "Wasn't the 1998 Ice Storm the scariest and worst week you ever experienced?",
+        "Did your family own a wood-burning stove during January of 1998?",
+        "Don't you agree that utility crews worked far too slowly during that winter storm?"
+      ],
+      "answerIndex": 0,
+      "explain": "Open, neutral questions let the narrator share authentic lived details instead of steering their emotion.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h4",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Where does the superscript number belong in a Chicago-style sentence citing a historical fact?",
+      "choices": [
+        "Immediately AFTER the ending period or closing quotation mark (e.g., ...by 1777.¹).",
+        "Directly BEFORE the ending period so the number sits inside the sentence (...1777¹.).",
+        "At the very beginning of the sentence before the capitalized first word.",
+        "Typed manually inside parentheses right next to the author's last name."
+      ],
+      "answerIndex": 0,
+      "explain": "Chicago footnotes place Google Docs' auto-numbered superscript right after ending punctuation.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h5",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "archaeology"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Inspecting an old bronze fishhook from Lake Champlain, which statement belongs strictly in 'SEE' (Observation)?",
+      "choices": [
+        "The curved metal hook has a notched eye at the top and greenish surface oxidation.",
+        "A skilled canoe builder definitely traded deer hides for this hook during autumn.",
+        "How deep were the winter fishing holes where local families dropped this line?",
+        "This artifact proves fishing mattered far more than corn farming along the shoreline."
+      ],
+      "answerIndex": 0,
+      "explain": "SEE captures purely observable physical evidence before interpreting (THINK) or asking (WONDER).",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h6",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo",
+        "world_early"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did early farming communities arise independently along the Nile, Tigris-Euphrates, Indus, and Yellow rivers?",
+      "choices": [
+        "Seasonal river silt renewed fertile soils while freshwater supported irrigation and boat transport.",
+        "River valleys had zero floods, droughts, or insects anywhere in the ancient world.",
+        "Every ancient river flowed directly into the same inland Mediterranean sea basin.",
+        "Early hunters could only craft stone tools near sandy river beaches."
+      ],
+      "answerIndex": 0,
+      "explain": "Alluvial silt, irrigation water, and water transport made major river valleys natural cradles of early agriculture.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h7",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "historiography_oral",
+        "cultural_media_history",
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A biography of Abenaki basketmaker Jeanne Brink explains how ash-splint weaving preserves language, ecology, and community memory. What is the Main Idea?",
+      "choices": [
+        "Traditional Abenaki basketry sustains ecological knowledge, cultural memory, and community identity across generations.",
+        "Black ash trees grow in damp Vermont wetlands near slow-moving woodland streams.",
+        "Traditional Native American art forms and natural woodworking skills in New England.",
+        "Jeanne Brink taught many basketmaking workshops at Vermont museums and schools."
+      ],
+      "answerIndex": 0,
+      "explain": "The main idea unifies all key details into one complete claim rather than naming a single fact or topic.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h8",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_early"
+      ],
+      "subfield_tags": [
+        "archaeology"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In a RACE response about why ancient Mesopotamians invented cuneiform writing, which element is missing if a student writes only a topic sentence and a quote?",
+      "choices": [
+        "The 'E' (Explain)—unpacking in your own words how the quote proves accounting needs sparked writing.",
+        "The 'R' (Restate)—since quotes always count as restating the question automatically.",
+        "A Bibliography page, because every short paragraph requires five separate reference books.",
+        "Personal opinions stating whether clay tablets looked cooler than Egyptian papyrus scrolls."
+      ],
+      "answerIndex": 0,
+      "explain": "Without 'E' (Explain), your citation floats unanalyzed—always explain HOW your proof answers the prompt.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-c1",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A student proposes shorter homework loads on concert nights, and a critic replies, 'You want to cancel all learning forever!' Which fallacy is that?",
+      "choices": [
+        "Straw Man—twisting a moderate proposal into an absurd extreme to knock it down easily.",
+        "Post Hoc—assuming concert nights directly caused lower homework scores last spring.",
+        "Bandwagon—arguing the rule must pass solely because most middle-schoolers voted for it.",
+        "Ad Hominem—mocking the student's musical instrument instead of answering the proposal."
+      ],
+      "answerIndex": 0,
+      "explain": "Distorting a nuanced proposal ('lighter load on concert nights') into an extreme caricature is a Straw Man.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-c2",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "During a city zoning hearing, a speaker says, 'Ignore Sam's housing affordability study—he rents an apartment and rides a bike!' Which fallacy is this?",
+      "choices": [
+        "Ad Hominem—attacking the researcher's personal traits instead of testing the study's data.",
+        "False Dilemma—insisting the city must either build skyscrapers or tear down every park.",
+        "Slippery Slope—predicting one zoning change will destroy every suburban street nationwide.",
+        "Appeal to Emotion—sharing sad stories about families facing winter heating bills."
+      ],
+      "answerIndex": 0,
+      "explain": "Ad Hominem dodges verifiable evidence by attacking who the messenger is.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-c3",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_early",
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What enduring constitutional principle did England's 1215 Magna Carta establish even though it initially protected elite barons?",
+      "choices": [
+        "Rule of law—even the monarch is bound by written legal limits and cannot tax arbitrarily.",
+        "Universal adult voting rights for every peasant, woman, and merchant in medieval England.",
+        "Abolition of hereditary monarchy in favor of an elected parliament every two years.",
+        "Complete separation of medieval parish churches from all village land disputes."
+      ],
+      "answerIndex": 0,
+      "explain": "Magna Carta planted the core seed of constitutionalism: rulers themselves must obey established law.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-c4",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "An unfamiliar website with slick graphs claims a local ballot measure will bankrupt schools. What should you do FIRST?",
+      "choices": [
+        "Leave the site and open a new tab to check who funds it and what nonpartisan audits report.",
+        "Read the site's own 'Mission & Values' page carefully to see if it sounds trustworthy.",
+        "Accept the graphs automatically if the web address ends in '.org' instead of '.com.'",
+        "Share the graph on class chat first and ask classmates whether it feels alarming."
+      ],
+      "answerIndex": 0,
+      "explain": "Lateral reading checks outside funding and independent reporting right away instead of trusting self-descriptions.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-c5",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did Tang and Song Dynasty China's civil service exam system differ from hereditary European feudal nobility?",
+      "choices": [
+        "Merit exams recruited trained scholar-officials by mastery of texts rather than solely noble birth.",
+        "Tang exams let every peasant woman and foreign sailor vote directly for the emperor.",
+        "European feudal knights had to pass annual written calligraphy tests before holding land.",
+        "Song Dynasty emperors abolished all written laws and let village councils set national taxes."
+      ],
+      "answerIndex": 0,
+      "explain": "While wealthy families still had study advantages, civil service exams built a merit-oriented state bureaucracy.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-c6",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "An influencer tells viewers, 'Two million followers already signed this petition—so it has to be right!' Which fallacy is being used?",
+      "choices": [
+        "Bandwagon—treating popularity alone as proof of truth or sound public policy.",
+        "Straw Man—exaggerating rival lawmakers' statements about petition signature deadlines.",
+        "Post Hoc—claiming the petition went viral right after an unrelated weather alert.",
+        "Hasty Generalization—surveying only two students inside one single eighth-grade hallway."
+      ],
+      "answerIndex": 0,
+      "explain": "Bandwagon confuses crowd size with factual accuracy; huge groups can still share flawed claims.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-c7",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did the Roman Republic elect TWO consuls for one-year terms with mutual veto power?",
+      "choices": [
+        "Short shared authority prevented any single executive leader from seizing permanent royal power.",
+        "One consul oversaw winter weather forecasts while the other directed theater festivals.",
+        "Roman citizens preferred doubling government salaries whenever frontier trade expanded.",
+        "Having two consuls guaranteed enslaved workers and women could cast Senate ballots."
+      ],
+      "answerIndex": 0,
+      "explain": "Dual consuls, short terms, and veto powers were early institutional checks against one-person tyranny.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-c8",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A flyer arguing against teen library hours cites one noisy Friday evening while ignoring 180 quiet, productive afternoons. What bias is this?",
+      "choices": [
+        "Cherry-picking—selecting one dramatic outlier while hiding broader representative evidence.",
+        "Historical empathy—stepping inside librarians' shoes to map competing community needs.",
+        "Corroboration—comparing three independent attendance records to test a claim fairly.",
+        "Active recall—quizzing voters from memory before reading the annual library report."
+      ],
+      "answerIndex": 0,
+      "explain": "Cherry-picking distorts reality by spotlighting a single exception while concealing the overall trend.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-c1",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "An AI assistant writes a crisp quote attributed to Locke's *Second Treatise*, page 88. Before citing it, what must SIFT's 'T' (Trace) step do?",
+      "choices": [
+        "Check the genuine published text directly—AI models routinely invent plausible-looking quotes and page numbers.",
+        "Ask the same chatbot if it is certain, and trust the citation if it replies confidently.",
+        "Cite the AI tool's real-looking book title anyway since digital assistants check library catalogs automatically.",
+        "Keep the quote without quotation marks so any small wording errors go unnoticed."
+      ],
+      "answerIndex": 0,
+      "explain": "Tracing back to the actual primary text catches fabricated AI quotes and protects scholarly integrity.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-c2",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A 17th-century royalist pamphleteer argues: 'Either subjects obey an absolute monarch unquestioningly, or society collapses into bloody anarchy.' Which fallacy is this?",
+      "choices": [
+        "False Dilemma—ignoring constitutional limits, parliaments, and federated checks between those two extremes.",
+        "Slippery Slope—showing step-by-step historical proof of how taxes triggered civil riots.",
+        "Red Herring—changing the topic from royal authority to foreign spice tariffs abruptly.",
+        "Post Hoc—blaming printed pamphlets for starting a fire in London's royal dockyards."
+      ],
+      "answerIndex": 0,
+      "explain": "Forcing an extreme binary ('absolute monarchy or total anarchy') erases viable constitutional systems.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-c3",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What tension did Olympe de Gouges (1791) and Mary Wollstonecraft (1792) expose inside Enlightenment natural-rights declarations?",
+      "choices": [
+        "Documents proclaiming 'universal' rights systematically excluded women from legal property, education, and citizenship.",
+        "Enlightenment writers opposed printed books and argued literacy belonged exclusively to hereditary kings.",
+        "Eighteenth-century women demanded absolute monarchy rather than constitutional rights or fair schooling.",
+        "Natural-rights philosophy already guaranteed equal voting ballots to every adult in 1789 France."
+      ],
+      "answerIndex": 0,
+      "explain": "Applying a Gender Lens reveals how 'universal' civic language carried hidden exclusions challenged from day one.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-c4",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Asked why a proposed law cuts transit funding for rural towns, a speaker replies, 'Why aren't we celebrating our state's maple syrup exports?' Which fallacy is this?",
+      "choices": [
+        "Red Herring—introducing an unrelated upbeat topic to divert attention from the tough question.",
+        "Steel-Manning—fairly summarizing rural commuters' strongest transit concern before answering it.",
+        "Hasty Generalization—citing statistics from one small Vermont village to judge the entire country.",
+        "Post Hoc—arguing that maple syrup exports directly caused rural bus routes to shrink."
+      ],
+      "answerIndex": 0,
+      "explain": "A Red Herring throws an irrelevant distraction onto the trail so listeners forget the unanswered question.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-c5",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did both the Ottoman millet system and Mughal Emperor Akbar's *sulh-i-kul* policy address governing multi-religious empires?",
+      "choices": [
+        "Both granted regulated autonomy or tolerance to diverse religious communities to strengthen imperial stability.",
+        "Both forced immediate uniform conversion of every subject within one year of conquest.",
+        "Both abolished central taxation entirely and let merchant guilds appoint provincial governors.",
+        "Both copied the 1787 U.S. Constitution's separation of powers word-for-word in 1575."
+      ],
+      "answerIndex": 0,
+      "explain": "Managing religious diversity pragmatically lowered rebellion friction and sustained vast multi-ethnic empires.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-c6",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In a debate speech, when does citing a moving personal story strengthen Logos + Pathos ethically rather than committing Appeal to Emotion?",
+      "choices": [
+        "When the story illustrates a documented trend backed by representative data and fair counter-evidence.",
+        "When the speaker invents an extreme fictional tale to stop listeners from checking actual statistics.",
+        "Whenever the story makes the audience cry loudly enough to skip cross-examination questions.",
+        "Personal stories are always fallacious and never belong in persuasive civic speeches."
+      ],
+      "answerIndex": 0,
+      "explain": "Ethical rhetoric anchors human empathy in verified representative proof rather than using emotion to hide missing data.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-c7",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "'If the town requires compost bins at restaurants, within two years officials will outlaw backyard barbecues!' Why is this a Slippery Slope?",
+      "choices": [
+        "It leaps from a modest waste rule to an extreme ban with zero causal proof linking the intermediate steps.",
+        "It backs every predicted stage of regulatory expansion with three historical Vermont case studies.",
+        "It attacks restaurant owners' personal character rather than debating municipal waste costs.",
+        "It cites a tiny sample of two backyard cookouts to generalize about statewide air quality."
+      ],
+      "answerIndex": 0,
+      "explain": "A Slippery Slope asserts inevitable catastrophe while omitting any credible mechanism connecting Step A to Disaster Z.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-c8",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_modern",
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "peace_conflict_studies",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why was the 1791–1804 Haitian Revolution a radical turning point in Atlantic civic history?",
+      "choices": [
+        "Formerly enslaved people overthrew plantation slavery and founded the first independent Black republic, testing Enlightenment ideals.",
+        "French royalists peacefully handed Saint-Domingue independence in 1789 without any plantation conflict.",
+        "Haitian leaders rejected written constitutions and refused to engage Atlantic diplomatic networks.",
+        "Neighboring empires immediately rewarded Haiti with zero-interest trade loans and open recognition."
+      ],
+      "answerIndex": 0,
+      "explain": "Haiti pushed 'universal human rights' past European hypocrisy, inspiring liberation movements while facing imperial retaliation.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-h5",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In an essay arguing Enlightenment ideas spread unevenly, how should you open your counterargument paragraph?",
+      "choices": [
+        "Acknowledge compellingly how salon print networks and coffeehouses did expand middle-class literacy before weighing persistent exclusions.",
+        "Mock historians who study Enlightenment coffeehouses for wasting time on trivial European beverages.",
+        "Skip mentioning literacy or print networks entirely so your essay sounds completely one-sided.",
+        "Declare that Enlightenment ideas had zero measurable influence on any constitution anywhere."
+      ],
+      "answerIndex": 0,
+      "explain": "Fairly steel-manning the best counter-evidence before weighing its limits makes your argument far stronger.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-c1",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Pressed on violating press-freedom rules, an official snaps, 'The previous administration leaked memos too!' Which fallacy is this?",
+      "choices": [
+        "Tu Quoque ('Whataboutism')—deflecting scrutiny by pointing at a rival's flaws instead of answering the charge.",
+        "Circular Reasoning—proving press rules are fair because the press rules follow fair procedures.",
+        "False Authority—quoting a retired baseball coach as an expert on First Amendment case law.",
+        "Sunk-Cost Fallacy—refusing to repeal an outdated law because drafting it took ten months."
+      ],
+      "answerIndex": 0,
+      "explain": "Tu Quoque ('you too') tries to dodge accountability via hypocrisy accusations without refuting the actual evidence.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-c2",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Headline A: 'Protesters Block Bridge Over Wage Bill.' Headline B: 'Chaos Traps Drivers as Activists Seize Bridge.' What analytical point holds?",
+      "choices": [
+        "Action verbs ('seize') and crisis nouns ('chaos') pre-frame public blame before readers learn any policy context.",
+        "Headline B must be factually invented because news outlets never frame verified events differently.",
+        "Headline A proves journalists should avoid reporting any traffic delays during public demonstrations.",
+        "Word choice has negligible impact on readers once both headlines mention the same bridge."
+      ],
+      "answerIndex": 0,
+      "explain": "Lexical framing steers audience sympathy immediately; comparing multiple headlines exposes framing choices.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-c3",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "During seminar, a student spots a weak Slippery Slope in an editorial opposing surveillance drones and declares, 'That proves surveillance drones are totally safe!' What error did the student commit?",
+      "choices": [
+        "The Fallacy Fallacy—assuming a conclusion must be false purely because one writer defended it poorly.",
+        "Tu Quoque—accusing the editorial author of owning a personal camera drone at home.",
+        "False Analogy—comparing municipal police drones directly to nineteenth-century weather balloons.",
+        "Steel-Manning—reconstructing the strongest privacy argument before evaluating civic safeguards."
+      ],
+      "answerIndex": 0,
+      "explain": "Spotting a bad argument invalidates that specific proof, NOT the conclusion—you still must evaluate real evidence.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-c4",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Identify the flaw in: 'Emergency detention without trial is constitutional whenever national security requires suspending constitutional limits.'",
+      "choices": [
+        "Circular Reasoning—assuming the very legal authority it is supposed to prove without independent justification.",
+        "False Authority—citing a constitutional law professor's peer-reviewed Supreme Court treatise.",
+        "Bandwagon—claiming emergency detention works because citizens voted unanimously in a referendum.",
+        "Ad Hominem—mocking defense attorneys' clothing inside a federal appellate courtroom."
+      ],
+      "answerIndex": 0,
+      "explain": "Circular reasoning loops its conclusion back into its premise, proving nothing.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-c5",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A wartime poster pairs a shadowed enemy silhouette with the slogan 'Silence Means Safety—Ask No Questions!' Which techniques combine here?",
+      "choices": [
+        "Fearmongering and Glittering Generality ('safety') engineered to shut down democratic questioning.",
+        "Balanced Steel-Manning paired with transparent congressional oversight statistics.",
+        "Historiographical synthesis comparing competing academic explanations of military alliances.",
+        "Active recall and metacognitive rubric checking for wartime news editors."
+      ],
+      "answerIndex": 0,
+      "explain": "Propaganda pairs fear with undefined virtue slogans specifically to short-circuit critical scrutiny.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-c6",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What central concern united Anti-Federalists opposing ratification of the 1787 U.S. Constitution prior to the Bill of Rights?",
+      "choices": [
+        "Fear that a distant, strong central government lacked explicit written protections for individual and state liberties.",
+        "Desire to crown a hereditary American monarch to command a permanent standing peacetime army.",
+        "Insistence that the federal government abolish all state courts and municipal town meetings.",
+        "Belief that written constitutions were unnecessary once Parliament governed from London."
+      ],
+      "answerIndex": 0,
+      "explain": "Anti-Federalist pressure directly drove ratification of the first ten amendments—the Bill of Rights.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-c7",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do media analysts flag official phrasing like 'regrettable civilian impacts occurred during operations'?",
+      "choices": [
+        "Actor-less passive voice and euphemism obscure who made the decision and soften concrete human harm.",
+        "Passive voice is grammatically impossible to understand inside twentieth-century English newspapers.",
+        "Official briefings always use euphemisms solely to keep sentences under twelve words long.",
+        "Replacing active verbs with passive verbs makes casualty audits more transparent for voters."
+      ],
+      "answerIndex": 0,
+      "explain": "Asking 'WHO did what to WHOM?' strips away bureaucratic framing and restores causal accountability.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-c8",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In Systems Thinking, why do independent journalism, open courts, and competitive elections act as 'balancing feedback loops' in a republic?",
+      "choices": [
+        "They surface policy failures and abuses early, pushing power back toward accountability before crises compound.",
+        "They reinforce executive power exponentially until every rival branch dissolves automatically.",
+        "They guarantee zero political disagreement or messy public compromise ever happens.",
+        "They create perverse incentives that reward hiding municipal budget errors from voters."
+      ],
+      "answerIndex": 0,
+      "explain": "Balancing feedback loops detect drift and supply corrective pressure—the engine of self-correcting democracy.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-e7",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did Alexander Hamilton's 1790 plan to assume state Revolutionary War debts spark fierce sectional debate?",
+      "choices": [
+        "States like Virginia that had already paid most debts resented subsidizing heavily indebted northern states and speculators.",
+        "Hamilton proposed refusing to pay any foreign or domestic creditors so the new nation started debt-free.",
+        "Northern port merchants opposed national credit because they preferred trading strictly in barter furs.",
+        "The U.S. Constitution explicitly outlawed issuing federal treasury bonds or customs tariffs."
+      ],
+      "answerIndex": 0,
+      "explain": "Hamilton's credit plan stabilized national finance while fueling sharp regional, class, and constitutional conflict.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-h3",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "After citing Jill Lepore's *These Truths* in full in Note 1, what is the exact Chicago shortened repeat note for page 214?",
+      "choices": [
+        "Lepore, *These Truths*, 214. (Last, *Short Title*, page)",
+        "Jill Lepore, *These Truths*, p. 214. (First Last + p.)",
+        "Lepore (2018), page 214. (Author-Year + word page)",
+        "Lepore, \"These Truths,\" 214. (Quotes around book title)"
+      ],
+      "answerIndex": 0,
+      "explain": "Shortened Chicago repeat notes use Last Name, *Short Title*, bare page number, and a closing period.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-h4",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What makes an upper-school Chicago Annotated Bibliography entry stand out from a basic summary list?",
+      "choices": [
+        "It combines brief summary with an honest method/limit audit and its exact role in your paper.",
+        "It copies the book's back-cover publisher blurb verbatim directly underneath an alphabetized Chicago citation entry.",
+        "It avoids noting any methodological limitations or perspective biases inside peer-reviewed university history books.",
+        "It omits publication cities and years so readers focus strictly on your personal writing reactions."
+      ],
+      "answerIndex": 0,
+      "explain": "Summary + Credibility/Limits Audit + Research Role turns an annotated bibliography into active research planning.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-h5",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which outline structure achieves genuine multi-source synthesis on 'Why U.S. Wars Outlast Official Timelines'?",
+      "choices": [
+        "Thematic sections (Fiscal Debt, Veteran Health, Regional Blowback) putting 3+ sources in direct conversation inside each section.",
+        "Three isolated sections titled 'Summary of Book A,' 'Summary of Article B,' and 'Summary of Speech C.'",
+        "Relying on a single favorite documentary while adding four unused books to the final bibliography.",
+        "Listing chronological battle dates from 1775 to 2020 without advancing a unifying thesis."
+      ],
+      "answerIndex": 0,
+      "explain": "Thematic grouping puts competing archives and scholars into dialogue to prove your original claim.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-h7",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "When you reverse-outline a finished 6-page paper and notice Paragraphs 2 and 5 prove the exact same point, what should you do?",
+      "choices": [
+        "Merge their strongest evidence into one tighter section and use the freed space to deepen analysis or counterclaims.",
+        "Leave both paragraphs intact so the paper keeps a higher total page count before submission.",
+        "Swap their order randomly so readers might not notice the repeated argument.",
+        "Delete all Chicago footnotes from Paragraph 5 so it looks distinct from Paragraph 2."
+      ],
+      "answerIndex": 0,
+      "explain": "Reverse outlining surfaces structural repetition so every paragraph advances your thesis distinctly.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-h8",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do historians compare soldiers' immediate frontline letters against public memoirs written 30 years later?",
+      "choices": [
+        "Comparing raw contemporaneous shock with later retrospective framing reveals how memory and postwar politics reshape storytelling.",
+        "Frontline letters are always completely objective while later memoirs are always deliberate lies.",
+        "Postwar memoirs eliminate any need to read wartime letters, unit logs, or casualty rolls.",
+        "Soldiers' perceptions never shift between active combat and peacetime decades later."
+      ],
+      "answerIndex": 0,
+      "explain": "Reading immediate accounts beside later memoirs unpacks both lived experience and how memory evolves over time.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g6-nara-preamble",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "NARA",
+        "license": "USGov-Public-Domain",
+        "canonical_url": "https://www.archives.gov/founding-docs/constitution-transcript"
+      },
+      "prompt": "Why did the framers open the 1787 Constitution with the phrase 'We the People' rather than listing individual monarchs or state governors?",
+      "choices": [
+        "To state the principle of popular sovereignty: government power comes from the consent of the governed.",
+        "To announce that all existing state governments would be abolished immediately upon ratification.",
+        "To require every citizen to serve as a full-time judge in the federal Supreme Court.",
+        "To establish that only international treaties could create laws inside the United States."
+      ],
+      "answerIndex": 0,
+      "explain": "'We the People' signals popular sovereignty — the idea that legitimate political authority originates with citizens rather than a hereditary ruler.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g6-loc-townmeeting",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "LOC",
+        "license": "Public Domain",
+        "canonical_url": "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/"
+      },
+      "prompt": "How does a traditional Vermont Town Meeting differ from how laws are passed in the U.S. Congress?",
+      "choices": [
+        "Residents debate and vote directly on local policies instead of only through elected national representatives.",
+        "Town meetings forbid citizens from speaking unless they hold a federal Senate seat.",
+        "Town meetings pass international trade treaties while Congress manages local school buses.",
+        "Only appointed royal governors are permitted to cast ballots at annual town meetings."
+      ],
+      "answerIndex": 0,
+      "explain": "New England town meetings are a classic example of direct local democracy, whereas the U.S. Congress operates as a representative republic.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g8-loc-magnacarta",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "geo",
+        "world_early"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "demography_urban"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 4,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "LOC",
+        "license": "Public Domain",
+        "canonical_url": "https://www.loc.gov/exhibits/magna-carta-muse-and-mentor/"
+      },
+      "prompt": "When historians analyze Clause 39 of the 1215 Magna Carta, why do they note both its significance and its original limits?",
+      "choices": [
+        "It established that even a king is bound by law, though in 1215 'free men' excluded most serfs and women.",
+        "It immediately granted every peasant and serf in medieval Europe equal seats in Parliament.",
+        "It abolished all medieval monarchies and replaced England with a direct democracy overnight.",
+        "It applied strictly to overseas shipping tariffs along the Silk Road and Indian Ocean."
+      ],
+      "answerIndex": 0,
+      "explain": "Magna Carta planted the seed of due process and rule of law, while historically applying first to feudal barons and 'free men' rather than the entire population.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g9-avalon-rights",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 5,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Avalon_Project",
+        "license": "Public Domain",
+        "canonical_url": "https://avalon.law.yale.edu/18th_century/rightsof.asp"
+      },
+      "prompt": "How did revolutionary thinkers like Olympe de Gouges and Haitian revolutionaries evaluate the 1789 Declaration of the Rights of Man?",
+      "choices": [
+        "They challenged its contradiction: claiming 'universal' natural rights while excluding women and enslaved people.",
+        "They praised it for immediately granting full voting rights to women and abolishing colonial slavery in 1789.",
+        "They argued that feudal nobility should be restored with hereditary tax exemptions across France.",
+        "They rejected written constitutions entirely in favor of unchecked absolute monarchy."
+      ],
+      "answerIndex": 0,
+      "explain": "Both Olympe de Gouges (1791) and leaders in Saint-Domingue/Haiti exposed the gap between Enlightenment rhetoric of universal rights and the reality of legal exclusion.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g12-nara-eisenhower",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "world_modern",
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 5,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "NARA",
+        "license": "USGov-Public-Domain",
+        "canonical_url": "https://www.archives.gov/milestone-documents/president-dwight-d-eisenhowers-farewell-address"
+      },
+      "prompt": "Why does Eisenhower's 1961 Farewell Address carry unusual weight for historians studying the institutional costs of permanent defense spending?",
+      "choices": [
+        "As a five-star general and Cold War president, he warned from firsthand experience that unchecked defense lobbies could distort democracy.",
+        "He was a lifelong pacifist who demanded the immediate disbanding of every branch of the U.S. military.",
+        "He delivered the speech secretly to foreign ambassadors rather than to the American public.",
+        "He argued that Congress should never review or audit federal military budgets."
+      ],
+      "answerIndex": 0,
+      "explain": "Eisenhower acknowledged the need for defense during the Cold War, making his warning about the 'military-industrial complex' especially credible as a call for alert, informed citizenship.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "oer-g12-loc-fed51",
+      "primary_domain": "civics",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 4,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "LOC",
+        "license": "Public Domain",
+        "canonical_url": "https://guides.loc.gov/federalist-papers/text-51-60"
+      },
+      "prompt": "In Federalist No. 51, how does James Madison argue the U.S. Constitution prevents any single branch of government from becoming tyrannical?",
+      "choices": [
+        "By dividing power across separate branches and giving each branch constitutional tools to check the others.",
+        "By assuming elected leaders will always act like selfless angels without institutional limits.",
+        "By concentrating all legislative, executive, and judicial powers inside a single national council.",
+        "By eliminating elections so officials never face competing political ambitions."
+      ],
+      "answerIndex": 0,
+      "explain": "Madison's core institutional insight is that structural separation of powers and mutual checks channel competing ambitions into protecting liberty.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g12-nara-lincoln",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 5,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "NARA",
+        "license": "USGov-Public-Domain",
+        "canonical_url": "https://www.archives.gov/milestone-documents/president-abraham-lincolns-second-inaugural-address"
+      },
+      "prompt": "What makes Lincoln's 1865 Second Inaugural Address a landmark text for evaluating the human and moral costs of war?",
+      "choices": [
+        "Rather than boasting of military triumph, Lincoln emphasizes shared national responsibility, long-term care for veterans and families, and reconciliation.",
+        "Lincoln celebrates war as an inexpensive way to settle constitutional disagreements quickly.",
+        "Lincoln announces that the federal government bears zero responsibility for injured soldiers or widows.",
+        "Lincoln argues that slavery had no connection to the outbreak of the American Civil War."
+      ],
+      "answerIndex": 0,
+      "explain": "Lincoln explicitly names slavery as the war's root cause while reminding citizens that war's true costs endure long after battles end — in wounds, widows, orphans, and civic rebuilding.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "sf-pubhist-2",
+      "primary_domain": "civics",
+      "secondary_domains": [
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "public_history",
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        6,
+        8,
+        12
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "canonical_url": "https://www.loc.gov/programs/veterans-history-project/"
+      },
+      "prompt": "Why does the Library of Congress Veterans History Project collect firsthand audio interviews alongside official military orders?",
+      "choices": [
+        "Oral histories preserve everyday human experiences and moral perspectives that official command memos often omit.",
+        "Official military records never include dates, troop numbers, or geographic locations.",
+        "Audio interviews replace the need to corroborate any written historical documents.",
+        "The project only interviews political leaders who never served in uniform."
+      ],
+      "answerIndex": 0,
+      "explain": "Pairing oral history with institutional archives gives historians a fuller, more human account of historical events.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    }
+  ]
+}

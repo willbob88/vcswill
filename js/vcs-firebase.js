@@ -511,6 +511,7 @@ function createDefaultCreatureSlot(domainId) {
     branch: null,
     biomeSkin: domainId === "geo" ? "default" : null,
     unlockedBiomes: domainId === "geo" ? ["default"] : [],
+    equippedRelic: null,
     equipped: { headgear: null, aura: null, frame: null, charm: null }
   };
 }
@@ -700,6 +701,8 @@ function sanitizeProfile(raw) {
       ribbons: Array.isArray(migrated.accolades?.ribbons) ? migrated.accolades.ribbons : [],
       medals: (migrated.accolades?.medals && typeof migrated.accolades.medals === "object") ? migrated.accolades.medals : {},
       trophies: Array.isArray(migrated.accolades?.trophies) ? migrated.accolades.trophies : [],
+      subfieldMeters: (migrated.accolades?.subfieldMeters && typeof migrated.accolades.subfieldMeters === "object") ? migrated.accolades.subfieldMeters : {},
+      unlockedRelics: Array.isArray(migrated.accolades?.unlockedRelics) ? migrated.accolades.unlockedRelics : [],
       relicProgress: Number(migrated.accolades?.relicProgress) || 0,
       founderRelic: migrated.accolades?.founderRelic || null
     },

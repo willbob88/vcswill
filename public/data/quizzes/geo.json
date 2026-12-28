@@ -1,0 +1,1370 @@
+{
+  "schema_version": "1.0.0",
+  "primary_domain": "geo",
+  "count": 45,
+  "items": [
+    {
+      "id": "qc-geo-1",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "USGS / C3 Framework",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why does every flat world map (such as Mercator or Robinson) contain some distortion?",
+      "choices": [
+        "Flattening a curved 3D sphere onto a 2D plane inevitably stretches area, shape, distance, or direction.",
+        "Cartographers intentionally hide mountain ranges to keep maps easy to print.",
+        "Earth's continents drift several hundred miles every decade, making maps outdated overnight.",
+        "Only satellite cameras can show latitude lines accurately on flat paper."
+      ],
+      "answerIndex": 0,
+      "explain": "Every map projection trades off accuracy in at least one geometric property—Mercator preserves compass angles for sailing but dramatically inflates Greenland and polar regions.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-geo-2",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "USGS Water Science",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which major watershed drains western Vermont—including South Burlington and the Winooski River—northward toward the St. Lawrence River?",
+      "choices": [
+        "The Lake Champlain Basin",
+        "The Connecticut River Basin",
+        "The Hudson Bay Tundra Basin",
+        "The Chesapeake Estuary Basin"
+      ],
+      "answerIndex": 0,
+      "explain": "Western Vermont rivers such as the Winooski, Lamoille, and Otter Creek flow into Lake Champlain, which drains north via the Richelieu River into the St. Lawrence.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-geo-3",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "USGS / Geography for Life",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How does a mountain range create a 'rain shadow' desert on its leeward (downwind) side?",
+      "choices": [
+        "Moist air rises and drops precipitation on the windward slope, leaving dry air to descend on the opposite side.",
+        "Mountain peaks block sunlight all year so clouds cannot form downwind.",
+        "Ocean currents reverse direction whenever they touch a coastal mountain chain.",
+        "Glaciers absorb all rainfall before it can reach lower valleys."
+      ],
+      "answerIndex": 0,
+      "explain": "Orographic lift forces moist air upward to cool and condense on the windward slope, creating arid rain shadows like the Great Basin east of the Sierra Nevada or the Gobi north of the Himalayas.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-geo-4",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Terrace farming in the Andes Mountains and rice paddies in Southeast Asia are classic examples of which geographic theme?",
+      "choices": [
+        "Human-environment interaction: modifying steep landscapes to retain water and grow crops.",
+        "Absolute location: measuring exact longitude west of Greenwich.",
+        "Superimposed borders: dividing nations along straight geometric lines.",
+        "Suburban sprawl: expanding highway rings around coastal megacities."
+      ],
+      "answerIndex": 0,
+      "explain": "Terracing slows soil erosion and traps rainwater on steep slopes, showing how societies adapt to and reshape physical terrain.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-geo-5",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did seasonal monsoon winds shape Indian Ocean trade networks before steamships?",
+      "choices": [
+        "Predictable wind reversals allowed merchants to sail reliably between East Africa, Arabia, India, and Southeast Asia in set seasons.",
+        "Monsoons permanently blocked ships from crossing the Arabian Sea, forcing all trade overland.",
+        "Monsoon winds only blew westward, so ships could never return to India.",
+        "Monsoons froze Indian Ocean ports for six months each winter."
+      ],
+      "answerIndex": 0,
+      "explain": "Predictable monsoon reversals turned the Indian Ocean into a dependable maritime highway and fostered multicultural merchant diaspora communities in port cities.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-geo-6",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "civics",
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "demography_urban",
+        "environmental_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In migration geography, which of the following is an example of a 'push factor'?",
+      "choices": [
+        "Prolonged drought, famine, or armed conflict forcing families to leave their home region.",
+        "Higher wages and affordable farmland in a destination city.",
+        "Religious freedom guaranteed by a neighboring country's constitution.",
+        "Family networks already settled in a welcoming port town."
+      ],
+      "answerIndex": 0,
+      "explain": "Push factors compel people to leave their origin (conflict, drought, persecution), whereas pull factors attract migrants to a destination (jobs, safety, family ties).",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-geo-7",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "cultural_media_history",
+        "environmental_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why have many of the world's largest megacities historically developed along river deltas and natural harbors?",
+      "choices": [
+        "Freshwater, fertile alluvial soil, and low-cost water transport supported dense trade and food supplies.",
+        "Deltas are completely immune to seasonal flooding and storm surges.",
+        "Inland mountains are legally off-limits to permanent towns.",
+        "Harbors generate electricity automatically without infrastructure."
+      ],
+      "answerIndex": 0,
+      "explain": "Access to navigable waterways and productive agricultural hinterlands lowered transport costs and anchored commercial hubs—though coastal deltas also face climate risks today.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-geo-8",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "world_early",
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What is a 'superimposed boundary' in political geography?",
+      "choices": [
+        "A border drawn by an outside power that ignores existing ethnic, linguistic, or cultural communities on the ground.",
+        "A natural mountain ridge that separates two ancient kingdoms.",
+        "A maritime trade lane agreed upon by coastal fishing towns.",
+        "A historical wall that no longer serves any political function."
+      ],
+      "answerIndex": 0,
+      "explain": "Superimposed borders—such as many drawn during the 1884–1885 Berlin Conference in Africa—often split communities across states and fueled long-term geopolitical conflict.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "exp-g6-geo-001",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban",
+        "cultural_media_history",
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why does Greenland look roughly the same size as Africa on a standard Mercator map?",
+      "choices": [
+        "It preserves compass angles for sailing but inflates landmasses near the poles.",
+        "It shrinks landmasses located near the equator to save printing space.",
+        "It uses an equal-area grid that exaggerates tropical forest regions.",
+        "It aligns continents strictly by population density instead of land area."
+      ],
+      "answerIndex": 0,
+      "explain": "Compare latitude lines near the equator versus near the Arctic Circle.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g6-geo-002",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which TODALS element translates one inch on a map into real-world miles or kilometers?",
+      "choices": [
+        "Scale — the proportional bar or ratio connecting map distance to Earth distance.",
+        "Legend — the key explaining symbols, colors, and boundary line styles.",
+        "Orientation — the compass rose showing cardinal directions on the page.",
+        "Date — the publication year indicating when the map data was collected."
+      ],
+      "answerIndex": 0,
+      "explain": "Look for the small horizontal bar marked in miles or kilometers.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g6-geo-003",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "environmental_history",
+        "peace_conflict_studies",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Building raised floodwalls along a riverfront town is an example of which geographic concept?",
+      "choices": [
+        "Adapting to and modifying the physical environment to manage hazard risk.",
+        "Absolute location measured strictly by latitude and longitude coordinates.",
+        "Cultural diffusion spreading spoken languages across national borders.",
+        "Formal regional boundaries established by international treaty lines."
+      ],
+      "answerIndex": 0,
+      "explain": "Ask whether humans are responding directly to a natural landform or process.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-g1",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why does Africa appear far smaller relative to Greenland on a Mercator map than it truly is on a 3D globe?",
+      "choices": [
+        "Mercator stretches high-latitude land near the poles to keep ocean compass angles straight.",
+        "Africa lost half its coastline area during twentieth-century map updates.",
+        "Greenland sits along the equator where flat paper maps expand warm landmasses.",
+        "Equal-area globes intentionally shrink northern islands so tropical nations look wider."
+      ],
+      "answerIndex": 0,
+      "explain": "Every flat projection makes trade-offs; Mercator keeps navigation angles true by inflating polar land areas.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-g2",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did early Vermont mill towns like Winooski and Bellows Falls grow directly beside river waterfalls?",
+      "choices": [
+        "Falling river water powered waterwheels to saw lumber and grind local grain cheaply.",
+        "Steep waterfalls allowed wooden steamships to sail straight uphill without locks.",
+        "Waterfalls kept winter temperatures warm enough to grow citrus fruit outdoors.",
+        "Mountain cliffs prevented towns from ever building wooden bridges across narrow creeks."
+      ],
+      "answerIndex": 0,
+      "explain": "Physical geography directly shaped settlement—waterfalls supplied reliable mechanical energy before electricity.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-g3",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "On a trail map with a scale of 1 inch = 2 miles, how far is a hike measuring 3.5 inches along the trail?",
+      "choices": [
+        "7 miles, found by multiplying 3.5 map inches by 2 real-world miles per inch.",
+        "1.75 miles, found by dividing the measured map length in half automatically.",
+        "5.5 miles, found by adding the inch measurement and scale number together.",
+        "14 miles, because mountain map scales always double distances on steep trails."
+      ],
+      "answerIndex": 0,
+      "explain": "Scale bars convert measured map distance directly into real-world ground distance (3.5 × 2 = 7 miles).",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-g4",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How do restored riverside floodplains protect downstream Vermont towns during heavy summer rainstorms?",
+      "choices": [
+        "Broad grassy floodplains absorb and slow excess water before it surges into downtown streets.",
+        "Floodplains act like concrete walls that push river water downstream twice as fast.",
+        "Wetland plants evaporate entire storm rivers within five minutes of heavy rain.",
+        "Clearing all trees beside riverbanks strengthens soil roots and stops riverbank erosion."
+      ],
+      "answerIndex": 0,
+      "explain": "Natural floodplains store flood energy and slow water velocity, lowering damage downstream.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-g5",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "demography_urban",
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why does Quito, Ecuador stay cool year-round despite sitting right on the tropical Equator?",
+      "choices": [
+        "Its high elevation above 9,000 feet in the Andes keeps air thinner and cooler.",
+        "Antarctic ocean icebergs drift straight through Ecuador's inland mountain valleys.",
+        "The Equator receives fewer hours of annual sunlight than Vermont's northern border.",
+        "Latitude never influences climate unless a city sits beside the Atlantic Ocean."
+      ],
+      "answerIndex": 0,
+      "explain": "Elevation strongly modifies climate: temperature drops noticeably as altitude climbs, even at the Equator.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-g6",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "If a city transit map highlights suburban commuter rail lines in thick gold while shrinking local bus routes into faint gray lines, what bias might viewers absorb?",
+      "choices": [
+        "Suburban rail looks like the city's primary lifeline while everyday neighborhood bus transit seems minor.",
+        "Viewers will assume buses travel twice as fast as electric commuter trains across town.",
+        "Color and line thickness never influence how readers judge importance on public maps.",
+        "Local buses must carry zero daily riders whenever mapmakers draw them in thin gray."
+      ],
+      "answerIndex": 0,
+      "explain": "Visual hierarchy (line weight and color) embeds priorities into maps—always ask what a mapmaker emphasized.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-g7",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban",
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which pair correctly distinguishes a 'push factor' from a 'pull factor' in human migration?",
+      "choices": [
+        "Prolonged drought destroying harvests (push) versus steady factory jobs and safe schools (pull).",
+        "Warm coastal beaches (push) versus sudden earthquakes collapsing town bridges (pull).",
+        "Higher family wages (push) versus reuniting with relatives in a new city (pull).",
+        "Peaceful local elections (push) versus fertile valley farmland along a calm river (pull)."
+      ],
+      "answerIndex": 0,
+      "explain": "Push factors drive people away from hardship; pull factors attract people toward opportunity or safety.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-g8",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "environmental_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do geographers classify the Champlain Valley as a distinct region from Vermont's high Green Mountain spine?",
+      "choices": [
+        "Its flatter fertile soil, milder lake-moderated climate, and dairy-farming land use differ sharply.",
+        "State laws require travelers to show international passports when crossing county lines.",
+        "The Green Mountains sit inside a completely different continent and time zone from Burlington.",
+        "Geographers only draw region borders along straight north-south highway interstates."
+      ],
+      "answerIndex": 0,
+      "explain": "Regions group areas sharing physical terrain, climate, and human land-use patterns.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-g1",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did predictable Indian Ocean monsoon winds shape pre-1500 maritime commerce between East Africa and India?",
+      "choices": [
+        "Reliable seasonal wind reversals let sailors time round-trip voyages and build cosmopolitan port hubs.",
+        "Constant hurricane gales prevented any ships from crossing the Arabian Sea before 1500.",
+        "Monsoons blew strictly in one direction all year, trapping merchants permanently in India.",
+        "Wind patterns only affected overland silk caravans crossing northern Mongolian plains."
+      ],
+      "answerIndex": 0,
+      "explain": "Predictable wind shifts lowered sea-lane friction and created seasonal layovers where Swahili, Arab, and Indian cultures blended.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-g2",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why does the Inca highway and terrace network disprove the oversimplified claim that 'steep mountains make large empires impossible'?",
+      "choices": [
+        "Engineered stone stairways, suspension bridges, and micro-climate terraces overcame extreme Andean friction.",
+        "The Andes Mountains were actually flat coastal prairies until earthquakes lifted them in 1700.",
+        "Inca rulers governed strictly by ocean warships rather than crossing inland mountain valleys.",
+        "Geography never slows communication or army supply lines inside highland civilizations."
+      ],
+      "answerIndex": 0,
+      "explain": "Terrain creates real friction, yet human engineering and social organization can build thriving highland systems.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-g3",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What geographic barrier did China's north-south Grand Canal overcome starting in the Sui and Tang dynasties?",
+      "choices": [
+        "China's major rivers flowed west-to-east, so the canal linked fertile southern rice deltas to northern capitals.",
+        "The canal tunneled directly through the Himalayas to reach ports along the Mediterranean Sea.",
+        "It drained the Pacific Ocean inland to turn northern deserts into tropical spice forests.",
+        "It separated northern cities completely from southern merchants to stop grain trade."
+      ],
+      "answerIndex": 0,
+      "explain": "Connecting east-flowing rivers along a north-south axis integrated China's agrarian south with its political north.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-g4",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Finding one Chinese porcelain bowl in a 1300 CE East African town proves which careful claim—avoiding Hasty Generalization?",
+      "choices": [
+        "Indian Ocean trade networks connected East African ports directly or indirectly with East Asian goods.",
+        "Chinese emperors militarily conquered every inland kingdom across East Africa in 1300.",
+        "Every Swahili household ate all daily meals exclusively out of imported blue porcelain.",
+        "Local East African potters had completely forgotten how to fire clay cooking vessels."
+      ],
+      "answerIndex": 0,
+      "explain": "Trade artifacts prove commercial connectivity without leaping to unsupported claims of conquest or universal ownership.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-g5",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "world_modern",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did cities like Timbuktu and Gao flourish right along the Sahel border where the Niger River meets the Sahara?",
+      "choices": [
+        "They acted as 'shoreline' exchange ports linking desert camel caravans with river canoes and southern forests.",
+        "The Sahel border sat beside the Atlantic Ocean where massive European galleons docked daily.",
+        "Thick year-round glaciers along the Niger River made overland travel impossible everywhere else.",
+        "Gold mines were dug directly underneath downtown Timbuktu's central university courtyards."
+      ],
+      "answerIndex": 0,
+      "explain": "Transition zones between ecological biomes naturally become high-value trade and intellectual crossroads.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-g6",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did Aztec engineers turn marshy Lake Texcoco into an agricultural powerhouse capable of feeding 200,000 people?",
+      "choices": [
+        "They anchored woven 'chinampa' garden islands packed with rich lake mud for multiple yearly harvests.",
+        "They drained the entire lake basin completely dry using steam-powered iron pumps.",
+        "They imported 100% of their maize by ocean ships sailing from southern Chile.",
+        "They abandoned lake living every spring to hunt buffalo across northern plains."
+      ],
+      "answerIndex": 0,
+      "explain": "Chinampas harnessed nutrient-rich lake silt and constant moisture to yield intensive, resilient urban harvests.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-g7",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "world_early"
+      ],
+      "subfield_tags": [
+        "historiography_oral",
+        "comparative_religion"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Medieval European 'T-O' world maps placed Jerusalem at the exact center and East at the top. What does this teach historians?",
+      "choices": [
+        "Maps mirror a culture's worldview and spiritual priorities, not purely neutral satellite geometry.",
+        "Medieval sailors had zero knowledge that Europe, Asia, and Africa touched the Mediterranean.",
+        "North must always sit at the top of every map because of Earth's magnetic gravity.",
+        "Historical maps hold zero evidentiary value unless drawn with modern GPS coordinates."
+      ],
+      "answerIndex": 0,
+      "explain": "Orientation and centering choices reveal a society's cultural cosmology and geographic purpose.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-g8",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "world_early"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did the Mediterranean Sea reduce political and commercial friction for Rome compared to landlocked empires?",
+      "choices": [
+        "Relatively calm inland sea lanes let Rome ship heavy Egyptian grain cheaply to Italy's cities.",
+        "The Mediterranean was narrow enough for Roman soldiers to walk across stone bridges anywhere.",
+        "Sea shipping carried zero storm risk and required no harbor lighthouses or port taxes.",
+        "Landlocked empires never built roads, postal relays, or river barges before 1500."
+      ],
+      "answerIndex": 0,
+      "explain": "Low-friction maritime bulk transport knitted coastal provinces into one integrated imperial grain market.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-g1",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "demography_urban",
+        "environmental_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did American crops like potatoes, maize, and cassava reshape Afro-Eurasian geography and demographics after 1500?",
+      "choices": [
+        "High-calorie crops thrived in poor or dry soils, fueling major population growth across Europe, Africa, and China.",
+        "New World crops refused to grow outside the Andes and had negligible effect on global diets.",
+        "Potatoes caused immediate global population decline by replacing nutritious wheat fields overnight.",
+        "The Columbian Exchange moved crops strictly from Europe to the Americas with zero return flow."
+      ],
+      "answerIndex": 0,
+      "explain": "American staples unlocked previously marginal farmland, reshaping global population curves while ecosystems collided.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-g2",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do global geographers avoid describing the pre-1492 Americas as 'untouched wilderness' or 'discovered empty lands'?",
+      "choices": [
+        "Tens of millions of Indigenous people actively managed forests, terraces, cities, and trade networks across both continents.",
+        "North and South America contained no forests, rivers, or wild animals before European settlers arrived.",
+        "European cartographers drew accurate satellite maps of the Amazon basin in 1450.",
+        "Indigenous nations never built roads, irrigation canals, or permanent agricultural towns."
+      ],
+      "answerIndex": 0,
+      "explain": "Calling densely populated, actively managed landscapes 'empty' is Eurocentric erasure that contradicts archaeology.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-g3",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "world_modern",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did Atlantic ocean currents and trade winds shape the triangular maritime routes of 1500–1800?",
+      "choices": [
+        "Clockwise wind gyres carried ships south along West Africa, west to the Caribbean, and northeast back to Europe.",
+        "Atlantic sailing ships relied on coal engines that ignored wind direction completely from 1500 onward.",
+        "Prevailing winds blew straight from New York to Lisbon in every season without detouring.",
+        "Ocean currents forced all ships to sail around Antarctica before reaching Caribbean sugar ports."
+      ],
+      "answerIndex": 0,
+      "explain": "Physical wind belts channeled sailing routes, making coastal hubs like Goree, Havana, and Lisbon strategic nodes.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-g4",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "world_modern",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "cultural_media_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did Manila (founded as a Spanish port in 1571) become the geographic linchpin of the first truly global trade circuit?",
+      "choices": [
+        "It connected Pacific silver galleons from Acapulco directly with Chinese silk and porcelain junks.",
+        "It sat along the Mediterranean Strait of Gibraltar controlling Ottoman naval lanes.",
+        "Its inland deserts produced the world's largest silver mines during the sixteenth century.",
+        "It served strictly as a local fishing village isolated from Asian and American shipping."
+      ],
+      "answerIndex": 0,
+      "explain": "Manila bridged the Americas and East Asia across the Pacific, closing the first worldwide commercial loop.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-g5",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What environmental Change vs. Continuity occurred in colonial Caribbean islands between 1500 and 1750?",
+      "choices": [
+        "Massive deforestation for sugar plantations transformed island ecosystems, while tropical climate still shaped seasonal crop cycles.",
+        "Caribbean islands experienced zero ecological change because sugar grew naturally inside untouched rainforests.",
+        "Hurricanes disappeared permanently after plantation owners cleared coastal mangrove swamps.",
+        "Colonial planters shifted away from export cash crops to restore diverse native woodlands by 1700."
+      ],
+      "answerIndex": 0,
+      "explain": "Strong CCOT tracks intense ecological transformation (monoculture deforestation) alongside enduring climate constraints.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-g6",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "environmental_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did 17th-century Little Ice Age cooling interact with political crises across Eurasia (Ming China, Ottoman Empire, Europe)?",
+      "choices": [
+        "Shorter growing seasons cut grain harvests, amplifying famine, tax unrest, and state instability.",
+        "Global cooling froze the entire Equator solid and stopped all Indian Ocean sailing permanently.",
+        "Climate shifts had zero measurable impact on agrarian taxes or peasant revolts before 1900.",
+        "Colder winters automatically doubled rice and wheat harvests across every northern province."
+      ],
+      "answerIndex": 0,
+      "explain": "Environmental shocks acted as stress multipliers—turning existing fiscal and political strains into crises.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-g7",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why is equating Tokugawa Japan's island maritime policy with landlocked Mughal India's frontier policy a weak comparative analogy?",
+      "choices": [
+        "Japan's compact archipelago let the shogunate funnel foreign ships to Nagasaki, whereas vast continental borders faced constant overland migration.",
+        "Mughal India had zero seaports along the Arabian Sea or Bay of Bengal between 1526 and 1707.",
+        "Tokugawa Japan forbade all domestic coastal shipping between Osaka and Edo for two centuries.",
+        "Geographic terrain never influences how states regulate borders, tariffs, or foreign visitors."
+      ],
+      "answerIndex": 0,
+      "explain": "Sound geographic comparison respects how island vs. continental boundaries shape state control options.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-g8",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did both the Qing and Russian empires expand economically across northern Eurasia between 1600 and 1800?",
+      "choices": [
+        "By extending overland administrative posts, tribute fur/grain networks, and river frontiers deep into interior Asia.",
+        "By abandoning continental territory completely to focus solely on Caribbean sugar islands.",
+        "By building transcontinental railroads across Siberia before the year 1700.",
+        "By dissolving central armies and letting independent steppe khanates collect imperial taxes."
+      ],
+      "answerIndex": 0,
+      "explain": "While Western Europeans built maritime empires, Qing and Russian states consolidated massive contiguous land empires.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-g1",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "peace_conflict_studies",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did colonial partition lines drawn across Africa and the Middle East (1884–1920) create long-term postcolonial instability?",
+      "choices": [
+        "Imperial lines cut through historic ethnic and trade corridors while bundling rivals inside extraction-oriented states.",
+        "Colonial mapmakers consulted local town assemblies carefully to align every border with river watersheds.",
+        "Straight borders dissolved automatically the day newly independent nations joined the United Nations.",
+        "Colonial railroads connected inland African capitals horizontally rather than running straight to export ports."
+      ],
+      "answerIndex": 0,
+      "explain": "Extraction-first cartography and export-only rail lines left structural spatial legacies lasting decades.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-g2",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did concreting riverbanks and draining upstream wetlands sometimes increase catastrophic flooding in downstream cities?",
+      "choices": [
+        "Eliminating natural sponge absorption accelerates floodwater volume and speed straight into downstream bottlenecks.",
+        "Wetland soil normally generates extra storm clouds that double rainfall over nearby cities.",
+        "Concrete walls absorb river water permanently until downstream harbors run completely dry.",
+        "Hydrological engineering choices upstream never affect river heights ten miles downstream."
+      ],
+      "answerIndex": 0,
+      "explain": "Watersheds behave as coupled systems—hardening one stretch often transfers amplified flood energy downstream.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-g3",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did the 1785 Land Ordinance's rectangular grid reshape the physical and legal geography of the U.S. Northwest Territory?",
+      "choices": [
+        "It divided Indigenous homelands into uniform square townships for rapid federal sale, ignoring natural terrain and prior claims.",
+        "It preserved Haudenosaunee and Shawnee treaty boundaries permanently west of the Appalachian Mountains.",
+        "It prohibited building roads, public school lots, or private farms west of the Ohio River.",
+        "It followed winding traditional river contours rather than geometric north-south survey squares."
+      ],
+      "answerIndex": 0,
+      "explain": "Imposing an abstract geometric grid turned lived Indigenous territory into standardized commodities for settler sale.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-g4",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do Costs of War scholars analyze defoliants, unexploded ordnance, and damaged water systems alongside battlefield maps?",
+      "choices": [
+        "Ecological devastation and contaminated land continue injuring rural livelihoods and public health generations after ceasefires.",
+        "Modern wars confine all physical destruction strictly inside uninhabited desert training zones.",
+        "Farmland and groundwater aquifers always recover 100% naturally within six months of an armistice.",
+        "Geographic terrain holds zero relevance once military historians count official treaty dates."
+      ],
+      "answerIndex": 0,
+      "explain": "Spatial and ecological scars extend war's human and economic costs decades beyond formal peace treaties.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-g5",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do urban geographers find that historically redlined 1930s U.S. neighborhoods still average noticeably hotter summer temperatures today?",
+      "choices": [
+        "Decades of disinvestment left fewer shade trees and more heat-trapping asphalt—showing durable spatial policy feedback.",
+        "Neighborhoods shaded red on 1930s maps sat closer to the Equator than neighboring blue-shaded streets.",
+        "Modern city planners forbid planting oak or maple trees inside historic urban zip codes.",
+        "Urban heat islands occur randomly with zero correlation to tree canopy or pavement coverage."
+      ],
+      "answerIndex": 0,
+      "explain": "Past housing maps shaped green-space investment for decades, creating persistent urban heat inequalities.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-g6",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do maritime choke points like the Strait of Hormuz, Suez Canal, and Strait of Malacca shape global security policy?",
+      "choices": [
+        "High shares of global energy, grain, and container shipping pass through narrow straits vulnerable to disruption.",
+        "They are the only ocean stretches deep enough for modern cargo vessels to float safely.",
+        "International trade treaties require every merchant ship to visit all three straits on every voyage.",
+        "Air freight already carries 95% of heavy global oil, grain, and steel shipments cheaply."
+      ],
+      "answerIndex": 0,
+      "explain": "Geographic bottlenecks turn local regional conflicts into immediate worldwide supply and price shocks.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-g7",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "civics",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Evaluating a proposed mountain-ridge wind farm via Compass Points, what belongs in 'N' (Need to Know) before taking a Stance?",
+      "choices": [
+        "Migratory bird studies, local grid transmission losses, and comparison against solar-plus-storage sites on brownfields.",
+        "Declaring automatically that anyone questioning mountain turbines opposes clean climate action.",
+        "Assuming ridgeline wind farms produce zero electricity because Vermont experiences cloudy winter days.",
+        "Skipping environmental data entirely and voting strictly on whether turbines look scenic from highways."
+      ],
+      "answerIndex": 0,
+      "explain": "Asking empirical 'Need to Know' questions turns geographic siting conflicts into evidence-based trade-off analysis.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-g8",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "demography_urban",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How do large-scale wartime refugee flows reshape BOTH conflict zones and neighboring host countries spatially?",
+      "choices": [
+        "Conflict zones lose skilled labor while border cities face acute housing, school, and water pressure.",
+        "Refugees relocate directly across distant oceans without affecting nearby rural towns or border cities.",
+        "Host cities feel zero infrastructure strain because aid covers every housing and school cost immediately.",
+        "Forced regional displacement always reverses cleanly within thirty days once temporary ceasefire talks begin."
+      ],
+      "answerIndex": 0,
+      "explain": "Mapping displacement shows how war's human geography spills far beyond formal front lines.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g6-usgs-watershed",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "USGS",
+        "license": "USGov-Public-Domain",
+        "canonical_url": "https://www.usgs.gov/special-topics/water-science-school/science/watersheds-and-drainage-basins"
+      },
+      "prompt": "According to the USGS definition of a watershed, why must towns upstream and downstream cooperate on water protection?",
+      "choices": [
+        "Rainwater and runoff from upstream land flow downhill into the same shared outlet downstream.",
+        "Watersheds stop at county and state borders so upstream runoff stays inside one town.",
+        "Downstream lakes pump fresh water uphill to supply mountain streams during dry seasons.",
+        "Rainfall only enters a river at its mouth where it meets the ocean or a bay."
+      ],
+      "answerIndex": 0,
+      "explain": "Because gravity pulls surface runoff and tributary streams toward a single shared outlet, land-use choices upstream directly affect water quality downstream.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g9-si-monsoon",
+      "primary_domain": "geo",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Smithsonian_Open_Access",
+        "license": "CC0",
+        "canonical_url": "https://www.si.edu/openaccess"
+      },
+      "prompt": "How did predictable monsoon wind reversals shape coastal port cities like Kilwa, Calicut, and Malacca?",
+      "choices": [
+        "Merchants waited months for winds to shift, fostering cosmopolitan diasporic communities and cultural exchange.",
+        "Ships could only sail in one direction forever and were dismantled upon reaching port.",
+        "Coastal cities banned foreign sailors from staying ashore during the rainy season.",
+        "Monsoon winds prevented any spices, textiles, or porcelain from crossing the Indian Ocean."
+      ],
+      "answerIndex": 0,
+      "explain": "Waiting for seasonal wind reversals created vibrant multicultural merchant quarters where languages, religions, and maritime technologies blended.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    }
+  ]
+}

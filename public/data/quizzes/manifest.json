@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-28",
+  "total_questions": 232,
+  "archived_non_ss_count": 0,
+  "orphan_review_count": 1,
+  "variance_flagged_count": 38,
+  "subfield_counts": {
+    "archaeology": 9,
+    "law_jurisprudence": 36,
+    "public_history": 6,
+    "historiography_oral": 16,
+    "demography_urban": 24,
+    "comparative_religion": 5,
+    "cultural_media_history": 38,
+    "environmental_history": 27,
+    "peace_conflict_studies": 27,
+    "global_issues_leadership": 46
+  },
+  "shards": [
+    {
+      "primary_domain": "geo",
+      "path": "public/data/quizzes/geo.json",
+      "count": 45,
+      "gzip_bytes": 13151,
+      "grade_coverage": [
+        6,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "primary_domain": "civics",
+      "path": "public/data/quizzes/civics.json",
+      "count": 72,
+      "gzip_bytes": 20762,
+      "grade_coverage": [
+        6,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "primary_domain": "world_early",
+      "path": "public/data/quizzes/world_early.json",
+      "count": 30,
+      "gzip_bytes": 8963,
+      "grade_coverage": [
+        6,
+        8,
+        9
+      ]
+    },
+    {
+      "primary_domain": "world_modern",
+      "path": "public/data/quizzes/world_modern.json",
+      "count": 28,
+      "gzip_bytes": 8654,
+      "grade_coverage": [
+        8,
+        9
+      ]
+    },
+    {
+      "primary_domain": "us_conflict",
+      "path": "public/data/quizzes/us_conflict.json",
+      "count": 20,
+      "gzip_bytes": 6519,
+      "grade_coverage": [
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "primary_domain": "econ_inquiry",
+      "path": "public/data/quizzes/econ_inquiry.json",
+      "count": 37,
+      "gzip_bytes": 10849,
+      "grade_coverage": [
+        6,
+        8,
+        9,
+        12
+      ]
+    }
+  ]
+}

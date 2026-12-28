@@ -131,3 +131,54 @@ export async function drawFreshItems(domainId, mode, { count = 5, grade = "6", t
 
   return ranked;
 }
+
+const quizShardCache = new Map();
+
+export async function loadQuizShard(domainId) {
+  if (quizShardCache.has(domainId)) return quizShardCache.get(domainId);
+  const p = fetch(`./public/data/quizzes/${domainId}.json`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((doc) => (doc && Array.isArray(doc.items) ? doc.items : []))
+    .catch(() => []);
+  quizShardCache.set(domainId, p);
+  return p;
+}
+
+/**
+ * Draws grade-guarded (or Challenge Mode all-grades) questions from the
+ * reorganized /public/data/quizzes/{domain}.json archive with shuffled choices
+ * and Freshness Algorithm prioritization.
+ */
+export async function drawQuizArchiveItems(domainId, { count = 5, grade = "6", challengeMode = false } = {}) {
+  const raw = await loadQuizShard(domainId);
+  if (!raw.length) return [];
+  const gNum = Number(grade);
+  const pool = challengeMode
+    ? raw
+    : raw.filter((q) => !Number.isFinite(gNum) || (q.grade_bands || []).includes(gNum));
+  const eligible = pool.length >= 3 ? pool : raw;
+  const log = readFreshnessLog();
+
+  return eligible
+    .map((q) => {
+      const hist = log[q.id];
+      let score = hist ? Math.max(0, 60 - (hist.count || 0) * 15) : 100;
+      if (challengeMode && Number.isFinite(gNum) && !(q.grade_bands || []).includes(gNum)) score += 20;
+      score += Math.random() * 10;
+      return { q, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, count)
+    .map(({ q }) => {
+      const indexed = (q.choices || []).map((text, idx) => ({ text, ok: idx === Number(q.answerIndex) }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+      return {
+        ...q,
+        choices: indexed.map((x) => x.text),
+        answerIndex: Math.max(0, indexed.findIndex((x) => x.ok))
+      };
+    });
+}

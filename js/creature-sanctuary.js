@@ -46,10 +46,12 @@ import {
 import {
   SS_CREATURES,
   GEO_BIOME_SKINS,
+  SUBFIELD_RELICS,
+  getSubfieldRelic,
   getCreatureMeta,
   evaluateCreatureEvolution,
   getCreatureDisplayName
-} from "./ss-creatures.js?v=1";
+} from "./ss-creatures.js?v=2";
 
 import {
   RIBBON_CATALOG,
@@ -58,11 +60,11 @@ import {
   getNeedsWorkBounties,
   getDomainMedal,
   recordActivityCompletion
-} from "./ss-rewards.js?v=1";
+} from "./ss-rewards.js?v=2";
 
 import { mountGeoZoneArena } from "./ss-geo-arena.js?v=2";
 import { mountBossArena } from "./ss-boss-arena.js?v=1";
-import { loadContentManifest, drawFreshItems, markItemServed } from "./ss-content-engine.js?v=1";
+import { loadContentManifest, drawFreshItems, drawQuizArchiveItems, markItemServed } from "./ss-content-engine.js?v=2";
 
 const SESSION_KEY = "vcs_ss_v3_session";
 const SEEN_KEY = "vcs_ss_seen_v3";
@@ -279,7 +281,9 @@ let roundLoadSeq = 0;
 
 function startQuickCheckRound() {
   const domain = state.expDomain;
-  const grade = state.expGrade === "All" ? (state.profile?.grade || "6") : state.expGrade;
+  const studentGrade = state.profile?.grade || "6";
+  const challengeMode = state.expGrade === "All";
+  const activeGrade = challengeMode ? studentGrade : state.expGrade;
   const seq = ++roundLoadSeq;
   state.qcIdx = 0;
   state.qcScore = 0;
@@ -290,19 +294,30 @@ function startQuickCheckRound() {
 
   /* Synchronous fallback ready immediately if offline */
   let base = QUICK_CHECKS.filter((q) => q.domain_id === domain);
-  if (state.expGrade !== "All") {
-    const exact = base.filter((q) => q.grade_band === state.expGrade || q.grade_band === "Universal");
+  if (!challengeMode) {
+    const exact = base.filter((q) => q.grade_band === activeGrade || q.grade_band === "Universal");
     if (exact.length >= 3) base = exact;
   }
-  const fallbackPool = pickUnseenShuffled(base.length ? base : QUICK_CHECKS, 5);
-  state.qcPool = fallbackPool;
+  state.qcPool = pickUnseenShuffled(base.length ? base : QUICK_CHECKS, 5);
 
-  /* Hydrate from sharded CDN ONLY if still on same round & before user interacts (zero mid-read swap) */
+  /* Hydrate from reorganized /public/data/quizzes/{domain}.json shard (196 items, original IDs, subfield_tags & secondary_domains) */
   const startedAt = Date.now();
-  drawFreshItems(domain, "quick_check", { count: 5, grade }).then((fresh) => {
+  drawQuizArchiveItems(domain, { count: 5, grade: activeGrade, challengeMode }).then((fresh) => {
     if (seq !== roundLoadSeq || !fresh.length || state.expDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null) return;
-    if (Date.now() - startedAt > 400) return; /* Never swap text after student started reading */
-    state.qcPool = fresh.map(mapCanonicalQc);
+    if (Date.now() - startedAt > 400) return;
+    state.qcPool = fresh.map((q) => ({
+      id: q.id,
+      domain_id: q.primary_domain,
+      secondary_domains: q.secondary_domains || [],
+      subfield_tags: q.subfield_tags || [],
+      bloom_level: q.bloom_level || 2,
+      c3_dimension: q.c3_dimension || "D2",
+      source_provenance: { badge: `${q.provenance?.source_name || "VCS Archive"} (${q.provenance?.license || "OER"})` },
+      prompt: q.prompt,
+      choices: q.choices,
+      answerIndex: q.answerIndex,
+      explain: q.explain
+    }));
     if (state.tab === "exp" && state.expMode === "quickcheck") render();
   });
 }
@@ -365,13 +380,18 @@ function celebrateReward(res) {
   const engine = window.VCS_CREATURE_ENGINE;
   if (engine) {
     engine.spawnFloatingReward(`+${res.earnedXp} EXP  +${res.earnedCoins} 🪙`, "#fde047");
-    if (res.evolved || res.mysteryRelic || res.earnedHalo) engine.playSfx("evolve");
+    if (res.evolved || res.mysteryRelic || res.earnedHalo || (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length)) engine.playSfx("evolve");
     else if (res.qualified) engine.playSfx("coin");
   }
   const parts = [`+${res.earnedXp} EXP`, `+${res.earnedCoins} Coins`];
   if (res.bloomMult > 1) parts.push(`Bloom ${res.bloomMult}x!`);
+  if (res.relicBonusApplied) parts.push(`+5% Relic Bonus!`);
+  if (res.splashAwards && res.splashAwards.length) {
+    parts.push(`+${res.splashAwards[0].xp} Splash EXP`);
+  }
   if (res.evolved) parts.push(`EVOLVED to Stage ${res.newStage}!`);
   if (res.unlockedBiomeName) parts.push(`Unlocked ${res.unlockedBiomeName} Biome!`);
+  if (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length) parts.push(`Unlocked Relic: ${res.newlyUnlockedRelics.join(", ")}!`);
   if (res.earnedHalo) parts.push(`+1 Rare Halo Gem!`);
   if (res.mysteryRelic) parts.push(res.mysteryRelic.title);
   if (res.diminishingNote) showToast(res.diminishingNote, true);
@@ -518,18 +538,20 @@ function renderEntryGate(root) {
       return;
     }
     state.profile = res.profile;
+    state.expGrade = res.profile.grade || "6";
     state.authError = "";
     applyTheme(res.profile.theme);
     saveSessionLocal(res.profile);
     engine?.playSfx("evolve");
     if (res.profile._justMigratedFounder) {
-      showToast("🏛️ Founder's Relic Awarded! Legacy progress archived safely + 250 Bonus Coins!", false);
+      showToast("🏛️ Founder's Relic Awarded! Legacy progress archived safely + Bonus Coins!", false);
     }
     navigateTab("hub");
   });
 
   root.querySelector("#auth-guest-btn")?.addEventListener("click", () => {
     state.profile = createGuestProfile(state.authGrade);
+    state.expGrade = state.profile.grade || "6";
     applyTheme(state.profile.theme);
     engine?.playSfx("hit");
     navigateTab("hub");
@@ -553,7 +575,8 @@ function renderCommandHub() {
   const svg = engine
     ? engine.renderCreatureSvg(cId, {
         stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
-        equipped: cSlot.equipped, halos: p.halos, width: 230, height: 190
+        equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
+        halos: p.halos, width: 230, height: 190
       })
     : "";
 
@@ -567,7 +590,9 @@ function renderCommandHub() {
     ${p.accolades?.founderRelic?.awarded ? `
       <div class="ss-card ss-card--gold" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;padding:0.75rem 1rem;">
         <span>🏛️ <strong>Founder's Relic Active:</strong> Legacy progress archived safely · +${p.accolades.founderRelic.bonusCoins} Coins honored!</span>
-        <span class="ss-badge ss-badge--prov">Legacy Archive Preserved</span>
+        ${(p.accolades.founderRelic.bonusChestPending || 0) > 0
+          ? `<button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-claim-founder-chest">🎁 Claim Remaining +${p.accolades.founderRelic.bonusChestPending} Coins</button>`
+          : `<span class="ss-badge ss-badge--prov">Legacy Archive Preserved</span>`}
       </div>
     ` : ""}
 
@@ -929,9 +954,9 @@ function renderExpZone() {
         <h2 class="ss-title" style="margin:0;">6 Social Studies Domains &amp; Thinking Routines</h2>
       </div>
       <div class="ss-chip-row" style="margin:0;">
-        ${["All", "6", "8", "9", "12"].map((g) => `
+        ${["6", "8", "9", "12", "All"].map((g) => `
           <button type="button" class="ss-chip ${state.expGrade === g ? "is-active" : ""}" data-exp-grade="${g}">
-            ${g === "All" ? "All Grades" : `Gr. ${g}`}
+            ${g === "All" ? "🔥 Show All Grades (Challenge +25% EXP)" : `Gr. ${g}`}
           </button>
         `).join("")}
       </div>
@@ -984,7 +1009,10 @@ function renderCreatureSanctum() {
         const isSel = cr.id === cId;
         const isActive = cr.id === p.activeCreatureId;
         const miniSvg = engine
-          ? engine.renderCreatureSvg(cr.id, { stage: slot.stage, biomeSkin: slot.biomeSkin, equipped: slot.equipped, width: 96, height: 80 })
+          ? engine.renderCreatureSvg(cr.id, {
+              stage: slot.stage, biomeSkin: slot.biomeSkin, equipped: slot.equipped,
+              equippedRelic: getSubfieldRelic(slot.equippedRelic), width: 96, height: 80
+            })
           : "";
         return `
           <div class="ss-card" data-sanctum-select="${cr.id}" title="${esc(cr.tooltipLore)}"
@@ -1070,6 +1098,29 @@ function renderCreatureSanctum() {
           </div>
         </div>
       ` : ""}
+
+      <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--ss-border);">
+        <span class="ss-kicker">10 Specialized Subfield Relics (Equip on Any Creature for +5% Subfield EXP &amp; Live Charm)</span>
+        <div class="ss-grid-2" style="margin-top:0.5rem;">
+          ${SUBFIELD_RELICS.map((r) => {
+            const pct = Math.min(100, Number(p.accolades?.subfieldMeters?.[r.id]) || 0);
+            const unlocked = (p.accolades?.unlockedRelics || []).includes(r.id) || pct >= 100;
+            const eq = cSlot.equippedRelic === r.id;
+            return `
+              <div style="padding:0.6rem 0.75rem;border-radius:11px;background:rgba(15,23,42,0.75);border:1px solid ${eq ? r.color : unlocked ? "rgba(45,212,191,0.45)" : "var(--ss-border)"};">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+                  <strong style="font-size:0.82rem;">${r.icon} ${esc(r.relicName)}</strong>
+                  ${unlocked
+                    ? `<button type="button" class="ss-btn ${eq ? "ss-btn--gold" : "ss-btn--teal"} ss-btn--sm" data-equip-relic="${r.id}">${eq ? "✓ Equipped" : "Equip"}</button>`
+                    : `<span style="font-size:0.72rem;color:var(--ss-muted);">${pct}%</span>`}
+                </div>
+                <div style="font-size:0.72rem;color:var(--ss-muted);margin:0.15rem 0 0.35rem;">${esc(r.subfieldName)}</div>
+                <div class="ss-bar-track" style="height:6px;"><div class="ss-bar-fill" style="width:${pct}%;background:${r.color};"></div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
 
       <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--ss-border);">
         <span class="ss-kicker">Equipped Regalia &amp; Auras (Owned Items)</span>
@@ -1160,6 +1211,25 @@ function renderTrophyAndShop() {
             }).join("")}
           </tbody>
         </table>
+      </section>
+
+      <section class="ss-card" style="margin-bottom:1.1rem;">
+        <span class="ss-kicker">10 Specialized Subfield Mastery Meters (100% Unlocks Equippable Relic)</span>
+        <div class="ss-grid-2" style="margin-top:0.55rem;">
+          ${SUBFIELD_RELICS.map((r) => {
+            const pct = Math.min(100, Number(p.accolades?.subfieldMeters?.[r.id]) || 0);
+            const unlocked = (p.accolades?.unlockedRelics || []).includes(r.id) || pct >= 100;
+            return `
+              <div style="padding:0.55rem 0.7rem;border-radius:10px;background:rgba(15,23,42,0.75);border:1px solid ${unlocked ? r.color : "var(--ss-border)"};">
+                <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+                  <strong>${r.icon} ${esc(r.subfieldName)}</strong>
+                  <span style="color:${unlocked ? "#4ade80" : "var(--ss-muted)"};font-weight:700;">${unlocked ? `✓ ${esc(r.relicName)}` : `${pct}%`}</span>
+                </div>
+                <div class="ss-bar-track" style="height:6px;margin-top:0.35rem;"><div class="ss-bar-fill" style="width:${pct}%;background:${r.color};"></div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
       </section>
 
       <div class="ss-grid-2">
@@ -1453,6 +1523,18 @@ function render() {
   });
 
   /* Command Hub events */
+  root.querySelector("#hub-claim-founder-chest")?.addEventListener("click", () => {
+    const fr = state.profile.accolades?.founderRelic;
+    if (!fr || !(fr.bonusChestPending > 0)) return;
+    const bonus = fr.bonusChestPending;
+    fr.bonusChestPending = 0;
+    state.profile.coins = (state.profile.coins || 0) + bonus;
+    window.VCS_CREATURE_ENGINE?.playSfx("evolve");
+    showToast(`🎁 Founder's Relic Chest Claimed! +${bonus} Coins added!`);
+    render();
+    flushStudentProgress(state.profile, "shop_or_evolution");
+  });
+
   root.querySelector("#hub-warmup-btn")?.addEventListener("click", () => {
     state.expDomain = state.profile.activeCreatureId || "geo";
     state.expMode = "quickcheck";
@@ -1573,6 +1655,9 @@ function render() {
     const list = state.qcPool;
     if (state.qcIdx + 1 >= list.length) {
       state.qcDone = true;
+      const secDomains = list.flatMap((q) => q.secondary_domains || []);
+      const sfTags = list.flatMap((q) => q.subfield_tags || []);
+      const qIds = list.map((q) => q.id).filter(Boolean);
       const res = recordActivityCompletion(state.profile, {
         domainId: state.expDomain,
         activityKey: `qc-${state.expDomain}-${state.expGrade}`,
@@ -1583,7 +1668,11 @@ function render() {
         totalCount: list.length,
         baseXp: 50,
         baseCoins: 30,
-        isBounty: state.expIsBounty
+        isBounty: state.expIsBounty,
+        secondaryDomains: secDomains,
+        subfieldTags: sfTags,
+        questionIds: qIds,
+        challengeMode: state.expGrade === "All"
       });
       state.expIsBounty = false;
       celebrateReward(res);
@@ -1794,6 +1883,18 @@ function render() {
       render();
     });
   });
+  root.querySelectorAll("[data-equip-relic]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const rId = btn.dataset.equipRelic;
+      const slot = state.profile.creatures[state.sanctumCreatureId];
+      slot.equippedRelic = slot.equippedRelic === rId ? null : rId;
+      const rObj = getSubfieldRelic(rId);
+      window.VCS_CREATURE_ENGINE?.playSfx("hit");
+      await flushStudentProgress(state.profile, "shop_or_evolution");
+      showToast(slot.equippedRelic ? `Equipped ${rObj?.relicName || rId} (+5% Subfield EXP)!` : "Subfield Relic unequipped.");
+      render();
+    });
+  });
   root.querySelectorAll("[data-toggle-equip]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const itemId = btn.dataset.toggleEquip;
@@ -1948,6 +2049,7 @@ async function boot() {
       const restored = await restoreStudentSession(saved.studentId, saved.pinHash);
       if (restored) {
         state.profile = restored;
+        state.expGrade = restored.grade || "6";
         applyTheme(restored.theme);
         const hashTab = (window.location.hash || "").replace("#", "");
         if (VALID_TABS.includes(hashTab)) state.tab = hashTab;
