@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "3.0.0",
+  "generatedDate": "2026-12-28",
+  "gradeFilter": "all",
+  "status": "draft-pending-teacher-review",
+  "bloomLadderSummary": [
+    "L2 Understand",
+    "L3 Apply",
+    "L4 Analyze",
+    "L5 Evaluate"
+  ],
+  "instructions": "Review each item below. Merge the Draft PR to approve, or close the PR to discard.",
+  "proposedItems": [
+    {
+      "id": "draft-g6-geo-watershed-01",
+      "grade": "6",
+      "grade_band": "6-8",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "Geography",
+      "standard_sets": [
+        {
+          "framework": "C3",
+          "code": "D2.Geo.4.6-8"
+        },
+        {
+          "framework": "Geography_for_Life",
+          "code": "Standard 14"
+        },
+        {
+          "framework": "NAAEE",
+          "overlay": true
+        },
+        {
+          "framework": "UDL",
+          "overlay": true
+        }
+      ],
+      "bloom_level": 2,
+      "bloom_tier": "Understand",
+      "bloom_verb": "explain",
+      "topic": "Watersheds & Physical Geography",
+      "domain": "Geography",
+      "constellation": "Visual Navigator",
+      "sourceType": "geo_zone",
+      "region": "North America",
+      "difficulty": 1,
+      "bossDamageType": "Shield Break",
+      "source": {
+        "institution": "USGS Water Science School",
+        "framework": "NCSS C3 (D2.Geo.4)",
+        "title": "Lake Champlain Watershed & Drainage Basins"
+      },
+      "prompt": "Why does runoff from a farm ten miles uphill in Vermont still affect water quality in Lake Champlain?",
+      "answer": "Both sites share the same watershed, so gravity drains rainwater downhill into the lake.",
+      "distractors": [
+        "Underground ocean tides push saltwater inland across Vermont's mountain ridges every week.",
+        "State boundary lines automatically filter agricultural runoff before it reaches any river.",
+        "Lake water evaporates only above cities and never mixes with surrounding tributary streams."
+      ],
+      "hint": "Trace how elevation and gravity connect upland streams to a shared basin.",
+      "tags": [
+        "watershed",
+        "human-environment",
+        "vermont",
+        "geography"
+      ],
+      "inquiryPrompt": "Look at a topographic map of your town: where does rainwater on our school roof eventually flow?",
+      "provenance": {
+        "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/watersheds-and-drainage-basins",
+        "source_repository": "USGS",
+        "license_type": "USGov-Public-Domain",
+        "attribution": "USGS Water Science School — Lake Champlain Watershed & Drainage Basins",
+        "last_verified_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "draft-g8-his-silk-01",
+      "grade": "8",
+      "grade_band": "6-8",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "World History",
+      "standard_sets": [
+        {
+          "framework": "C3",
+          "code": "D2.His.1.6-8"
+        },
+        {
+          "framework": "NCHS",
+          "code": "Era 5"
+        },
+        {
+          "framework": "CCSS",
+          "code": "RH.6-8.2"
+        },
+        {
+          "framework": "IB_MYP",
+          "overlay": true
+        }
+      ],
+      "bloom_level": 3,
+      "bloom_tier": "Apply",
+      "bloom_verb": "demonstrate",
+      "topic": "Silk Road Caravanserais & Cultural Diffusion",
+      "domain": "History",
+      "constellation": "Visual Navigator",
+      "sourceType": "geo_zone",
+      "region": "Central Asia",
+      "difficulty": 2,
+      "bossDamageType": "Shield Break",
+      "source": {
+        "institution": "Smithsonian Open Access / OER Commons",
+        "framework": "Networks of Exchange",
+        "title": "Caravanserais Along Overland Trade Corridors"
+      },
+      "prompt": "How did roadside caravanserais (walled inns spaced a day's camel ride apart) accelerate cultural diffusion along the Silk Road?",
+      "answer": "They gave merchants safe lodging where languages, inventions, and beliefs mixed nightly.",
+      "distractors": [
+        "They forced all travelers to abandon pack animals and travel solely by ocean steamships.",
+        "They banned foreign traders from speaking any language other than classical Latin.",
+        "They functioned strictly as isolated royal palaces closed to visiting caravans."
+      ],
+      "hint": "Think about what happens when diverse traders eat, rest, and trade stories under one roof.",
+      "tags": [
+        "silk-road",
+        "caravanserai",
+        "cultural-diffusion",
+        "trade-networks"
+      ],
+      "inquiryPrompt": "Compare a medieval Silk Road caravanserai to a modern international airport hub: what travels besides goods?",
+      "provenance": {
+        "source_url": "https://www.si.edu/openaccess",
+        "source_repository": "Smithsonian_Open_Access",
+        "license_type": "CC0",
+        "attribution": "Smithsonian Open Access / OER Commons — Caravanserais Along Overland Trade Corridors",
+        "last_verified_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "draft-g9-his-humanweb-01",
+      "grade": "9",
+      "grade_band": "9-12",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "World History",
+      "standard_sets": [
+        {
+          "framework": "C3",
+          "code": "D2.His.14.9-12"
+        },
+        {
+          "framework": "AP",
+          "code": "WHAP-Unit4"
+        },
+        {
+          "framework": "CCSS",
+          "code": "RH.9-10.3"
+        }
+      ],
+      "bloom_level": 4,
+      "bloom_tier": "Analyze",
+      "bloom_verb": "analyze",
+      "topic": "The Human Web & Biological Exchange",
+      "domain": "History",
+      "constellation": "Evidence Builder",
+      "sourceType": "geo_zone",
+      "region": "Atlantic World",
+      "difficulty": 2,
+      "bossDamageType": "Shield Break",
+      "source": {
+        "institution": "OER Commons / World History Project",
+        "framework": "CCOT (Continuity & Change)",
+        "title": "American Crops in Afro-Eurasia (1500–1800)"
+      },
+      "prompt": "How did American crops like potatoes, maize, and cassava reshape Afro-Eurasian societies after 1500?",
+      "answer": "Higher calories per acre supported rapid population growth even on poorer soils.",
+      "distractors": [
+        "Farmers abandoned rice and wheat completely across every Asian and European valley.",
+        "New crops stopped oceanic shipping by making every kingdom self-sufficient in spices.",
+        "European monarchs outlawed potato farming everywhere until the twentieth century."
+      ],
+      "hint": "Link calorie density and hardy growing conditions to demographic change.",
+      "tags": [
+        "human-web",
+        "columbian-exchange",
+        "demographics",
+        "ccot"
+      ],
+      "inquiryPrompt": "Trace one food from your lunch today back to its pre-1500 region of origin: how did global networks move it?",
+      "provenance": {
+        "source_url": "https://oercommons.org/",
+        "source_repository": "OER_Commons",
+        "license_type": "CC-BY-4.0",
+        "attribution": "OER Commons / World History Project — American Crops in Afro-Eurasia (1500–1800)",
+        "last_verified_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "draft-g12-war-01",
+      "grade": "12",
+      "grade_band": "9-12",
+      "subject_category": "Core",
+      "subject_area": "Social Studies",
+      "sub_discipline": "U.S. History",
+      "standard_sets": [
+        {
+          "framework": "C3",
+          "code": "D2.Civ.10.9-12"
+        },
+        {
+          "framework": "AP",
+          "code": "APUSH-Period7"
+        },
+        {
+          "framework": "DIG_SHEG",
+          "overlay": true
+        },
+        {
+          "framework": "Learning_for_Justice",
+          "overlay": true
+        }
+      ],
+      "bloom_level": 5,
+      "bloom_tier": "Evaluate",
+      "bloom_verb": "evaluate",
+      "topic": "Costs of War & Homefront Civil Liberties",
+      "domain": "Historiography",
+      "constellation": "Curious Inquirer",
+      "sourceType": "core_skill",
+      "region": "North America",
+      "difficulty": 3,
+      "bossDamageType": "Crit",
+      "source": {
+        "institution": "National Archives (NARA)",
+        "framework": "Constitutional Tension in Wartime",
+        "title": "Espionage & Sedition Acts (1917–1918)"
+      },
+      "prompt": "What recurring constitutional tension do historians highlight when evaluating the 1917–1918 Espionage and Sedition Acts?",
+      "answer": "Wartime national security claims frequently collide with First Amendment dissent protections.",
+      "distractors": [
+        "Congress permanently repealed the entire Bill of Rights whenever overseas troops deployed.",
+        "Federal courts barred newspapers from publishing any maps of European trenches.",
+        "State governors took over foreign diplomacy from the president during wartime."
+      ],
+      "hint": "Examine how wartime emergency powers test free speech and press protections.",
+      "tags": [
+        "costs-of-war",
+        "civil-liberties",
+        "primary-sources",
+        "us-history"
+      ],
+      "inquiryPrompt": "Read a 1918 anti-war speech alongside Schenck v. United States: formulate your own constitutional test for wartime speech (Bloom L6 Create).",
+      "provenance": {
+        "source_url": "https://www.archives.gov/milestone-documents",
+        "source_repository": "NARA",
+        "license_type": "USGov-Public-Domain",
+        "attribution": "National Archives (NARA) — Espionage & Sedition Acts (1917–1918)",
+        "last_verified_date": "2026-12-28"
+      }
+    }
+  ]
+}
