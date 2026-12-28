@@ -606,10 +606,10 @@ export function migrateLegacyProfile(userDoc) {
     }
     next.creatures = newCreatures;
 
-    /* One-time Founder's Relic bonus (+250 Coins + Ribbon) */
+    /* One-time Founder's Relic bonus (+250 Coins total: +150 immediate + 100 claimable chest to respect Firestore <=150 coin/write delta rule) */
     const alreadyAwarded = Boolean(next.accolades?.founderRelic?.awarded);
     if (!alreadyAwarded) {
-      next.coins = (Number(next.coins) || 0) + 250;
+      next.coins = (Number(next.coins) || 0) + 150;
       const ribbons = Array.isArray(next.accolades?.ribbons) ? [...next.accolades.ribbons] : [];
       if (!ribbons.includes("founders-relic")) ribbons.push("founders-relic");
       next.accolades = {
@@ -618,6 +618,7 @@ export function migrateLegacyProfile(userDoc) {
         founderRelic: {
           awarded: true,
           bonusCoins: 250,
+          bonusChestPending: 100,
           legacyXp: archive.legacyXp,
           legacyCoins: archive.legacyCoins,
           migratedAt: archive.migratedAt
