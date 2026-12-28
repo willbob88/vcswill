@@ -1,42 +1,49 @@
 /* ==========================================================================
-   VERMONT CREATURE SCHOOL — SOCIAL STUDIES EDITION (V3 ART ENGINE)
-   60fps SMOOTH CEL-SHADED ANIME / MYTHICAL CREATURES & 5-STAGE EVOLUTION
-   - Smooth organic cubic Bezier curves, multi-stop radial/linear gradients,
-     SVG glow filters, rim lighting, and expressive anime eyes
-   - True anatomical evolution across Stages 1 -> 5:
-       Stage 1 (Initiate): Spirited juvenile companion
-       Stage 2 (Apprentice): Extended wings/tails + glowing chest sigil
-       Stage 3 (Scholar): Ceremonial regalia + twinkling star charms
-       Stage 4 (Specialist): Branch A/B energy plumes + rotating arcane ring
-       Stage 5 (Mythic Sovereign): Blazing flaming eyes + celestial crown +
-                                   full mythic wingspan & stardust aura
-   - 28 Social Studies Shop Items rendered live on any creature
+   VERMONT CREATURE SCHOOL — MODERN ANIME CEL-SHADED 42-FORM VISUAL ENGINE
+   - Unified viewBox="0 0 400 400" centered at (200, 220)
+   - 6 Social Studies Lineages x 7 Distinct Forms = 42 Evolutionary Silhouettes
+     (S1 Initiate 1:1.0 -> S2 Apprentice 1:1.45 -> S3 Scholar 1:2.1 ->
+      S4A/S4B Divergent 1:2.7 -> S5A/S5B Mythic Sovereign 1:3.4)
+   - True 3/4 Dynamic Perspective, Smooth Cubic/Quadratic Bezier Paths Only
+   - 4-Pass Anime Coloring (Base Gradient + Hard 2-Tone Cel Shadow +
+     High-Contrast Rim Light Arc + Soft Inner Face/Belly Tone)
+   - Tinted Jewel-Tone Line Art (ZERO pure #000000 outlines)
+   - Multi-Layered 7-Element Anime Eyes inside data-socket="eye_L" / "eye_R"
+   - Instance-Scoped ID Factory (zero gradient collisions across cards)
+   - 3-Tier LOD ("hero" | "card" | "badge") + IntersectionObserver offscreen pause
+   - ZERO per-shape SVG feGaussianBlur filters (60fps Chromebook budget)
+   - Socket-Mounted Anime Shop Accessories (28 items) & 10 Subfield Relics
    ========================================================================== */
 (function (global) {
   "use strict";
 
   var audioCtx = null;
-  var svgUid = 0;
+  var instanceCounter = 0;
 
-  var STAGE_NAMES = ["Initiate", "Apprentice", "Scholar", "Specialist", "Mythic Sovereign"];
+  var STAGE_NAMES = ["Initiate", "Apprentice", "Scholar", "Branch Specialist", "Mythic Sovereign"];
   var STAGE_THRESHOLDS = [0, 100, 280, 540, 900];
+
+  /* Scoped ID Factory — guarantees zero <defs> collisions across multiple cards */
+  function createScopedId(instanceId, key) {
+    return "vcs_" + instanceId + "_" + key;
+  }
 
   /* 28 Social Studies Shop Items across 4 Categories */
   var SHOP_CATALOG = [
     /* 1. CREATURE HEADGEAR & REGALIA (7) */
-    { id: "hg-astrolabe-halo", category: "headgear", slot: "headgear", name: "Brass Astrolabe Halo", rarity: "Rare", cost: 140, icon: "🌐", desc: "Rotating Silk Road brass astrolabe halo above your creature." },
+    { id: "hg-astrolabe-halo", category: "headgear", slot: "headgear", name: "Brass Astrolabe Halo", rarity: "Rare", cost: 140, icon: "🌐", desc: "Rotating Silk Road brass astrolabe halo mounted behind the crown." },
     { id: "hg-laurel", category: "headgear", slot: "headgear", name: "Classical Laurel Wreath", rarity: "Common", cost: 65, icon: "🌿", desc: "Golden civic wreath worn by Athenian and Roman orators." },
     { id: "hg-compass-crest", category: "headgear", slot: "headgear", name: "Cartographer's Compass", rarity: "Common", cost: 75, icon: "🧭", desc: "Surveyor's brass compass pinned to your companion's brow." },
-    { id: "hg-quill-plume", category: "headgear", slot: "headgear", name: "Archivist Quill Feather", rarity: "Common", cost: 60, icon: "🪶", desc: "Silver-dipped chronicle quill tucked beside the ear." },
-    { id: "hg-diplomat-sash", category: "headgear", slot: "headgear", name: "Diplomatic Envoy Sash", rarity: "Rare", cost: 160, icon: "🎗️", desc: "Crimson-and-gold treaty sash signifying peacemaking mastery." },
-    { id: "hg-spectacles", category: "headgear", slot: "headgear", name: "Primary Source Spectacles", rarity: "Common", cost: 50, icon: "👓", desc: "Fine reading lenses for spotting bias and subtext." },
+    { id: "hg-quill-plume", category: "headgear", slot: "headgear", name: "Archivist Quill Feather", rarity: "Common", cost: 60, icon: "🪶", desc: "Silver-dipped chronicle quill tucked beside the crown." },
+    { id: "hg-diplomat-sash", category: "headgear", slot: "headgear", name: "Diplomatic Envoy Sash", rarity: "Rare", cost: 160, icon: "🎗️", desc: "Crimson-and-gold treaty sash mounted on the neck collar." },
+    { id: "hg-spectacles", category: "headgear", slot: "headgear", name: "Primary Source Spectacles", rarity: "Common", cost: 50, icon: "👓", desc: "Fine cel-shaded reading lenses aligned to eye_L & eye_R." },
     { id: "hg-sovereign-crown", category: "headgear", slot: "headgear", name: "Sovereign Commons Crown", rarity: "Mythic", cost: 420, icon: "👑", desc: "Radiant academic crown forged for Mythic Social Studies scholars." },
 
     /* 2. AURAS & VISUAL FX (7) */
     { id: "au-parchment-gold", category: "aura", slot: "aura", name: "Parchment Gold Sparkle", rarity: "Common", cost: 80, icon: "✨", desc: "Warm gilded dust motes drifting from illuminated manuscripts." },
     { id: "au-inkwell-nebula", category: "aura", slot: "aura", name: "Inkwell Nebula", rarity: "Rare", cost: 175, icon: "🌌", desc: "Swirling indigo-and-violet chronicle ink clouds." },
     { id: "au-northern-lights", category: "aura", slot: "aura", name: "Vermont Northern Lights", rarity: "Epic", cost: 280, icon: "🌠", desc: "Shimmering emerald and cyan aurora ribbons over the Green Mountains." },
-    { id: "au-flaming-eyes", category: "aura", slot: "aura", name: "Flaming Eyes Unlock", rarity: "Mythic", cost: 480, icon: "🔥", desc: "Ignites mythic golden-cyan flame trails from your creature's eyes at any stage!" },
+    { id: "au-flaming-eyes", category: "aura", slot: "aura", name: "Flaming Eyes Unlock", rarity: "Mythic", cost: 480, icon: "🔥", desc: "Ignites mythic golden-cyan flame trails from eye_L & eye_R at any stage!" },
     { id: "au-silk-sandstorm", category: "aura", slot: "aura", name: "Silk Road Caravan Gale", rarity: "Rare", cost: 190, icon: "🏜️", desc: "Whirling amber oasis wind rings." },
     { id: "au-civic-aegis", category: "aura", slot: "aura", name: "Constitutional Aegis Ring", rarity: "Epic", cost: 260, icon: "⚖️", desc: "Rotating geometric rune ring of justice and checks." },
     { id: "au-supernova", category: "aura", slot: "aura", name: "Mythic Supernova Halo", rarity: "Mythic", cost: 520, icon: "🌟", desc: "Prismatic triple-ring aura for legendary VCS historians." },
@@ -60,9 +67,181 @@
     { id: "pk-bounty-charm", category: "perk", perkKey: "bountyCharm", name: "Bounty Coin Charm", rarity: "Rare", cost: 75, icon: "🪙", desc: "Adds +35 bonus Archival Gold on your next Needs Work Bounty." }
   ];
 
+  /* ========================================================================
+     PALETTE TOKENS PER LINEAGE + GEO BIOME SKINS (Jewel-Tone Ink, >= 3:1 Rim)
+     ======================================================================== */
+  var PALETTES = {
+    geo: {
+      ink: "#0F2630", base: "#1FA89A", baseLight: "#5EEAD4", shadow: "#115E6B",
+      rim: "#A6FFEE", accent: "#F7C948", accentDark: "#B45309", cream: "#EAFBF0",
+      glow: "#2DD4BF", irisTop: "#0D4A56", irisMid: "#14B8A6", irisBot: "#99F6E4",
+      flameA: "#38BDF8", flameB: "#FDE047"
+    },
+    geo_alpine: {
+      ink: "#102338", base: "#38BDF8", baseLight: "#BAE6FD", shadow: "#0C4A6E",
+      rim: "#E0F2FE", accent: "#C4B5FD", accentDark: "#6D28D9", cream: "#F0F9FF",
+      glow: "#38BDF8", irisTop: "#1E3A8A", irisMid: "#38BDF8", irisBot: "#E0F2FE",
+      flameA: "#C4B5FD", flameB: "#7DD3FC"
+    },
+    geo_silk_road: {
+      ink: "#2A1510", base: "#EA580C", baseLight: "#FDBA74", shadow: "#1E3A8A",
+      rim: "#FEF08A", accent: "#FACC15", accentDark: "#9A3412", cream: "#FFFBEB",
+      glow: "#F59E0B", irisTop: "#1E3A8A", irisMid: "#F59E0B", irisBot: "#FEF08A",
+      flameA: "#FACC15", flameB: "#FB923C"
+    },
+    geo_maritime: {
+      ink: "#0E1A38", base: "#1D4ED8", baseLight: "#60A5FA", shadow: "#1E1B4B",
+      rim: "#99F6E4", accent: "#F472B6", accentDark: "#9D174D", cream: "#ECFEFF",
+      glow: "#38BDF8", irisTop: "#312E81", irisMid: "#06B6D4", irisBot: "#FBCFE8",
+      flameA: "#F472B6", flameB: "#67E8F9"
+    },
+    civics: {
+      ink: "#1C1536", base: "#4C3F91", baseLight: "#818CF8", shadow: "#2A1F5D",
+      rim: "#DDD6FE", accent: "#FFCF4D", accentDark: "#B45309", cream: "#F8F3E6",
+      glow: "#60A5FA", irisTop: "#78350F", irisMid: "#F59E0B", irisBot: "#FEF08A",
+      flameA: "#FFCF4D", flameB: "#38BDF8"
+    },
+    world_early: {
+      ink: "#22122B", base: "#26468A", baseLight: "#60A5FA", shadow: "#16214D",
+      rim: "#FDE68A", accent: "#F5B700", accentDark: "#7C3AED", cream: "#FEF3C7",
+      glow: "#F5B700", irisTop: "#4C1D95", irisMid: "#2DD4BF", irisBot: "#FEF08A",
+      flameA: "#F5B700", flameB: "#2DD4BF"
+    },
+    world_modern: {
+      ink: "#141933", base: "#1E3A5F", baseLight: "#38BDF8", shadow: "#101E38",
+      rim: "#BAE6FD", accent: "#F97316", accentDark: "#9A3412", cream: "#E0F2FE",
+      glow: "#38BDF8", irisTop: "#1E3A8A", irisMid: "#38BDF8", irisBot: "#6EE7B7",
+      flameA: "#38BDF8", flameB: "#F97316"
+    },
+    us_conflict: {
+      ink: "#1C1B2E", base: "#64748B", baseLight: "#CBD5E1", shadow: "#1E3F35",
+      rim: "#FEF08A", accent: "#FBBF24", accentDark: "#92400E", cream: "#FEF3C7",
+      glow: "#FBBF24", irisTop: "#78350F", irisMid: "#FBBF24", irisBot: "#FEF9C3",
+      flameA: "#FEF08A", flameB: "#4ADE80"
+    },
+    econ_inquiry: {
+      ink: "#1F1635", base: "#4A2B7A", baseLight: "#A855F7", shadow: "#2A154C",
+      rim: "#F5D0FE", accent: "#E879F9", accentDark: "#B45309", cream: "#FEF9C3",
+      glow: "#E879F9", irisTop: "#3B0764", irisMid: "#E879F9", irisBot: "#67E8F9",
+      flameA: "#FACC15", flameB: "#E879F9"
+    }
+  };
+
+  function getPalette(lineageId, biomeSkin) {
+    if (lineageId === "geo") {
+      if (biomeSkin === "alpine" || biomeSkin === "alpine_frost") return PALETTES.geo_alpine;
+      if (biomeSkin === "silk_road" || biomeSkin === "silk_sandstone") return PALETTES.geo_silk_road;
+      if (biomeSkin === "maritime" || biomeSkin === "maritime_coral") return PALETTES.geo_maritime;
+      return PALETTES.geo;
+    }
+    return PALETTES[lineageId] || PALETTES.geo;
+  }
+
+  /* ========================================================================
+     42-FORM ANCHOR SOCKET TABLE (Synced 1:1 with src/data/creatures/sockets.ts)
+     ======================================================================== */
+  function buildStageSockets(stage, headDx, headDy, branchOffset) {
+    var bOff = branchOffset || 0;
+    if (stage === 1) {
+      var hx1 = 212 + headDx, hy1 = 196 + headDy;
+      return {
+        ground_shadow: { cx: 200, cy: 332, rx: 72, ry: 18 },
+        aura_ring: { x: 200, y: 222, scale: 0.78, rotation: 0 },
+        back_mount: { x: 172, y: 230, scale: 0.72, rotation: -8 },
+        neck_collar: { x: 204, y: 244, scale: 0.82, rotation: 4 },
+        head_crown_back: { x: hx1 - 6, y: hy1 - 54, scale: 0.92, rotation: -6 },
+        head_crown_front: { x: hx1 + 4, y: hy1 - 48, scale: 0.9, rotation: 5 },
+        eye_L: { x: hx1 - 14, y: hy1 + 4, scale: 1.0, rotation: 0 },
+        eye_R: { x: hx1 + 26, y: hy1 + 2, scale: 0.88, rotation: -2 },
+        relic_orbit: { cx: 200, cy: 208, radiusX: 118, radiusY: 54 }
+      };
+    }
+    if (stage === 2) {
+      var hx2 = 224 + headDx, hy2 = 166 + headDy;
+      return {
+        ground_shadow: { cx: 200, cy: 338, rx: 84, ry: 20 },
+        aura_ring: { x: 200, y: 218, scale: 0.9, rotation: 0 },
+        back_mount: { x: 174, y: 214, scale: 0.88, rotation: -10 },
+        neck_collar: { x: 210, y: 212, scale: 0.88, rotation: 6 },
+        head_crown_back: { x: hx2 - 6, y: hy2 - 44, scale: 0.88, rotation: -6 },
+        head_crown_front: { x: hx2 + 4, y: hy2 - 39, scale: 0.86, rotation: 5 },
+        eye_L: { x: hx2 - 12, y: hy2 + 2, scale: 0.86, rotation: 0 },
+        eye_R: { x: hx2 + 21, y: hy2 + 0, scale: 0.76, rotation: -2 },
+        relic_orbit: { cx: 200, cy: 202, radiusX: 132, radiusY: 60 }
+      };
+    }
+    if (stage === 3) {
+      var hx3 = 236 + headDx, hy3 = 140 + headDy;
+      return {
+        ground_shadow: { cx: 200, cy: 344, rx: 98, ry: 22 },
+        aura_ring: { x: 200, y: 214, scale: 1.02, rotation: 0 },
+        back_mount: { x: 176, y: 196, scale: 1.0, rotation: -10 },
+        neck_collar: { x: 216, y: 184, scale: 0.94, rotation: 8 },
+        head_crown_back: { x: hx3 - 5, y: hy3 - 36, scale: 0.82, rotation: -6 },
+        head_crown_front: { x: hx3 + 4, y: hy3 - 32, scale: 0.8, rotation: 6 },
+        eye_L: { x: hx3 - 10, y: hy3 + 1, scale: 0.74, rotation: 0 },
+        eye_R: { x: hx3 + 18, y: hy3 - 1, scale: 0.65, rotation: -3 },
+        relic_orbit: { cx: 200, cy: 196, radiusX: 146, radiusY: 66 }
+      };
+    }
+    if (stage === 4) {
+      var hx4 = 244 + headDx + bOff, hy4 = 122 + headDy;
+      return {
+        ground_shadow: { cx: 200, cy: 348, rx: 110, ry: 24 },
+        aura_ring: { x: 200, y: 208, scale: 1.12, rotation: 0 },
+        back_mount: { x: 174, y: 184, scale: 1.12, rotation: -12 },
+        neck_collar: { x: 222, y: 168, scale: 1.0, rotation: 8 },
+        head_crown_back: { x: hx4 - 5, y: hy4 - 32, scale: 0.78, rotation: -6 },
+        head_crown_front: { x: hx4 + 4, y: hy4 - 28, scale: 0.76, rotation: 6 },
+        eye_L: { x: hx4 - 9, y: hy4 + 0, scale: 0.66, rotation: 0 },
+        eye_R: { x: hx4 + 16, y: hy4 - 2, scale: 0.58, rotation: -3 },
+        relic_orbit: { cx: 200, cy: 190, radiusX: 158, radiusY: 72 }
+      };
+    }
+    var hx5 = 248 + headDx + bOff, hy5 = 104 + headDy;
+    return {
+      ground_shadow: { cx: 200, cy: 356, rx: 118, ry: 22 },
+      aura_ring: { x: 200, y: 202, scale: 1.24, rotation: 0 },
+      back_mount: { x: 172, y: 172, scale: 1.24, rotation: -12 },
+      neck_collar: { x: 224, y: 152, scale: 1.06, rotation: 8 },
+      head_crown_back: { x: hx5 - 5, y: hy5 - 28, scale: 0.74, rotation: -6 },
+      head_crown_front: { x: hx5 + 4, y: hy5 - 24, scale: 0.72, rotation: 6 },
+      eye_L: { x: hx5 - 8, y: hy5 + 0, scale: 0.58, rotation: 0 },
+      eye_R: { x: hx5 + 15, y: hy5 - 2, scale: 0.52, rotation: -3 },
+      relic_orbit: { cx: 200, cy: 184, radiusX: 168, radiusY: 76 }
+    };
+  }
+
+  var CREATURE_SOCKETS = {
+    geo_s1: buildStageSockets(1, 6, 4, 0), geo_s2: buildStageSockets(2, 6, 2, 0), geo_s3: buildStageSockets(3, 6, 0, 0),
+    geo_s4a: buildStageSockets(4, 4, 2, -4), geo_s5a: buildStageSockets(5, 4, 0, -4), geo_s4b: buildStageSockets(4, 8, -4, 4), geo_s5b: buildStageSockets(5, 8, -4, 4),
+    civ_s1: buildStageSockets(1, -2, 2, 0), civ_s2: buildStageSockets(2, 0, 0, 0), civ_s3: buildStageSockets(3, 2, -2, 0),
+    civ_s4a: buildStageSockets(4, 2, -4, -3), civ_s5a: buildStageSockets(5, 2, -6, -3), civ_s4b: buildStageSockets(4, 4, 0, 3), civ_s5b: buildStageSockets(5, 4, -2, 3),
+    we_s1: buildStageSockets(1, 2, 4, 0), we_s2: buildStageSockets(2, 4, 2, 0), we_s3: buildStageSockets(3, 4, 0, 0),
+    we_s4a: buildStageSockets(4, 2, -2, -2), we_s5a: buildStageSockets(5, 2, -4, -2), we_s4b: buildStageSockets(4, 6, 0, 4), we_s5b: buildStageSockets(5, 6, -2, 4),
+    wm_s1: buildStageSockets(1, 4, 2, 0), wm_s2: buildStageSockets(2, 6, 0, 0), wm_s3: buildStageSockets(3, 6, -2, 0),
+    wm_s4a: buildStageSockets(4, 4, -4, -3), wm_s5a: buildStageSockets(5, 4, -6, -3), wm_s4b: buildStageSockets(4, 8, 0, 4), wm_s5b: buildStageSockets(5, 8, -2, 4),
+    us_s1: buildStageSockets(1, 0, 4, 0), us_s2: buildStageSockets(2, 2, 0, 0), us_s3: buildStageSockets(3, 2, -4, 0),
+    us_s4a: buildStageSockets(4, 0, -4, -2), us_s5a: buildStageSockets(5, 0, -6, -2), us_s4b: buildStageSockets(4, 4, -2, 3), us_s5b: buildStageSockets(5, 4, -4, 3),
+    eq_s1: buildStageSockets(1, 2, 4, 0), eq_s2: buildStageSockets(2, 4, 2, 0), eq_s3: buildStageSockets(3, 4, 0, 0),
+    eq_s4a: buildStageSockets(4, 6, 0, -3), eq_s5a: buildStageSockets(5, 6, -2, -3), eq_s4b: buildStageSockets(4, 2, -4, 3), eq_s5b: buildStageSockets(5, 2, -6, 3)
+  };
+
+  function resolveFormId(lineageId, stage, branch) {
+    var map = { geo: "geo", civics: "civ", world_early: "we", world_modern: "wm", us_conflict: "us", econ_inquiry: "eq" };
+    var p = map[lineageId] || "geo";
+    var s = Math.max(1, Math.min(5, Math.round(Number(stage) || 1)));
+    if (s <= 3) return p + "_s" + s;
+    var br = (branch && typeof branch === "object" ? branch.id : branch) || "A";
+    return p + "_s" + s + (String(br).toUpperCase() === "B" ? "b" : "a");
+  }
+
+  /* ========================================================================
+     AUDIO & OPERANT CONDITIONING FX (PRESERVED & ENHANCED)
+     ======================================================================== */
   function playTone(freq, dur, type, vol) {
-    if (document.documentElement.classList.contains("vcs-focus-lock")) return;
-    if (localStorage.getItem("vcs_v2_sound") === "off") return;
+    if (typeof document !== "undefined" && document.documentElement.classList.contains("vcs-focus-lock")) return;
+    if (typeof localStorage !== "undefined" && localStorage.getItem("vcs_v2_sound") === "off") return;
     try {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -106,7 +285,7 @@
   }
 
   function triggerScreenShake() {
-    if (document.documentElement.classList.contains("vcs-reduced-motion")) return;
+    if (typeof document === "undefined" || document.documentElement.classList.contains("vcs-reduced-motion")) return;
     document.body.classList.remove("is-shaking");
     void document.body.offsetWidth;
     document.body.classList.add("is-shaking");
@@ -118,7 +297,7 @@
     var el = document.createElement("div");
     el.className = "vcs-float-reward";
     el.textContent = text;
-    el.style.color = color || "#fde047";
+    el.style.color = color || "#FDE047";
     el.style.left = (44 + Math.random() * 12) + "%";
     el.style.top = (36 + Math.random() * 8) + "%";
     document.body.appendChild(el);
@@ -127,7 +306,7 @@
 
   function spawnConfettiBurst() {
     if (typeof document === "undefined" || document.documentElement.classList.contains("vcs-reduced-motion")) return;
-    var colors = ["#fde047", "#2dd4bf", "#38bdf8", "#c084fc", "#fb7185", "#4ade80"];
+    var colors = ["#FDE047", "#2DD4BF", "#38BDF8", "#C084FC", "#FB7185", "#4ADE80"];
     var box = document.createElement("div");
     box.className = "vcs-confetti-layer";
     for (var i = 0; i < 42; i++) {
@@ -143,29 +322,459 @@
     setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 1900);
   }
 
+  /* ========================================================================
+     MULTI-LAYERED 7-ELEMENT ANIME EYES (Mounted at eye_L & eye_R sockets)
+     ======================================================================== */
+  function renderSingleAnimeEye(socketName, sock, pal, stage, lod, silhouette, flaming, irisGradId) {
+    var sx = sock.x, sy = sock.y, sc = sock.scale;
+    if (silhouette) {
+      return (
+        '<g data-socket="' + socketName + '" transform="translate(' + sx + ' ' + sy + ') scale(' + sc.toFixed(2) + ')">' +
+          '<path d="M-14 -2 C-6 -8, 8 -8, 15 -1 C8 6, -6 6, -14 -2 Z" fill="' + pal.rim + '" opacity="0.95"/>' +
+        '</g>'
+      );
+    }
+    var flames = flaming
+      ? '<path class="vcs-flame-eye" d="M-10 -2 C-28 -20, -44 -8, -58 -26 C-46 2, -26 14, -8 8 Z" fill="' + pal.flameA + '" opacity="0.92"/>' +
+        '<path class="vcs-flame-eye" d="M-8 0 C-20 -12, -32 -4, -40 -16 C-34 2, -20 9, -6 5 Z" fill="' + pal.flameB + '" opacity="0.94"/>'
+      : "";
+
+    /* Simplified bold high-contrast eye for badge LOD (<=79px) */
+    if (lod === "badge") {
+      return (
+        '<g data-socket="' + socketName + '" transform="translate(' + sx + ' ' + sy + ') scale(' + sc.toFixed(2) + ')">' +
+          flames +
+          '<path d="M-14 -2 C-12 -16, 12 -16, 14 -1 C13 13, -11 14, -14 -2 Z" fill="#FFFFFF" stroke="' + pal.ink + '" stroke-width="4.5"/>' +
+          '<path d="M-9 -1 C-8 -11, 8 -11, 9 0 C8 10, -8 10, -9 -1 Z" fill="' + pal.irisMid + '"/>' +
+          '<circle cx="-3" cy="-5" r="4" fill="#FFFFFF"/>' +
+        '</g>'
+      );
+    }
+
+    /* Full 7-Element Stacked Anime Eye (Hero & Card LOD) */
+    var pupilMarkup = stage >= 3
+      ? '<path d="M0 -8 L4.5 0 L0 8 L-4.5 0 Z" fill="' + pal.ink + '"/>' /* Diamond / dragon slit pupil */
+      : '<path d="M-5 -1 C-5 -7, 5 -7, 5 -1 C5 6, -5 6, -5 -1 Z" fill="' + pal.ink + '"/>'; /* Cute round chibi pupil */
+
+    var blush = (stage <= 2 && lod === "hero")
+      ? '<path d="M-16 14 C-8 10, 8 10, 14 14 C8 20, -8 20, -16 14 Z" fill="#FB7185" opacity="0.34"/>'
+      : "";
+
+    return (
+      '<g data-socket="' + socketName + '" transform="translate(' + sx + ' ' + sy + ') scale(' + sc.toFixed(2) + ')">' +
+        flames +
+        /* 1. Soft rounded sclera + subtle upper lavender drop shadow */
+        '<path d="M-16 -2 C-14 -19, 14 -19, 16 -1 C15 15, -13 16, -16 -2 Z" fill="#FFFFFF" stroke="' + pal.ink + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M-14 -6 C-8 -16, 8 -16, 14 -6 C6 -10, -6 -10, -14 -6 Z" fill="#C7D2FE" opacity="0.55"/>' +
+        /* 2. Large vertical oval iris with 3-stop jewel gradient */
+        '<path d="M-11 -1 C-10 -14, 10 -14, 11 0 C10 12, -10 12, -11 -1 Z" fill="url(#' + irisGradId + ')"/>' +
+        /* 3. Glowing lower crescent bounce-light */
+        '<path d="M-8 5 C-3 11, 5 11, 8 5 C4 8, -4 8, -8 5 Z" fill="' + pal.irisBot + '" opacity="0.78"/>' +
+        /* 4. Expressive pupil */
+        pupilMarkup +
+        /* 5. Dual crisp white specular highlights */
+        '<path d="M-8 -8 C-6 -12, 0 -12, -1 -6 C-3 -3, -8 -4, -8 -8 Z" fill="#FFFFFF"/>' +
+        (lod === "hero" ? '<circle cx="6" cy="5" r="2.3" fill="#FFFFFF" opacity="0.92"/>' : '') +
+        /* 6. Thick tapered upper lash/brow arch in jewel-tone ink */
+        '<path d="M-18 -3 C-12 -20, 12 -20, 18 -3 C11 -14, -11 -14, -18 -3 Z" fill="' + pal.ink + '"/>' +
+        /* 7. Translucent cheek blush on S1-S2 */
+        blush +
+      '</g>'
+    );
+  }
+
+  /* ========================================================================
+     42-FORM ANATOMICAL SILHOUETTE & 4-PASS CEL-SHADING ENGINE
+     Every form renders distinct 3/4-perspective curves across:
+       S1 (Chibi 1:1.0) -> S2 (Agile 1:1.45) -> S3 (Heroic 1:2.1) ->
+       S4A vs S4B (Divergent 1:2.7) -> S5A vs S5B (Mythic Sovereign 1:3.4)
+     ======================================================================== */
+  function renderLineageAnatomy(lineageId, stage, branchLetter, pal, sock, lod, silhouette, sw, ids) {
+    var ink = silhouette ? pal.rim : pal.ink;
+    var bodyFill = silhouette ? "#0F172A" : "url(#" + ids.body + ")";
+    var wingFill = silhouette ? "#131C31" : "url(#" + ids.wing + ")";
+    var accentFill = silhouette ? pal.rim : "url(#" + ids.accent + ")";
+    var creamFill = silhouette ? "#1E293B" : pal.cream;
+    var isB = branchLetter === "B";
+    var hx = (sock.eye_L.x + sock.eye_R.x) * 0.5 - 4;
+    var hy = (sock.eye_L.y + sock.eye_R.y) * 0.5 - 4;
+    var headRx = stage === 1 ? 62 : stage === 2 ? 52 : stage === 3 ? 44 : stage === 4 ? 38 : 34;
+    var headRy = stage === 1 ? 54 : stage === 2 ? 45 : stage === 3 ? 38 : stage === 4 ? 33 : 30;
+    var rimW = lod === "badge" ? 0 : 3.2;
+
+    var out = "";
+
+    /* --- LAYER 1: FAR WING / TAIL / CELESTIAL RIBBONS (Behind Body) --- */
+    out += '<g class="vcs-wing-flap">';
+    if (stage === 1) {
+      /* Tiny cute butterfly-dragon / chick wing buds */
+      out += '<path d="M168 232 C126 190, 96 204, 114 236 C132 248, 152 248, 168 242 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    } else if (stage === 2) {
+      /* Agile swept juvenile wings / scarf-fins */
+      out += '<path d="M174 214 C112 146, 62 162, 82 214 C106 206, 126 218, 116 238 C144 232, 162 230, 178 228 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      out += '<path d="M236 206 C284 156, 326 172, 306 210 C286 204, 268 212, 246 216 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+    } else if (stage === 3) {
+      /* Heroic sweeping anime dragon / griffin / sail wings */
+      out += '<path d="M176 196 C104 96, 32 108, 44 176 C76 164, 98 180, 82 212 C118 202, 148 206, 178 214 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      out += '<path d="M240 190 C306 112, 366 132, 344 188 C316 180, 294 190, 254 202 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.85"/>';
+    } else if (stage === 4) {
+      if (!isB) {
+        /* Branch A (Heavy Armored / Crystal / Radiant Scroll Wings) */
+        out += '<path d="M174 186 C90 66, 16 84, 30 164 C66 146, 94 166, 72 208 C116 196, 146 204, 180 212 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M242 178 C318 82, 384 106, 358 176 C324 164, 296 180, 256 196 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.86"/>';
+      } else {
+        /* Branch B (Elongated Ribbon-Sail / Pennant / Ethereal Feathered Wings) */
+        out += '<path d="M174 186 C86 82, 20 128, 36 206 C76 178, 108 196, 96 238 C134 218, 158 214, 182 214 Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M242 178 C326 96, 386 148, 356 212 C322 190, 292 200, 256 202 Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.86"/>';
+      }
+    } else {
+      /* Stage 5 Mythic Sovereign: Colossal Layered Celestial Wings + Billowing Ribbons */
+      var wFill5 = isB ? accentFill : wingFill;
+      out += '<path d="M172 176 C76 34, 8 64, 22 158 C62 138, 92 162, 64 214 C112 198, 146 206, 182 214 Z" fill="' + wFill5 + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      out += '<path d="M244 168 C332 54, 392 94, 368 178 C332 160, 300 178, 258 194 Z" fill="' + wFill5 + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+      if (!silhouette && lod === "hero") {
+        out += '<path d="M52 264 C116 296, 286 296, 354 252 C326 286, 266 314, 198 310 C130 306, 78 292, 52 264 Z" fill="' + pal.rim + '" opacity="0.34"/>';
+      }
+    }
+    out += '</g>';
+
+    /* --- LAYER 2: S-CURVED FLOWING TAIL (3/4 Depth) --- */
+    out += '<g class="vcs-tail-sway">';
+    if (lineageId === "world_early") {
+      /* Kitsune / Kirin lush multi-tails */
+      var tailCount = stage === 1 ? 1 : stage === 2 ? 2 : stage === 3 ? 3 : stage === 4 ? (isB ? 2 : 5) : (isB ? 3 : 7);
+      for (var ti = 0; ti < tailCount; ti++) {
+        var ang = -36 + (ti * (72 / Math.max(1, tailCount - 1 || 1)));
+        out += '<path d="M158 268 C88 264, 48 192, 86 138 C108 176, 128 212, 166 244 Z" fill="' + (ti % 2 === 0 ? accentFill : wingFill) + '" stroke="' + ink + '" stroke-width="' + (sw * 0.85).toFixed(1) + '" transform="rotate(' + ang.toFixed(0) + ' 164 258)"/>';
+      }
+    } else {
+      /* Serpentine S-curve dragon / griffin / stag / lynx tail */
+      out += '<path d="M156 266 C92 276, 56 232, 76 184 C92 152, 122 156, 114 184 C102 214, 124 242, 168 248 Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      if (!silhouette) {
+        out += '<path d="M74 182 C84 156, 108 156, 108 178 C96 172, 84 178, 74 182 Z" fill="' + accentFill + '"/>';
+      }
+    }
+    out += '</g>';
+
+    /* --- LAYER 3: 3/4 TORSO, SHELL / MANE / BREASTPLATE & LIMBS --- */
+    var bodyTopY = stage === 1 ? 228 : stage === 2 ? 202 : stage === 3 ? 176 : stage === 4 ? 160 : 144;
+    var bodyBotY = stage === 1 ? 316 : stage === 2 ? 320 : stage === 3 ? 322 : stage === 4 ? 324 : 318;
+    var bodyPath = "M154 " + (bodyTopY + 26) +
+      " C142 " + (bodyTopY + 72) + ", 158 " + bodyBotY + ", 206 " + bodyBotY +
+      " C258 " + bodyBotY + ", 274 " + (bodyTopY + 68) + ", 256 " + (bodyTopY + 18) +
+      " C244 " + (bodyTopY - 8) + ", 174 " + (bodyTopY - 6) + ", 154 " + (bodyTopY + 26) + " Z";
+
+    /* Pass 1: Base Gradient Body */
+    out += '<path d="' + bodyPath + '" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+
+    /* Pass 2: Hard 2-Tone Cel-Shadow on Lower-Right Underside */
+    if (!silhouette) {
+      out += '<path d="M168 ' + (bodyBotY - 26) + ' C198 ' + (bodyBotY - 6) + ', 244 ' + (bodyBotY - 12) + ', 258 ' + (bodyTopY + 34) + ' C266 ' + (bodyBotY - 20) + ', 246 ' + bodyBotY + ', 204 ' + bodyBotY + ' C182 ' + bodyBotY + ', 166 ' + (bodyBotY - 10) + ', 168 ' + (bodyBotY - 26) + ' Z" fill="' + pal.shadow + '" opacity="0.52"/>';
+      /* Pass 3: High-Contrast Rim Light Arc on Upper-Left */
+      if (rimW > 0) {
+        out += '<path d="M160 ' + (bodyTopY + 46) + ' C156 ' + (bodyTopY + 16) + ', 178 ' + (bodyTopY + 2) + ', 214 ' + (bodyTopY + 4) + '" fill="none" stroke="' + pal.rim + '" stroke-width="' + rimW + '" stroke-linecap="round" opacity="0.82"/>';
+      }
+      /* Pass 4: Soft Inner Belly Tone */
+      out += '<path d="M188 ' + (bodyTopY + 28) + ' C182 ' + (bodyBotY - 28) + ', 206 ' + (bodyBotY - 14) + ', 234 ' + (bodyBotY - 24) + ' C248 ' + (bodyBotY - 44) + ', 244 ' + (bodyTopY + 24) + ', 226 ' + (bodyTopY + 18) + ' C210 ' + (bodyTopY + 16) + ', 196 ' + (bodyTopY + 20) + ', 188 ' + (bodyTopY + 28) + ' Z" fill="' + creamFill + '" opacity="0.92"/>';
+    }
+
+    /* Lineage-Specific Signature Back/Chest Regalia */
+    if (lineageId === "geo") {
+      /* Domed Compass-Star Dragon-Turtle Shell */
+      out += '<path d="M138 ' + (bodyTopY + 48) + ' C132 ' + (bodyTopY - 10) + ', 224 ' + (bodyTopY - 22) + ', 242 ' + (bodyTopY + 34) + ' C216 ' + (bodyTopY + 60) + ', 162 ' + (bodyTopY + 64) + ', 138 ' + (bodyTopY + 48) + ' Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      if (!silhouette) {
+        out += '<polygon points="188,' + (bodyTopY + 6) + ' 195,' + (bodyTopY + 24) + ' 212,' + (bodyTopY + 30) + ' 195,' + (bodyTopY + 36) + ' 188,' + (bodyTopY + 52) + ' 181,' + (bodyTopY + 36) + ' 164,' + (bodyTopY + 30) + ' 181,' + (bodyTopY + 24) + '" fill="' + accentFill + '"/>';
+      }
+      if (stage >= 3) {
+        /* Brass Longitude Ring encircling shell */
+        out += '<ellipse cx="192" cy="' + (bodyTopY + 28) + '" rx="66" ry="20" fill="none" stroke="' + pal.accent + '" stroke-width="' + (sw * 0.7).toFixed(1) + '" transform="rotate(-14 192 ' + (bodyTopY + 28) + ')"/>';
+      }
+    } else if (lineageId === "civics") {
+      /* Golden Scale-Button Crest / Armored Griffin Breastplate */
+      out += '<path d="M188 ' + (bodyTopY + 18) + ' C206 ' + (bodyTopY + 36) + ', 228 ' + (bodyTopY + 36) + ', 246 ' + (bodyTopY + 18) + ' L234 ' + (bodyTopY + 54) + ' L217 ' + (bodyTopY + 66) + ' L200 ' + (bodyTopY + 54) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + (sw * 0.7).toFixed(1) + '"/>';
+    } else if (lineageId === "us_conflict") {
+      /* Glowing Golden Watch-Lantern hanging between antlers (S3+) or firefly lantern (S1-S2) */
+      var lx = hx + 2, ly = hy - headRy - (stage >= 3 ? 28 : 16);
+      out += '<path d="M' + (lx - 11) + ' ' + ly + ' Q' + lx + ' ' + (ly - 10) + ' ' + (lx + 11) + ' ' + ly + ' L' + (lx + 9) + ' ' + (ly + 18) + ' Q' + lx + ' ' + (ly + 24) + ' ' + (lx - 9) + ' ' + (ly + 18) + ' Z" fill="' + pal.accent + '" stroke="' + ink + '" stroke-width="' + (sw * 0.65).toFixed(1) + '"/>';
+    } else if (lineageId === "econ_inquiry") {
+      /* Refracting Crystal Heart Prism on Chest */
+      out += '<polygon points="218,' + (bodyTopY + 18) + ' 232,' + (bodyTopY + 38) + ' 218,' + (bodyTopY + 58) + ' 204,' + (bodyTopY + 38) + '" fill="' + accentFill + '" stroke="' + pal.rim + '" stroke-width="2.5"/>';
+    }
+
+    /* Overlapping Front & Rear Paws / Talons */
+    out += '<path d="M174 ' + (bodyBotY - 12) + ' C164 ' + (bodyBotY + 12) + ', 192 ' + (bodyBotY + 14) + ', 198 ' + (bodyBotY - 4) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+    out += '<path d="M226 ' + (bodyBotY - 12) + ' C220 ' + (bodyBotY + 12) + ', 250 ' + (bodyBotY + 14) + ', 254 ' + (bodyBotY - 6) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+
+    /* --- LAYER 4: HEAD, EARS / HORNS / ANTLERS (3/4 Offset Snout) --- */
+    /* Ears / Horns / Antlers (Behind Head) */
+    out += '<g class="vcs-ear-twitch">';
+    if (lineageId === "us_conflict") {
+      var aSpan = stage === 1 ? 20 : stage === 2 ? 36 : stage === 3 ? 52 : 68;
+      out += '<path d="M' + (hx - 18) + ' ' + (hy - headRy + 12) + ' C' + (hx - 28 - aSpan * 0.5) + ' ' + (hy - headRy - 20) + ', ' + (hx - 24 - aSpan * 0.6) + ' ' + (hy - headRy - aSpan * 0.7) + ', ' + (hx - 10 - aSpan * 0.3) + ' ' + (hy - headRy - aSpan) + '" fill="none" stroke="' + (isB && stage >= 4 ? "#4ADE80" : pal.accent) + '" stroke-width="' + (sw + 1.5).toFixed(1) + '" stroke-linecap="round"/>';
+      out += '<path d="M' + (hx + 16) + ' ' + (hy - headRy + 10) + ' C' + (hx + 28 + aSpan * 0.5) + ' ' + (hy - headRy - 20) + ', ' + (hx + 26 + aSpan * 0.6) + ' ' + (hy - headRy - aSpan * 0.7) + ', ' + (hx + 14 + aSpan * 0.3) + ' ' + (hy - headRy - aSpan) + '" fill="none" stroke="' + (isB && stage >= 4 ? "#4ADE80" : pal.accent) + '" stroke-width="' + (sw + 1.5).toFixed(1) + '" stroke-linecap="round"/>';
+    } else if (lineageId === "world_early" || lineageId === "econ_inquiry") {
+      /* Oversized Expressive Anime Fennec / Lynx Ears */
+      var earH = stage === 1 ? 66 : 54;
+      out += '<path d="M' + (hx - 28) + ' ' + (hy - headRy + 16) + ' C' + (hx - 56) + ' ' + (hy - headRy - 28) + ', ' + (hx - 62) + ' ' + (hy - headRy - earH) + ', ' + (hx - 38) + ' ' + (hy - headRy - earH + 8) + ' C' + (hx - 18) + ' ' + (hy - headRy - 18) + ', ' + (hx - 8) + ' ' + (hy - headRy + 4) + ', ' + (hx - 4) + ' ' + (hy - headRy + 12) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '<path d="M' + (hx + 18) + ' ' + (hy - headRy + 14) + ' C' + (hx + 34) + ' ' + (hy - headRy - 22) + ', ' + (hx + 52) + ' ' + (hy - headRy - earH + 10) + ', ' + (hx + 38) + ' ' + (hy - headRy - earH + 18) + ' C' + (hx + 26) + ' ' + (hy - headRy - 10) + ', ' + (hx + 14) + ' ' + (hy - headRy + 4) + ', ' + (hx + 8) + ' ' + (hy - headRy + 10) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+    } else {
+      /* Swept Curved Dragon Horns / Owl Ear-Plumes */
+      var hLen = stage === 1 ? 22 : stage === 2 ? 36 : stage === 3 ? 48 : 62;
+      out += '<path d="M' + (hx - 22) + ' ' + (hy - headRy + 12) + ' C' + (hx - 42) + ' ' + (hy - headRy - 14) + ', ' + (hx - 48) + ' ' + (hy - headRy - hLen) + ', ' + (hx - 24) + ' ' + (hy - headRy - hLen + 6) + ' C' + (hx - 14) + ' ' + (hy - headRy - 10) + ', ' + (hx - 6) + ' ' + (hy - headRy + 6) + ', ' + (hx - 6) + ' ' + (hy - headRy + 12) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '<path d="M' + (hx + 16) + ' ' + (hy - headRy + 10) + ' C' + (hx + 30) + ' ' + (hy - headRy - 14) + ', ' + (hx + 40) + ' ' + (hy - headRy - hLen + 8) + ', ' + (hx + 22) + ' ' + (hy - headRy - hLen + 14) + ' C' + (hx + 14) + ' ' + (hy - headRy - 6) + ', ' + (hx + 8) + ' ' + (hy - headRy + 6) + ', ' + (hx + 8) + ' ' + (hy - headRy + 10) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+    }
+    out += '</g>';
+
+    /* Sculpted 3/4 Anime Head with Offset Cheek & Snout Ridge */
+    var headPath = "M" + (hx - headRx) + " " + (hy + 2) +
+      " C" + (hx - headRx) + " " + (hy - headRy * 1.15) + ", " + (hx + headRx * 0.92) + " " + (hy - headRy * 1.12) + ", " + (hx + headRx * 1.04) + " " + (hy - 4) +
+      " C" + (hx + headRx * 1.14) + " " + (hy + 12) + ", " + (hx + headRx * 0.88) + " " + (hy + headRy * 0.92) + ", " + (hx + 10) + " " + (hy + headRy * 0.98) +
+      " C" + (hx - headRx * 0.72) + " " + (hy + headRy * 0.98) + ", " + (hx - headRx) + " " + (hy + headRy * 0.52) + ", " + (hx - headRx) + " " + (hy + 2) + " Z";
+
+    out += '<path d="' + headPath + '" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+
+    if (!silhouette) {
+      /* Pass 2: Hard 2-Tone Cel-Shadow under Jaw */
+      out += '<path d="M' + (hx - headRx * 0.72) + ' ' + (hy + headRy * 0.56) + ' C' + (hx - 10) + ' ' + (hy + headRy * 0.86) + ', ' + (hx + headRx * 0.7) + ' ' + (hy + headRy * 0.78) + ', ' + (hx + headRx * 0.96) + ' ' + (hy + 12) + ' C' + (hx + headRx * 0.82) + ' ' + (hy + headRy * 0.94) + ', ' + (hx + 8) + ' ' + (hy + headRy * 0.98) + ', ' + (hx - headRx * 0.72) + ' ' + (hy + headRy * 0.56) + ' Z" fill="' + pal.shadow + '" opacity="0.46"/>';
+      /* Pass 3: High-Contrast Rim Light Arc along Upper-Left Brow */
+      if (rimW > 0) {
+        out += '<path d="M' + (hx - headRx * 0.82) + ' ' + (hy - headRy * 0.25) + ' C' + (hx - headRx * 0.58) + ' ' + (hy - headRy * 0.92) + ', ' + (hx + headRx * 0.2) + ' ' + (hy - headRy * 0.94) + ', ' + (hx + headRx * 0.56) + ' ' + (hy - headRy * 0.68) + '" fill="none" stroke="' + pal.rim + '" stroke-width="' + rimW + '" stroke-linecap="round" opacity="0.88"/>';
+      }
+      /* Pass 4: Soft Inner Face Muzzle / Cheek Accent */
+      out += '<path d="M' + (hx - headRx * 0.45) + ' ' + (hy + headRy * 0.28) + ' C' + (hx - 4) + ' ' + (hy + headRy * 0.16) + ', ' + (hx + headRx * 0.76) + ' ' + (hy + headRy * 0.18) + ', ' + (hx + headRx * 0.88) + ' ' + (hy + headRy * 0.44) + ' C' + (hx + headRx * 0.62) + ' ' + (hy + headRy * 0.86) + ', ' + (hx - headRx * 0.3) + ' ' + (hy + headRy * 0.86) + ', ' + (hx - headRx * 0.45) + ' ' + (hy + headRy * 0.28) + ' Z" fill="' + creamFill + '" opacity="0.86"/>';
+      /* Cute Snout / Beak & Determined Anime Smirk */
+      if (lineageId === "civics") {
+        out += '<path d="M' + (hx + 6) + ' ' + (hy + 12) + ' Q' + (hx + 16) + ' ' + (hy + 8) + ' ' + (hx + 22) + ' ' + (hy + 16) + ' L' + (hx + 13) + ' ' + (hy + 26) + ' Z" fill="' + pal.accent + '" stroke="' + ink + '" stroke-width="2.4"/>';
+      } else {
+        out += '<path d="M' + (hx + 2) + ' ' + (hy + 22) + ' Q' + (hx + 12) + ' ' + (hy + 29) + ' ' + (hx + 22) + ' ' + (hy + 21) + '" fill="none" stroke="' + ink + '" stroke-width="2.8" stroke-linecap="round"/>';
+      }
+      /* Forehead Jewel Gem (Stage 2+) */
+      if (stage >= 2) {
+        out += '<polygon points="' + (hx + 6) + ',' + (hy - headRy * 0.62) + ' ' + (hx + 13) + ',' + (hy - headRy * 0.42) + ' ' + (hx + 6) + ',' + (hy - headRy * 0.22) + ' ' + (hx - 1) + ',' + (hy - headRy * 0.42) + '" fill="' + pal.accent + '" stroke="#FFFFFF" stroke-width="1.6"/>';
+      }
+    }
+
+    return out;
+  }
+
+  /* ========================================================================
+     SOCKET-MOUNTED ANIME SHOP ACCESSORIES & 10 SUBFIELD RELICS
+     ======================================================================== */
+  function renderSocketAccessories(eq, relic, sock, pal, sw) {
+    var behind = "";
+    var front = "";
+    var flamingOverride = false;
+
+    if (eq && typeof eq === "object") {
+      var ar = sock.aura_ring;
+      /* 1. Auras mounted on aura_ring socket */
+      if (eq.aura === "au-parchment-gold") {
+        behind += '<g data-socket="aura_ring" transform="translate(' + ar.x + ' ' + ar.y + ') scale(' + ar.scale + ')"><circle cx="0" cy="0" r="128" fill="none" stroke="#FDE047" stroke-width="4.5" stroke-dasharray="14 10" opacity="0.88"/></g>';
+      } else if (eq.aura === "au-inkwell-nebula") {
+        behind += '<g data-socket="aura_ring" transform="translate(' + ar.x + ' ' + ar.y + ') scale(' + ar.scale + ')"><ellipse cx="0" cy="0" rx="138" ry="102" fill="rgba(124,58,237,0.22)" stroke="#C084FC" stroke-width="4.5"/></g>';
+      } else if (eq.aura === "au-northern-lights") {
+        behind += '<g data-socket="aura_ring" transform="translate(' + ar.x + ' ' + ar.y + ') scale(' + ar.scale + ')"><path d="M-150 -20 Q-50 -130 0 -60 T150 -30" fill="none" stroke="#2DD4BF" stroke-width="9" stroke-linecap="round" opacity="0.78"/><path d="M-140 12 Q-40 -95 16 -32 T144 4" fill="none" stroke="#38BDF8" stroke-width="6.5" stroke-linecap="round" opacity="0.72"/></g>';
+      } else if (eq.aura === "au-flaming-eyes") {
+        flamingOverride = true;
+        behind += '<g data-socket="aura_ring" transform="translate(' + ar.x + ' ' + ar.y + ') scale(' + ar.scale + ')"><circle cx="0" cy="0" r="132" fill="none" stroke="#F97316" stroke-width="5.5" stroke-dasharray="22 10" opacity="0.88"/></g>';
+      } else if (eq.aura === "au-silk-sandstorm") {
+        behind += '<g data-socket="aura_ring" transform="translate(' + ar.x + ' ' + ar.y + ') scale(' + ar.scale + ')"><ellipse cx="0" cy="24" rx="146" ry="74" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="24 10" opacity="0.84"/></g>';
+      } else if (eq.aura === "au-civic-aegis") {
+        behind += '<g data-socket="aura_ring" transform="translate(' + ar.x + ' ' + ar.y + ') scale(' + ar.scale + ')"><polygon points="0,-136 136,0 0,136 -136,0" fill="none" stroke="#60A5FA" stroke-width="4.5" opacity="0.88"/></g>';
+      } else if (eq.aura === "au-supernova") {
+        behind += '<g data-socket="aura_ring" transform="translate(' + ar.x + ' ' + ar.y + ') scale(' + ar.scale + ')"><circle cx="0" cy="0" r="142" fill="none" stroke="#FDE047" stroke-width="5"/><circle cx="0" cy="0" r="118" fill="none" stroke="#F472B6" stroke-width="4" stroke-dasharray="16 8"/><circle cx="0" cy="0" r="96" fill="none" stroke="#38BDF8" stroke-width="3.5"/></g>';
+      }
+
+      /* 2. Headgear & Regalia mounted on exact head_crown_back / head_crown_front / neck_collar / eye sockets */
+      var cb = sock.head_crown_back;
+      var cf = sock.head_crown_front;
+      var nc = sock.neck_collar;
+      if (eq.headgear === "hg-astrolabe-halo") {
+        behind += '<g data-socket="head_crown_back" transform="translate(' + cb.x + ' ' + cb.y + ') scale(' + cb.scale + ')"><ellipse cx="0" cy="-12" rx="52" ry="16" fill="none" stroke="#FDE047" stroke-width="5"/><circle cx="0" cy="-12" r="8" fill="#38BDF8" stroke="' + pal.ink + '" stroke-width="2.5"/></g>';
+      } else if (eq.headgear === "hg-laurel") {
+        front += '<g data-socket="head_crown_front" transform="translate(' + cf.x + ' ' + cf.y + ') scale(' + cf.scale + ')"><path d="M-42 8 Q-18 -16 0 -4 Q18 -16 42 8" fill="none" stroke="#4ADE80" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="-8" r="7" fill="#FDE047" stroke="' + pal.ink + '" stroke-width="2.4"/></g>';
+      } else if (eq.headgear === "hg-compass-crest") {
+        front += '<g data-socket="head_crown_front" transform="translate(' + cf.x + ' ' + cf.y + ') scale(' + cf.scale + ')"><circle cx="0" cy="0" r="18" fill="#0F172A" stroke="#FDE047" stroke-width="4"/><polygon points="0,-13 6,0 0,13 -6,0" fill="#38BDF8"/></g>';
+      } else if (eq.headgear === "hg-quill-plume") {
+        front += '<g data-socket="head_crown_front" transform="translate(' + (cf.x + 28) + ' ' + cf.y + ') scale(' + cf.scale + ')"><path d="M0 10 C28 -32, 54 -40, 42 -2 C26 6, 12 10, 0 10 Z" fill="#E0F2FE" stroke="' + pal.ink + '" stroke-width="3.2"/></g>';
+      } else if (eq.headgear === "hg-diplomat-sash") {
+        front += '<g data-socket="neck_collar" transform="translate(' + nc.x + ' ' + nc.y + ') scale(' + nc.scale + ')"><path d="M-42 -8 C-10 14, 18 24, 48 34 L34 50 C4 38, -22 26, -50 6 Z" fill="#BE123C" stroke="#FDE047" stroke-width="3.2"/></g>';
+      } else if (eq.headgear === "hg-spectacles") {
+        var eL = sock.eye_L, eR = sock.eye_R;
+        front += '<g data-socket="spectacles">' +
+          '<circle cx="' + eL.x + '" cy="' + eL.y + '" r="' + (19 * eL.scale).toFixed(1) + '" fill="rgba(56,189,248,0.18)" stroke="#E0F2FE" stroke-width="3.8"/>' +
+          '<circle cx="' + eR.x + '" cy="' + eR.y + '" r="' + (18 * eR.scale).toFixed(1) + '" fill="rgba(56,189,248,0.18)" stroke="#E0F2FE" stroke-width="3.8"/>' +
+          '<line x1="' + (eL.x + 17 * eL.scale).toFixed(1) + '" y1="' + eL.y + '" x2="' + (eR.x - 16 * eR.scale).toFixed(1) + '" y2="' + eR.y + '" stroke="#E0F2FE" stroke-width="3.8"/>' +
+        '</g>';
+      } else if (eq.headgear === "hg-sovereign-crown") {
+        front += '<g data-socket="head_crown_front" transform="translate(' + cf.x + ' ' + cf.y + ') scale(' + cf.scale + ')"><path d="M-38 14 L-30 -24 L-12 -4 L0 -34 L12 -4 L30 -24 L38 14 Z" fill="#FACC15" stroke="' + pal.ink + '" stroke-width="3.5" stroke-linejoin="round"/><circle cx="0" cy="-6" r="6.5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.8"/></g>';
+      }
+    }
+
+    /* 3. Equipped Subfield Relic mounted on relic_orbit socket (accepts object or string ID) */
+    if (relic) {
+      var relicPalette = {
+        archaeology: { color: "#D97706", sym: '<path d="M-8 6 L0 -12 L8 6 L0 2 Z" fill="#FDE68A" stroke="#FFFFFF" stroke-width="1.4"/>' },
+        law_jurisprudence: { color: "#38BDF8", sym: '<path d="M-11 -4 L11 -4 M0 -10 L0 10 M-11 -4 L-14 4 L-8 4 Z M11 -4 L8 4 L14 4 Z" fill="none" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round"/>' },
+        public_history: { color: "#A855F7", sym: '<path d="M-10 8 L10 8 M-8 8 L-8 -2 M0 8 L0 -2 M8 8 L8 -2 M-11 -2 L0 -11 L11 -2 Z" fill="none" stroke="#F3E8FF" stroke-width="2" stroke-linejoin="round"/>' },
+        historiography_oral: { color: "#EC4899", sym: '<path d="M-9 -8 L9 -8 L9 8 L-9 8 Z M-5 -3 L5 -3 M-5 2 L3 2" fill="none" stroke="#FCE7F3" stroke-width="2" stroke-linecap="round"/>' },
+        demography_urban: { color: "#2DD4BF", sym: '<path d="M-10 9 L-10 -2 L-4 -2 L-4 9 M-2 9 L-2 -9 L4 -9 L4 9 M6 9 L6 1 L11 1 L11 9" fill="none" stroke="#CCFBF1" stroke-width="2"/>' },
+        comparative_religion: { color: "#FACC15", sym: '<polygon points="0,-12 11,6 -11,6" fill="none" stroke="#FEF9C3" stroke-width="2.2"/><circle cx="0" cy="1" r="3" fill="#FFFFFF"/>' },
+        cultural_media_history: { color: "#FB7185", sym: '<circle cx="0" cy="0" r="9" fill="none" stroke="#FFE4E6" stroke-width="2"/><circle cx="-4" cy="-3" r="2" fill="#FDE047"/><circle cx="4" cy="-2" r="2" fill="#38BDF8"/><circle cx="0" cy="4" r="2" fill="#4ADE80"/>' },
+        environmental_history: { color: "#4ADE80", sym: '<path d="M-8 8 C-10 -4, 0 -12, 10 -10 C10 2, 2 10, -8 8 Z M-7 7 L6 -6" fill="none" stroke="#DCFCE7" stroke-width="2" stroke-linecap="round"/>' },
+        peace_conflict_studies: { color: "#60A5FA", sym: '<path d="M-10 6 C-4 2, 4 -2, 10 -8 M-4 2 C-8 -2, -8 -6, -4 -6 M2 -1 C6 -4, 9 -2, 7 2" fill="none" stroke="#DBEAFE" stroke-width="2.1" stroke-linecap="round"/>' },
+        global_issues_leadership: { color: "#F97316", sym: '<circle cx="0" cy="0" r="10" fill="none" stroke="#FFEDD5" stroke-width="2"/><ellipse cx="0" cy="0" rx="5" ry="10" fill="none" stroke="#FFEDD5" stroke-width="1.6"/><line x1="-10" y1="0" x2="10" y2="0" stroke="#FFEDD5" stroke-width="1.6"/>' }
+      };
+      var rId = typeof relic === "string" ? relic : (relic.id || "");
+      var rVis = relicPalette[rId] || null;
+      var ro = sock.relic_orbit;
+      var rx = ro.cx + ro.radiusX * 0.78;
+      var ry = ro.cy - ro.radiusY * 0.85;
+      var rc = (typeof relic === "object" && relic.color) || (rVis && rVis.color) || "#FDE047";
+      var rSym = (rVis && rVis.sym) || '<polygon points="0,-12 10,0 0,12 -10,0" fill="' + rc + '" stroke="#FFFFFF" stroke-width="1.8"/><circle cx="0" cy="0" r="4" fill="#FFFFFF"/>';
+      front += '<g data-socket="relic_orbit" data-relic="' + rId + '" class="vcs-creature-mote" transform="translate(' + rx.toFixed(0) + ' ' + ry.toFixed(0) + ')">' +
+        '<circle cx="0" cy="0" r="24" fill="rgba(15,23,42,0.92)" stroke="' + rc + '" stroke-width="4"/>' +
+        rSym +
+      '</g>';
+    }
+
+    return { behind: behind, front: front, flamingOverride: flamingOverride };
+  }
+
+  /* ========================================================================
+     MAIN ENTRY: renderCreatureSvg(lineageId, opts)
+     Supports: stage (1-5), branch ("A"|"B"|obj), biomeSkin, equipped,
+               equippedRelic, halos, silhouette, mini, lod ("hero"|"card"|"badge"),
+               mirrored (boolean for Boss opponents), width, height
+     ======================================================================== */
+  function renderCreatureSvg(creatureId, opts) {
+    var o = opts || {};
+    var lineageId = creatureId || "geo";
+    var stage = Math.max(1, Math.min(5, Number(o.stage) || 1));
+    var branchLetter = (o.branch && typeof o.branch === "object" ? o.branch.id : o.branch) || "A";
+    var formId = o.formId || resolveFormId(lineageId, stage, branchLetter);
+    var sock = CREATURE_SOCKETS[formId] || CREATURE_SOCKETS.geo_s1;
+    var pal = getPalette(lineageId, o.biomeSkin || "default");
+    var silhouette = Boolean(o.silhouette);
+    var mini = Boolean(o.mini);
+    var width = Number(o.width) || (mini ? 48 : 200);
+    var height = Number(o.height) || (mini ? 48 : 200);
+    var lod = o.lod || (mini || width <= 79 ? "badge" : width < 180 ? "card" : "hero");
+    var sw = lod === "badge" ? 9.5 : lod === "card" ? 6.5 : 5.2;
+    var halos = Array.isArray(o.halos) ? o.halos : [];
+    var mirrored = Boolean(o.mirrored);
+
+    var inst = "i" + (++instanceCounter);
+    var ids = {
+      body: createScopedId(inst, "body"),
+      wing: createScopedId(inst, "wing"),
+      accent: createScopedId(inst, "accent"),
+      iris: createScopedId(inst, "iris"),
+      aura: createScopedId(inst, "aura")
+    };
+
+    var acc = (silhouette || lod === "badge")
+      ? { behind: "", front: "", flamingOverride: false }
+      : renderSocketAccessories(o.equipped, o.equippedRelic, sock, pal, sw);
+    var flaming = !silhouette && (stage >= 5 || acc.flamingOverride);
+
+    /* Stage 3+: Twinkling Charms (Hero & Card LOD) */
+    var charms = (!silhouette && lod !== "badge" && stage >= 3)
+      ? '<g class="vcs-creature-motes" aria-hidden="true">' +
+          '<polygon class="vcs-creature-mote" points="58,116 66,128 58,140 50,128" fill="' + pal.accent + '"/>' +
+          '<polygon class="vcs-creature-mote vcs-creature-mote--2" points="342,108 350,120 342,132 334,120" fill="' + pal.rim + '"/>' +
+          '<circle class="vcs-creature-mote vcs-creature-mote--3" cx="54" cy="284" r="6" fill="' + pal.rim + '"/>' +
+          '<circle class="vcs-creature-mote" cx="344" cy="276" r="6" fill="' + pal.accent + '"/>' +
+        '</g>'
+      : "";
+
+    /* Stage 4+: Rotating Arcane Branch Ring & Stage 5 Sovereign Star Crown */
+    var stageAura = "";
+    if (!silhouette && lod !== "badge" && stage >= 4) {
+      var ar = sock.aura_ring;
+      var ringColor = (o.branch && o.branch.color) ? o.branch.color : pal.accent;
+      stageAura += '<circle cx="' + ar.x + '" cy="' + ar.y + '" r="136" fill="none" stroke="' + ringColor + '" stroke-width="4.5" stroke-dasharray="22 12" opacity="0.88">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 ' + ar.x + ' ' + ar.y + '" to="360 ' + ar.x + ' ' + ar.y + '" dur="14s" repeatCount="indefinite"/>' +
+      '</circle>';
+    }
+    if (!silhouette && lod !== "badge" && stage >= 5) {
+      stageAura += '<polygon points="200,18 210,40 234,40 215,54 222,76 200,62 178,76 185,54 166,40 190,40" fill="' + pal.accent + '" opacity="0.96"/>';
+    }
+
+    /* Orbiting Halo Gems */
+    var haloMarkup = "";
+    if (!silhouette && lod === "hero" && halos.length) {
+      halos.slice(0, 6).forEach(function (h, idx) {
+        var angle = (idx / Math.max(1, Math.min(6, halos.length))) * Math.PI * 2;
+        var gx = 200 + Math.cos(angle) * 114;
+        var gy = 48 + Math.sin(angle) * 16;
+        haloMarkup += '<polygon points="' + gx.toFixed(0) + ',' + (gy - 12).toFixed(0) + ' ' + (gx + 10).toFixed(0) + ',' + gy.toFixed(0) + ' ' + gx.toFixed(0) + ',' + (gy + 12).toFixed(0) + ' ' + (gx - 10).toFixed(0) + ',' + gy.toFixed(0) + '" fill="' + (h.color || "#FDE047") + '" stroke="#FFFFFF" stroke-width="2"/>';
+      });
+    }
+
+    var gs = sock.ground_shadow;
+    var bodyMarkup = renderLineageAnatomy(lineageId, stage, branchLetter, pal, sock, lod, silhouette, sw, ids);
+    var eyesMarkup =
+      renderSingleAnimeEye("eye_L", sock.eye_L, pal, stage, lod, silhouette, flaming, ids.iris) +
+      renderSingleAnimeEye("eye_R", sock.eye_R, pal, stage, lod, silhouette, flaming, ids.iris);
+
+    var mirrorTransform = mirrored ? ' transform="translate(400 0) scale(-1 1)"' : "";
+    var interactiveAttr = (!silhouette && lod !== "badge")
+      ? ' data-vcs-creature-interactive="true" data-creature-id="' + lineageId + '" data-form-id="' + formId + '" data-lod="' + lod + '" role="button" tabindex="0" aria-label="Tap ' + formId + ' to interact"'
+      : ' data-form-id="' + formId + '" data-lod="' + lod + '" aria-hidden="true"';
+
+    var auraOp = silhouette ? 0.14 : (0.22 + stage * 0.08);
+
+    return (
+      '<svg class="vcs-creature-svg ' + (silhouette ? "is-silhouette" : "vcs-creature-alive") + (lod === "badge" ? " is-mini" : "") + '" viewBox="0 0 400 400" width="' + width + '" height="' + height + '"' + interactiveAttr + '>' +
+        '<defs>' +
+          '<radialGradient id="' + ids.aura + '" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="' + pal.glow + '" stop-opacity="' + auraOp.toFixed(2) + '"/><stop offset="100%" stop-color="' + pal.glow + '" stop-opacity="0"/></radialGradient>' +
+          '<linearGradient id="' + ids.body + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + pal.baseLight + '"/><stop offset="55%" stop-color="' + pal.base + '"/><stop offset="100%" stop-color="' + pal.shadow + '"/></linearGradient>' +
+          '<linearGradient id="' + ids.wing + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + pal.rim + '"/><stop offset="50%" stop-color="' + pal.baseLight + '"/><stop offset="100%" stop-color="' + pal.base + '"/></linearGradient>' +
+          '<linearGradient id="' + ids.accent + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + pal.rim + '"/><stop offset="50%" stop-color="' + pal.accent + '"/><stop offset="100%" stop-color="' + pal.accentDark + '"/></linearGradient>' +
+          '<linearGradient id="' + ids.iris + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + pal.irisTop + '"/><stop offset="55%" stop-color="' + pal.irisMid + '"/><stop offset="100%" stop-color="' + pal.irisBot + '"/></linearGradient>' +
+        '</defs>' +
+        '<g' + mirrorTransform + '>' +
+          '<ellipse cx="200" cy="220" rx="164" ry="136" fill="url(#' + ids.aura + ')"/>' +
+          '<ellipse data-socket="ground_shadow" cx="' + gs.cx + '" cy="' + gs.cy + '" rx="' + gs.rx + '" ry="' + gs.ry + '" fill="' + pal.ink + '" opacity="0.34"/>' +
+          stageAura +
+          acc.behind +
+          charms +
+          '<g class="vcs-creature-body">' +
+            bodyMarkup +
+            eyesMarkup +
+            acc.front +
+          '</g>' +
+          haloMarkup +
+        '</g>' +
+      '</svg>'
+    );
+  }
+
+  /* ========================================================================
+     VCS FLYING TURTLE ENTRY EMBLEM (Zero feGaussianBlur, Jewel-Tone Ink)
+     ======================================================================== */
   function renderFlyingTurtleSvg() {
+    var inst = "ft" + (++instanceCounter);
+    var shId = createScopedId(inst, "shell");
+    var wgId = createScopedId(inst, "wing");
     return (
       '<svg viewBox="0 0 260 180" role="img" aria-label="Glowing Flying Turtle Emblem of Vermont Creature School">' +
         '<defs>' +
-          '<linearGradient id="ft-shell" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#5eead4"/><stop offset="50%" stop-color="#0f766e"/><stop offset="100%" stop-color="#1e3a8a"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="ft-wing" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#c084fc"/>' +
-          '</linearGradient>' +
-          '<filter id="ft-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+          '<linearGradient id="' + shId + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#0F766E"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient>' +
+          '<linearGradient id="' + wgId + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#C084FC"/></linearGradient>' +
         '</defs>' +
-        '<ellipse cx="130" cy="96" rx="90" ry="52" fill="none" stroke="url(#ft-wing)" stroke-width="2" stroke-dasharray="6 6" opacity="0.72">' +
+        '<ellipse cx="130" cy="96" rx="90" ry="52" fill="none" stroke="url(#' + wgId + ')" stroke-width="2.2" stroke-dasharray="6 6" opacity="0.76">' +
           '<animateTransform attributeName="transform" type="rotate" from="0 130 96" to="360 130 96" dur="18s" repeatCount="indefinite"/>' +
         '</ellipse>' +
-        '<path d="M105 92 C60 36, 20 44, 16 78 C40 72, 58 84, 46 104 C72 96, 88 102, 105 104 Z" fill="url(#ft-wing)" opacity="0.95" filter="url(#ft-glow)"/>' +
-        '<path d="M155 92 C200 36, 240 44, 244 78 C220 72, 202 84, 214 104 C188 96, 172 102, 155 104 Z" fill="url(#ft-wing)" opacity="0.95" filter="url(#ft-glow)"/>' +
-        '<ellipse cx="130" cy="98" rx="44" ry="30" fill="url(#ft-shell)" stroke="#fde047" stroke-width="2.5"/>' +
-        '<path d="M130 74 L148 88 L142 110 L118 110 L112 88 Z" fill="none" stroke="#99f6e4" stroke-width="2"/>' +
-        '<circle cx="130" cy="94" r="6" fill="#fde047"/>' +
-        '<ellipse cx="130" cy="56" rx="18" ry="15" fill="#14b8a6" stroke="#fde047" stroke-width="2"/>' +
-        '<circle cx="123" cy="53" r="3.4" fill="#fef08a"/><circle cx="137" cy="53" r="3.4" fill="#fef08a"/>' +
-        '<polygon points="130,24 135,36 147,36 137,43 141,54 130,47 119,54 123,43 113,36 125,36" fill="#fde047" filter="url(#ft-glow)"/>' +
+        '<path d="M105 92 C60 36, 20 44, 16 78 C40 72, 58 84, 46 104 C72 96, 88 102, 105 104 Z" fill="url(#' + wgId + ')" stroke="#0F2630" stroke-width="2" stroke-linejoin="round"/>' +
+        '<path d="M155 92 C200 36, 240 44, 244 78 C220 72, 202 84, 214 104 C188 96, 172 102, 155 104 Z" fill="url(#' + wgId + ')" stroke="#0F2630" stroke-width="2" stroke-linejoin="round"/>' +
+        '<ellipse cx="130" cy="98" rx="44" ry="30" fill="url(#' + shId + ')" stroke="#FDE047" stroke-width="2.5"/>' +
+        '<path d="M130 74 L148 88 L142 110 L118 110 L112 88 Z" fill="none" stroke="#99F6E4" stroke-width="2"/>' +
+        '<circle cx="130" cy="94" r="6" fill="#FDE047"/>' +
+        '<ellipse cx="130" cy="56" rx="18" ry="15" fill="#1FA89A" stroke="#0F2630" stroke-width="2"/>' +
+        '<circle cx="123" cy="53" r="3.4" fill="#FEF08A"/><circle cx="137" cy="53" r="3.4" fill="#FEF08A"/>' +
+        '<polygon points="130,24 135,36 147,36 137,43 141,54 130,47 119,54 123,43 113,36 125,36" fill="#FDE047"/>' +
       '</svg>'
     );
   }
@@ -179,398 +788,32 @@
     return 1;
   }
 
-  /* Expressive Cel-Shaded Anime Eyes with Catchlights & Optional Blazing Flames */
-  function renderAnimeEyes(irisTop, irisBot, silhouette, flaming, cy) {
-    var y = cy || 64;
-    if (silhouette) {
-      return (
-        '<path d="M74 ' + (y - 2) + ' Q80 ' + (y - 4) + ' 86 ' + (y + 1) + ' Q80 ' + (y + 3) + ' 74 ' + (y + 1) + ' Z" fill="' + irisTop + '" opacity="0.95"/>' +
-        '<path d="M106 ' + (y - 2) + ' Q100 ' + (y - 4) + ' 94 ' + (y + 1) + ' Q100 ' + (y + 3) + ' 106 ' + (y + 1) + ' Z" fill="' + irisTop + '" opacity="0.95"/>'
-      );
-    }
-    var flames = flaming
-      ? '<path class="vcs-flame-eye" d="M72 ' + (y - 1) + ' C58 ' + (y - 14) + ', 50 ' + (y - 4) + ', 40 ' + (y - 18) + ' C48 ' + (y + 2) + ', 60 ' + (y + 8) + ', 73 ' + (y + 5) + ' Z" fill="#fde047" opacity="0.94"/>' +
-        '<path class="vcs-flame-eye" d="M71 ' + (y) + ' C62 ' + (y - 7) + ', 56 ' + (y - 1) + ', 50 ' + (y - 9) + ' C55 ' + (y + 3) + ', 64 ' + (y + 5) + ', 72 ' + (y + 3) + ' Z" fill="#38bdf8" opacity="0.9"/>' +
-        '<path class="vcs-flame-eye" d="M108 ' + (y - 1) + ' C122 ' + (y - 14) + ', 130 ' + (y - 4) + ', 140 ' + (y - 18) + ' C132 ' + (y + 2) + ', 120 ' + (y + 8) + ', 107 ' + (y + 5) + ' Z" fill="#fde047" opacity="0.94"/>' +
-        '<path class="vcs-flame-eye" d="M109 ' + (y) + ' C118 ' + (y - 7) + ', 124 ' + (y - 1) + ', 130 ' + (y - 9) + ' C125 ' + (y + 3) + ', 116 ' + (y + 5) + ', 108 ' + (y + 3) + ' Z" fill="#38bdf8" opacity="0.9"/>'
-      : "";
-    return (
-      '<g class="vcs-creature-eyes">' +
-        flames +
-        /* Left Eye */
-        '<path d="M70 ' + (y - 1) + ' C73 ' + (y - 9) + ', 84 ' + (y - 9) + ', 87 ' + (y - 1) + ' C85 ' + (y + 7) + ', 73 ' + (y + 8) + ', 70 ' + (y - 1) + ' Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>' +
-        '<ellipse cx="79.5" cy="' + (y + 0.5) + '" rx="4.8" ry="5.4" fill="' + (flaming ? "#facc15" : irisTop) + '"/>' +
-        '<ellipse cx="79.5" cy="' + (y + 2.2) + '" rx="3.4" ry="3" fill="' + (flaming ? "#f97316" : irisBot) + '"/>' +
-        '<ellipse cx="79.5" cy="' + (y + 0.5) + '" rx="2.1" ry="2.9" fill="#0f172a"/>' +
-        '<circle cx="77.2" cy="' + (y - 2) + '" r="1.9" fill="#ffffff"/>' +
-        '<circle cx="81.8" cy="' + (y + 2.8) + '" r="1.0" fill="#ffffff" opacity="0.85"/>' +
-        '<path d="M68 ' + (y - 1) + ' C73 ' + (y - 10) + ', 85 ' + (y - 9) + ', 88 ' + (y - 1) + '" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>' +
-        /* Right Eye */
-        '<path d="M110 ' + (y - 1) + ' C107 ' + (y - 9) + ', 96 ' + (y - 9) + ', 93 ' + (y - 1) + ' C95 ' + (y + 7) + ', 107 ' + (y + 8) + ', 110 ' + (y - 1) + ' Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>' +
-        '<ellipse cx="100.5" cy="' + (y + 0.5) + '" rx="4.8" ry="5.4" fill="' + (flaming ? "#38bdf8" : irisTop) + '"/>' +
-        '<ellipse cx="100.5" cy="' + (y + 2.2) + '" rx="3.4" ry="3" fill="' + (flaming ? "#6366f1" : irisBot) + '"/>' +
-        '<ellipse cx="100.5" cy="' + (y + 0.5) + '" rx="2.1" ry="2.9" fill="#0f172a"/>' +
-        '<circle cx="98.2" cy="' + (y - 2) + '" r="1.9" fill="#ffffff"/>' +
-        '<circle cx="102.8" cy="' + (y + 2.8) + '" r="1.0" fill="#ffffff" opacity="0.85"/>' +
-        '<path d="M112 ' + (y - 1) + ' C107 ' + (y - 10) + ', 95 ' + (y - 9) + ', 92 ' + (y - 1) + '" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>' +
-      '</g>'
-    );
-  }
-
-  /* 1. GEOGRAPHY: Terrapin-Atlas (Flowing Celestial Flying Turtle-Spirit + Biome Skins) */
-  function renderTerrapinAtlas(stage, silhouette, uid, biomeSkin, flaming) {
-    var ink = silhouette ? "#2dd4bf" : "#0f172a";
-    var c1 = biomeSkin === "alpine" ? "#e0f2fe" : biomeSkin === "silk_road" ? "#fef08a" : biomeSkin === "maritime" ? "#a5f3fc" : "#5eead4";
-    var c2 = biomeSkin === "alpine" ? "#0284c7" : biomeSkin === "silk_road" ? "#d97706" : biomeSkin === "maritime" ? "#0891b2" : "#0f766e";
-    var c3 = biomeSkin === "alpine" ? "#1e293b" : biomeSkin === "silk_road" ? "#78350f" : biomeSkin === "maritime" ? "#1e1b4b" : "#1e3a8a";
-    var fillShell = silhouette ? "#0b1120" : "url(#ta-shell-" + uid + ")";
-    var fillWing = silhouette ? "#0b1120" : "url(#ta-wing-" + uid + ")";
-    var fillSkin = silhouette ? "#0f172a" : "url(#ta-skin-" + uid + ")";
-    var wSpan = stage >= 4 ? 14 : stage >= 2 ? 7 : 0;
-
-    return (
-      '<defs>' +
-        '<radialGradient id="ta-shell-' + uid + '" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="55%" stop-color="' + c2 + '"/><stop offset="100%" stop-color="' + c3 + '"/></radialGradient>' +
-        '<linearGradient id="ta-wing-' + uid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2dd4bf"/></linearGradient>' +
-        '<linearGradient id="ta-skin-' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="100%" stop-color="' + c2 + '"/></linearGradient>' +
-      '</defs>' +
-      /* Sweeping Feathered/Astral Wings (Grow dramatically from Stage 1 -> 5) */
-      '<g class="vcs-wing-flap">' +
-        '<path d="M60 92 C' + (28 - wSpan) + ' 42, ' + (12 - wSpan) + ' 58, 16 86 C32 82, 42 90, 34 104 C48 98, 56 100, 62 104 Z" fill="' + fillWing + '" stroke="' + ink + '" stroke-width="1.8" stroke-linejoin="round"/>' +
-        '<path d="M120 92 C' + (152 + wSpan) + ' 42, ' + (168 + wSpan) + ' 58, 164 86 C148 82, 138 90, 146 104 C132 98, 124 100, 118 104 Z" fill="' + fillWing + '" stroke="' + ink + '" stroke-width="1.8" stroke-linejoin="round"/>' +
-        (stage >= 3 && !silhouette ? '<path d="M56 90 C32 58, 22 68, 26 84 C38 80, 48 86, 56 90 Z M124 90 C148 58, 158 68, 154 84 C142 80, 132 86, 124 90 Z" fill="#ffffff" opacity="0.35"/>' : '') +
-      '</g>' +
-      /* Flowing Water/Wind Ribbon Tail (Stage 2+) */
-      (stage >= 2 ? '<path class="vcs-tail-sway" d="M114 114 C138 124, 156 112, 152 96 C146 108, 134 114, 112 108 Z" fill="' + fillWing + '" opacity="0.88"/>' : '') +
-      /* Smooth Domed Compass Shell */
-      '<path d="M48 104 C48 74, 132 74, 132 104 C132 122, 112 128, 90 128 C68 128, 48 122, 48 104 Z" fill="' + fillShell + '" stroke="' + (silhouette ? "#2dd4bf" : "#fde047") + '" stroke-width="2.2"/>' +
-      (!silhouette ? '<path d="M58 92 C72 78, 108 78, 122 92" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.45"/>' : '') +
-      /* Ornate 8-Point Compass Rose Emblem */
-      '<path d="M90 84 L94 97 L107 101 L94 105 L90 118 L86 105 L73 101 L86 97 Z" fill="' + (silhouette ? "#1e293b" : "#fde047") + '" opacity="0.92"/>' +
-      '<circle cx="90" cy="101" r="4.2" fill="' + c3 + '" stroke="#fef08a" stroke-width="1"/>' +
-      /* Graceful Paws */
-      '<path d="M58 118 C54 128, 70 130, 74 121 Z M122 118 C126 128, 110 130, 106 121 Z" fill="' + fillSkin + '" stroke="' + ink + '" stroke-width="1.6"/>' +
-      /* Smooth Expressive Anime Head + Head Crest */
-      '<path d="M66 64 C66 42, 114 42, 114 64 C114 78, 103 87, 90 87 C77 87, 66 78, 66 64 Z" fill="' + fillSkin + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      (stage >= 3 ? '<path d="M82 45 C86 30, 94 30, 98 45 C93 40, 87 40, 82 45 Z" fill="#fde047" stroke="' + ink + '" stroke-width="1.3"/>' : '') +
-      (!silhouette ? '<path d="M74 50 C84 44, 96 44, 106 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>' : '') +
-      renderAnimeEyes("#0d9488", "#0f766e", silhouette, flaming, 64) +
-      (!silhouette ? '<path d="M84 76 Q90 81 96 76" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>' : '')
-    );
-  }
-
-  /* 2. CIVICS: Gavel-Owl (Regal Mythical Owl + Flowing Plumes & Golden Scales) */
-  function renderGavelOwl(stage, silhouette, uid, flaming) {
-    var ink = silhouette ? "#60a5fa" : "#0f172a";
-    var fillBody = silhouette ? "#0b1120" : "url(#go-body-" + uid + ")";
-    var fillPlume = silhouette ? "#0f172a" : "url(#go-plume-" + uid + ")";
-    var wingLift = stage >= 4 ? 14 : stage >= 2 ? 6 : 0;
-
-    return (
-      '<defs>' +
-        '<radialGradient id="go-body-' + uid + '" cx="42%" cy="30%" r="72%"><stop offset="0%" stop-color="#bfdbfe"/><stop offset="50%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient>' +
-        '<linearGradient id="go-plume-' + uid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>' +
-      '</defs>' +
-      /* Sweeping Owl Wings */
-      '<g class="vcs-wing-flap">' +
-        '<path d="M64 84 C32 ' + (62 - wingLift) + ', 18 82, 28 112 C42 108, 52 104, 66 110 Z" fill="' + fillPlume + '" stroke="' + ink + '" stroke-width="1.8"/>' +
-        '<path d="M116 84 C148 ' + (62 - wingLift) + ', 162 82, 152 112 C138 108, 128 104, 114 110 Z" fill="' + fillPlume + '" stroke="' + ink + '" stroke-width="1.8"/>' +
-      '</g>' +
-      /* Ornate Bronze Scales Perch */
-      '<path d="M44 128 Q90 122 136 128" fill="none" stroke="' + (silhouette ? "#60a5fa" : "#f59e0b") + '" stroke-width="3.2" stroke-linecap="round"/>' +
-      '<path d="M44 128 C38 136, 52 136, 48 128 M136 128 C130 136, 144 136, 140 128" fill="' + (silhouette ? "#1e293b" : "#fde047") + '"/>' +
-      /* Smooth Curved Torso + Soft Ivory Chest */
-      '<path d="M64 84 C58 108, 70 126, 90 126 C110 126, 122 108, 116 84 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      (!silhouette ? '<path d="M73 88 C71 108, 80 121, 90 121 C100 121, 109 108, 107 88 Q90 94 73 88 Z" fill="#eff6ff" opacity="0.92"/>' : '') +
-      (stage >= 2 && !silhouette ? '<path d="M84 98 L90 92 L96 98 L90 108 Z" fill="#fde047" stroke="#1e3a8a" stroke-width="1.2"/>' : '') +
-      /* Flowing Swept-Back Anime Ear Plumes */
-      '<path d="M68 52 C54 32, 46 28, 52 46 C58 50, 64 54, 68 58 Z" fill="' + fillPlume + '" stroke="' + ink + '" stroke-width="1.7"/>' +
-      '<path d="M112 52 C126 32, 134 28, 128 46 C122 50, 116 54, 112 58 Z" fill="' + fillPlume + '" stroke="' + ink + '" stroke-width="1.7"/>' +
-      /* Smooth Rounded Head + Brow Crest */
-      '<path d="M64 64 C64 42, 116 42, 116 64 C116 80, 104 88, 90 88 C76 88, 64 80, 64 64 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      (!silhouette ? '<path d="M72 52 Q90 44 108 52" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>' : '') +
-      renderAnimeEyes("#f59e0b", "#b45309", silhouette, flaming, 64) +
-      '<path d="M86 72 Q90 70 94 72 L90 81 Z" fill="' + (silhouette ? "#fde047" : "#f59e0b") + '" stroke="' + ink + '" stroke-width="1.3"/>'
-    );
-  }
-
-  /* 3. EARLY WORLD HISTORY: Astrolabe-Fox (Graceful Celestial Kitsune + Brass Astrolabe) */
-  function renderAstrolabeFox(stage, silhouette, uid, flaming) {
-    var ink = silhouette ? "#f59e0b" : "#0f172a";
-    var fillBody = silhouette ? "#0b1120" : "url(#af-body-" + uid + ")";
-    var fillTail = silhouette ? "#0b1120" : "url(#af-tail-" + uid + ")";
-
-    return (
-      '<defs>' +
-        '<radialGradient id="af-body-' + uid + '" cx="42%" cy="30%" r="72%"><stop offset="0%" stop-color="#fef08a"/><stop offset="52%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient>' +
-        '<linearGradient id="af-tail-' + uid + '" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#d97706"/><stop offset="55%" stop-color="#fde047"/><stop offset="100%" stop-color="#fffbeb"/></linearGradient>' +
-      '</defs>' +
-      /* Flowing Multi-Tail Kitsune Plumes (1 tail Stage 1 -> 2 tails Stage 2 -> 3 tails Stage 4+) */
-      '<g class="vcs-tail-sway">' +
-        '<path d="M108 108 C148 104, 168 68, 148 38 C146 60, 132 78, 106 90 Z" fill="' + fillTail + '" stroke="' + ink + '" stroke-width="1.8"/>' +
-        (stage >= 2 ? '<path d="M112 114 C154 118, 170 90, 158 64 C148 84, 132 98, 108 102 Z" fill="' + fillTail + '" stroke="' + ink + '" stroke-width="1.6" opacity="0.92"/>' : '') +
-        (stage >= 4 ? '<path d="M72 108 C32 104, 14 68, 34 38 C36 60, 50 78, 74 90 Z" fill="' + fillTail + '" stroke="' + ink + '" stroke-width="1.6" opacity="0.9"/>' : '') +
-        /* Orbiting Brass Astrolabe Rings */
-        '<ellipse cx="144" cy="68" rx="20" ry="8" fill="none" stroke="#fde047" stroke-width="2" transform="rotate(-24 144 68)"/>' +
-        (stage >= 3 ? '<ellipse cx="144" cy="68" rx="14" ry="5.5" fill="none" stroke="#38bdf8" stroke-width="1.6" transform="rotate(32 144 68)"/>' : '') +
-      '</g>' +
-      /* Sleek Fox Body & Fluffy Neck Ruff */
-      '<path d="M68 88 C62 110, 72 124, 90 124 C108 124, 118 110, 112 88 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      '<path d="M66 84 C74 98, 82 96, 90 106 C98 96, 106 98, 114 84 Q90 90 66 84 Z" fill="' + (silhouette ? "#1e293b" : "#fffbeb") + '" stroke="' + ink + '" stroke-width="1.5"/>' +
-      /* Tall Curved Fennec Ears */
-      '<g class="vcs-ear-twitch">' +
-        '<path d="M70 58 C56 36, 44 18, 48 16 C64 24, 78 38, 86 48 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-        '<path d="M110 58 C124 36, 136 18, 132 16 C116 24, 102 38, 94 48 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-        (!silhouette ? '<path d="M69 52 C59 36, 53 26, 54 24 C66 30, 75 40, 81 48 Z M111 52 C121 36, 127 26, 126 24 C114 30, 105 40, 99 48 Z" fill="#fef9c3"/>' : '') +
-      '</g>' +
-      /* Graceful Sculpted Fox Face */
-      '<path d="M64 64 C62 46, 118 46, 116 64 C116 74, 106 82, 90 88 C74 82, 64 74, 64 64 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      (!silhouette ? '<path d="M67 72 C76 80, 84 84, 90 86 C96 84, 104 80, 113 72 Q90 77 67 72 Z" fill="#fffbeb" opacity="0.9"/>' : '') +
-      renderAnimeEyes("#0284c7", "#1e3a8a", silhouette, flaming, 64) +
-      (!silhouette ? '<ellipse cx="90" cy="75" rx="2.4" ry="1.7" fill="#78350f"/><path d="M85 79 Q90 82 95 79" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>' : '')
-    );
-  }
-
-  /* 4. MODERN WORLD NETWORKS: Sextant-Drake (Sleek Maritime Aether-Dragon) */
-  function renderSextantDrake(stage, silhouette, uid, flaming) {
-    var ink = silhouette ? "#c084fc" : "#0f172a";
-    var fillBody = silhouette ? "#0b1120" : "url(#sd-body-" + uid + ")";
-    var fillWing = silhouette ? "#0b1120" : "url(#sd-wing-" + uid + ")";
-    var wingSpan = stage >= 4 ? 14 : stage >= 2 ? 7 : 0;
-
-    return (
-      '<defs>' +
-        '<radialGradient id="sd-body-' + uid + '" cx="40%" cy="30%" r="72%"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="50%" stop-color="#9333ea"/><stop offset="100%" stop-color="#1e1b4b"/></radialGradient>' +
-        '<linearGradient id="sd-wing-' + uid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>' +
-      '</defs>' +
-      /* Sweeping Billowing Sail-Dragon Wings */
-      '<g class="vcs-wing-flap">' +
-        '<path d="M64 84 C' + (28 - wingSpan) + ' 38, ' + (14 - wingSpan) + ' 44, 22 76 C34 74, 40 84, 30 98 C46 94, 56 96, 64 100 Z" fill="' + fillWing + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-        '<path d="M116 84 C' + (152 + wingSpan) + ' 38, ' + (166 + wingSpan) + ' 44, 158 76 C146 74, 140 84, 150 98 C134 94, 124 96, 116 100 Z" fill="' + fillWing + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      '</g>' +
-      /* Serpentine Dragon Tail */
-      '<path class="vcs-tail-sway" d="M112 110 C142 122, 162 104, 154 84 C148 98, 134 108, 110 102 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.7"/>' +
-      /* Dragon Torso + Golden Sextant Crest */
-      '<path d="M66 86 C60 110, 72 126, 90 126 C108 126, 120 110, 114 86 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      '<path d="M77 96 C82 112, 98 112, 103 96 Z" fill="none" stroke="#fde047" stroke-width="2.2"/>' +
-      /* Swept Mythical Dragon Horns */
-      '<path d="M72 50 C60 32, 54 22, 62 20 C70 28, 76 38, 82 46 Z" fill="' + (silhouette ? "#c084fc" : "#fde047") + '" stroke="' + ink + '" stroke-width="1.5"/>' +
-      '<path d="M108 50 C120 32, 126 22, 118 20 C110 28, 104 38, 98 46 Z" fill="' + (silhouette ? "#c084fc" : "#fde047") + '" stroke="' + ink + '" stroke-width="1.5"/>' +
-      /* Smooth Anime Dragon Head */
-      '<path d="M66 62 C66 42, 114 42, 114 62 C114 78, 102 86, 90 88 C78 86, 66 78, 66 62 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      renderAnimeEyes("#38bdf8", "#0369a1", silhouette, flaming, 64) +
-      (!silhouette ? '<path d="M84 77 Q90 81 96 77" fill="none" stroke="#f8fafc" stroke-width="1.6" stroke-linecap="round"/>' : '')
-    );
-  }
-
-  /* 5. U.S. HISTORY & COSTS OF WAR: Lantern-Stag (Noble Spirit Stag + Glowing Watch-Lantern) */
-  function renderLanternStag(stage, silhouette, uid, flaming) {
-    var ink = silhouette ? "#fb7185" : "#0f172a";
-    var fillBody = silhouette ? "#0b1120" : "url(#ls-body-" + uid + ")";
-    var antlerReach = stage >= 4 ? 10 : stage >= 2 ? 5 : 0;
-
-    return (
-      '<defs>' +
-        '<radialGradient id="ls-body-' + uid + '" cx="42%" cy="30%" r="72%"><stop offset="0%" stop-color="#fecdd3"/><stop offset="50%" stop-color="#e11d48"/><stop offset="100%" stop-color="#4c0519"/></radialGradient>' +
-        '<radialGradient id="ls-glow-' + uid + '" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>' +
-      '</defs>' +
-      /* Graceful Branching Antlers Cradling the Watch-Lantern */
-      '<path d="M74 48 C' + (58 - antlerReach) + ' 34, ' + (48 - antlerReach) + ' 20, 56 10 M62 32 C52 28, 44 26, 40 20 M106 48 C' + (122 + antlerReach) + ' 34, ' + (132 + antlerReach) + ' 20, 124 10 M118 32 C128 28, 136 26, 140 20" fill="none" stroke="' + (silhouette ? "#fb7185" : "#fde047") + '" stroke-width="3.2" stroke-linecap="round"/>' +
-      (!silhouette ? '<circle cx="90" cy="24" r="18" fill="url(#ls-glow-' + uid + ')"/>' : '') +
-      '<path d="M84 18 Q90 13 96 18 L95 31 Q90 34 85 31 Z" fill="' + (silhouette ? "#fde047" : "#fef08a") + '" stroke="#92400e" stroke-width="1.5"/>' +
-      /* Flowing Ethereal Cape/Mane (Stage 3+) */
-      (stage >= 3 ? '<path d="M62 86 C42 96, 36 118, 56 124 L124 124 C144 118, 138 96, 118 86 Z" fill="' + (silhouette ? "#0f172a" : "#fda4af") + '" opacity="0.32"/>' : '') +
-      /* Noble Torso & Ivory Chest */
-      '<path d="M68 86 C62 110, 72 126, 90 126 C108 126, 118 110, 112 86 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      (!silhouette ? '<path d="M76 88 C80 104, 86 112, 90 114 C94 112, 100 104, 104 88 Z" fill="#fff1f2" opacity="0.92"/>' : '') +
-      /* Graceful Ears + Head */
-      '<path d="M66 56 C54 48, 52 58, 64 64 Z M114 56 C126 48, 128 58, 116 64 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.6"/>' +
-      '<path d="M68 60 C68 42, 112 42, 112 60 C112 76, 102 86, 90 88 C78 86, 68 76, 68 60 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      renderAnimeEyes("#f59e0b", "#b45309", silhouette, flaming, 63) +
-      (!silhouette ? '<ellipse cx="90" cy="75" rx="2.5" ry="1.8" fill="#0f172a"/>' : '')
-    );
-  }
-
-  /* 6. ECONOMICS & INQUIRY: Prism-Lynx (Sleek Crystal-Lens Astral Lynx) */
-  function renderPrismLynx(stage, silhouette, uid, flaming) {
-    var ink = silhouette ? "#38bdf8" : "#0f172a";
-    var fillBody = silhouette ? "#0b1120" : "url(#pl-body-" + uid + ")";
-
-    return (
-      '<defs>' +
-        '<radialGradient id="pl-body-' + uid + '" cx="42%" cy="30%" r="72%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#0284c7"/><stop offset="100%" stop-color="#312e81"/></radialGradient>' +
-      '</defs>' +
-      /* Prismatic Refraction Rays (Stage 2+) */
-      (!silhouette && stage >= 2 ? '<path d="M90 42 L34 18 M90 42 L146 18 M90 42 L26 48 M90 42 L154 48" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.6"/>' : '') +
-      /* Flowing Astral Lynx Tail */
-      '<path class="vcs-tail-sway" d="M110 108 C142 108, 156 86, 146 66 C140 82, 128 96, 108 98 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.8"/>' +
-      /* Sleek Feline Body + Crystal Heart Prism */
-      '<path d="M68 88 C62 110, 72 126, 90 126 C108 126, 118 110, 112 88 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      '<path d="M90 88 L100 102 L90 116 L80 102 Z" fill="' + (silhouette ? "#38bdf8" : "#c084fc") + '" stroke="#ffffff" stroke-width="1.5"/>' +
-      /* Swept Tufted Lynx Ears */
-      '<g class="vcs-ear-twitch">' +
-        '<path d="M68 56 C58 36, 52 24, 58 24 C68 30, 76 40, 82 48 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-        '<path d="M112 56 C122 36, 128 24, 122 24 C112 30, 104 40, 98 48 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-        '<circle cx="56" cy="24" r="3.2" fill="#fde047"/><circle cx="124" cy="24" r="3.2" fill="#fde047"/>' +
-      '</g>' +
-      /* Soft Curved Cheek Tufts & Anime Lynx Face */
-      '<path d="M64 62 C58 72, 62 78, 72 80 C80 86, 86 88, 90 88 C94 88, 100 86, 108 80 C118 78, 122 72, 116 62 C112 44, 68 44, 64 62 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
-      renderAnimeEyes("#c084fc", "#4f46e5", silhouette, flaming, 64) +
-      (!silhouette ? '<ellipse cx="90" cy="75" rx="2.3" ry="1.6" fill="#0f172a"/><path d="M85 79 Q90 82 95 79" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>' : '')
-    );
-  }
-
-  function renderCosmeticOverlays(eq) {
-    if (!eq || typeof eq !== "object") return { behind: "", front: "", flamingOverride: false };
-    var behind = "";
-    var front = "";
-    var flamingOverride = false;
-
-    if (eq.aura === "au-parchment-gold") {
-      behind += '<circle cx="90" cy="84" r="60" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="6 6" opacity="0.88"/>';
-    } else if (eq.aura === "au-inkwell-nebula") {
-      behind += '<ellipse cx="90" cy="84" rx="66" ry="48" fill="rgba(126,34,206,0.24)" stroke="#c084fc" stroke-width="2.5"/>';
-    } else if (eq.aura === "au-northern-lights") {
-      behind += '<path d="M18 66 Q60 18 90 48 T162 58" fill="none" stroke="#2dd4bf" stroke-width="4.5" opacity="0.8"/><path d="M22 80 Q70 34 96 60 T160 72" fill="none" stroke="#38bdf8" stroke-width="3.2" opacity="0.72"/>';
-    } else if (eq.aura === "au-flaming-eyes") {
-      flamingOverride = true;
-      behind += '<circle cx="90" cy="84" r="62" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="10 5" opacity="0.88"/>';
-    } else if (eq.aura === "au-silk-sandstorm") {
-      behind += '<ellipse cx="90" cy="96" rx="68" ry="36" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="12 5" opacity="0.82"/>';
-    } else if (eq.aura === "au-civic-aegis") {
-      behind += '<polygon points="90,16 154,84 90,144 26,84" fill="none" stroke="#60a5fa" stroke-width="2.2" opacity="0.88"/>';
-    } else if (eq.aura === "au-supernova") {
-      behind += '<circle cx="90" cy="84" r="66" fill="none" stroke="#fde047" stroke-width="3"/><circle cx="90" cy="84" r="56" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-dasharray="8 4"/><circle cx="90" cy="84" r="46" fill="none" stroke="#38bdf8" stroke-width="2"/>';
-    }
-
-    if (eq.headgear === "hg-astrolabe-halo") {
-      front += '<ellipse cx="90" cy="28" rx="24" ry="7" fill="none" stroke="#fde047" stroke-width="2.5"/><circle cx="90" cy="28" r="3.6" fill="#38bdf8"/>';
-    } else if (eq.headgear === "hg-laurel") {
-      front += '<path d="M66 47 Q78 35 90 41 Q102 35 114 47" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round"/><circle cx="90" cy="39" r="3.2" fill="#fde047"/>';
-    } else if (eq.headgear === "hg-compass-crest") {
-      front += '<circle cx="90" cy="43" r="8" fill="#0f172a" stroke="#fde047" stroke-width="2"/><polygon points="90,37 93,43 90,49 87,43" fill="#38bdf8"/>';
-    } else if (eq.headgear === "hg-quill-plume") {
-      front += '<path d="M112 48 C126 24, 140 20, 134 42 C126 46, 118 48, 112 48 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>';
-    } else if (eq.headgear === "hg-diplomat-sash") {
-      front += '<path d="M68 88 L112 114 L104 120 L62 94 Z" fill="#be123c" stroke="#fde047" stroke-width="1.5"/>';
-    } else if (eq.headgear === "hg-spectacles") {
-      front += '<circle cx="79" cy="64" r="7.5" fill="rgba(56,189,248,0.16)" stroke="#e0f2fe" stroke-width="1.8"/><circle cx="101" cy="64" r="7.5" fill="rgba(56,189,248,0.16)" stroke="#e0f2fe" stroke-width="1.8"/><line x1="86.5" y1="64" x2="93.5" y2="64" stroke="#e0f2fe" stroke-width="1.8"/>';
-    } else if (eq.headgear === "hg-sovereign-crown") {
-      front += '<path d="M72 46 L76 26 L84 36 L90 20 L96 36 L104 26 L108 46 Z" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/><circle cx="90" cy="35" r="2.8" fill="#38bdf8"/>';
-    }
-
-    return { behind: behind, front: front, flamingOverride: flamingOverride };
-  }
-
-  function renderCreatureSvg(creatureId, opts) {
-    var o = opts || {};
-    var id = creatureId || "geo";
-    var stage = Math.max(1, Math.min(5, Number(o.stage) || 1));
-    var halos = Array.isArray(o.halos) ? o.halos : [];
-    var branch = o.branch || null;
-    var biomeSkin = o.biomeSkin || "default";
-    var silhouette = Boolean(o.silhouette);
-    var mini = Boolean(o.mini);
-    var scale = 0.84 + stage * 0.042;
-    var width = o.width || 190;
-    var height = o.height || 156;
-    var uid = (++svgUid);
-
-    var palMap = {
-      geo: { glow: "#14b8a6", secondary: "#fde047", mote: "#38bdf8" },
-      civics: { glow: "#3b82f6", secondary: "#fde047", mote: "#93c5fd" },
-      world_early: { glow: "#d97706", secondary: "#fef08a", mote: "#38bdf8" },
-      world_modern: { glow: "#9333ea", secondary: "#38bdf8", mote: "#f472b6" },
-      us_conflict: { glow: "#e11d48", secondary: "#fde047", mote: "#fda4af" },
-      econ_inquiry: { glow: "#0284c7", secondary: "#c084fc", mote: "#fde047" }
-    };
-    var pal = palMap[id] || palMap.geo;
-
-    var cosmetics = (silhouette || mini) ? { behind: "", front: "", flamingOverride: false } : renderCosmeticOverlays(o.equipped);
-    var flaming = !silhouette && !mini && (stage >= 5 || cosmetics.flamingOverride);
-
-    var charmsMarkup = (!silhouette && !mini && stage >= 3)
-      ? '<g class="vcs-creature-motes" aria-hidden="true">' +
-          '<polygon class="vcs-creature-mote" points="26,44 30,50 26,56 22,50" fill="' + pal.secondary + '"/>' +
-          '<polygon class="vcs-creature-mote vcs-creature-mote--2" points="154,42 158,48 154,54 150,48" fill="' + pal.mote + '"/>' +
-          '<circle class="vcs-creature-mote vcs-creature-mote--3" cx="24" cy="108" r="3" fill="' + pal.mote + '"/>' +
-          '<circle class="vcs-creature-mote" cx="156" cy="108" r="3" fill="' + pal.secondary + '"/>' +
-        '</g>'
-      : "";
-
-    var stageAura = "";
-    if (!silhouette && !mini && stage >= 4) {
-      var ringColor = (branch && branch.color) ? branch.color : pal.secondary;
-      stageAura += '<circle cx="90" cy="84" r="62" fill="none" stroke="' + ringColor + '" stroke-width="2.4" stroke-dasharray="10 5" opacity="0.9">' +
-        '<animateTransform attributeName="transform" type="rotate" from="0 90 84" to="360 90 84" dur="14s" repeatCount="indefinite"/>' +
-      '</circle>';
-    }
-    if (!silhouette && !mini && stage >= 5) {
-      stageAura += '<polygon points="90,6 95,16 106,16 97,22 100,32 90,26 80,32 83,22 74,16 85,16" fill="#fde047" opacity="0.96"/>';
-    }
-
-    var haloMarkup = "";
-    if (!silhouette && !mini) {
-      halos.slice(0, 6).forEach(function (h, idx) {
-        var angle = (idx / Math.max(1, Math.min(6, halos.length))) * Math.PI * 2;
-        var gx = 90 + Math.cos(angle) * 48;
-        var gy = 18 + Math.sin(angle) * 7;
-        haloMarkup += '<polygon points="' + gx + ',' + (gy - 6) + ' ' + (gx + 5) + ',' + gy + ' ' + gx + ',' + (gy + 6) + ' ' + (gx - 5) + ',' + gy + '" fill="' + (h.color || "#fde047") + '" stroke="#ffffff" stroke-width="1"/>';
-      });
-    }
-
-    /* Live Equipped Subfield Relic Orbital Charm + Aura Ring */
-    var relicMarkup = "";
-    if (!silhouette && !mini && o.equippedRelic) {
-      var rColor = o.equippedRelic.color || "#fde047";
-      relicMarkup =
-        '<g class="vcs-creature-mote" transform="translate(152 46)">' +
-          '<circle cx="0" cy="0" r="14" fill="rgba(7,17,30,0.9)" stroke="' + rColor + '" stroke-width="2.2"/>' +
-          '<polygon points="0,-8 7,0 0,8 -7,0" fill="' + rColor + '" opacity="0.92"/>' +
-          '<circle cx="0" cy="0" r="2.6" fill="#ffffff"/>' +
-        '</g>';
-    }
-
-    var bodyShape = id === "geo" ? renderTerrapinAtlas(stage, silhouette, uid, biomeSkin, flaming)
-      : id === "civics" ? renderGavelOwl(stage, silhouette, uid, flaming)
-      : id === "world_early" ? renderAstrolabeFox(stage, silhouette, uid, flaming)
-      : id === "world_modern" ? renderSextantDrake(stage, silhouette, uid, flaming)
-      : id === "us_conflict" ? renderLanternStag(stage, silhouette, uid, flaming)
-      : renderPrismLynx(stage, silhouette, uid, flaming);
-
-    var interactiveAttr = (!silhouette && !mini)
-      ? ' data-vcs-creature-interactive="true" data-creature-id="' + id + '" role="button" tabindex="0" aria-label="Tap creature to interact"'
-      : ' aria-hidden="true"';
-
-    var auraOpacity = silhouette ? 0.16 : (0.20 + stage * 0.08);
-
-    return (
-      '<svg class="vcs-creature-svg ' + (silhouette ? "is-silhouette" : "vcs-creature-alive") + (mini ? " is-mini" : "") + '" viewBox="0 0 180 148" width="' + width + '" height="' + height + '"' + interactiveAttr + '>' +
-        '<defs>' +
-          '<radialGradient id="aura-bg-' + uid + '" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="' + pal.glow + '" stop-opacity="' + auraOpacity.toFixed(2) + '"/><stop offset="100%" stop-color="' + pal.glow + '" stop-opacity="0"/></radialGradient>' +
-        '</defs>' +
-        '<ellipse cx="90" cy="86" rx="74" ry="56" fill="url(#aura-bg-' + uid + ')"/>' +
-        stageAura +
-        cosmetics.behind +
-        charmsMarkup +
-        '<g class="vcs-creature-body" transform="translate(90 86) scale(' + scale.toFixed(2) + ') translate(-90 -86)">' +
-          bodyShape +
-          cosmetics.front +
-        '</g>' +
-        haloMarkup +
-        relicMarkup +
-      '</svg>'
-    );
-  }
-
   function triggerCreatureReaction(svgEl) {
     if (!svgEl) return;
     playSfx("hit");
-    if (document.documentElement.classList.contains("vcs-reduced-motion")) return;
+    if (typeof document !== "undefined" && document.documentElement.classList.contains("vcs-reduced-motion")) return;
     svgEl.classList.remove("is-reacting");
     void svgEl.getBoundingClientRect();
     svgEl.classList.add("is-reacting");
     setTimeout(function () { svgEl.classList.remove("is-reacting"); }, 520);
+  }
+
+  /* Pause offscreen creature animations via IntersectionObserver (Chromebook 60fps guard) */
+  var activeCreatureObserver = null;
+  function observeCreatureAnimations(rootEl) {
+    if (typeof IntersectionObserver === "undefined" || !rootEl) return;
+    if (activeCreatureObserver) {
+      try { activeCreatureObserver.disconnect(); } catch (_) {}
+      activeCreatureObserver = null;
+    }
+    activeCreatureObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
+      });
+    }, { rootMargin: "80px" });
+    rootEl.querySelectorAll(".vcs-creature-alive").forEach(function (el) {
+      activeCreatureObserver.observe(el);
+    });
   }
 
   if (typeof document !== "undefined") {
@@ -654,10 +897,14 @@
     STAGE_THRESHOLDS: STAGE_THRESHOLDS,
     SHOP_CATALOG: SHOP_CATALOG,
     VAULT_CATALOG: SHOP_CATALOG,
+    CREATURE_SOCKETS: CREATURE_SOCKETS,
+    createScopedId: createScopedId,
+    resolveFormId: resolveFormId,
     getStageFromXp: getStageFromXp,
     renderFlyingTurtleSvg: renderFlyingTurtleSvg,
     renderCreatureSvg: renderCreatureSvg,
     triggerCreatureReaction: triggerCreatureReaction,
+    observeCreatureAnimations: observeCreatureAnimations,
     setStaticFogLevel: setStaticFogLevel,
     startAmbientCanvas: startAmbientCanvas,
     stopAmbientCanvas: stopAmbientCanvas,

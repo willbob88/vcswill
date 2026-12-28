@@ -12,7 +12,7 @@
      - Plus 1-click launch into the full Equal Earth Map Atlas (VCS_GEO_ZONE)
    ========================================================================== */
 import { GEO_CHALLENGES } from "./ss-curriculum.js";
-import { getCreatureMeta, evaluateCreatureEvolution, getCreatureDisplayName, GEO_BIOME_SKINS } from "./ss-creatures.js";
+import { getCreatureMeta, evaluateCreatureEvolution, getCreatureDisplayName, getSubfieldRelic, GEO_BIOME_SKINS } from "./ss-creatures.js";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -82,9 +82,11 @@ export function mountGeoZoneArena({ hostEl, profile, onGeoComplete, onLaunchClas
           branch: branchObj,
           biomeSkin: cSlot.biomeSkin || "default",
           equipped: cSlot.equipped,
+          equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
           halos: profile.halos,
-          width: 170,
-          height: 140
+          width: 176,
+          height: 176,
+          lod: "card"
         })
       : "";
 
