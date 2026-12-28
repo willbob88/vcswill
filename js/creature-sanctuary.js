@@ -1053,11 +1053,16 @@ function renderCreatureSanctum() {
                 branch: st.stage >= 4 ? branchObj : null, width: 92, height: 92, lod: "card"
               })
             : "";
+          const stLabel = st.stage === 4 && branchObj
+            ? branchObj.name
+            : st.stage === 5 && branchObj
+              ? branchObj.mythicName
+              : st.name;
           return `
             <div class="ss-roadmap-step ${unlocked ? "is-unlocked" : ""} ${isCur ? "is-current" : ""}">
               <div style="font-weight:800;color:${unlocked ? "#fde047" : "var(--ss-muted)"};margin-bottom:0.25rem;">Stage ${st.stage}</div>
               ${stSvg}
-              <strong style="display:block;margin:0.2rem 0 0.15rem;">${esc(st.name)}</strong>
+              <strong style="display:block;margin:0.2rem 0 0.15rem;">${esc(stLabel)}</strong>
               <div style="font-size:0.7rem;color:var(--ss-muted);line-height:1.35;">${esc(st.reqText)}</div>
             </div>
           `;

@@ -611,16 +611,30 @@
       }
     }
 
-    /* 3. Equipped Subfield Relic mounted on relic_orbit socket */
+    /* 3. Equipped Subfield Relic mounted on relic_orbit socket (accepts object or string ID) */
     if (relic) {
+      var relicPalette = {
+        archaeology: { color: "#D97706", sym: '<path d="M-8 6 L0 -12 L8 6 L0 2 Z" fill="#FDE68A" stroke="#FFFFFF" stroke-width="1.4"/>' },
+        law_jurisprudence: { color: "#38BDF8", sym: '<path d="M-11 -4 L11 -4 M0 -10 L0 10 M-11 -4 L-14 4 L-8 4 Z M11 -4 L8 4 L14 4 Z" fill="none" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round"/>' },
+        public_history: { color: "#A855F7", sym: '<path d="M-10 8 L10 8 M-8 8 L-8 -2 M0 8 L0 -2 M8 8 L8 -2 M-11 -2 L0 -11 L11 -2 Z" fill="none" stroke="#F3E8FF" stroke-width="2" stroke-linejoin="round"/>' },
+        historiography_oral: { color: "#EC4899", sym: '<path d="M-9 -8 L9 -8 L9 8 L-9 8 Z M-5 -3 L5 -3 M-5 2 L3 2" fill="none" stroke="#FCE7F3" stroke-width="2" stroke-linecap="round"/>' },
+        demography_urban: { color: "#2DD4BF", sym: '<path d="M-10 9 L-10 -2 L-4 -2 L-4 9 M-2 9 L-2 -9 L4 -9 L4 9 M6 9 L6 1 L11 1 L11 9" fill="none" stroke="#CCFBF1" stroke-width="2"/>' },
+        comparative_religion: { color: "#FACC15", sym: '<polygon points="0,-12 11,6 -11,6" fill="none" stroke="#FEF9C3" stroke-width="2.2"/><circle cx="0" cy="1" r="3" fill="#FFFFFF"/>' },
+        cultural_media_history: { color: "#FB7185", sym: '<circle cx="0" cy="0" r="9" fill="none" stroke="#FFE4E6" stroke-width="2"/><circle cx="-4" cy="-3" r="2" fill="#FDE047"/><circle cx="4" cy="-2" r="2" fill="#38BDF8"/><circle cx="0" cy="4" r="2" fill="#4ADE80"/>' },
+        environmental_history: { color: "#4ADE80", sym: '<path d="M-8 8 C-10 -4, 0 -12, 10 -10 C10 2, 2 10, -8 8 Z M-7 7 L6 -6" fill="none" stroke="#DCFCE7" stroke-width="2" stroke-linecap="round"/>' },
+        peace_conflict_studies: { color: "#60A5FA", sym: '<path d="M-10 6 C-4 2, 4 -2, 10 -8 M-4 2 C-8 -2, -8 -6, -4 -6 M2 -1 C6 -4, 9 -2, 7 2" fill="none" stroke="#DBEAFE" stroke-width="2.1" stroke-linecap="round"/>' },
+        global_issues_leadership: { color: "#F97316", sym: '<circle cx="0" cy="0" r="10" fill="none" stroke="#FFEDD5" stroke-width="2"/><ellipse cx="0" cy="0" rx="5" ry="10" fill="none" stroke="#FFEDD5" stroke-width="1.6"/><line x1="-10" y1="0" x2="10" y2="0" stroke="#FFEDD5" stroke-width="1.6"/>' }
+      };
+      var rId = typeof relic === "string" ? relic : (relic.id || "");
+      var rVis = relicPalette[rId] || null;
       var ro = sock.relic_orbit;
       var rx = ro.cx + ro.radiusX * 0.78;
       var ry = ro.cy - ro.radiusY * 0.85;
-      var rc = relic.color || "#FDE047";
-      front += '<g data-socket="relic_orbit" data-relic="' + (relic.id || "") + '" class="vcs-creature-mote" transform="translate(' + rx.toFixed(0) + ' ' + ry.toFixed(0) + ')">' +
-        '<circle cx="0" cy="0" r="24" fill="rgba(15,23,42,0.9)" stroke="' + rc + '" stroke-width="4"/>' +
-        '<polygon points="0,-14 12,0 0,14 -12,0" fill="' + rc + '" stroke="#FFFFFF" stroke-width="1.8"/>' +
-        '<circle cx="0" cy="0" r="4.5" fill="#FFFFFF"/>' +
+      var rc = (typeof relic === "object" && relic.color) || (rVis && rVis.color) || "#FDE047";
+      var rSym = (rVis && rVis.sym) || '<polygon points="0,-12 10,0 0,12 -10,0" fill="' + rc + '" stroke="#FFFFFF" stroke-width="1.8"/><circle cx="0" cy="0" r="4" fill="#FFFFFF"/>';
+      front += '<g data-socket="relic_orbit" data-relic="' + rId + '" class="vcs-creature-mote" transform="translate(' + rx.toFixed(0) + ' ' + ry.toFixed(0) + ')">' +
+        '<circle cx="0" cy="0" r="24" fill="rgba(15,23,42,0.92)" stroke="' + rc + '" stroke-width="4"/>' +
+        rSym +
       '</g>';
     }
 
@@ -785,14 +799,21 @@
   }
 
   /* Pause offscreen creature animations via IntersectionObserver (Chromebook 60fps guard) */
+  var activeCreatureObserver = null;
   function observeCreatureAnimations(rootEl) {
     if (typeof IntersectionObserver === "undefined" || !rootEl) return;
-    var io = new IntersectionObserver(function (entries) {
+    if (activeCreatureObserver) {
+      try { activeCreatureObserver.disconnect(); } catch (_) {}
+      activeCreatureObserver = null;
+    }
+    activeCreatureObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
       });
     }, { rootMargin: "80px" });
-    rootEl.querySelectorAll(".vcs-creature-alive").forEach(function (el) { io.observe(el); });
+    rootEl.querySelectorAll(".vcs-creature-alive").forEach(function (el) {
+      activeCreatureObserver.observe(el);
+    });
   }
 
   if (typeof document !== "undefined") {

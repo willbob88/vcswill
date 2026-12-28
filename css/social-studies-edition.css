@@ -429,9 +429,19 @@ html[data-theme="obsidian-vanguard"] .ss-nav-btn.is-active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vcs-creature-alive, .vcs-wing-flap, .vcs-tail-sway, .vcs-ear-twitch, .vcs-creature-mote, .ss-bar-fill::after {
+  .vcs-creature-alive, .vcs-wing-flap, .vcs-tail-sway, .vcs-ear-twitch, .vcs-creature-mote, .vcs-flame-eye, .ss-bar-fill::after {
     animation: none !important;
   }
+}
+
+html.vcs-reduced-motion .vcs-creature-alive,
+html.vcs-reduced-motion .vcs-wing-flap,
+html.vcs-reduced-motion .vcs-tail-sway,
+html.vcs-reduced-motion .vcs-ear-twitch,
+html.vcs-reduced-motion .vcs-creature-mote,
+html.vcs-reduced-motion .vcs-flame-eye,
+html.vcs-reduced-motion .ss-bar-fill::after {
+  animation: none !important;
 }
 
 /* Floating Reward Popups & Confetti */
