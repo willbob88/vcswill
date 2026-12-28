@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "world_modern",
+  "mode": "study_deck",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_world_modern_deck-world-modern",
+      "content_hash": "sha256_db7e7902c52c4f5993b4fc6ccfa305c0899fc71c712810298e02fbae2a4f0878",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-columbian",
+      "mode": "study_deck",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Columbian Exchange: Post-1492 biological and ecological transfer of crops, livestock, people, and pathogens between the Americas and..."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Global Networks 1500s–1800s Deck",
+        "cards": [
+          {
+            "id": "dwm-1",
+            "term": "Columbian Exchange",
+            "def": "Post-1492 biological and ecological transfer of crops, livestock, people, and pathogens between the Americas and Afro-Eurasia."
+          },
+          {
+            "id": "dwm-2",
+            "term": "Gunpowder Empires",
+            "def": "Early modern states (Ottoman, Safavid, Mughal) that consolidated territory using artillery and centralized administration."
+          },
+          {
+            "id": "dwm-3",
+            "term": "Middle Passage",
+            "def": "The brutal forced transatlantic voyage endured by millions of enslaved Africans trafficked to the Americas."
+          },
+          {
+            "id": "dwm-4",
+            "term": "Social Contract",
+            "def": "Enlightenment theory (Locke, Rousseau) that legitimate government rests on an agreement to protect natural rights."
+          },
+          {
+            "id": "dwm-5",
+            "term": "Haitian Revolution (1791–1804)",
+            "def": "Historic uprising of enslaved people in Saint-Domingue that abolished slavery and founded the independent republic of Haiti."
+          },
+          {
+            "id": "dwm-6",
+            "term": "Industrialization",
+            "def": "Shift from handcraft production to fossil-fuel, steam-powered factory manufacturing, transforming labor and cities."
+          },
+          {
+            "id": "dwm-7",
+            "term": "Manila Galleons",
+            "def": "Spanish treasure ships carrying Andean silver across the Pacific from Acapulco to Manila to trade for Chinese silk and porcelain."
+          },
+          {
+            "id": "dwm-8",
+            "term": "Scientific Revolution",
+            "def": "16th–17th century shift toward empirical observation, experimentation, and mathematical laws of nature."
+          }
+        ]
+      }
+    }
+  ]
+}

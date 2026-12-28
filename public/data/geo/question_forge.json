@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "geo",
+  "mode": "question_forge",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_geo_qf-geo-1",
+      "content_hash": "sha256_99fdf09e68bd38425e31c21bfa7392ac14a1a3fe6e3a0dff4aeb14e3e4dbb763",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-hei",
+      "mode": "question_forge",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 9.6,
+        "scaffolded_summary": "What year was the Panama Canal completed? Think about trade networks, human-environment interaction, sovereignty, and who benefited vs...."
+      },
+      "bloom_level": 5,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "C3 Framework (D1)",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (D1) (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "What year was the Panama Canal completed?",
+        "contextHint": "Think about trade networks, human-environment interaction, sovereignty, and who benefited vs. who bore the human cost.",
+        "exampleCompelling": "To what extent did building the Panama Canal reshape global trade power at the expense of local sovereignty and public health?",
+        "rubric": [
+          "Open-ended (cannot be answered with a single date, name, or yes/no)",
+          "Requires evidence from multiple sources or perspectives to argue",
+          "Connects to a big Social Studies concept (power, geography, trade, or ethics)",
+          "Sparks genuine debate or deeper historical/geographic investigation"
+        ]
+      }
+    },
+    {
+      "item_id": "ss_geo_qf-geo-2",
+      "content_hash": "sha256_6e4d9f57bfa59cf808b9fc57a2dd65874f8174834caa340db916eb0629816f43",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-vermont",
+      "mode": "question_forge",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.8,
+        "scaffolded_summary": "How long is Lake Champlain? Connect geography to climate resilience, watershed stewardship, Indigenous history, or border trade with..."
+      },
+      "bloom_level": 5,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "C3 Framework (D1)",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (D1) (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "How long is Lake Champlain?",
+        "contextHint": "Connect geography to climate resilience, watershed stewardship, Indigenous history, or border trade with Quebec.",
+        "exampleCompelling": "How should Vermont, New York, and Quebec share responsibility for protecting the Lake Champlain watershed as extreme rainfall increases?",
+        "rubric": [
+          "Moves beyond a single measurement to a real geographic dilemma",
+          "Involves multiple stakeholders or regions",
+          "Can be investigated with watershed data and local policies",
+          "Invites informed civic or environmental conclusions"
+        ]
+      }
+    }
+  ]
+}

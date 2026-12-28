@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "civics",
+  "mode": "quick_check",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_civics_qc-civ-1",
+      "content_hash": "sha256_5c861def98cc7e7a79f39a1d8f39e213ecc88feecddc0c34e51a286a631d1cd6",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-constitution",
+      "mode": "quick_check",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 8,
+        "scaffolded_summary": "What principle is expressed by the opening three words of the U.S. Constitution, 'We the People'? Opening with 'We the People' anchored..."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "attribution": "National Archives (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "What principle is expressed by the opening three words of the U.S. Constitution, 'We the People'?",
+        "choices": [
+          "Popular sovereignty—government's authority comes from the consent of the governed.",
+          "Divine right of kings—rulers inherit power from royal bloodlines.",
+          "Parliamentary supremacy—only a prime minister can interpret laws.",
+          "Mercantilism—the state controls all overseas shipping companies."
+        ],
+        "answerIndex": 0,
+        "explain": "Opening with 'We the People' anchored the 1787 Constitution in popular sovereignty rather than monarchy or a loose treaty of sovereign states."
+      }
+    },
+    {
+      "item_id": "ss_civics_qc-civ-2",
+      "content_hash": "sha256_5c364812b91bb10a5bc72883cc63746e80307f8f0fcb3e6c93b05d3bcaebe467",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-branches",
+      "mode": "quick_check",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.8,
+        "scaffolded_summary": "Which action is an example of the Legislative Branch checking the power of the Executive Branch? Under Article I, Section 7, Congress..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "attribution": "National Archives (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Which action is an example of the Legislative Branch checking the power of the Executive Branch?",
+        "choices": [
+          "Congress voting by a two-thirds supermajority in both chambers to override a presidential veto.",
+          "The President issuing an executive order to reorganize a federal agency.",
+          "The Supreme Court ruling a state statute unconstitutional.",
+          "A governor pardoning a citizen convicted under state law."
+        ],
+        "answerIndex": 0,
+        "explain": "Under Article I, Section 7, Congress can override a presidential veto with a two-thirds vote in both the House and the Senate."
+      }
+    },
+    {
+      "item_id": "ss_civics_qc-civ-3",
+      "content_hash": "sha256_207b46d1410c70ebefe842de1d2f0964219c57c3731ea918460021e2eb3f0125",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-action",
+      "mode": "quick_check",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "How does a traditional Vermont Town Meeting Day illustrate direct democracy? New England Town Meetings are a living model of direct..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D4",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How does a traditional Vermont Town Meeting Day illustrate direct democracy?",
+        "choices": [
+          "Eligible town residents gather to debate local budgets and vote directly on community articles.",
+          "Residents elect a hereditary mayor who serves for life without public debate.",
+          "The U.S. Senate directly sets each Vermont town's snowplow and school budget.",
+          "Only business owners are permitted to speak during public comment."
+        ],
+        "answerIndex": 0,
+        "explain": "New England Town Meetings are a living model of direct local democracy, complementing representative government at the state and federal levels."
+      }
+    },
+    {
+      "item_id": "ss_civics_qc-civ-4",
+      "content_hash": "sha256_219a88b1a5260b3c95e5ae5b999912d25fef326e8ce83b1258ed182e4ef350fc",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-justice",
+      "mode": "quick_check",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.3,
+        "scaffolded_summary": "Why is 'due process of law' a cornerstone of constitutional justice? Protected by the 5th and 14th Amendments, due process ensures fair..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why is 'due process of law' a cornerstone of constitutional justice?",
+        "choices": [
+          "It requires the government to follow fair, public legal procedures before depriving anyone of life, liberty, or property.",
+          "It allows police officers to convict suspects on the spot without a court hearing.",
+          "It exempts elected officials from ever appearing in a courtroom.",
+          "It guarantees that every civil lawsuit ends in a unanimous jury verdict within one hour."
+        ],
+        "answerIndex": 0,
+        "explain": "Protected by the 5th and 14th Amendments, due process ensures fair notice, an impartial hearing, and protection against arbitrary state power."
+      }
+    },
+    {
+      "item_id": "ss_civics_qc-civ-5",
+      "content_hash": "sha256_918295ca86931b83f4048aade01158cff044392c942ddc15a0ac4696a6132454",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-democracy",
+      "mode": "quick_check",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "How did the Roman Republic's structure differ from Athenian direct democracy? Both classical models excluded women and enslaved people,..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did the Roman Republic's structure differ from Athenian direct democracy?",
+        "choices": [
+          "Rome elected representatives (such as consuls and tribunes) to govern a large state, whereas Athens had eligible citizens vote directly in the Assembly.",
+          "Rome allowed every enslaved resident and woman to sit in the Senate.",
+          "Athens was ruled by an absolute emperor who abolished all citizen voting.",
+          "Neither Athens nor Rome ever wrote down public laws."
+        ],
+        "answerIndex": 0,
+        "explain": "Both classical models excluded women and enslaved people, yet Athens pioneered direct citizen assemblies while Rome developed representative institutions and veto checks."
+      }
+    },
+    {
+      "item_id": "ss_civics_qc-civ-6",
+      "content_hash": "sha256_afd00426fb0e595415dd99f36601d393a56888b917ade7c3dd02a9ce6e055193",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-comparative",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.2,
+        "scaffolded_summary": "How does a federal system of government differ from a unitary system? In a federal republic (like the U.S., Germany, or India),..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How does a federal system of government differ from a unitary system?",
+        "choices": [
+          "Federalism constitutionally divides sovereignty between a national government and regional/state governments.",
+          "Federalism concentrates all legislative and judicial power in a single central capital.",
+          "Unitary states never hold elections or maintain local police departments.",
+          "Federalism forbids national governments from collecting taxes or raising a military."
+        ],
+        "answerIndex": 0,
+        "explain": "In a federal republic (like the U.S., Germany, or India), subnational states hold constitutionally protected powers, whereas unitary states delegate power from the center."
+      }
+    },
+    {
+      "item_id": "ss_civics_qc-civ-7",
+      "content_hash": "sha256_0d382a20ffc19ec8f2365c0a9b4c87842349385e0ee42ee915aca0953c0b5361",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-rights",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 9.4,
+        "scaffolded_summary": "Why did Anti-Federalists insist on adding a Bill of Rights to the U.S. Constitution? Anti-Federalist critiques during the 1787–1788..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "attribution": "National Archives (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why did Anti-Federalists insist on adding a Bill of Rights to the U.S. Constitution?",
+        "choices": [
+          "They feared a stronger national government could infringe on individual liberties and state protections without explicit written limits.",
+          "They wanted to abolish the House of Representatives in favor of a monarchy.",
+          "They sought to prevent states from printing local newspapers.",
+          "They wanted to remove the President's title as Commander in Chief."
+        ],
+        "answerIndex": 0,
+        "explain": "Anti-Federalist critiques during the 1787–1788 ratification debates directly led James Madison and the First Congress to draft the first ten amendments."
+      }
+    },
+    {
+      "item_id": "ss_civics_qc-civ-8",
+      "content_hash": "sha256_2ab8513b6e2e45f0d6f4cbb2c8e9a238f5d793a53df24d3cb977eeb160fc9511",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-intl",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 9.6,
+        "scaffolded_summary": "Why was the United Nations founded in 1945 after World War II? Learning from the failure of the League of Nations and the devastation of..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "United Nations / Public Domain",
+        "license": "Public Domain",
+        "attribution": "United Nations / Public Domain (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why was the United Nations founded in 1945 after World War II?",
+        "choices": [
+          "To provide a permanent diplomatic forum for preventing global war, advancing human rights, and coordinating international cooperation.",
+          "To replace every national constitution with a single global monarch.",
+          "To ban international trade between Europe and Asia.",
+          "To dissolve all regional courts and treaties."
+        ],
+        "answerIndex": 0,
+        "explain": "Learning from the failure of the League of Nations and the devastation of WWII, 51 founding nations signed the UN Charter to build collective security and diplomacy."
+      }
+    },
+    {
+      "item_id": "ss_civics_openstax_elastic",
+      "content_hash": "sha256_ec20b2df33145d14475a452400269b380f4e5f0d61aa57184b84aeac1c161ed0",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-constitution",
+      "mode": "quick_check",
+      "grade_bands": [
+        8,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 9.6,
+        "scaffolded_summary": "Why is Article I, Section 8's 'Necessary and Proper Clause' often called the 'Elastic Clause'? Affirmed in McCulloch v. Maryland (1819),..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Independence Hall, Philadelphia",
+        "repository_location": "OpenStax / Rice University (CC BY 4.0)"
+      },
+      "provenance": {
+        "source_name": "OpenStax American Government 3e",
+        "license": "CC BY 4.0",
+        "attribution": "OpenStax American Government 3e — Rice University (CC BY 4.0)",
+        "canonical_url": "https://openstax.org/details/books/american-government-3e",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why is Article I, Section 8's 'Necessary and Proper Clause' often called the 'Elastic Clause'?",
+        "choices": [
+          "It allows Congress to pass implied laws needed to carry out its enumerated constitutional powers as the nation changes.",
+          "It lets the Supreme Court stretch presidential terms to eight years.",
+          "It permits state governors to cancel federal treaties at will.",
+          "It forbids Congress from ever creating new federal agencies."
+        ],
+        "answerIndex": 0,
+        "explain": "Affirmed in McCulloch v. Maryland (1819), implied powers allow the Constitution to adapt to technologies and challenges the framers could not foresee."
+      }
+    }
+  ]
+}

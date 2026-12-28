@@ -1,0 +1,58 @@
+name: Weekly Open-Source Social Studies Content Freshness Pipeline
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Every Monday at 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build-and-validate-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run 8 Verified OER Ingestion Adapters & Compile Sharded CDN Bundles
+        env:
+          VCS_LIVE_INGEST: "1"
+        run: node --experimental-strip-types scripts/build-content-bundles.ts
+
+      - name: Validate Chromebook Performance Budgets & Canonical Schema
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import zlib from "node:zlib";
+            import assert from "node:assert/strict";
+
+            const manifestStr = fs.readFileSync("public/data/manifest.json", "utf8");
+            assert.ok(Buffer.byteLength(manifestStr, "utf8") < 50 * 1024, "manifest.json < 50 KB");
+            const manifest = JSON.parse(manifestStr);
+            for (const s of manifest.shards) {
+              const raw = fs.readFileSync(s.path, "utf8");
+              const gz = zlib.gzipSync(Buffer.from(raw, "utf8")).byteLength;
+              assert.ok(gz < 250 * 1024, `${s.path} gzipped < 250 KB`);
+            }
+            console.log("Budgets & schema verified:", manifest.shards.length, "shards");
+          '
+
+      - name: Open Draft PR for Teacher Review (Human-in-the-Loop)
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/weekly-content-freshness
+          draft: true
+          commit-message: "chore(content): refresh sharded OER Social Studies CDN bundles"
+          title: "Weekly Open-Source Social Studies Content Refresh (Draft)"
+          body: |
+            Automated weekly run of the 8 verified OER/Public-Domain ingestion adapters (`LOC`, `Smithsonian CC0`, `DPLA`, `OpenStax`, `C3 Teachers`, `OER Commons`, `Natural Earth`, `Project Zero`).
+            - Zero Firestore curriculum reads (static sharded CDN under `public/data/`).
+            - All Chromebook budgets (`manifest.json < 50 KB`, shards `< 250 KB` gzipped) verified.
+            - Non-destructive archival integrity preserved (`status: "archived"`).

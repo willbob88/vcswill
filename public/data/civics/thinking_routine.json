@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "civics",
+  "mode": "thinking_routine",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_civics_pz-csq-civics",
+      "content_hash": "sha256_7fd82b4bb67525fac5080b84ce8e76a37349c1e7942d5f0a48ba25666c052bfd",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-action",
+      "mode": "thinking_routine",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.1,
+        "scaffolded_summary": "Debating Youth Voting & Local Civic Representation Several U.S. towns have debated allowing 16- and 17-year-old residents to vote in..."
+      },
+      "bloom_level": 5,
+      "c3_dimension": "D3",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "Harvard Project Zero",
+        "license": "Open Educational Framework",
+        "attribution": "Harvard Project Zero Visible Thinking Routines",
+        "canonical_url": "https://pz.harvard.edu/thinking-routines",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "routineName": "Claim–Support–Question",
+        "artifactTitle": "Debating Youth Voting & Local Civic Representation",
+        "artifactPrompt": "Several U.S. towns have debated allowing 16- and 17-year-old residents to vote in local school board and municipal elections (as Brattleboro, Vermont voted to approve locally).",
+        "steps": [
+          {
+            "key": "claim",
+            "label": "CLAIM — State a clear position on local youth voting.",
+            "placeholder": "I claim that 16- and 17-year-olds should / should not vote in local elections because..."
+          },
+          {
+            "key": "support",
+            "label": "SUPPORT — What civic principles or evidence back your claim?",
+            "placeholder": "Cite representation, civic habits, taxes, or local knowledge..."
+          },
+          {
+            "key": "question",
+            "label": "QUESTION — What remains unresolved or needs more evidence?",
+            "placeholder": "What data from towns that tried this would test my claim?"
+          }
+        ]
+      }
+    }
+  ]
+}

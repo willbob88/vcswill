@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "civics",
+  "mode": "primary_source",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_civics_psd-civ-1",
+      "content_hash": "sha256_0cad696c518e5e1e3be9f3341f027d88dbf5473d513dc28be4b6ad3b9b84ea18",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-constitution",
+      "mode": "primary_source",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.8,
+        "scaffolded_summary": "Ambition must be made to counteract ambition... In the compound republic of America, the power surrendered by the people is first..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "corroboration",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "attribution": "National Archives (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Federalist No. 51 vs. Brutus No. 1 (1787–1788)",
+        "sourceA": {
+          "label": "Source A — James Madison, Federalist No. 51 (Feb 1788)",
+          "meta": "Pro-ratification essay in New York newspapers",
+          "excerpt": "Ambition must be made to counteract ambition... In the compound republic of America, the power surrendered by the people is first divided between two distinct governments, and then the portion allotted to each subdivided among distinct and separate departments."
+        },
+        "sourceB": {
+          "label": "Source B — 'Brutus' No. 1 (Oct 1787)",
+          "meta": "Anti-Federalist essay published in the New-York Journal",
+          "excerpt": "A free republic cannot succeed over a country of such immense extent... The powers of the general legislature extend to every case that is of the least importance—there is nothing valuable to human nature, nothing dear to freemen, but what is within its power."
+        },
+        "prompt": "Where do Madison (Source A) and Brutus (Source B) fundamentally disagree about the proposed 1787 Constitution?",
+        "choices": [
+          "Madison argues federalism and checks and balances will restrain abuse across a large republic, whereas Brutus fears a vast central legislature will overwhelm local liberty.",
+          "Brutus supports a hereditary monarchy, while Madison demands abolishing state governments.",
+          "Both authors agree that the Constitution gives Congress too little power to tax.",
+          "Madison argues the United States is too small geographically to form a republic."
+        ],
+        "answerIndex": 0,
+        "explain": "Corroborating Federalist and Anti-Federalist essays reveals the core tension between energetic national union and local self-government."
+      }
+    },
+    {
+      "item_id": "ss_civics_psd-civ-2",
+      "content_hash": "sha256_fafb9a6df7d96f0407b3ae9f5d7905ba808a3913d0f30dfca5639e759982203f",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-rights",
+      "mode": "primary_source",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.5,
+        "scaffolded_summary": "It can hardly be argued that either students or teachers shed their constitutional rights to freedom of speech or expression at the..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "National Archives / U.S. Supreme Court",
+        "license": "Public Domain",
+        "attribution": "National Archives / U.S. Supreme Court (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Tinker v. Des Moines (1969): Student Free Speech in Public Schools",
+        "sourceA": {
+          "label": "Source A — Justice Abe Fortas, Majority Opinion (1969)",
+          "meta": "U.S. Supreme Court ruling on students wearing black armbands to protest the Vietnam War",
+          "excerpt": "It can hardly be argued that either students or teachers shed their constitutional rights to freedom of speech or expression at the schoolhouse gate."
+        },
+        "sourceB": {
+          "label": "Source B — Limit Stated in the Same Opinion",
+          "meta": "Tinker v. Des Moines, 393 U.S. 503",
+          "excerpt": "Conduct by the student, in class or out of it, which materially disrupts classwork or involves substantial disorder or invasion of the rights of others is not immunized by the constitutional guarantee of freedom of speech."
+        },
+        "prompt": "According to both excerpts from Tinker v. Des Moines, how does the Supreme Court balance student speech rights in school?",
+        "choices": [
+          "Students retain First Amendment rights at school as long as their expression does not materially disrupt learning or infringe on others' rights.",
+          "Public school students have zero constitutional rights until they turn eighteen.",
+          "Students may interrupt any class at any volume because all speech is unlimited.",
+          "Only teachers—never students—are allowed to express political opinions."
+        ],
+        "answerIndex": 0,
+        "explain": "Close reading both passages shows how constitutional rulings weigh individual rights against the community's need for a functioning school."
+      }
+    },
+    {
+      "item_id": "ss_civics_psd-civ-3",
+      "content_hash": "sha256_8be4b1b7f4ad4022edc084e1a4443dcb5f8bbb31f19db4b9aabac9dc16774be5",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-constitution",
+      "mode": "primary_source",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.6,
+        "scaffolded_summary": "All men are born equally free and independent, and have certain natural, inherent, and unalienable rights... Therefore, no male person,..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "Vermont State Archives (Public Domain)",
+        "license": "Public Domain",
+        "attribution": "Vermont State Archives (Public Domain) (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "The Vermont Constitution of 1777: A Frontier Experiment",
+        "sourceA": {
+          "label": "Source A — Vermont Constitution, Chapter I, Article 1 (1777)",
+          "meta": "Adopted in Windsor, Vermont during the American Revolution",
+          "excerpt": "All men are born equally free and independent, and have certain natural, inherent, and unalienable rights... Therefore, no male person, born in this country, or brought from over sea, ought to be holden by law, to serve any person, as a servant, slave, or apprentice, after he arrives to the age of twenty-one years."
+        },
+        "sourceB": {
+          "label": "Source B — Historian's Contextual Note",
+          "meta": "Vermont Historical Society Summary",
+          "excerpt": "While Vermont's 1777 charter was the first in North America to restrict adult slavery on paper, court records show some enslavers ignored the clause for decades and women were still denied the vote."
+        },
+        "prompt": "Why is it essential to read Source A alongside Source B when evaluating Vermont's 1777 Constitution?",
+        "choices": [
+          "Together they show both the groundbreaking ideals written into Vermont's charter and the real-world gaps in enforcement and inclusion.",
+          "Source B proves the 1777 Vermont Constitution never actually existed.",
+          "Source A granted immediate voting rights to every resident regardless of gender or age.",
+          "Both sources argue that Vermont remained a British royal colony until 1865."
+        ],
+        "answerIndex": 0,
+        "explain": "Historians always compare written laws (ideals) with social records (lived reality) to build an honest picture of the past."
+      }
+    },
+    {
+      "item_id": "ss_civics_loc_suffrage",
+      "content_hash": "sha256_3ee7775999d95d0004a4d1252167ab75ce27b59ff710493ec55723bf471cffda",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-action",
+      "mode": "primary_source",
+      "grade_bands": [
+        6,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 8.7,
+        "scaffolded_summary": "We hold these truths to be self-evident; that all men and women are created equal... He has never permitted her to exercise her..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          42.9106,
+          -76.7966
+        ],
+        "origin_label": "Seneca Falls, New York",
+        "repository_location": "Library of Congress, Washington D.C."
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://www.loc.gov/item/rbcmiller001106/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Declaration of Sentiments (Seneca Falls, 1848) & Civic Advocacy",
+        "iiif_url": "https://tile.loc.gov/image-services/iiif/service:rbc:rbcmiller:001106:0001/full/pct:50/0/default.jpg",
+        "live_api_checked": false,
+        "sourceA": {
+          "label": "Source A — Elizabeth Cady Stanton & Lucretia Mott, Declaration of Sentiments (1848)",
+          "meta": "Adopted at the Seneca Falls Convention, signed by 68 women and 32 men including Frederick Douglass",
+          "excerpt": "We hold these truths to be self-evident; that all men and women are created equal... He has never permitted her to exercise her inalienable right to the elective franchise."
+        },
+        "sourceB": {
+          "label": "Source B — 19th Amendment to the U.S. Constitution (1920)",
+          "meta": "Ratified 72 years after Seneca Falls",
+          "excerpt": "The right of citizens of the United States to vote shall not be denied or abridged by the United States or by any State on account of sex."
+        },
+        "prompt": "What does comparing Source A (1848) and Source B (1920) show about civic participation and constitutional change?",
+        "choices": [
+          "Grassroots reformers strategically echoed founding democratic language and organized for generations to expand voting rights constitutionally.",
+          "Women's suffrage was enacted immediately in 1848 without sustained civic organizing.",
+          "The Seneca Falls Convention opposed using the U.S. Constitution to protect rights.",
+          "Frederick Douglass refused to attend or sign the Declaration of Sentiments."
+        ],
+        "answerIndex": 0,
+        "explain": "Expanding democracy required decades of petitions, marches, state campaigns, and cross-movement coalitions before ratification in 1920."
+      }
+    }
+  ]
+}

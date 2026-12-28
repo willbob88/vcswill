@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "world_early",
+  "mode": "question_forge",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_world_early_qf-we-1",
+      "content_hash": "sha256_243bb3c47e93a28dc9464f6a83e3ba60b1f542cb78097cc79026565126e13422",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-mongols",
+      "mode": "question_forge",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.3,
+        "scaffolded_summary": "Who was the founder of the Mongol Empire? Weigh both the immense destruction of Mongol conquests and the cross-cultural exchange of the..."
+      },
+      "bloom_level": 6,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project / C3 D1",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project / C3 D1 (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "Who was the founder of the Mongol Empire?",
+        "contextHint": "Weigh both the immense destruction of Mongol conquests and the cross-cultural exchange of the Pax Mongolica.",
+        "exampleCompelling": "Should historians remember the Mongol Empire primarily as a force of destructive conquest or as an engine of Afro-Eurasian integration?",
+        "rubric": [
+          "Frames a genuine historiographical tension or 'how/why/to what extent' question",
+          "Requires corroborating sources from different regions (e.g., China, Persia, Europe)",
+          "Moves beyond biography to analyze long-term historical impact",
+          "Allows multiple defensible, evidence-based theses"
+        ]
+      }
+    },
+    {
+      "item_id": "ss_world_early_qf-we-2",
+      "content_hash": "sha256_b9bb5190fcc88bb4c67c793f0976b0a427399e5109b5723c17031dc45b5e1d61",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-islamic",
+      "mode": "question_forge",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.2,
+        "scaffolded_summary": "Where was the House of Wisdom located? Explore why cross-cultural translation, patronage, and trade networks spark scientific..."
+      },
+      "bloom_level": 5,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project / C3 D1",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project / C3 D1 (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "Where was the House of Wisdom located?",
+        "contextHint": "Explore why cross-cultural translation, patronage, and trade networks spark scientific breakthroughs.",
+        "exampleCompelling": "Why did cross-cultural exchange in Abbasid Baghdad and Song China accelerate scientific innovation faster than isolated kingdoms?",
+        "rubric": [
+          "Asks 'why' or 'how' instead of 'where'",
+          "Compares multiple regions or cultural factors",
+          "Requires historical evidence from trade and scholarship",
+          "Connects to enduring questions about how knowledge grows"
+        ]
+      }
+    }
+  ]
+}

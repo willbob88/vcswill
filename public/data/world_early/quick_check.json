@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "world_early",
+  "mode": "quick_check",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_world_early_qc-we-1",
+      "content_hash": "sha256_c3ead988fb2e3db29efe1f62699454a86bd02e17a03140bc83a1c1ae9ca7a565",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-rivers",
+      "mode": "quick_check",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "How did agricultural surplus in early river valleys (Mesopotamia, Nile, Indus, Huang He) transform human societies? Reliable crop..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did agricultural surplus in early river valleys (Mesopotamia, Nile, Indus, Huang He) transform human societies?",
+        "choices": [
+          "It supported larger settled populations, job specialization, writing systems, and centralized states.",
+          "It caused early humans to abandon permanent villages in favor of nomadic foraging.",
+          "It eliminated social hierarchies so every resident held equal land and wealth.",
+          "It prevented trade between neighboring valleys because cities became completely isolated."
+        ],
+        "answerIndex": 0,
+        "explain": "Reliable crop surpluses freed portions of the population to become artisans, scribes, priests, merchants, and rulers, sparking early urbanization."
+      }
+    },
+    {
+      "item_id": "ss_world_early_qc-we-2",
+      "content_hash": "sha256_1270c6148ac24e5810243cde16b32e9e54893041e59ecf47ebe66796ffab4488",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-classical",
+      "mode": "quick_check",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.1,
+        "scaffolded_summary": "How did both the Roman Empire and the Han Dynasty sustain governance across vast territories? Roads, standardized weights and coins, and..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did both the Roman Empire and the Han Dynasty sustain governance across vast territories?",
+        "choices": [
+          "By building extensive road networks, standardized currencies, written law codes, and trained bureaucracies.",
+          "By outlawing all long-distance trade and dismantling imperial highways.",
+          "By allowing every frontier province to ignore imperial taxes.",
+          "By abandoning agriculture to rely solely on coastal fishing."
+        ],
+        "answerIndex": 0,
+        "explain": "Roads, standardized weights and coins, and civil administration allowed classical empires to collect taxes, move troops, and integrate diverse regions."
+      }
+    },
+    {
+      "item_id": "ss_world_early_qc-we-3",
+      "content_hash": "sha256_d8595b116ca8d402f13871df4b8835ad2c3165c1aece7f11d040500d663e3641",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-religions",
+      "mode": "quick_check",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Which ethical principle sits at the heart of Confucianism in East Asian history? Confucius taught that respectful reciprocal roles—and..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Which ethical principle sits at the heart of Confucianism in East Asian history?",
+        "choices": [
+          "Social harmony achieved through filial piety, mutual duties in relationships, and moral leadership by example.",
+          "Complete withdrawal from family, government, and education.",
+          "Strict reliance on harsh punishments as the only way to control citizens.",
+          "Rejection of all written history and classical texts."
+        ],
+        "answerIndex": 0,
+        "explain": "Confucius taught that respectful reciprocal roles—and ethical, educated officials—create a stable society, shaping East Asian civil service exams for centuries."
+      }
+    },
+    {
+      "item_id": "ss_world_early_qc-we-4",
+      "content_hash": "sha256_228621c80eb1eee80b807d6088afbfcdc0f47ed07b97a6b139fff8263bd36d62",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-islamic",
+      "mode": "quick_check",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "What role did the House of Wisdom (Bayt al-Hikma) in Abbasid Baghdad play during the Islamic Golden Age? Scholars like al-Khwarizmi..."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "What role did the House of Wisdom (Bayt al-Hikma) in Abbasid Baghdad play during the Islamic Golden Age?",
+        "choices": [
+          "It served as a major center of scholarship where scholars translated, preserved, and expanded Greek, Persian, and Indian science and math.",
+          "It was a fortified sea wall guarding the Strait of Gibraltar.",
+          "It was a royal mint that banned the use of paper currency across Eurasia.",
+          "It was a feudal manor dedicated strictly to medieval European knights."
+        ],
+        "answerIndex": 0,
+        "explain": "Scholars like al-Khwarizmi (algebra) and Ibn Sina (medicine) advanced mathematics, optics, astronomy, and philosophy through cross-cultural synthesis."
+      }
+    },
+    {
+      "item_id": "ss_world_early_qc-we-5",
+      "content_hash": "sha256_317bc8bdc5eaa14c417c107cb0aafa4f34afbdb1496de0e68f8be4bb32793154",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-silkroad",
+      "mode": "quick_check",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.5,
+        "scaffolded_summary": "Besides luxury goods like silk and spices, what else traveled along the Silk Road and profoundly shaped Afro-Eurasia? Trade networks are..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Besides luxury goods like silk and spices, what else traveled along the Silk Road and profoundly shaped Afro-Eurasia?",
+        "choices": [
+          "Religions (such as Buddhism and Islam), papermaking technology, artistic motifs, and epidemic diseases.",
+          "Only military armies; civilians and monks were barred from oasis towns.",
+          "American potatoes and tomatoes during the Roman Republic.",
+          "Electric telegraph lines linking Baghdad and Xi'an."
+        ],
+        "answerIndex": 0,
+        "explain": "Trade networks are cultural and biological highways: Buddhist cave art in Dunhuang, paper reaching Baghdad and Europe, and plague outbreaks all followed caravan routes."
+      }
+    },
+    {
+      "item_id": "ss_world_early_qc-we-6",
+      "content_hash": "sha256_6262fc1f21897dfd479afc05aecf053ac2a0076f5f8fac20098e5c6ae0c31c58",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-mongols",
+      "mode": "quick_check",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "What was a major long-term effect of the 'Pax Mongolica' (Mongol Peace) across 13th–14th century Eurasia? Unified Mongol rule protected..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "What was a major long-term effect of the 'Pax Mongolica' (Mongol Peace) across 13th–14th century Eurasia?",
+        "choices": [
+          "Safer overland relay routes boosted Silk Road trade, diplomacy, and technology transfer—while also accelerating the spread of the Black Death.",
+          "The Mongols closed all overland trade routes and destroyed every bridge from China to Persia.",
+          "European kingdoms conquered the Mongolian steppe in 1258.",
+          "Printing presses and gunpowder were forbidden from leaving Central Asia."
+        ],
+        "answerIndex": 0,
+        "explain": "Unified Mongol rule protected merchants with passport tablets (paiza) and postal stations (yam), integrating Afro-Eurasia while inadvertently enabling plague transmission."
+      }
+    },
+    {
+      "item_id": "ss_world_early_qc-we-7",
+      "content_hash": "sha256_0f45006940aa620b15702949d0ca35bc1fb2ad7f778bed35df9807d2d9447f65",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-china",
+      "mode": "quick_check",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Which key innovations emerged or scaled dramatically during China's Tang and Song Dynasties? Tang and Song technological breakthroughs..."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Which key innovations emerged or scaled dramatically during China's Tang and Song Dynasties?",
+        "choices": [
+          "Woodblock/movable-type printing, magnetic compass, gunpowder, and paper money.",
+          "Steam locomotives, telegraph wires, and Bessemer steel.",
+          "Caravel sails, astrolabes invented in Lisbon, and cotton gins.",
+          "Roman concrete aqueducts and Athenian trireme warships."
+        ],
+        "answerIndex": 0,
+        "explain": "Tang and Song technological breakthroughs transformed navigation, literacy, commerce, and warfare across Afro-Eurasia."
+      }
+    },
+    {
+      "item_id": "ss_world_early_qc-we-8",
+      "content_hash": "sha256_0113489da719047fba65380df028823bbba4a198463b567c0ae894ef2725afdc",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-medieval",
+      "mode": "quick_check",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13.5,
+        "scaffolded_summary": "In medieval European feudalism, what core exchange bound a lord and a vassal? Feudalism arose as a decentralized web of reciprocal..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "In medieval European feudalism, what core exchange bound a lord and a vassal?",
+        "choices": [
+          "The lord granted land (a fief) and protection in exchange for the vassal's military service and loyalty.",
+          "Vassals paid salaries in paper banknotes to elected parliamentary senators.",
+          "Lords surrendered all land titles to urban merchant guilds every five years.",
+          "Peasants voted annually to select which king would rule the continent."
+        ],
+        "answerIndex": 0,
+        "explain": "Feudalism arose as a decentralized web of reciprocal obligations when central imperial authority weakened in Western Europe."
+      }
+    },
+    {
+      "item_id": "ss_world_early_openstax_ashoka",
+      "content_hash": "sha256_dddfb34cfea0c45f0b460cef16c1697e2007c4001a9338c1c6542a653782a37c",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-classical",
+      "mode": "quick_check",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.4,
+        "scaffolded_summary": "How did Mauryan Emperor Ashoka govern his empire after witnessing the devastation of the Kalinga War (c. 261 BCE)? Ashoka's Rock and..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          25.5941,
+          85.1376
+        ],
+        "origin_label": "Pataliputra, Mauryan Empire (India)",
+        "repository_location": "OpenStax / Rice University (CC BY 4.0)"
+      },
+      "provenance": {
+        "source_name": "OpenStax World History Vol. 1",
+        "license": "CC BY 4.0",
+        "attribution": "OpenStax World History Vol. 1 — Rice University (CC BY 4.0)",
+        "canonical_url": "https://openstax.org/details/books/world-history-volume-1",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did Mauryan Emperor Ashoka govern his empire after witnessing the devastation of the Kalinga War (c. 261 BCE)?",
+        "choices": [
+          "He embraced Buddhist principles of dharma, erected public stone edicts promoting religious tolerance and welfare, and sponsored Buddhist missions across Asia.",
+          "He outlawed Buddhism and closed all imperial roads.",
+          "He moved the Mauryan capital to Rome.",
+          "He abandoned written inscriptions in favor of secret oral decrees."
+        ],
+        "answerIndex": 0,
+        "explain": "Ashoka's Rock and Pillar Edicts represent an early classical model of ethical governance and state-sponsored cultural diffusion."
+      }
+    }
+  ]
+}

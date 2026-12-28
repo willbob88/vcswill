@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-28",
+  "total_published": 122,
+  "total_archived": 0,
+  "domains": [
+    "geo",
+    "civics",
+    "world_early",
+    "world_modern",
+    "us_conflict",
+    "econ_inquiry"
+  ],
+  "modes": [
+    "quick_check",
+    "study_deck",
+    "primary_source",
+    "question_forge",
+    "thinking_routine",
+    "geo_challenge"
+  ],
+  "shards": [
+    {
+      "domain_id": "geo",
+      "mode": "quick_check",
+      "path": "public/data/geo/quick_check.json",
+      "published_count": 9,
+      "archived_count": 0,
+      "gzip_bytes": 4212,
+      "sha256": "951f19bcc36cb726"
+    },
+    {
+      "domain_id": "geo",
+      "mode": "study_deck",
+      "path": "public/data/geo/study_deck.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1367,
+      "sha256": "93c1cc33221bdf32"
+    },
+    {
+      "domain_id": "geo",
+      "mode": "primary_source",
+      "path": "public/data/geo/primary_source.json",
+      "published_count": 4,
+      "archived_count": 0,
+      "gzip_bytes": 3436,
+      "sha256": "974e8d8ff3f55ea2"
+    },
+    {
+      "domain_id": "geo",
+      "mode": "question_forge",
+      "path": "public/data/geo/question_forge.json",
+      "published_count": 2,
+      "archived_count": 0,
+      "gzip_bytes": 1363,
+      "sha256": "54a8c1ba0ba735a3"
+    },
+    {
+      "domain_id": "geo",
+      "mode": "thinking_routine",
+      "path": "public/data/geo/thinking_routine.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1136,
+      "sha256": "b80e91a4f6d57839"
+    },
+    {
+      "domain_id": "geo",
+      "mode": "geo_challenge",
+      "path": "public/data/geo/geo_challenge.json",
+      "published_count": 18,
+      "archived_count": 0,
+      "gzip_bytes": 5936,
+      "sha256": "53cd1a906688e1ba"
+    },
+    {
+      "domain_id": "civics",
+      "mode": "quick_check",
+      "path": "public/data/civics/quick_check.json",
+      "published_count": 9,
+      "archived_count": 0,
+      "gzip_bytes": 4026,
+      "sha256": "e7d4379ea9b6eeb2"
+    },
+    {
+      "domain_id": "civics",
+      "mode": "study_deck",
+      "path": "public/data/civics/study_deck.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1293,
+      "sha256": "917b5dcdad018300"
+    },
+    {
+      "domain_id": "civics",
+      "mode": "primary_source",
+      "path": "public/data/civics/primary_source.json",
+      "published_count": 4,
+      "archived_count": 0,
+      "gzip_bytes": 3767,
+      "sha256": "74ea2efe797fc3f2"
+    },
+    {
+      "domain_id": "civics",
+      "mode": "question_forge",
+      "path": "public/data/civics/question_forge.json",
+      "published_count": 3,
+      "archived_count": 0,
+      "gzip_bytes": 1900,
+      "sha256": "5e1054eb1be629aa"
+    },
+    {
+      "domain_id": "civics",
+      "mode": "thinking_routine",
+      "path": "public/data/civics/thinking_routine.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1122,
+      "sha256": "0284fdad9136ad9b"
+    },
+    {
+      "domain_id": "world_early",
+      "mode": "quick_check",
+      "path": "public/data/world_early/quick_check.json",
+      "published_count": 9,
+      "archived_count": 0,
+      "gzip_bytes": 4238,
+      "sha256": "c568a4bc45907b59"
+    },
+    {
+      "domain_id": "world_early",
+      "mode": "study_deck",
+      "path": "public/data/world_early/study_deck.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1360,
+      "sha256": "a20d3feb0cfb3391"
+    },
+    {
+      "domain_id": "world_early",
+      "mode": "primary_source",
+      "path": "public/data/world_early/primary_source.json",
+      "published_count": 4,
+      "archived_count": 0,
+      "gzip_bytes": 3495,
+      "sha256": "429978dc9a82c206"
+    },
+    {
+      "domain_id": "world_early",
+      "mode": "question_forge",
+      "path": "public/data/world_early/question_forge.json",
+      "published_count": 2,
+      "archived_count": 0,
+      "gzip_bytes": 1348,
+      "sha256": "a4a3b95ab6b7c90f"
+    },
+    {
+      "domain_id": "world_early",
+      "mode": "thinking_routine",
+      "path": "public/data/world_early/thinking_routine.json",
+      "published_count": 2,
+      "archived_count": 0,
+      "gzip_bytes": 1634,
+      "sha256": "20bd39c91ccf73e4"
+    },
+    {
+      "domain_id": "world_modern",
+      "mode": "quick_check",
+      "path": "public/data/world_modern/quick_check.json",
+      "published_count": 9,
+      "archived_count": 0,
+      "gzip_bytes": 4225,
+      "sha256": "4314599e045ac8fa"
+    },
+    {
+      "domain_id": "world_modern",
+      "mode": "study_deck",
+      "path": "public/data/world_modern/study_deck.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1372,
+      "sha256": "26b1c0be04c1f998"
+    },
+    {
+      "domain_id": "world_modern",
+      "mode": "primary_source",
+      "path": "public/data/world_modern/primary_source.json",
+      "published_count": 4,
+      "archived_count": 0,
+      "gzip_bytes": 3632,
+      "sha256": "82a6fcd6a43ea6b4"
+    },
+    {
+      "domain_id": "world_modern",
+      "mode": "question_forge",
+      "path": "public/data/world_modern/question_forge.json",
+      "published_count": 2,
+      "archived_count": 0,
+      "gzip_bytes": 1309,
+      "sha256": "85a906ae362d522b"
+    },
+    {
+      "domain_id": "world_modern",
+      "mode": "thinking_routine",
+      "path": "public/data/world_modern/thinking_routine.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1112,
+      "sha256": "ba7b58fe4cabebca"
+    },
+    {
+      "domain_id": "us_conflict",
+      "mode": "quick_check",
+      "path": "public/data/us_conflict/quick_check.json",
+      "published_count": 8,
+      "archived_count": 0,
+      "gzip_bytes": 3896,
+      "sha256": "32d5ad6b693c24da"
+    },
+    {
+      "domain_id": "us_conflict",
+      "mode": "study_deck",
+      "path": "public/data/us_conflict/study_deck.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1375,
+      "sha256": "8ef0aaea0d5114c7"
+    },
+    {
+      "domain_id": "us_conflict",
+      "mode": "primary_source",
+      "path": "public/data/us_conflict/primary_source.json",
+      "published_count": 4,
+      "archived_count": 0,
+      "gzip_bytes": 3874,
+      "sha256": "81771181da86867b"
+    },
+    {
+      "domain_id": "us_conflict",
+      "mode": "question_forge",
+      "path": "public/data/us_conflict/question_forge.json",
+      "published_count": 3,
+      "archived_count": 0,
+      "gzip_bytes": 1885,
+      "sha256": "16b7a553ce30f1d2"
+    },
+    {
+      "domain_id": "us_conflict",
+      "mode": "thinking_routine",
+      "path": "public/data/us_conflict/thinking_routine.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1103,
+      "sha256": "c70536909f878426"
+    },
+    {
+      "domain_id": "econ_inquiry",
+      "mode": "quick_check",
+      "path": "public/data/econ_inquiry/quick_check.json",
+      "published_count": 10,
+      "archived_count": 0,
+      "gzip_bytes": 4531,
+      "sha256": "659987cf12a77d8e"
+    },
+    {
+      "domain_id": "econ_inquiry",
+      "mode": "study_deck",
+      "path": "public/data/econ_inquiry/study_deck.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1281,
+      "sha256": "a32f4124c6aeeadc"
+    },
+    {
+      "domain_id": "econ_inquiry",
+      "mode": "primary_source",
+      "path": "public/data/econ_inquiry/primary_source.json",
+      "published_count": 3,
+      "archived_count": 0,
+      "gzip_bytes": 2714,
+      "sha256": "e9e24210403a97e2"
+    },
+    {
+      "domain_id": "econ_inquiry",
+      "mode": "question_forge",
+      "path": "public/data/econ_inquiry/question_forge.json",
+      "published_count": 2,
+      "archived_count": 0,
+      "gzip_bytes": 1319,
+      "sha256": "909acbee1ba22a44"
+    },
+    {
+      "domain_id": "econ_inquiry",
+      "mode": "thinking_routine",
+      "path": "public/data/econ_inquiry/thinking_routine.json",
+      "published_count": 1,
+      "archived_count": 0,
+      "gzip_bytes": 1125,
+      "sha256": "3633f38e79f694c6"
+    }
+  ]
+}

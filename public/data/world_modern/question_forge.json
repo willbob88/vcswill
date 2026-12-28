@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "world_modern",
+  "mode": "question_forge",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_world_modern_qf-wm-1",
+      "content_hash": "sha256_f176c13dff38a46fff7e084524527702937e59427ed8892a633bae81cc7e8624",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-columbian",
+      "mode": "question_forge",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13.2,
+        "scaffolded_summary": "Which European explorer sailed to the Caribbean in 1492? Explore ecological, economic, and demographic consequences across the Americas,..."
+      },
+      "bloom_level": 6,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "OER Project / C3 D1",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project / C3 D1 (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "Which European explorer sailed to the Caribbean in 1492?",
+        "contextHint": "Explore ecological, economic, and demographic consequences across the Americas, Africa, and Europe.",
+        "exampleCompelling": "How did the Columbian Exchange redistribute global wealth, ecology, and human suffering across four continents between 1500 and 1800?",
+        "rubric": [
+          "Asks 'how' or 'why' rather than 'who/when'",
+          "Spans multiple regions or social groups to avoid a single-sided narrative",
+          "Invites primary source and demographic evidence",
+          "Connects historical cause and long-term consequence"
+        ]
+      }
+    },
+    {
+      "item_id": "ss_world_modern_qf-wm-2",
+      "content_hash": "sha256_cd2f4c37639f4cd3ec3af882b57b93171c9e4b52331750afe9d9fc850ae8567c",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-revolutions",
+      "mode": "question_forge",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13.1,
+        "scaffolded_summary": "What year did the Haitian Revolution end? Compare how Enlightenment rights were interpreted differently in Paris, Philadelphia, and..."
+      },
+      "bloom_level": 6,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "OER Project / C3 D1",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project / C3 D1 (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "What year did the Haitian Revolution end?",
+        "contextHint": "Compare how Enlightenment rights were interpreted differently in Paris, Philadelphia, and Port-au-Prince.",
+        "exampleCompelling": "To what extent did the Haitian Revolution fulfill Enlightenment ideals more radically than the American and French Revolutions?",
+        "rubric": [
+          "Uses comparative historical evaluation ('to what extent')",
+          "Connects multiple Atlantic Revolutions",
+          "Requires corroborating primary charters and lived outcomes",
+          "Sparks meaningful historical debate"
+        ]
+      }
+    }
+  ]
+}

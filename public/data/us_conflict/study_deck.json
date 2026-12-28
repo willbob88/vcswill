@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "us_conflict",
+  "mode": "study_deck",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_us_conflict_deck-us-conflict",
+      "content_hash": "sha256_d736dfb6c2b71cec94546f8920ab92c710f20cb48a9a54a35397633c706753be",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-justwar",
+      "mode": "study_deck",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Haudenosaunee Great Law of Peace: Constitutional confederacy uniting sovereign Iroquois nations through council consensus and..."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "National Archives / LOC",
+        "license": "Public Domain",
+        "attribution": "National Archives / LOC (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "U.S. History & Costs of War Deck",
+        "cards": [
+          {
+            "id": "dus-1",
+            "term": "Haudenosaunee Great Law of Peace",
+            "def": "Constitutional confederacy uniting sovereign Iroquois nations through council consensus and representative diplomacy."
+          },
+          {
+            "id": "dus-2",
+            "term": "Reconstruction Amendments (13, 14, 15)",
+            "def": "Constitutional amendments abolishing slavery, guaranteeing birthright citizenship/equal protection, and prohibiting racial voting bans."
+          },
+          {
+            "id": "dus-3",
+            "term": "Jus ad Bellum",
+            "def": "Just War principles evaluating whether entering a war is morally justified (just cause, last resort, legitimate authority)."
+          },
+          {
+            "id": "dus-4",
+            "term": "Jus in Bello",
+            "def": "Ethical rules during combat requiring proportionality and strict distinction between combatants and civilians."
+          },
+          {
+            "id": "dus-5",
+            "term": "Wartime Propaganda",
+            "def": "Targeted media designed to mobilize patriotism, demonize opponents, and suppress dissent during armed conflict."
+          },
+          {
+            "id": "dus-6",
+            "term": "Moral Injury",
+            "def": "Lasting ethical and psychological harm caused by actions or events in war that violate a person's deeply held moral code."
+          },
+          {
+            "id": "dus-7",
+            "term": "Manifest Destiny",
+            "def": "19th-century expansionist ideology claiming U.S. destiny to span North America, fueling Indigenous removal and sectional conflict."
+          },
+          {
+            "id": "dus-8",
+            "term": "Restorative Peacebuilding",
+            "def": "Post-conflict diplomacy and truth commissions focused on accountability, reconciliation, and preventing future violence."
+          }
+        ]
+      }
+    }
+  ]
+}

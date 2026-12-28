@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "geo",
+  "mode": "study_deck",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_geo_deck-geo",
+      "content_hash": "sha256_22a89c942a7b3b19c0490b7d9ecced9863afc24ebad9b868d95170b41468a365",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-maps",
+      "mode": "study_deck",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.7,
+        "scaffolded_summary": "Equal-Area Projection: A map projection (such as Equal Earth or Mollweide) that preserves accurate landmass proportions while slightly..."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "USGS / C3 Framework",
+        "license": "Public Domain",
+        "attribution": "USGS / C3 Framework (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Geography & Spatial Thinking Core Deck",
+        "cards": [
+          {
+            "id": "dg-1",
+            "term": "Equal-Area Projection",
+            "def": "A map projection (such as Equal Earth or Mollweide) that preserves accurate landmass proportions while slightly curving shapes."
+          },
+          {
+            "id": "dg-2",
+            "term": "Watershed (Drainage Basin)",
+            "def": "All land whose rainfall and streams drain downhill into a single shared river, lake, or ocean outlet."
+          },
+          {
+            "id": "dg-3",
+            "term": "Human-Environment Interaction",
+            "def": "How societies adapt to, rely on, and modify their physical landscapes—from terracing hills to building dams."
+          },
+          {
+            "id": "dg-4",
+            "term": "Push vs. Pull Factors",
+            "def": "Conditions driving migrants away from home (conflict, drought) vs. attractions drawing them to a new place (jobs, safety)."
+          },
+          {
+            "id": "dg-5",
+            "term": "Chokepoint",
+            "def": "A narrow strategic waterway or mountain pass (like the Strait of Malacca or Suez Canal) vital to global trade."
+          },
+          {
+            "id": "dg-6",
+            "term": "Rain Shadow Effect",
+            "def": "Dry leeward climate created when mountains force moist air upward to rain on the windward slope first."
+          },
+          {
+            "id": "dg-7",
+            "term": "Superimposed Boundary",
+            "def": "A political border imposed by an outside power without regard for existing cultural or ethnic communities."
+          },
+          {
+            "id": "dg-8",
+            "term": "Lake Champlain Basin",
+            "def": "Western Vermont's watershed draining rivers like the Winooski north into the Richelieu and St. Lawrence Rivers."
+          }
+        ]
+      }
+    }
+  ]
+}

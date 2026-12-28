@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-28",
+  "c3_dimensions": [
+    {
+      "id": "D1",
+      "label": "Developing Questions & Planning Inquiries"
+    },
+    {
+      "id": "D2",
+      "label": "Applying Disciplinary Concepts & Tools"
+    },
+    {
+      "id": "D3",
+      "label": "Evaluating Sources & Using Evidence"
+    },
+    {
+      "id": "D4",
+      "label": "Communicating Conclusions & Taking Informed Action"
+    }
+  ],
+  "bloom_levels": [
+    {
+      "level": 1,
+      "name": "Remember",
+      "multiplier": 1
+    },
+    {
+      "level": 2,
+      "name": "Understand",
+      "multiplier": 1
+    },
+    {
+      "level": 3,
+      "name": "Apply",
+      "multiplier": 1.25
+    },
+    {
+      "level": 4,
+      "name": "Analyze",
+      "multiplier": 1.5
+    },
+    {
+      "level": 5,
+      "name": "Evaluate",
+      "multiplier": 2
+    },
+    {
+      "level": 6,
+      "name": "Create",
+      "multiplier": 2.5
+    }
+  ],
+  "historical_thinking": [
+    "sourcing",
+    "contextualization",
+    "corroboration",
+    "close_reading"
+  ],
+  "civic_online_reasoning": [
+    "who_is_behind_it",
+    "what_is_the_evidence",
+    "what_do_other_sources_say"
+  ],
+  "project_zero_routines": [
+    "See-Think-Wonder",
+    "Claim-Support-Question",
+    "Circle of Viewpoints",
+    "Step Inside",
+    "Connect-Extend-Challenge"
+  ]
+}

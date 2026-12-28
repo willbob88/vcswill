@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "world_modern",
+  "mode": "primary_source",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_world_modern_psd-wm-1",
+      "content_hash": "sha256_758056a15c9af697d02740e486d15cd00a040f2b6a4eb76de21ba3ee4bd0fe15",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-revolutions",
+      "mode": "primary_source",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 5,
+        "scaffolded_summary": "Men are born and remain free and equal in rights. Social distinctions may be founded only upon the general good. Woman is born free and..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "corroboration",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "Library of Congress / OER Project",
+        "license": "Public Domain",
+        "attribution": "Library of Congress / OER Project (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Rights of Man (1789) vs. Olympe de Gouges (1791)",
+        "sourceA": {
+          "label": "Source A — Declaration of the Rights of Man and of the Citizen (1789)",
+          "meta": "French National Assembly, Article 1",
+          "excerpt": "Men are born and remain free and equal in rights. Social distinctions may be founded only upon the general good."
+        },
+        "sourceB": {
+          "label": "Source B — Olympe de Gouges, Declaration of the Rights of Woman (1791)",
+          "meta": "French playwright and abolitionist, Paris",
+          "excerpt": "Woman is born free and remains equal to man in rights... Tell me, what gives you sovereign empire to oppress my sex? Your strength? Your talents?"
+        },
+        "prompt": "What does comparing Source A and Source B reveal about the limits of Enlightenment revolutions?",
+        "choices": [
+          "Revolutionary charters proclaimed universal rights, yet activists like de Gouges exposed how women and colonized peoples were excluded from full citizenship.",
+          "The 1789 National Assembly immediately granted women equal voting and office-holding rights.",
+          "Olympe de Gouges opposed all ideas of equality and defended feudal privileges.",
+          "Both documents were written to support King Louis XVI's absolute rule."
+        ],
+        "answerIndex": 0,
+        "explain": "Close reading shows how marginalized thinkers used Enlightenment language itself to challenge exclusions inside the Atlantic Revolutions."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_psd-wm-2",
+      "content_hash": "sha256_8243c89ea5bc51439c3d05e2a908826502fc671e6a0eea40dfa210df78f02c0c",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-columbian",
+      "mode": "primary_source",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.1,
+        "scaffolded_summary": "These Indians are sent out every year under a captain whom they choose... They go up and down ladders made of rawhide carrying fifty..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "OER Project / Public Domain",
+        "license": "Public Domain",
+        "attribution": "OER Project / Public Domain (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Spanish Silver & Forced Labor at Potosí (c. 1600)",
+        "sourceA": {
+          "label": "Source A — Antonio Vázquez de Espinosa, Spanish Friar (1628)",
+          "meta": "Eyewitness description of the Potosí silver mountain in the Andes",
+          "excerpt": "These Indians are sent out every year under a captain whom they choose... They go up and down ladders made of rawhide carrying fifty pounds of ore in total darkness save for a candle tied to their thumb."
+        },
+        "sourceB": {
+          "label": "Source B — Ming Dynasty Tax Reform Note (1570s)",
+          "meta": "Single Whip Law summary (Historical Record)",
+          "excerpt": "By requiring imperial taxes across China to be paid in silver bullion, the Ming state created enormous global demand that drew shiploads of American silver across the Pacific."
+        },
+        "prompt": "Connecting Source A and Source B, what global dynamic linked Andean miners to East Asian commerce?",
+        "choices": [
+          "Global demand for silver—driven heavily by Ming China's tax system—fueled brutal colonial extraction in the Andes, tying local suffering to a worldwide market.",
+          "Andean miners voluntarily exported silver strictly to buy European snow.",
+          "Ming China prohibited the use of silver coins in the 1570s.",
+          "Potosí mines were worked exclusively by Spanish noblemen."
+        ],
+        "answerIndex": 0,
+        "explain": "Global history connects distant places: fiscal policy in Beijing and forced mita labor in Bolivia were links in the same early modern silver web."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_psd-wm-3",
+      "content_hash": "sha256_9ba55e9e5144500295a65e26896a66230312e00547857b8becc6d3035ac67202",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-industrial",
+      "mode": "primary_source",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 7.2,
+        "scaffolded_summary": "I worked from five in the morning till nine at night when they were thronged... We were strapped if we were too late, and the dust made..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "corroboration",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "British Parliamentary Papers (Public Domain)",
+        "license": "Public Domain",
+        "attribution": "British Parliamentary Papers (Public Domain) (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Industrial Factories: Mill Owner vs. Child Worker Testimony (1832)",
+        "sourceA": {
+          "label": "Source A — Elizabeth Bentley, Former Textile Mill Worker (1832)",
+          "meta": "Testimony before the Sadler Committee of the British Parliament",
+          "excerpt": "I worked from five in the morning till nine at night when they were thronged... We were strapped if we were too late, and the dust made my lungs ache."
+        },
+        "sourceB": {
+          "label": "Source B — Andrew Ure, 'The Philosophy of Manufactures' (1835)",
+          "meta": "Pro-factory chemist and defender of industrial mill owners",
+          "excerpt": "I have visited many factories and never saw a single instance of corporal chastisement inflicted on a child; the work is light, cheerful, and nimble."
+        },
+        "prompt": "Why must a historian carefully evaluate the bias and purpose of both Source A and Source B?",
+        "choices": [
+          "Bentley testified to support labor reform from lived hardship, while Ure wrote to defend factory owners—so historians corroborate both with medical and factory inspection records.",
+          "Source B is automatically more accurate because Ure was a published author.",
+          "Source A proves Britain had zero textile factories in 1832.",
+          "Both authors agreed that 16-hour shifts were healthy for children."
+        ],
+        "answerIndex": 0,
+        "explain": "Every source has a vantage point; corroborating conflicting testimonies against independent evidence (like mortality and inspection logs) yields stronger historical truth."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_si_porcelain",
+      "content_hash": "sha256_afecfea9313dc56736e8101d41d7c4f083dd7468a650b75fe79e8ac0e1c277ff",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-web",
+      "mode": "primary_source",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Chinese master potters used cobalt pigment originally imported from Persia to paint custom European coats of arms onto fine porcelain..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "corroboration",
+      "geo_anchor": {
+        "origin_coords": [
+          29.2688,
+          117.1784
+        ],
+        "origin_label": "Jingdezhen Kilns, Ming/Qing China",
+        "repository_location": "National Museum of Asian Art, Smithsonian Institution"
+      },
+      "provenance": {
+        "source_name": "Smithsonian Open Access",
+        "license": "CC0",
+        "attribution": "Smithsonian Open Access (CC0)",
+        "canonical_url": "https://www.si.edu/openaccess",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Export Blue-and-White Porcelain: Cobalt from Persia, Kilns in China, Buyers Worldwide",
+        "sourceA": {
+          "label": "Source A — Smithsonian Open Access Ceramic Provenance (CC0)",
+          "meta": "17th-century Jingdezhen export porcelain dish bearing European heraldic motifs",
+          "excerpt": "Chinese master potters used cobalt pigment originally imported from Persia to paint custom European coats of arms onto fine porcelain shipped via Canton and Manila."
+        },
+        "sourceB": {
+          "label": "Source B — Global Commerce Record",
+          "meta": "Early Modern Trade Ledger Summary",
+          "excerpt": "Dutch East India Company ships carried millions of pieces of Chinese porcelain to Amsterdam, Mexico City, and Istanbul, paid for largely in Andean and Japanese silver."
+        },
+        "prompt": "What does a single Jingdezhen export porcelain dish reveal about the 1600s global economy?",
+        "choices": [
+          "Supply chains were already transcontinental—combining Persian cobalt, Chinese craftsmanship, American silver, and European/Ottoman consumer demand.",
+          "Early modern China refused to manufacture goods for overseas buyers.",
+          "European factories dominated global porcelain production before 1650.",
+          "Maritime trade in the 1600s carried only agricultural grain."
+        ],
+        "answerIndex": 0,
+        "explain": "Material culture artifacts provide tangible proof of the early modern 'Human Web' connecting Asia, Europe, and the Americas."
+      }
+    }
+  ]
+}

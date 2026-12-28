@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "us_conflict",
+  "mode": "thinking_routine",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_us_conflict_pz-cov-us-conflict",
+      "content_hash": "sha256_f8de93701c007e8f3c945e6007db9b3991b39626634658b5db13fb9d87202713",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-peace",
+      "mode": "thinking_routine",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Memory, Memorials & The Costs of War A community is designing a new war memorial and debates whether it should emphasize service and..."
+      },
+      "bloom_level": 5,
+      "c3_dimension": "D3",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "Harvard Project Zero",
+        "license": "Open Educational Framework",
+        "attribution": "Harvard Project Zero Visible Thinking Routines",
+        "canonical_url": "https://pz.harvard.edu/thinking-routines",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "routineName": "Circle of Viewpoints",
+        "artifactTitle": "Memory, Memorials & The Costs of War",
+        "artifactPrompt": "A community is designing a new war memorial and debates whether it should emphasize service and sacrifice, civilian loss, or diplomacy and peacebuilding.",
+        "steps": [
+          {
+            "key": "viewpoint1",
+            "label": "PERSPECTIVE A — A Returning Veteran",
+            "placeholder": "What truths about service, loss, or moral injury must not be erased?"
+          },
+          {
+            "key": "viewpoint2",
+            "label": "PERSPECTIVE B — A Historian or Civilian Survivor",
+            "placeholder": "What wider human costs or historical causes should the memorial teach?"
+          },
+          {
+            "key": "synthesis",
+            "label": "SYNTHESIS — How can public memory honor people without glorifying war?",
+            "placeholder": "Propose a design principle or inscription grounded in evidence..."
+          }
+        ]
+      }
+    }
+  ]
+}

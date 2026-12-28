@@ -62,6 +62,7 @@ import {
 
 import { mountGeoZoneArena } from "./ss-geo-arena.js?v=2";
 import { mountBossArena } from "./ss-boss-arena.js?v=1";
+import { loadContentManifest, drawFreshItems, markItemServed } from "./ss-content-engine.js?v=1";
 
 const SESSION_KEY = "vcs_ss_v3_session";
 const SEEN_KEY = "vcs_ss_seen_v3";
@@ -237,7 +238,9 @@ function clearPrimaryLockTimer() {
 }
 
 function startQuickCheckRound() {
-  let base = QUICK_CHECKS.filter((q) => q.domain_id === state.expDomain);
+  const domain = state.expDomain;
+  const grade = state.expGrade === "All" ? (state.profile?.grade || "6") : state.expGrade;
+  let base = QUICK_CHECKS.filter((q) => q.domain_id === domain);
   if (state.expGrade !== "All") {
     const exact = base.filter((q) => q.grade_band === state.expGrade || q.grade_band === "Universal");
     if (exact.length >= 3) base = exact;
@@ -249,14 +252,64 @@ function startQuickCheckRound() {
   state.qcAnswered = null;
   state.qcEliminated = [];
   state.qcDone = false;
+
+  /* Lazy-load sharded static CDN bundle & rank via Freshness Algorithm */
+  drawFreshItems(domain, "quick_check", { count: 5, grade }).then((fresh) => {
+    if (!fresh.length || state.expDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null) return;
+    state.qcPool = fresh.map((it) => ({
+      id: it.item_id,
+      domain_id: it.domain_id,
+      topic_id: it.topic_id,
+      bloom_level: it.bloom_level,
+      c3_dimension: it.c3_dimension,
+      reading_level: it.reading_level,
+      geo_anchor: it.geo_anchor,
+      source_provenance: { badge: `${it.provenance.source_name} (${it.provenance.license})`, license: it.provenance.license },
+      prompt: it.payload.prompt,
+      choices: it.payload.choices,
+      answerIndex: it.payload.answerIndex,
+      explain: it.payload.explain
+    }));
+    if (state.tab === "exp" && state.expMode === "quickcheck") render();
+  });
 }
 
 function startPrimarySourceCase() {
   clearPrimaryLockTimer();
-  const cases = PRIMARY_SOURCE_CASES.filter((c) => c.domain_id === state.expDomain);
+  const domain = state.expDomain;
+  const grade = state.expGrade === "All" ? (state.profile?.grade || "6") : state.expGrade;
+  const cases = PRIMARY_SOURCE_CASES.filter((c) => c.domain_id === domain);
   const picked = pickUnseenShuffled(cases.length ? cases : PRIMARY_SOURCE_CASES, 1)[0];
   state.psdActive = picked;
   markSeenId(picked.id);
+  markItemServed(picked.id);
+
+  /* Lazy-load sharded static CDN Primary Source bundle (includes LOC, Smithsonian CC0, DPLA) */
+  drawFreshItems(domain, "primary_source", { count: 1, grade }).then((fresh) => {
+    if (!fresh.length || state.expDomain !== domain || state.psdAnswered !== null) return;
+    const it = fresh[0];
+    state.psdActive = {
+      id: it.item_id,
+      domain_id: it.domain_id,
+      topic_id: it.topic_id,
+      bloom_level: it.bloom_level,
+      c3_dimension: it.c3_dimension,
+      historical_thinking: it.historical_skill.replace(/_/g, " "),
+      reading_level: it.reading_level,
+      geo_anchor: it.geo_anchor,
+      source_provenance: { badge: `${it.provenance.source_name} (${it.provenance.license})`, license: it.provenance.license },
+      title: it.payload.title,
+      sourceA: it.payload.sourceA,
+      sourceB: it.payload.sourceB,
+      prompt: it.payload.prompt,
+      choices: it.payload.choices,
+      answerIndex: it.payload.answerIndex,
+      explain: it.payload.explain
+    };
+    markSeenId(it.item_id);
+    markItemServed(it.item_id);
+    if (state.tab === "exp" && state.expMode === "primary") render();
+  });
   state.psdAnswered = null;
   state.psdHintShown = false;
   state.psdLockRemaining = 1500; /* Red-Team Patch #2: 1.5s close-reading lock */
@@ -1803,6 +1856,8 @@ async function boot() {
   window.VCS_CREATURE_ENGINE?.startAmbientCanvas("vcs-ambient-canvas");
   subscribeLiveConfig(() => {});
   initFirebase().catch(() => {});
+
+  loadContentManifest().catch(() => {});
 
   /* Browser Back / Forward Navigation (Zero Blank-Page Freeze) */
   window.addEventListener("popstate", (ev) => {

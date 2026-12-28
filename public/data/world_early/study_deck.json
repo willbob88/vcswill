@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "world_early",
+  "mode": "study_deck",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_world_early_deck-world-early",
+      "content_hash": "sha256_7207199d75348580c401cd927f01c28f0f835a3ed755879f137639c49a5bf706",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-silkroad",
+      "mode": "study_deck",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Agricultural Surplus: Producing more food than farmers immediately consume, unlocking cities, specialized labor, and state formation...."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "World History to 1500s Core Deck",
+        "cards": [
+          {
+            "id": "dwe-1",
+            "term": "Agricultural Surplus",
+            "def": "Producing more food than farmers immediately consume, unlocking cities, specialized labor, and state formation."
+          },
+          {
+            "id": "dwe-2",
+            "term": "Silk Road Relay Trade",
+            "def": "Overland caravan networks linking China, Central Asia, Persia, and the Mediterranean in goods, faiths, and technologies."
+          },
+          {
+            "id": "dwe-3",
+            "term": "House of Wisdom (Baghdad)",
+            "def": "Abbasid-era center of translation and discovery that fused Greek, Persian, Indian, and Islamic scholarship."
+          },
+          {
+            "id": "dwe-4",
+            "term": "Pax Mongolica",
+            "def": "13th–14th century Eurasian stability under Mongol rule that accelerated overland trade, diplomacy, and plague spread."
+          },
+          {
+            "id": "dwe-5",
+            "term": "Mandate of Heaven",
+            "def": "Chinese political philosophy holding that a dynasty rules legitimately only while maintaining justice and harmony."
+          },
+          {
+            "id": "dwe-6",
+            "term": "Syncretism",
+            "def": "The blending of distinct cultural or religious traditions into a new combined practice (e.g., Swahili Coast, Neo-Confucianism)."
+          },
+          {
+            "id": "dwe-7",
+            "term": "Filial Piety (Confucianism)",
+            "def": "Deep respect and reciprocal responsibility toward parents, elders, and ancestors as a pillar of social harmony."
+          },
+          {
+            "id": "dwe-8",
+            "term": "Feudalism",
+            "def": "Decentralized medieval system exchanging land grants (fiefs) and protection for military service and loyalty."
+          }
+        ]
+      }
+    }
+  ]
+}

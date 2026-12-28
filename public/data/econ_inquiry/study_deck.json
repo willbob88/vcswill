@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "econ_inquiry",
+  "mode": "study_deck",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_econ_inquiry_deck-econ-inquiry",
+      "content_hash": "sha256_68895fd69e53bef3cf49cf1d914252eaca5baa15c4ec0dfa1d7d1b6a1e87bd69",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-lateral",
+      "mode": "study_deck",
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Scarcity: The fundamental economic condition of limited resources relative to unlimited human wants, requiring choices. Opportunity..."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D3",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "Stanford DIG / C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "Stanford DIG / C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Economics & Historical Inquiry Deck",
+        "cards": [
+          {
+            "id": "dei-1",
+            "term": "Scarcity",
+            "def": "The fundamental economic condition of limited resources relative to unlimited human wants, requiring choices."
+          },
+          {
+            "id": "dei-2",
+            "term": "Opportunity Cost",
+            "def": "The value of the next-best alternative forgone whenever a person, business, or government makes a choice."
+          },
+          {
+            "id": "dei-3",
+            "term": "Sourcing",
+            "def": "Examining a document's author, date, place, audience, and motive before weighing its historical claims."
+          },
+          {
+            "id": "dei-4",
+            "term": "Contextualization",
+            "def": "Placing an event or document within the broader political, cultural, and economic circumstances of its time."
+          },
+          {
+            "id": "dei-5",
+            "term": "Corroboration",
+            "def": "Cross-checking multiple independent sources to verify agreement, expose contradictions, and build stronger arguments."
+          },
+          {
+            "id": "dei-6",
+            "term": "Lateral Reading",
+            "def": "Opening new tabs to verify who is behind an online source and what trusted independent outlets say about it."
+          },
+          {
+            "id": "dei-7",
+            "term": "Mercantilism",
+            "def": "Early modern economic policy treating global wealth as fixed, relying on tariffs, bullion, and colonial monopolies."
+          },
+          {
+            "id": "dei-8",
+            "term": "Historiography",
+            "def": "The study of how historians' interpretations evolve over time as new sources and questions emerge."
+          }
+        ]
+      }
+    }
+  ]
+}
