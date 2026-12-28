@@ -114,16 +114,52 @@ html.vcs-a11y-dyslexia input {
   line-height: 1.65 !important;
 }
 
-/* High-Contrast Mode */
-html.vcs-a11y-contrast body {
-  background: #ffffff !important;
-  color: #000000 !important;
+/* High-Contrast Mode (WCAG AAA dark high-contrast palette for both Cartographer & Obsidian themes) */
+html.vcs-a11y-contrast {
+  --ss-bg: #000000;
+  --ss-surface: #0a0a0a;
+  --ss-card: #000000;
+  --ss-text: #ffffff;
+  --ss-muted: #e2e8f0;
+  --ss-border: #fde047;
+  --ss-gold: #fde047;
+  --ss-teal: #5eead4;
+  --ss-sky: #7dd3fc;
 }
+html.vcs-a11y-contrast body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+html.vcs-a11y-contrast .ss-card,
+html.vcs-a11y-contrast .ss-source-box,
+html.vcs-a11y-contrast .ss-choice-btn,
+html.vcs-a11y-contrast .ss-chip,
+html.vcs-a11y-contrast .ss-input,
+html.vcs-a11y-contrast .ss-select,
+html.vcs-a11y-contrast .ss-textarea,
 html.vcs-a11y-contrast .skill-item,
 html.vcs-a11y-contrast .card-panel,
 html.vcs-a11y-contrast .pa-card {
-  border-color: #000000 !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #fde047 !important;
   border-width: 2px !important;
+}
+html.vcs-a11y-contrast .ss-btn--gold {
+  background: #fde047 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+html.vcs-a11y-contrast .ss-btn--teal {
+  background: #5eead4 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+html.vcs-a11y-contrast .ss-chip.is-active,
+html.vcs-a11y-contrast .ss-nav-btn.is-active {
+  background: #fde047 !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
 }
 html.vcs-a11y-contrast a,
 html.vcs-a11y-contrast button {

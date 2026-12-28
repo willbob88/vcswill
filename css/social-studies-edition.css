@@ -755,13 +755,13 @@ html.vcs-reduced-motion .ss-bar-fill::after {
 
 .ss-textarea { min-height: 78px; resize: vertical; }
 
-/* Toast */
+/* Toast (positioned safely above the bottom-right Aa Accessibility trigger) */
 .ss-toast {
   position: fixed;
-  bottom: 1.2rem;
+  bottom: 4.1rem;
   right: 1.2rem;
   z-index: 9999;
-  max-width: 380px;
+  max-width: min(380px, calc(100vw - 2.4rem));
   background: #0f172a;
   border: 1.5px solid var(--ss-teal);
   color: #f8fafc;
@@ -773,6 +773,33 @@ html.vcs-reduced-motion .ss-bar-fill::after {
 }
 
 .ss-toast--warn { border-color: var(--ss-gold); }
+
+/* Creature SVG keyboard-only focus ring (no ugly mouse-click rectangle overlapping headers) */
+.vcs-creature-svg:focus { outline: none; }
+.vcs-creature-svg:focus-visible { outline: 2px solid var(--ss-gold); outline-offset: 4px; border-radius: 14px; }
+
+/* Dark-themed scrollbar for horizontal mobile nav */
+.ss-nav { scrollbar-width: thin; scrollbar-color: rgba(45, 212, 191, 0.45) rgba(15, 23, 42, 0.5); }
+.ss-nav::-webkit-scrollbar { height: 5px; }
+.ss-nav::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+.ss-nav::-webkit-scrollbar-thumb { background: rgba(45, 212, 191, 0.45); border-radius: 999px; }
+
+/* Semantic App Footer */
+.ss-footer {
+  max-width: 1520px;
+  margin: 1.5rem auto 0;
+  padding: 0.9rem 1.25rem 3.5rem;
+  border-top: 1px solid var(--ss-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--ss-muted);
+}
+.ss-footer a { color: var(--ss-teal); text-decoration: none; font-weight: 600; }
+.ss-footer a:hover { text-decoration: underline; color: var(--ss-gold); }
 
 /* ==========================================================================
    NEXT-GEN LAYER 0: VIEW TRANSITIONS, FLUID RAIL, MULTI-SCREEN & POINTER FX

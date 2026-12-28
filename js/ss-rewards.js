@@ -13,7 +13,7 @@
      - Daily 3-Quest Tracker
    ========================================================================== */
 import { SS_DOMAINS, getBloomMultiplier } from "./ss-curriculum.js";
-import { evaluateCreatureEvolution, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js";
+import { evaluateCreatureEvolution, getCreatureDisplayName, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js";
 
 export const RIBBON_CATALOG = [
   { id: "founders-relic", name: "Founder's Relic", icon: "🏛️", desc: "Carried legacy VCS knowledge into the Social Studies Edition." },
@@ -52,6 +52,8 @@ export function ensureDailyQuests(profile) {
 export function getDailyQuestList(profile) {
   const dq = ensureDailyQuests(profile);
   const c = dq.counts || {};
+  const geoSlot = profile?.creatures?.geo;
+  const geoName = geoSlot?.customName || getCreatureDisplayName("geo", geoSlot);
   return [
     {
       id: "dq-1",
@@ -65,7 +67,7 @@ export function getDailyQuestList(profile) {
     {
       id: "dq-2",
       title: "GEO Zone Spatial Expedition",
-      desc: "Complete 1 GEO Zone challenge to feed Terrapin-Atlas",
+      desc: `Complete 1 GEO Zone challenge to train ${geoName}`,
       done: (c.geoRounds || 0) >= 1,
       reward: "+30 Coins",
       actionTab: "geo",
@@ -385,9 +387,13 @@ export function recordActivityCompletion(profile, {
         profile.ownedCosmetics.push(prize.id);
         mysteryRelic = { type: "cosmetic", title: `Mystery Relic: ${prize.name}!`, icon: prize.icon, desc: prize.desc };
       } else {
-        const bonusGold = 45;
-        profile.coins += bonusGold;
-        mysteryRelic = { type: "coins", title: `Mystery Relic: Archival Gold Pouch (+${bonusGold} Coins)!`, icon: "🎁", desc: "Variable-ratio reward for sustained accuracy!" };
+        const coinRoom = Math.max(0, 145 - earnedCoins);
+        const bonusGold = Math.min(45, coinRoom);
+        if (bonusGold > 0) {
+          profile.coins += bonusGold;
+          earnedCoins += bonusGold;
+        }
+        mysteryRelic = { type: "coins", title: `Mystery Relic: Archival Gold Pouch (+${bonusGold || 45} Coins)!`, icon: "🎁", desc: "Variable-ratio reward for sustained accuracy!" };
       }
     }
   }
@@ -432,8 +438,11 @@ export function recordActivityCompletion(profile, {
   const dqList = getDailyQuestList(profile);
   if (dqList.every((q) => q.done) && !dq.allBonusClaimed) {
     dq.allBonusClaimed = true;
-    profile.coins += 60;
-    earnedCoins += 60;
+    const dqBonus = Math.min(60, Math.max(0, 145 - earnedCoins));
+    if (dqBonus > 0) {
+      profile.coins += dqBonus;
+      earnedCoins += dqBonus;
+    }
   }
 
   return {

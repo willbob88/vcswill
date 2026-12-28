@@ -44,7 +44,7 @@ export const SS_CREATURES = [
     domainId: "geo",
     starterName: "Pebble-Terra",
     archetype: "Sky-Turtle Dragon Lineage (GEO Zone Wired)",
-    tooltipLore: "Echoing the VCS flying-turtle emblem, the Geography lineage evolves from chubby Pebble-Terra into the colossal Cartographer Leviathan or Silk-Wind Navigator.",
+    tooltipLore: "Echoing the VCS flying-turtle emblem, the Geography lineage evolves from spirited Pebble-Terra into the colossal Cartographer Leviathan or Silk-Wind Navigator.",
     palette: { ink: "#0F2630", primary: "#1FA89A", shadow: "#115E6B", rim: "#A6FFEE", accent: "#F7C948", cream: "#EAFBF0" },
     geoPerks: [
       { stage: 2, name: "Compass Pulse", desc: "Free target-zone pulse hint once per GEO Zone round." },
@@ -69,7 +69,7 @@ export const SS_CREATURES = [
     domainId: "civics",
     starterName: "Pip-Chime",
     archetype: "Owl-Griffin & Phoenix Lineage",
-    tooltipLore: "From round baby owl-griffin Pip-Chime to Constitutional Phoenix or Agora Griffin, weighing justice, charters, and civic voice.",
+    tooltipLore: "From keen-eyed fledgling owl-griffin Pip-Chime to Constitutional Phoenix or Agora Griffin, weighing justice, charters, and civic voice.",
     palette: { ink: "#1C1536", primary: "#4C3F91", shadow: "#2E2463", rim: "#DDD6FE", accent: "#FFCF4D", cream: "#F8F3E6" },
     bossPerk: { name: "Constitutional Veto", desc: "Blocks the Boss's next attack and restores +20 HP." },
     stages: [
@@ -111,7 +111,7 @@ export const SS_CREATURES = [
     domainId: "world_modern",
     starterName: "Quill-Pip",
     archetype: "Sky-Sail Wyvern & Prismatic Dragon Lineage",
-    tooltipLore: "Starting as ink-winged baby wyvern Quill-Pip, soaring into the Enlightenment Aether-Dragon or Global Web Sovereign.",
+    tooltipLore: "Starting as ink-winged wyvern Quill-Pip, soaring into the Enlightenment Aether-Dragon or Global Web Sovereign.",
     palette: { ink: "#141933", primary: "#1E3A5F", shadow: "#0F1E36", rim: "#BAE6FD", accent: "#F97316", cream: "#E0F2FE" },
     bossPerk: { name: "Enlightenment Surge", desc: "Doubles damage on your next correct strike against the Boss." },
     stages: [
@@ -153,7 +153,7 @@ export const SS_CREATURES = [
     domainId: "econ_inquiry",
     starterName: "Facet-Kit",
     archetype: "Crystal-Panther & Sphinx-Dragon Lineage",
-    tooltipLore: "Starting as adorable gem-eared Facet-Kit, evolving into the opulent Market Alchemist or truth-seeing Archivist Sphinx.",
+    tooltipLore: "Starting as crystal-eared lynx Facet-Kit, evolving into the sharp Market Alchemist or truth-seeing Archivist Sphinx.",
     palette: { ink: "#1F1635", primary: "#4A2B7A", shadow: "#2E1065", rim: "#F5D0FE", accent: "#E879F9", cream: "#FEF9C3" },
     bossPerk: { name: "Lateral Lens", desc: "Eliminates 2 wrong distractors AND deals +35 critical analysis damage." },
     stages: [

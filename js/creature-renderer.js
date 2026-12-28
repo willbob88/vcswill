@@ -36,14 +36,14 @@
     { id: "hg-compass-crest", category: "headgear", slot: "headgear", name: "Cartographer's Compass", rarity: "Common", cost: 75, icon: "🧭", desc: "Surveyor's brass compass pinned to your companion's brow." },
     { id: "hg-quill-plume", category: "headgear", slot: "headgear", name: "Archivist Quill Feather", rarity: "Common", cost: 60, icon: "🪶", desc: "Silver-dipped chronicle quill tucked beside the crown." },
     { id: "hg-diplomat-sash", category: "headgear", slot: "headgear", name: "Diplomatic Envoy Sash", rarity: "Rare", cost: 160, icon: "🎗️", desc: "Crimson-and-gold treaty sash mounted on the neck collar." },
-    { id: "hg-spectacles", category: "headgear", slot: "headgear", name: "Primary Source Spectacles", rarity: "Common", cost: 50, icon: "👓", desc: "Fine cel-shaded reading lenses aligned to eye_L & eye_R." },
+    { id: "hg-spectacles", category: "headgear", slot: "headgear", name: "Primary Source Spectacles", rarity: "Common", cost: 50, icon: "👓", desc: "Fine brass-rimmed archivist reading lenses fitted to your companion." },
     { id: "hg-sovereign-crown", category: "headgear", slot: "headgear", name: "Sovereign Commons Crown", rarity: "Mythic", cost: 420, icon: "👑", desc: "Radiant academic crown forged for Mythic Social Studies scholars." },
 
     /* 2. AURAS & VISUAL FX (7) */
     { id: "au-parchment-gold", category: "aura", slot: "aura", name: "Parchment Gold Sparkle", rarity: "Common", cost: 80, icon: "✨", desc: "Warm gilded dust motes drifting from illuminated manuscripts." },
     { id: "au-inkwell-nebula", category: "aura", slot: "aura", name: "Inkwell Nebula", rarity: "Rare", cost: 175, icon: "🌌", desc: "Swirling indigo-and-violet chronicle ink clouds." },
     { id: "au-northern-lights", category: "aura", slot: "aura", name: "Vermont Northern Lights", rarity: "Epic", cost: 280, icon: "🌠", desc: "Shimmering emerald and cyan aurora ribbons over the Green Mountains." },
-    { id: "au-flaming-eyes", category: "aura", slot: "aura", name: "Flaming Eyes Unlock", rarity: "Mythic", cost: 480, icon: "🔥", desc: "Ignites mythic golden-cyan flame trails from eye_L & eye_R at any stage!" },
+    { id: "au-flaming-eyes", category: "aura", slot: "aura", name: "Flaming Eyes Unlock", rarity: "Mythic", cost: 480, icon: "🔥", desc: "Ignites mythic golden-cyan flame trails from your companion's eyes at any stage!" },
     { id: "au-silk-sandstorm", category: "aura", slot: "aura", name: "Silk Road Caravan Gale", rarity: "Rare", cost: 190, icon: "🏜️", desc: "Whirling amber oasis wind rings." },
     { id: "au-civic-aegis", category: "aura", slot: "aura", name: "Constitutional Aegis Ring", rarity: "Epic", cost: 260, icon: "⚖️", desc: "Rotating geometric rune ring of justice and checks." },
     { id: "au-supernova", category: "aura", slot: "aura", name: "Mythic Supernova Halo", rarity: "Mythic", cost: 520, icon: "🌟", desc: "Prismatic triple-ring aura for legendary VCS historians." },
@@ -569,7 +569,12 @@
       var ar = sock.aura_ring;
       /* 1. Auras mounted on aura_ring socket */
       if (eq.aura === "au-parchment-gold") {
-        behind += '<g data-socket="aura_ring" transform="translate(' + ar.x + ' ' + ar.y + ') scale(' + ar.scale + ')"><circle cx="0" cy="0" r="128" fill="none" stroke="#FDE047" stroke-width="4.5" stroke-dasharray="14 10" opacity="0.88"/></g>';
+        behind += '<g data-socket="aura_ring" transform="translate(' + ar.x + ' ' + ar.y + ') scale(' + ar.scale + ')">' +
+          '<circle cx="0" cy="0" r="126" fill="rgba(250,204,21,0.12)" stroke="#FDE047" stroke-width="5" stroke-dasharray="14 8" opacity="0.95"/>' +
+          '<polygon points="-108,-68 -102,-56 -90,-50 -102,-44 -108,-32 -114,-44 -126,-50 -114,-56" fill="#FDE047" opacity="0.95"/>' +
+          '<polygon points="104,-72 109,-62 119,-57 109,-52 104,-42 99,-52 89,-57 99,-62" fill="#FEF08A" opacity="0.95"/>' +
+          '<circle cx="-94" cy="74" r="6" fill="#FACC15" opacity="0.9"/><circle cx="98" cy="64" r="7" fill="#FDE047" opacity="0.9"/>' +
+        '</g>';
       } else if (eq.aura === "au-inkwell-nebula") {
         behind += '<g data-socket="aura_ring" transform="translate(' + ar.x + ' ' + ar.y + ') scale(' + ar.scale + ')"><ellipse cx="0" cy="0" rx="138" ry="102" fill="rgba(124,58,237,0.22)" stroke="#C084FC" stroke-width="4.5"/></g>';
       } else if (eq.aura === "au-northern-lights") {
@@ -601,10 +606,12 @@
         front += '<g data-socket="neck_collar" transform="translate(' + nc.x + ' ' + nc.y + ') scale(' + nc.scale + ')"><path d="M-42 -8 C-10 14, 18 24, 48 34 L34 50 C4 38, -22 26, -50 6 Z" fill="#BE123C" stroke="#FDE047" stroke-width="3.2"/></g>';
       } else if (eq.headgear === "hg-spectacles") {
         var eL = sock.eye_L, eR = sock.eye_R;
+        var rL = 22 * eL.scale, rR = 21 * eR.scale;
         front += '<g data-socket="spectacles">' +
-          '<circle cx="' + eL.x + '" cy="' + eL.y + '" r="' + (19 * eL.scale).toFixed(1) + '" fill="rgba(56,189,248,0.18)" stroke="#E0F2FE" stroke-width="3.8"/>' +
-          '<circle cx="' + eR.x + '" cy="' + eR.y + '" r="' + (18 * eR.scale).toFixed(1) + '" fill="rgba(56,189,248,0.18)" stroke="#E0F2FE" stroke-width="3.8"/>' +
-          '<line x1="' + (eL.x + 17 * eL.scale).toFixed(1) + '" y1="' + eL.y + '" x2="' + (eR.x - 16 * eR.scale).toFixed(1) + '" y2="' + eR.y + '" stroke="#E0F2FE" stroke-width="3.8"/>' +
+          '<line x1="' + (eL.x - rL - 12).toFixed(1) + '" y1="' + (eL.y - 3).toFixed(1) + '" x2="' + (eL.x - rL).toFixed(1) + '" y2="' + eL.y + '" stroke="#FACC15" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<circle cx="' + eL.x + '" cy="' + eL.y + '" r="' + rL.toFixed(1) + '" fill="rgba(56,189,248,0.24)" stroke="#FACC15" stroke-width="5"/>' +
+          '<circle cx="' + eR.x + '" cy="' + eR.y + '" r="' + rR.toFixed(1) + '" fill="rgba(56,189,248,0.24)" stroke="#FACC15" stroke-width="5"/>' +
+          '<path d="M' + (eL.x + rL).toFixed(1) + ' ' + eL.y + ' Q' + ((eL.x + eR.x) * 0.5).toFixed(1) + ' ' + (eL.y - 7).toFixed(1) + ' ' + (eR.x - rR).toFixed(1) + ' ' + eR.y + '" fill="none" stroke="#FACC15" stroke-width="4.5" stroke-linecap="round"/>' +
         '</g>';
       } else if (eq.headgear === "hg-sovereign-crown") {
         front += '<g data-socket="head_crown_front" transform="translate(' + cf.x + ' ' + cf.y + ') scale(' + cf.scale + ')"><path d="M-38 14 L-30 -24 L-12 -4 L0 -34 L12 -4 L30 -24 L38 14 Z" fill="#FACC15" stroke="' + pal.ink + '" stroke-width="3.5" stroke-linejoin="round"/><circle cx="0" cy="-6" r="6.5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.8"/></g>';
@@ -719,8 +726,9 @@
       renderSingleAnimeEye("eye_R", sock.eye_R, pal, stage, lod, silhouette, flaming, ids.iris);
 
     var mirrorTransform = mirrored ? ' transform="translate(400 0) scale(-1 1)"' : "";
+    var safeAriaName = String(o.displayName || "your companion").replace(/"/g, "");
     var interactiveAttr = (!silhouette && lod !== "badge")
-      ? ' data-vcs-creature-interactive="true" data-creature-id="' + lineageId + '" data-form-id="' + formId + '" data-lod="' + lod + '" role="button" tabindex="0" aria-label="Tap ' + formId + ' to interact"'
+      ? ' data-vcs-creature-interactive="true" data-creature-id="' + lineageId + '" data-form-id="' + formId + '" data-lod="' + lod + '" role="button" tabindex="0" aria-label="Tap ' + safeAriaName + ' to interact"'
       : ' data-form-id="' + formId + '" data-lod="' + lod + '" aria-hidden="true"';
 
     var auraOp = silhouette ? 0.14 : (0.22 + stage * 0.08);

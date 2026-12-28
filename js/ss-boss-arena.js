@@ -24,36 +24,53 @@ function getGradeScaling(grade) {
   return { hpMult: 1.15, atkMult: 1.1, label: "Grade 12 Honors" };
 }
 
+function shuffleArr(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function buildBossQuestions(grade) {
   const g = String(grade || "6");
-  /* Pull grade-aligned + universal questions across Recall, Primary Source, and GEO */
-  const q1 = QUICK_CHECKS.filter((q) => q.grade_band === g || q.grade_band === "Universal");
-  const q2 = QUICK_CHECKS.filter((q) => q.grade_band !== g && q.grade_band !== "Universal");
+  /* Pull shuffled grade-aligned + universal questions across Recall, Primary Source, and GEO */
+  const q1 = shuffleArr(QUICK_CHECKS.filter((q) => q.grade_band === g || q.grade_band === "Universal"));
+  const q2 = shuffleArr(QUICK_CHECKS.filter((q) => q.grade_band !== g && q.grade_band !== "Universal"));
   const recallPick = [...q1, ...q2].slice(0, 3).map((q) => ({
     phase: "Phase 1 · Disciplinary Recall",
     prompt: q.prompt,
-    excerpt: null,
+    sourceA: null,
+    sourceB: null,
+    clues: null,
     choices: q.choices,
     answerIndex: q.answerIndex,
     explain: q.explain,
     badge: q.source_provenance?.badge || "C3 Framework"
   }));
 
-  const psdPool = PRIMARY_SOURCE_CASES.filter((p) => p.grade_band === g || p.grade_band === "Universal");
-  const psdPick = (psdPool.length ? psdPool : PRIMARY_SOURCE_CASES).slice(0, 2).map((p) => ({
+  const psdPool = shuffleArr(PRIMARY_SOURCE_CASES.filter((p) => p.grade_band === g || p.grade_band === "Universal"));
+  const psdFallback = shuffleArr(PRIMARY_SOURCE_CASES.filter((p) => p.grade_band !== g && p.grade_band !== "Universal"));
+  const psdPick = [...psdPool, ...psdFallback].slice(0, 2).map((p) => ({
     phase: "Phase 2 · Primary Source Synthesis",
     prompt: p.prompt,
-    excerpt: `${p.sourceA.label}: "${p.sourceA.excerpt}"`,
+    sourceA: p.sourceA || null,
+    sourceB: p.sourceB || null,
+    clues: null,
     choices: p.choices,
     answerIndex: p.answerIndex,
     explain: p.explain,
     badge: p.source_provenance?.badge || "Primary Source"
   }));
 
-  const geoPick = GEO_CHALLENGES.whereInWorld.slice(0, 1).map((w) => ({
+  const geoPool = shuffleArr(GEO_CHALLENGES.whereInWorld || []);
+  const geoPick = geoPool.slice(0, 1).map((w) => ({
     phase: "Phase 3 · GEO Spatial Finisher",
-    prompt: `Where in the World? ${w.clues[0]} ${w.clues[1]}`,
-    excerpt: w.clues[2],
+    prompt: "Where in the World? Use all three geographic clues below to pinpoint the location:",
+    sourceA: null,
+    sourceB: null,
+    clues: Array.isArray(w.clues) ? w.clues : [],
     choices: w.choices,
     answerIndex: w.answerIndex,
     explain: w.fact,
@@ -110,6 +127,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     battleState = {
       questions,
       idx: 0,
+      answeredCount: 0,
       playerHp: 100,
       playerMaxHp: 100,
       bossHp: maxHp,
@@ -135,18 +153,24 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     const cId = profile.activeCreatureId || "geo";
     const cMeta = getCreatureMeta(cId);
     const cSlot = profile.creatures[cId];
-    const cName = getCreatureDisplayName(cId, cSlot);
+    const stageName = getCreatureDisplayName(cId, cSlot);
+    const cName = cSlot.customName ? `${cSlot.customName} (${stageName})` : stageName;
+    const shortName = cSlot.customName || stageName;
     const branchObj = cSlot.branch ? cMeta.branches[cSlot.branch] : null;
     const creatureSvg = engine
       ? engine.renderCreatureSvg(cId, {
           stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
           equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
-          halos: profile.halos, width: 136, height: 136, lod: "card"
+          halos: profile.halos, displayName: shortName, width: 136, height: 136, lod: "card"
         })
       : "";
 
     if (st.bossHp <= 0 || st.playerHp <= 0 || st.idx >= st.questions.length) {
+      const answeredTotal = Math.max(1, st.answeredCount || st.idx);
       const won = st.playerHp > 0 && (st.bossHp <= 0 || st.rightCount >= Math.ceil(st.questions.length * 0.65));
+      if (won && st.bossHp > 0) {
+        st.bossHp = 0; /* Mastery Finisher clears remaining HP cleanly */
+      }
       if (won && !st._recorded) {
         st._recorded = true;
         profile.bossProgress = profile.bossProgress || { defeated: [], highScores: {} };
@@ -160,7 +184,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
             boss: b,
             domainId: cId,
             rightCount: st.rightCount,
-            totalCount: st.questions.length,
+            totalCount: answeredTotal,
             score: finalScore
           });
         }
@@ -170,12 +194,15 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
           <span class="ss-kicker">${won ? "Disciplinary Guardian Cleared!" : "Retreat & Regroup"}</span>
           <h2 class="ss-title">${won ? `🏆 Victory over ${esc(b.name)}!` : `⚔️ ${esc(b.name)} Held the Line`}</h2>
           <div style="margin:0.5rem 0;">${creatureSvg}</div>
-          <p style="color:var(--ss-muted);">${won ? esc(b.quips?.defeat || "Outstanding synthesis!") : "Review your Primary Source Detective cases or upgrade your creature, then challenge again!"}</p>
+          <p style="color:var(--ss-muted);">${won ? esc(b.quips?.defeat || "Outstanding synthesis!") : "Review your Primary Source Detective cases or upgrade your companion, then challenge again!"}</p>
           <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin:1rem 0;">
-            <span class="ss-pill ss-pill--teal">Accuracy: ${st.rightCount} / ${st.questions.length}</span>
+            <span class="ss-pill ss-pill--teal">Accuracy: ${st.rightCount} / ${answeredTotal}</span>
             <span class="ss-pill ss-pill--gold">Battle Score: ${st.score + (won ? st.playerHp * 3 : 0)}</span>
           </div>
-          <button type="button" class="ss-btn ss-btn--gold" id="boss-return-roster">Return to Boss Roster</button>
+          <div style="display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap;">
+            ${!won ? `<button type="button" class="ss-btn ss-btn--teal" id="boss-retry-battle">⚔️ Retry Battle</button>` : ""}
+            <button type="button" class="ss-btn ss-btn--gold" id="boss-return-roster">Return to Boss Roster</button>
+          </div>
         </div>
       `;
     }
@@ -208,7 +235,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
             </div>
             <div style="margin-top:0.65rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
               <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" id="boss-use-perk" ${st.perkUsedThisPhase || st.answered ? "disabled" : ""}>
-                ✨ Creature Perk: ${esc(cMeta.bossPerk.name)}
+                ✨ Companion Perk: ${esc(cMeta.bossPerk.name)}
               </button>
               ${(profile.perks?.bossShield || 0) > 0 && !st.shieldNextHit && !st.answered ? `<button type="button" class="ss-btn ss-btn--sm" id="boss-use-ward">🛡️ Shield Ward (${profile.perks.bossShield})</button>` : ""}
             </div>
@@ -224,8 +251,30 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
           </div>
         </div>
 
-        ${q.excerpt ? `<div class="ss-source-box"><blockquote>${esc(q.excerpt)}</blockquote></div>` : ""}
+        ${(q.sourceA || q.sourceB) ? `
+          <div class="ss-grid-2" style="margin-bottom:0.75rem;">
+            ${q.sourceA ? `
+              <div class="ss-source-box">
+                <strong style="font-size:0.8rem;color:#fde047;">${esc(q.sourceA.label)}</strong>
+                ${q.sourceA.meta ? `<div style="font-size:0.72rem;color:var(--ss-muted);">${esc(q.sourceA.meta)}</div>` : ""}
+                <blockquote>"${esc(q.sourceA.excerpt)}"</blockquote>
+              </div>
+            ` : ""}
+            ${q.sourceB ? `
+              <div class="ss-source-box" style="border-left-color:#38bdf8;">
+                <strong style="font-size:0.8rem;color:#38bdf8;">${esc(q.sourceB.label)}</strong>
+                ${q.sourceB.meta ? `<div style="font-size:0.72rem;color:var(--ss-muted);">${esc(q.sourceB.meta)}</div>` : ""}
+                <blockquote>"${esc(q.sourceB.excerpt)}"</blockquote>
+              </div>
+            ` : ""}
+          </div>
+        ` : ""}
         <h3 style="margin:0.35rem 0 0.75rem;font-size:1.05rem;">Q${st.idx + 1}/${st.questions.length}: ${esc(q.prompt)}</h3>
+        ${q.clues && q.clues.length ? `
+          <div class="ss-source-box" style="margin-bottom:0.75rem;">
+            ${q.clues.map((cl) => `<p style="margin:0.22rem 0;font-size:0.86rem;">${esc(cl)}</p>`).join("")}
+          </div>
+        ` : ""}
         <div>
           ${q.choices.map((ch, ci) => {
             const hidden = st.eliminatedChoices.includes(ci);
@@ -327,31 +376,34 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
 
     hostEl.querySelector("#boss-flee")?.addEventListener("click", () => { window.VCS_FX_STAGE?.setBossPhase(1); activeBoss = null; battleState = null; render(); });
     hostEl.querySelector("#boss-return-roster")?.addEventListener("click", () => { window.VCS_FX_STAGE?.setBossPhase(1); activeBoss = null; battleState = null; render(); });
+    hostEl.querySelector("#boss-retry-battle")?.addEventListener("click", () => { if (activeBoss) startBattle(activeBoss); });
 
     hostEl.querySelector("#boss-use-perk")?.addEventListener("click", () => {
       if (!battleState || battleState.perkUsedThisPhase) return;
       const cId = profile.activeCreatureId || "geo";
+      const cSlot = profile.creatures[cId];
+      const actorName = cSlot?.customName || getCreatureDisplayName(cId, cSlot);
       const q = battleState.questions[battleState.idx];
       battleState.perkUsedThisPhase = true;
       engine?.playSfx("crit");
       if (cId === "geo") {
         battleState.bossHp = Math.max(0, battleState.bossHp - 60);
-        battleState.log = "Terrapin-Atlas unleashed Cartographer's Strike for 60 spatial damage!";
+        battleState.log = `${actorName} unleashed Cartographer's Strike for 60 spatial damage!`;
       } else if (cId === "civics") {
         battleState.shieldNextHit = true;
         battleState.playerHp = Math.min(battleState.playerMaxHp, battleState.playerHp + 20);
-        battleState.log = "Gavel-Owl invoked Constitutional Veto (+20 HP & Shield Active)!";
+        battleState.log = `${actorName} invoked Constitutional Veto (+20 HP & Shield Active)!`;
       } else if (cId === "world_early" || cId === "econ_inquiry") {
         const wrongs = q.choices.map((_, i) => i).filter((i) => i !== q.answerIndex).slice(0, 2);
         battleState.eliminatedChoices = wrongs;
         if (cId === "econ_inquiry") battleState.bossHp = Math.max(0, battleState.bossHp - 35);
-        battleState.log = "Two false distractors eliminated via Historical Thinking!";
+        battleState.log = `${actorName} eliminated two false distractors via Historical Thinking!`;
       } else if (cId === "world_modern") {
         battleState.doubleNextStrike = true;
-        battleState.log = "Sextant-Drake charged Enlightenment Surge (2x Next Strike)!";
+        battleState.log = `${actorName} charged Enlightenment Surge (2x Next Strike)!`;
       } else {
         battleState.playerHp = Math.min(battleState.playerMaxHp, battleState.playerHp + 30);
-        battleState.log = "Lantern-Stag restored +30 HP with the Lantern of Witness!";
+        battleState.log = `${actorName} restored +30 HP with the Lantern of Witness!`;
       }
       render();
     });
@@ -371,6 +423,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
         const ci = Number(btn.dataset.bossChoice);
         const q = battleState.questions[battleState.idx];
         battleState.answered = true;
+        battleState.answeredCount = (battleState.answeredCount || 0) + 1;
         battleState.chosenIdx = ci;
         const cSlot = profile.creatures[profile.activeCreatureId || "geo"];
         if (ci === q.answerIndex) {
