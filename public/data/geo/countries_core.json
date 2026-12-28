@@ -1,0 +1,8180 @@
+[
+  {
+    "iso_a2": "US",
+    "iso_a3": "USA",
+    "name": "United States",
+    "alt_names": [
+      "united states",
+      "usa"
+    ],
+    "capital": "Washington, D.C.",
+    "capital_coords": [
+      -98.5,
+      39.8
+    ],
+    "point_on_feature": [
+      -98.5,
+      39.8
+    ],
+    "continent": "Americas",
+    "subregion": "Northern America",
+    "regions": [
+      "americas",
+      "atlantic_world"
+    ],
+    "area_km2": 9833520,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "CAN",
+      "MEX"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/us.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M76 50 L80 65 L63 68 L50 77 L32 77 L16 67 L9 50 L13 32 L36 30 L50 13 L67 26 L85 33 Z"
+  },
+  {
+    "iso_a2": "CA",
+    "iso_a3": "CAN",
+    "name": "Canada",
+    "alt_names": [
+      "canada",
+      "can"
+    ],
+    "capital": "Ottawa",
+    "capital_coords": [
+      -106.3,
+      56.1
+    ],
+    "point_on_feature": [
+      -106.3,
+      56.1
+    ],
+    "continent": "Americas",
+    "subregion": "Northern America",
+    "regions": [
+      "americas",
+      "atlantic_world"
+    ],
+    "area_km2": 9984670,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "USA"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ca.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M93 50 L76 63 L66 73 L50 77 L31 79 L25 62 L8 50 L22 36 L35 29 L50 17 L69 22 L80 35 Z"
+  },
+  {
+    "iso_a2": "MX",
+    "iso_a3": "MEX",
+    "name": "Mexico",
+    "alt_names": [
+      "mexico",
+      "mex"
+    ],
+    "capital": "Mexico City",
+    "capital_coords": [
+      -102.5,
+      23.6
+    ],
+    "point_on_feature": [
+      -102.5,
+      23.6
+    ],
+    "continent": "Americas",
+    "subregion": "Central America",
+    "regions": [
+      "americas",
+      "atlantic_world"
+    ],
+    "area_km2": 1964375,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BLZ",
+      "GTM",
+      "USA"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mx.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M77 50 L88 69 L70 79 L50 71 L38 68 L24 63 L15 50 L21 36 L31 22 L50 21 L71 20 L83 34 Z"
+  },
+  {
+    "iso_a2": "GT",
+    "iso_a3": "GTM",
+    "name": "Guatemala",
+    "alt_names": [
+      "guatemala",
+      "gtm"
+    ],
+    "capital": "Guatemala City",
+    "capital_coords": [
+      -90.2,
+      15.8
+    ],
+    "point_on_feature": [
+      -90.2,
+      15.8
+    ],
+    "continent": "Americas",
+    "subregion": "Central America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 108889,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BLZ",
+      "HND",
+      "MEX",
+      "SLV"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/gt.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#FFFFFF",
+      "#38BDF8"
+    ],
+    "silhouette_path": "M93 50 L78 70 L56 80 L38 68 L24 58 L19 40 L31 23 L55 28 L76 31 Z"
+  },
+  {
+    "iso_a2": "BZ",
+    "iso_a3": "BLZ",
+    "name": "Belize",
+    "alt_names": [
+      "belize",
+      "blz"
+    ],
+    "capital": "Belmopan",
+    "capital_coords": [
+      -88.5,
+      17.2
+    ],
+    "point_on_feature": [
+      -88.5,
+      17.2
+    ],
+    "continent": "Americas",
+    "subregion": "Central America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 22966,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "GTM",
+      "MEX"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bz.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#DC2626",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M87 50 L74 67 L56 78 L36 71 L18 60 L25 42 L37 32 L56 21 L71 35 Z"
+  },
+  {
+    "iso_a2": "HN",
+    "iso_a3": "HND",
+    "name": "Honduras",
+    "alt_names": [
+      "honduras",
+      "hnd"
+    ],
+    "capital": "Tegucigalpa",
+    "capital_coords": [
+      -86.2,
+      15.2
+    ],
+    "point_on_feature": [
+      -86.2,
+      15.2
+    ],
+    "continent": "Americas",
+    "subregion": "Central America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 112492,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "GTM",
+      "NIC",
+      "SLV"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/hn.svg",
+    "flag_colors": [
+      "#0EA5E9",
+      "#FFFFFF",
+      "#0EA5E9"
+    ],
+    "silhouette_path": "M75 50 L76 69 L56 78 L29 82 L24 58 L27 43 L28 18 L55 28 L71 35 Z"
+  },
+  {
+    "iso_a2": "SV",
+    "iso_a3": "SLV",
+    "name": "El Salvador",
+    "alt_names": [
+      "el salvador",
+      "slv"
+    ],
+    "capital": "San Salvador",
+    "capital_coords": [
+      -88.9,
+      13.8
+    ],
+    "point_on_feature": [
+      -88.9,
+      13.8
+    ],
+    "continent": "Americas",
+    "subregion": "Central America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 21041,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "GTM",
+      "HND"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sv.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M90 50 L81 72 L57 82 L30 80 L27 57 L19 40 L33 26 L57 15 L69 36 Z"
+  },
+  {
+    "iso_a2": "NI",
+    "iso_a3": "NIC",
+    "name": "Nicaragua",
+    "alt_names": [
+      "nicaragua",
+      "nic"
+    ],
+    "capital": "Managua",
+    "capital_coords": [
+      -85.2,
+      12.9
+    ],
+    "point_on_feature": [
+      -85.2,
+      12.9
+    ],
+    "continent": "Americas",
+    "subregion": "Central America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 130373,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "CRI",
+      "HND"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ni.svg",
+    "flag_colors": [
+      "#2563EB",
+      "#FFFFFF",
+      "#2563EB"
+    ],
+    "silhouette_path": "M90 50 L72 66 L54 71 L35 72 L11 62 L22 41 L28 18 L57 17 L80 29 Z"
+  },
+  {
+    "iso_a2": "CR",
+    "iso_a3": "CRI",
+    "name": "Costa Rica",
+    "alt_names": [
+      "costa rica",
+      "cri"
+    ],
+    "capital": "San José",
+    "capital_coords": [
+      -84,
+      9.7
+    ],
+    "point_on_feature": [
+      -84,
+      9.7
+    ],
+    "continent": "Americas",
+    "subregion": "Central America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 51100,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "NIC",
+      "PAN"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cr.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M83 50 L74 67 L56 78 L30 79 L14 61 L27 43 L36 29 L57 17 L78 30 Z"
+  },
+  {
+    "iso_a2": "PA",
+    "iso_a3": "PAN",
+    "name": "Panama",
+    "alt_names": [
+      "panama",
+      "pan"
+    ],
+    "capital": "Panama City",
+    "capital_coords": [
+      -80.8,
+      8.5
+    ],
+    "point_on_feature": [
+      -80.8,
+      8.5
+    ],
+    "continent": "Americas",
+    "subregion": "Central America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 75417,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "COL",
+      "CRI"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/pa.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC2626",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M86 50 L77 69 L54 70 L32 77 L13 61 L27 43 L35 29 L56 22 L83 27 Z"
+  },
+  {
+    "iso_a2": "CU",
+    "iso_a3": "CUB",
+    "name": "Cuba",
+    "alt_names": [
+      "cuba",
+      "cub"
+    ],
+    "capital": "Havana",
+    "capital_coords": [
+      -77.8,
+      21.5
+    ],
+    "point_on_feature": [
+      -77.8,
+      21.5
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas",
+      "atlantic_world"
+    ],
+    "area_km2": 109884,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cu.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M89 50 L78 70 L58 87 L38 68 L24 58 L20 41 L38 32 L56 21 L78 30 Z"
+  },
+  {
+    "iso_a2": "JM",
+    "iso_a3": "JAM",
+    "name": "Jamaica",
+    "alt_names": [
+      "jamaica",
+      "jam"
+    ],
+    "capital": "Kingston",
+    "capital_coords": [
+      -77.3,
+      18.1
+    ],
+    "point_on_feature": [
+      -77.3,
+      18.1
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas",
+      "atlantic_world"
+    ],
+    "area_km2": 10991,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/jm.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#1E293B"
+    ],
+    "silhouette_path": "M84 50 L78 70 L54 71 L37 69 L22 59 L11 38 L37 31 L57 17 L80 29 Z"
+  },
+  {
+    "iso_a2": "HT",
+    "iso_a3": "HTI",
+    "name": "Haiti",
+    "alt_names": [
+      "haiti",
+      "hti"
+    ],
+    "capital": "Port-au-Prince",
+    "capital_coords": [
+      -72.3,
+      19
+    ],
+    "point_on_feature": [
+      -72.3,
+      19
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas",
+      "atlantic_world"
+    ],
+    "area_km2": 27750,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "DOM"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ht.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#DC2626",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M86 50 L81 72 L57 83 L35 73 L14 61 L11 38 L37 32 L55 27 L69 36 Z"
+  },
+  {
+    "iso_a2": "DO",
+    "iso_a3": "DOM",
+    "name": "Dominican Republic",
+    "alt_names": [
+      "dominican republic",
+      "dom"
+    ],
+    "capital": "Santo Domingo",
+    "capital_coords": [
+      -70.2,
+      18.7
+    ],
+    "point_on_feature": [
+      -70.2,
+      18.7
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 48671,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "HTI"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/do.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M83 50 L73 66 L56 78 L30 79 L15 61 L24 42 L35 28 L57 17 L73 34 Z"
+  },
+  {
+    "iso_a2": "BS",
+    "iso_a3": "BHS",
+    "name": "Bahamas",
+    "alt_names": [
+      "bahamas",
+      "bhs"
+    ],
+    "capital": "Nassau",
+    "capital_coords": [
+      -77.4,
+      25
+    ],
+    "point_on_feature": [
+      -77.4,
+      25
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 13943,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bs.svg",
+    "flag_colors": [
+      "#06B6D4",
+      "#FACC15",
+      "#1E293B"
+    ],
+    "silhouette_path": "M77 50 L83 73 L58 87 L37 70 L19 60 L15 39 L30 21 L56 22 L75 33 Z"
+  },
+  {
+    "iso_a2": "TT",
+    "iso_a3": "TTO",
+    "name": "Trinidad and Tobago",
+    "alt_names": [
+      "trinidad and tobago",
+      "tto"
+    ],
+    "capital": "Port of Spain",
+    "capital_coords": [
+      -61.2,
+      10.7
+    ],
+    "point_on_feature": [
+      -61.2,
+      10.7
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 5130,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/tt.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1E293B"
+    ],
+    "silhouette_path": "M76 50 L84 74 L57 83 L29 82 L14 61 L19 40 L35 28 L57 16 L83 27 Z"
+  },
+  {
+    "iso_a2": "BB",
+    "iso_a3": "BRB",
+    "name": "Barbados",
+    "alt_names": [
+      "barbados",
+      "brb"
+    ],
+    "capital": "Bridgetown",
+    "capital_coords": [
+      -59.5,
+      13.2
+    ],
+    "point_on_feature": [
+      -59.5,
+      13.2
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 430,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bb.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M83 50 L71 65 L55 73 L29 81 L9 63 L26 42 L33 25 L57 17 L74 33 Z"
+  },
+  {
+    "iso_a2": "GD",
+    "iso_a3": "GRD",
+    "name": "Grenada",
+    "alt_names": [
+      "grenada",
+      "grd"
+    ],
+    "capital": "St. George's",
+    "capital_coords": [
+      -61.7,
+      12.1
+    ],
+    "point_on_feature": [
+      -61.7,
+      12.1
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 344,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/gd.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#15803D"
+    ],
+    "silhouette_path": "M88 50 L79 71 L56 80 L30 80 L16 60 L22 41 L32 23 L55 28 L84 26 Z"
+  },
+  {
+    "iso_a2": "LC",
+    "iso_a3": "LCA",
+    "name": "Saint Lucia",
+    "alt_names": [
+      "saint lucia",
+      "lca"
+    ],
+    "capital": "Castries",
+    "capital_coords": [
+      -61,
+      13.9
+    ],
+    "point_on_feature": [
+      -61,
+      13.9
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 616,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/lc.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#FACC15",
+      "#1E293B"
+    ],
+    "silhouette_path": "M89 50 L71 65 L57 84 L34 74 L22 59 L23 42 L36 29 L57 15 L82 27 Z"
+  },
+  {
+    "iso_a2": "VC",
+    "iso_a3": "VCT",
+    "name": "Saint Vincent and the Grenadines",
+    "alt_names": [
+      "saint vincent and the grenadines",
+      "vct"
+    ],
+    "capital": "Kingstown",
+    "capital_coords": [
+      -61.2,
+      13.2
+    ],
+    "point_on_feature": [
+      -61.2,
+      13.2
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 389,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/vc.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#15803D"
+    ],
+    "silhouette_path": "M92 50 L74 67 L55 76 L29 82 L12 62 L27 43 L36 30 L57 17 L75 32 Z"
+  },
+  {
+    "iso_a2": "AG",
+    "iso_a3": "ATG",
+    "name": "Antigua and Barbuda",
+    "alt_names": [
+      "antigua and barbuda",
+      "atg"
+    ],
+    "capital": "St. John's",
+    "capital_coords": [
+      -61.8,
+      17.1
+    ],
+    "point_on_feature": [
+      -61.8,
+      17.1
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 442,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ag.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1E293B",
+      "#FACC15"
+    ],
+    "silhouette_path": "M86 50 L69 64 L55 75 L29 81 L19 60 L27 43 L35 28 L56 22 L82 27 Z"
+  },
+  {
+    "iso_a2": "DM",
+    "iso_a3": "DMA",
+    "name": "Dominica",
+    "alt_names": [
+      "dominica",
+      "dma"
+    ],
+    "capital": "Roseau",
+    "capital_coords": [
+      -61.4,
+      15.4
+    ],
+    "point_on_feature": [
+      -61.4,
+      15.4
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 751,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/dm.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M91 50 L82 73 L57 82 L32 77 L19 60 L11 38 L32 23 L57 15 L75 32 Z"
+  },
+  {
+    "iso_a2": "KN",
+    "iso_a3": "KNA",
+    "name": "Saint Kitts and Nevis",
+    "alt_names": [
+      "saint kitts and nevis",
+      "kna"
+    ],
+    "capital": "Basseterre",
+    "capital_coords": [
+      -62.7,
+      17.3
+    ],
+    "point_on_feature": [
+      -62.7,
+      17.3
+    ],
+    "continent": "Americas",
+    "subregion": "Caribbean",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 261,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/kn.svg",
+    "flag_colors": [
+      "#15803D",
+      "#1E293B",
+      "#DC2626"
+    ],
+    "silhouette_path": "M79 50 L83 73 L58 87 L30 79 L17 60 L11 38 L33 26 L54 29 L78 30 Z"
+  },
+  {
+    "iso_a2": "CO",
+    "iso_a3": "COL",
+    "name": "Colombia",
+    "alt_names": [
+      "colombia",
+      "col"
+    ],
+    "capital": "Bogotá",
+    "capital_coords": [
+      -74.3,
+      4.6
+    ],
+    "point_on_feature": [
+      -74.3,
+      4.6
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas",
+      "atlantic_world"
+    ],
+    "area_km2": 1141748,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BRA",
+      "ECU",
+      "PAN",
+      "PER",
+      "VEN"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/co.svg",
+    "flag_colors": [
+      "#FACC15",
+      "#1D4ED8",
+      "#DC2626"
+    ],
+    "silhouette_path": "M83 50 L73 61 L70 79 L50 83 L31 78 L15 67 L22 50 L23 37 L34 27 L50 19 L68 24 L86 32 Z"
+  },
+  {
+    "iso_a2": "VE",
+    "iso_a3": "VEN",
+    "name": "Venezuela",
+    "alt_names": [
+      "venezuela",
+      "ven"
+    ],
+    "capital": "Caracas",
+    "capital_coords": [
+      -66.6,
+      6.4
+    ],
+    "point_on_feature": [
+      -66.6,
+      6.4
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 916445,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BRA",
+      "COL",
+      "GUY"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ve.svg",
+    "flag_colors": [
+      "#FACC15",
+      "#1D4ED8",
+      "#DC2626"
+    ],
+    "silhouette_path": "M83 50 L76 63 L68 77 L50 76 L36 71 L12 69 L6 50 L16 33 L32 24 L50 23 L66 27 L86 33 Z"
+  },
+  {
+    "iso_a2": "GY",
+    "iso_a3": "GUY",
+    "name": "Guyana",
+    "alt_names": [
+      "guyana",
+      "guy"
+    ],
+    "capital": "Georgetown",
+    "capital_coords": [
+      -58.9,
+      4.9
+    ],
+    "point_on_feature": [
+      -58.9,
+      4.9
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 214969,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BRA",
+      "SUR",
+      "VEN"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/gy.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M80 50 L69 64 L56 78 L36 71 L16 60 L11 38 L29 20 L57 16 L75 32 Z"
+  },
+  {
+    "iso_a2": "SR",
+    "iso_a3": "SUR",
+    "name": "Suriname",
+    "alt_names": [
+      "suriname",
+      "sur"
+    ],
+    "capital": "Paramaribo",
+    "capital_coords": [
+      -56,
+      3.9
+    ],
+    "point_on_feature": [
+      -56,
+      3.9
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 163820,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BRA",
+      "GUY"
+    ],
+    "language_family": "Dutch",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sr.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M83 50 L70 64 L55 72 L29 82 L16 60 L23 42 L34 26 L55 27 L81 28 Z"
+  },
+  {
+    "iso_a2": "BR",
+    "iso_a3": "BRA",
+    "name": "Brazil",
+    "alt_names": [
+      "brazil",
+      "bra"
+    ],
+    "capital": "Brasília",
+    "capital_coords": [
+      -51.9,
+      -14.2
+    ],
+    "point_on_feature": [
+      -51.9,
+      -14.2
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas",
+      "atlantic_world"
+    ],
+    "area_km2": 8515767,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ARG",
+      "BOL",
+      "COL",
+      "GUY",
+      "PER",
+      "PRY",
+      "SUR",
+      "URY",
+      "VEN"
+    ],
+    "language_family": "Portuguese",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/br.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M85 50 L81 65 L63 68 L50 76 L32 77 L19 65 L14 50 L19 35 L28 18 L50 28 L72 18 L84 33 Z"
+  },
+  {
+    "iso_a2": "EC",
+    "iso_a3": "ECU",
+    "name": "Ecuador",
+    "alt_names": [
+      "ecuador",
+      "ecu"
+    ],
+    "capital": "Quito",
+    "capital_coords": [
+      -78.2,
+      -1.8
+    ],
+    "point_on_feature": [
+      -78.2,
+      -1.8
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 276841,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "COL",
+      "PER"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ec.svg",
+    "flag_colors": [
+      "#FACC15",
+      "#1D4ED8",
+      "#DC2626"
+    ],
+    "silhouette_path": "M92 50 L78 70 L58 87 L36 71 L11 62 L11 38 L33 26 L56 22 L71 35 Z"
+  },
+  {
+    "iso_a2": "PE",
+    "iso_a3": "PER",
+    "name": "Peru",
+    "alt_names": [
+      "peru",
+      "per"
+    ],
+    "capital": "Lima",
+    "capital_coords": [
+      -75,
+      -9.2
+    ],
+    "point_on_feature": [
+      -75,
+      -9.2
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas",
+      "atlantic_world"
+    ],
+    "area_km2": 1285216,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BOL",
+      "BRA",
+      "CHL",
+      "COL",
+      "ECU"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/pe.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M81 50 L78 64 L72 82 L50 80 L38 68 L21 64 L24 50 L19 35 L37 31 L50 25 L65 29 L85 33 Z"
+  },
+  {
+    "iso_a2": "BO",
+    "iso_a3": "BOL",
+    "name": "Bolivia",
+    "alt_names": [
+      "bolivia",
+      "bol"
+    ],
+    "capital": "Sucre",
+    "capital_coords": [
+      -63.6,
+      -16.3
+    ],
+    "point_on_feature": [
+      -63.6,
+      -16.3
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 1098581,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "ARG",
+      "BRA",
+      "CHL",
+      "PER",
+      "PRY"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bo.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#15803D"
+    ],
+    "silhouette_path": "M76 50 L78 64 L69 78 L50 78 L31 78 L23 63 L22 50 L26 38 L29 19 L50 19 L70 21 L82 34 Z"
+  },
+  {
+    "iso_a2": "PY",
+    "iso_a3": "PRY",
+    "name": "Paraguay",
+    "alt_names": [
+      "paraguay",
+      "pry"
+    ],
+    "capital": "Asunción",
+    "capital_coords": [
+      -58.4,
+      -23.4
+    ],
+    "point_on_feature": [
+      -58.4,
+      -23.4
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 406752,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "ARG",
+      "BOL",
+      "BRA"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/py.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M83 50 L79 71 L56 77 L34 74 L11 62 L16 40 L35 28 L57 17 L75 32 Z"
+  },
+  {
+    "iso_a2": "CL",
+    "iso_a3": "CHL",
+    "name": "Chile",
+    "alt_names": [
+      "chile",
+      "chl"
+    ],
+    "capital": "Santiago",
+    "capital_coords": [
+      -71.5,
+      -35.7
+    ],
+    "point_on_feature": [
+      -71.5,
+      -35.7
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 756102,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ARG",
+      "BOL",
+      "PER"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cl.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC2626",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M84 50 L79 64 L72 82 L50 74 L35 73 L17 66 L6 50 L27 39 L28 18 L50 20 L69 22 L84 33 Z"
+  },
+  {
+    "iso_a2": "AR",
+    "iso_a3": "ARG",
+    "name": "Argentina",
+    "alt_names": [
+      "argentina",
+      "arg"
+    ],
+    "capital": "Buenos Aires",
+    "capital_coords": [
+      -63.6,
+      -38.4
+    ],
+    "point_on_feature": [
+      -63.6,
+      -38.4
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 2780400,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BOL",
+      "BRA",
+      "CHL",
+      "PRY",
+      "URY"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ar.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#FFFFFF",
+      "#38BDF8"
+    ],
+    "silhouette_path": "M81 50 L82 66 L64 71 L50 82 L28 82 L12 69 L17 50 L20 35 L31 22 L50 19 L70 21 L87 32 Z"
+  },
+  {
+    "iso_a2": "UY",
+    "iso_a3": "URY",
+    "name": "Uruguay",
+    "alt_names": [
+      "uruguay",
+      "ury"
+    ],
+    "capital": "Montevideo",
+    "capital_coords": [
+      -55.8,
+      -32.5
+    ],
+    "point_on_feature": [
+      -55.8,
+      -32.5
+    ],
+    "continent": "Americas",
+    "subregion": "South America",
+    "regions": [
+      "americas"
+    ],
+    "area_km2": 176215,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ARG",
+      "BRA"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/uy.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#1D4ED8",
+      "#FACC15"
+    ],
+    "silhouette_path": "M94 50 L68 63 L54 71 L31 79 L26 58 L18 40 L33 26 L57 17 L78 30 Z"
+  },
+  {
+    "iso_a2": "GB",
+    "iso_a3": "GBR",
+    "name": "United Kingdom",
+    "alt_names": [
+      "united kingdom",
+      "gbr"
+    ],
+    "capital": "London",
+    "capital_coords": [
+      -3.4,
+      55.4
+    ],
+    "point_on_feature": [
+      -3.4,
+      55.4
+    ],
+    "continent": "Europe",
+    "subregion": "Northern Europe",
+    "regions": [
+      "europe",
+      "atlantic_world"
+    ],
+    "area_km2": 242495,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "IRL"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/gb.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M94 50 L81 72 L57 86 L32 77 L12 62 L10 37 L33 26 L55 26 L84 26 Z"
+  },
+  {
+    "iso_a2": "IE",
+    "iso_a3": "IRL",
+    "name": "Ireland",
+    "alt_names": [
+      "ireland",
+      "irl"
+    ],
+    "capital": "Dublin",
+    "capital_coords": [
+      -8.2,
+      53.4
+    ],
+    "point_on_feature": [
+      -8.2,
+      53.4
+    ],
+    "continent": "Europe",
+    "subregion": "Northern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 70273,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "GBR"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ie.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#F97316"
+    ],
+    "silhouette_path": "M90 50 L84 74 L56 78 L34 74 L27 57 L23 42 L38 32 L56 19 L75 33 Z"
+  },
+  {
+    "iso_a2": "IS",
+    "iso_a3": "ISL",
+    "name": "Iceland",
+    "alt_names": [
+      "iceland",
+      "isl"
+    ],
+    "capital": "Reykjavík",
+    "capital_coords": [
+      -19,
+      65
+    ],
+    "point_on_feature": [
+      -19,
+      65
+    ],
+    "continent": "Europe",
+    "subregion": "Northern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 103000,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Germanic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/is.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M90 50 L76 69 L56 77 L37 70 L24 58 L11 38 L38 32 L57 15 L80 29 Z"
+  },
+  {
+    "iso_a2": "NO",
+    "iso_a3": "NOR",
+    "name": "Norway",
+    "alt_names": [
+      "norway",
+      "nor"
+    ],
+    "capital": "Oslo",
+    "capital_coords": [
+      8.5,
+      60.5
+    ],
+    "point_on_feature": [
+      8.5,
+      60.5
+    ],
+    "continent": "Europe",
+    "subregion": "Northern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 323802,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "FIN",
+      "RUS",
+      "SWE"
+    ],
+    "language_family": "Germanic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/no.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M80 50 L74 67 L55 76 L37 70 L25 58 L19 40 L34 27 L55 28 L71 35 Z"
+  },
+  {
+    "iso_a2": "SE",
+    "iso_a3": "SWE",
+    "name": "Sweden",
+    "alt_names": [
+      "sweden",
+      "swe"
+    ],
+    "capital": "Stockholm",
+    "capital_coords": [
+      18.6,
+      60.1
+    ],
+    "point_on_feature": [
+      18.6,
+      60.1
+    ],
+    "continent": "Europe",
+    "subregion": "Northern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 450295,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "FIN",
+      "NOR"
+    ],
+    "language_family": "Germanic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/se.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M77 50 L68 63 L58 87 L35 72 L13 61 L16 40 L29 20 L57 16 L75 32 Z"
+  },
+  {
+    "iso_a2": "FI",
+    "iso_a3": "FIN",
+    "name": "Finland",
+    "alt_names": [
+      "finland",
+      "fin"
+    ],
+    "capital": "Helsinki",
+    "capital_coords": [
+      25.7,
+      61.9
+    ],
+    "point_on_feature": [
+      25.7,
+      61.9
+    ],
+    "continent": "Europe",
+    "subregion": "Northern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 338424,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "NOR",
+      "RUS",
+      "SWE"
+    ],
+    "language_family": "Uralic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/fi.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#1D4ED8",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M89 50 L74 67 L55 75 L33 76 L18 60 L11 38 L35 28 L56 23 L84 26 Z"
+  },
+  {
+    "iso_a2": "DK",
+    "iso_a3": "DNK",
+    "name": "Denmark",
+    "alt_names": [
+      "denmark",
+      "dnk"
+    ],
+    "capital": "Copenhagen",
+    "capital_coords": [
+      9.5,
+      56.3
+    ],
+    "point_on_feature": [
+      9.5,
+      56.3
+    ],
+    "continent": "Europe",
+    "subregion": "Northern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 43094,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "DEU"
+    ],
+    "language_family": "Germanic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/dk.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M91 50 L70 64 L55 73 L35 72 L16 60 L27 43 L34 27 L54 30 L80 29 Z"
+  },
+  {
+    "iso_a2": "PT",
+    "iso_a3": "PRT",
+    "name": "Portugal",
+    "alt_names": [
+      "portugal",
+      "prt"
+    ],
+    "capital": "Lisbon",
+    "capital_coords": [
+      -8.2,
+      39.4
+    ],
+    "point_on_feature": [
+      -8.2,
+      39.4
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe",
+      "atlantic_world"
+    ],
+    "area_km2": 92090,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ESP"
+    ],
+    "language_family": "Portuguese",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/pt.svg",
+    "flag_colors": [
+      "#15803D",
+      "#DC2626",
+      "#FACC15"
+    ],
+    "silhouette_path": "M78 50 L81 72 L55 73 L38 68 L22 59 L14 39 L31 22 L56 22 L72 34 Z"
+  },
+  {
+    "iso_a2": "ES",
+    "iso_a3": "ESP",
+    "name": "Spain",
+    "alt_names": [
+      "spain",
+      "esp"
+    ],
+    "capital": "Madrid",
+    "capital_coords": [
+      -3.7,
+      40.5
+    ],
+    "point_on_feature": [
+      -3.7,
+      40.5
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe",
+      "atlantic_world"
+    ],
+    "area_km2": 505992,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AND",
+      "FRA",
+      "PRT"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/es.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M76 50 L73 61 L63 68 L50 70 L28 82 L19 65 L21 50 L21 36 L33 25 L50 23 L62 32 L73 39 Z"
+  },
+  {
+    "iso_a2": "AD",
+    "iso_a3": "AND",
+    "name": "Andorra",
+    "alt_names": [
+      "andorra",
+      "and"
+    ],
+    "capital": "Andorra la Vella",
+    "capital_coords": [
+      1.6,
+      42.5
+    ],
+    "point_on_feature": [
+      1.6,
+      42.5
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 468,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "ESP",
+      "FRA"
+    ],
+    "language_family": "Romance",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ad.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M81 50 L74 67 L57 83 L32 77 L15 61 L14 39 L33 25 L58 13 L73 34 Z"
+  },
+  {
+    "iso_a2": "FR",
+    "iso_a3": "FRA",
+    "name": "France",
+    "alt_names": [
+      "france",
+      "fra"
+    ],
+    "capital": "Paris",
+    "capital_coords": [
+      2.2,
+      46.2
+    ],
+    "point_on_feature": [
+      2.2,
+      46.2
+    ],
+    "continent": "Europe",
+    "subregion": "Western Europe",
+    "regions": [
+      "europe",
+      "atlantic_world"
+    ],
+    "area_km2": 551695,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AND",
+      "BEL",
+      "CHE",
+      "DEU",
+      "ESP",
+      "ITA",
+      "LUX",
+      "MCO"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/fr.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M77 50 L74 62 L64 70 L50 76 L37 70 L17 66 L18 50 L19 35 L37 32 L50 23 L70 21 L86 33 Z"
+  },
+  {
+    "iso_a2": "MC",
+    "iso_a3": "MCO",
+    "name": "Monaco",
+    "alt_names": [
+      "monaco",
+      "mco"
+    ],
+    "capital": "Monaco",
+    "capital_coords": [
+      7.42,
+      43.73
+    ],
+    "point_on_feature": [
+      7.42,
+      43.73
+    ],
+    "continent": "Europe",
+    "subregion": "Western Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 2,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "FRA"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mc.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M94 50 L71 65 L54 71 L34 74 L11 62 L15 39 L36 29 L55 27 L78 30 Z"
+  },
+  {
+    "iso_a2": "BE",
+    "iso_a3": "BEL",
+    "name": "Belgium",
+    "alt_names": [
+      "belgium",
+      "bel"
+    ],
+    "capital": "Brussels",
+    "capital_coords": [
+      4.5,
+      50.5
+    ],
+    "point_on_feature": [
+      4.5,
+      50.5
+    ],
+    "continent": "Europe",
+    "subregion": "Western Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 30528,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "DEU",
+      "FRA",
+      "LUX",
+      "NLD"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/be.svg",
+    "flag_colors": [
+      "#1E293B",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M78 50 L75 68 L55 76 L28 82 L20 59 L25 42 L28 18 L58 13 L75 33 Z"
+  },
+  {
+    "iso_a2": "NL",
+    "iso_a3": "NLD",
+    "name": "Netherlands",
+    "alt_names": [
+      "netherlands",
+      "nld"
+    ],
+    "capital": "Amsterdam",
+    "capital_coords": [
+      5.3,
+      52.1
+    ],
+    "point_on_feature": [
+      5.3,
+      52.1
+    ],
+    "continent": "Europe",
+    "subregion": "Western Europe",
+    "regions": [
+      "europe",
+      "atlantic_world"
+    ],
+    "area_km2": 41850,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BEL",
+      "DEU"
+    ],
+    "language_family": "Dutch",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/nl.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M86 50 L76 69 L55 74 L35 72 L11 62 L19 40 L35 29 L55 27 L84 26 Z"
+  },
+  {
+    "iso_a2": "LU",
+    "iso_a3": "LUX",
+    "name": "Luxembourg",
+    "alt_names": [
+      "luxembourg",
+      "lux"
+    ],
+    "capital": "Luxembourg",
+    "capital_coords": [
+      6.13,
+      49.8
+    ],
+    "point_on_feature": [
+      6.13,
+      49.8
+    ],
+    "continent": "Europe",
+    "subregion": "Western Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 2586,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "BEL",
+      "DEU",
+      "FRA"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/lu.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#38BDF8"
+    ],
+    "silhouette_path": "M75 50 L76 69 L55 72 L33 75 L11 62 L21 41 L37 31 L55 27 L83 27 Z"
+  },
+  {
+    "iso_a2": "DE",
+    "iso_a3": "DEU",
+    "name": "Germany",
+    "alt_names": [
+      "germany",
+      "deu"
+    ],
+    "capital": "Berlin",
+    "capital_coords": [
+      10.5,
+      51.2
+    ],
+    "point_on_feature": [
+      10.5,
+      51.2
+    ],
+    "continent": "Europe",
+    "subregion": "Western Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 357114,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AUT",
+      "BEL",
+      "CHE",
+      "CZE",
+      "DNK",
+      "FRA",
+      "LUX",
+      "NLD",
+      "POL"
+    ],
+    "language_family": "Germanic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/de.svg",
+    "flag_colors": [
+      "#1E293B",
+      "#DC2626",
+      "#FACC15"
+    ],
+    "silhouette_path": "M80 50 L70 64 L55 72 L35 72 L17 60 L15 39 L30 21 L55 27 L73 34 Z"
+  },
+  {
+    "iso_a2": "CH",
+    "iso_a3": "CHE",
+    "name": "Switzerland",
+    "alt_names": [
+      "switzerland",
+      "che"
+    ],
+    "capital": "Bern",
+    "capital_coords": [
+      8.2,
+      46.8
+    ],
+    "point_on_feature": [
+      8.2,
+      46.8
+    ],
+    "continent": "Europe",
+    "subregion": "Western Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 41284,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "AUT",
+      "DEU",
+      "FRA",
+      "ITA",
+      "LIE"
+    ],
+    "language_family": "Germanic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ch.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M77 50 L75 68 L56 78 L29 82 L25 58 L14 39 L34 26 L56 21 L69 36 Z"
+  },
+  {
+    "iso_a2": "LI",
+    "iso_a3": "LIE",
+    "name": "Liechtenstein",
+    "alt_names": [
+      "liechtenstein",
+      "lie"
+    ],
+    "capital": "Vaduz",
+    "capital_coords": [
+      9.55,
+      47.16
+    ],
+    "point_on_feature": [
+      9.55,
+      47.16
+    ],
+    "continent": "Europe",
+    "subregion": "Western Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 160,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "AUT",
+      "CHE"
+    ],
+    "language_family": "Germanic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/li.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#DC2626",
+      "#FACC15"
+    ],
+    "silhouette_path": "M76 50 L72 66 L57 82 L37 69 L19 60 L12 38 L34 27 L55 24 L83 27 Z"
+  },
+  {
+    "iso_a2": "AT",
+    "iso_a3": "AUT",
+    "name": "Austria",
+    "alt_names": [
+      "austria",
+      "aut"
+    ],
+    "capital": "Vienna",
+    "capital_coords": [
+      14.5,
+      47.5
+    ],
+    "point_on_feature": [
+      14.5,
+      47.5
+    ],
+    "continent": "Europe",
+    "subregion": "Western Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 83871,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CHE",
+      "CZE",
+      "DEU",
+      "HUN",
+      "ITA",
+      "LIE",
+      "SVK",
+      "SVN"
+    ],
+    "language_family": "Germanic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/at.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M74 50 L79 71 L55 72 L38 68 L26 58 L27 43 L34 26 L57 17 L83 27 Z"
+  },
+  {
+    "iso_a2": "IT",
+    "iso_a3": "ITA",
+    "name": "Italy",
+    "alt_names": [
+      "italy",
+      "ita"
+    ],
+    "capital": "Rome",
+    "capital_coords": [
+      12.6,
+      41.9
+    ],
+    "point_on_feature": [
+      12.6,
+      41.9
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe",
+      "silk_road"
+    ],
+    "area_km2": 301336,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AUT",
+      "CHE",
+      "FRA",
+      "SMR",
+      "SVN",
+      "VAT"
+    ],
+    "language_family": "Romance",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/it.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M83 50 L79 71 L57 83 L28 82 L26 58 L22 41 L34 26 L57 15 L68 37 Z"
+  },
+  {
+    "iso_a2": "SM",
+    "iso_a3": "SMR",
+    "name": "San Marino",
+    "alt_names": [
+      "san marino",
+      "smr"
+    ],
+    "capital": "San Marino",
+    "capital_coords": [
+      12.46,
+      43.94
+    ],
+    "point_on_feature": [
+      12.46,
+      43.94
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 61,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "ITA"
+    ],
+    "language_family": "Romance",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sm.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#38BDF8",
+      "#FACC15"
+    ],
+    "silhouette_path": "M82 50 L74 67 L55 73 L36 71 L16 60 L24 42 L31 22 L57 17 L81 28 Z"
+  },
+  {
+    "iso_a2": "VA",
+    "iso_a3": "VAT",
+    "name": "Vatican City",
+    "alt_names": [
+      "vatican city",
+      "vat"
+    ],
+    "capital": "Vatican City",
+    "capital_coords": [
+      12.45,
+      41.9
+    ],
+    "point_on_feature": [
+      12.45,
+      41.9
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 0.49,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "ITA"
+    ],
+    "language_family": "Romance",
+    "recognition_status": "observer",
+    "recognition_note": "UN Non-Member Observer State (Natural Earth / ISO)",
+    "flag_path": "/public/data/geo/flags/va.svg",
+    "flag_colors": [
+      "#FACC15",
+      "#FFFFFF",
+      "#FACC15"
+    ],
+    "silhouette_path": "M83 50 L77 69 L57 83 L35 72 L11 62 L27 43 L31 23 L56 20 L72 34 Z"
+  },
+  {
+    "iso_a2": "MT",
+    "iso_a3": "MLT",
+    "name": "Malta",
+    "alt_names": [
+      "malta",
+      "mlt"
+    ],
+    "capital": "Valletta",
+    "capital_coords": [
+      14.37,
+      35.94
+    ],
+    "point_on_feature": [
+      14.37,
+      35.94
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 316,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Semitic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mt.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC2626",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M93 50 L71 65 L55 73 L34 74 L22 59 L27 43 L38 32 L56 23 L78 30 Z"
+  },
+  {
+    "iso_a2": "PL",
+    "iso_a3": "POL",
+    "name": "Poland",
+    "alt_names": [
+      "poland",
+      "pol"
+    ],
+    "capital": "Warsaw",
+    "capital_coords": [
+      19.1,
+      51.9
+    ],
+    "point_on_feature": [
+      19.1,
+      51.9
+    ],
+    "continent": "Europe",
+    "subregion": "Eastern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 312679,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BLR",
+      "CZE",
+      "DEU",
+      "LTU",
+      "RUS",
+      "SVK",
+      "UKR"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/pl.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC2626",
+      "#DC2626"
+    ],
+    "silhouette_path": "M77 50 L71 65 L55 72 L32 77 L14 61 L14 39 L33 25 L58 13 L78 30 Z"
+  },
+  {
+    "iso_a2": "CZ",
+    "iso_a3": "CZE",
+    "name": "Czechia",
+    "alt_names": [
+      "czechia",
+      "cze"
+    ],
+    "capital": "Prague",
+    "capital_coords": [
+      15.5,
+      49.8
+    ],
+    "point_on_feature": [
+      15.5,
+      49.8
+    ],
+    "continent": "Europe",
+    "subregion": "Eastern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 78865,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "AUT",
+      "DEU",
+      "POL",
+      "SVK"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cz.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC2626",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M80 50 L81 72 L56 80 L37 69 L17 60 L23 42 L32 23 L55 28 L77 31 Z"
+  },
+  {
+    "iso_a2": "SK",
+    "iso_a3": "SVK",
+    "name": "Slovakia",
+    "alt_names": [
+      "slovakia",
+      "svk"
+    ],
+    "capital": "Bratislava",
+    "capital_coords": [
+      19.7,
+      48.7
+    ],
+    "point_on_feature": [
+      19.7,
+      48.7
+    ],
+    "continent": "Europe",
+    "subregion": "Eastern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 49037,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "AUT",
+      "CZE",
+      "HUN",
+      "POL",
+      "UKR"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sk.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#1D4ED8",
+      "#DC2626"
+    ],
+    "silhouette_path": "M88 50 L71 65 L57 82 L34 74 L26 58 L9 37 L32 23 L57 16 L80 29 Z"
+  },
+  {
+    "iso_a2": "HU",
+    "iso_a3": "HUN",
+    "name": "Hungary",
+    "alt_names": [
+      "hungary",
+      "hun"
+    ],
+    "capital": "Budapest",
+    "capital_coords": [
+      19.5,
+      47.2
+    ],
+    "point_on_feature": [
+      19.5,
+      47.2
+    ],
+    "continent": "Europe",
+    "subregion": "Eastern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 93028,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "AUT",
+      "HRV",
+      "ROU",
+      "SRB",
+      "SVK",
+      "SVN",
+      "UKR"
+    ],
+    "language_family": "Uralic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/hu.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M82 50 L74 67 L57 83 L32 77 L18 60 L18 40 L34 27 L54 29 L70 36 Z"
+  },
+  {
+    "iso_a2": "SI",
+    "iso_a3": "SVN",
+    "name": "Slovenia",
+    "alt_names": [
+      "slovenia",
+      "svn"
+    ],
+    "capital": "Ljubljana",
+    "capital_coords": [
+      14.9,
+      46.15
+    ],
+    "point_on_feature": [
+      14.9,
+      46.15
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 20273,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AUT",
+      "HRV",
+      "HUN",
+      "ITA"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/si.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#1D4ED8",
+      "#DC2626"
+    ],
+    "silhouette_path": "M88 50 L81 72 L56 77 L32 77 L13 61 L13 39 L33 26 L55 26 L80 29 Z"
+  },
+  {
+    "iso_a2": "HR",
+    "iso_a3": "HRV",
+    "name": "Croatia",
+    "alt_names": [
+      "croatia",
+      "hrv"
+    ],
+    "capital": "Zagreb",
+    "capital_coords": [
+      15.2,
+      45.1
+    ],
+    "point_on_feature": [
+      15.2,
+      45.1
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 56594,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BIH",
+      "HUN",
+      "MNE",
+      "SRB",
+      "SVN"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/hr.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M82 50 L80 71 L57 86 L34 74 L14 61 L18 40 L30 21 L55 26 L75 32 Z"
+  },
+  {
+    "iso_a2": "BA",
+    "iso_a3": "BIH",
+    "name": "Bosnia and Herzegovina",
+    "alt_names": [
+      "bosnia and herzegovina",
+      "bih"
+    ],
+    "capital": "Sarajevo",
+    "capital_coords": [
+      17.7,
+      43.9
+    ],
+    "point_on_feature": [
+      17.7,
+      43.9
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 51209,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "HRV",
+      "MNE",
+      "SRB"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ba.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M94 50 L72 66 L58 87 L34 74 L24 58 L27 43 L36 29 L54 29 L71 35 Z"
+  },
+  {
+    "iso_a2": "RS",
+    "iso_a3": "SRB",
+    "name": "Serbia",
+    "alt_names": [
+      "serbia",
+      "srb"
+    ],
+    "capital": "Belgrade",
+    "capital_coords": [
+      21,
+      44
+    ],
+    "point_on_feature": [
+      21,
+      44
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 88361,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "BGR",
+      "BIH",
+      "HRV",
+      "HUN",
+      "MKD",
+      "MNE",
+      "ROU",
+      "XKX"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/rs.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1D4ED8",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M94 50 L80 71 L57 83 L32 77 L19 60 L11 38 L32 24 L57 18 L74 33 Z"
+  },
+  {
+    "iso_a2": "XK",
+    "iso_a3": "XKX",
+    "name": "Kosovo",
+    "alt_names": [
+      "kosovo",
+      "xkx"
+    ],
+    "capital": "Pristina",
+    "capital_coords": [
+      20.9,
+      42.6
+    ],
+    "point_on_feature": [
+      20.9,
+      42.6
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 10887,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "ALB",
+      "MKD",
+      "MNE",
+      "SRB"
+    ],
+    "language_family": "Indo-European",
+    "recognition_status": "partially_recognized",
+    "recognition_note": "Partially recognized polity; included neutrally for political geography accuracy",
+    "flag_path": "/public/data/geo/flags/xk.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M78 50 L82 73 L55 73 L32 77 L14 61 L25 42 L29 19 L55 24 L74 33 Z"
+  },
+  {
+    "iso_a2": "ME",
+    "iso_a3": "MNE",
+    "name": "Montenegro",
+    "alt_names": [
+      "montenegro",
+      "mne"
+    ],
+    "capital": "Podgorica",
+    "capital_coords": [
+      19.4,
+      42.7
+    ],
+    "point_on_feature": [
+      19.4,
+      42.7
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 13812,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ALB",
+      "BIH",
+      "HRV",
+      "SRB",
+      "XKX"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/me.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M94 50 L70 64 L56 77 L36 71 L27 57 L27 43 L38 32 L57 17 L79 29 Z"
+  },
+  {
+    "iso_a2": "AL",
+    "iso_a3": "ALB",
+    "name": "Albania",
+    "alt_names": [
+      "albania",
+      "alb"
+    ],
+    "capital": "Tirana",
+    "capital_coords": [
+      20.2,
+      41.2
+    ],
+    "point_on_feature": [
+      20.2,
+      41.2
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 28748,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "GRC",
+      "MKD",
+      "MNE",
+      "XKX"
+    ],
+    "language_family": "Indo-European",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/al.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1E293B",
+      "#DC2626"
+    ],
+    "silhouette_path": "M82 50 L79 71 L55 73 L33 75 L27 57 L15 39 L28 18 L57 15 L70 36 Z"
+  },
+  {
+    "iso_a2": "MK",
+    "iso_a3": "MKD",
+    "name": "North Macedonia",
+    "alt_names": [
+      "north macedonia",
+      "mkd"
+    ],
+    "capital": "Skopje",
+    "capital_coords": [
+      21.7,
+      41.6
+    ],
+    "point_on_feature": [
+      21.7,
+      41.6
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 25713,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "ALB",
+      "BGR",
+      "GRC",
+      "SRB",
+      "XKX"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mk.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M81 50 L77 69 L57 83 L30 79 L27 57 L17 40 L30 21 L55 27 L83 27 Z"
+  },
+  {
+    "iso_a2": "GR",
+    "iso_a3": "GRC",
+    "name": "Greece",
+    "alt_names": [
+      "greece",
+      "grc"
+    ],
+    "capital": "Athens",
+    "capital_coords": [
+      21.8,
+      39.1
+    ],
+    "point_on_feature": [
+      21.8,
+      39.1
+    ],
+    "continent": "Europe",
+    "subregion": "Southern Europe",
+    "regions": [
+      "europe",
+      "silk_road"
+    ],
+    "area_km2": 131990,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ALB",
+      "BGR",
+      "MKD",
+      "TUR"
+    ],
+    "language_family": "Greek",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/gr.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M76 50 L75 67 L55 75 L33 75 L19 60 L18 40 L29 19 L55 25 L71 35 Z"
+  },
+  {
+    "iso_a2": "BG",
+    "iso_a3": "BGR",
+    "name": "Bulgaria",
+    "alt_names": [
+      "bulgaria",
+      "bgr"
+    ],
+    "capital": "Sofia",
+    "capital_coords": [
+      25.5,
+      42.7
+    ],
+    "point_on_feature": [
+      25.5,
+      42.7
+    ],
+    "continent": "Europe",
+    "subregion": "Eastern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 110879,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "GRC",
+      "MKD",
+      "ROU",
+      "SRB",
+      "TUR"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bg.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#15803D",
+      "#DC2626"
+    ],
+    "silhouette_path": "M88 50 L71 65 L56 78 L31 78 L17 60 L26 42 L36 30 L54 29 L71 35 Z"
+  },
+  {
+    "iso_a2": "RO",
+    "iso_a3": "ROU",
+    "name": "Romania",
+    "alt_names": [
+      "romania",
+      "rou"
+    ],
+    "capital": "Bucharest",
+    "capital_coords": [
+      25,
+      45.9
+    ],
+    "point_on_feature": [
+      25,
+      45.9
+    ],
+    "continent": "Europe",
+    "subregion": "Eastern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 238391,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BGR",
+      "HUN",
+      "MDA",
+      "SRB",
+      "UKR"
+    ],
+    "language_family": "Romance",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ro.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M92 50 L69 64 L56 78 L32 77 L24 58 L23 42 L35 28 L55 27 L78 30 Z"
+  },
+  {
+    "iso_a2": "MD",
+    "iso_a3": "MDA",
+    "name": "Moldova",
+    "alt_names": [
+      "moldova",
+      "mda"
+    ],
+    "capital": "Chișinău",
+    "capital_coords": [
+      28.4,
+      47.4
+    ],
+    "point_on_feature": [
+      28.4,
+      47.4
+    ],
+    "continent": "Europe",
+    "subregion": "Eastern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 33846,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "ROU",
+      "UKR"
+    ],
+    "language_family": "Romance",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/md.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M79 50 L81 72 L55 75 L36 71 L24 58 L14 39 L32 23 L56 22 L68 37 Z"
+  },
+  {
+    "iso_a2": "UA",
+    "iso_a3": "UKR",
+    "name": "Ukraine",
+    "alt_names": [
+      "ukraine",
+      "ukr"
+    ],
+    "capital": "Kyiv",
+    "capital_coords": [
+      31.2,
+      48.4
+    ],
+    "point_on_feature": [
+      31.2,
+      48.4
+    ],
+    "continent": "Europe",
+    "subregion": "Eastern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 603500,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BLR",
+      "HUN",
+      "MDA",
+      "POL",
+      "ROU",
+      "RUS",
+      "SVK"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ua.svg",
+    "flag_colors": [
+      "#2563EB",
+      "#FACC15",
+      "#FACC15"
+    ],
+    "silhouette_path": "M92 50 L81 65 L66 73 L50 85 L35 72 L21 64 L9 50 L13 32 L33 25 L50 23 L64 30 L80 35 Z"
+  },
+  {
+    "iso_a2": "BY",
+    "iso_a3": "BLR",
+    "name": "Belarus",
+    "alt_names": [
+      "belarus",
+      "blr"
+    ],
+    "capital": "Minsk",
+    "capital_coords": [
+      27.9,
+      53.7
+    ],
+    "point_on_feature": [
+      27.9,
+      53.7
+    ],
+    "continent": "Europe",
+    "subregion": "Eastern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 207600,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "LTU",
+      "LVA",
+      "POL",
+      "RUS",
+      "UKR"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/by.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#15803D",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M90 50 L78 70 L56 78 L38 68 L27 57 L17 40 L32 24 L56 22 L81 28 Z"
+  },
+  {
+    "iso_a2": "LT",
+    "iso_a3": "LTU",
+    "name": "Lithuania",
+    "alt_names": [
+      "lithuania",
+      "ltu"
+    ],
+    "capital": "Vilnius",
+    "capital_coords": [
+      23.9,
+      55.2
+    ],
+    "point_on_feature": [
+      23.9,
+      55.2
+    ],
+    "continent": "Europe",
+    "subregion": "Northern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 65300,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BLR",
+      "LVA",
+      "POL",
+      "RUS"
+    ],
+    "language_family": "Baltic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/lt.svg",
+    "flag_colors": [
+      "#FACC15",
+      "#15803D",
+      "#DC2626"
+    ],
+    "silhouette_path": "M89 50 L75 68 L56 79 L31 79 L26 58 L20 41 L32 23 L55 28 L75 32 Z"
+  },
+  {
+    "iso_a2": "LV",
+    "iso_a3": "LVA",
+    "name": "Latvia",
+    "alt_names": [
+      "latvia",
+      "lva"
+    ],
+    "capital": "Riga",
+    "capital_coords": [
+      24.6,
+      56.9
+    ],
+    "point_on_feature": [
+      24.6,
+      56.9
+    ],
+    "continent": "Europe",
+    "subregion": "Northern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 64559,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BLR",
+      "EST",
+      "LTU",
+      "RUS"
+    ],
+    "language_family": "Baltic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/lv.svg",
+    "flag_colors": [
+      "#991B1B",
+      "#FFFFFF",
+      "#991B1B"
+    ],
+    "silhouette_path": "M86 50 L77 69 L56 77 L29 82 L22 59 L19 40 L33 26 L55 24 L81 28 Z"
+  },
+  {
+    "iso_a2": "EE",
+    "iso_a3": "EST",
+    "name": "Estonia",
+    "alt_names": [
+      "estonia",
+      "est"
+    ],
+    "capital": "Tallinn",
+    "capital_coords": [
+      25,
+      58.6
+    ],
+    "point_on_feature": [
+      25,
+      58.6
+    ],
+    "continent": "Europe",
+    "subregion": "Northern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 45227,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "LVA",
+      "RUS"
+    ],
+    "language_family": "Uralic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ee.svg",
+    "flag_colors": [
+      "#2563EB",
+      "#1E293B",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M93 50 L73 66 L54 71 L38 68 L16 60 L22 41 L35 29 L57 14 L80 29 Z"
+  },
+  {
+    "iso_a2": "RU",
+    "iso_a3": "RUS",
+    "name": "Russia",
+    "alt_names": [
+      "russia",
+      "rus"
+    ],
+    "capital": "Moscow",
+    "capital_coords": [
+      105.3,
+      61.5
+    ],
+    "point_on_feature": [
+      105.3,
+      61.5
+    ],
+    "continent": "Europe",
+    "subregion": "Eastern Europe",
+    "regions": [
+      "europe"
+    ],
+    "area_km2": 17098242,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AZE",
+      "BLR",
+      "CHN",
+      "EST",
+      "FIN",
+      "GEO",
+      "KAZ",
+      "LTU",
+      "LVA",
+      "MNG",
+      "NOR",
+      "POL",
+      "PRK",
+      "UKR"
+    ],
+    "language_family": "Slavic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ru.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#1D4ED8",
+      "#DC2626"
+    ],
+    "silhouette_path": "M75 50 L73 61 L69 78 L50 87 L29 82 L12 69 L14 50 L27 39 L30 21 L50 13 L71 20 L88 31 Z"
+  },
+  {
+    "iso_a2": "MA",
+    "iso_a3": "MAR",
+    "name": "Morocco",
+    "alt_names": [
+      "morocco",
+      "mar"
+    ],
+    "capital": "Rabat",
+    "capital_coords": [
+      -7.1,
+      31.8
+    ],
+    "point_on_feature": [
+      -7.1,
+      31.8
+    ],
+    "continent": "Africa",
+    "subregion": "Northern Africa",
+    "regions": [
+      "africa",
+      "atlantic_world",
+      "mena"
+    ],
+    "area_km2": 446550,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "DZA",
+      "ESH"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ma.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#15803D",
+      "#DC2626"
+    ],
+    "silhouette_path": "M84 50 L76 69 L55 72 L31 79 L26 58 L24 42 L36 30 L56 23 L69 36 Z"
+  },
+  {
+    "iso_a2": "EH",
+    "iso_a3": "ESH",
+    "name": "Western Sahara",
+    "alt_names": [
+      "western sahara",
+      "esh"
+    ],
+    "capital": "El Aaiún",
+    "capital_coords": [
+      -12.9,
+      24.2
+    ],
+    "point_on_feature": [
+      -12.9,
+      24.2
+    ],
+    "continent": "Africa",
+    "subregion": "Northern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 266000,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "DZA",
+      "MAR",
+      "MRT"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "disputed",
+    "recognition_note": "Disputed territory; borders & sovereignty remain contested internationally",
+    "flag_path": "/public/data/geo/flags/eh.svg",
+    "flag_colors": [
+      "#1E293B",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M94 50 L75 67 L56 79 L35 73 L14 61 L12 38 L33 25 L57 17 L74 33 Z"
+  },
+  {
+    "iso_a2": "DZ",
+    "iso_a3": "DZA",
+    "name": "Algeria",
+    "alt_names": [
+      "algeria",
+      "dza"
+    ],
+    "capital": "Algiers",
+    "capital_coords": [
+      1.7,
+      28
+    ],
+    "point_on_feature": [
+      1.7,
+      28
+    ],
+    "continent": "Africa",
+    "subregion": "Northern Africa",
+    "regions": [
+      "africa",
+      "mena"
+    ],
+    "area_km2": 2381741,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ESH",
+      "LBY",
+      "MAR",
+      "MLI",
+      "MRT",
+      "NER",
+      "TUN"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/dz.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M90 50 L77 63 L63 68 L50 72 L30 80 L21 64 L24 50 L29 40 L28 18 L50 29 L71 20 L77 37 Z"
+  },
+  {
+    "iso_a2": "TN",
+    "iso_a3": "TUN",
+    "name": "Tunisia",
+    "alt_names": [
+      "tunisia",
+      "tun"
+    ],
+    "capital": "Tunis",
+    "capital_coords": [
+      9.5,
+      33.9
+    ],
+    "point_on_feature": [
+      9.5,
+      33.9
+    ],
+    "continent": "Africa",
+    "subregion": "Northern Africa",
+    "regions": [
+      "africa",
+      "mena"
+    ],
+    "area_km2": 163610,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "DZA",
+      "LBY"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/tn.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M77 50 L68 63 L55 75 L35 73 L22 59 L23 42 L31 23 L56 22 L76 31 Z"
+  },
+  {
+    "iso_a2": "LY",
+    "iso_a3": "LBY",
+    "name": "Libya",
+    "alt_names": [
+      "libya",
+      "lby"
+    ],
+    "capital": "Tripoli",
+    "capital_coords": [
+      17.2,
+      26.3
+    ],
+    "point_on_feature": [
+      17.2,
+      26.3
+    ],
+    "continent": "Africa",
+    "subregion": "Northern Africa",
+    "regions": [
+      "africa",
+      "mena"
+    ],
+    "area_km2": 1759540,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "DZA",
+      "EGY",
+      "NER",
+      "SDN",
+      "TCD",
+      "TUN"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ly.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1E293B",
+      "#15803D"
+    ],
+    "silhouette_path": "M92 50 L86 68 L67 74 L50 77 L29 82 L23 63 L18 50 L23 37 L28 18 L50 13 L72 18 L82 34 Z"
+  },
+  {
+    "iso_a2": "EG",
+    "iso_a3": "EGY",
+    "name": "Egypt",
+    "alt_names": [
+      "egypt",
+      "egy"
+    ],
+    "capital": "Cairo",
+    "capital_coords": [
+      30.8,
+      26.8
+    ],
+    "point_on_feature": [
+      30.8,
+      26.8
+    ],
+    "continent": "Africa",
+    "subregion": "Northern Africa",
+    "regions": [
+      "africa",
+      "silk_road",
+      "mena"
+    ],
+    "area_km2": 1002450,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ISR",
+      "LBY",
+      "PSE",
+      "SDN"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/eg.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1E293B"
+    ],
+    "silhouette_path": "M74 50 L88 69 L71 81 L50 80 L30 80 L14 68 L6 50 L24 37 L28 18 L50 14 L69 22 L85 33 Z"
+  },
+  {
+    "iso_a2": "SD",
+    "iso_a3": "SDN",
+    "name": "Sudan",
+    "alt_names": [
+      "sudan",
+      "sdn"
+    ],
+    "capital": "Khartoum",
+    "capital_coords": [
+      30.2,
+      12.9
+    ],
+    "point_on_feature": [
+      30.2,
+      12.9
+    ],
+    "continent": "Africa",
+    "subregion": "Northern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 1886068,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "CAF",
+      "EGY",
+      "ERI",
+      "ETH",
+      "LBY",
+      "SSD",
+      "TCD"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sd.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M93 50 L74 62 L70 79 L50 76 L35 73 L14 67 L21 50 L12 31 L38 32 L50 28 L69 22 L77 37 Z"
+  },
+  {
+    "iso_a2": "SS",
+    "iso_a3": "SSD",
+    "name": "South Sudan",
+    "alt_names": [
+      "south sudan",
+      "ssd"
+    ],
+    "capital": "Juba",
+    "capital_coords": [
+      31.3,
+      6.9
+    ],
+    "point_on_feature": [
+      31.3,
+      6.9
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 619745,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CAF",
+      "COD",
+      "ETH",
+      "KEN",
+      "SDN",
+      "UGA"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ss.svg",
+    "flag_colors": [
+      "#1E293B",
+      "#DC2626",
+      "#15803D"
+    ],
+    "silhouette_path": "M85 50 L87 68 L68 77 L50 86 L37 69 L24 63 L6 50 L21 36 L30 21 L50 15 L71 19 L75 38 Z"
+  },
+  {
+    "iso_a2": "MR",
+    "iso_a3": "MRT",
+    "name": "Mauritania",
+    "alt_names": [
+      "mauritania",
+      "mrt"
+    ],
+    "capital": "Nouakchott",
+    "capital_coords": [
+      -10.9,
+      21
+    ],
+    "point_on_feature": [
+      -10.9,
+      21
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 1030700,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "DZA",
+      "ESH",
+      "MLI",
+      "SEN"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mr.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M88 50 L87 68 L68 77 L50 80 L33 76 L18 66 L24 50 L14 33 L32 24 L50 14 L66 27 L87 32 Z"
+  },
+  {
+    "iso_a2": "SN",
+    "iso_a3": "SEN",
+    "name": "Senegal",
+    "alt_names": [
+      "senegal",
+      "sen"
+    ],
+    "capital": "Dakar",
+    "capital_coords": [
+      -14.5,
+      14.5
+    ],
+    "point_on_feature": [
+      -14.5,
+      14.5
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa",
+      "atlantic_world"
+    ],
+    "area_km2": 196722,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "GIN",
+      "GMB",
+      "GNB",
+      "MLI",
+      "MRT"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sn.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M76 50 L69 64 L56 80 L32 77 L11 62 L25 42 L33 25 L57 14 L76 31 Z"
+  },
+  {
+    "iso_a2": "GM",
+    "iso_a3": "GMB",
+    "name": "Gambia",
+    "alt_names": [
+      "gambia",
+      "gmb"
+    ],
+    "capital": "Banjul",
+    "capital_coords": [
+      -15.3,
+      13.4
+    ],
+    "point_on_feature": [
+      -15.3,
+      13.4
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 10689,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "SEN"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/gm.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1D4ED8",
+      "#15803D"
+    ],
+    "silhouette_path": "M86 50 L75 67 L55 72 L31 78 L11 62 L25 42 L29 19 L56 23 L74 33 Z"
+  },
+  {
+    "iso_a2": "GW",
+    "iso_a3": "GNB",
+    "name": "Guinea-Bissau",
+    "alt_names": [
+      "guinea-bissau",
+      "gnb"
+    ],
+    "capital": "Bissau",
+    "capital_coords": [
+      -15.2,
+      11.8
+    ],
+    "point_on_feature": [
+      -15.2,
+      11.8
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 36125,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "GIN",
+      "SEN"
+    ],
+    "language_family": "Portuguese",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/gw.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#15803D"
+    ],
+    "silhouette_path": "M81 50 L74 67 L57 82 L34 74 L16 60 L17 40 L36 29 L55 25 L75 33 Z"
+  },
+  {
+    "iso_a2": "GN",
+    "iso_a3": "GIN",
+    "name": "Guinea",
+    "alt_names": [
+      "guinea",
+      "gin"
+    ],
+    "capital": "Conakry",
+    "capital_coords": [
+      -9.7,
+      9.9
+    ],
+    "point_on_feature": [
+      -9.7,
+      9.9
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 245857,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "CIV",
+      "GNB",
+      "LBR",
+      "MLI",
+      "SEN",
+      "SLE"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/gn.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#15803D"
+    ],
+    "silhouette_path": "M92 50 L70 64 L54 71 L31 78 L26 58 L9 37 L30 21 L56 21 L84 26 Z"
+  },
+  {
+    "iso_a2": "SL",
+    "iso_a3": "SLE",
+    "name": "Sierra Leone",
+    "alt_names": [
+      "sierra leone",
+      "sle"
+    ],
+    "capital": "Freetown",
+    "capital_coords": [
+      -11.8,
+      8.5
+    ],
+    "point_on_feature": [
+      -11.8,
+      8.5
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 71740,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "GIN",
+      "LBR"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sl.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M79 50 L80 71 L57 82 L32 77 L9 63 L27 43 L32 23 L54 30 L84 26 Z"
+  },
+  {
+    "iso_a2": "LR",
+    "iso_a3": "LBR",
+    "name": "Liberia",
+    "alt_names": [
+      "liberia",
+      "lbr"
+    ],
+    "capital": "Monrovia",
+    "capital_coords": [
+      -9.4,
+      6.4
+    ],
+    "point_on_feature": [
+      -9.4,
+      6.4
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 111369,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "CIV",
+      "GIN",
+      "SLE"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/lr.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M76 50 L73 66 L56 81 L32 77 L11 62 L27 43 L33 26 L54 29 L75 32 Z"
+  },
+  {
+    "iso_a2": "CI",
+    "iso_a3": "CIV",
+    "name": "Côte d'Ivoire",
+    "alt_names": [
+      "côte d'ivoire",
+      "civ"
+    ],
+    "capital": "Yamoussoukro",
+    "capital_coords": [
+      -5.5,
+      7.5
+    ],
+    "point_on_feature": [
+      -5.5,
+      7.5
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 322463,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BFA",
+      "GHA",
+      "GIN",
+      "LBR",
+      "MLI"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ci.svg",
+    "flag_colors": [
+      "#F97316",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M88 50 L80 71 L56 78 L38 68 L23 58 L15 39 L32 24 L57 17 L84 26 Z"
+  },
+  {
+    "iso_a2": "ML",
+    "iso_a3": "MLI",
+    "name": "Mali",
+    "alt_names": [
+      "mali",
+      "mli"
+    ],
+    "capital": "Bamako",
+    "capital_coords": [
+      -4,
+      17.6
+    ],
+    "point_on_feature": [
+      -4,
+      17.6
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 1240192,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "BFA",
+      "CIV",
+      "DZA",
+      "GIN",
+      "MRT",
+      "NER",
+      "SEN"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ml.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M87 50 L74 62 L71 81 L50 81 L36 71 L28 61 L8 50 L21 36 L36 29 L50 26 L64 30 L88 31 Z"
+  },
+  {
+    "iso_a2": "BF",
+    "iso_a3": "BFA",
+    "name": "Burkina Faso",
+    "alt_names": [
+      "burkina faso",
+      "bfa"
+    ],
+    "capital": "Ouagadougou",
+    "capital_coords": [
+      -1.6,
+      12.2
+    ],
+    "point_on_feature": [
+      -1.6,
+      12.2
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 272967,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "BEN",
+      "CIV",
+      "GHA",
+      "MLI",
+      "NER",
+      "TGO"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bf.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#15803D",
+      "#FACC15"
+    ],
+    "silhouette_path": "M79 50 L76 69 L57 84 L36 71 L16 60 L19 40 L38 32 L57 16 L81 28 Z"
+  },
+  {
+    "iso_a2": "GH",
+    "iso_a3": "GHA",
+    "name": "Ghana",
+    "alt_names": [
+      "ghana",
+      "gha"
+    ],
+    "capital": "Accra",
+    "capital_coords": [
+      -1,
+      7.9
+    ],
+    "point_on_feature": [
+      -1,
+      7.9
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa",
+      "atlantic_world"
+    ],
+    "area_km2": 238533,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BFA",
+      "CIV",
+      "TGO"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/gh.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#15803D"
+    ],
+    "silhouette_path": "M76 50 L75 67 L56 79 L30 80 L23 58 L19 40 L30 21 L54 29 L81 28 Z"
+  },
+  {
+    "iso_a2": "TG",
+    "iso_a3": "TGO",
+    "name": "Togo",
+    "alt_names": [
+      "togo",
+      "tgo"
+    ],
+    "capital": "Lomé",
+    "capital_coords": [
+      0.8,
+      8.6
+    ],
+    "point_on_feature": [
+      0.8,
+      8.6
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 56785,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BEN",
+      "BFA",
+      "GHA"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/tg.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M78 50 L74 67 L54 70 L28 82 L22 59 L22 41 L29 20 L57 17 L78 30 Z"
+  },
+  {
+    "iso_a2": "BJ",
+    "iso_a3": "BEN",
+    "name": "Benin",
+    "alt_names": [
+      "benin",
+      "ben"
+    ],
+    "capital": "Porto-Novo",
+    "capital_coords": [
+      2.3,
+      9.3
+    ],
+    "point_on_feature": [
+      2.3,
+      9.3
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa",
+      "atlantic_world"
+    ],
+    "area_km2": 112622,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BFA",
+      "NER",
+      "NGA",
+      "TGO"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bj.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M76 50 L71 65 L54 71 L28 82 L27 57 L10 37 L34 27 L57 14 L77 31 Z"
+  },
+  {
+    "iso_a2": "NE",
+    "iso_a3": "NER",
+    "name": "Niger",
+    "alt_names": [
+      "niger",
+      "ner"
+    ],
+    "capital": "Niamey",
+    "capital_coords": [
+      8.1,
+      17.6
+    ],
+    "point_on_feature": [
+      8.1,
+      17.6
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 1267000,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "BEN",
+      "BFA",
+      "DZA",
+      "LBY",
+      "MLI",
+      "NGA",
+      "TCD"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ne.svg",
+    "flag_colors": [
+      "#F97316",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M80 50 L82 66 L71 81 L50 75 L35 73 L24 63 L7 50 L12 31 L38 32 L50 29 L69 23 L88 31 Z"
+  },
+  {
+    "iso_a2": "NG",
+    "iso_a3": "NGA",
+    "name": "Nigeria",
+    "alt_names": [
+      "nigeria",
+      "nga"
+    ],
+    "capital": "Abuja",
+    "capital_coords": [
+      8.7,
+      9.1
+    ],
+    "point_on_feature": [
+      8.7,
+      9.1
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa",
+      "atlantic_world"
+    ],
+    "area_km2": 923768,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BEN",
+      "CMR",
+      "NER",
+      "TCD"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ng.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M87 50 L88 69 L62 68 L50 72 L32 77 L20 65 L17 50 L27 39 L36 30 L50 23 L63 31 L77 37 Z"
+  },
+  {
+    "iso_a2": "CV",
+    "iso_a3": "CPV",
+    "name": "Cabo Verde",
+    "alt_names": [
+      "cabo verde",
+      "cpv"
+    ],
+    "capital": "Praia",
+    "capital_coords": [
+      -23.6,
+      15.1
+    ],
+    "point_on_feature": [
+      -23.6,
+      15.1
+    ],
+    "continent": "Africa",
+    "subregion": "Western Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 4033,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Portuguese",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cv.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M85 50 L74 67 L55 75 L31 79 L20 59 L9 37 L37 32 L55 27 L75 33 Z"
+  },
+  {
+    "iso_a2": "TD",
+    "iso_a3": "TCD",
+    "name": "Chad",
+    "alt_names": [
+      "chad",
+      "tcd"
+    ],
+    "capital": "N'Djamena",
+    "capital_coords": [
+      18.7,
+      15.5
+    ],
+    "point_on_feature": [
+      18.7,
+      15.5
+    ],
+    "continent": "Africa",
+    "subregion": "Middle Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 1284000,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CAF",
+      "CMR",
+      "LBY",
+      "NER",
+      "NGA",
+      "SDN"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/td.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M80 50 L75 62 L63 68 L50 75 L37 70 L13 68 L9 50 L22 36 L30 21 L50 28 L70 21 L80 35 Z"
+  },
+  {
+    "iso_a2": "CM",
+    "iso_a3": "CMR",
+    "name": "Cameroon",
+    "alt_names": [
+      "cameroon",
+      "cmr"
+    ],
+    "capital": "Yaoundé",
+    "capital_coords": [
+      12.4,
+      7.4
+    ],
+    "point_on_feature": [
+      12.4,
+      7.4
+    ],
+    "continent": "Africa",
+    "subregion": "Middle Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 475442,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "CAF",
+      "COG",
+      "GAB",
+      "GNQ",
+      "NGA",
+      "TCD"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cm.svg",
+    "flag_colors": [
+      "#15803D",
+      "#DC2626",
+      "#FACC15"
+    ],
+    "silhouette_path": "M74 50 L75 68 L55 72 L35 72 L17 60 L10 37 L37 31 L54 30 L81 28 Z"
+  },
+  {
+    "iso_a2": "CF",
+    "iso_a3": "CAF",
+    "name": "Central African Republic",
+    "alt_names": [
+      "central african republic",
+      "caf"
+    ],
+    "capital": "Bangui",
+    "capital_coords": [
+      20.9,
+      6.6
+    ],
+    "point_on_feature": [
+      20.9,
+      6.6
+    ],
+    "continent": "Africa",
+    "subregion": "Middle Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 622984,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CMR",
+      "COD",
+      "COG",
+      "SDN",
+      "SSD",
+      "TCD"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cf.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M80 50 L88 69 L68 76 L50 80 L31 79 L26 62 L8 50 L28 39 L29 20 L50 25 L72 18 L85 33 Z"
+  },
+  {
+    "iso_a2": "GQ",
+    "iso_a3": "GNQ",
+    "name": "Equatorial Guinea",
+    "alt_names": [
+      "equatorial guinea",
+      "gnq"
+    ],
+    "capital": "Malabo",
+    "capital_coords": [
+      10.3,
+      1.7
+    ],
+    "point_on_feature": [
+      10.3,
+      1.7
+    ],
+    "continent": "Africa",
+    "subregion": "Middle Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 28051,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "CMR",
+      "GAB"
+    ],
+    "language_family": "Spanish",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/gq.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M86 50 L70 64 L57 85 L28 82 L16 60 L10 37 L28 18 L56 22 L75 33 Z"
+  },
+  {
+    "iso_a2": "GA",
+    "iso_a3": "GAB",
+    "name": "Gabon",
+    "alt_names": [
+      "gabon",
+      "gab"
+    ],
+    "capital": "Libreville",
+    "capital_coords": [
+      11.6,
+      -0.8
+    ],
+    "point_on_feature": [
+      11.6,
+      -0.8
+    ],
+    "continent": "Africa",
+    "subregion": "Middle Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 267668,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "CMR",
+      "COG",
+      "GNQ"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ga.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M94 50 L77 69 L57 86 L31 79 L11 62 L25 42 L35 29 L55 24 L70 36 Z"
+  },
+  {
+    "iso_a2": "CG",
+    "iso_a3": "COG",
+    "name": "Republic of the Congo",
+    "alt_names": [
+      "republic of the congo",
+      "cog"
+    ],
+    "capital": "Brazzaville",
+    "capital_coords": [
+      15.8,
+      -0.2
+    ],
+    "point_on_feature": [
+      15.8,
+      -0.2
+    ],
+    "continent": "Africa",
+    "subregion": "Middle Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 342000,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AGO",
+      "CAF",
+      "CMR",
+      "COD",
+      "GAB"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cg.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M77 50 L71 65 L56 78 L38 68 L21 59 L14 39 L37 32 L55 24 L78 30 Z"
+  },
+  {
+    "iso_a2": "CD",
+    "iso_a3": "COD",
+    "name": "Democratic Republic of the Congo",
+    "alt_names": [
+      "democratic republic of the congo",
+      "cod"
+    ],
+    "capital": "Kinshasa",
+    "capital_coords": [
+      21.8,
+      -4
+    ],
+    "point_on_feature": [
+      21.8,
+      -4
+    ],
+    "continent": "Africa",
+    "subregion": "Middle Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 2344858,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AGO",
+      "BDI",
+      "CAF",
+      "COG",
+      "RWA",
+      "SSD",
+      "TZA",
+      "UGA",
+      "ZMB"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cd.svg",
+    "flag_colors": [
+      "#0EA5E9",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M82 50 L78 64 L62 68 L50 73 L33 76 L27 61 L21 50 L13 32 L28 18 L50 21 L63 31 L88 31 Z"
+  },
+  {
+    "iso_a2": "ST",
+    "iso_a3": "STP",
+    "name": "São Tomé and Príncipe",
+    "alt_names": [
+      "são tomé and príncipe",
+      "stp"
+    ],
+    "capital": "São Tomé",
+    "capital_coords": [
+      6.6,
+      0.2
+    ],
+    "point_on_feature": [
+      6.6,
+      0.2
+    ],
+    "continent": "Africa",
+    "subregion": "Middle Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 964,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Portuguese",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/st.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M87 50 L81 72 L57 86 L37 70 L24 58 L12 38 L35 29 L56 21 L77 31 Z"
+  },
+  {
+    "iso_a2": "ER",
+    "iso_a3": "ERI",
+    "name": "Eritrea",
+    "alt_names": [
+      "eritrea",
+      "eri"
+    ],
+    "capital": "Asmara",
+    "capital_coords": [
+      39.8,
+      15.2
+    ],
+    "point_on_feature": [
+      39.8,
+      15.2
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 117600,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "DJI",
+      "ETH",
+      "SDN"
+    ],
+    "language_family": "Semitic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/er.svg",
+    "flag_colors": [
+      "#15803D",
+      "#DC2626",
+      "#38BDF8"
+    ],
+    "silhouette_path": "M89 50 L71 65 L55 73 L37 70 L13 61 L22 41 L35 29 L54 30 L78 30 Z"
+  },
+  {
+    "iso_a2": "DJ",
+    "iso_a3": "DJI",
+    "name": "Djibouti",
+    "alt_names": [
+      "djibouti",
+      "dji"
+    ],
+    "capital": "Djibouti",
+    "capital_coords": [
+      42.6,
+      11.8
+    ],
+    "point_on_feature": [
+      42.6,
+      11.8
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 23200,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ERI",
+      "ETH",
+      "SOM"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/dj.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#15803D",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M85 50 L78 70 L57 83 L37 70 L17 60 L14 39 L33 26 L56 22 L79 29 Z"
+  },
+  {
+    "iso_a2": "ET",
+    "iso_a3": "ETH",
+    "name": "Ethiopia",
+    "alt_names": [
+      "ethiopia",
+      "eth"
+    ],
+    "capital": "Addis Ababa",
+    "capital_coords": [
+      40.5,
+      9.1
+    ],
+    "point_on_feature": [
+      40.5,
+      9.1
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 1104300,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "DJI",
+      "ERI",
+      "KEN",
+      "SDN",
+      "SOM",
+      "SSD"
+    ],
+    "language_family": "Semitic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/et.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M92 50 L81 65 L67 74 L50 76 L30 79 L24 63 L10 50 L21 36 L33 25 L50 19 L64 30 L72 39 Z"
+  },
+  {
+    "iso_a2": "SO",
+    "iso_a3": "SOM",
+    "name": "Somalia",
+    "alt_names": [
+      "somalia",
+      "som"
+    ],
+    "capital": "Mogadishu",
+    "capital_coords": [
+      46.2,
+      5.2
+    ],
+    "point_on_feature": [
+      46.2,
+      5.2
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 637657,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "DJI",
+      "ETH",
+      "KEN"
+    ],
+    "language_family": "Cushitic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/so.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#FFFFFF",
+      "#38BDF8"
+    ],
+    "silhouette_path": "M79 50 L87 68 L63 68 L50 81 L30 79 L20 65 L23 50 L12 31 L29 19 L50 23 L67 25 L73 39 Z"
+  },
+  {
+    "iso_a2": "KE",
+    "iso_a3": "KEN",
+    "name": "Kenya",
+    "alt_names": [
+      "kenya",
+      "ken"
+    ],
+    "capital": "Nairobi",
+    "capital_coords": [
+      37.9,
+      0
+    ],
+    "point_on_feature": [
+      37.9,
+      0
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 580367,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ETH",
+      "SOM",
+      "SSD",
+      "TZA",
+      "UGA"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ke.svg",
+    "flag_colors": [
+      "#1E293B",
+      "#DC2626",
+      "#15803D"
+    ],
+    "silhouette_path": "M75 50 L87 68 L71 81 L50 76 L29 81 L23 63 L11 50 L12 31 L37 32 L50 19 L65 28 L81 35 Z"
+  },
+  {
+    "iso_a2": "UG",
+    "iso_a3": "UGA",
+    "name": "Uganda",
+    "alt_names": [
+      "uganda",
+      "uga"
+    ],
+    "capital": "Kampala",
+    "capital_coords": [
+      32.3,
+      1.4
+    ],
+    "point_on_feature": [
+      32.3,
+      1.4
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 241550,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "COD",
+      "KEN",
+      "RWA",
+      "SSD",
+      "TZA"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ug.svg",
+    "flag_colors": [
+      "#1E293B",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M82 50 L77 69 L57 84 L33 75 L15 61 L11 38 L29 20 L55 27 L71 35 Z"
+  },
+  {
+    "iso_a2": "RW",
+    "iso_a3": "RWA",
+    "name": "Rwanda",
+    "alt_names": [
+      "rwanda",
+      "rwa"
+    ],
+    "capital": "Kigali",
+    "capital_coords": [
+      29.9,
+      -1.9
+    ],
+    "point_on_feature": [
+      29.9,
+      -1.9
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 26338,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "BDI",
+      "COD",
+      "TZA",
+      "UGA"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/rw.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#FACC15",
+      "#15803D"
+    ],
+    "silhouette_path": "M88 50 L82 73 L56 81 L33 75 L18 60 L20 41 L31 22 L57 15 L76 31 Z"
+  },
+  {
+    "iso_a2": "BI",
+    "iso_a3": "BDI",
+    "name": "Burundi",
+    "alt_names": [
+      "burundi",
+      "bdi"
+    ],
+    "capital": "Gitega",
+    "capital_coords": [
+      29.9,
+      -3.4
+    ],
+    "point_on_feature": [
+      29.9,
+      -3.4
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 27834,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "COD",
+      "RWA",
+      "TZA"
+    ],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bi.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#15803D",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M75 50 L81 72 L56 79 L33 76 L21 59 L15 39 L35 29 L54 30 L81 28 Z"
+  },
+  {
+    "iso_a2": "TZ",
+    "iso_a3": "TZA",
+    "name": "Tanzania",
+    "alt_names": [
+      "tanzania",
+      "tza"
+    ],
+    "capital": "Dodoma",
+    "capital_coords": [
+      34.9,
+      -6.4
+    ],
+    "point_on_feature": [
+      34.9,
+      -6.4
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 945087,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BDI",
+      "COD",
+      "KEN",
+      "MOZ",
+      "MWI",
+      "RWA",
+      "UGA",
+      "ZMB"
+    ],
+    "language_family": "Swahili",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/tz.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#38BDF8"
+    ],
+    "silhouette_path": "M92 50 L80 65 L71 81 L50 86 L29 82 L23 63 L17 50 L26 38 L30 21 L50 16 L69 22 L76 37 Z"
+  },
+  {
+    "iso_a2": "AO",
+    "iso_a3": "AGO",
+    "name": "Angola",
+    "alt_names": [
+      "angola",
+      "ago"
+    ],
+    "capital": "Luanda",
+    "capital_coords": [
+      17.9,
+      -11.2
+    ],
+    "point_on_feature": [
+      17.9,
+      -11.2
+    ],
+    "continent": "Africa",
+    "subregion": "Middle Africa",
+    "regions": [
+      "africa",
+      "atlantic_world"
+    ],
+    "area_km2": 1246700,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "COD",
+      "COG",
+      "NAM",
+      "ZMB"
+    ],
+    "language_family": "Portuguese",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ao.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1E293B",
+      "#FACC15"
+    ],
+    "silhouette_path": "M89 50 L75 62 L71 80 L50 79 L37 69 L21 64 L25 50 L21 36 L33 25 L50 24 L67 26 L74 38 Z"
+  },
+  {
+    "iso_a2": "ZM",
+    "iso_a3": "ZMB",
+    "name": "Zambia",
+    "alt_names": [
+      "zambia",
+      "zmb"
+    ],
+    "capital": "Lusaka",
+    "capital_coords": [
+      27.8,
+      -13.1
+    ],
+    "point_on_feature": [
+      27.8,
+      -13.1
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 752612,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "AGO",
+      "BWA",
+      "COD",
+      "MOZ",
+      "MWI",
+      "NAM",
+      "TZA",
+      "ZWE"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/zm.svg",
+    "flag_colors": [
+      "#15803D",
+      "#F97316",
+      "#DC2626"
+    ],
+    "silhouette_path": "M92 50 L86 68 L71 81 L50 77 L34 74 L21 64 L21 50 L27 39 L35 28 L50 18 L63 31 L81 35 Z"
+  },
+  {
+    "iso_a2": "MW",
+    "iso_a3": "MWI",
+    "name": "Malawi",
+    "alt_names": [
+      "malawi",
+      "mwi"
+    ],
+    "capital": "Lilongwe",
+    "capital_coords": [
+      34.3,
+      -13.3
+    ],
+    "point_on_feature": [
+      34.3,
+      -13.3
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 118484,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "MOZ",
+      "TZA",
+      "ZMB"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mw.svg",
+    "flag_colors": [
+      "#1E293B",
+      "#DC2626",
+      "#15803D"
+    ],
+    "silhouette_path": "M89 50 L71 65 L55 72 L29 82 L13 61 L16 40 L37 31 L55 25 L73 34 Z"
+  },
+  {
+    "iso_a2": "MZ",
+    "iso_a3": "MOZ",
+    "name": "Mozambique",
+    "alt_names": [
+      "mozambique",
+      "moz"
+    ],
+    "capital": "Maputo",
+    "capital_coords": [
+      35.5,
+      -18.7
+    ],
+    "point_on_feature": [
+      35.5,
+      -18.7
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 801590,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "MWI",
+      "SWZ",
+      "TZA",
+      "ZAF",
+      "ZMB",
+      "ZWE"
+    ],
+    "language_family": "Portuguese",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mz.svg",
+    "flag_colors": [
+      "#15803D",
+      "#1E293B",
+      "#FACC15"
+    ],
+    "silhouette_path": "M74 50 L78 64 L64 71 L50 76 L32 77 L18 66 L18 50 L29 40 L35 28 L50 13 L70 21 L75 38 Z"
+  },
+  {
+    "iso_a2": "ZW",
+    "iso_a3": "ZWE",
+    "name": "Zimbabwe",
+    "alt_names": [
+      "zimbabwe",
+      "zwe"
+    ],
+    "capital": "Harare",
+    "capital_coords": [
+      29.2,
+      -19
+    ],
+    "point_on_feature": [
+      29.2,
+      -19
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 390757,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "BWA",
+      "MOZ",
+      "ZAF",
+      "ZMB"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/zw.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M74 50 L69 64 L55 72 L36 71 L18 60 L21 41 L29 20 L54 29 L73 34 Z"
+  },
+  {
+    "iso_a2": "NA",
+    "iso_a3": "NAM",
+    "name": "Namibia",
+    "alt_names": [
+      "namibia",
+      "nam"
+    ],
+    "capital": "Windhoek",
+    "capital_coords": [
+      18.5,
+      -22.9
+    ],
+    "point_on_feature": [
+      18.5,
+      -22.9
+    ],
+    "continent": "Africa",
+    "subregion": "Southern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 825615,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AGO",
+      "BWA",
+      "ZAF",
+      "ZMB"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/na.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#DC2626",
+      "#15803D"
+    ],
+    "silhouette_path": "M89 50 L83 66 L72 82 L50 76 L31 78 L14 68 L16 50 L14 33 L32 24 L50 13 L72 18 L84 33 Z"
+  },
+  {
+    "iso_a2": "BW",
+    "iso_a3": "BWA",
+    "name": "Botswana",
+    "alt_names": [
+      "botswana",
+      "bwa"
+    ],
+    "capital": "Gaborone",
+    "capital_coords": [
+      24.7,
+      -22.3
+    ],
+    "point_on_feature": [
+      24.7,
+      -22.3
+    ],
+    "continent": "Africa",
+    "subregion": "Southern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 581730,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "NAM",
+      "ZAF",
+      "ZMB",
+      "ZWE"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bw.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#1E293B",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M87 50 L84 67 L64 70 L50 74 L33 75 L12 69 L23 50 L23 37 L32 24 L50 19 L69 22 L73 39 Z"
+  },
+  {
+    "iso_a2": "ZA",
+    "iso_a3": "ZAF",
+    "name": "South Africa",
+    "alt_names": [
+      "south africa",
+      "zaf"
+    ],
+    "capital": "Pretoria",
+    "capital_coords": [
+      22.9,
+      -30.6
+    ],
+    "point_on_feature": [
+      22.9,
+      -30.6
+    ],
+    "continent": "Africa",
+    "subregion": "Southern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 1221037,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BWA",
+      "LSO",
+      "MOZ",
+      "NAM",
+      "SWZ",
+      "ZWE"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/za.svg",
+    "flag_colors": [
+      "#15803D",
+      "#DC2626",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M79 50 L75 62 L71 80 L50 76 L35 73 L18 66 L23 50 L24 37 L31 22 L50 22 L64 30 L79 36 Z"
+  },
+  {
+    "iso_a2": "SZ",
+    "iso_a3": "SWZ",
+    "name": "Eswatini",
+    "alt_names": [
+      "eswatini",
+      "swz"
+    ],
+    "capital": "Mbabane",
+    "capital_coords": [
+      31.5,
+      -26.5
+    ],
+    "point_on_feature": [
+      31.5,
+      -26.5
+    ],
+    "continent": "Africa",
+    "subregion": "Southern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 17364,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "MOZ",
+      "ZAF"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sz.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M84 50 L83 73 L56 79 L30 80 L26 58 L11 38 L29 20 L56 19 L78 30 Z"
+  },
+  {
+    "iso_a2": "LS",
+    "iso_a3": "LSO",
+    "name": "Lesotho",
+    "alt_names": [
+      "lesotho",
+      "lso"
+    ],
+    "capital": "Maseru",
+    "capital_coords": [
+      28.2,
+      -29.6
+    ],
+    "point_on_feature": [
+      28.2,
+      -29.6
+    ],
+    "continent": "Africa",
+    "subregion": "Southern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 30355,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "ZAF"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ls.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M94 50 L80 71 L57 85 L36 71 L23 58 L18 40 L34 27 L56 20 L78 30 Z"
+  },
+  {
+    "iso_a2": "MG",
+    "iso_a3": "MDG",
+    "name": "Madagascar",
+    "alt_names": [
+      "madagascar",
+      "mdg"
+    ],
+    "capital": "Antananarivo",
+    "capital_coords": [
+      46.9,
+      -18.8
+    ],
+    "point_on_feature": [
+      46.9,
+      -18.8
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 587041,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "French",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mg.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC2626",
+      "#15803D"
+    ],
+    "silhouette_path": "M88 50 L74 62 L69 78 L50 86 L35 72 L14 68 L25 50 L21 36 L38 32 L50 15 L65 28 L80 35 Z"
+  },
+  {
+    "iso_a2": "KM",
+    "iso_a3": "COM",
+    "name": "Comoros",
+    "alt_names": [
+      "comoros",
+      "com"
+    ],
+    "capital": "Moroni",
+    "capital_coords": [
+      43.3,
+      -11.6
+    ],
+    "point_on_feature": [
+      43.3,
+      -11.6
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 1862,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/km.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M91 50 L70 64 L55 76 L32 77 L19 60 L14 39 L35 28 L55 26 L69 36 Z"
+  },
+  {
+    "iso_a2": "MU",
+    "iso_a3": "MUS",
+    "name": "Mauritius",
+    "alt_names": [
+      "mauritius",
+      "mus"
+    ],
+    "capital": "Port Louis",
+    "capital_coords": [
+      57.6,
+      -20.3
+    ],
+    "point_on_feature": [
+      57.6,
+      -20.3
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 2040,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mu.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1D4ED8",
+      "#FACC15"
+    ],
+    "silhouette_path": "M79 50 L76 69 L57 85 L34 74 L16 60 L13 39 L33 26 L55 24 L68 37 Z"
+  },
+  {
+    "iso_a2": "SC",
+    "iso_a3": "SYC",
+    "name": "Seychelles",
+    "alt_names": [
+      "seychelles",
+      "syc"
+    ],
+    "capital": "Victoria",
+    "capital_coords": [
+      55.5,
+      -4.7
+    ],
+    "point_on_feature": [
+      55.5,
+      -4.7
+    ],
+    "continent": "Africa",
+    "subregion": "Eastern Africa",
+    "regions": [
+      "africa"
+    ],
+    "area_km2": 452,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sc.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M75 50 L72 66 L57 86 L32 77 L19 60 L20 41 L34 26 L57 16 L82 27 Z"
+  },
+  {
+    "iso_a2": "TR",
+    "iso_a3": "TUR",
+    "name": "Turkey",
+    "alt_names": [
+      "turkey",
+      "tur"
+    ],
+    "capital": "Ankara",
+    "capital_coords": [
+      35.2,
+      39
+    ],
+    "point_on_feature": [
+      35.2,
+      39
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "silk_road",
+      "mena"
+    ],
+    "area_km2": 783562,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ARM",
+      "AZE",
+      "BGR",
+      "GEO",
+      "GRC",
+      "IRN",
+      "IRQ",
+      "SYR"
+    ],
+    "language_family": "Turkic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/tr.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M77 50 L81 65 L66 73 L50 85 L34 74 L25 62 L13 50 L18 34 L28 18 L50 21 L67 26 L76 37 Z"
+  },
+  {
+    "iso_a2": "CY",
+    "iso_a3": "CYP",
+    "name": "Cyprus",
+    "alt_names": [
+      "cyprus",
+      "cyp"
+    ],
+    "capital": "Nicosia",
+    "capital_coords": [
+      33.4,
+      35.1
+    ],
+    "point_on_feature": [
+      33.4,
+      35.1
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 9251,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Greek",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cy.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#F97316",
+      "#15803D"
+    ],
+    "silhouette_path": "M80 50 L75 67 L57 86 L32 77 L15 61 L24 42 L36 30 L57 17 L73 34 Z"
+  },
+  {
+    "iso_a2": "GE",
+    "iso_a3": "GEO",
+    "name": "Georgia",
+    "alt_names": [
+      "georgia",
+      "geo"
+    ],
+    "capital": "Tbilisi",
+    "capital_coords": [
+      43.4,
+      42.3
+    ],
+    "point_on_feature": [
+      43.4,
+      42.3
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 69700,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ARM",
+      "AZE",
+      "RUS",
+      "TUR"
+    ],
+    "language_family": "Kartvelian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ge.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC2626",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M94 50 L71 65 L55 72 L31 79 L26 58 L25 42 L31 23 L56 21 L68 37 Z"
+  },
+  {
+    "iso_a2": "AM",
+    "iso_a3": "ARM",
+    "name": "Armenia",
+    "alt_names": [
+      "armenia",
+      "arm"
+    ],
+    "capital": "Yerevan",
+    "capital_coords": [
+      45,
+      40.1
+    ],
+    "point_on_feature": [
+      45,
+      40.1
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 29743,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "AZE",
+      "GEO",
+      "IRN",
+      "TUR"
+    ],
+    "language_family": "Indo-European",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/am.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1D4ED8",
+      "#F97316"
+    ],
+    "silhouette_path": "M87 50 L84 74 L58 87 L28 82 L22 59 L12 38 L28 18 L55 27 L77 31 Z"
+  },
+  {
+    "iso_a2": "AZ",
+    "iso_a3": "AZE",
+    "name": "Azerbaijan",
+    "alt_names": [
+      "azerbaijan",
+      "aze"
+    ],
+    "capital": "Baku",
+    "capital_coords": [
+      47.6,
+      40.1
+    ],
+    "point_on_feature": [
+      47.6,
+      40.1
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 86600,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "ARM",
+      "GEO",
+      "IRN",
+      "RUS",
+      "TUR"
+    ],
+    "language_family": "Turkic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/az.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#DC2626",
+      "#15803D"
+    ],
+    "silhouette_path": "M89 50 L74 67 L55 73 L34 74 L11 62 L21 41 L28 18 L54 30 L75 33 Z"
+  },
+  {
+    "iso_a2": "SY",
+    "iso_a3": "SYR",
+    "name": "Syria",
+    "alt_names": [
+      "syria",
+      "syr"
+    ],
+    "capital": "Damascus",
+    "capital_coords": [
+      39,
+      34.8
+    ],
+    "point_on_feature": [
+      39,
+      34.8
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "silk_road",
+      "mena"
+    ],
+    "area_km2": 185180,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "IRQ",
+      "ISR",
+      "JOR",
+      "LBN",
+      "TUR"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sy.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1E293B"
+    ],
+    "silhouette_path": "M83 50 L75 68 L55 75 L38 68 L23 58 L13 39 L38 32 L56 20 L83 27 Z"
+  },
+  {
+    "iso_a2": "LB",
+    "iso_a3": "LBN",
+    "name": "Lebanon",
+    "alt_names": [
+      "lebanon",
+      "lbn"
+    ],
+    "capital": "Beirut",
+    "capital_coords": [
+      35.9,
+      33.9
+    ],
+    "point_on_feature": [
+      35.9,
+      33.9
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 10452,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ISR",
+      "SYR"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/lb.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M81 50 L79 71 L55 76 L32 77 L19 60 L14 39 L31 22 L56 20 L81 28 Z"
+  },
+  {
+    "iso_a2": "IL",
+    "iso_a3": "ISR",
+    "name": "Israel",
+    "alt_names": [
+      "israel",
+      "isr"
+    ],
+    "capital": "Jerusalem",
+    "capital_coords": [
+      34.9,
+      31
+    ],
+    "point_on_feature": [
+      34.9,
+      31
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 20770,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "EGY",
+      "JOR",
+      "LBN",
+      "PSE",
+      "SYR"
+    ],
+    "language_family": "Semitic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/il.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#1D4ED8",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M76 50 L80 71 L57 85 L37 70 L20 59 L11 38 L30 21 L55 26 L77 31 Z"
+  },
+  {
+    "iso_a2": "PS",
+    "iso_a3": "PSE",
+    "name": "Palestine",
+    "alt_names": [
+      "palestine",
+      "pse"
+    ],
+    "capital": "Ramallah",
+    "capital_coords": [
+      35.2,
+      31.9
+    ],
+    "point_on_feature": [
+      35.2,
+      31.9
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 6220,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "EGY",
+      "ISR",
+      "JOR"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "observer",
+    "recognition_note": "UN Non-Member Observer State (Natural Earth / ISO)",
+    "flag_path": "/public/data/geo/flags/ps.svg",
+    "flag_colors": [
+      "#1E293B",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M74 50 L80 71 L56 78 L31 78 L22 59 L25 42 L35 28 L55 25 L73 34 Z"
+  },
+  {
+    "iso_a2": "JO",
+    "iso_a3": "JOR",
+    "name": "Jordan",
+    "alt_names": [
+      "jordan",
+      "jor"
+    ],
+    "capital": "Amman",
+    "capital_coords": [
+      36.2,
+      30.6
+    ],
+    "point_on_feature": [
+      36.2,
+      30.6
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 89342,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "IRQ",
+      "ISR",
+      "PSE",
+      "SAU",
+      "SYR"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/jo.svg",
+    "flag_colors": [
+      "#1E293B",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M94 50 L74 67 L56 81 L34 74 L17 60 L24 42 L32 24 L56 22 L80 29 Z"
+  },
+  {
+    "iso_a2": "IQ",
+    "iso_a3": "IRQ",
+    "name": "Iraq",
+    "alt_names": [
+      "iraq",
+      "irq"
+    ],
+    "capital": "Baghdad",
+    "capital_coords": [
+      43.7,
+      33.2
+    ],
+    "point_on_feature": [
+      43.7,
+      33.2
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "silk_road",
+      "mena"
+    ],
+    "area_km2": 438317,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "IRN",
+      "JOR",
+      "KWT",
+      "SAU",
+      "SYR",
+      "TUR"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/iq.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1E293B"
+    ],
+    "silhouette_path": "M93 50 L81 72 L54 70 L29 81 L9 63 L24 42 L30 21 L57 17 L81 28 Z"
+  },
+  {
+    "iso_a2": "KW",
+    "iso_a3": "KWT",
+    "name": "Kuwait",
+    "alt_names": [
+      "kuwait",
+      "kwt"
+    ],
+    "capital": "Kuwait City",
+    "capital_coords": [
+      47.5,
+      29.3
+    ],
+    "point_on_feature": [
+      47.5,
+      29.3
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 17818,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "IRQ",
+      "SAU"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/kw.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M89 50 L71 65 L57 83 L30 79 L23 58 L11 38 L32 23 L57 18 L81 28 Z"
+  },
+  {
+    "iso_a2": "SA",
+    "iso_a3": "SAU",
+    "name": "Saudi Arabia",
+    "alt_names": [
+      "saudi arabia",
+      "sau"
+    ],
+    "capital": "Riyadh",
+    "capital_coords": [
+      45.1,
+      23.9
+    ],
+    "point_on_feature": [
+      45.1,
+      23.9
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 2149690,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ARE",
+      "IRQ",
+      "JOR",
+      "KWT",
+      "OMN",
+      "QAT",
+      "YEM"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sa.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M83 50 L81 65 L66 73 L50 84 L34 74 L28 61 L11 50 L14 33 L29 19 L50 25 L68 23 L80 35 Z"
+  },
+  {
+    "iso_a2": "BH",
+    "iso_a3": "BHR",
+    "name": "Bahrain",
+    "alt_names": [
+      "bahrain",
+      "bhr"
+    ],
+    "capital": "Manama",
+    "capital_coords": [
+      50.55,
+      26.07
+    ],
+    "point_on_feature": [
+      50.55,
+      26.07
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 765,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bh.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC2626",
+      "#DC2626"
+    ],
+    "silhouette_path": "M80 50 L76 69 L55 76 L38 68 L25 58 L23 42 L31 22 L55 28 L81 28 Z"
+  },
+  {
+    "iso_a2": "QA",
+    "iso_a3": "QAT",
+    "name": "Qatar",
+    "alt_names": [
+      "qatar",
+      "qat"
+    ],
+    "capital": "Doha",
+    "capital_coords": [
+      51.2,
+      25.4
+    ],
+    "point_on_feature": [
+      51.2,
+      25.4
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 11586,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "SAU"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/qa.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#881337",
+      "#881337"
+    ],
+    "silhouette_path": "M74 50 L76 69 L55 74 L29 81 L16 60 L25 42 L38 32 L56 21 L84 26 Z"
+  },
+  {
+    "iso_a2": "AE",
+    "iso_a3": "ARE",
+    "name": "United Arab Emirates",
+    "alt_names": [
+      "united arab emirates",
+      "are"
+    ],
+    "capital": "Abu Dhabi",
+    "capital_coords": [
+      53.8,
+      23.4
+    ],
+    "point_on_feature": [
+      53.8,
+      23.4
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 83600,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "OMN",
+      "SAU"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ae.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#15803D",
+      "#1E293B"
+    ],
+    "silhouette_path": "M79 50 L78 70 L57 83 L38 68 L22 59 L14 39 L29 20 L56 19 L78 30 Z"
+  },
+  {
+    "iso_a2": "OM",
+    "iso_a3": "OMN",
+    "name": "Oman",
+    "alt_names": [
+      "oman",
+      "omn"
+    ],
+    "capital": "Muscat",
+    "capital_coords": [
+      55.9,
+      21.5
+    ],
+    "point_on_feature": [
+      55.9,
+      21.5
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 309500,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "ARE",
+      "SAU",
+      "YEM"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/om.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M89 50 L84 74 L57 82 L34 74 L13 61 L14 39 L38 32 L57 14 L70 36 Z"
+  },
+  {
+    "iso_a2": "YE",
+    "iso_a3": "YEM",
+    "name": "Yemen",
+    "alt_names": [
+      "yemen",
+      "yem"
+    ],
+    "capital": "Sana'a",
+    "capital_coords": [
+      48.5,
+      15.6
+    ],
+    "point_on_feature": [
+      48.5,
+      15.6
+    ],
+    "continent": "Asia",
+    "subregion": "Western Asia",
+    "regions": [
+      "asia",
+      "mena"
+    ],
+    "area_km2": 527968,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "OMN",
+      "SAU"
+    ],
+    "language_family": "Arabic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ye.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1E293B"
+    ],
+    "silhouette_path": "M93 50 L85 67 L64 70 L50 77 L30 80 L27 61 L20 50 L22 36 L37 32 L50 13 L66 26 L77 37 Z"
+  },
+  {
+    "iso_a2": "IR",
+    "iso_a3": "IRN",
+    "name": "Iran",
+    "alt_names": [
+      "iran",
+      "irn"
+    ],
+    "capital": "Tehran",
+    "capital_coords": [
+      53.7,
+      32.4
+    ],
+    "point_on_feature": [
+      53.7,
+      32.4
+    ],
+    "continent": "Asia",
+    "subregion": "Southern Asia",
+    "regions": [
+      "asia",
+      "silk_road",
+      "mena"
+    ],
+    "area_km2": 1648195,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AFG",
+      "ARM",
+      "AZE",
+      "IRQ",
+      "PAK",
+      "TKM",
+      "TUR"
+    ],
+    "language_family": "Indo-Iranian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ir.svg",
+    "flag_colors": [
+      "#15803D",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M88 50 L83 66 L64 70 L50 79 L32 77 L13 68 L14 50 L16 33 L32 24 L50 29 L64 29 L85 33 Z"
+  },
+  {
+    "iso_a2": "KZ",
+    "iso_a3": "KAZ",
+    "name": "Kazakhstan",
+    "alt_names": [
+      "kazakhstan",
+      "kaz"
+    ],
+    "capital": "Astana",
+    "capital_coords": [
+      66.9,
+      48
+    ],
+    "point_on_feature": [
+      66.9,
+      48
+    ],
+    "continent": "Asia",
+    "subregion": "Central Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 2724900,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CHN",
+      "KGZ",
+      "RUS",
+      "TKM",
+      "UZB"
+    ],
+    "language_family": "Turkic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/kz.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#FACC15",
+      "#38BDF8"
+    ],
+    "silhouette_path": "M86 50 L78 64 L69 78 L50 85 L37 70 L23 63 L19 50 L17 34 L32 23 L50 18 L66 27 L71 40 Z"
+  },
+  {
+    "iso_a2": "UZ",
+    "iso_a3": "UZB",
+    "name": "Uzbekistan",
+    "alt_names": [
+      "uzbekistan",
+      "uzb"
+    ],
+    "capital": "Tashkent",
+    "capital_coords": [
+      64.6,
+      41.4
+    ],
+    "point_on_feature": [
+      64.6,
+      41.4
+    ],
+    "continent": "Asia",
+    "subregion": "Central Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 447400,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "AFG",
+      "KAZ",
+      "KGZ",
+      "TJK",
+      "TKM"
+    ],
+    "language_family": "Turkic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/uz.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M79 50 L83 73 L56 79 L28 82 L12 62 L14 39 L28 18 L57 14 L70 36 Z"
+  },
+  {
+    "iso_a2": "TM",
+    "iso_a3": "TKM",
+    "name": "Turkmenistan",
+    "alt_names": [
+      "turkmenistan",
+      "tkm"
+    ],
+    "capital": "Ashgabat",
+    "capital_coords": [
+      59.6,
+      39
+    ],
+    "point_on_feature": [
+      59.6,
+      39
+    ],
+    "continent": "Asia",
+    "subregion": "Central Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 488100,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "AFG",
+      "IRN",
+      "KAZ",
+      "UZB"
+    ],
+    "language_family": "Turkic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/tm.svg",
+    "flag_colors": [
+      "#15803D",
+      "#DC2626",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M75 50 L71 65 L57 83 L28 82 L26 58 L25 42 L29 20 L55 25 L68 37 Z"
+  },
+  {
+    "iso_a2": "KG",
+    "iso_a3": "KGZ",
+    "name": "Kyrgyzstan",
+    "alt_names": [
+      "kyrgyzstan",
+      "kgz"
+    ],
+    "capital": "Bishkek",
+    "capital_coords": [
+      74.8,
+      41.2
+    ],
+    "point_on_feature": [
+      74.8,
+      41.2
+    ],
+    "continent": "Asia",
+    "subregion": "Central Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 199951,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CHN",
+      "KAZ",
+      "TJK",
+      "UZB"
+    ],
+    "language_family": "Turkic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/kg.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M74 50 L81 72 L54 70 L37 69 L21 59 L12 38 L35 28 L55 24 L82 27 Z"
+  },
+  {
+    "iso_a2": "TJ",
+    "iso_a3": "TJK",
+    "name": "Tajikistan",
+    "alt_names": [
+      "tajikistan",
+      "tjk"
+    ],
+    "capital": "Dushanbe",
+    "capital_coords": [
+      71.3,
+      38.9
+    ],
+    "point_on_feature": [
+      71.3,
+      38.9
+    ],
+    "continent": "Asia",
+    "subregion": "Central Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 143100,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "AFG",
+      "CHN",
+      "KGZ",
+      "UZB"
+    ],
+    "language_family": "Indo-Iranian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/tj.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M79 50 L84 74 L55 72 L30 80 L20 59 L22 41 L28 18 L55 26 L77 31 Z"
+  },
+  {
+    "iso_a2": "AF",
+    "iso_a3": "AFG",
+    "name": "Afghanistan",
+    "alt_names": [
+      "afghanistan",
+      "afg"
+    ],
+    "capital": "Kabul",
+    "capital_coords": [
+      67.7,
+      33.9
+    ],
+    "point_on_feature": [
+      67.7,
+      33.9
+    ],
+    "continent": "Asia",
+    "subregion": "Southern Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 652230,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CHN",
+      "IRN",
+      "PAK",
+      "TJK",
+      "TKM",
+      "UZB"
+    ],
+    "language_family": "Indo-Iranian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/af.svg",
+    "flag_colors": [
+      "#1E293B",
+      "#DC2626",
+      "#15803D"
+    ],
+    "silhouette_path": "M78 50 L86 67 L65 71 L50 80 L38 68 L25 62 L18 50 L29 40 L29 19 L50 19 L72 18 L75 38 Z"
+  },
+  {
+    "iso_a2": "PK",
+    "iso_a3": "PAK",
+    "name": "Pakistan",
+    "alt_names": [
+      "pakistan",
+      "pak"
+    ],
+    "capital": "Islamabad",
+    "capital_coords": [
+      69.3,
+      30.4
+    ],
+    "point_on_feature": [
+      69.3,
+      30.4
+    ],
+    "continent": "Asia",
+    "subregion": "Southern Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 881912,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AFG",
+      "CHN",
+      "IND",
+      "IRN"
+    ],
+    "language_family": "Indo-Iranian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/pk.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#15803D",
+      "#15803D"
+    ],
+    "silhouette_path": "M88 50 L84 67 L71 80 L50 72 L36 71 L29 60 L25 50 L15 33 L35 29 L50 17 L63 32 L78 36 Z"
+  },
+  {
+    "iso_a2": "IN",
+    "iso_a3": "IND",
+    "name": "India",
+    "alt_names": [
+      "india",
+      "ind"
+    ],
+    "capital": "New Delhi",
+    "capital_coords": [
+      78.9,
+      20.6
+    ],
+    "point_on_feature": [
+      78.9,
+      20.6
+    ],
+    "continent": "Asia",
+    "subregion": "Southern Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 3287263,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BGD",
+      "BTN",
+      "CHN",
+      "MMR",
+      "NPL",
+      "PAK"
+    ],
+    "language_family": "Indo-Iranian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/in.svg",
+    "flag_colors": [
+      "#F97316",
+      "#FFFFFF",
+      "#15803D"
+    ],
+    "silhouette_path": "M82 50 L86 68 L64 70 L50 85 L35 73 L20 65 L18 50 L19 35 L36 29 L50 25 L62 32 L74 38 Z"
+  },
+  {
+    "iso_a2": "NP",
+    "iso_a3": "NPL",
+    "name": "Nepal",
+    "alt_names": [
+      "nepal",
+      "npl"
+    ],
+    "capital": "Kathmandu",
+    "capital_coords": [
+      84.1,
+      28.4
+    ],
+    "point_on_feature": [
+      84.1,
+      28.4
+    ],
+    "continent": "Asia",
+    "subregion": "Southern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 147181,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CHN",
+      "IND"
+    ],
+    "language_family": "Indo-Iranian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/np.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1D4ED8",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M83 50 L81 72 L56 78 L30 79 L13 61 L19 40 L37 31 L55 28 L79 29 Z"
+  },
+  {
+    "iso_a2": "BT",
+    "iso_a3": "BTN",
+    "name": "Bhutan",
+    "alt_names": [
+      "bhutan",
+      "btn"
+    ],
+    "capital": "Thimphu",
+    "capital_coords": [
+      90.4,
+      27.5
+    ],
+    "point_on_feature": [
+      90.4,
+      27.5
+    ],
+    "continent": "Asia",
+    "subregion": "Southern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 38394,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CHN",
+      "IND"
+    ],
+    "language_family": "Sino-Tibetan",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bt.svg",
+    "flag_colors": [
+      "#FACC15",
+      "#F97316",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M83 50 L78 70 L57 83 L28 82 L18 60 L22 41 L28 18 L54 29 L82 27 Z"
+  },
+  {
+    "iso_a2": "BD",
+    "iso_a3": "BGD",
+    "name": "Bangladesh",
+    "alt_names": [
+      "bangladesh",
+      "bgd"
+    ],
+    "capital": "Dhaka",
+    "capital_coords": [
+      90.4,
+      23.7
+    ],
+    "point_on_feature": [
+      90.4,
+      23.7
+    ],
+    "continent": "Asia",
+    "subregion": "Southern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 147570,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "IND",
+      "MMR"
+    ],
+    "language_family": "Indo-Iranian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bd.svg",
+    "flag_colors": [
+      "#15803D",
+      "#DC2626",
+      "#15803D"
+    ],
+    "silhouette_path": "M78 50 L83 73 L56 80 L35 72 L25 58 L23 42 L35 29 L55 24 L69 36 Z"
+  },
+  {
+    "iso_a2": "LK",
+    "iso_a3": "LKA",
+    "name": "Sri Lanka",
+    "alt_names": [
+      "sri lanka",
+      "lka"
+    ],
+    "capital": "Sri Jayawardenepura Kotte",
+    "capital_coords": [
+      80.8,
+      7.9
+    ],
+    "point_on_feature": [
+      80.8,
+      7.9
+    ],
+    "continent": "Asia",
+    "subregion": "Southern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 65610,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Indo-Iranian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/lk.svg",
+    "flag_colors": [
+      "#881337",
+      "#FACC15",
+      "#15803D"
+    ],
+    "silhouette_path": "M79 50 L75 68 L57 83 L33 75 L26 58 L21 41 L34 26 L57 14 L74 33 Z"
+  },
+  {
+    "iso_a2": "MV",
+    "iso_a3": "MDV",
+    "name": "Maldives",
+    "alt_names": [
+      "maldives",
+      "mdv"
+    ],
+    "capital": "Malé",
+    "capital_coords": [
+      73.2,
+      3.2
+    ],
+    "point_on_feature": [
+      73.2,
+      3.2
+    ],
+    "continent": "Asia",
+    "subregion": "Southern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 300,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Indo-Iranian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mv.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#15803D",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M75 50 L74 67 L55 73 L34 74 L26 58 L24 42 L30 21 L57 14 L69 36 Z"
+  },
+  {
+    "iso_a2": "CN",
+    "iso_a3": "CHN",
+    "name": "China",
+    "alt_names": [
+      "china",
+      "chn"
+    ],
+    "capital": "Beijing",
+    "capital_coords": [
+      104.2,
+      35.9
+    ],
+    "point_on_feature": [
+      104.2,
+      35.9
+    ],
+    "continent": "Asia",
+    "subregion": "Eastern Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 9596961,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "AFG",
+      "BTN",
+      "IND",
+      "KAZ",
+      "KGZ",
+      "LAO",
+      "MMR",
+      "MNG",
+      "NPL",
+      "PAK",
+      "PRK",
+      "RUS",
+      "TJK",
+      "VNM"
+    ],
+    "language_family": "Sino-Tibetan",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/cn.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M83 50 L80 65 L68 76 L50 84 L38 68 L21 64 L10 50 L20 35 L30 21 L50 13 L71 19 L86 33 Z"
+  },
+  {
+    "iso_a2": "MN",
+    "iso_a3": "MNG",
+    "name": "Mongolia",
+    "alt_names": [
+      "mongolia",
+      "mng"
+    ],
+    "capital": "Ulaanbaatar",
+    "capital_coords": [
+      103.8,
+      46.9
+    ],
+    "point_on_feature": [
+      103.8,
+      46.9
+    ],
+    "continent": "Asia",
+    "subregion": "Eastern Asia",
+    "regions": [
+      "asia",
+      "silk_road"
+    ],
+    "area_km2": 1564110,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CHN",
+      "RUS"
+    ],
+    "language_family": "Mongolic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mn.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1D4ED8",
+      "#FACC15"
+    ],
+    "silhouette_path": "M77 50 L84 67 L63 69 L50 83 L38 68 L14 68 L26 50 L21 36 L28 18 L50 28 L70 21 L73 39 Z"
+  },
+  {
+    "iso_a2": "KP",
+    "iso_a3": "PRK",
+    "name": "North Korea",
+    "alt_names": [
+      "north korea",
+      "prk"
+    ],
+    "capital": "Pyongyang",
+    "capital_coords": [
+      127.5,
+      40.3
+    ],
+    "point_on_feature": [
+      127.5,
+      40.3
+    ],
+    "continent": "Asia",
+    "subregion": "Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 120538,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "CHN",
+      "KOR",
+      "RUS"
+    ],
+    "language_family": "Koreanic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/kp.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#DC2626",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M83 50 L72 66 L54 70 L29 81 L10 63 L20 41 L29 19 L57 15 L77 31 Z"
+  },
+  {
+    "iso_a2": "KR",
+    "iso_a3": "KOR",
+    "name": "South Korea",
+    "alt_names": [
+      "south korea",
+      "kor"
+    ],
+    "capital": "Seoul",
+    "capital_coords": [
+      127.8,
+      35.9
+    ],
+    "point_on_feature": [
+      127.8,
+      35.9
+    ],
+    "continent": "Asia",
+    "subregion": "Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 100210,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "PRK"
+    ],
+    "language_family": "Koreanic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/kr.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC2626",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M81 50 L76 69 L57 83 L32 77 L27 57 L24 42 L33 25 L57 17 L71 35 Z"
+  },
+  {
+    "iso_a2": "JP",
+    "iso_a3": "JPN",
+    "name": "Japan",
+    "alt_names": [
+      "japan",
+      "jpn"
+    ],
+    "capital": "Tokyo",
+    "capital_coords": [
+      138.3,
+      36.2
+    ],
+    "point_on_feature": [
+      138.3,
+      36.2
+    ],
+    "continent": "Asia",
+    "subregion": "Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 377930,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Japonic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/jp.svg",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC2626",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M91 50 L77 69 L56 80 L29 82 L17 60 L14 39 L36 30 L57 16 L71 35 Z"
+  },
+  {
+    "iso_a2": "TW",
+    "iso_a3": "TWN",
+    "name": "Taiwan",
+    "alt_names": [
+      "taiwan",
+      "twn"
+    ],
+    "capital": "Taipei",
+    "capital_coords": [
+      121,
+      23.7
+    ],
+    "point_on_feature": [
+      121,
+      23.7
+    ],
+    "continent": "Asia",
+    "subregion": "Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 36193,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Sino-Tibetan",
+    "recognition_status": "partially_recognized",
+    "recognition_note": "Partially recognized polity; included neutrally for political geography accuracy",
+    "flag_path": "/public/data/geo/flags/tw.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1D4ED8",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M74 50 L78 70 L55 75 L35 73 L16 60 L10 37 L31 23 L56 20 L75 32 Z"
+  },
+  {
+    "iso_a2": "MM",
+    "iso_a3": "MMR",
+    "name": "Myanmar",
+    "alt_names": [
+      "myanmar",
+      "mmr"
+    ],
+    "capital": "Naypyidaw",
+    "capital_coords": [
+      95.9,
+      21.9
+    ],
+    "point_on_feature": [
+      95.9,
+      21.9
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 676578,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BGD",
+      "CHN",
+      "IND",
+      "LAO",
+      "THA"
+    ],
+    "language_family": "Sino-Tibetan",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mm.svg",
+    "flag_colors": [
+      "#FACC15",
+      "#15803D",
+      "#DC2626"
+    ],
+    "silhouette_path": "M91 50 L71 60 L68 76 L50 73 L29 82 L22 64 L24 50 L15 33 L36 29 L50 25 L63 31 L77 37 Z"
+  },
+  {
+    "iso_a2": "TH",
+    "iso_a3": "THA",
+    "name": "Thailand",
+    "alt_names": [
+      "thailand",
+      "tha"
+    ],
+    "capital": "Bangkok",
+    "capital_coords": [
+      101,
+      15.9
+    ],
+    "point_on_feature": [
+      101,
+      15.9
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 513120,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "KHM",
+      "LAO",
+      "MMR",
+      "MYS"
+    ],
+    "language_family": "Kra-Dai",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/th.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M89 50 L84 67 L71 81 L50 72 L33 76 L18 66 L14 50 L16 33 L29 20 L50 30 L67 26 L88 31 Z"
+  },
+  {
+    "iso_a2": "LA",
+    "iso_a3": "LAO",
+    "name": "Laos",
+    "alt_names": [
+      "laos",
+      "lao"
+    ],
+    "capital": "Vientiane",
+    "capital_coords": [
+      102.5,
+      19.9
+    ],
+    "point_on_feature": [
+      102.5,
+      19.9
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 236800,
+    "landlocked": true,
+    "island": false,
+    "borders": [
+      "CHN",
+      "KHM",
+      "MMR",
+      "THA",
+      "VNM"
+    ],
+    "language_family": "Kra-Dai",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/la.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1D4ED8",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M93 50 L72 66 L57 86 L32 77 L11 62 L21 41 L37 32 L56 20 L80 29 Z"
+  },
+  {
+    "iso_a2": "KH",
+    "iso_a3": "KHM",
+    "name": "Cambodia",
+    "alt_names": [
+      "cambodia",
+      "khm"
+    ],
+    "capital": "Phnom Penh",
+    "capital_coords": [
+      104.9,
+      12.6
+    ],
+    "point_on_feature": [
+      104.9,
+      12.6
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 181035,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "LAO",
+      "THA",
+      "VNM"
+    ],
+    "language_family": "Austroasiatic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/kh.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#DC2626",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M88 50 L73 66 L56 77 L32 77 L10 63 L19 40 L28 18 L55 26 L73 34 Z"
+  },
+  {
+    "iso_a2": "VN",
+    "iso_a3": "VNM",
+    "name": "Vietnam",
+    "alt_names": [
+      "vietnam",
+      "vnm"
+    ],
+    "capital": "Hanoi",
+    "capital_coords": [
+      108.3,
+      14.1
+    ],
+    "point_on_feature": [
+      108.3,
+      14.1
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 331212,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "CHN",
+      "KHM",
+      "LAO"
+    ],
+    "language_family": "Austroasiatic",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/vn.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M88 50 L71 65 L56 77 L38 68 L10 63 L11 38 L37 31 L56 23 L78 30 Z"
+  },
+  {
+    "iso_a2": "MY",
+    "iso_a3": "MYS",
+    "name": "Malaysia",
+    "alt_names": [
+      "malaysia",
+      "mys"
+    ],
+    "capital": "Kuala Lumpur",
+    "capital_coords": [
+      101.9,
+      4.2
+    ],
+    "point_on_feature": [
+      101.9,
+      4.2
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 330803,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "BRN",
+      "IDN",
+      "THA"
+    ],
+    "language_family": "Austronesian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/my.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M86 50 L82 73 L55 74 L33 76 L27 57 L14 39 L32 23 L55 28 L81 28 Z"
+  },
+  {
+    "iso_a2": "SG",
+    "iso_a3": "SGP",
+    "name": "Singapore",
+    "alt_names": [
+      "singapore",
+      "sgp"
+    ],
+    "capital": "Singapore",
+    "capital_coords": [
+      103.82,
+      1.35
+    ],
+    "point_on_feature": [
+      103.82,
+      1.35
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 728,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sg.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M94 50 L82 73 L54 71 L34 74 L15 61 L27 43 L28 18 L57 16 L70 36 Z"
+  },
+  {
+    "iso_a2": "BN",
+    "iso_a3": "BRN",
+    "name": "Brunei",
+    "alt_names": [
+      "brunei",
+      "brn"
+    ],
+    "capital": "Bandar Seri Begawan",
+    "capital_coords": [
+      114.7,
+      4.5
+    ],
+    "point_on_feature": [
+      114.7,
+      4.5
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 5765,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "MYS"
+    ],
+    "language_family": "Austronesian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/bn.svg",
+    "flag_colors": [
+      "#FACC15",
+      "#FFFFFF",
+      "#1E293B"
+    ],
+    "silhouette_path": "M90 50 L76 69 L54 70 L34 74 L20 59 L19 40 L35 29 L56 23 L71 35 Z"
+  },
+  {
+    "iso_a2": "ID",
+    "iso_a3": "IDN",
+    "name": "Indonesia",
+    "alt_names": [
+      "indonesia",
+      "idn"
+    ],
+    "capital": "Jakarta",
+    "capital_coords": [
+      113.9,
+      -0.8
+    ],
+    "point_on_feature": [
+      113.9,
+      -0.8
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 1904569,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "MYS",
+      "PNG",
+      "TLS"
+    ],
+    "language_family": "Austronesian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/id.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M84 50 L72 61 L66 74 L50 84 L37 70 L16 67 L21 50 L21 36 L30 21 L50 24 L63 31 L84 33 Z"
+  },
+  {
+    "iso_a2": "TL",
+    "iso_a3": "TLS",
+    "name": "Timor-Leste",
+    "alt_names": [
+      "timor-leste",
+      "tls"
+    ],
+    "capital": "Dili",
+    "capital_coords": [
+      125.7,
+      -8.9
+    ],
+    "point_on_feature": [
+      125.7,
+      -8.9
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 14874,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "IDN"
+    ],
+    "language_family": "Portuguese",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/tl.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#1E293B"
+    ],
+    "silhouette_path": "M85 50 L81 72 L56 80 L35 73 L21 59 L11 38 L28 18 L55 25 L84 26 Z"
+  },
+  {
+    "iso_a2": "PH",
+    "iso_a3": "PHL",
+    "name": "Philippines",
+    "alt_names": [
+      "philippines",
+      "phl"
+    ],
+    "capital": "Manila",
+    "capital_coords": [
+      121.8,
+      12.9
+    ],
+    "point_on_feature": [
+      121.8,
+      12.9
+    ],
+    "continent": "Asia",
+    "subregion": "South-Eastern Asia",
+    "regions": [
+      "asia"
+    ],
+    "area_km2": 300000,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Austronesian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ph.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#DC2626",
+      "#FACC15"
+    ],
+    "silhouette_path": "M90 50 L84 74 L56 80 L31 79 L23 58 L13 39 L33 25 L56 19 L72 34 Z"
+  },
+  {
+    "iso_a2": "AU",
+    "iso_a3": "AUS",
+    "name": "Australia",
+    "alt_names": [
+      "australia",
+      "aus"
+    ],
+    "capital": "Canberra",
+    "capital_coords": [
+      133.8,
+      -25.3
+    ],
+    "point_on_feature": [
+      133.8,
+      -25.3
+    ],
+    "continent": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 7692024,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/au.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M86 50 L82 66 L71 80 L50 75 L35 72 L15 67 L12 50 L27 39 L30 21 L50 23 L63 31 L79 36 Z"
+  },
+  {
+    "iso_a2": "NZ",
+    "iso_a3": "NZL",
+    "name": "New Zealand",
+    "alt_names": [
+      "new zealand",
+      "nzl"
+    ],
+    "capital": "Wellington",
+    "capital_coords": [
+      174.9,
+      -40.9
+    ],
+    "point_on_feature": [
+      174.9,
+      -40.9
+    ],
+    "continent": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 270467,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/nz.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#DC2626",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M80 50 L77 69 L57 83 L33 76 L11 62 L27 43 L33 26 L55 25 L72 34 Z"
+  },
+  {
+    "iso_a2": "PG",
+    "iso_a3": "PNG",
+    "name": "Papua New Guinea",
+    "alt_names": [
+      "papua new guinea",
+      "png"
+    ],
+    "capital": "Port Moresby",
+    "capital_coords": [
+      143.9,
+      -6.3
+    ],
+    "point_on_feature": [
+      143.9,
+      -6.3
+    ],
+    "continent": "Oceania",
+    "subregion": "Melanesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 462840,
+    "landlocked": false,
+    "island": false,
+    "borders": [
+      "IDN"
+    ],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/pg.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1E293B",
+      "#FACC15"
+    ],
+    "silhouette_path": "M91 50 L84 74 L56 78 L33 76 L10 63 L12 38 L31 23 L57 15 L70 36 Z"
+  },
+  {
+    "iso_a2": "FJ",
+    "iso_a3": "FJI",
+    "name": "Fiji",
+    "alt_names": [
+      "fiji",
+      "fji"
+    ],
+    "capital": "Suva",
+    "capital_coords": [
+      178.1,
+      -17.7
+    ],
+    "point_on_feature": [
+      178.1,
+      -17.7
+    ],
+    "continent": "Oceania",
+    "subregion": "Melanesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 18272,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/fj.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#1D4ED8",
+      "#DC2626"
+    ],
+    "silhouette_path": "M90 50 L73 66 L56 80 L32 77 L27 57 L10 37 L34 26 L57 16 L71 35 Z"
+  },
+  {
+    "iso_a2": "SB",
+    "iso_a3": "SLB",
+    "name": "Solomon Islands",
+    "alt_names": [
+      "solomon islands",
+      "slb"
+    ],
+    "capital": "Honiara",
+    "capital_coords": [
+      160.2,
+      -9.6
+    ],
+    "point_on_feature": [
+      160.2,
+      -9.6
+    ],
+    "continent": "Oceania",
+    "subregion": "Melanesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 28896,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/sb.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#15803D"
+    ],
+    "silhouette_path": "M91 50 L75 68 L56 81 L31 78 L12 62 L19 40 L29 19 L57 16 L71 35 Z"
+  },
+  {
+    "iso_a2": "VU",
+    "iso_a3": "VUT",
+    "name": "Vanuatu",
+    "alt_names": [
+      "vanuatu",
+      "vut"
+    ],
+    "capital": "Port Vila",
+    "capital_coords": [
+      166.9,
+      -15.4
+    ],
+    "point_on_feature": [
+      166.9,
+      -15.4
+    ],
+    "continent": "Oceania",
+    "subregion": "Melanesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 12189,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/vu.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#15803D",
+      "#1E293B"
+    ],
+    "silhouette_path": "M77 50 L72 66 L57 85 L31 79 L13 61 L9 37 L36 29 L57 15 L75 32 Z"
+  },
+  {
+    "iso_a2": "WS",
+    "iso_a3": "WSM",
+    "name": "Samoa",
+    "alt_names": [
+      "samoa",
+      "wsm"
+    ],
+    "capital": "Apia",
+    "capital_coords": [
+      -172.1,
+      -13.8
+    ],
+    "point_on_feature": [
+      -172.1,
+      -13.8
+    ],
+    "continent": "Oceania",
+    "subregion": "Polynesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 2842,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Austronesian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ws.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#1D4ED8",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M78 50 L74 67 L57 83 L31 79 L27 57 L27 43 L28 18 L54 30 L68 37 Z"
+  },
+  {
+    "iso_a2": "TO",
+    "iso_a3": "TON",
+    "name": "Tonga",
+    "alt_names": [
+      "tonga",
+      "ton"
+    ],
+    "capital": "Nuku'alofa",
+    "capital_coords": [
+      -175.2,
+      -21.2
+    ],
+    "point_on_feature": [
+      -175.2,
+      -21.2
+    ],
+    "continent": "Oceania",
+    "subregion": "Polynesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 747,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "Austronesian",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/to.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "silhouette_path": "M93 50 L71 65 L56 80 L36 71 L14 61 L19 40 L37 32 L57 18 L75 32 Z"
+  },
+  {
+    "iso_a2": "KI",
+    "iso_a3": "KIR",
+    "name": "Kiribati",
+    "alt_names": [
+      "kiribati",
+      "kir"
+    ],
+    "capital": "Tarawa",
+    "capital_coords": [
+      173,
+      1.4
+    ],
+    "point_on_feature": [
+      173,
+      1.4
+    ],
+    "continent": "Oceania",
+    "subregion": "Micronesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 811,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/ki.svg",
+    "flag_colors": [
+      "#DC2626",
+      "#FACC15",
+      "#1D4ED8"
+    ],
+    "silhouette_path": "M94 50 L77 69 L56 80 L30 80 L15 61 L16 40 L29 20 L56 21 L77 31 Z"
+  },
+  {
+    "iso_a2": "TV",
+    "iso_a3": "TUV",
+    "name": "Tuvalu",
+    "alt_names": [
+      "tuvalu",
+      "tuv"
+    ],
+    "capital": "Funafuti",
+    "capital_coords": [
+      179.2,
+      -7.1
+    ],
+    "point_on_feature": [
+      179.2,
+      -7.1
+    ],
+    "continent": "Oceania",
+    "subregion": "Polynesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 26,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/tv.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#FACC15",
+      "#DC2626"
+    ],
+    "silhouette_path": "M79 50 L80 71 L56 78 L38 68 L18 60 L27 43 L29 19 L57 18 L81 28 Z"
+  },
+  {
+    "iso_a2": "NR",
+    "iso_a3": "NRU",
+    "name": "Nauru",
+    "alt_names": [
+      "nauru",
+      "nru"
+    ],
+    "capital": "Yaren",
+    "capital_coords": [
+      166.9,
+      -0.5
+    ],
+    "point_on_feature": [
+      166.9,
+      -0.5
+    ],
+    "continent": "Oceania",
+    "subregion": "Micronesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 21,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/nr.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#FACC15",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M94 50 L73 66 L55 74 L29 82 L10 63 L21 41 L36 30 L56 22 L72 34 Z"
+  },
+  {
+    "iso_a2": "PW",
+    "iso_a3": "PLW",
+    "name": "Palau",
+    "alt_names": [
+      "palau",
+      "plw"
+    ],
+    "capital": "Ngerulmud",
+    "capital_coords": [
+      134.6,
+      7.5
+    ],
+    "point_on_feature": [
+      134.6,
+      7.5
+    ],
+    "continent": "Oceania",
+    "subregion": "Micronesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 459,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/pw.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#FACC15",
+      "#38BDF8"
+    ],
+    "silhouette_path": "M78 50 L80 71 L57 83 L38 68 L21 59 L20 41 L33 25 L57 18 L73 34 Z"
+  },
+  {
+    "iso_a2": "FM",
+    "iso_a3": "FSM",
+    "name": "Micronesia",
+    "alt_names": [
+      "micronesia",
+      "fsm"
+    ],
+    "capital": "Palikir",
+    "capital_coords": [
+      158.2,
+      6.9
+    ],
+    "point_on_feature": [
+      158.2,
+      6.9
+    ],
+    "continent": "Oceania",
+    "subregion": "Micronesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 702,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/fm.svg",
+    "flag_colors": [
+      "#38BDF8",
+      "#FFFFFF",
+      "#38BDF8"
+    ],
+    "silhouette_path": "M89 50 L83 73 L55 73 L33 75 L26 58 L27 43 L36 29 L55 24 L75 32 Z"
+  },
+  {
+    "iso_a2": "MH",
+    "iso_a3": "MHL",
+    "name": "Marshall Islands",
+    "alt_names": [
+      "marshall islands",
+      "mhl"
+    ],
+    "capital": "Majuro",
+    "capital_coords": [
+      171.2,
+      7.1
+    ],
+    "point_on_feature": [
+      171.2,
+      7.1
+    ],
+    "continent": "Oceania",
+    "subregion": "Micronesia",
+    "regions": [
+      "oceania"
+    ],
+    "area_km2": 181,
+    "landlocked": false,
+    "island": true,
+    "borders": [],
+    "language_family": "English",
+    "recognition_status": "un_member",
+    "recognition_note": null,
+    "flag_path": "/public/data/geo/flags/mh.svg",
+    "flag_colors": [
+      "#1D4ED8",
+      "#F97316",
+      "#FFFFFF"
+    ],
+    "silhouette_path": "M86 50 L78 70 L55 73 L36 71 L12 62 L10 37 L29 19 L57 17 L83 27 Z"
+  }
+]

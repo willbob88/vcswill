@@ -1,0 +1,42 @@
+{
+  "version": "2026.12.28-geo-v1",
+  "synced_at": "2026-12-28T12:57:32.396Z",
+  "user_agent": "VermontCreatureSchool-GeoSync/1.0 (https://vcswill.com; educational)",
+  "country_count": 198,
+  "microstate_count": 30,
+  "physical_feature_count": 16,
+  "vermont_local_count": 12,
+  "historical_relic_count": 10,
+  "flag_count": 198,
+  "sources": [
+    {
+      "name": "Natural Earth / world-atlas",
+      "license": "Public Domain"
+    },
+    {
+      "name": "mledoze/countries",
+      "license": "ODbL-1.0"
+    },
+    {
+      "name": "World Bank Indicators API v2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "FlagCDN / Flagpedia Local SVG Mirror",
+      "license": "Public Domain"
+    },
+    {
+      "name": "Library of Congress / Smithsonian Open Access",
+      "license": "Public Domain / CC0"
+    }
+  ],
+  "checksums": {
+    "countries_core.json": "1afdf3d7aecef3168699e4fc3f4e877bf7af7d86577b8bb1d60e14463b9994be",
+    "microstates_beacons.json": "32572d4ae0bef306d031691e35c2cc937176400507e90309abaecdc5b63e0622",
+    "indicators_worldbank.json": "a3b96d52560dfc0d3976bb45dd1998edd7acfbb1d7847603c93bd8821a60da6f",
+    "physical_features.json": "7a8e217f9e32324eafba85b50e3f8d0d1108306548b59602ca23dd85ad92bb74",
+    "vermont_local.json": "2aa4581bb4e2bc71eee51444c5301be5b534bb355af4cafb3b4535e1670d9869",
+    "historical_relics.json": "acd8edf52203ed8879efae3e8cd9125390a99673e06eeaf8fd9bea011ce68121",
+    "matrix_rules_pool.json": "93657cc33c80b84a69573c9fbe242e8f7ee2094e657a2e05e92a55725d6ecfaa"
+  }
+}

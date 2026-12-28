@@ -1,0 +1,208 @@
+[
+  {
+    "id": "rel_samarkand_silk",
+    "title": "Samarkand Caravanserai & Observatory",
+    "iso_a3": "UZB",
+    "origin_coords": [
+      66.96,
+      39.65
+    ],
+    "repository_location": "Registan / UNESCO Archival Survey",
+    "era_year": 1420,
+    "era_label": "Timurid Renaissance & Silk Road (15th c.)",
+    "historical_overlay": "Silk Road Oasis Network",
+    "grade_bands": [
+      6,
+      8
+    ],
+    "excerpt": "Merchants from China, Persia, and the Mediterranean exchanged silk, paper, and astronomical tables beneath tiled turquoise domes.",
+    "reading_scaffold": "Look for the Central Asian Silk Road hub famous for Ulugh Beg's observatory.",
+    "license": "Public Domain",
+    "source_name": "UNESCO / Library of Congress"
+  },
+  {
+    "id": "rel_timbuktu_sankore",
+    "title": "Sankore Manuscripts of Timbuktu",
+    "iso_a3": "MLI",
+    "origin_coords": [
+      -3.01,
+      16.77
+    ],
+    "repository_location": "Mamma Haidara Commemorative Library, Timbuktu",
+    "era_year": 1525,
+    "era_label": "Songhai Empire & Trans-Saharan Trade (16th c.)",
+    "historical_overlay": "Mali & Songhai Empires",
+    "grade_bands": [
+      8,
+      9
+    ],
+    "excerpt": "Scholars copied treatises on astronomy, law, and medicine funded by gold and salt caravans crossing the Sahara.",
+    "reading_scaffold": "Identify the West African desert-edge nation on the Niger River bend.",
+    "license": "Public Domain",
+    "source_name": "Library of Congress World Digital Library"
+  },
+  {
+    "id": "rel_constantinople_1453",
+    "title": "Ottoman Siege & Crossroads of Constantinople",
+    "iso_a3": "TUR",
+    "origin_coords": [
+      28.98,
+      41.01
+    ],
+    "repository_location": "Topkapi Archival Maps",
+    "era_year": 1453,
+    "era_label": "Gunpowder Empires (15th c.)",
+    "historical_overlay": "Ottoman Empire",
+    "grade_bands": [
+      8,
+      9
+    ],
+    "excerpt": "Controlling the Bosphorus chokepoint between Europe and Asia shifted Mediterranean commerce and sparked European Atlantic voyages.",
+    "reading_scaffold": "Find the transcontinental nation straddling the Bosphorus Strait.",
+    "license": "Public Domain",
+    "source_name": "Library of Congress"
+  },
+  {
+    "id": "rel_potosi_silver",
+    "title": "Cerro Rico Silver Mines of Potosí",
+    "iso_a3": "BOL",
+    "origin_coords": [
+      -65.75,
+      -19.58
+    ],
+    "repository_location": "Archivo General de Indias (Public Domain)",
+    "era_year": 1572,
+    "era_label": "Global Silver Trade (16th c.)",
+    "historical_overlay": "Viceroyalty of Peru (Spanish Empire)",
+    "grade_bands": [
+      9
+    ],
+    "excerpt": "Silver mined high in the Andes flowed via Manila galleons to Ming China, linking the Americas, Europe, and Asia in one global web.",
+    "reading_scaffold": "Locate the landlocked Andean country in South America.",
+    "license": "Public Domain",
+    "source_name": "Library of Congress"
+  },
+  {
+    "id": "rel_dejima_nagasaki",
+    "title": "Dejima Trading Post in Nagasaki Bay",
+    "iso_a3": "JPN",
+    "origin_coords": [
+      129.87,
+      32.74
+    ],
+    "repository_location": "National Diet Library Digital Collections",
+    "era_year": 1641,
+    "era_label": "Tokugawa Shogunate (17th c.)",
+    "historical_overlay": "Tokugawa Japan",
+    "grade_bands": [
+      9
+    ],
+    "excerpt": "On a small fan-shaped island, Dutch merchants traded under strict shogunate oversight while scholars studied 'Rangaku' astronomy and medicine.",
+    "reading_scaffold": "Find the East Asian island archipelago.",
+    "license": "CC0",
+    "source_name": "Smithsonian Open Access"
+  },
+  {
+    "id": "rel_haiti_1791",
+    "title": "Haitian Revolution & Saint-Domingue Emancipation",
+    "iso_a3": "HTI",
+    "origin_coords": [
+      -72.34,
+      18.54
+    ],
+    "repository_location": "Bibliothèque Nationale (Public Domain)",
+    "era_year": 1791,
+    "era_label": "Age of Atlantic Revolutions (18th c.)",
+    "historical_overlay": "Atlantic Revolutionary World",
+    "grade_bands": [
+      9,
+      12
+    ],
+    "excerpt": "Enslaved Africans led by Toussaint Louverture overthrew colonial plantation rule and founded the world's first independent Black republic.",
+    "reading_scaffold": "Locate the Caribbean nation sharing the island of Hispaniola.",
+    "license": "Public Domain",
+    "source_name": "Library of Congress"
+  },
+  {
+    "id": "rel_baghdad_wisdom",
+    "title": "House of Wisdom (Bayt al-Hikma)",
+    "iso_a3": "IRQ",
+    "origin_coords": [
+      44.37,
+      33.31
+    ],
+    "repository_location": "Abbasid Archival Transcripts",
+    "era_year": 830,
+    "era_label": "Islamic Golden Age (9th c.)",
+    "historical_overlay": "Abbasid Caliphate",
+    "grade_bands": [
+      8
+    ],
+    "excerpt": "Al-Khwarizmi pioneered algebra and scholars translated Greek, Persian, and Indian texts along the Tigris River.",
+    "reading_scaffold": "Identify the Mesopotamian country between the Tigris and Euphrates rivers.",
+    "license": "Public Domain",
+    "source_name": "OER Project / World History"
+  },
+  {
+    "id": "rel_vermont_1777",
+    "title": "Constitution of the Vermont Republic (1777)",
+    "iso_a3": "USA",
+    "origin_coords": [
+      -72.39,
+      43.48
+    ],
+    "repository_location": "Vermont State Archives, Middlesex",
+    "era_year": 1777,
+    "era_label": "American Revolution & Early Republic (18th c.)",
+    "historical_overlay": "Early United States & Vermont Republic",
+    "grade_bands": [
+      6,
+      12
+    ],
+    "excerpt": "Drafted in Windsor, it was the first constitution in North America to ban adult slavery and establish universal manhood suffrage.",
+    "reading_scaffold": "Pin the United States (specifically New England / Vermont!).",
+    "license": "US Gov Work",
+    "source_name": "National Archives / VT State Archives"
+  },
+  {
+    "id": "rel_malacca_1500",
+    "title": "Sultanate of Malacca Monsoon Emporium",
+    "iso_a3": "MYS",
+    "origin_coords": [
+      102.25,
+      2.19
+    ],
+    "repository_location": "National Archives of Malaysia / Public Domain",
+    "era_year": 1500,
+    "era_label": "Indian Ocean Trade Network (15th–16th c.)",
+    "historical_overlay": "Indian Ocean Monsoon Network",
+    "grade_bands": [
+      8,
+      9
+    ],
+    "excerpt": "Over eighty languages were spoken in this port where Indian textiles, Chinese porcelain, and Moluccan spices awaited shifting monsoon winds.",
+    "reading_scaffold": "Find the Southeast Asian nation guarding the Strait of Malacca.",
+    "license": "Public Domain",
+    "source_name": "OER Project"
+  },
+  {
+    "id": "rel_great_zimbabwe",
+    "title": "Stone Enclosures of Great Zimbabwe",
+    "iso_a3": "ZWE",
+    "origin_coords": [
+      30.93,
+      -20.27
+    ],
+    "repository_location": "UNESCO Heritage Survey",
+    "era_year": 1350,
+    "era_label": "Southern African Gold Kingdoms (14th c.)",
+    "historical_overlay": "Swahili Coast & Interior Gold Network",
+    "grade_bands": [
+      8
+    ],
+    "excerpt": "Mortarless granite walls rose over 30 feet high at the hub connecting interior goldfields to Swahili Coast Indian Ocean ports.",
+    "reading_scaffold": "Locate the landlocked Southern African country north of South Africa.",
+    "license": "Public Domain",
+    "source_name": "Smithsonian Open Access"
+  }
+]

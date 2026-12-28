@@ -1,0 +1,178 @@
+[
+  {
+    "id": "pf_amazon",
+    "name": "Amazon River",
+    "kind": "river",
+    "coords": [
+      -62,
+      -3.1
+    ],
+    "region": "americas",
+    "fact": "Largest river by discharge volume, draining the Amazon Rainforest across South America."
+  },
+  {
+    "id": "pf_nile",
+    "name": "Nile River",
+    "kind": "river",
+    "coords": [
+      31.2,
+      26.5
+    ],
+    "region": "africa",
+    "fact": "Lifeline of Ancient Egypt and Sudan, flowing northward into the Mediterranean Sea."
+  },
+  {
+    "id": "pf_yangtze",
+    "name": "Yangtze River",
+    "kind": "river",
+    "coords": [
+      114.3,
+      30.6
+    ],
+    "region": "asia",
+    "fact": "Asia's longest river, anchoring Song/Ming agriculture and the Grand Canal network."
+  },
+  {
+    "id": "pf_mississippi",
+    "name": "Mississippi River",
+    "kind": "river",
+    "coords": [
+      -90.2,
+      35.1
+    ],
+    "region": "americas",
+    "fact": "Central trade artery of North America connecting the Great Lakes basin to New Orleans."
+  },
+  {
+    "id": "pf_himalayas",
+    "name": "Himalaya Mountains",
+    "kind": "mountain",
+    "coords": [
+      86.9,
+      27.9
+    ],
+    "region": "asia",
+    "fact": "Highest mountain range on Earth, formed by the Indian-Eurasian tectonic collision."
+  },
+  {
+    "id": "pf_andes",
+    "name": "Andes Mountains",
+    "kind": "mountain",
+    "coords": [
+      -70,
+      -18
+    ],
+    "region": "americas",
+    "fact": "Longest continental mountain range, heartland of the Inca road system (Qhapaq Ñan)."
+  },
+  {
+    "id": "pf_alps",
+    "name": "The Alps",
+    "kind": "mountain",
+    "coords": [
+      9.8,
+      46.5
+    ],
+    "region": "europe",
+    "fact": "Alpine barrier shaping European trade passes, watersheds, and neutral Switzerland."
+  },
+  {
+    "id": "pf_sahara",
+    "name": "Sahara Desert",
+    "kind": "desert",
+    "coords": [
+      11,
+      23
+    ],
+    "region": "africa",
+    "fact": "World's largest hot desert, crossed by Trans-Saharan gold-and-salt camel caravans."
+  },
+  {
+    "id": "pf_gobi",
+    "name": "Gobi Desert",
+    "kind": "desert",
+    "coords": [
+      103.5,
+      42.5
+    ],
+    "region": "asia",
+    "fact": "Cold rain-shadow desert along the northern Silk Road and Mongol steppe frontier."
+  },
+  {
+    "id": "pf_malacca",
+    "name": "Strait of Malacca",
+    "kind": "strait",
+    "coords": [
+      101.2,
+      2.5
+    ],
+    "region": "asia",
+    "fact": "Strategic maritime chokepoint linking the Indian Ocean and South China Sea."
+  },
+  {
+    "id": "pf_hormuz",
+    "name": "Strait of Hormuz",
+    "kind": "strait",
+    "coords": [
+      56.3,
+      26.6
+    ],
+    "region": "mena",
+    "fact": "Narrow waterway connecting the Persian Gulf to global Indian Ocean trade routes."
+  },
+  {
+    "id": "pf_bosphorus",
+    "name": "Bosphorus Strait",
+    "kind": "strait",
+    "coords": [
+      29.07,
+      41.12
+    ],
+    "region": "europe",
+    "fact": "Waterway dividing Europe and Asia at Istanbul (historic Constantinople)."
+  },
+  {
+    "id": "pf_panama",
+    "name": "Panama Canal",
+    "kind": "strait",
+    "coords": [
+      -79.9,
+      9.1
+    ],
+    "region": "americas",
+    "fact": "Artificial lock canal linking the Atlantic and Pacific Oceans across the Isthmus of Panama."
+  },
+  {
+    "id": "pf_suez",
+    "name": "Suez Canal",
+    "kind": "strait",
+    "coords": [
+      32.35,
+      30.5
+    ],
+    "region": "mena",
+    "fact": "Sea-level waterway connecting the Mediterranean Sea to the Red Sea and Indian Ocean."
+  },
+  {
+    "id": "pf_rift",
+    "name": "East African Rift Valley",
+    "kind": "valley",
+    "coords": [
+      36,
+      -1.5
+    ],
+    "region": "africa",
+    "fact": "Active tectonic rift home to early hominid fossils and Africa's Great Lakes."
+  },
+  {
+    "id": "pf_tibet",
+    "name": "Tibetan Plateau",
+    "kind": "plateau",
+    "coords": [
+      89,
+      32
+    ],
+    "region": "asia",
+    "fact": "'Roof of the World', headwaters of the Indus, Ganges, Mekong, and Yangtze rivers."
+  }
+]

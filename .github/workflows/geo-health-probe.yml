@@ -1,0 +1,61 @@
+name: GEO Zone Daily Live Health Probe
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # Daily at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: geo-health-probe
+  cancel-in-progress: false
+
+jobs:
+  health-probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe live vcswill.com GEO Zone manifest & LKG fallback
+        id: probe
+        continue-on-error: true
+        run: |
+          node -e '
+          async function check() {
+            const mRes = await fetch("https://vcswill.com/public/data/geo/manifest.json", { cache: "no-store" });
+            if (!mRes.ok) throw new Error("Manifest HTTP " + mRes.status);
+            const manifest = await mRes.json();
+            if (!manifest.country_count || manifest.country_count < 190) {
+              throw new Error("Invalid country_count: " + manifest.country_count);
+            }
+            const pageRes = await fetch("https://vcswill.com/");
+            if (!pageRes.ok) throw new Error("Root HTTP " + pageRes.status);
+            const flagRes = await fetch("https://vcswill.com/public/data/geo/flags/us.svg");
+            if (!flagRes.ok) throw new Error("Flag SVG HTTP " + flagRes.status);
+            const svg = await flagRes.text();
+            if (!svg.trim().startsWith("<svg")) throw new Error("Invalid flag SVG root");
+            console.log("LIVE PROBE OK:", manifest.version, manifest.country_count, "countries");
+          }
+          check().catch((e) => { console.error(e); process.exit(1); });
+          '
+
+      - name: Update deduplicated geo-auto-heal issue after 2 consecutive failures
+        if: steps.probe.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PREV=$(gh run list --workflow=geo-health-probe.yml --limit 2 --json conclusion --jq '.[1].conclusion // "success"')
+          if [ "$PREV" = "failure" ]; then
+            BODY="### GEO Zone Daily Live Health Probe Failed (2 Consecutive Runs)\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            ISSUE_NUM=$(gh issue list --label geo-auto-heal --state open --json number --jq '.[0].number // empty')
+            if [ -n "$ISSUE_NUM" ]; then
+              gh issue comment "$ISSUE_NUM" --body "$BODY"
+            else
+              gh label create geo-auto-heal --color B60205 --description "Automated GEO Zone self-healing alert" 2>/dev/null || true
+              gh issue create --title "GEO Zone Auto-Heal: Live Health Probe Failure" --label geo-auto-heal --body "$BODY"
+            fi
+          else
+            echo "Single transient failure detected; waiting for 2nd consecutive failure before alerting."
+          fi
+          exit 1

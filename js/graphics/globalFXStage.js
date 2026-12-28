@@ -359,9 +359,14 @@ export class GlobalFXStage {
     this.anchors.set(key, el);
   }
 
+  setLowYieldMode(enabled) {
+    this.lowYieldMode = Boolean(enabled);
+  }
+
   onRouteExit() {
     this.lifecycle.cleanupRoute();
     this.setBossPhase(1);
+    this.setLowYieldMode(false);
   }
 
   _allocParticle() {
@@ -578,8 +583,8 @@ export class GlobalFXStage {
     ctx.clearRect(0, 0, this.cssWidth, this.cssHeight);
 
     const tier = this.governor.getTierConfig();
-    /* Subtle aurora ribbon pass when enabled and in CINEMA/EXPLORE mood */
-    if (tier.shadersEnabled.aurora && this.mood !== "FOCUS_READING" && !this.governor.calmFx) {
+    /* Subtle aurora ribbon pass when enabled and in CINEMA/EXPLORE mood (paused in Dual-GPU Low-Yield mode) */
+    if (tier.shadersEnabled.aurora && this.mood !== "FOCUS_READING" && !this.governor.calmFx && !this.lowYieldMode) {
       ctx.save();
       ctx.globalAlpha = this.mood === "CINEMA" ? 0.14 : 0.08;
       const g = ctx.createLinearGradient(0, 0, this.cssWidth, this.cssHeight * 0.4);

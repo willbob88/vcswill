@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "geo",
+  "mode": "thinking_routine",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_geo_pz-stw-geo",
+      "content_hash": "sha256_83b8cf33fa3147a7edf41a5ce5e10d6eb5c99342a9f0a8ddc8d2077841c6d5ab",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-urban",
+      "mode": "thinking_routine",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 9.6,
+        "scaffolded_summary": "Satellite Night-Lights Map of Coastal Cities & River Deltas Observe a satellite image of Earth at night: bright clusters glow along the..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D1",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Harvard Project Zero",
+        "license": "Open Educational Framework",
+        "attribution": "Harvard Project Zero Visible Thinking Routines",
+        "canonical_url": "https://pz.harvard.edu/thinking-routines",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "routineName": "See–Think–Wonder",
+        "artifactTitle": "Satellite Night-Lights Map of Coastal Cities & River Deltas",
+        "artifactPrompt": "Observe a satellite image of Earth at night: bright clusters glow along the Nile River ribbon, coastal Japan, Western Europe, and the U.S. Eastern Seaboard, while mountain ranges and arid interiors remain dark.",
+        "steps": [
+          {
+            "key": "see",
+            "label": "SEE — What concrete geographic patterns do you observe?",
+            "placeholder": "Describe where lights cluster vs. where dark zones appear..."
+          },
+          {
+            "key": "think",
+            "label": "THINK — Why do human populations concentrate in those places?",
+            "placeholder": "Connect water access, fertile soil, ports, climate, or trade routes..."
+          },
+          {
+            "key": "wonder",
+            "label": "WONDER — What deeper geographic question does this raise?",
+            "placeholder": "I wonder how climate change or sea-level rise might shift..."
+          }
+        ]
+      }
+    }
+  ]
+}

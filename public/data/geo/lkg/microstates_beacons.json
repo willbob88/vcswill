@@ -1,0 +1,362 @@
+[
+  {
+    "iso_a2": "BB",
+    "iso_a3": "BRB",
+    "name": "Barbados",
+    "coords": [
+      -59.5,
+      13.2
+    ],
+    "area_km2": 430,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "GD",
+    "iso_a3": "GRD",
+    "name": "Grenada",
+    "coords": [
+      -61.7,
+      12.1
+    ],
+    "area_km2": 344,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "LC",
+    "iso_a3": "LCA",
+    "name": "Saint Lucia",
+    "coords": [
+      -61,
+      13.9
+    ],
+    "area_km2": 616,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "VC",
+    "iso_a3": "VCT",
+    "name": "Saint Vincent and the Grenadines",
+    "coords": [
+      -61.2,
+      13.2
+    ],
+    "area_km2": 389,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "AG",
+    "iso_a3": "ATG",
+    "name": "Antigua and Barbuda",
+    "coords": [
+      -61.8,
+      17.1
+    ],
+    "area_km2": 442,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "DM",
+    "iso_a3": "DMA",
+    "name": "Dominica",
+    "coords": [
+      -61.4,
+      15.4
+    ],
+    "area_km2": 751,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "KN",
+    "iso_a3": "KNA",
+    "name": "Saint Kitts and Nevis",
+    "coords": [
+      -62.7,
+      17.3
+    ],
+    "area_km2": 261,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "AD",
+    "iso_a3": "AND",
+    "name": "Andorra",
+    "coords": [
+      1.6,
+      42.5
+    ],
+    "area_km2": 468,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "MC",
+    "iso_a3": "MCO",
+    "name": "Monaco",
+    "coords": [
+      7.42,
+      43.73
+    ],
+    "area_km2": 2,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "LU",
+    "iso_a3": "LUX",
+    "name": "Luxembourg",
+    "coords": [
+      6.13,
+      49.8
+    ],
+    "area_km2": 2586,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "LI",
+    "iso_a3": "LIE",
+    "name": "Liechtenstein",
+    "coords": [
+      9.55,
+      47.16
+    ],
+    "area_km2": 160,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "SM",
+    "iso_a3": "SMR",
+    "name": "San Marino",
+    "coords": [
+      12.46,
+      43.94
+    ],
+    "area_km2": 61,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "VA",
+    "iso_a3": "VAT",
+    "name": "Vatican City",
+    "coords": [
+      12.45,
+      41.9
+    ],
+    "area_km2": 0.49,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "MT",
+    "iso_a3": "MLT",
+    "name": "Malta",
+    "coords": [
+      14.37,
+      35.94
+    ],
+    "area_km2": 316,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "CV",
+    "iso_a3": "CPV",
+    "name": "Cabo Verde",
+    "coords": [
+      -23.6,
+      15.1
+    ],
+    "area_km2": 4033,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "ST",
+    "iso_a3": "STP",
+    "name": "São Tomé and Príncipe",
+    "coords": [
+      6.6,
+      0.2
+    ],
+    "area_km2": 964,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "KM",
+    "iso_a3": "COM",
+    "name": "Comoros",
+    "coords": [
+      43.3,
+      -11.6
+    ],
+    "area_km2": 1862,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "MU",
+    "iso_a3": "MUS",
+    "name": "Mauritius",
+    "coords": [
+      57.6,
+      -20.3
+    ],
+    "area_km2": 2040,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "SC",
+    "iso_a3": "SYC",
+    "name": "Seychelles",
+    "coords": [
+      55.5,
+      -4.7
+    ],
+    "area_km2": 452,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "BH",
+    "iso_a3": "BHR",
+    "name": "Bahrain",
+    "coords": [
+      50.55,
+      26.07
+    ],
+    "area_km2": 765,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "MV",
+    "iso_a3": "MDV",
+    "name": "Maldives",
+    "coords": [
+      73.2,
+      3.2
+    ],
+    "area_km2": 300,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "SG",
+    "iso_a3": "SGP",
+    "name": "Singapore",
+    "coords": [
+      103.82,
+      1.35
+    ],
+    "area_km2": 728,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "WS",
+    "iso_a3": "WSM",
+    "name": "Samoa",
+    "coords": [
+      -172.1,
+      -13.8
+    ],
+    "area_km2": 2842,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "TO",
+    "iso_a3": "TON",
+    "name": "Tonga",
+    "coords": [
+      -175.2,
+      -21.2
+    ],
+    "area_km2": 747,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "KI",
+    "iso_a3": "KIR",
+    "name": "Kiribati",
+    "coords": [
+      173,
+      1.4
+    ],
+    "area_km2": 811,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "TV",
+    "iso_a3": "TUV",
+    "name": "Tuvalu",
+    "coords": [
+      179.2,
+      -7.1
+    ],
+    "area_km2": 26,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "NR",
+    "iso_a3": "NRU",
+    "name": "Nauru",
+    "coords": [
+      166.9,
+      -0.5
+    ],
+    "area_km2": 21,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "PW",
+    "iso_a3": "PLW",
+    "name": "Palau",
+    "coords": [
+      134.6,
+      7.5
+    ],
+    "area_km2": 459,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "FM",
+    "iso_a3": "FSM",
+    "name": "Micronesia",
+    "coords": [
+      158.2,
+      6.9
+    ],
+    "area_km2": 702,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  },
+  {
+    "iso_a2": "MH",
+    "iso_a3": "MHL",
+    "name": "Marshall Islands",
+    "coords": [
+      171.2,
+      7.1
+    ],
+    "area_km2": 181,
+    "min_hit_px_desktop": 32,
+    "min_hit_px_touch": 44
+  }
+]
