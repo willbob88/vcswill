@@ -502,47 +502,215 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "
   return { ok: true, isNew: false, mode: found.source, profile: clean };
 }
 
+export const SS_DOMAIN_IDS = ["geo", "civics", "world_early", "world_modern", "us_conflict", "econ_inquiry"];
+
+function createDefaultCreatureSlot(domainId) {
+  return {
+    xp: 0,
+    stage: 1,
+    branch: null,
+    biomeSkin: domainId === "geo" ? "default" : null,
+    unlockedBiomes: domainId === "geo" ? ["default"] : [],
+    equipped: { headgear: null, aura: null, frame: null, charm: null }
+  };
+}
+
+function createDefaultDomainStats() {
+  const stats = {};
+  SS_DOMAIN_IDS.forEach((id) => {
+    stats[id] = {
+      right: 0,
+      wrong: 0,
+      activitiesCompleted: 0,
+      primarySourcesDone: 0,
+      routinesDone: 0,
+      questionsForged: 0,
+      geoRoundsDone: 0,
+      highestBloom: 1,
+      c3Progress: { D1: 0, D2: 0, D3: 0, D4: 0 },
+      lastStudiedAt: null
+    };
+  });
+  return stats;
+}
+
+/**
+ * Non-destructive legacy profile migration (Red-Team Patch #4).
+ * Runs automatically on login/restore/import.
+ * Archives any legacy non-Social Studies keys (math, science, petFarm, old creatures)
+ * under `legacyArchive`, awards a one-time Founder's Relic badge + 250 Coins bonus,
+ * and initializes all 6 Social Studies creature slots without crashing.
+ */
+export function migrateLegacyProfile(userDoc) {
+  if (!userDoc || typeof userDoc !== "object") return userDoc;
+
+  const LEGACY_KEYS = [
+    "math", "science", "ela", "petFarm", "pets", "farm",
+    "farmState", "petArena", "loreUnlocked", "dormantEggs"
+  ];
+  const OLD_CREATURE_KEYS = [
+    "sovereign-sphinx", "focus-fox", "spark-serpent", "matrix-manticore", "lexicon-lynx"
+  ];
+
+  const hasLegacyRootKey = LEGACY_KEYS.some((k) => userDoc[k] !== undefined);
+  const rawCreatures = (userDoc.creatures && typeof userDoc.creatures === "object") ? userDoc.creatures : {};
+  const hasLegacyCreature = OLD_CREATURE_KEYS.some((k) => rawCreatures[k] !== undefined);
+  const needsMigration = userDoc.schemaVersion !== "ss-v3" && (
+    hasLegacyRootKey || hasLegacyCreature || (Number(userDoc.xp) > 0 && !rawCreatures.geo)
+  );
+
+  const next = { ...userDoc };
+
+  if (needsMigration) {
+    const archive = {
+      ...(next.legacyArchive || {}),
+      migratedAt: new Date().toISOString(),
+      legacyXp: Number(userDoc.xp) || 0,
+      legacyCoins: Number(userDoc.coins) || 0,
+      archivedKeys: {},
+      archivedCreatures: {}
+    };
+
+    LEGACY_KEYS.forEach((k) => {
+      if (next[k] !== undefined) {
+        archive.archivedKeys[k] = next[k];
+        delete next[k];
+      }
+    });
+
+    let carriedSsXp = 0;
+    let carriedInquiryXp = 0;
+    OLD_CREATURE_KEYS.forEach((ck) => {
+      if (rawCreatures[ck] !== undefined) {
+        archive.archivedCreatures[ck] = rawCreatures[ck];
+        if (ck === "sovereign-sphinx") carriedSsXp += Number(rawCreatures[ck]?.xp) || 0;
+        if (ck === "focus-fox") carriedInquiryXp += Number(rawCreatures[ck]?.xp) || 0;
+      }
+    });
+
+    next.legacyArchive = archive;
+
+    /* Carry proportional legacy Social Studies XP into the 6 new domain creatures so returning students lose nothing */
+    const newCreatures = {};
+    SS_DOMAIN_IDS.forEach((id) => {
+      newCreatures[id] = createDefaultCreatureSlot(id);
+    });
+    if (carriedSsXp > 0) {
+      const share = Math.round(carriedSsXp / 5);
+      ["geo", "civics", "world_early", "world_modern", "us_conflict"].forEach((id) => {
+        newCreatures[id].xp = share;
+      });
+    }
+    if (carriedInquiryXp > 0) {
+      newCreatures.econ_inquiry.xp = carriedInquiryXp;
+    }
+    next.creatures = newCreatures;
+
+    /* One-time Founder's Relic bonus (+250 Coins + Ribbon) */
+    const alreadyAwarded = Boolean(next.accolades?.founderRelic?.awarded);
+    if (!alreadyAwarded) {
+      next.coins = (Number(next.coins) || 0) + 250;
+      const ribbons = Array.isArray(next.accolades?.ribbons) ? [...next.accolades.ribbons] : [];
+      if (!ribbons.includes("founders-relic")) ribbons.push("founders-relic");
+      next.accolades = {
+        ...(next.accolades || {}),
+        ribbons,
+        founderRelic: {
+          awarded: true,
+          bonusCoins: 250,
+          legacyXp: archive.legacyXp,
+          legacyCoins: archive.legacyCoins,
+          migratedAt: archive.migratedAt
+        }
+      };
+      next._justMigratedFounder = true;
+    }
+    next.schemaVersion = "ss-v3";
+  }
+
+  /* Strip any leftover legacy top-level keys so Firestore doc stays clean & <= 42 keys */
+  LEGACY_KEYS.forEach((k) => {
+    if (next[k] !== undefined) delete next[k];
+  });
+
+  return next;
+}
+
 function sanitizeProfile(raw) {
   if (!raw || typeof raw !== "object") return raw;
-  const g = normalizeGrade(raw.grade || "6");
-  const base = createDefaultProfile(raw.studentId || "6_explorer", raw.displayName || "Explorer", raw.pinHash || "", raw.ownerUid || "local", g);
+  const migrated = migrateLegacyProfile(raw);
+  const g = normalizeGrade(migrated.grade || "6");
+  const base = createDefaultProfile(
+    migrated.studentId || "6_explorer",
+    migrated.displayName || "Explorer",
+    migrated.pinHash || "",
+    migrated.ownerUid || "local",
+    g
+  );
+
+  /* Ensure all 6 Social Studies creature slots exist cleanly */
+  const cleanCreatures = {};
+  SS_DOMAIN_IDS.forEach((id) => {
+    const src = migrated.creatures?.[id] || {};
+    const def = createDefaultCreatureSlot(id);
+    cleanCreatures[id] = {
+      ...def,
+      ...src,
+      xp: Math.max(0, Math.round(Number(src.xp) || 0)),
+      stage: Math.max(1, Math.min(5, Math.round(Number(src.stage) || 1))),
+      branch: src.branch || null,
+      biomeSkin: id === "geo" ? (src.biomeSkin || "default") : null,
+      unlockedBiomes: id === "geo"
+        ? (Array.isArray(src.unlockedBiomes) && src.unlockedBiomes.length ? src.unlockedBiomes : ["default"])
+        : [],
+      equipped: (src.equipped && typeof src.equipped === "object" && !Array.isArray(src.equipped))
+        ? { headgear: null, aura: null, frame: null, charm: null, ...src.equipped }
+        : { headgear: null, aura: null, frame: null, charm: null }
+    };
+  });
+
+  /* Ensure all 6 domain stats exist cleanly */
+  const cleanDomainStats = createDefaultDomainStats();
+  SS_DOMAIN_IDS.forEach((id) => {
+    const src = migrated.domainStats?.[id] || {};
+    cleanDomainStats[id] = {
+      ...cleanDomainStats[id],
+      ...src,
+      c3Progress: { D1: 0, D2: 0, D3: 0, D4: 0, ...(src.c3Progress || {}) }
+    };
+  });
+
   const merged = {
     ...base,
-    ...raw,
+    ...migrated,
+    schemaVersion: "ss-v3",
     grade: g,
-    pinResetRequired: Boolean(raw.pinResetRequired),
-    xp: Math.max(0, Math.round(Number(raw.xp) || 0)),
-    pendingXp: Math.max(0, Math.round(Number(raw.pendingXp) || 0)),
-    coins: Math.max(0, Math.round(Number(raw.coins) || 0)),
-    streak: Math.max(1, Math.round(Number(raw.streak) || 1)),
-    accuracyHistory: { ...base.accuracyHistory, ...(raw.accuracyHistory || {}) },
-    playstyleStats: { ...base.playstyleStats, ...(raw.playstyleStats || {}) },
-    flameAura: { ...base.flameAura, ...(raw.flameAura || {}) },
-    halos: Array.isArray(raw.halos) ? raw.halos : [],
-    creatures: {
-      "sovereign-sphinx": {
-        ...base.creatures["sovereign-sphinx"],
-        ...(raw.creatures?.["sovereign-sphinx"] || {}),
-        equipped: (raw.creatures?.["sovereign-sphinx"]?.equipped && !Array.isArray(raw.creatures["sovereign-sphinx"].equipped))
-          ? raw.creatures["sovereign-sphinx"].equipped
-          : { headgear: null, armor: null, aura: null, charm: null }
-      },
-      "focus-fox": {
-        ...base.creatures["focus-fox"],
-        ...(raw.creatures?.["focus-fox"] || {}),
-        equipped: (raw.creatures?.["focus-fox"]?.equipped && !Array.isArray(raw.creatures["focus-fox"].equipped))
-          ? raw.creatures["focus-fox"].equipped
-          : { headgear: null, armor: null, aura: null, charm: null }
-      }
+    activeCreatureId: SS_DOMAIN_IDS.includes(migrated.activeCreatureId) ? migrated.activeCreatureId : "geo",
+    pinResetRequired: Boolean(migrated.pinResetRequired),
+    xp: Math.max(0, Math.round(Number(migrated.xp) || 0)),
+    pendingXp: Math.max(0, Math.round(Number(migrated.pendingXp) || 0)),
+    coins: Math.max(0, Math.round(Number(migrated.coins) || 0)),
+    streak: Math.max(1, Math.round(Number(migrated.streak) || 1)),
+    accuracyHistory: { ...base.accuracyHistory, ...(migrated.accuracyHistory || {}) },
+    domainStats: cleanDomainStats,
+    creatures: cleanCreatures,
+    halos: Array.isArray(migrated.halos) ? migrated.halos : [],
+    accolades: {
+      ribbons: Array.isArray(migrated.accolades?.ribbons) ? migrated.accolades.ribbons : [],
+      medals: (migrated.accolades?.medals && typeof migrated.accolades.medals === "object") ? migrated.accolades.medals : {},
+      trophies: Array.isArray(migrated.accolades?.trophies) ? migrated.accolades.trophies : [],
+      relicProgress: Number(migrated.accolades?.relicProgress) || 0,
+      founderRelic: migrated.accolades?.founderRelic || null
     },
-    masteredNodes: raw.masteredNodes && typeof raw.masteredNodes === "object" ? raw.masteredNodes : {},
-    nodeAttempts: raw.nodeAttempts && typeof raw.nodeAttempts === "object" ? raw.nodeAttempts : {},
-    missedQueue: Array.isArray(raw.missedQueue) ? raw.missedQueue : [],
-    teacherSealedNodes: Array.isArray(raw.teacherSealedNodes) ? raw.teacherSealedNodes : [],
-    perks: { ...base.perks, ...(raw.perks || {}) },
-    ownedCosmetics: Array.isArray(raw.ownedCosmetics) ? raw.ownedCosmetics : [],
-    easterEggs: Array.isArray(raw.easterEggs) ? raw.easterEggs : [],
-    anomalies: Array.isArray(raw.anomalies) ? raw.anomalies : []
+    dailyQuests: (migrated.dailyQuests && typeof migrated.dailyQuests === "object") ? migrated.dailyQuests : base.dailyQuests,
+    bossProgress: (migrated.bossProgress && typeof migrated.bossProgress === "object") ? migrated.bossProgress : { defeated: [], highScores: {} },
+    studyProgress: (migrated.studyProgress && typeof migrated.studyProgress === "object") ? migrated.studyProgress : { deckBuckets: {}, recentRuns: {}, savedRoutines: [], forgedQuestions: [] },
+    masteredNodes: migrated.masteredNodes && typeof migrated.masteredNodes === "object" ? migrated.masteredNodes : {},
+    teacherSealedNodes: Array.isArray(migrated.teacherSealedNodes) ? migrated.teacherSealedNodes : [],
+    perks: { ...base.perks, ...(migrated.perks || {}) },
+    ownedCosmetics: Array.isArray(migrated.ownedCosmetics) ? migrated.ownedCosmetics : [],
+    activeFrame: migrated.activeFrame || null,
+    anomalies: Array.isArray(migrated.anomalies) ? migrated.anomalies : []
   };
 
   /* Real Daily Streak progression + automatic Streak Freeze consumption */
@@ -595,7 +763,15 @@ export async function restoreStudentSession(studentId, pinHash) {
 function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade) {
   const g = normalizeGrade(grade);
   const defaultTheme = (g === "9" || g === "12") ? "obsidian-vanguard" : "vibrant-arcane";
+  const today = new Date().toISOString().slice(0, 10);
+  const creatures = {};
+  SS_DOMAIN_IDS.forEach((id) => {
+    creatures[id] = createDefaultCreatureSlot(id);
+  });
+
+  /* Keep top-level keys <= 34 (well within firestore.rules <= 42 limit) */
   return {
+    schemaVersion: "ss-v3",
     studentId: compId,
     displayName,
     pinHash,
@@ -603,57 +779,91 @@ function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade) {
     ownerUid,
     grade: g,
     theme: defaultTheme,
+    activeCreatureId: "geo",
     xp: 0,
     pendingXp: 0,
     coins: 0,
     streak: 1,
-    lastActiveDate: new Date().toISOString().slice(0, 10),
+    lastActiveDate: today,
     activeMinutes: 0,
     accuracyHistory: { right: 0, wrong: 0 },
-    playstyleStats: { accuracyWins: 0, speedGeoWins: 0, reflectionWins: 0 },
-    flameAura: { level: 1, gritPoints: 0, redemptions: 0 },
+    domainStats: createDefaultDomainStats(),
+    creatures,
     halos: [],
-    creatures: {
-      "sovereign-sphinx": { xp: 0, stage: 1, branch: null, equipped: { headgear: null, armor: null, aura: null, charm: null } },
-      "focus-fox": { xp: 0, stage: 1, branch: null, equipped: { headgear: null, armor: null, aura: null, charm: null } }
+    accolades: {
+      ribbons: [],
+      medals: {},
+      trophies: [],
+      relicProgress: 0,
+      founderRelic: null
     },
+    dailyQuests: {
+      date: today,
+      completedIds: [],
+      counts: { quickChecks: 0, geoRounds: 0, primaryOrRoutine: 0 }
+    },
+    bossProgress: { defeated: [], highScores: {} },
+    studyProgress: { deckBuckets: {}, recentRuns: {}, savedRoutines: [], forgedQuestions: [] },
     masteredNodes: {},
-    nodeAttempts: {},
-    missedQueue: [],
     teacherSealedNodes: [],
     curriculumArchitect: false,
-    clarityAuraUntil: 0,
-    perks: { streakFreeze: 1, hint5050: 2 },
+    perks: { streakFreeze: 1, hint5050: 2, geoPulse: 2, bossShield: 1, doubleExp: 0, sourceMagnifier: 1, bountyCharm: 0 },
     ownedCosmetics: [],
-    easterEggs: [],
-    lastActivity: null,
-    weeklyGhostXp: 0,
+    activeFrame: null,
+    legacyArchive: null,
     anomalies: [],
     updatedAt: new Date().toISOString()
   };
 }
 
-export async function saveStudentImmediate(profile) {
-  if (!profile || !profile.studentId || profile.isGuest) return;
-  clearTimeout(saveTimer);
-  const vault = readLocal(LOCAL_VAULT_KEY, {});
-  profile.updatedAt = new Date().toISOString();
-  vault[profile.studentId] = profile;
-  writeLocal(LOCAL_VAULT_KEY, vault);
-  lastSyncSnapshot = { xp: profile.xp || 0, coins: profile.coins || 0, ts: Date.now() };
-  const ok = await initFirebase();
-  if (!ok) return;
-  try {
-    const ref = fb.fsMod.doc(fb.db, "students", profile.studentId);
-    await fb.fsMod.setDoc(ref, profile, { merge: true });
-  } catch { /* offline / rules rejected */ }
+let pendingDirtyProfile = null;
+const BATCH_DEBOUNCE_MS = 300000; /* 5-minute quota-saving debounce (Red-Team Patch #3) */
+
+function stripTransientKeys(profile) {
+  const clean = { ...profile };
+  delete clean._justMigratedFounder;
+  delete clean._streakFreezeUsed;
+  delete clean.isGuest;
+  return clean;
 }
 
-export function saveStudentDebounced(profile) {
-  if (!profile || !profile.studentId) return;
-  /* Local mirror immediately */
+/**
+ * Flush a single batched document write to Firestore.
+ * Triggered ONLY on: (a) activity completion, (b) shop purchase/evolution,
+ * (c) clean session exit or 5-minute debounce timer.
+ */
+export async function flushStudentProgress(profile, reason = "activity_complete") {
+  if (!profile || !profile.studentId || profile.isGuest) return { ok: false, skipped: true };
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  pendingDirtyProfile = null;
+
   const vault = readLocal(LOCAL_VAULT_KEY, {});
-  /* Anomaly detector: flag impossible jumps (> 600 XP in < 30s) silently for Teacher Admin */
+  profile.updatedAt = new Date().toISOString();
+  const payload = stripTransientKeys(profile);
+  vault[profile.studentId] = payload;
+  writeLocal(LOCAL_VAULT_KEY, vault);
+  lastSyncSnapshot = { xp: payload.xp || 0, coins: payload.coins || 0, ts: Date.now() };
+
+  const ok = await initFirebase();
+  if (!ok) return { ok: true, mode: "local", reason };
+  try {
+    const ref = fb.fsMod.doc(fb.db, "students", payload.studentId);
+    await fb.fsMod.setDoc(ref, payload, { merge: true });
+    return { ok: true, mode: "cloud", reason };
+  } catch {
+    /* Offline or rules delta-guarded; localStorage remains authoritative until next clean flush */
+    return { ok: false, mode: "local", reason };
+  }
+}
+
+/**
+ * Buffer deltas locally without writing to Firestore on every click.
+ * Schedules a 5-minute batched flush if no explicit completion flush fires sooner.
+ */
+export function bufferStudentProgress(profile) {
+  if (!profile || !profile.studentId) return;
+  const vault = readLocal(LOCAL_VAULT_KEY, {});
   const now = Date.now();
   const elapsedSec = Math.max(1, (now - lastSyncSnapshot.ts) / 1000);
   const xpJump = (profile.xp || 0) - (lastSyncSnapshot.xp || 0);
@@ -667,13 +877,35 @@ export function saveStudentDebounced(profile) {
     if (profile.anomalies.length > 20) profile.anomalies.shift();
   }
   profile.updatedAt = new Date().toISOString();
-  vault[profile.studentId] = profile;
+  vault[profile.studentId] = stripTransientKeys(profile);
   writeLocal(LOCAL_VAULT_KEY, vault);
 
+  if (profile.isGuest) return;
+  pendingDirtyProfile = profile;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    saveStudentImmediate(profile);
-  }, 3000);
+    if (pendingDirtyProfile) flushStudentProgress(pendingDirtyProfile, "debounce_5m");
+  }, BATCH_DEBOUNCE_MS);
+}
+
+/* Flush buffered progress on clean session exit / tab hide */
+if (typeof window !== "undefined") {
+  const onExitFlush = () => {
+    if (pendingDirtyProfile) flushStudentProgress(pendingDirtyProfile, "session_exit");
+  };
+  window.addEventListener("pagehide", onExitFlush);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") onExitFlush();
+  });
+}
+
+/* Backwards-compatible aliases */
+export async function saveStudentImmediate(profile) {
+  return flushStudentProgress(profile, "immediate");
+}
+
+export function saveStudentDebounced(profile) {
+  return bufferStudentProgress(profile);
 }
 
 /* Emergency Fail-Safe: Export / Import "Save Crystal" */

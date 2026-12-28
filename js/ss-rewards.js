@@ -1,0 +1,370 @@
+/* ==========================================================================
+   VERMONT CREATURE SCHOOL — REWARDS, ACCOLADES, ANTI-FARM & BOUNTY ENGINE
+   Implements:
+     - Bloom's 1.0x–2.5x EXP Multipliers & Domain Creature XP sync
+     - Red-Team Patch #1: Diminishing Returns on repeated Level 1-2 Quick Checks
+       within 24h (100% -> 50% -> 10%), full reward for higher Bloom or Bounties
+     - Red-Team Patch #2: >= 70% accuracy gate for streak bonuses & Mystery Relics
+     - Variable-Ratio Mystery Relic drops every 3-5 qualifying activities
+     - Halo Gems strictly for high-rigor milestones (Bosses, >=90% Primary Source,
+       Project Zero Routines, Question Forge)
+     - Ribbons, Domain Medals (Bronze/Silver/Gold/Platinum), and 3D Trophies
+     - Red-Team Patch #6: Positive "Needs Work" Bounty Quests (+50 Bonus Coins)
+     - Daily 3-Quest Tracker
+   ========================================================================== */
+import { SS_DOMAINS, getBloomMultiplier } from "./ss-curriculum.js";
+import { evaluateCreatureEvolution, GEO_BIOME_SKINS } from "./ss-creatures.js";
+
+export const RIBBON_CATALOG = [
+  { id: "founders-relic", name: "Founder's Relic", icon: "🏛️", desc: "Carried legacy VCS knowledge into the Social Studies Edition." },
+  { id: "first-corroboration", name: "First Corroboration", icon: "🔎", desc: "Solved a Primary Source Detective case with evidence." },
+  { id: "geo-cartographer", name: "5-Streak Cartographer", icon: "🧭", desc: "Completed a GEO Zone spatial challenge with >= 70% accuracy." },
+  { id: "question-forger", name: "Question Forger", icon: "⚒️", desc: "Transformed a closed fact into an open C3 compelling question." },
+  { id: "pz-scholar", name: "Project Zero Scholar", icon: "💡", desc: "Completed a Harvard Project Zero Thinking Routine." },
+  { id: "bounty-hunter", name: "Bounty Repair Specialist", icon: "🎯", desc: "Repaired a 'Needs Work' Bounty Quest." },
+  { id: "boss-challenger", name: "Disciplinary Challenger", icon: "⚔️", desc: "Defeated a VCS Faculty Disciplinary Guardian." }
+];
+
+export const TROPHY_CATALOG = [
+  { id: "geo-grandmaster", name: "GEO Zone Grandmaster", icon: "🌍", desc: "Unlock 3 GEO Zone Biome Skins or complete 5 GEO rounds." },
+  { id: "constitutional-architect", name: "Constitutional Architect", icon: "⚖️", desc: "Reach 280+ XP in Civics & complete a Civics Primary Source or Routine." },
+  { id: "silk-road-master", name: "Master of the Silk Road", icon: "🐫", desc: "Reach 280+ XP in World History to 1500s." },
+  { id: "faculty-conqueror", name: "VCS Faculty Conqueror", icon: "🏆", desc: "Defeat 3 or more VCS Faculty Bosses." },
+  { id: "bloom-climber", name: "Bloom's Mythic Climber", icon: "🔺", desc: "Complete activities across Bloom Levels 1 through 5+." },
+  { id: "archivist-sovereign", name: "Archivist Sovereign", icon: "💎", desc: "Earn 5 or more rare Halo Gems." }
+];
+
+const DAY_MS = 86400000;
+
+export function ensureDailyQuests(profile) {
+  const today = new Date().toISOString().slice(0, 10);
+  if (!profile.dailyQuests || profile.dailyQuests.date !== today) {
+    profile.dailyQuests = {
+      date: today,
+      completedIds: [],
+      counts: { quickChecks: 0, geoRounds: 0, primaryOrRoutine: 0 },
+      allBonusClaimed: false
+    };
+  }
+  return profile.dailyQuests;
+}
+
+export function getDailyQuestList(profile) {
+  const dq = ensureDailyQuests(profile);
+  const c = dq.counts || {};
+  return [
+    {
+      id: "dq-1",
+      title: "Recall & Retrieval Warmup",
+      desc: "Complete 1 Quick Check or Study Deck session",
+      done: (c.quickChecks || 0) >= 1,
+      reward: "+25 Coins",
+      actionTab: "exp",
+      actionMode: "quickcheck"
+    },
+    {
+      id: "dq-2",
+      title: "GEO Zone Spatial Expedition",
+      desc: "Complete 1 GEO Zone challenge to feed Terrapin-Atlas",
+      done: (c.geoRounds || 0) >= 1,
+      reward: "+30 Coins",
+      actionTab: "geo",
+      actionMode: "pinDrop"
+    },
+    {
+      id: "dq-3",
+      title: "Deep Inquiry & Thinking Routine",
+      desc: "Finish 1 Primary Source Detective, Question Forge, or Project Zero card",
+      done: (c.primaryOrRoutine || 0) >= 1,
+      reward: "+35 Coins + Halo Gem",
+      actionTab: "exp",
+      actionMode: "primary"
+    }
+  ];
+}
+
+/**
+ * Red-Team Patch #1: Diminishing returns on repeating the exact same Level 1-2 Quick Check within 24h.
+ */
+export function computeDiminishingFactor(profile, activityKey, bloomLevel, isBounty) {
+  if (isBounty || Number(bloomLevel) >= 3) return { factor: 1.0, runCount24h: 0, note: null };
+  profile.studyProgress = profile.studyProgress || { deckBuckets: {}, recentRuns: {}, savedRoutines: [], forgedQuestions: [] };
+  profile.studyProgress.recentRuns = profile.studyProgress.recentRuns || {};
+  const now = Date.now();
+  const prev = (profile.studyProgress.recentRuns[activityKey] || []).filter((ts) => now - ts < DAY_MS);
+  const runNumber = prev.length + 1;
+  prev.push(now);
+  profile.studyProgress.recentRuns[activityKey] = prev.slice(-10);
+
+  if (runNumber === 1) return { factor: 1.0, runCount24h: 1, note: null };
+  if (runNumber === 2) return { factor: 0.5, runCount24h: 2, note: "Repeat Recall (50% reward) — climb Bloom's Pyramid or switch domains for 100%+!" };
+  return { factor: 0.1, runCount24h: runNumber, note: "Recall Spam Guard (10% reward) — try Primary Source Detective or a Bounty Quest for full rewards!" };
+}
+
+/**
+ * Computes automated "Needs Work" Bounty Quests (Red-Team Patch #6).
+ */
+export function getNeedsWorkBounties(profile) {
+  const bounties = [];
+  const now = Date.now();
+  const STALE_MS = 14 * DAY_MS;
+
+  SS_DOMAINS.forEach((d) => {
+    const st = profile?.domainStats?.[d.id] || {};
+    const total = (st.right || 0) + (st.wrong || 0);
+    const acc = total > 0 ? Math.round((st.right / total) * 100) : null;
+    const lastTs = st.lastStudiedAt ? new Date(st.lastStudiedAt).getTime() : 0;
+    const isStale = lastTs > 0 && (now - lastTs > STALE_MS);
+
+    if (acc !== null && acc < 70) {
+      bounties.push({
+        domainId: d.id,
+        domainName: d.name,
+        icon: d.icon,
+        reason: `${acc}% accuracy — Launch 3-Minute Targeted Repair Quest`,
+        bonusCoins: 50,
+        targetMode: d.id === "geo" ? "geo" : "primary",
+        priority: 1
+      });
+    } else if (isStale) {
+      bounties.push({
+        domainId: d.id,
+        domainName: d.name,
+        icon: d.icon,
+        reason: `Untouched for 14+ days — Refresh Mastery`,
+        bonusCoins: 50,
+        targetMode: d.id === "geo" ? "geo" : "quickcheck",
+        priority: 2
+      });
+    } else if (total === 0) {
+      bounties.push({
+        domainId: d.id,
+        domainName: d.name,
+        icon: d.icon,
+        reason: `Uncharted Domain — Complete Starter Reconnaissance`,
+        bonusCoins: 50,
+        targetMode: d.id === "geo" ? "geo" : "quickcheck",
+        priority: 3
+      });
+    }
+  });
+
+  return bounties.sort((a, b) => a.priority - b.priority);
+}
+
+export function getDomainMedal(domainStat) {
+  const st = domainStat || {};
+  const total = (st.right || 0) + (st.wrong || 0);
+  const acc = total > 0 ? Math.round((st.right / total) * 100) : 0;
+  const acts = st.activitiesCompleted || 0;
+  if (acts >= 8 && acc >= 88) return { tier: "Platinum", icon: "💠", color: "#38bdf8" };
+  if (acts >= 5 && acc >= 80) return { tier: "Gold", icon: "🥇", color: "#facc15" };
+  if (acts >= 3 && acc >= 70) return { tier: "Silver", icon: "🥈", color: "#cbd5e1" };
+  if (acts >= 1) return { tier: "Bronze", icon: "🥉", color: "#f59e0b" };
+  return { tier: "Unranked", icon: "○", color: "#64748b" };
+}
+
+/**
+ * Unified Activity Completion Reward Processor.
+ * Updates Domain Stats, Creature XP/Evolution, Biome Unlocks, Currencies,
+ * Anti-Farm checks, Mystery Relics, Halo Gems, Accolades & Daily Quests.
+ */
+export function recordActivityCompletion(profile, {
+  domainId = "geo",
+  activityKey = "general",
+  activityType = "quickcheck", /* quickcheck | deck | primary | qforge | routine | geo | boss */
+  bloomLevel = 1,
+  c3Dimension = "D2",
+  rightCount = 0,
+  totalCount = 1,
+  baseXp = 45,
+  baseCoins = 25,
+  isBounty = false,
+  biomeUnlock = null
+}) {
+  const dId = profile.creatures?.[domainId] ? domainId : "geo";
+  const acc = totalCount > 0 ? Math.round((rightCount / totalCount) * 100) : 100;
+  const qualified = acc >= 70; /* Red-Team Patch #2: >= 70% required for streak bonuses & Mystery Relics */
+
+  /* Anti-Farm Diminishing Returns (Red-Team Patch #1) */
+  const dim = (activityType === "quickcheck")
+    ? computeDiminishingFactor(profile, activityKey, bloomLevel, isBounty)
+    : { factor: 1.0, runCount24h: 1, note: null };
+
+  const bloomMult = getBloomMultiplier(bloomLevel);
+  let doubleExpUsed = false;
+  let xpMult = bloomMult * dim.factor;
+  if ((profile.perks?.doubleExp || 0) > 0 && qualified) {
+    xpMult *= 2;
+    profile.perks.doubleExp -= 1;
+    doubleExpUsed = true;
+  }
+
+  let earnedXp = Math.max(5, Math.round(baseXp * xpMult));
+  let earnedCoins = Math.max(2, Math.round(baseCoins * dim.factor));
+
+  /* Bounty Bonus (+50 Coins, +35 extra if Bounty Charm owned) */
+  if (isBounty && qualified) {
+    earnedCoins += 50;
+    if ((profile.perks?.bountyCharm || 0) > 0) {
+      earnedCoins += 35;
+      profile.perks.bountyCharm -= 1;
+    }
+  }
+
+  /* Terrapin-Atlas Stage 3+ Passive Perk: Trade Wind (+10% Coins in GEO Zone on qualified runs) */
+  if (activityType === "geo" && qualified && (profile.creatures?.geo?.stage || 1) >= 3) {
+    earnedCoins = Math.round(earnedCoins * 1.1);
+  }
+
+  /* Clamp single-flush delta to respect Firestore rules */
+  earnedXp = Math.min(240, earnedXp);
+  earnedCoins = Math.min(145, earnedCoins);
+
+  /* Update global & domain stats */
+  profile.xp = (profile.xp || 0) + earnedXp;
+  profile.coins = (profile.coins || 0) + earnedCoins;
+  profile.activeMinutes = (profile.activeMinutes || 0) + 3;
+  profile.accuracyHistory = profile.accuracyHistory || { right: 0, wrong: 0 };
+  profile.accuracyHistory.right += rightCount;
+  profile.accuracyHistory.wrong += Math.max(0, totalCount - rightCount);
+
+  const dStat = profile.domainStats[dId];
+  dStat.right += rightCount;
+  dStat.wrong += Math.max(0, totalCount - rightCount);
+  dStat.activitiesCompleted += 1;
+  dStat.lastStudiedAt = new Date().toISOString();
+  if (bloomLevel > (dStat.highestBloom || 1)) dStat.highestBloom = bloomLevel;
+  if (c3Dimension && dStat.c3Progress && dStat.c3Progress[c3Dimension] !== undefined) {
+    dStat.c3Progress[c3Dimension] += 1;
+  }
+  if (activityType === "primary") dStat.primarySourcesDone += 1;
+  if (activityType === "routine") dStat.routinesDone += 1;
+  if (activityType === "qforge") dStat.questionsForged += 1;
+  if (activityType === "geo") dStat.geoRoundsDone += 1;
+
+  /* Feed Domain Creature XP & check evolution */
+  const cSlot = profile.creatures[dId];
+  const prevStage = cSlot.stage || 1;
+  cSlot.xp = (cSlot.xp || 0) + earnedXp;
+  const evo = evaluateCreatureEvolution(dId, cSlot, dStat);
+  cSlot.stage = evo.stage;
+  const evolved = evo.stage > prevStage;
+
+  /* GEO Zone Biome Skin Unlock */
+  let unlockedBiomeName = null;
+  if (dId === "geo" && biomeUnlock && qualified) {
+    cSlot.unlockedBiomes = Array.isArray(cSlot.unlockedBiomes) ? cSlot.unlockedBiomes : ["default"];
+    if (!cSlot.unlockedBiomes.includes(biomeUnlock)) {
+      cSlot.unlockedBiomes.push(biomeUnlock);
+      const bObj = GEO_BIOME_SKINS.find((b) => b.id === biomeUnlock);
+      unlockedBiomeName = bObj ? bObj.name : biomeUnlock;
+    }
+  }
+
+  /* Halo Gem Award (STRICTLY for high-rigor milestones) */
+  let earnedHalo = false;
+  const qualifiesHalo = (
+    activityType === "boss"
+    || (activityType === "primary" && acc >= 90)
+    || activityType === "routine"
+    || activityType === "qforge"
+  );
+  if (qualifiesHalo) {
+    profile.halos = Array.isArray(profile.halos) ? profile.halos : [];
+    const haloKey = `${activityType}-${activityKey}-${new Date().toISOString().slice(0, 10)}`;
+    if (!profile.halos.some((h) => h.id === haloKey)) {
+      const domainObj = SS_DOMAINS.find((x) => x.id === dId);
+      profile.halos.push({
+        id: haloKey,
+        domainId: dId,
+        label: activityType === "boss" ? "Faculty Boss Gem" : activityType === "primary" ? "Primary Source Gem" : "Inquiry Mastery Gem",
+        color: domainObj ? domainObj.color : "#fde047",
+        ts: new Date().toISOString()
+      });
+      earnedHalo = true;
+    }
+  }
+
+  /* Variable-Ratio Mystery Relic Drop (every 3-5 qualifying activities, >=70% acc) */
+  let mysteryRelic = null;
+  if (qualified) {
+    profile.accolades.relicProgress = (profile.accolades.relicProgress || 0) + 1;
+    const threshold = 3 + ((profile.xp || 0) % 3); /* 3, 4, or 5 */
+    if (profile.accolades.relicProgress >= threshold) {
+      profile.accolades.relicProgress = 0;
+      const catalog = window.VCS_CREATURE_ENGINE?.SHOP_CATALOG || [];
+      const unownedCommon = catalog.filter((it) => it.category !== "perk" && (it.rarity === "Common" || it.rarity === "Rare") && !(profile.ownedCosmetics || []).includes(it.id));
+      if (unownedCommon.length && Math.random() < 0.55) {
+        const prize = unownedCommon[Math.floor(Math.random() * unownedCommon.length)];
+        profile.ownedCosmetics.push(prize.id);
+        mysteryRelic = { type: "cosmetic", title: `Mystery Relic: ${prize.name}!`, icon: prize.icon, desc: prize.desc };
+      } else {
+        const bonusGold = 45;
+        profile.coins += bonusGold;
+        mysteryRelic = { type: "coins", title: `Mystery Relic: Archival Gold Pouch (+${bonusGold} Coins)!`, icon: "🎁", desc: "Variable-ratio reward for sustained accuracy!" };
+      }
+    }
+  }
+
+  /* Ribbons & Trophies */
+  const newRibbons = [];
+  const grantRibbon = (rid) => {
+    if (!profile.accolades.ribbons.includes(rid)) {
+      profile.accolades.ribbons.push(rid);
+      const rObj = RIBBON_CATALOG.find((x) => x.id === rid);
+      if (rObj) newRibbons.push(rObj.name);
+    }
+  };
+  if (activityType === "primary" && qualified) grantRibbon("first-corroboration");
+  if (activityType === "geo" && qualified) grantRibbon("geo-cartographer");
+  if (activityType === "qforge") grantRibbon("question-forger");
+  if (activityType === "routine") grantRibbon("pz-scholar");
+  if (isBounty && qualified) grantRibbon("bounty-hunter");
+  if (activityType === "boss") grantRibbon("boss-challenger");
+
+  /* Domain Medal Update */
+  profile.accolades.medals[dId] = getDomainMedal(dStat).tier;
+
+  /* Trophies */
+  const grantTrophy = (tid) => {
+    if (!profile.accolades.trophies.includes(tid)) profile.accolades.trophies.push(tid);
+  };
+  if ((profile.creatures.geo.unlockedBiomes?.length || 1) >= 3 || profile.domainStats.geo.geoRoundsDone >= 5) grantTrophy("geo-grandmaster");
+  if (profile.creatures.civics.xp >= 280) grantTrophy("constitutional-architect");
+  if (profile.creatures.world_early.xp >= 280) grantTrophy("silk-road-master");
+  if ((profile.bossProgress?.defeated?.length || 0) >= 3) grantTrophy("faculty-conqueror");
+  if (Object.values(profile.domainStats).some((s) => (s.highestBloom || 1) >= 5)) grantTrophy("bloom-climber");
+  if ((profile.halos?.length || 0) >= 5) grantTrophy("archivist-sovereign");
+
+  /* Daily Quests Update */
+  const dq = ensureDailyQuests(profile);
+  if (activityType === "quickcheck" || activityType === "deck") dq.counts.quickChecks = (dq.counts.quickChecks || 0) + 1;
+  if (activityType === "geo") dq.counts.geoRounds = (dq.counts.geoRounds || 0) + 1;
+  if (activityType === "primary" || activityType === "qforge" || activityType === "routine") {
+    dq.counts.primaryOrRoutine = (dq.counts.primaryOrRoutine || 0) + 1;
+  }
+  const dqList = getDailyQuestList(profile);
+  if (dqList.every((q) => q.done) && !dq.allBonusClaimed) {
+    dq.allBonusClaimed = true;
+    profile.coins += 60;
+    earnedCoins += 60;
+  }
+
+  return {
+    earnedXp,
+    earnedCoins,
+    acc,
+    qualified,
+    bloomMult,
+    doubleExpUsed,
+    diminishingNote: dim.note,
+    evolved,
+    newStage: cSlot.stage,
+    canChooseBranch: evo.canChooseBranch,
+    unlockedBiomeName,
+    earnedHalo,
+    mysteryRelic,
+    newRibbons
+  };
+}
