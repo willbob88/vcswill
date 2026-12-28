@@ -83,7 +83,7 @@ html, body {
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 15;
+  z-index: 950;
   overflow: hidden;
   transition: opacity 0.4s ease;
 }

@@ -325,8 +325,8 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
       });
     });
 
-    hostEl.querySelector("#boss-flee")?.addEventListener("click", () => { activeBoss = null; battleState = null; render(); });
-    hostEl.querySelector("#boss-return-roster")?.addEventListener("click", () => { activeBoss = null; battleState = null; render(); });
+    hostEl.querySelector("#boss-flee")?.addEventListener("click", () => { window.VCS_FX_STAGE?.setBossPhase(1); activeBoss = null; battleState = null; render(); });
+    hostEl.querySelector("#boss-return-roster")?.addEventListener("click", () => { window.VCS_FX_STAGE?.setBossPhase(1); activeBoss = null; battleState = null; render(); });
 
     hostEl.querySelector("#boss-use-perk")?.addEventListener("click", () => {
       if (!battleState || battleState.perkUsedThisPhase) return;

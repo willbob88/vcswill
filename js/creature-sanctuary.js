@@ -387,6 +387,7 @@ function computeFocusMood() {
   return "CINEMA";
 }
 
+let activeViewTransition = null;
 function runSafeViewTransition(domUpdateFn) {
   const calm = fxStage.governor.calmFx ||
     (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -395,12 +396,21 @@ function runSafeViewTransition(domUpdateFn) {
     return;
   }
   try {
+    if (activeViewTransition) {
+      try { activeViewTransition.skipTransition(); } catch { /* already done */ }
+      activeViewTransition = null;
+    }
     const transition = document.startViewTransition(() => { domUpdateFn(); });
+    activeViewTransition = transition;
     /* Failsafe Back-Button Guard: never stall longer than 450ms */
     const guardTimer = setTimeout(() => {
       try { transition.skipTransition(); } catch { /* already finished */ }
+      if (activeViewTransition === transition) activeViewTransition = null;
     }, 450);
-    transition.finished?.finally?.(() => clearTimeout(guardTimer)).catch?.(() => clearTimeout(guardTimer));
+    transition.finished?.finally?.(() => {
+      clearTimeout(guardTimer);
+      if (activeViewTransition === transition) activeViewTransition = null;
+    }).catch?.(() => clearTimeout(guardTimer));
   } catch {
     domUpdateFn();
   }
@@ -1651,7 +1661,9 @@ function render() {
   root.querySelector("#ss-vol-slider")?.addEventListener("input", (e) => {
     const v = Number(e.target.value) / 100;
     synthAudio.setVolume(v);
-    if (v > 0 && !synthAudio.isEnabled()) synthAudio.setEnabled(true);
+    synthAudio.setEnabled(v > 0);
+    const btn = root.querySelector("#ss-sound-btn");
+    if (btn) btn.textContent = v > 0 ? "🔊" : "🔇";
   });
 
   root.querySelector("#ss-logout-btn")?.addEventListener("click", async () => {

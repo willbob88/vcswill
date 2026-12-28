@@ -30,7 +30,13 @@ function resetTilt(el) {
 function processPointerFrame() {
   rafPending = false;
   const ev = latestEvent;
-  if (!ev || !isFineHoverDevice()) return;
+  if (!ev || !isFineHoverDevice()) {
+    if (activeTiltEl) {
+      resetTilt(activeTiltEl);
+      activeTiltEl = null;
+    }
+    return;
+  }
 
   const target = ev.target && ev.target.closest ? ev.target.closest("[data-tilt-card]") : null;
   if (activeTiltEl && activeTiltEl !== target) {
