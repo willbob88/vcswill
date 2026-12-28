@@ -29,13 +29,13 @@ import {
   bufferStudentProgress,
   flushStudentProgress,
   listAllStudentsForTeacher
-} from "./vcs-firebase.js?v=8";
+} from "./vcs-firebase.js?v=16";
 
-import { GlobalFXStage } from "./graphics/globalFXStage.js?v=14";
-import { attachPointerPhysics } from "./graphics/pointerFX.js?v=14";
-import { synthAudio } from "./audio/synthEngine.js?v=14";
-import { loadGeoDataset, getGeoHealthStatus } from "./geo/geoLoader.js?v=15";
-import { getFogOfWarStats, getWeakSpotQueue } from "./geo/geoFsrs.js?v=15";
+import { GlobalFXStage } from "./graphics/globalFXStage.js?v=16";
+import { attachPointerPhysics } from "./graphics/pointerFX.js?v=16";
+import { synthAudio } from "./audio/synthEngine.js?v=16";
+import { loadGeoDataset, getGeoHealthStatus } from "./geo/geoLoader.js?v=16";
+import { getFogOfWarStats, getWeakSpotQueue } from "./geo/geoFsrs.js?v=16";
 
 import {
   SS_DOMAINS,
@@ -47,7 +47,7 @@ import {
   QUESTION_FORGE_PROMPTS,
   PROJECT_ZERO_ROUTINES,
   getDomainById
-} from "./ss-curriculum.js?v=2";
+} from "./ss-curriculum.js?v=16";
 
 import {
   SS_CREATURES,
@@ -57,7 +57,7 @@ import {
   getCreatureMeta,
   evaluateCreatureEvolution,
   getCreatureDisplayName
-} from "./ss-creatures.js?v=2";
+} from "./ss-creatures.js?v=16";
 
 import {
   RIBBON_CATALOG,
@@ -66,11 +66,11 @@ import {
   getNeedsWorkBounties,
   getDomainMedal,
   recordActivityCompletion
-} from "./ss-rewards.js?v=2";
+} from "./ss-rewards.js?v=16";
 
-import { mountGeoZoneArena } from "./ss-geo-arena.js?v=2";
-import { mountBossArena } from "./ss-boss-arena.js?v=1";
-import { loadContentManifest, drawFreshItems, drawQuizArchiveItems, markItemServed } from "./ss-content-engine.js?v=2";
+import { mountGeoZoneArena } from "./ss-geo-arena.js?v=16";
+import { mountBossArena } from "./ss-boss-arena.js?v=16";
+import { loadContentManifest, drawFreshItems, drawQuizArchiveItems, markItemServed } from "./ss-content-engine.js?v=16";
 
 const SESSION_KEY = "vcs_ss_v3_session";
 const SEEN_KEY = "vcs_ss_seen_v3";
@@ -375,7 +375,7 @@ if (typeof window !== "undefined") {
 }
 
 function computeFocusMood() {
-  if (state.tab === "exp" && ["primary", "routine", "forge"].includes(state.expMode)) {
+  if (state.tab === "exp" && ["primary", "routine", "qforge"].includes(state.expMode)) {
     return "FOCUS_READING";
   }
   if (
