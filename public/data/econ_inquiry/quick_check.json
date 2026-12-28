@@ -1,0 +1,514 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "econ_inquiry",
+  "mode": "quick_check",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_econ_inquiry_qc-ei-1",
+      "content_hash": "sha256_04430d4a59b7fa2f1c8039b782f0f97b8de05e0437162e6a51927f85ac057116",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-scarcity",
+      "mode": "quick_check",
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.5,
+        "scaffolded_summary": "In economics, what is the 'opportunity cost' of a decision? Because resources such as time and public budgets are scarce, every choice..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "In economics, what is the 'opportunity cost' of a decision?",
+        "choices": [
+          "The value of the next-best alternative given up when you choose one option over another.",
+          "The total sticker price printed on a store receipt plus sales tax.",
+          "The amount of gold bullion stored inside a national central bank.",
+          "A guaranteed financial profit earned from any business investment."
+        ],
+        "answerIndex": 0,
+        "explain": "Because resources such as time and public budgets are scarce, every choice carries an opportunity cost—what you could have gained from your next-best alternative."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_qc-ei-2",
+      "content_hash": "sha256_19ceadd808ce2b8b9de4bc0350ebce8b36ed58bcccf7f093e4909c68c88dbb7f",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-markets",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.3,
+        "scaffolded_summary": "How did early modern mercantilism differ from Adam Smith's vision of market capitalism? Mercantilist states hoarded bullion and..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did early modern mercantilism differ from Adam Smith's vision of market capitalism?",
+        "choices": [
+          "Mercantilism treated global wealth as fixed and relied on state monopolies and tariffs; Smith argued open trade and specialization expand total wealth.",
+          "Mercantilism abolished all tariffs and taxes on imported goods.",
+          "Adam Smith argued that kings should personally own every farm and factory.",
+          "Both systems banned the use of currency and banking."
+        ],
+        "answerIndex": 0,
+        "explain": "Mercantilist states hoarded bullion and restricted colonial trade, whereas Smith's 'Wealth of Nations' (1776) championed competition and division of labor."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_qc-ei-3",
+      "content_hash": "sha256_6573ee5f17d28b69daa07195af2d0f0d7bf640ba48d2f085a394c47ecb819b11",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-markets",
+      "mode": "quick_check",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.8,
+        "scaffolded_summary": "In a competitive market, what typically happens when consumer demand for a scarce good surges while supply stays fixed? Prices act as..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "In a competitive market, what typically happens when consumer demand for a scarce good surges while supply stays fixed?",
+        "choices": [
+          "The market price tends to rise, signaling producers to supply more if they can.",
+          "The price automatically drops to zero.",
+          "Stores stop accepting currency and switch to bartering.",
+          "Supply doubles overnight without any extra labor or materials."
+        ],
+        "answerIndex": 0,
+        "explain": "Prices act as information signals balancing scarce supply against shifting consumer demand."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_qc-ei-4",
+      "content_hash": "sha256_fc6d6756a741c8fa0165e67ba672107b40edb10b14a8c4f1f2e417928b322b93",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-inequality",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "What does cultural anthropology warn against when studying societies different from our own? Cultural relativism encourages..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "What does cultural anthropology warn against when studying societies different from our own?",
+        "choices": [
+          "Ethnocentrism—judging another culture strictly by the standards and assumptions of one's own culture.",
+          "Learning local languages before interviewing community elders.",
+          "Examining artifacts, oral traditions, and written records together.",
+          "Comparing how different societies solve universal needs like shelter and governance."
+        ],
+        "answerIndex": 0,
+        "explain": "Cultural relativism encourages understanding practices in their own social context before making moral or analytical judgments."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_qc-ei-5",
+      "content_hash": "sha256_b20517ad1ad68a99d904ccc1228d2bb251c6bf1f437e885409b8a5fcc138d82f",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-sourcing",
+      "mode": "quick_check",
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.4,
+        "scaffolded_summary": "According to the Historical Thinking skill of 'Sourcing,' what should a historian check FIRST before reading a document's claims?..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D3",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "Stanford DIG / SHEG",
+        "license": "Open Educational Resource",
+        "attribution": "Stanford DIG / SHEG (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "According to the Historical Thinking skill of 'Sourcing,' what should a historian check FIRST before reading a document's claims?",
+        "choices": [
+          "Who created the source, when and where it was produced, for what audience, and with what purpose.",
+          "Whether the document is longer than five pages and uses formal vocabulary.",
+          "Whether the author agrees with modern textbook summaries.",
+          "Only the final sentence of the document."
+        ],
+        "answerIndex": 0,
+        "explain": "Sourcing frames how we interpret evidence—knowing a writer's vantage point, date, and motives reveals both strengths and blind spots."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_qc-ei-6",
+      "content_hash": "sha256_d4296e340cf026693e5fc68128983ce1ccada5763a356ad9c96f7289f9f094de",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-corroboration",
+      "mode": "quick_check",
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13.5,
+        "scaffolded_summary": "What does it mean to 'corroborate' historical evidence? Corroboration tests reliability across multiple viewpoints rather than taking..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D3",
+      "historical_skill": "corroboration",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "Stanford DIG / SHEG",
+        "license": "Open Educational Resource",
+        "attribution": "Stanford DIG / SHEG (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "What does it mean to 'corroborate' historical evidence?",
+        "choices": [
+          "Comparing multiple independent sources to see where accounts agree, conflict, or fill in missing context.",
+          "Copying a single eyewitness quote without checking any other records.",
+          "Discarding every primary source written before 1900 as unreliable.",
+          "Translating a document from one language into another."
+        ],
+        "answerIndex": 0,
+        "explain": "Corroboration tests reliability across multiple viewpoints rather than taking any single account at face value."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_qc-ei-7",
+      "content_hash": "sha256_8856bab28396fe848593e757cc31c81908dddff53d7f06558a6f72d8f6c99233",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-lateral",
+      "mode": "quick_check",
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "How do professional fact-checkers practice 'lateral reading' when they land on an unfamiliar website? Civic Online Reasoning research..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D3",
+      "historical_skill": "lateral_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "Civic Online Reasoning",
+        "license": "Open Educational Resource",
+        "attribution": "Civic Online Reasoning (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How do professional fact-checkers practice 'lateral reading' when they land on an unfamiliar website?",
+        "choices": [
+          "They leave the site immediately and open new tabs to investigate who funds and runs the organization according to independent sources.",
+          "They read the site's own 'About Us' page from top to bottom and trust its logo and .org domain.",
+          "They count how many colorful charts appear on the homepage.",
+          "They assume any article shared by thousands of accounts is verified."
+        ],
+        "answerIndex": 0,
+        "explain": "Civic Online Reasoning research shows that reading laterally across outside sources beats reading vertically inside an unverified site."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_qc-ei-8",
+      "content_hash": "sha256_5e81d2d744bb5a82e1946f292dec63e223853755b9696f61a5ab0ba395ec2d41",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-sourcing",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.9,
+        "scaffolded_summary": "What is 'historiography' in advanced Social Studies? Historiography reminds us that history is an active, evidence-based..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D3",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "What is 'historiography' in advanced Social Studies?",
+        "choices": [
+          "The study of how historians' interpretations of the past have changed over time based on new evidence and shifting questions.",
+          "A list of battle dates memorized in chronological order.",
+          "The physical process of binding ancient leather books.",
+          "A rule requiring every historian to reach the exact same conclusion."
+        ],
+        "answerIndex": 0,
+        "explain": "Historiography reminds us that history is an active, evidence-based conversation—not a fixed list of facts carved in stone."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_openstax_gdp",
+      "content_hash": "sha256_2e913b8f97dd2ae21cea956a9bac74cded033e2743593808bc121d61842317dd",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-markets",
+      "mode": "quick_check",
+      "grade_bands": [
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Why do economists caution against using Gross Domestic Product (GDP) as the sole measure of a society's well-being? Economists pair GDP..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          38.9072,
+          -77.0369
+        ],
+        "origin_label": "Macroeconomic Policy Benchmark",
+        "repository_location": "OpenStax / Rice University (CC BY 4.0)"
+      },
+      "provenance": {
+        "source_name": "OpenStax Principles of Economics 3e",
+        "license": "CC BY 4.0",
+        "attribution": "OpenStax Principles of Economics 3e — Rice University (CC BY 4.0)",
+        "canonical_url": "https://openstax.org/details/books/principles-economics-3e",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why do economists caution against using Gross Domestic Product (GDP) as the sole measure of a society's well-being?",
+        "choices": [
+          "GDP measures total market production, but omits income inequality, unpaid caregiving, environmental damage, and civic health.",
+          "GDP only counts agricultural crops and ignores technology or services.",
+          "GDP cannot be calculated for countries with more than ten million residents.",
+          "Higher GDP always means every household has identical income."
+        ],
+        "answerIndex": 0,
+        "explain": "Economists pair GDP with metrics like the Human Development Index (HDI), Gini inequality coefficient, and environmental indicators."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_oer_lateral_check",
+      "content_hash": "sha256_ad50f010cd2aa3f5b01e9a56677a3bbcb7b0c68e7c6774cbbdc93bf1620f49ea",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-lateral",
+      "mode": "quick_check",
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12,
+        "scaffolded_summary": "You see a viral TikTok video claiming a historical treaty was 'secretly altered' last week. What is your FIRST lateral-reading move?..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D3",
+      "historical_skill": "lateral_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Civic Online Reasoning Lab",
+        "repository_location": "OER Commons / OASIS K-12 Social Studies"
+      },
+      "provenance": {
+        "source_name": "OER Commons / OASIS",
+        "license": "CC BY 4.0",
+        "attribution": "OER Commons K-12 Social Studies (CC BY 4.0)",
+        "canonical_url": "https://oercommons.org/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "You see a viral TikTok video claiming a historical treaty was 'secretly altered' last week. What is your FIRST lateral-reading move?",
+        "choices": [
+          "Leave the app and search the treaty's name alongside trusted archival or news outlets (such as National Archives or Reuters) to verify whether the claim is real.",
+          "Read the top 50 comments under the video to see if people sound convinced.",
+          "Check how many likes and shares the video has received.",
+          "Repost the video immediately so friends can help guess if it is true."
+        ],
+        "answerIndex": 0,
+        "explain": "Lateral reading leaves the claim's own feed immediately to verify against independent, transparent, authoritative sources."
+      }
+    }
+  ]
+}

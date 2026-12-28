@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "world_early",
+  "mode": "primary_source",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_world_early_psd-we-1",
+      "content_hash": "sha256_c7de84986b3e2141c12ea7f32e385d9325e4c67b52fd168b5522575f537561f2",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-silkroad",
+      "mode": "primary_source",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 9.7,
+        "scaffolded_summary": "The people of Mali possess some admirable qualities. They are seldom unjust, and have a greater abhorrence of injustice than any other..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project / Public Domain",
+        "license": "Public Domain",
+        "attribution": "OER Project / Public Domain (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Ibn Battuta in Mali (1352) & Trans-Saharan Gold",
+        "sourceA": {
+          "label": "Source A — Ibn Battuta, Moroccan Jurist & Traveler (1352)",
+          "meta": "Account of the Mali Empire during the reign of Mansa Sulayman",
+          "excerpt": "The people of Mali possess some admirable qualities. They are seldom unjust, and have a greater abhorrence of injustice than any other people. There is complete security in their country. Neither traveler nor inhabitant has anything to fear from robbers."
+        },
+        "sourceB": {
+          "label": "Source B — Catalan Atlas Caption (1375)",
+          "meta": "Majorcan cartographer Abraham Cresques, drawn in Spain",
+          "excerpt": "This lord [Mansa Musa] is the richest and most noble king in all these regions on account of the abundance of gold which is gathered in his land."
+        },
+        "prompt": "How do Ibn Battuta's eyewitness account and the Catalan Atlas corroborate each other about 14th-century Mali?",
+        "choices": [
+          "Both point to a prosperous, well-governed West African empire deeply integrated into Mediterranean and Trans-Saharan trade networks.",
+          "Both describe Mali as an isolated island untouched by Islamic or European awareness.",
+          "Source B proves Ibn Battuta never actually visited West Africa.",
+          "Both argue that Mali abandoned gold mining in favor of silk weaving."
+        ],
+        "answerIndex": 0,
+        "explain": "Independent North African and European sources confirm Mali's political stability, legal order, and pivotal role in Afro-Eurasian gold commerce."
+      }
+    },
+    {
+      "item_id": "ss_world_early_psd-we-2",
+      "content_hash": "sha256_44e3d18e8bcabc2f25f0199345585850246188cf9b9b536f6a01583a6543a935",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-rivers",
+      "mode": "primary_source",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 5.2,
+        "scaffolded_summary": "If a man put out the eye of another man [a noble/free equal], his eye shall be put out. If he put out the eye of a freed man, he shall..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "Library of Congress / Avalon Project",
+        "license": "Public Domain",
+        "attribution": "Library of Congress / Avalon Project (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Code of Hammurabi (c. 1754 BCE): Justice & Social Hierarchy",
+        "sourceA": {
+          "label": "Source A — Code of Hammurabi, Law 196",
+          "meta": "Babylonian basalt stele carved in cuneiform",
+          "excerpt": "If a man put out the eye of another man [a noble/free equal], his eye shall be put out."
+        },
+        "sourceB": {
+          "label": "Source B — Code of Hammurabi, Law 198–199",
+          "meta": "Babylonian basalt stele carved in cuneiform",
+          "excerpt": "If he put out the eye of a freed man, he shall pay one gold mina. If he put out the eye of a man's slave, he shall pay one-half of its value."
+        },
+        "prompt": "What do Laws 196–199 reveal about social structure in ancient Babylon?",
+        "choices": [
+          "While Babylonian law was publicly written down, punishments depended heavily on a person's social class rather than equal treatment for all.",
+          "Babylonian society had no enslaved people or social classes.",
+          "Hammurabi banned all fines in gold or silver.",
+          "Nobles received lighter penalties than enslaved people for every crime."
+        ],
+        "answerIndex": 0,
+        "explain": "Close reading Hammurabi's Code reveals both a milestone in codified law and stark class inequality."
+      }
+    },
+    {
+      "item_id": "ss_world_early_psd-we-3",
+      "content_hash": "sha256_2a42dfe5e37da485b43693583f1dd75e984db48d1c63cc5ad576e08401600c51",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-mongols",
+      "mode": "primary_source",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 7.3,
+        "scaffolded_summary": "This is the greatest catastrophe and the most dire calamity which befell all men... They spared none, slaying women and men and..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "corroboration",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "Public Domain Translation",
+        "attribution": "OER Project (Public Domain Translation)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Two Views of the Mongol Empire: Persian Chronicler vs. European Friar",
+        "sourceA": {
+          "label": "Source A — Ibn al-Athir, Muslim Chronicler (c. 1221)",
+          "meta": "Writing in Mosul after Mongol armies devastated Central Asian cities",
+          "excerpt": "This is the greatest catastrophe and the most dire calamity which befell all men... They spared none, slaying women and men and children."
+        },
+        "sourceB": {
+          "label": "Source B — Francesco Pegolotti, Florentine Merchant Guide (c. 1340)",
+          "meta": "Commercial handbook for Italian traders traveling to China",
+          "excerpt": "The road you travel from Tana to Cathay is perfectly safe, whether by day or by night, according to what the merchants say who have used it."
+        },
+        "prompt": "Why do Source A (1221) and Source B (1340) paint dramatically different pictures of Mongol rule?",
+        "choices": [
+          "Timing and vantage point: Source A witnessed the brutal initial military conquest, while Source B reflects the later Pax Mongolica era when Mongol rulers protected merchant routes.",
+          "Source A was describing the Roman Empire rather than the Mongols.",
+          "European merchants never actually traded along Asian caravan routes.",
+          "The Mongols dissolved their empire completely in 1225."
+        ],
+        "answerIndex": 0,
+        "explain": "Contextualizing dates (1221 vs. 1340) and author perspectives resolves the apparent contradiction: both extreme conquest violence and later commercial security were real."
+      }
+    },
+    {
+      "item_id": "ss_world_early_si_astrolabe",
+      "content_hash": "sha256_b10f1e6b9ea8f9c3cc89d62dda5a59ab3310150a89dbdb16b8528b78291c99d4",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-islamic",
+      "mode": "primary_source",
+      "grade_bands": [
+        8,
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Used by astronomers, navigators, and timekeepers from Baghdad to Cordoba and Samarkand, the astrolabe measured star altitudes to..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Abbasid Silk Road Corridor",
+        "repository_location": "Smithsonian Institution, Washington D.C."
+      },
+      "provenance": {
+        "source_name": "Smithsonian Open Access",
+        "license": "CC0",
+        "attribution": "Smithsonian Open Access (CC0)",
+        "canonical_url": "https://www.si.edu/openaccess",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Brass Planispheric Astrolabe: Science & Navigation Across Eurasia",
+        "sourceA": {
+          "label": "Source A — Smithsonian Open Access Artifact Record (CC0)",
+          "meta": "Engraved brass astrolabe with interchangeable latitude plates and Arabic star pointers",
+          "excerpt": "Used by astronomers, navigators, and timekeepers from Baghdad to Cordoba and Samarkand, the astrolabe measured star altitudes to determine latitude, local time, and prayer directions."
+        },
+        "sourceB": {
+          "label": "Source B — Cross-Cultural Exchange Context",
+          "meta": "OER World History Synthesis",
+          "excerpt": "Originally conceived in Hellenistic Greece, the astrolabe was refined mathematically by Islamic Golden Age scholars before spreading into European maritime universities."
+        },
+        "prompt": "How does the brass astrolabe artifact illustrate cross-cultural scientific diffusion before 1500?",
+        "choices": [
+          "Islamic scholars preserved and mathematically upgraded earlier Greek astronomy, creating precision instruments that later enabled Eurasian and oceanic navigation.",
+          "Each ancient civilization invented identical brass instruments in complete isolation with zero trade contact.",
+          "Astrolabes were strictly decorative coins never used for measuring star angles.",
+          "European shipbuilders banned the use of Islamic astronomical tables after 1300."
+        ],
+        "answerIndex": 0,
+        "explain": "The astrolabe embodies cumulative Afro-Eurasian knowledge—linking Hellenistic geometry, Abbasid mathematics, and later oceanic exploration."
+      }
+    }
+  ]
+}

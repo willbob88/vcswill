@@ -62,6 +62,7 @@ import {
 
 import { mountGeoZoneArena } from "./ss-geo-arena.js?v=2";
 import { mountBossArena } from "./ss-boss-arena.js?v=1";
+import { loadContentManifest, drawFreshItems, markItemServed } from "./ss-content-engine.js?v=1";
 
 const SESSION_KEY = "vcs_ss_v3_session";
 const SEEN_KEY = "vcs_ss_seen_v3";
@@ -236,27 +237,97 @@ function clearPrimaryLockTimer() {
   state.psdLockRemaining = 0;
 }
 
+function mapCanonicalQc(it) {
+  return {
+    id: it.item_id,
+    domain_id: it.domain_id,
+    topic_id: it.topic_id,
+    bloom_level: it.bloom_level,
+    c3_dimension: it.c3_dimension,
+    reading_level: it.reading_level,
+    geo_anchor: it.geo_anchor,
+    source_provenance: { badge: `${it.provenance.source_name} (${it.provenance.license})`, license: it.provenance.license },
+    prompt: it.payload.prompt,
+    choices: it.payload.choices,
+    answerIndex: it.payload.answerIndex,
+    explain: it.payload.explain
+  };
+}
+
+function mapCanonicalPsd(it) {
+  return {
+    id: it.item_id,
+    domain_id: it.domain_id,
+    topic_id: it.topic_id,
+    bloom_level: it.bloom_level,
+    c3_dimension: it.c3_dimension,
+    historical_thinking: (it.historical_skill || "sourcing").replace(/_/g, " "),
+    reading_level: it.reading_level,
+    geo_anchor: it.geo_anchor,
+    source_provenance: { badge: `${it.provenance.source_name} (${it.provenance.license})`, license: it.provenance.license },
+    title: it.payload.title,
+    sourceA: it.payload.sourceA,
+    sourceB: it.payload.sourceB,
+    prompt: it.payload.prompt,
+    choices: it.payload.choices,
+    answerIndex: it.payload.answerIndex,
+    explain: it.payload.explain
+  };
+}
+
+let roundLoadSeq = 0;
+
 function startQuickCheckRound() {
-  let base = QUICK_CHECKS.filter((q) => q.domain_id === state.expDomain);
-  if (state.expGrade !== "All") {
-    const exact = base.filter((q) => q.grade_band === state.expGrade || q.grade_band === "Universal");
-    if (exact.length >= 3) base = exact;
-  }
-  state.qcPool = pickUnseenShuffled(base.length ? base : QUICK_CHECKS, 5);
+  const domain = state.expDomain;
+  const grade = state.expGrade === "All" ? (state.profile?.grade || "6") : state.expGrade;
+  const seq = ++roundLoadSeq;
   state.qcIdx = 0;
   state.qcScore = 0;
   state.qcCombo = 0;
   state.qcAnswered = null;
   state.qcEliminated = [];
   state.qcDone = false;
+
+  /* Synchronous fallback ready immediately if offline */
+  let base = QUICK_CHECKS.filter((q) => q.domain_id === domain);
+  if (state.expGrade !== "All") {
+    const exact = base.filter((q) => q.grade_band === state.expGrade || q.grade_band === "Universal");
+    if (exact.length >= 3) base = exact;
+  }
+  const fallbackPool = pickUnseenShuffled(base.length ? base : QUICK_CHECKS, 5);
+  state.qcPool = fallbackPool;
+
+  /* Hydrate from sharded CDN ONLY if still on same round & before user interacts (zero mid-read swap) */
+  const startedAt = Date.now();
+  drawFreshItems(domain, "quick_check", { count: 5, grade }).then((fresh) => {
+    if (seq !== roundLoadSeq || !fresh.length || state.expDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null) return;
+    if (Date.now() - startedAt > 400) return; /* Never swap text after student started reading */
+    state.qcPool = fresh.map(mapCanonicalQc);
+    if (state.tab === "exp" && state.expMode === "quickcheck") render();
+  });
 }
 
 function startPrimarySourceCase() {
   clearPrimaryLockTimer();
-  const cases = PRIMARY_SOURCE_CASES.filter((c) => c.domain_id === state.expDomain);
+  const domain = state.expDomain;
+  const grade = state.expGrade === "All" ? (state.profile?.grade || "6") : state.expGrade;
+  const seq = ++roundLoadSeq;
+  const cases = PRIMARY_SOURCE_CASES.filter((c) => c.domain_id === domain);
   const picked = pickUnseenShuffled(cases.length ? cases : PRIMARY_SOURCE_CASES, 1)[0];
   state.psdActive = picked;
   markSeenId(picked.id);
+  markItemServed(picked.id);
+
+  const startedAt = Date.now();
+  drawFreshItems(domain, "primary_source", { count: 1, grade }).then((fresh) => {
+    if (seq !== roundLoadSeq || !fresh.length || state.expDomain !== domain || state.psdAnswered !== null) return;
+    if (Date.now() - startedAt > 400) return; /* Never swap primary source mid-read */
+    const mapped = mapCanonicalPsd(fresh[0]);
+    state.psdActive = mapped;
+    markSeenId(mapped.id);
+    markItemServed(mapped.id);
+    if (state.tab === "exp" && state.expMode === "primary") render();
+  });
   state.psdAnswered = null;
   state.psdHintShown = false;
   state.psdLockRemaining = 1500; /* Red-Team Patch #2: 1.5s close-reading lock */
@@ -1479,9 +1550,11 @@ function render() {
 
   root.querySelectorAll("[data-qc-choice]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (state.qcAnswered !== null) return;
       const ci = Number(btn.dataset.qcChoice);
       const q = state.qcPool[state.qcIdx % state.qcPool.length];
       markSeenId(q.id);
+      markItemServed(q.id);
       state.qcAnswered = ci;
       if (ci === q.answerIndex) {
         state.qcScore += 1;
@@ -1495,7 +1568,8 @@ function render() {
     });
   });
 
-  root.querySelector("#qc-next-btn")?.addEventListener("click", async () => {
+  root.querySelector("#qc-next-btn")?.addEventListener("click", () => {
+    if (state.qcDone || state.qcAnswered === null) return;
     const list = state.qcPool;
     if (state.qcIdx + 1 >= list.length) {
       state.qcDone = true;
@@ -1513,13 +1587,14 @@ function render() {
       });
       state.expIsBounty = false;
       celebrateReward(res);
-      await flushStudentProgress(state.profile, "activity_complete");
+      render();
+      flushStudentProgress(state.profile, "activity_complete");
     } else {
       state.qcIdx += 1;
       state.qcAnswered = null;
       state.qcEliminated = [];
+      render();
     }
-    render();
   });
 
   root.querySelector("#qc-retry")?.addEventListener("click", () => {
@@ -1562,9 +1637,9 @@ function render() {
     render();
   });
   root.querySelectorAll("[data-psd-choice]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => {
       const item = state.psdActive;
-      if (!item) return;
+      if (!item || state.psdAnswered !== null || state.psdLockRemaining > 0) return;
       const ci = Number(btn.dataset.psdChoice);
       state.psdAnswered = ci;
       const ok = ci === item.answerIndex;
@@ -1575,8 +1650,8 @@ function render() {
       });
       state.expIsBounty = false;
       celebrateReward(res);
-      await flushStudentProgress(state.profile, "activity_complete");
       render();
+      flushStudentProgress(state.profile, "activity_complete");
     });
   });
   root.querySelector("#psd-next-btn")?.addEventListener("click", () => {
@@ -1593,7 +1668,8 @@ function render() {
   root.querySelectorAll("[data-qf-check]").forEach((cb) => {
     cb.addEventListener("change", () => { state.qfChecks[Number(cb.dataset.qfCheck)] = cb.checked; render(); });
   });
-  root.querySelector("#qf-submit-btn")?.addEventListener("click", async () => {
+  root.querySelector("#qf-submit-btn")?.addEventListener("click", () => {
+    if (state.qfSubmitted) return;
     state.qfSubmitted = true;
     state.profile.studyProgress.forgedQuestions = [
       { domain: state.expDomain, text: state.qfText.trim(), ts: new Date().toISOString() },
@@ -1604,8 +1680,8 @@ function render() {
       bloomLevel: 6, c3Dimension: "D1", rightCount: 1, totalCount: 1, baseXp: 60, baseCoins: 40
     });
     celebrateReward(res);
-    await flushStudentProgress(state.profile, "activity_complete");
     render();
+    flushStudentProgress(state.profile, "activity_complete");
   });
   root.querySelector("#qf-new-btn")?.addEventListener("click", () => {
     state.qfIdx += 1;
@@ -1622,7 +1698,8 @@ function render() {
       if (btn) btn.disabled = !routine.steps.every((st) => (state.pzInputs[st.key] || "").trim().length >= 8);
     });
   });
-  root.querySelector("#pz-submit-btn")?.addEventListener("click", async () => {
+  root.querySelector("#pz-submit-btn")?.addEventListener("click", () => {
+    if (state.pzSubmitted) return;
     const routine = PROJECT_ZERO_ROUTINES.find((r) => r.domain_id === state.expDomain) || PROJECT_ZERO_ROUTINES[0];
     state.pzSubmitted = true;
     state.profile.studyProgress.savedRoutines = [
@@ -1635,8 +1712,8 @@ function render() {
       rightCount: 1, totalCount: 1, baseXp: 60, baseCoins: 40
     });
     celebrateReward(res);
-    await flushStudentProgress(state.profile, "activity_complete");
     render();
+    flushStudentProgress(state.profile, "activity_complete");
   });
   root.querySelector("#pz-reset-btn")?.addEventListener("click", () => { state.pzSubmitted = false; state.pzInputs = {}; render(); });
 
@@ -1803,6 +1880,8 @@ async function boot() {
   window.VCS_CREATURE_ENGINE?.startAmbientCanvas("vcs-ambient-canvas");
   subscribeLiveConfig(() => {});
   initFirebase().catch(() => {});
+
+  loadContentManifest().catch(() => {});
 
   /* Browser Back / Forward Navigation (Zero Blank-Page Freeze) */
   window.addEventListener("popstate", (ev) => {

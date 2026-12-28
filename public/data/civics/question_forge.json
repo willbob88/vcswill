@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "civics",
+  "mode": "question_forge",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_civics_qf-civ-1",
+      "content_hash": "sha256_943b844bede9a10526bd9538ebfce7687254b472006b564d372464ca153519aa",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-rights",
+      "mode": "question_forge",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.3,
+        "scaffolded_summary": "How many amendments are in the Bill of Rights? Consider how constitutional rights balance individual freedom against community safety in..."
+      },
+      "bloom_level": 5,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "C3 Framework (D1)",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (D1) (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "How many amendments are in the Bill of Rights?",
+        "contextHint": "Consider how constitutional rights balance individual freedom against community safety in modern schools or digital spaces.",
+        "exampleCompelling": "Where should democracies draw the line between protecting free expression and preventing harm in public spaces?",
+        "rubric": [
+          "Open-ended (cannot be answered with a single number or fact)",
+          "Invites weighing competing civic values or constitutional principles",
+          "Can be investigated using court cases, primary texts, or community data",
+          "Encourages informed civic action or reasoned debate"
+        ]
+      }
+    },
+    {
+      "item_id": "ss_civics_qf-civ-2",
+      "content_hash": "sha256_3ae6cbde3cbb9267cdb46ce841e499d0686419a15e0e3bcf19135865d3dfeaad",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-branches",
+      "mode": "question_forge",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.1,
+        "scaffolded_summary": "Who vetoes federal bills? Examine how checks and balances perform during moments of polarization or national crisis. Do constitutional..."
+      },
+      "bloom_level": 6,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "C3 Framework (D1)",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (D1) (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "Who vetoes federal bills?",
+        "contextHint": "Examine how checks and balances perform during moments of polarization or national crisis.",
+        "exampleCompelling": "Do constitutional checks and balances still prevent executive overreach effectively in an era of rapid global crises?",
+        "rubric": [
+          "Evaluates an institution's effectiveness rather than naming a basic fact",
+          "Requires historical and modern constitutional evidence",
+          "Open to multiple defensible arguments",
+          "Connects directly to core democratic principles"
+        ]
+      }
+    },
+    {
+      "item_id": "ss_civics_c3_idm_townmeeting",
+      "content_hash": "sha256_e86912ff7912bb6716d3c175c4d86ad9a5b308433f35b14cc87d22621833db27",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-action",
+      "mode": "question_forge",
+      "grade_bands": [
+        6,
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13.5,
+        "scaffolded_summary": "What month is Vermont Town Meeting Day held? Explore whether direct local democracy is more responsive or less equitable than..."
+      },
+      "bloom_level": 6,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          44.2601,
+          -72.5754
+        ],
+        "origin_label": "Montpelier & Vermont Town Halls",
+        "repository_location": "C3 Teachers / NCSS Inquiry Design Model"
+      },
+      "provenance": {
+        "source_name": "C3 Teachers (IDM)",
+        "license": "CC BY 4.0",
+        "attribution": "C3 Teachers Inquiry Design Model (CC BY-SA / Open Educational Resource)",
+        "canonical_url": "https://c3teachers.org/inquiries/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "What month is Vermont Town Meeting Day held?",
+        "contextHint": "Explore whether direct local democracy is more responsive or less equitable than ballot-only elections.",
+        "exampleCompelling": "Does traditional Town Meeting Day strengthen community democracy, or does it unintentionally exclude working families?",
+        "supportingQuestions": [
+          "How do residents propose and debate articles at Town Meeting?",
+          "Who faces barriers to attending an in-person weekday town meeting?",
+          "How have some Vermont towns adapted with Australian ballots or evening sessions?"
+        ],
+        "rubric": [
+          "Open-ended (cannot be answered with a single date or fact)",
+          "Weighs competing democratic values (participation vs. accessibility)",
+          "Can be investigated with local civic data and resident testimony",
+          "Invites an informed civic recommendation (C3 D4)"
+        ]
+      }
+    }
+  ]
+}

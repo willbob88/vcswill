@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "world_early",
+  "mode": "thinking_routine",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_world_early_pz-step-world-early",
+      "content_hash": "sha256_d365911baad254b25112daad2cf38ecb2e4f2a3bea8841b15207a57cf4a910b8",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-silkroad",
+      "mode": "thinking_routine",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.5,
+        "scaffolded_summary": "Caravanserai Inn in Samarkand (c. 1320 CE) Step inside the perspective of a Sogdian merchant, a Buddhist pilgrim, OR a Mongol postal..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.6542,
+          66.9597
+        ],
+        "origin_label": "Samarkand & Afro-Eurasian Silk Road",
+        "repository_location": "OER Project / World History Commons"
+      },
+      "provenance": {
+        "source_name": "Harvard Project Zero",
+        "license": "Open Educational Framework",
+        "attribution": "Harvard Project Zero Visible Thinking Routines",
+        "canonical_url": "https://pz.harvard.edu/thinking-routines",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "routineName": "Step Inside",
+        "artifactTitle": "Caravanserai Inn in Samarkand (c. 1320 CE)",
+        "artifactPrompt": "Step inside the perspective of a Sogdian merchant, a Buddhist pilgrim, OR a Mongol postal courier arriving at a bustling Silk Road caravanserai courtyard in Samarkand at dusk.",
+        "steps": [
+          {
+            "key": "perceive",
+            "label": "PERCEIVE — What do you see, hear, and notice in this hub?",
+            "placeholder": "Languages, spices, silk bales, silver coins, paiza passports..."
+          },
+          {
+            "key": "believe",
+            "label": "KNOW / BELIEVE — What matters most to your survival and mission?",
+            "placeholder": "Safe roads, fair exchange rates, religious tolerance, speed..."
+          },
+          {
+            "key": "care",
+            "label": "CARE ABOUT — What fears or hopes do you carry on the road?",
+            "placeholder": "Bandits, desert water, rumors of plague, family waiting home..."
+          }
+        ]
+      }
+    },
+    {
+      "item_id": "ss_world_early_pz_stw_silkroad_map",
+      "content_hash": "sha256_5c6a73caa1aaa66d3d4341db083af3cf4e7d0d110e4d1dcf665503f3f2df3096",
+      "status": "published",
+      "domain_id": "world_early",
+      "topic_id": "we-silkroad",
+      "mode": "thinking_routine",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Examine a Dunhuang oasis cave mural combining Indian Buddhist iconography, Persian textile motifs, and Chinese calligraphy along the..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D1",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          40.1421,
+          94.6619
+        ],
+        "origin_label": "Dunhuang Mogao Caves, Silk Road",
+        "repository_location": "Harvard Project Zero Open Framework"
+      },
+      "provenance": {
+        "source_name": "Harvard Project Zero",
+        "license": "Open Educational Framework",
+        "attribution": "Harvard Project Zero Visible Thinking Routines",
+        "canonical_url": "https://pz.harvard.edu/thinking-routines",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "routineName": "See–Think–Wonder",
+        "artifactTitle": "Dunhuang Oasis Cave Mural: Crossroads of Faith & Trade",
+        "artifactPrompt": "Examine a Dunhuang oasis cave mural combining Indian Buddhist iconography, Persian textile patterns, and Chinese calligraphy along the Silk Road.",
+        "steps": [
+          {
+            "key": "see",
+            "label": "SEE — Which cultural details stand out in this Silk Road artifact?",
+            "placeholder": "Notice symbols, writing scripts, garments, or artistic styles..."
+          },
+          {
+            "key": "think",
+            "label": "THINK — What does this blend suggest about life in Silk Road oasis towns?",
+            "placeholder": "Explain how trade fostered syncretism and coexistence..."
+          },
+          {
+            "key": "wonder",
+            "label": "WONDER — What question would you ask the artists or merchants who funded it?",
+            "placeholder": "I wonder why patrons spent wealth commissioning..."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "us_conflict",
+  "mode": "primary_source",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_us_conflict_psd-us-1",
+      "content_hash": "sha256_844bfc787a66666272cb88f5b73de4bf76ec3213f93804dd26741523b7d65a38",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-abolition",
+      "mode": "primary_source",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.5,
+        "scaffolded_summary": "What, to the American slave, is your 4th of July? I answer: a day that reveals to him, more than all other days in the year, the gross..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Frederick Douglass: 'What to the Slave is the Fourth of July?' (1852)",
+        "sourceA": {
+          "label": "Source A — Frederick Douglass, Rochester, NY (July 5, 1852)",
+          "meta": "Keynote address to the Rochester Ladies' Anti-Slavery Sewing Society",
+          "excerpt": "What, to the American slave, is your 4th of July? I answer: a day that reveals to him, more than all other days in the year, the gross injustice and cruelty to which he is the constant victim... Yet I do not despair of this country: the Constitution is a glorious liberty document."
+        },
+        "sourceB": {
+          "label": "Source B — Fugitive Slave Act of 1850 (U.S. Congress)",
+          "meta": "Federal statute enacted two years before Douglass's speech",
+          "excerpt": "Commissioners shall have authority to grant certificates to claimants to remove fugitives back to the state from which they escaped, and all good citizens are commanded to aid and assist in the prompt execution of this law."
+        },
+        "prompt": "How does contextualizing Source A with Source B sharpen our understanding of Douglass's 1852 rhetoric?",
+        "choices": [
+          "Douglass spoke in the immediate aftermath of the 1850 Fugitive Slave Act, exposing the hypocrisy of celebrating liberty while federal law compelled Northern citizens to enforce slavery.",
+          "Douglass delivered his speech after the 13th Amendment had already abolished slavery nationwide.",
+          "Source B shows that Northern states had legally banned all public abolitionist speeches.",
+          "Douglass argued that the U.S. Constitution should be burned and replaced with British law."
+        ],
+        "answerIndex": 0,
+        "explain": "Contextualizing the 1852 speech alongside the 1850 Fugitive Slave Act explains both Douglass's urgent moral indictment and his strategic appeal to constitutional liberty."
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_psd-us-2",
+      "content_hash": "sha256_d001911ca4a86b530fadb5e017b2f2d619ca02c9e5f79e713cc9494c17e351d3",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-propaganda",
+      "mode": "primary_source",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 8.7,
+        "scaffolded_summary": "Your Country Needs YOU! Step forward with honor and glory to defend civilization—a swift, noble crusade awaits! If you could hear, at..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "Library of Congress / Public Domain",
+        "license": "Public Domain",
+        "attribution": "Library of Congress / Public Domain (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "WWI Recruiting Poster vs. Wilfred Owen's Trench Poetry (1917)",
+        "sourceA": {
+          "label": "Source A — 1917 Government Enlistment Poster Caption",
+          "meta": "State-funded war mobilization campaign",
+          "excerpt": "Your Country Needs YOU! Step forward with honor and glory to defend civilization—a swift, noble crusade awaits!"
+        },
+        "sourceB": {
+          "label": "Source B — Wilfred Owen, 'Dulce et Decorum Est' (1917)",
+          "meta": "British soldier writing from a war hospital before returning to the front",
+          "excerpt": "If you could hear, at every jolt, the blood come gargling from the froth-corrupted lungs... My friend, you would not tell with such high zest to children ardent for some desperate glory, the old Lie: Dulce et decorum est pro patria mori."
+        },
+        "prompt": "What contrast emerges when corroborating wartime recruiting media (Source A) against soldier testimony (Source B)?",
+        "choices": [
+          "Official propaganda romanticized war as heroic and swift to boost enlistment, whereas frontline witnesses exposed industrial war's brutal physical and moral toll.",
+          "Wilfred Owen wrote his poem to encourage teenagers to enlist immediately.",
+          "Source A accurately described poison gas warfare in the trenches.",
+          "Both sources were published after World War II ended."
+        ],
+        "answerIndex": 0,
+        "explain": "Comparing state propaganda with frontline veteran voices is central to studying the human costs of war without romanticizing violence."
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_psd-us-3",
+      "content_hash": "sha256_f3eb6b1c33157c00f329140f412117da64796ca6ac9e8462cef79257449a1bb5",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-peace",
+      "mode": "primary_source",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.5,
+        "scaffolded_summary": "Every gun that is made, every warship launched, every rocket fired signifies, in the final sense, a theft from those who hunger and are..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "attribution": "National Archives (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Eisenhower's 'Cross of Iron' Speech (1953): The Opportunity Cost of Militarism",
+        "sourceA": {
+          "label": "Source A — President Dwight D. Eisenhower (April 16, 1953)",
+          "meta": "Former 5-Star General speaking to the American Society of Newspaper Editors",
+          "excerpt": "Every gun that is made, every warship launched, every rocket fired signifies, in the final sense, a theft from those who hunger and are not fed, those who are cold and are not clothed."
+        },
+        "sourceB": {
+          "label": "Source B — Eisenhower's Farewell Address (1961)",
+          "meta": "Televised address upon leaving the presidency",
+          "excerpt": "In the councils of government, we must guard against the acquisition of unwarranted influence, whether sought or unsought, by the military-industrial complex."
+        },
+        "prompt": "Why does Eisenhower's background as a five-star Allied commander give special weight to his warnings in Sources A and B?",
+        "choices": [
+          "As a lifelong military leader, he could not be dismissed as naive about defense—making his warning about the civic and economic costs of permanent militarization especially striking.",
+          "Eisenhower argued that the United States should abolish all public schools to fund rockets.",
+          "He delivered these speeches before ever serving in the U.S. Army.",
+          "He claimed military spending had zero effect on civilian budgets or democracy."
+        ],
+        "answerIndex": 0,
+        "explain": "Sourcing the speaker's credibility shows how even supreme military commanders recognized the economic opportunity costs and democratic risks of unchecked militarism."
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_loc_gettysburg",
+      "content_hash": "sha256_8143dd397378781b95f47536c5d09f979a3c47f2d82d02682717340c79d08897",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-civilwar",
+      "mode": "primary_source",
+      "grade_bands": [
+        8,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.5,
+        "scaffolded_summary": "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          39.8195,
+          -77.2311
+        ],
+        "origin_label": "Gettysburg National Cemetery, Pennsylvania",
+        "repository_location": "Library of Congress, Washington D.C."
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Lincoln's Gettysburg Address (Nicolay Copy, Nov 19, 1863)",
+        "iiif_url": "https://tile.loc.gov/image-services/iiif/service:rbc:rbc0001:2014:2014141891:0001/full/pct:50/0/default.jpg",
+        "live_api_checked": false,
+        "sourceA": {
+          "label": "Source A — Abraham Lincoln, Gettysburg Address (1863)",
+          "meta": "Delivered at the dedication of the Soldiers' National Cemetery, Pennsylvania",
+          "excerpt": "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal... that this nation, under God, shall have a new birth of freedom."
+        },
+        "sourceB": {
+          "label": "Source B — U.S. Declaration of Independence (1776)",
+          "meta": "Referenced by Lincoln's 'four score and seven years ago' (87 years prior)",
+          "excerpt": "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights."
+        },
+        "prompt": "Why did Lincoln anchor the Gettysburg Address in the 1776 Declaration of Independence ('four score and seven years ago') rather than the 1787 Constitution?",
+        "choices": [
+          "He reframed the Civil War around the Declaration's equality principle—a 'new birth of freedom'—rather than the original 1787 Constitution's compromises over slavery.",
+          "He forgot which year the Constitutional Convention met in Philadelphia.",
+          "He wanted to announce that the U.S. Constitution had been repealed in 1863.",
+          "He was addressing British Parliament rather than an American crowd."
+        ],
+        "answerIndex": 0,
+        "explain": "By dating the nation to 1776 and 'all men are created equal,' Lincoln elevated emancipation and human equality as the core purpose of the Union."
+      }
+    }
+  ]
+}

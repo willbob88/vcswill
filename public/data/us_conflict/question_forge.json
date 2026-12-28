@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "us_conflict",
+  "mode": "question_forge",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_us_conflict_qf-us-1",
+      "content_hash": "sha256_0ce36856904ff808caff3ea4c802d21cf46c2c9feeb0693228e1d20e5e3f77eb",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-propaganda",
+      "mode": "question_forge",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.6,
+        "scaffolded_summary": "When did the United States enter World War I? Consider wartime propaganda, civil liberties, veteran voices, and how societies remember..."
+      },
+      "bloom_level": 6,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "C3 Framework / Costs of War",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework / Costs of War (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "When did the United States enter World War I?",
+        "contextHint": "Consider wartime propaganda, civil liberties, veteran voices, and how societies remember or sanitize conflict.",
+        "exampleCompelling": "How does wartime media shape a democracy's willingness to trade civil liberties for national security, and who pays the hidden costs?",
+        "rubric": [
+          "Explores ethical, political, or human dimensions of conflict",
+          "Requires comparing official state messaging with dissent or veteran testimony",
+          "Avoids simple yes/no answers",
+          "Connects historical inquiry to enduring civic questions"
+        ]
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_qf-us-2",
+      "content_hash": "sha256_1ed54f700184cd825155f99465247e38ab210b146481cb3a54d9cd9605177137",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-civilwar",
+      "mode": "question_forge",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13.2,
+        "scaffolded_summary": "What did the 13th Amendment do? Examine the gap between constitutional emancipation and the dismantling of Reconstruction. Why did..."
+      },
+      "bloom_level": 6,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "National Archives / C3 D1",
+        "license": "Public Domain",
+        "attribution": "National Archives / C3 D1 (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "What did the 13th Amendment do?",
+        "contextHint": "Examine the gap between constitutional emancipation and the dismantling of Reconstruction.",
+        "exampleCompelling": "Why did Reconstruction's constitutional breakthroughs fail to secure lasting political equality in the South for nearly a century?",
+        "rubric": [
+          "Investigates causation and historical continuity/change",
+          "Requires primary evidence from freedpeople, lawmakers, and courts",
+          "Open-ended and arguable",
+          "Connects to enduring American constitutional debates"
+        ]
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_c3_idm_justwar",
+      "content_hash": "sha256_89ce3236a526d8be26c803d92a11609cee7b9af8eb373c25813db16a98508b82",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-justwar",
+      "mode": "question_forge",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.1,
+        "scaffolded_summary": "What are the Latin names of Just War Theory? Test whether historical or modern conflicts truly satisfy last resort, proportionality, and..."
+      },
+      "bloom_level": 6,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8977,
+          -77.0365
+        ],
+        "origin_label": "U.S. Constitutional War Powers Forum",
+        "repository_location": "C3 Teachers / NCSS Inquiry Design Model"
+      },
+      "provenance": {
+        "source_name": "C3 Teachers (IDM)",
+        "license": "CC BY 4.0",
+        "attribution": "C3 Teachers Inquiry Design Model (CC BY-SA / Open Educational Resource)",
+        "canonical_url": "https://c3teachers.org/inquiries/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "What are the Latin names of Just War Theory?",
+        "contextHint": "Test whether historical or modern conflicts truly satisfy last resort, proportionality, and civilian protection.",
+        "exampleCompelling": "Can modern industrial or drone warfare ever satisfy the ethical limits of Just War Theory?",
+        "supportingQuestions": [
+          "What criteria define jus ad bellum and jus in bello?",
+          "How do civilian casualties challenge proportionality?",
+          "What diplomatic alternatives existed before past conflicts escalated?"
+        ],
+        "rubric": [
+          "Moves beyond vocabulary recall to ethical evaluation",
+          "Applies Just War principles to real historical or modern evidence",
+          "Allows multiple evidence-backed moral arguments",
+          "Connects directly to Costs of War inquiry"
+        ]
+      }
+    }
+  ]
+}

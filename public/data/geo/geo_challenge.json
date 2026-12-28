@@ -1,0 +1,1042 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "geo",
+  "mode": "geo_challenge",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_geo_pin-champlain",
+      "content_hash": "sha256_da94587369a9be4a30e9b0deae8cce862255465172ed397a310f735bbbe84006",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-vermont",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Locate the glaciated valley in northeastern North America bordering Vermont, New York, and Quebec. Lake Champlain was a vital Abenaki..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "pin-champlain",
+        "region": "alpine",
+        "biomeUnlock": "alpine",
+        "domain_id": "geo",
+        "topic_id": "geo-vermont",
+        "grade_band": "6",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "name": "Lake Champlain & Green Mountains (Vermont)",
+        "clue": "Locate the glaciated valley in northeastern North America bordering Vermont, New York, and Quebec.",
+        "targetX": 28,
+        "targetY": 27,
+        "tolerance": 8,
+        "fact": "Lake Champlain was a vital Abenaki waterway, Revolutionary War corridor, and today's centerpiece of Vermont's western watershed.",
+        "subtype": "pinDrop"
+      }
+    },
+    {
+      "item_id": "ss_geo_pin-samarkand",
+      "content_hash": "sha256_a879b8d9643a9e67802cb790cea3ca627cd8a39b522e5ce73c7370d593356141",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-trade",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.9,
+        "scaffolded_summary": "Pin the famed oasis crossroads in Central Asia linking China, Persia, and the Mediterranean. Samarkand thrived as a cosmopolitan Silk..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "pin-samarkand",
+        "region": "silk_road",
+        "biomeUnlock": "silk_road",
+        "domain_id": "geo",
+        "topic_id": "geo-trade",
+        "grade_band": "8",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "name": "Samarkand (Central Asian Silk Road Hub)",
+        "clue": "Pin the famed oasis crossroads in Central Asia linking China, Persia, and the Mediterranean.",
+        "targetX": 66,
+        "targetY": 31,
+        "tolerance": 8,
+        "fact": "Samarkand thrived as a cosmopolitan Silk Road hub of papermaking, astronomy, and Sogdian merchant caravans.",
+        "subtype": "pinDrop"
+      }
+    },
+    {
+      "item_id": "ss_geo_pin-malacca",
+      "content_hash": "sha256_5272e568f0212bf731c002bfe03a94f0b777baed66d59a477ae26f897a48ec75",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-trade",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13.4,
+        "scaffolded_summary": "Pin the narrow Southeast Asian strait between the Malay Peninsula and Sumatra connecting the Indian Ocean to the South China Sea...."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "pin-malacca",
+        "region": "maritime",
+        "biomeUnlock": "maritime",
+        "domain_id": "geo",
+        "topic_id": "geo-trade",
+        "grade_band": "9",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "name": "Strait of Malacca (Maritime Chokepoint)",
+        "clue": "Pin the narrow Southeast Asian strait between the Malay Peninsula and Sumatra connecting the Indian Ocean to the South China Sea.",
+        "targetX": 78,
+        "targetY": 51,
+        "tolerance": 8,
+        "fact": "Controlled successively by Srivijaya, Malacca, Portugal, and the Dutch, the Strait of Malacca remains one of the world's busiest shipping lanes.",
+        "subtype": "pinDrop"
+      }
+    },
+    {
+      "item_id": "ss_geo_pin-timbuktu",
+      "content_hash": "sha256_435e0d59d8108b66d332e16035192efb5465d58b05c5edd0001fc8df5a6ec358",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-trade",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13.7,
+        "scaffolded_summary": "Pin the West African crossroads where Saharan salt caravans met Niger River gold and Sankore University scholars. Timbuktu's libraries..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "pin-timbuktu",
+        "region": "silk_road",
+        "biomeUnlock": "silk_road",
+        "domain_id": "geo",
+        "topic_id": "geo-trade",
+        "grade_band": "8",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "name": "Timbuktu (Niger River Bend, Mali)",
+        "clue": "Pin the West African crossroads where Saharan salt caravans met Niger River gold and Sankore University scholars.",
+        "targetX": 48,
+        "targetY": 43,
+        "tolerance": 8,
+        "fact": "Timbuktu's libraries preserved hundreds of thousands of manuscripts in astronomy, law, poetry, and history.",
+        "subtype": "pinDrop"
+      }
+    },
+    {
+      "item_id": "ss_geo_pin-istanbul",
+      "content_hash": "sha256_8e2271fa5e22dccbbdccf0dfe20a560d7cf674c23ad77a94e424833096b103b5",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-borders",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12,
+        "scaffolded_summary": "Pin the transcontinental city straddling Europe and Asia at the gateway between the Black Sea and Mediterranean. Its strategic..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "pin-istanbul",
+        "region": "alpine",
+        "biomeUnlock": "alpine",
+        "domain_id": "geo",
+        "topic_id": "geo-borders",
+        "grade_band": "9",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "name": "Constantinople / Istanbul (Bosphorus Strait)",
+        "clue": "Pin the transcontinental city straddling Europe and Asia at the gateway between the Black Sea and Mediterranean.",
+        "targetX": 56,
+        "targetY": 29,
+        "tolerance": 8,
+        "fact": "Its strategic chokepoint made it the prized capital of both the Byzantine and Ottoman Empires.",
+        "subtype": "pinDrop"
+      }
+    },
+    {
+      "item_id": "ss_geo_pin-potosi",
+      "content_hash": "sha256_195341adc948e10dd720b7979150d4e4cd988304da866fadcbe7633e8e727f07",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-trade",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.8,
+        "scaffolded_summary": "Pin the high-altitude Andean mining city in South America whose silver fueled 17th-century global trade. At over 13,000 feet elevation,..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "pin-potosi",
+        "region": "alpine",
+        "biomeUnlock": "alpine",
+        "domain_id": "geo",
+        "topic_id": "geo-trade",
+        "grade_band": "9",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "name": "Potosí Silver Mountain (Andes, Bolivia)",
+        "clue": "Pin the high-altitude Andean mining city in South America whose silver fueled 17th-century global trade.",
+        "targetX": 30,
+        "targetY": 52,
+        "tolerance": 8,
+        "fact": "At over 13,000 feet elevation, Potosí became one of the largest cities in the 1600s world—built on forced Indigenous mita labor.",
+        "subtype": "pinDrop"
+      }
+    },
+    {
+      "item_id": "ss_geo_tr-silk",
+      "content_hash": "sha256_440fb8cb0ae4635fd6998ee057f56d980135ba6c6e323974aa2b7b0f54ad0619",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-trade",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Click the hubs in correct geographic order traveling WESTWARD from China to the Mediterranean: Most merchants traveled only one segment..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "tr-silk",
+        "biomeUnlock": "silk_road",
+        "domain_id": "geo",
+        "topic_id": "geo-trade",
+        "grade_band": "8",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "title": "Silk Road Caravan Tracer (East -> West)",
+        "prompt": "Click the hubs in correct geographic order traveling WESTWARD from China to the Mediterranean:",
+        "orderedStops": [
+          "Chang'an (Xi'an)",
+          "Dunhuang Oasis",
+          "Samarkand",
+          "Baghdad",
+          "Constantinople"
+        ],
+        "fact": "Most merchants traveled only one segment of this relay network, exchanging silk, paper, horses, glassware, and ideas at oasis caravanserais.",
+        "subtype": "tradeRoutes"
+      }
+    },
+    {
+      "item_id": "ss_geo_tr-indian",
+      "content_hash": "sha256_b428aee9b09ea80377cae02666e73ba6dc94720f4fdf770d0f0c0ae1d3d193a4",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-trade",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Trace the monsoon maritime network moving EASTWARD from East Africa to East Asia: Predictable southwest and northeast monsoon winds..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "tr-indian",
+        "biomeUnlock": "maritime",
+        "domain_id": "geo",
+        "topic_id": "geo-trade",
+        "grade_band": "8",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "title": "Indian Ocean Monsoon Route (West -> East)",
+        "prompt": "Trace the monsoon maritime network moving EASTWARD from East Africa to East Asia:",
+        "orderedStops": [
+          "Kilwa (Swahili Coast)",
+          "Aden (Arabia)",
+          "Calicut (India)",
+          "Strait of Malacca",
+          "Guangzhou (China)"
+        ],
+        "fact": "Predictable southwest and northeast monsoon winds allowed dhows and junks to carry gold, ivory, pepper, cotton textiles, and porcelain.",
+        "subtype": "tradeRoutes"
+      }
+    },
+    {
+      "item_id": "ss_geo_tr-atlantic",
+      "content_hash": "sha256_98ab8374ad204ac8e23e172e562bd4f35a5347159c4a6b36890edb9d88fa79a1",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-trade",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Trace how Andean silver circled the globe from South American mines to East Asia: Global silver linked the Americas, Europe, and Asia..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "tr-atlantic",
+        "biomeUnlock": "maritime",
+        "domain_id": "geo",
+        "topic_id": "geo-trade",
+        "grade_band": "9",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "title": "17th-Century Global Silver Web",
+        "prompt": "Trace how Andean silver circled the globe from South American mines to East Asia:",
+        "orderedStops": [
+          "Potosí Mines (Andes)",
+          "Acapulco (Mexico)",
+          "Manila Galleons (Philippines)",
+          "Ming China Silver Tax"
+        ],
+        "fact": "Global silver linked the Americas, Europe, and Asia into the first truly worldwide commercial web—at devastating human cost to Andean miners.",
+        "subtype": "tradeRoutes"
+      }
+    },
+    {
+      "item_id": "ss_geo_tl-1",
+      "content_hash": "sha256_2099bbcbf8201e0172b1049222693e5bb9df565f8e6cf46654364efcd51226fe",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-borders",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 7.9,
+        "scaffolded_summary": "Slide the timeline to the era when Kublai Khan completed the Yuan conquest of Song China and the Pax Mongolica spanned Eurasia (c...."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "tl-1",
+        "eraYear": 1279,
+        "minYear": 500,
+        "maxYear": 1900,
+        "toleranceYears": 120,
+        "biomeUnlock": "silk_road",
+        "domain_id": "geo",
+        "topic_id": "geo-borders",
+        "grade_band": "8",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "title": "Peak Contiguous Land Empire: The Mongol Khanates",
+        "clue": "Slide the timeline to the era when Kublai Khan completed the Yuan conquest of Song China and the Pax Mongolica spanned Eurasia (c. 1279).",
+        "fact": "By 1279, the Mongol Empire stretched from Korea to Eastern Europe—the largest contiguous land empire in world history.",
+        "subtype": "timelineSlider"
+      }
+    },
+    {
+      "item_id": "ss_geo_tl-2",
+      "content_hash": "sha256_6711deb08433b02d2deb485d26c1619bf498596882c3a20ff2ca21065b62eb72",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-borders",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Slide the timeline to the pivotal year when Ottoman cannons breached Constantinople's walls, reshaping Mediterranean trade (1453)...."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "tl-2",
+        "eraYear": 1453,
+        "minYear": 500,
+        "maxYear": 1900,
+        "toleranceYears": 90,
+        "biomeUnlock": "alpine",
+        "domain_id": "geo",
+        "topic_id": "geo-borders",
+        "grade_band": "9",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "title": "Ottoman Conquest of Constantinople",
+        "clue": "Slide the timeline to the pivotal year when Ottoman cannons breached Constantinople's walls, reshaping Mediterranean trade (1453).",
+        "fact": "Ottoman control of eastern Mediterranean corridors spurred Western European monarchies to finance Atlantic maritime expeditions.",
+        "subtype": "timelineSlider"
+      }
+    },
+    {
+      "item_id": "ss_geo_tl-3",
+      "content_hash": "sha256_2600a4389f41f76e1f9e4e9dc31539bf33ae5909f7ca90b485b60b3f6455fd12",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-vermont",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.1,
+        "scaffolded_summary": "Slide the timeline to the year Vermont adopted its pioneering Constitution as an independent republic before joining the U.S. in 1791..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "tl-3",
+        "eraYear": 1777,
+        "minYear": 500,
+        "maxYear": 1900,
+        "toleranceYears": 50,
+        "biomeUnlock": "alpine",
+        "domain_id": "geo",
+        "topic_id": "geo-vermont",
+        "grade_band": "12",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "title": "Founding of the Independent Vermont Republic",
+        "clue": "Slide the timeline to the year Vermont adopted its pioneering Constitution as an independent republic before joining the U.S. in 1791 (1777).",
+        "fact": "Vermont's 1777 Constitution was the first in North America to restrict adult slavery and eliminate property qualifications for male voters.",
+        "subtype": "timelineSlider"
+      }
+    },
+    {
+      "item_id": "ss_geo_wiw-1",
+      "content_hash": "sha256_58dcbae530f1b7fc139ff95bbbf707552bfe16bebbd2ec6f99ee98aba51bb51f",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-vermont",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 7.2,
+        "scaffolded_summary": "Clue 1 (Physical): A rugged north-south mountain range formed over 400 million years ago, famous for maple forests and alpine peaks...."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "wiw-1",
+        "biomeUnlock": "alpine",
+        "domain_id": "geo",
+        "topic_id": "geo-vermont",
+        "grade_band": "6",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "clues": [
+          "Clue 1 (Physical): A rugged north-south mountain range formed over 400 million years ago, famous for maple forests and alpine peaks.",
+          "Clue 2 (Watershed): Its western streams flow into Lake Champlain while its eastern streams feed the Connecticut River.",
+          "Clue 3 (Human): Home to Vermont Commons School and the state capital of Montpelier."
+        ],
+        "choices": [
+          "The Green Mountains (Vermont)",
+          "The Andes Mountains (Peru)",
+          "The Ural Mountains (Russia)",
+          "The Atlas Mountains (Morocco)"
+        ],
+        "answerIndex": 0,
+        "fact": "Vermont's name derives from the French 'les verts monts'—the Green Mountains.",
+        "subtype": "whereInWorld"
+      }
+    },
+    {
+      "item_id": "ss_geo_wiw-2",
+      "content_hash": "sha256_9526f2d1646d52ba142b759002cf95aa1c047a1f9112a9d5bc7e49b7556ccfd1",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-landforms",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.4,
+        "scaffolded_summary": "Clue 1 (Physical): A fertile alluvial valley flanked by arid deserts, fed by predictable annual summer floods. Clue 2 (Trade): Its river..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "wiw-2",
+        "biomeUnlock": "silk_road",
+        "domain_id": "geo",
+        "topic_id": "geo-landforms",
+        "grade_band": "8",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "clues": [
+          "Clue 1 (Physical): A fertile alluvial valley flanked by arid deserts, fed by predictable annual summer floods.",
+          "Clue 2 (Trade): Its river flows northward for over 4,000 miles into a fan-shaped Mediterranean delta.",
+          "Clue 3 (History): Sustained ancient pharaonic kingdoms, Alexandria's Great Library, and modern Cairo."
+        ],
+        "choices": [
+          "The Nile River Valley (Egypt)",
+          "The Amazon Basin (Brazil)",
+          "The Mekong Delta (Vietnam)",
+          "The Rhine Valley (Germany)"
+        ],
+        "answerIndex": 0,
+        "fact": "Because the Nile flows north while prevailing winds blow south, ancient boats could float downstream and sail upstream.",
+        "subtype": "whereInWorld"
+      }
+    },
+    {
+      "item_id": "ss_geo_wiw-3",
+      "content_hash": "sha256_28258326fbeecfdfbb12f9c3cac9994bef08e33dacb96fde99c13a0bb7cd93cd",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-borders",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.8,
+        "scaffolded_summary": "Clue 1 (Physical): A mountainous Caribbean island nation occupying the western third of Hispaniola. Clue 2 (Economy): In the 1700s, it..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "wiw-3",
+        "biomeUnlock": "maritime",
+        "domain_id": "geo",
+        "topic_id": "geo-borders",
+        "grade_band": "9",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "clues": [
+          "Clue 1 (Physical): A mountainous Caribbean island nation occupying the western third of Hispaniola.",
+          "Clue 2 (Economy): In the 1700s, it was France's wealthiest sugar colony, built on brutal plantation slavery.",
+          "Clue 3 (History): In 1804, it became the world's first independent Black republic after a successful revolution of enslaved people."
+        ],
+        "choices": [
+          "Haiti",
+          "Jamaica",
+          "Cuba",
+          "Puerto Rico"
+        ],
+        "answerIndex": 0,
+        "fact": "Haiti's 1804 independence inspired abolitionists and anti-colonial movements across the entire Atlantic World.",
+        "subtype": "whereInWorld"
+      }
+    },
+    {
+      "item_id": "ss_geo_wiw-4",
+      "content_hash": "sha256_738327669b160bd238e19833031a7b39690a698fa9d5ab559f1f09770ddc1177",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-trade",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 9.6,
+        "scaffolded_summary": "Clue 1 (Physical): Situated where the Tigris River nears the Euphrates on the fertile Mesopotamian plain. Clue 2 (Design): Built in 762..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Natural Earth / USGS",
+        "license": "Public Domain",
+        "attribution": "Natural Earth & USGS Public Domain Cartography",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "id": "wiw-4",
+        "biomeUnlock": "silk_road",
+        "domain_id": "geo",
+        "topic_id": "geo-trade",
+        "grade_band": "8",
+        "bloom_level": 3,
+        "c3_dimension": "D2",
+        "clues": [
+          "Clue 1 (Physical): Situated where the Tigris River nears the Euphrates on the fertile Mesopotamian plain.",
+          "Clue 2 (Design): Built in 762 CE as a circular 'Round City' with four gates facing the corners of the empire.",
+          "Clue 3 (Culture): Home to the Abbasid House of Wisdom where algebra, astronomy, and medicine flourished."
+        ],
+        "choices": [
+          "Baghdad (Iraq)",
+          "Cordoba (Spain)",
+          "Kyoto (Japan)",
+          "Cuzco (Peru)"
+        ],
+        "answerIndex": 0,
+        "fact": "Abbasid Baghdad became one of the largest, most cosmopolitan cities of the medieval world.",
+        "subtype": "whereInWorld"
+      }
+    },
+    {
+      "item_id": "ss_geo_ne_hormuz",
+      "content_hash": "sha256_b3b5006e2c8ecbd23535a04bb5d55427a8a9554ddaab4acf07976db120ed69cc",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-borders",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        6,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Pin the narrow strategic waterway between the Persian Gulf and the Arabian Sea vital to ancient incense/pearl trade and modern global..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          26.5667,
+          56.25
+        ],
+        "origin_label": "Strait of Hormuz (Persian Gulf Chokepoint)",
+        "repository_location": "Natural Earth Public Domain Cartography"
+      },
+      "provenance": {
+        "source_name": "Natural Earth Data",
+        "license": "Public Domain",
+        "attribution": "Made with Natural Earth (Public Domain)",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "item_id": "ss_geo_ne_hormuz",
+        "topic_id": "geo-borders",
+        "grade_bands": [
+          6,
+          9,
+          12
+        ],
+        "subtype": "pinDrop",
+        "biomeUnlock": "silk_road",
+        "name": "Strait of Hormuz (Persian Gulf Chokepoint)",
+        "clue": "Pin the narrow strategic waterway between the Persian Gulf and the Arabian Sea vital to ancient incense/pearl trade and modern global energy shipping.",
+        "origin_coords": [
+          26.5667,
+          56.25
+        ],
+        "targetX": 62,
+        "targetY": 38,
+        "tolerance": 8,
+        "fact": "Linking the Persian Gulf to the Indian Ocean, the Strait of Hormuz has been a pivotal maritime chokepoint from Safavid/Portuguese trade to today."
+      }
+    },
+    {
+      "item_id": "ss_geo_ne_trans_saharan",
+      "content_hash": "sha256_e6147b6e23f0ff11c6a15fd22f0e1732e1ac0db4de9b981fbe4db6c7ec379982",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-trade",
+      "mode": "geo_challenge",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Click the caravan hubs in correct geographic order moving SOUTHWARD from the Mediterranean into West Africa: Camel caravans exchanged..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          16.7666,
+          -3.0026
+        ],
+        "origin_label": "Trans-Saharan Gold & Salt Caravan Route (North -> South)",
+        "repository_location": "Natural Earth Public Domain Cartography"
+      },
+      "provenance": {
+        "source_name": "Natural Earth Data",
+        "license": "Public Domain",
+        "attribution": "Made with Natural Earth (Public Domain)",
+        "canonical_url": "https://www.naturalearthdata.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "item_id": "ss_geo_ne_trans_saharan",
+        "topic_id": "geo-trade",
+        "grade_bands": [
+          8
+        ],
+        "subtype": "tradeRoutes",
+        "biomeUnlock": "silk_road",
+        "title": "Trans-Saharan Gold & Salt Caravan Route (North -> South)",
+        "prompt": "Click the caravan hubs in correct geographic order moving SOUTHWARD from the Mediterranean into West Africa:",
+        "orderedStops": [
+          "Fez (Morocco)",
+          "Sijilmasa Oasis",
+          "Taghaza Salt Mines",
+          "Timbuktu",
+          "Jenne (Niger River)"
+        ],
+        "origin_coords": [
+          16.7666,
+          -3.0026
+        ],
+        "fact": "Camel caravans exchanged Saharan rock salt and Islamic manuscripts from North Africa for West African gold from Mali and Songhai."
+      }
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "econ_inquiry",
+  "mode": "primary_source",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_econ_inquiry_psd-ei-1",
+      "content_hash": "sha256_24bd7d034f7e8338fe4cc34be1f19894edeb81ae2c443d650a419b26f46bf5db",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-lateral",
+      "mode": "primary_source",
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13,
+        "scaffolded_summary": "We are a non-partisan, independent citizens' coalition committed to objective, common-sense research on energy costs for American..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "lateral_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "Civic Online Reasoning",
+        "license": "Open Educational Resource",
+        "attribution": "Civic Online Reasoning (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Evaluating an Online Policy Report ('CleanEnergyFactCheck.org')",
+        "sourceA": {
+          "label": "Source A — Website 'About Us' Page",
+          "meta": "CleanEnergyFactCheck.org — Sleek layout, .org domain, no listed authors",
+          "excerpt": "We are a non-partisan, independent citizens' coalition committed to objective, common-sense research on energy costs for American families."
+        },
+        "sourceB": {
+          "label": "Source B — Lateral Reading Search (News & Nonprofit Filings)",
+          "meta": "Independent investigative journalism & IRS 990 public database",
+          "excerpt": "Public tax filings show CleanEnergyFactCheck.org was registered three months ago by a lobbying firm funded 94% by two fossil-fuel trade associations."
+        },
+        "prompt": "Which investigative step best demonstrates Civic Online Reasoning before citing this website in a Social Studies paper?",
+        "choices": [
+          "Using lateral reading (Source B) to uncover the site's undisclosed lobbying sponsors rather than trusting its self-description or .org domain.",
+          "Citing the site as unbiased because .org websites are legally required to be neutral.",
+          "Trusting the site as long as its graphs look professionally formatted.",
+          "Reading every blog post on the website to see if it sounds polite."
+        ],
+        "answerIndex": 0,
+        "explain": "Anyone can buy a .org domain and write a neutral-sounding 'About' page. Lateral reading quickly reveals who is behind the information."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_psd-ei-2",
+      "content_hash": "sha256_d54a4038a56824b33e008904661864de831af448d60a1e46623cf453d6f11954",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-scarcity",
+      "mode": "primary_source",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11,
+        "scaffolded_summary": "The town has $250,000 in one-time capital funds. Residents must choose between upgrading the public library's solar heating system OR..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "C3 Framework (D2.Eco)",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (D2.Eco) (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Town Budget Trade-Offs: Scarcity & Opportunity Cost in Action",
+        "sourceA": {
+          "label": "Source A — Vermont Town Selectboard Budget Memo",
+          "meta": "Annual Town Meeting Warrant — $250,000 Surplus Available",
+          "excerpt": "The town has $250,000 in one-time capital funds. Residents must choose between upgrading the public library's solar heating system OR repaving two miles of rural bridge approaches."
+        },
+        "sourceB": {
+          "label": "Source B — Resident Public Comment",
+          "meta": "Town Meeting Floor Debate",
+          "excerpt": "If we fund the solar retrofit this year, we save $18,000 annually on heating bills—but delaying bridge repairs could raise road maintenance costs next winter."
+        },
+        "prompt": "Using economic reasoning, what is the 'opportunity cost' if voters choose to fund the library solar retrofit?",
+        "choices": [
+          "The immediate safety and maintenance benefits of repaving the bridge approaches this year.",
+          "Zero—because the town already had $250,000 in its account.",
+          "The total cost of building a brand-new highway across New England.",
+          "The $18,000 saved each year on library heating bills."
+        ],
+        "answerIndex": 0,
+        "explain": "Opportunity cost is always the value of the best forgone alternative—even when spending surplus funds."
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_psd-ei-3",
+      "content_hash": "sha256_405d2f4c35db1384615a504163daa5c76b5f7f4042f2df0387cbcefb69a00411",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-corroboration",
+      "mode": "primary_source",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 4,
+        "scaffolded_summary": "Headline: 'CATASTROPHIC COLLAPSE!' The bar for Year 2 looks five times shorter than Year 1, even though the actual number changed from..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "corroboration",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "Civic Online Reasoning",
+        "license": "Open Educational Resource",
+        "attribution": "Civic Online Reasoning (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Detecting a Misleading Chart on Social Media",
+        "sourceA": {
+          "label": "Source A — Viral Social Media Bar Graph",
+          "meta": "Posted by an anonymous meme account — Y-axis starts at 94% and ends at 98%",
+          "excerpt": "Headline: 'CATASTROPHIC COLLAPSE!' The bar for Year 2 looks five times shorter than Year 1, even though the actual number changed from 97.5% to 95.1%."
+        },
+        "sourceB": {
+          "label": "Source B — Original Bureau of Labor Statistics Table",
+          "meta": "Official public dataset with full 0%–100% scale",
+          "excerpt": "Full 10-year data shows the metric fluctuated normally between 94.8% and 97.9% every year."
+        },
+        "prompt": "How does checking the original dataset (Source B) expose the manipulation in Source A?",
+        "choices": [
+          "Source A used a truncated Y-axis (starting at 94% instead of 0%) and cherry-picked two years to exaggerate a minor normal fluctuation.",
+          "Source B proves bar graphs can never represent percentages.",
+          "Anonymous social media charts are always verified by government statisticians.",
+          "A 2.4% shift is mathematically identical to a 90% collapse."
+        ],
+        "answerIndex": 0,
+        "explain": "Media literacy includes visual data literacy: always inspect axes, time spans, and original underlying datasets."
+      }
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "world_modern",
+  "mode": "quick_check",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_world_modern_qc-wm-1",
+      "content_hash": "sha256_58b5f7f81f5285371e3de1b829c96885f22bd1dbb8d34a1057c4dc4ea6f0c762",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-web",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 9.9,
+        "scaffolded_summary": "Why do historians describe the 1500s as the birth of a truly 'global Human Web'? For the first time since the end of the Ice Age, the..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why do historians describe the 1500s as the birth of a truly 'global Human Web'?",
+        "choices": [
+          "Sustained oceanic voyages permanently linked Afro-Eurasia and the Americas in continuous ecological, silver, and cultural exchange.",
+          "All regional empires dissolved into a single peaceful world federation in 1501.",
+          "Overland caravan trade in Asia vanished overnight after 1492.",
+          "Printing presses were invented simultaneously in every continent in 1550."
+        ],
+        "answerIndex": 0,
+        "explain": "For the first time since the end of the Ice Age, the Eastern and Western Hemispheres were permanently linked by regular maritime commerce and migration."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_qc-wm-2",
+      "content_hash": "sha256_1e771309d186dcb23a03006b2041a0b3b8608658835b876f84036ae1d9ea99dc",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-columbian",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Which statement best captures the demographic and ecological impact of the Columbian Exchange after 1492? The Columbian Exchange..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Which statement best captures the demographic and ecological impact of the Columbian Exchange after 1492?",
+        "choices": [
+          "Afro-Eurasian diseases devastated Indigenous populations in the Americas, while American crops like potatoes and maize fueled population growth across Afro-Eurasia.",
+          "Only luxury spices moved between hemispheres, leaving diets and populations unchanged.",
+          "Horses and wheat were native to the Andes and exported to Europe for the first time.",
+          "Old World and New World ecosystems remained isolated until the 1900s."
+        ],
+        "answerIndex": 0,
+        "explain": "The Columbian Exchange permanently reshaped global ecology, diets, and demographics—bringing catastrophic epidemic losses to Indigenous Americas alongside massive crop transfers."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_qc-wm-3",
+      "content_hash": "sha256_936f97b5ab99ad3ff2487f4a6b4b325140e459ef813a158fdb3da2d8eba36730",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-gunpowder",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Which three land-based Islamic empires are traditionally grouped as the 'Gunpowder Empires' of the early modern era? The Ottoman..."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Which three land-based Islamic empires are traditionally grouped as the 'Gunpowder Empires' of the early modern era?",
+        "choices": [
+          "The Ottoman, Safavid, and Mughal Empires",
+          "The Mali, Songhai, and Aksum Empires",
+          "The Inca, Aztec, and Maya Empires",
+          "The Han, Tang, and Song Dynasties"
+        ],
+        "answerIndex": 0,
+        "explain": "The Ottoman (Anatolia/Mediterranean), Safavid (Persia), and Mughal (South Asia) empires combined artillery, centralized bureaucracies, and monumental art."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_qc-wm-4",
+      "content_hash": "sha256_00ec6cf1280d3833aa01522cb9ac160bf2069daf4fef9c00fb8330a297006271",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-slave-trade",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "How did the Transatlantic Slave Trade differ from many earlier forms of unfree labor in world history? Chattel slavery treated human..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "Library of Congress / OER Project",
+        "license": "Public Domain",
+        "attribution": "Library of Congress / OER Project (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did the Transatlantic Slave Trade differ from many earlier forms of unfree labor in world history?",
+        "choices": [
+          "It was an industrial-scale, race-based chattel system that forcibly trafficked over 12.5 million Africans across the Atlantic into hereditary plantation bondage.",
+          "It was a brief five-year trade limited strictly to Mediterranean islands.",
+          "Enslaved people in Caribbean sugar colonies were automatically freed after three years.",
+          "It had no lasting economic impact on European ports or African societies."
+        ],
+        "answerIndex": 0,
+        "explain": "Chattel slavery treated human beings as inheritable property, generating immense Atlantic wealth while inflicting generational devastation across West and Central Africa and the Americas."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_qc-wm-5",
+      "content_hash": "sha256_14144b0d6dd373d9a3e0b59a285c5c2de698032cfaa1d8e3119c6e4d5f00b021",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-enlightenment",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "What core political argument did Enlightenment thinker John Locke advance in his 'Two Treatises of Government' (1689)? Locke's social..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "What core political argument did Enlightenment thinker John Locke advance in his 'Two Treatises of Government' (1689)?",
+        "choices": [
+          "People possess natural rights (life, liberty, property) and may replace a government that violates the social contract.",
+          "Absolute monarchs rule by divine mandate and must never be questioned by citizens.",
+          "Colonies exist solely to export raw silver to royal treasuries.",
+          "Science and reason should be replaced by hereditary guild customs."
+        ],
+        "answerIndex": 0,
+        "explain": "Locke's social contract theory directly inspired the American Declaration of Independence, the French Declaration of the Rights of Man, and Latin American independence charters."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_qc-wm-6",
+      "content_hash": "sha256_cbe72233276e29763b845f02bca8416fe47141c585e09772dc526d009b25376c",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-revolutions",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Why was the Haitian Revolution (1791–1804) a watershed moment in the Atlantic Revolutions? Led by figures such as Toussaint Louverture..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why was the Haitian Revolution (1791–1804) a watershed moment in the Atlantic Revolutions?",
+        "choices": [
+          "It was the only successful revolution led by enslaved people that permanently abolished slavery and established an independent Black republic.",
+          "It restored the French Bourbon monarchy across all Caribbean islands.",
+          "It was a bloodless parliamentary reform passed in London.",
+          "It merged Saint-Domingue into the Spanish viceroyalty of Peru."
+        ],
+        "answerIndex": 0,
+        "explain": "Led by figures such as Toussaint Louverture and Jean-Jacques Dessalines, Haiti exposed the contradictions between Enlightenment liberty and colonial slavery."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_qc-wm-7",
+      "content_hash": "sha256_609bb8a31d3665d3edf20199f581db7a9814b9ecf3a1cce0dcc33af02f10119b",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-gunpowder",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Why did Tokugawa Japan restrict foreign trade primarily to Dutch and Chinese ships at Nagasaki's Dejima port? Tokugawa policy was..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why did Tokugawa Japan restrict foreign trade primarily to Dutch and Chinese ships at Nagasaki's Dejima port?",
+        "choices": [
+          "To maintain internal political stability and curb European missionary and colonial influence while still monitoring foreign science and trade.",
+          "Because Japan had no harbors capable of docking wooden ships.",
+          "Because the Tokugawa shogunate had been conquered by Portugal in 1603.",
+          "To force all samurai to migrate to Europe."
+        ],
+        "answerIndex": 0,
+        "explain": "Tokugawa policy was selective control ('maritime restrictions'), not total ignorance—Dutch scholars at Dejima still introduced European medicine and astronomy ('Rangaku')."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_qc-wm-8",
+      "content_hash": "sha256_b43d58ef2d7b3f5bf4b88f5b664c5d0ff53100b210034a39b4bbd301ea22576e",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-industrial",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Which combination of geographic and economic advantages helped Britain industrialize first in the late 1700s? Britain's coal near..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Which combination of geographic and economic advantages helped Britain industrialize first in the late 1700s?",
+        "choices": [
+          "Accessible coal deposits, navigable rivers/ports, capital from global trade, and mechanized textile inventions.",
+          "A total lack of overseas colonies and complete isolation from Atlantic commerce.",
+          "Tropical plantation agriculture powered exclusively by wind turbines.",
+          "A ban on all private patents and factory steam engines."
+        ],
+        "answerIndex": 0,
+        "explain": "Britain's coal near industrial towns, capital accumulation, maritime access, and steam-powered textile machinery launched the Industrial Revolution."
+      }
+    },
+    {
+      "item_id": "ss_world_modern_openstax_scirev",
+      "content_hash": "sha256_fff649c0b1ad0baa39fb92fd884271446ac0470ffa698f2a894d0c6a8eeaaab4",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-enlightenment",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "How did the Scientific Revolution pave the way for the 18th-century Enlightenment? Enlightenment philosophers extended Newton's and..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          43.7696,
+          11.2558
+        ],
+        "origin_label": "Florence & Padua, Italy",
+        "repository_location": "OpenStax / Rice University (CC BY 4.0)"
+      },
+      "provenance": {
+        "source_name": "OpenStax World History Vol. 2",
+        "license": "CC BY 4.0",
+        "attribution": "OpenStax World History Vol. 2 — Rice University (CC BY 4.0)",
+        "canonical_url": "https://openstax.org/details/books/world-history-volume-2",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did the Scientific Revolution pave the way for the 18th-century Enlightenment?",
+        "choices": [
+          "By showing that empirical observation and reason could uncover natural laws, thinkers began applying the same critical reasoning to government, law, and human rights.",
+          "By proving that ancient royal decrees should never be tested by evidence.",
+          "By ending the printing of books in European universities.",
+          "By replacing representative assemblies with feudal manors."
+        ],
+        "answerIndex": 0,
+        "explain": "Enlightenment philosophers extended Newton's and Galileo's empirical method from physics into politics, economics, and justice."
+      }
+    }
+  ]
+}

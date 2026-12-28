@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "econ_inquiry",
+  "mode": "thinking_routine",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_econ_inquiry_pz-cec-econ",
+      "content_hash": "sha256_6fee4955a36854fd573d2d6be3516c745d1b876679aa8f6cc528e2a8c1a6e407",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-lateral",
+      "mode": "thinking_routine",
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Unit Synthesis: Evidence, Economics & Algorithmic Feeds Reflect on how economic incentives (ad clicks and attention) intersect with..."
+      },
+      "bloom_level": 5,
+      "c3_dimension": "D4",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "Harvard Project Zero",
+        "license": "Open Educational Framework",
+        "attribution": "Harvard Project Zero Visible Thinking Routines",
+        "canonical_url": "https://pz.harvard.edu/thinking-routines",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "routineName": "Connect–Extend–Challenge",
+        "artifactTitle": "Unit Synthesis: Evidence, Economics & Algorithmic Feeds",
+        "artifactPrompt": "Reflect on how economic incentives (ad clicks and attention) intersect with historical thinking and lateral reading on modern social media.",
+        "steps": [
+          {
+            "key": "connect",
+            "label": "CONNECT — How does this connect to historical propaganda or media you have studied?",
+            "placeholder": "Link modern viral outrage to historical pamphlets or wartime posters..."
+          },
+          {
+            "key": "extend",
+            "label": "EXTEND — What new habit or idea pushed your thinking further?",
+            "placeholder": "Lateral reading or checking funding sources changes how I..."
+          },
+          {
+            "key": "challenge",
+            "label": "CHALLENGE — What is still tricky or puzzling to apply in real life?",
+            "placeholder": "It is still challenging when friends share claims quickly because..."
+          }
+        ]
+      }
+    }
+  ]
+}

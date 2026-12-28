@@ -1,0 +1,400 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "us_conflict",
+  "mode": "quick_check",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_us_conflict_qc-us-1",
+      "content_hash": "sha256_bcc8b05419f94b8151f8ad0d37e8287c19ba253b8ba271644d6a67cc8cc431ef",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-colonial",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "How did the Haudenosaunee (Iroquois) Confederacy's Great Law of Peace influence political life in northeastern North America? The..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did the Haudenosaunee (Iroquois) Confederacy's Great Law of Peace influence political life in northeastern North America?",
+        "choices": [
+          "It united sovereign nations under a council of consensus, checks on leaders, and shared defense—long before European arrival.",
+          "It established a European-style feudal monarchy centered in Boston.",
+          "It prohibited diplomacy or treaties between different Indigenous nations.",
+          "It was written by British Parliament after the 1783 Treaty of Paris."
+        ],
+        "answerIndex": 0,
+        "explain": "The Haudenosaunee Confederacy modeled federated council governance and diplomacy that colonial leaders such as Benjamin Franklin observed and studied."
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_qc-us-2",
+      "content_hash": "sha256_7b058c12c4ceb6012a8d086aac9deee6653e31a2e24d2fd6bedf983277ef80bf",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-revolution",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.7,
+        "scaffolded_summary": "Why did Thomas Paine's 1776 pamphlet 'Common Sense' shift colonial public opinion toward independence? Selling over 100,000 copies..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "attribution": "National Archives (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why did Thomas Paine's 1776 pamphlet 'Common Sense' shift colonial public opinion toward independence?",
+        "choices": [
+          "Written in plain, urgent language for ordinary readers, it attacked hereditary monarchy directly and argued reconciliation with Britain was no longer viable.",
+          "It was a secret Latin treaty read only by royal governors.",
+          "It urged colonists to pay double taxes to Parliament to avoid conflict.",
+          "It proposed making George III the elected president of Pennsylvania."
+        ],
+        "answerIndex": 0,
+        "explain": "Selling over 100,000 copies within months, 'Common Sense' transformed a tax dispute into a popular movement for republican independence."
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_qc-us-3",
+      "content_hash": "sha256_d0352e753d600267b578b1ed0a780bd7ffe90e3fad6e77ee4e91d211b5b3668f",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-republic",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "How did 19th-century 'Manifest Destiny' expansion intensify both Indigenous dispossession and sectional conflict over slavery? The..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did 19th-century 'Manifest Destiny' expansion intensify both Indigenous dispossession and sectional conflict over slavery?",
+        "choices": [
+          "Westward land seizures displaced Native nations while forcing fierce Congressional battles over whether new territories would permit or ban slavery.",
+          "Westward expansion peacefully resolved all debates between Northern and Southern states.",
+          "The federal government returned all western territories to Spain in 1848.",
+          "No settlers moved west of the Mississippi River until after 1900."
+        ],
+        "answerIndex": 0,
+        "explain": "The Indian Removal Act (1830), Mexican-American War (1846–1848), and Kansas-Nebraska Act tied continental expansion directly to Indigenous displacement and the road to Civil War."
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_qc-us-4",
+      "content_hash": "sha256_7d677d65c1b690432fa29a55f5e465327bcde4635942367808da99e5ac343532",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-abolition",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "How did Black abolitionists such as Frederick Douglass, Harriet Tubman, and Sojourner Truth reshape the anti-slavery movement? Formerly..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did Black abolitionists such as Frederick Douglass, Harriet Tubman, and Sojourner Truth reshape the anti-slavery movement?",
+        "choices": [
+          "Their firsthand testimony, Underground Railroad rescues, and incisive speeches grounded abolition in lived moral urgency and full citizenship rights.",
+          "They argued that slavery should be expanded into Northern industrial cities.",
+          "They opposed publishing newspapers or petitioning Congress.",
+          "They only spoke to European audiences and avoided American politics."
+        ],
+        "answerIndex": 0,
+        "explain": "Formerly enslaved activists challenged both Southern slaveholders and Northern complacency, insisting on immediate emancipation and equal rights."
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_qc-us-5",
+      "content_hash": "sha256_da4ff676e56172297252f1f7d09ebe57891e4c97fd7c80b932b2b55a689a7749",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-civilwar",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "What transformative constitutional change did the 14th Amendment (1868) establish during Reconstruction? Together with the 13th..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "attribution": "National Archives (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "What transformative constitutional change did the 14th Amendment (1868) establish during Reconstruction?",
+        "choices": [
+          "Birthright citizenship and equal protection of the laws for all persons born or naturalized in the United States.",
+          "The immediate creation of the Federal Reserve banking system.",
+          "Term limits restricting U.S. presidents to a single two-year term.",
+          "The repeal of the Bill of Rights inside former Confederate states."
+        ],
+        "answerIndex": 0,
+        "explain": "Together with the 13th (abolishing slavery) and 15th (voting rights) Amendments, the 14th Amendment fundamentally redefined American citizenship."
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_qc-us-6",
+      "content_hash": "sha256_b7bde4a3f7e77e58070586525211207dce8b0907f5afe8e1bed2ea46d6a1be25",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-justwar",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.5,
+        "scaffolded_summary": "In Just War Theory, what is the difference between 'jus ad bellum' and 'jus in bello'? Just War ethics separates why a state goes to war..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "C3 Framework / Ethics OER",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework / Ethics OER (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "In Just War Theory, what is the difference between 'jus ad bellum' and 'jus in bello'?",
+        "choices": [
+          "Jus ad bellum evaluates the moral justification for entering a war; jus in bello governs ethical conduct and civilian protection during combat.",
+          "Jus ad bellum applies only to naval battles; jus in bello applies only to land treaties.",
+          "Both terms mean that any tactic is permitted once a war formally begins.",
+          "Jus in bello refers strictly to post-war financial reparations."
+        ],
+        "answerIndex": 0,
+        "explain": "Just War ethics separates why a state goes to war (last resort, just cause, proportionality) from how it fights (distinction between combatants and civilians)."
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_qc-us-7",
+      "content_hash": "sha256_7440fe33f25e615014084f7a979dd4df03c1933454e27ed03c259a1928b00729",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-propaganda",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 10.8,
+        "scaffolded_summary": "Why did governments establish agencies like the U.S. Committee on Public Information (CPI) during World War I? Modern total war relied..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D3",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why did governments establish agencies like the U.S. Committee on Public Information (CPI) during World War I?",
+        "choices": [
+          "To shape public opinion, boost enlistment and war bond sales, and frame the conflict through posters, films, and speeches.",
+          "To publish classified enemy battle plans in daily newspapers.",
+          "To negotiate an immediate ceasefire without Congressional approval.",
+          "To ban all photography and printing presses during wartime."
+        ],
+        "answerIndex": 0,
+        "explain": "Modern total war relied heavily on state-sponsored media campaigns that mobilized home-front support—often at the expense of dissent and civil liberties."
+      }
+    },
+    {
+      "item_id": "ss_us_conflict_qc-us-8",
+      "content_hash": "sha256_7f75770f49bfd0e4aa8284adf4fb6e3b1bddc339a590a2a9778faa61d5e9b450",
+      "status": "published",
+      "domain_id": "us_conflict",
+      "topic_id": "us-peace",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.9,
+        "scaffolded_summary": "What does the concept of 'moral injury' describe in studies of veterans and the human costs of war? Distinguished from—though often..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          39.9489,
+          -75.15
+        ],
+        "origin_label": "Philadelphia & U.S. Historical Archives",
+        "repository_location": "Library of Congress / National Archives"
+      },
+      "provenance": {
+        "source_name": "National Archives / Costs of War OER",
+        "license": "Open Educational Resource",
+        "attribution": "National Archives / Costs of War OER (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "What does the concept of 'moral injury' describe in studies of veterans and the human costs of war?",
+        "choices": [
+          "Deep psychological and ethical distress from witnessing, failing to prevent, or participating in acts that transgress one's core moral beliefs.",
+          "Physical wounds sustained strictly during peacetime training exercises.",
+          "Economic inflation caused by printing wartime currency.",
+          "A legal fine imposed on countries that break maritime trade treaties."
+        ],
+        "answerIndex": 0,
+        "explain": "Distinguished from—though often overlapping with—PTSD, moral injury highlights the lasting ethical and social toll of combat on veterans and communities."
+      }
+    }
+  ]
+}

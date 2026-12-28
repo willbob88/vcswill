@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "world_modern",
+  "mode": "thinking_routine",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_world_modern_pz-cov-world-modern",
+      "content_hash": "sha256_02a944dba4cfe62d5b049f51e10776f503318b85250ba2d2dae7044607fdaf8e",
+      "status": "published",
+      "domain_id": "world_modern",
+      "topic_id": "wm-gunpowder",
+      "mode": "thinking_routine",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "17th-Century Global Silver Trade (Potosí to Manila to Ming China) Analyze the global silver network connecting Andean mines in Potosí,..."
+      },
+      "bloom_level": 5,
+      "c3_dimension": "D3",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          48.8566,
+          2.3522
+        ],
+        "origin_label": "Atlantic & Global Convergence Network",
+        "repository_location": "OER Project / Library of Congress"
+      },
+      "provenance": {
+        "source_name": "Harvard Project Zero",
+        "license": "Open Educational Framework",
+        "attribution": "Harvard Project Zero Visible Thinking Routines",
+        "canonical_url": "https://pz.harvard.edu/thinking-routines",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "routineName": "Circle of Viewpoints",
+        "artifactTitle": "17th-Century Global Silver Trade (Potosí to Manila to Ming China)",
+        "artifactPrompt": "Analyze the global silver network connecting Andean mines in Potosí, Spanish galleons in Manila, and Ming Chinese tax collectors.",
+        "steps": [
+          {
+            "key": "viewpoint1",
+            "label": "VIEWPOINT 1 — Indigenous Mita Laborer in Potosí",
+            "placeholder": "From the perspective of a forced miner, this silver boom means..."
+          },
+          {
+            "key": "viewpoint2",
+            "label": "VIEWPOINT 2 — Ming Merchant or Spanish Crown Official",
+            "placeholder": "From this perspective, global silver trade represents..."
+          },
+          {
+            "key": "question",
+            "label": "UNANSWERED QUESTION — What question emerges from holding both viewpoints together?",
+            "placeholder": "How can one global commodity create wealth in one region and devastation in another?"
+          }
+        ]
+      }
+    }
+  ]
+}

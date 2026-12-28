@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "civics",
+  "mode": "study_deck",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_civics_deck-civics",
+      "content_hash": "sha256_dfe899ec6fd30c2bc26e6fec2a3c85a463cd4a9e1eb518a8971d1d7274f861c7",
+      "status": "published",
+      "domain_id": "civics",
+      "topic_id": "civ-constitution",
+      "mode": "study_deck",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.7,
+        "scaffolded_summary": "Popular Sovereignty: The foundational principle that political power belongs to the people and government rules only by their consent...."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          38.8899,
+          -77.0091
+        ],
+        "origin_label": "U.S. Capitol & Constitutional Forum",
+        "repository_location": "National Archives & Records Administration"
+      },
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "attribution": "National Archives (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Civics & Constitutional Systems Deck",
+        "cards": [
+          {
+            "id": "dc-1",
+            "term": "Popular Sovereignty",
+            "def": "The foundational principle that political power belongs to the people and government rules only by their consent."
+          },
+          {
+            "id": "dc-2",
+            "term": "Separation of Powers",
+            "def": "Dividing government authority across Legislative, Executive, and Judicial branches so no single branch dominates."
+          },
+          {
+            "id": "dc-3",
+            "term": "Federalism",
+            "def": "Constitutional sharing of power between a national government and state/local governments."
+          },
+          {
+            "id": "dc-4",
+            "term": "Rule of Law",
+            "def": "No individual—including presidents, judges, or lawmakers—is above publicly enacted, fairly applied laws."
+          },
+          {
+            "id": "dc-5",
+            "term": "Judicial Review",
+            "def": "The power of courts (affirmed in Marbury v. Madison, 1803) to strike down laws that violate the Constitution."
+          },
+          {
+            "id": "dc-6",
+            "term": "Direct vs. Representative Democracy",
+            "def": "Direct: citizens vote on policies themselves (e.g., Vermont Town Meeting). Representative: citizens elect officials to legislate."
+          },
+          {
+            "id": "dc-7",
+            "term": "Due Process of Law",
+            "def": "Constitutional guarantee that the government must follow fair, public legal procedures before depriving anyone of liberty or property."
+          },
+          {
+            "id": "dc-8",
+            "term": "Bill of Rights (1791)",
+            "def": "The first ten amendments to the U.S. Constitution enumerating core civil liberties and limits on federal power."
+          }
+        ]
+      }
+    }
+  ]
+}

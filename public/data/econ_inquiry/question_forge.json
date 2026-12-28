@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "econ_inquiry",
+  "mode": "question_forge",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_econ_inquiry_qf-ei-1",
+      "content_hash": "sha256_e5385cef21edddf75d1b6d7a3cc15cfb7dd33db35fa35a536608af9b8d34a2c1",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-inequality",
+      "mode": "question_forge",
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "What is the definition of scarcity? Apply scarcity, opportunity cost, and equity to a real policy dilemma in your town, state, or the..."
+      },
+      "bloom_level": 6,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "C3 Framework (D1)",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (D1) (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "What is the definition of scarcity?",
+        "contextHint": "Apply scarcity, opportunity cost, and equity to a real policy dilemma in your town, state, or the global economy.",
+        "exampleCompelling": "How should communities weigh economic growth against environmental sustainability when allocating scarce public budgets?",
+        "rubric": [
+          "Applies economic concepts (scarcity, trade-offs, incentives) to a real dilemma",
+          "Requires evaluating data and competing stakeholder priorities",
+          "Open-ended and arguable",
+          "Leads naturally to an evidence-based policy recommendation"
+        ]
+      }
+    },
+    {
+      "item_id": "ss_econ_inquiry_qf-ei-2",
+      "content_hash": "sha256_4fedc1d5b9a498baa6b59639764ba9a664ab5ec39b5c4f3d6978e71c3f15560f",
+      "status": "published",
+      "domain_id": "econ_inquiry",
+      "topic_id": "ei-lateral",
+      "mode": "question_forge",
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13.4,
+        "scaffolded_summary": "What does .org stand for? Examine how algorithms, ad incentives, and disinformation affect democratic decision-making. How do social..."
+      },
+      "bloom_level": 5,
+      "c3_dimension": "D1",
+      "historical_skill": "civic_reasoning",
+      "geo_anchor": {
+        "origin_coords": [
+          37.4275,
+          -122.1697
+        ],
+        "origin_label": "Disciplinary Inquiry & Media Lab",
+        "repository_location": "C3 Framework / Stanford DIG"
+      },
+      "provenance": {
+        "source_name": "Civic Online Reasoning",
+        "license": "Open Educational Resource",
+        "attribution": "Civic Online Reasoning (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "closedQuestion": "What does .org stand for?",
+        "contextHint": "Examine how algorithms, ad incentives, and disinformation affect democratic decision-making.",
+        "exampleCompelling": "How do social media engagement algorithms reward outrage over accuracy, and what habits protect young citizens from manipulation?",
+        "rubric": [
+          "Links media literacy to real civic or economic incentives",
+          "Requires evaluating evidence from multiple studies or examples",
+          "Open-ended and actionable",
+          "Encourages informed digital citizenship"
+        ]
+      }
+    }
+  ]
+}
