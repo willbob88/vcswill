@@ -479,7 +479,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
           <button type="button" class="ss-chip ${atlasFlavor === "vermont" ? "is-active" : ""}" data-atlas-flavor="vermont">🍁 Vermont &amp; NE Lab</button>
           <button type="button" class="ss-chip ${atlasFlavor === "explore" ? "is-active" : ""}" data-atlas-flavor="explore">🔎 Study/Explore Atlas</button>
         </div>
-        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;margin-bottom:0.75rem;">
+      <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;margin-bottom:0.75rem;">
           <select id="geo-region-select" class="ss-select" style="width:auto;padding:0.35rem 0.65rem;font-size:0.8rem;">
             ${[
               ["world","🌐 All World (198)"],["europe","🇪🇺 Europe"],["asia","🌏 Asia"],["africa","🌍 Africa"],
@@ -493,12 +493,14 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
           <label style="font-size:0.76rem;color:var(--ss-muted);display:inline-flex;align-items:center;gap:0.3rem;cursor:pointer;">
             <input type="checkbox" id="geo-speed-toggle" ${speedSprint ? "checked" : ""}> Timed Speed Sprint (Opt-In)
           </label>
+          ${speedSprint ? `<span class="ss-pill ss-pill--rose" id="geo-sprint-badge">⏱️ 15s Sprint</span>` : ""}
         </div>
         <div class="ss-card">${renderAtlasInner(false)}</div>
       `;
     }
 
-    /* PILLAR 4: TIME & PLACE RELIC */
+    /* PILLAR 4: TIME & PLACE RELIC (activates Focus Curtain readability scrim) */
+    window.VCS_FX_STAGE?.setMood("FOCUS_READING");
     return `<div class="ss-card">${renderRelicInner(false)}</div>`;
   }
 
@@ -810,6 +812,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     hostEl.querySelectorAll("[data-geo-pillar]").forEach((btn) => {
       btn.addEventListener("click", () => {
         pillar = btn.dataset.geoPillar;
+        if (pillar !== "relic") window.VCS_FX_STAGE?.setMood("EXPLORE");
         if (pillar === "daily" && !dailyState) initDailyVoyage();
         if (pillar === "atlas") initAtlasDrill();
         if (pillar === "relic") initRelic();
@@ -850,6 +853,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     });
     hostEl.querySelector("#geo-speed-toggle")?.addEventListener("change", (e) => {
       speedSprint = e.target.checked;
+      render();
     });
 
     hostEl.querySelector("#geo-classic-atlas")?.addEventListener("click", () => onLaunchClassicGeo?.());
