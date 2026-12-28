@@ -1,14 +1,14 @@
 /* ==========================================================================
-   VERMONT CREATURE SCHOOL — SOCIAL STUDIES CURRICULUM & INQUIRY ENGINE
-   6 Core Social Studies Domains · Multi-Tagged (domain_id, topic_id,
-   grade_band, bloom_level 1-6, c3_dimension D1-D4, source_provenance)
-   Includes complete starter packs for ALL 6 domains across all 6 modes:
-     1. Quick Checks (Bloom 1-2)
-     2. Study Decks (Active Retrieval)
-     3. Primary Source Detective (Bloom 3-4)
-     4. Question Forge (Bloom 4-6)
-     5. Harvard Project Zero Thinking Routines (5 Interactive Scaffolds)
-     6. GEO Zone Spatial Challenges (Pin-Drop, Trade-Route, Timeline, Clues)
+   VERMONT CREATURE SCHOOL — SOCIAL STUDIES CURRICULUM & INQUIRY ENGINE (V2)
+   6 Core Social Studies Domains · Full Grade 6, 8, 9, 12 Coverage
+   - 48 Unique, Non-Repeating Quick Checks (8 per domain, grade-calibrated)
+   - 6 Study Decks (48 active-retrieval flashcards, 8 per domain)
+   - 18 Multi-Source Primary Source Detective Cases (3 per domain, Bloom 3-4)
+   - 12 Question Forge Prompts (2 per domain, Bloom 4-6)
+   - 6 Harvard Project Zero Thinking Routines (all 5 core scaffolds)
+   - 16 GEO Zone Spatial Challenges (Pin-Drop, Trade-Routes, Timeline, Clues)
+   Every item tagged with domain_id, topic_id, grade_band, bloom_level,
+   c3_dimension, historical_thinking, and verified OER/Public-Domain provenance.
    ========================================================================== */
 
 export const SS_DOMAINS = [
@@ -163,11 +163,11 @@ export function getBloomMultiplier(level) {
 }
 
 /* ==========================================================================
-   1. QUICK CHECKS (Rapid Recall & Conceptual Understanding — Bloom 1-2)
-   5+ questions per domain (30+ total), provenance-badged
+   1. QUICK CHECKS — 48 UNIQUE QUESTIONS (8 PER DOMAIN, ZERO REPEATS)
+   Note: Answer order is randomized dynamically per run in the UI controller.
    ========================================================================== */
 export const QUICK_CHECKS = [
-  /* --- DOMAIN 1: GEOGRAPHY (geo) --- */
+  /* --- DOMAIN 1: GEOGRAPHY & SPATIAL THINKING (8) --- */
   {
     id: "qc-geo-1", domain_id: "geo", topic_id: "geo-maps", grade_band: "6", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Close Reading",
@@ -194,10 +194,38 @@ export const QUICK_CHECKS = [
       "The Chesapeake Estuary Basin"
     ],
     answerIndex: 0,
-    explain: "Western Vermont rivers like the Winooski, Lamoille, and Otter Creek flow into Lake Champlain, which drains north via the Richelieu River into the St. Lawrence."
+    explain: "Western Vermont rivers such as the Winooski, Lamoille, and Otter Creek flow into Lake Champlain, which drains north via the Richelieu River into the St. Lawrence."
   },
   {
-    id: "qc-geo-3", domain_id: "geo", topic_id: "geo-trade", grade_band: "8", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-geo-3", domain_id: "geo", topic_id: "geo-landforms", grade_band: "6", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "USGS / Geography for Life", license: "Public Domain" },
+    prompt: "How does a mountain range create a 'rain shadow' desert on its leeward (downwind) side?",
+    choices: [
+      "Moist air rises and drops precipitation on the windward slope, leaving dry air to descend on the opposite side.",
+      "Mountain peaks block sunlight all year so clouds cannot form downwind.",
+      "Ocean currents reverse direction whenever they touch a coastal mountain chain.",
+      "Glaciers absorb all rainfall before it can reach lower valleys."
+    ],
+    answerIndex: 0,
+    explain: "Orographic lift forces moist air upward to cool and condense on the windward slope, creating arid rain shadows like the Great Basin east of the Sierra Nevada or the Gobi north of the Himalayas."
+  },
+  {
+    id: "qc-geo-4", domain_id: "geo", topic_id: "geo-hei", grade_band: "6", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "Terrace farming in the Andes Mountains and rice paddies in Southeast Asia are classic examples of which geographic theme?",
+    choices: [
+      "Human-environment interaction: modifying steep landscapes to retain water and grow crops.",
+      "Absolute location: measuring exact longitude west of Greenwich.",
+      "Superimposed borders: dividing nations along straight geometric lines.",
+      "Suburban sprawl: expanding highway rings around coastal megacities."
+    ],
+    answerIndex: 0,
+    explain: "Terracing slows soil erosion and traps rainwater on steep slopes, showing how societies adapt to and reshape physical terrain."
+  },
+  {
+    id: "qc-geo-5", domain_id: "geo", topic_id: "geo-trade", grade_band: "8", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
     prompt: "How did seasonal monsoon winds shape Indian Ocean trade networks before steamships?",
@@ -208,24 +236,38 @@ export const QUICK_CHECKS = [
       "Monsoons froze Indian Ocean ports for six months each winter."
     ],
     answerIndex: 0,
-    explain: "Knowledge of seasonal monsoon reversals turned the Indian Ocean into a vibrant maritime highway and encouraged diasporic merchant communities in port cities."
+    explain: "Predictable monsoon reversals turned the Indian Ocean into a dependable maritime highway and fostered multicultural merchant diaspora communities in port cities."
   },
   {
-    id: "qc-geo-4", domain_id: "geo", topic_id: "geo-migration", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-geo-6", domain_id: "geo", topic_id: "geo-migration", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
     prompt: "In migration geography, which of the following is an example of a 'push factor'?",
     choices: [
       "Prolonged drought, famine, or armed conflict forcing families to leave their home region.",
-      "Higher factory wages and available farmland in a destination city.",
+      "Higher wages and affordable farmland in a destination city.",
       "Religious freedom guaranteed by a neighboring country's constitution.",
       "Family networks already settled in a welcoming port town."
     ],
     answerIndex: 0,
-    explain: "Push factors drive people away from their origin (conflict, drought, persecution), while pull factors attract migrants toward a destination (jobs, safety, family ties)."
+    explain: "Push factors compel people to leave their origin (conflict, drought, persecution), whereas pull factors attract migrants to a destination (jobs, safety, family ties)."
   },
   {
-    id: "qc-geo-5", domain_id: "geo", topic_id: "geo-borders", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-geo-7", domain_id: "geo", topic_id: "geo-urban", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "Why have many of the world's largest megacities historically developed along river deltas and natural harbors?",
+    choices: [
+      "Freshwater, fertile alluvial soil, and low-cost water transport supported dense trade and food supplies.",
+      "Deltas are completely immune to seasonal flooding and storm surges.",
+      "Inland mountains are legally off-limits to permanent towns.",
+      "Harbors generate electricity automatically without infrastructure."
+    ],
+    answerIndex: 0,
+    explain: "Access to navigable waterways and productive agricultural hinterlands lowered transport costs and anchored commercial hubs—though coastal deltas also face climate risks today."
+  },
+  {
+    id: "qc-geo-8", domain_id: "geo", topic_id: "geo-borders", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "Library of Congress", license: "Public Domain" },
     prompt: "What is a 'superimposed boundary' in political geography?",
@@ -236,10 +278,10 @@ export const QUICK_CHECKS = [
       "A historical wall that no longer serves any political function."
     ],
     answerIndex: 0,
-    explain: "Superimposed borders—such as many drawn during the 1884–85 Berlin Conference in Africa—often split communities across states and fueled long-term geopolitical conflict."
+    explain: "Superimposed borders—such as many drawn during the 1884–1885 Berlin Conference in Africa—often split communities across states and fueled long-term geopolitical conflict."
   },
 
-  /* --- DOMAIN 2: CIVICS (civics) --- */
+  /* --- DOMAIN 2: CIVICS, GOVERNMENT & POLITICAL SYSTEMS (8) --- */
   {
     id: "qc-civ-1", domain_id: "civics", topic_id: "civ-constitution", grade_band: "6", bloom_level: 1, c3_dimension: "D2",
     historical_thinking: "Sourcing",
@@ -266,7 +308,7 @@ export const QUICK_CHECKS = [
       "A governor pardoning a citizen convicted under state law."
     ],
     answerIndex: 0,
-    explain: "Under Article I, Section 7, Congress can override a presidential veto with a two-thirds vote in both the House and Senate."
+    explain: "Under Article I, Section 7, Congress can override a presidential veto with a two-thirds vote in both the House and the Senate."
   },
   {
     id: "qc-civ-3", domain_id: "civics", topic_id: "civ-action", grade_band: "6", bloom_level: 2, c3_dimension: "D4",
@@ -283,7 +325,35 @@ export const QUICK_CHECKS = [
     explain: "New England Town Meetings are a living model of direct local democracy, complementing representative government at the state and federal levels."
   },
   {
-    id: "qc-civ-4", domain_id: "civics", topic_id: "civ-comparative", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-civ-4", domain_id: "civics", topic_id: "civ-justice", grade_band: "6", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Close Reading",
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "Why is 'due process of law' a cornerstone of constitutional justice?",
+    choices: [
+      "It requires the government to follow fair, public legal procedures before depriving anyone of life, liberty, or property.",
+      "It allows police officers to convict suspects on the spot without a court hearing.",
+      "It exempts elected officials from ever appearing in a courtroom.",
+      "It guarantees that every civil lawsuit ends in a unanimous jury verdict within one hour."
+    ],
+    answerIndex: 0,
+    explain: "Protected by the 5th and 14th Amendments, due process ensures fair notice, an impartial hearing, and protection against arbitrary state power."
+  },
+  {
+    id: "qc-civ-5", domain_id: "civics", topic_id: "civ-democracy", grade_band: "6", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "How did the Roman Republic's structure differ from Athenian direct democracy?",
+    choices: [
+      "Rome elected representatives (such as consuls and tribunes) to govern a large state, whereas Athens had eligible citizens vote directly in the Assembly.",
+      "Rome allowed every enslaved resident and woman to sit in the Senate.",
+      "Athens was ruled by an absolute emperor who abolished all citizen voting.",
+      "Neither Athens nor Rome ever wrote down public laws."
+    ],
+    answerIndex: 0,
+    explain: "Both classical models excluded women and enslaved people, yet Athens pioneered direct citizen assemblies while Rome developed representative institutions and veto checks."
+  },
+  {
+    id: "qc-civ-6", domain_id: "civics", topic_id: "civ-comparative", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
     prompt: "How does a federal system of government differ from a unitary system?",
@@ -297,7 +367,7 @@ export const QUICK_CHECKS = [
     explain: "In a federal republic (like the U.S., Germany, or India), subnational states hold constitutionally protected powers, whereas unitary states delegate power from the center."
   },
   {
-    id: "qc-civ-5", domain_id: "civics", topic_id: "civ-rights", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-civ-7", domain_id: "civics", topic_id: "civ-rights", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Sourcing",
     source_provenance: { badge: "National Archives", license: "Public Domain" },
     prompt: "Why did Anti-Federalists insist on adding a Bill of Rights to the U.S. Constitution?",
@@ -310,8 +380,22 @@ export const QUICK_CHECKS = [
     answerIndex: 0,
     explain: "Anti-Federalist critiques during the 1787–1788 ratification debates directly led James Madison and the First Congress to draft the first ten amendments."
   },
+  {
+    id: "qc-civ-8", domain_id: "civics", topic_id: "civ-intl", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "United Nations / Public Domain", license: "Public Domain" },
+    prompt: "Why was the United Nations founded in 1945 after World War II?",
+    choices: [
+      "To provide a permanent diplomatic forum for preventing global war, advancing human rights, and coordinating international cooperation.",
+      "To replace every national constitution with a single global monarch.",
+      "To ban international trade between Europe and Asia.",
+      "To dissolve all regional courts and treaties."
+    ],
+    answerIndex: 0,
+    explain: "Learning from the failure of the League of Nations and the devastation of WWII, 51 founding nations signed the UN Charter to build collective security and diplomacy."
+  },
 
-  /* --- DOMAIN 3: WORLD HISTORY TO 1500s (world_early) --- */
+  /* --- DOMAIN 3: WORLD HISTORY — FOUNDATIONS TO 1500s (8) --- */
   {
     id: "qc-we-1", domain_id: "world_early", topic_id: "we-rivers", grade_band: "8", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
@@ -327,7 +411,35 @@ export const QUICK_CHECKS = [
     explain: "Reliable crop surpluses freed portions of the population to become artisans, scribes, priests, merchants, and rulers, sparking early urbanization."
   },
   {
-    id: "qc-we-2", domain_id: "world_early", topic_id: "we-islamic", grade_band: "8", bloom_level: 1, c3_dimension: "D2",
+    id: "qc-we-2", domain_id: "world_early", topic_id: "we-classical", grade_band: "8", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
+    prompt: "How did both the Roman Empire and the Han Dynasty sustain governance across vast territories?",
+    choices: [
+      "By building extensive road networks, standardized currencies, written law codes, and trained bureaucracies.",
+      "By outlawing all long-distance trade and dismantling imperial highways.",
+      "By allowing every frontier province to ignore imperial taxes.",
+      "By abandoning agriculture to rely solely on coastal fishing."
+    ],
+    answerIndex: 0,
+    explain: "Roads, standardized weights and coins, and civil administration allowed classical empires to collect taxes, move troops, and integrate diverse regions."
+  },
+  {
+    id: "qc-we-3", domain_id: "world_early", topic_id: "we-religions", grade_band: "8", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Close Reading",
+    source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
+    prompt: "Which ethical principle sits at the heart of Confucianism in East Asian history?",
+    choices: [
+      "Social harmony achieved through filial piety, mutual duties in relationships, and moral leadership by example.",
+      "Complete withdrawal from family, government, and education.",
+      "Strict reliance on harsh punishments as the only way to control citizens.",
+      "Rejection of all written history and classical texts."
+    ],
+    answerIndex: 0,
+    explain: "Confucius taught that respectful reciprocal roles—and ethical, educated officials—create a stable society, shaping East Asian civil service exams for centuries."
+  },
+  {
+    id: "qc-we-4", domain_id: "world_early", topic_id: "we-islamic", grade_band: "8", bloom_level: 1, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "Library of Congress", license: "Public Domain" },
     prompt: "What role did the House of Wisdom (Bayt al-Hikma) in Abbasid Baghdad play during the Islamic Golden Age?",
@@ -341,7 +453,21 @@ export const QUICK_CHECKS = [
     explain: "Scholars like al-Khwarizmi (algebra) and Ibn Sina (medicine) advanced mathematics, optics, astronomy, and philosophy through cross-cultural synthesis."
   },
   {
-    id: "qc-we-3", domain_id: "world_early", topic_id: "we-mongols", grade_band: "8", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-we-5", domain_id: "world_early", topic_id: "we-silkroad", grade_band: "8", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
+    prompt: "Besides luxury goods like silk and spices, what else traveled along the Silk Road and profoundly shaped Afro-Eurasia?",
+    choices: [
+      "Religions (such as Buddhism and Islam), papermaking technology, artistic motifs, and epidemic diseases.",
+      "Only military armies; civilians and monks were barred from oasis towns.",
+      "American potatoes and tomatoes during the Roman Republic.",
+      "Electric telegraph lines linking Baghdad and Xi'an."
+    ],
+    answerIndex: 0,
+    explain: "Trade networks are cultural and biological highways: Buddhist cave art in Dunhuang, paper reaching Baghdad and Europe, and plague outbreaks all followed caravan routes."
+  },
+  {
+    id: "qc-we-6", domain_id: "world_early", topic_id: "we-mongols", grade_band: "8", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
     prompt: "What was a major long-term effect of the 'Pax Mongolica' (Mongol Peace) across 13th–14th century Eurasia?",
@@ -355,7 +481,7 @@ export const QUICK_CHECKS = [
     explain: "Unified Mongol rule protected merchants with passport tablets (paiza) and postal stations (yam), integrating Afro-Eurasia while inadvertently enabling plague transmission."
   },
   {
-    id: "qc-we-4", domain_id: "world_early", topic_id: "we-china", grade_band: "8", bloom_level: 1, c3_dimension: "D2",
+    id: "qc-we-7", domain_id: "world_early", topic_id: "we-china", grade_band: "8", bloom_level: 1, c3_dimension: "D2",
     historical_thinking: "Close Reading",
     source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
     prompt: "Which key innovations emerged or scaled dramatically during China's Tang and Song Dynasties?",
@@ -369,7 +495,7 @@ export const QUICK_CHECKS = [
     explain: "Tang and Song technological breakthroughs transformed navigation, literacy, commerce, and warfare across Afro-Eurasia."
   },
   {
-    id: "qc-we-5", domain_id: "world_early", topic_id: "we-medieval", grade_band: "8", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-we-8", domain_id: "world_early", topic_id: "we-medieval", grade_band: "8", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
     prompt: "In medieval European feudalism, what core exchange bound a lord and a vassal?",
@@ -383,9 +509,23 @@ export const QUICK_CHECKS = [
     explain: "Feudalism arose as a decentralized web of reciprocal obligations when central imperial authority weakened in Western Europe."
   },
 
-  /* --- DOMAIN 4: WORLD HISTORY 1500s–1800s (world_modern) --- */
+  /* --- DOMAIN 4: WORLD HISTORY — GLOBAL NETWORKS 1500s–1800s (8) --- */
   {
-    id: "qc-wm-1", domain_id: "world_modern", topic_id: "wm-columbian", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-wm-1", domain_id: "world_modern", topic_id: "wm-web", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
+    prompt: "Why do historians describe the 1500s as the birth of a truly 'global Human Web'?",
+    choices: [
+      "Sustained oceanic voyages permanently linked Afro-Eurasia and the Americas in continuous ecological, silver, and cultural exchange.",
+      "All regional empires dissolved into a single peaceful world federation in 1501.",
+      "Overland caravan trade in Asia vanished overnight after 1492.",
+      "Printing presses were invented simultaneously in every continent in 1550."
+    ],
+    answerIndex: 0,
+    explain: "For the first time since the end of the Ice Age, the Eastern and Western Hemispheres were permanently linked by regular maritime commerce and migration."
+  },
+  {
+    id: "qc-wm-2", domain_id: "world_modern", topic_id: "wm-columbian", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
     prompt: "Which statement best captures the demographic and ecological impact of the Columbian Exchange after 1492?",
@@ -399,7 +539,7 @@ export const QUICK_CHECKS = [
     explain: "The Columbian Exchange permanently reshaped global ecology, diets, and demographics—bringing catastrophic epidemic losses to Indigenous Americas alongside massive crop transfers."
   },
   {
-    id: "qc-wm-2", domain_id: "world_modern", topic_id: "wm-gunpowder", grade_band: "9", bloom_level: 1, c3_dimension: "D2",
+    id: "qc-wm-3", domain_id: "world_modern", topic_id: "wm-gunpowder", grade_band: "9", bloom_level: 1, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
     prompt: "Which three land-based Islamic empires are traditionally grouped as the 'Gunpowder Empires' of the early modern era?",
@@ -413,7 +553,21 @@ export const QUICK_CHECKS = [
     explain: "The Ottoman (Anatolia/Mediterranean), Safavid (Persia), and Mughal (South Asia) empires combined artillery, centralized bureaucracies, and monumental art."
   },
   {
-    id: "qc-wm-3", domain_id: "world_modern", topic_id: "wm-enlightenment", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-wm-4", domain_id: "world_modern", topic_id: "wm-slave-trade", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "Library of Congress / OER Project", license: "Public Domain" },
+    prompt: "How did the Transatlantic Slave Trade differ from many earlier forms of unfree labor in world history?",
+    choices: [
+      "It was an industrial-scale, race-based chattel system that forcibly trafficked over 12.5 million Africans across the Atlantic into hereditary plantation bondage.",
+      "It was a brief five-year trade limited strictly to Mediterranean islands.",
+      "Enslaved people in Caribbean sugar colonies were automatically freed after three years.",
+      "It had no lasting economic impact on European ports or African societies."
+    ],
+    answerIndex: 0,
+    explain: "Chattel slavery treated human beings as inheritable property, generating immense Atlantic wealth while inflicting generational devastation across West and Central Africa and the Americas."
+  },
+  {
+    id: "qc-wm-5", domain_id: "world_modern", topic_id: "wm-enlightenment", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Close Reading",
     source_provenance: { badge: "Library of Congress", license: "Public Domain" },
     prompt: "What core political argument did Enlightenment thinker John Locke advance in his 'Two Treatises of Government' (1689)?",
@@ -427,7 +581,7 @@ export const QUICK_CHECKS = [
     explain: "Locke's social contract theory directly inspired the American Declaration of Independence, the French Declaration of the Rights of Man, and Latin American independence charters."
   },
   {
-    id: "qc-wm-4", domain_id: "world_modern", topic_id: "wm-revolutions", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-wm-6", domain_id: "world_modern", topic_id: "wm-revolutions", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
     prompt: "Why was the Haitian Revolution (1791–1804) a watershed moment in the Atlantic Revolutions?",
@@ -438,10 +592,24 @@ export const QUICK_CHECKS = [
       "It merged Saint-Domingue into the Spanish viceroyalty of Peru."
     ],
     answerIndex: 0,
-    explain: "Led by figures such as Toussaint Louverture and Jean-Jacques Dessalines, Haiti challenged the contradictions of Enlightenment liberty and colonial slavery."
+    explain: "Led by figures such as Toussaint Louverture and Jean-Jacques Dessalines, Haiti exposed the contradictions between Enlightenment liberty and colonial slavery."
   },
   {
-    id: "qc-wm-5", domain_id: "world_modern", topic_id: "wm-industrial", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-wm-7", domain_id: "world_modern", topic_id: "wm-gunpowder", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
+    prompt: "Why did Tokugawa Japan restrict foreign trade primarily to Dutch and Chinese ships at Nagasaki's Dejima port?",
+    choices: [
+      "To maintain internal political stability and curb European missionary and colonial influence while still monitoring foreign science and trade.",
+      "Because Japan had no harbors capable of docking wooden ships.",
+      "Because the Tokugawa shogunate had been conquered by Portugal in 1603.",
+      "To force all samurai to migrate to Europe."
+    ],
+    answerIndex: 0,
+    explain: "Tokugawa policy was selective control ('maritime restrictions'), not total ignorance—Dutch scholars at Dejima still introduced European medicine and astronomy ('Rangaku')."
+  },
+  {
+    id: "qc-wm-8", domain_id: "world_modern", topic_id: "wm-industrial", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
     prompt: "Which combination of geographic and economic advantages helped Britain industrialize first in the late 1700s?",
@@ -455,7 +623,7 @@ export const QUICK_CHECKS = [
     explain: "Britain's coal near industrial towns, capital accumulation, maritime access, and steam-powered textile machinery launched the Industrial Revolution."
   },
 
-  /* --- DOMAIN 5: U.S. HISTORY & COSTS OF WAR (us_conflict) --- */
+  /* --- DOMAIN 5: U.S. HISTORY, CONFLICT & THE COSTS OF WAR (8) --- */
   {
     id: "qc-us-1", domain_id: "us_conflict", topic_id: "us-colonial", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
@@ -468,10 +636,52 @@ export const QUICK_CHECKS = [
       "It was written by British Parliament after the 1783 Treaty of Paris."
     ],
     answerIndex: 0,
-    explain: "The Haudenosaunee Confederacy modeled federated council governance and diplomacy that colonial leaders like Benjamin Franklin observed and studied."
+    explain: "The Haudenosaunee Confederacy modeled federated council governance and diplomacy that colonial leaders such as Benjamin Franklin observed and studied."
   },
   {
-    id: "qc-us-2", domain_id: "us_conflict", topic_id: "us-civilwar", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-us-2", domain_id: "us_conflict", topic_id: "us-revolution", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "National Archives", license: "Public Domain" },
+    prompt: "Why did Thomas Paine's 1776 pamphlet 'Common Sense' shift colonial public opinion toward independence?",
+    choices: [
+      "Written in plain, urgent language for ordinary readers, it attacked hereditary monarchy directly and argued reconciliation with Britain was no longer viable.",
+      "It was a secret Latin treaty read only by royal governors.",
+      "It urged colonists to pay double taxes to Parliament to avoid conflict.",
+      "It proposed making George III the elected president of Pennsylvania."
+    ],
+    answerIndex: 0,
+    explain: "Selling over 100,000 copies within months, 'Common Sense' transformed a tax dispute into a popular movement for republican independence."
+  },
+  {
+    id: "qc-us-3", domain_id: "us_conflict", topic_id: "us-republic", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "Library of Congress", license: "Public Domain" },
+    prompt: "How did 19th-century 'Manifest Destiny' expansion intensify both Indigenous dispossession and sectional conflict over slavery?",
+    choices: [
+      "Westward land seizures displaced Native nations while forcing fierce Congressional battles over whether new territories would permit or ban slavery.",
+      "Westward expansion peacefully resolved all debates between Northern and Southern states.",
+      "The federal government returned all western territories to Spain in 1848.",
+      "No settlers moved west of the Mississippi River until after 1900."
+    ],
+    answerIndex: 0,
+    explain: "The Indian Removal Act (1830), Mexican-American War (1846–1848), and Kansas-Nebraska Act tied continental expansion directly to Indigenous displacement and the road to Civil War."
+  },
+  {
+    id: "qc-us-4", domain_id: "us_conflict", topic_id: "us-abolition", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Sourcing",
+    source_provenance: { badge: "Library of Congress", license: "Public Domain" },
+    prompt: "How did Black abolitionists such as Frederick Douglass, Harriet Tubman, and Sojourner Truth reshape the anti-slavery movement?",
+    choices: [
+      "Their firsthand testimony, Underground Railroad rescues, and incisive speeches grounded abolition in lived moral urgency and full citizenship rights.",
+      "They argued that slavery should be expanded into Northern industrial cities.",
+      "They opposed publishing newspapers or petitioning Congress.",
+      "They only spoke to European audiences and avoided American politics."
+    ],
+    answerIndex: 0,
+    explain: "Formerly enslaved activists challenged both Southern slaveholders and Northern complacency, insisting on immediate emancipation and equal rights."
+  },
+  {
+    id: "qc-us-5", domain_id: "us_conflict", topic_id: "us-civilwar", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Sourcing",
     source_provenance: { badge: "National Archives", license: "Public Domain" },
     prompt: "What transformative constitutional change did the 14th Amendment (1868) establish during Reconstruction?",
@@ -485,7 +695,7 @@ export const QUICK_CHECKS = [
     explain: "Together with the 13th (abolishing slavery) and 15th (voting rights) Amendments, the 14th Amendment fundamentally redefined American citizenship."
   },
   {
-    id: "qc-us-3", domain_id: "us_conflict", topic_id: "us-justwar", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-us-6", domain_id: "us_conflict", topic_id: "us-justwar", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Close Reading",
     source_provenance: { badge: "C3 Framework / Ethics OER", license: "Open Educational Resource" },
     prompt: "In Just War Theory, what is the difference between 'jus ad bellum' and 'jus in bello'?",
@@ -499,7 +709,7 @@ export const QUICK_CHECKS = [
     explain: "Just War ethics separates why a state goes to war (last resort, just cause, proportionality) from how it fights (distinction between combatants and civilians)."
   },
   {
-    id: "qc-us-4", domain_id: "us_conflict", topic_id: "us-propaganda", grade_band: "12", bloom_level: 2, c3_dimension: "D3",
+    id: "qc-us-7", domain_id: "us_conflict", topic_id: "us-propaganda", grade_band: "12", bloom_level: 2, c3_dimension: "D3",
     historical_thinking: "Sourcing",
     source_provenance: { badge: "Library of Congress", license: "Public Domain" },
     prompt: "Why did governments establish agencies like the U.S. Committee on Public Information (CPI) during World War I?",
@@ -513,7 +723,7 @@ export const QUICK_CHECKS = [
     explain: "Modern total war relied heavily on state-sponsored media campaigns that mobilized home-front support—often at the expense of dissent and civil liberties."
   },
   {
-    id: "qc-us-5", domain_id: "us_conflict", topic_id: "us-peace", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-us-8", domain_id: "us_conflict", topic_id: "us-peace", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
     source_provenance: { badge: "National Archives / Costs of War OER", license: "Open Educational Resource" },
     prompt: "What does the concept of 'moral injury' describe in studies of veterans and the human costs of war?",
@@ -527,7 +737,7 @@ export const QUICK_CHECKS = [
     explain: "Distinguished from—though often overlapping with—PTSD, moral injury highlights the lasting ethical and social toll of combat on veterans and communities."
   },
 
-  /* --- DOMAIN 6: ECONOMICS, SOCIETY & HISTORICAL INQUIRY (econ_inquiry) --- */
+  /* --- DOMAIN 6: ECONOMICS, SOCIETY & HISTORICAL INQUIRY (8) --- */
   {
     id: "qc-ei-1", domain_id: "econ_inquiry", topic_id: "ei-scarcity", grade_band: "Universal", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Close Reading",
@@ -540,7 +750,7 @@ export const QUICK_CHECKS = [
       "A guaranteed financial profit earned from any business investment."
     ],
     answerIndex: 0,
-    explain: "Because resources like time and budgets are scarce, every choice carries an opportunity cost—what you could have gained from your next-best alternative."
+    explain: "Because resources such as time and public budgets are scarce, every choice carries an opportunity cost—what you could have gained from your next-best alternative."
   },
   {
     id: "qc-ei-2", domain_id: "econ_inquiry", topic_id: "ei-markets", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
@@ -557,7 +767,35 @@ export const QUICK_CHECKS = [
     explain: "Mercantilist states hoarded bullion and restricted colonial trade, whereas Smith's 'Wealth of Nations' (1776) championed competition and division of labor."
   },
   {
-    id: "qc-ei-3", domain_id: "econ_inquiry", topic_id: "ei-sourcing", grade_band: "Universal", bloom_level: 2, c3_dimension: "D3",
+    id: "qc-ei-3", domain_id: "econ_inquiry", topic_id: "ei-markets", grade_band: "6", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Close Reading",
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "In a competitive market, what typically happens when consumer demand for a scarce good surges while supply stays fixed?",
+    choices: [
+      "The market price tends to rise, signaling producers to supply more if they can.",
+      "The price automatically drops to zero.",
+      "Stores stop accepting currency and switch to bartering.",
+      "Supply doubles overnight without any extra labor or materials."
+    ],
+    answerIndex: 0,
+    explain: "Prices act as information signals balancing scarce supply against shifting consumer demand."
+  },
+  {
+    id: "qc-ei-4", domain_id: "econ_inquiry", topic_id: "ei-inequality", grade_band: "9", bloom_level: 2, c3_dimension: "D2",
+    historical_thinking: "Contextualization",
+    source_provenance: { badge: "OER Project", license: "CC BY 4.0" },
+    prompt: "What does cultural anthropology warn against when studying societies different from our own?",
+    choices: [
+      "Ethnocentrism—judging another culture strictly by the standards and assumptions of one's own culture.",
+      "Learning local languages before interviewing community elders.",
+      "Examining artifacts, oral traditions, and written records together.",
+      "Comparing how different societies solve universal needs like shelter and governance."
+    ],
+    answerIndex: 0,
+    explain: "Cultural relativism encourages understanding practices in their own social context before making moral or analytical judgments."
+  },
+  {
+    id: "qc-ei-5", domain_id: "econ_inquiry", topic_id: "ei-sourcing", grade_band: "Universal", bloom_level: 2, c3_dimension: "D3",
     historical_thinking: "Sourcing",
     source_provenance: { badge: "Stanford DIG / SHEG", license: "Open Educational Resource" },
     prompt: "According to the Historical Thinking skill of 'Sourcing,' what should a historian check FIRST before reading a document's claims?",
@@ -571,7 +809,7 @@ export const QUICK_CHECKS = [
     explain: "Sourcing frames how we interpret evidence—knowing a writer's vantage point, date, and motives reveals both strengths and blind spots."
   },
   {
-    id: "qc-ei-4", domain_id: "econ_inquiry", topic_id: "ei-corroboration", grade_band: "Universal", bloom_level: 2, c3_dimension: "D3",
+    id: "qc-ei-6", domain_id: "econ_inquiry", topic_id: "ei-corroboration", grade_band: "Universal", bloom_level: 2, c3_dimension: "D3",
     historical_thinking: "Corroboration",
     source_provenance: { badge: "Stanford DIG / SHEG", license: "Open Educational Resource" },
     prompt: "What does it mean to 'corroborate' historical evidence?",
@@ -585,7 +823,7 @@ export const QUICK_CHECKS = [
     explain: "Corroboration tests reliability across multiple viewpoints rather than taking any single account at face value."
   },
   {
-    id: "qc-ei-5", domain_id: "econ_inquiry", topic_id: "ei-lateral", grade_band: "Universal", bloom_level: 2, c3_dimension: "D3",
+    id: "qc-ei-7", domain_id: "econ_inquiry", topic_id: "ei-lateral", grade_band: "Universal", bloom_level: 2, c3_dimension: "D3",
     historical_thinking: "Lateral Reading",
     source_provenance: { badge: "Civic Online Reasoning", license: "Open Educational Resource" },
     prompt: "How do professional fact-checkers practice 'lateral reading' when they land on an unfamiliar website?",
@@ -596,12 +834,26 @@ export const QUICK_CHECKS = [
       "They assume any article shared by thousands of accounts is verified."
     ],
     answerIndex: 0,
-    explain: "Civic Online Reasoning research shows that reading *laterally* across outside sources beats reading *vertically* inside an unverified site."
+    explain: "Civic Online Reasoning research shows that reading laterally across outside sources beats reading vertically inside an unverified site."
+  },
+  {
+    id: "qc-ei-8", domain_id: "econ_inquiry", topic_id: "ei-sourcing", grade_band: "12", bloom_level: 2, c3_dimension: "D3",
+    historical_thinking: "Close Reading",
+    source_provenance: { badge: "C3 Framework", license: "Open Educational Resource" },
+    prompt: "What is 'historiography' in advanced Social Studies?",
+    choices: [
+      "The study of how historians' interpretations of the past have changed over time based on new evidence and shifting questions.",
+      "A list of battle dates memorized in chronological order.",
+      "The physical process of binding ancient leather books.",
+      "A rule requiring every historian to reach the exact same conclusion."
+    ],
+    answerIndex: 0,
+    explain: "Historiography reminds us that history is an active, evidence-based conversation—not a fixed list of facts carved in stone."
   }
 ];
 
 /* ==========================================================================
-   2. STUDY DECKS (Active Retrieval Flashcards — 1 Deck per Domain, 6 Cards Each)
+   2. STUDY DECKS (6 Decks · 8 Cards Each = 48 Active-Retrieval Flashcards)
    ========================================================================== */
 export const STUDY_DECKS = [
   {
@@ -614,7 +866,9 @@ export const STUDY_DECKS = [
       { id: "dg-3", term: "Human-Environment Interaction", def: "How societies adapt to, rely on, and modify their physical landscapes—from terracing hills to building dams." },
       { id: "dg-4", term: "Push vs. Pull Factors", def: "Conditions driving migrants away from home (conflict, drought) vs. attractions drawing them to a new place (jobs, safety)." },
       { id: "dg-5", term: "Chokepoint", def: "A narrow strategic waterway or mountain pass (like the Strait of Malacca or Suez Canal) vital to global trade." },
-      { id: "dg-6", term: "Rain Shadow Effect", def: "Dry leeward climate created when mountains force moist air upward to rain on the windward slope first." }
+      { id: "dg-6", term: "Rain Shadow Effect", def: "Dry leeward climate created when mountains force moist air upward to rain on the windward slope first." },
+      { id: "dg-7", term: "Superimposed Boundary", def: "A political border imposed by an outside power without regard for existing cultural or ethnic communities." },
+      { id: "dg-8", term: "Lake Champlain Basin", def: "Western Vermont's watershed draining rivers like the Winooski north into the Richelieu and St. Lawrence Rivers." }
     ]
   },
   {
@@ -627,7 +881,9 @@ export const STUDY_DECKS = [
       { id: "dc-3", term: "Federalism", def: "Constitutional sharing of power between a national government and state/local governments." },
       { id: "dc-4", term: "Rule of Law", def: "No individual—including presidents, judges, or lawmakers—is above publicly enacted, fairly applied laws." },
       { id: "dc-5", term: "Judicial Review", def: "The power of courts (affirmed in Marbury v. Madison, 1803) to strike down laws that violate the Constitution." },
-      { id: "dc-6", term: "Direct vs. Representative Democracy", def: "Direct: citizens vote on policies themselves (e.g., Vermont Town Meeting). Representative: citizens elect officials to legislate." }
+      { id: "dc-6", term: "Direct vs. Representative Democracy", def: "Direct: citizens vote on policies themselves (e.g., Vermont Town Meeting). Representative: citizens elect officials to legislate." },
+      { id: "dc-7", term: "Due Process of Law", def: "Constitutional guarantee that the government must follow fair, public legal procedures before depriving anyone of liberty or property." },
+      { id: "dc-8", term: "Bill of Rights (1791)", def: "The first ten amendments to the U.S. Constitution enumerating core civil liberties and limits on federal power." }
     ]
   },
   {
@@ -640,7 +896,9 @@ export const STUDY_DECKS = [
       { id: "dwe-3", term: "House of Wisdom (Baghdad)", def: "Abbasid-era center of translation and discovery that fused Greek, Persian, Indian, and Islamic scholarship." },
       { id: "dwe-4", term: "Pax Mongolica", def: "13th–14th century Eurasian stability under Mongol rule that accelerated overland trade, diplomacy, and plague spread." },
       { id: "dwe-5", term: "Mandate of Heaven", def: "Chinese political philosophy holding that a dynasty rules legitimately only while maintaining justice and harmony." },
-      { id: "dwe-6", term: "Syncretism", def: "The blending of distinct cultural or religious traditions into a new combined practice (e.g., Swahili coast, Neo-Confucianism)." }
+      { id: "dwe-6", term: "Syncretism", def: "The blending of distinct cultural or religious traditions into a new combined practice (e.g., Swahili Coast, Neo-Confucianism)." },
+      { id: "dwe-7", term: "Filial Piety (Confucianism)", def: "Deep respect and reciprocal responsibility toward parents, elders, and ancestors as a pillar of social harmony." },
+      { id: "dwe-8", term: "Feudalism", def: "Decentralized medieval system exchanging land grants (fiefs) and protection for military service and loyalty." }
     ]
   },
   {
@@ -653,7 +911,9 @@ export const STUDY_DECKS = [
       { id: "dwm-3", term: "Middle Passage", def: "The brutal forced transatlantic voyage endured by millions of enslaved Africans trafficked to the Americas." },
       { id: "dwm-4", term: "Social Contract", def: "Enlightenment theory (Locke, Rousseau) that legitimate government rests on an agreement to protect natural rights." },
       { id: "dwm-5", term: "Haitian Revolution (1791–1804)", def: "Historic uprising of enslaved people in Saint-Domingue that abolished slavery and founded the independent republic of Haiti." },
-      { id: "dwm-6", term: "Industrialization", def: "Shift from handcraft production to fossil-fuel, steam-powered factory manufacturing, transforming labor and cities." }
+      { id: "dwm-6", term: "Industrialization", def: "Shift from handcraft production to fossil-fuel, steam-powered factory manufacturing, transforming labor and cities." },
+      { id: "dwm-7", term: "Manila Galleons", def: "Spanish treasure ships carrying Andean silver across the Pacific from Acapulco to Manila to trade for Chinese silk and porcelain." },
+      { id: "dwm-8", term: "Scientific Revolution", def: "16th–17th century shift toward empirical observation, experimentation, and mathematical laws of nature." }
     ]
   },
   {
@@ -666,7 +926,9 @@ export const STUDY_DECKS = [
       { id: "dus-3", term: "Jus ad Bellum", def: "Just War principles evaluating whether entering a war is morally justified (just cause, last resort, legitimate authority)." },
       { id: "dus-4", term: "Jus in Bello", def: "Ethical rules during combat requiring proportionality and strict distinction between combatants and civilians." },
       { id: "dus-5", term: "Wartime Propaganda", def: "Targeted media designed to mobilize patriotism, demonize opponents, and suppress dissent during armed conflict." },
-      { id: "dus-6", term: "Moral Injury", def: "Lasting ethical and psychological harm caused by actions or events in war that violate a person's deeply held moral code." }
+      { id: "dus-6", term: "Moral Injury", def: "Lasting ethical and psychological harm caused by actions or events in war that violate a person's deeply held moral code." },
+      { id: "dus-7", term: "Manifest Destiny", def: "19th-century expansionist ideology claiming U.S. destiny to span North America, fueling Indigenous removal and sectional conflict." },
+      { id: "dus-8", term: "Restorative Peacebuilding", def: "Post-conflict diplomacy and truth commissions focused on accountability, reconciliation, and preventing future violence." }
     ]
   },
   {
@@ -679,16 +941,19 @@ export const STUDY_DECKS = [
       { id: "dei-3", term: "Sourcing", def: "Examining a document's author, date, place, audience, and motive before weighing its historical claims." },
       { id: "dei-4", term: "Contextualization", def: "Placing an event or document within the broader political, cultural, and economic circumstances of its time." },
       { id: "dei-5", term: "Corroboration", def: "Cross-checking multiple independent sources to verify agreement, expose contradictions, and build stronger arguments." },
-      { id: "dei-6", term: "Lateral Reading", def: "Opening new tabs to verify who is behind an online source and what trusted independent outlets say about it." }
+      { id: "dei-6", term: "Lateral Reading", def: "Opening new tabs to verify who is behind an online source and what trusted independent outlets say about it." },
+      { id: "dei-7", term: "Mercantilism", def: "Early modern economic policy treating global wealth as fixed, relying on tariffs, bullion, and colonial monopolies." },
+      { id: "dei-8", term: "Historiography", def: "The study of how historians' interpretations evolve over time as new sources and questions emerge." }
     ]
   }
 ];
 
 /* ==========================================================================
-   3. PRIMARY SOURCE DETECTIVE (Bloom 3-4: Sourcing, Context, Corroboration)
-   Protected by 1.5-second Read Lock (Red-Team Patch #2)
+   3. PRIMARY SOURCE DETECTIVE — 18 CASES (3 PER DOMAIN, BLOOM 3-4)
+   Protected by 1.5-second Close-Reading Lock + Shuffled Choices
    ========================================================================== */
 export const PRIMARY_SOURCE_CASES = [
+  /* GEO (3) */
   {
     id: "psd-geo-1", domain_id: "geo", topic_id: "geo-maps", grade_band: "6", bloom_level: 4, c3_dimension: "D3",
     historical_thinking: "Sourcing",
@@ -700,8 +965,8 @@ export const PRIMARY_SOURCE_CASES = [
       excerpt: "In making this representation of the world we have progressively increased the degrees of latitude toward each pole so that a navigator's compass course appears as a straight line across the sea."
     },
     sourceB: {
-      label: "Source B — 21st-Century Equal-Area Atlas Note",
-      meta: "Modern Cartographic Commentary (USGS / C3)",
+      label: "Source B — Modern Equal-Area Atlas Note",
+      meta: "Cartographic Commentary (USGS / C3)",
       excerpt: "On a Mercator chart, Greenland appears roughly the same size as all of Africa, even though Africa's true land area is about fourteen times larger than Greenland's."
     },
     prompt: "Corroborating Source A and Source B, why is it misleading to use a Mercator wall map to compare the territorial size of countries?",
@@ -714,6 +979,58 @@ export const PRIMARY_SOURCE_CASES = [
     answerIndex: 0,
     explain: "Sourcing Mercator's purpose (ocean navigation) explains the distortion: it was a brilliant sailing tool, not a fair size-comparison map."
   },
+  {
+    id: "psd-geo-2", domain_id: "geo", topic_id: "geo-vermont", grade_band: "6", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Contextualization",
+    title: "Lake Champlain Watershed: Upstream Farms & Downstream Algal Blooms",
+    source_provenance: { badge: "USGS Water Science", license: "Public Domain" },
+    sourceA: {
+      label: "Source A — USGS Watershed Definition",
+      meta: "U.S. Geological Survey Educational Brief",
+      excerpt: "Every drop of rainfall or snowmelt in a drainage basin flows downhill through streams, soil, and storm drains toward one shared outlet."
+    },
+    sourceB: {
+      label: "Source B — Lake Champlain Basin Report Summary",
+      meta: "Regional Water Quality Monitoring (Public Data)",
+      excerpt: "Excess phosphorus from urban stormwater, paved parking lots, and agricultural runoff dozens of miles inland feeds summer cyanobacteria blooms along shallow lake bays."
+    },
+    prompt: "Using both sources, why can a lakeside town not solve Lake Champlain water quality strictly by regulating its own shoreline?",
+    choices: [
+      "Because runoff from inland towns across the entire watershed flows downhill into the lake, requiring basin-wide cooperation.",
+      "Because Lake Champlain receives water exclusively from underground ocean tunnels.",
+      "Because rainwater evaporates before touching inland roads or farms.",
+      "Because phosphorus only enters water from winter snowfall."
+    ],
+    answerIndex: 0,
+    explain: "Watershed geography connects inland land-use choices directly to downstream ecosystems across town and state borders."
+  },
+  {
+    id: "psd-geo-3", domain_id: "geo", topic_id: "geo-borders", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Sourcing",
+    title: "The Berlin Conference General Act (1885) & Partitioned Africa",
+    source_provenance: { badge: "Library of Congress", license: "Public Domain" },
+    sourceA: {
+      label: "Source A — General Act of the Berlin Conference (Feb 1885)",
+      meta: "Signed by 14 European powers and the U.S. — Zero African representatives invited",
+      excerpt: "Any Power which henceforth takes possession of a tract of land on the coasts of the African continent shall notify the other Signatory Powers of the present Act."
+    },
+    sourceB: {
+      label: "Source B — Post-Independence African Geographer's Analysis",
+      meta: "Comparative Political Geography (OER)",
+      excerpt: "Over forty percent of modern African international borders follow straight geometric lines that sliced directly through existing Somali, Maasai, Bakongo, and Yoruba homelands."
+    },
+    prompt: "What does sourcing the attendees of the 1885 Berlin Conference alongside Source B reveal about modern African political geography?",
+    choices: [
+      "European diplomats prioritized avoiding war with one another over respecting African sovereignty, leaving superimposed borders that divided communities.",
+      "African monarchs convened the Berlin Conference to standardize railway gauges.",
+      "Straight borders were drawn along ancient riverbeds that dried up in 1900.",
+      "The Berlin Conference immediately granted full independence to all African nations."
+    ],
+    answerIndex: 0,
+    explain: "Sourcing who was in the room (and who was excluded) explains why colonial cartography created enduring geopolitical fault lines."
+  },
+
+  /* CIVICS (3) */
   {
     id: "psd-civ-1", domain_id: "civics", topic_id: "civ-constitution", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
     historical_thinking: "Corroboration",
@@ -740,11 +1057,62 @@ export const PRIMARY_SOURCE_CASES = [
     explain: "Corroborating Federalist and Anti-Federalist essays reveals the core tension between energetic national union and local self-government."
   },
   {
+    id: "psd-civ-2", domain_id: "civics", topic_id: "civ-rights", grade_band: "6", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Close Reading",
+    title: "Tinker v. Des Moines (1969): Student Free Speech in Public Schools",
+    source_provenance: { badge: "National Archives / U.S. Supreme Court", license: "Public Domain" },
+    sourceA: {
+      label: "Source A — Justice Abe Fortas, Majority Opinion (1969)",
+      meta: "U.S. Supreme Court ruling on students wearing black armbands to protest the Vietnam War",
+      excerpt: "It can hardly be argued that either students or teachers shed their constitutional rights to freedom of speech or expression at the schoolhouse gate."
+    },
+    sourceB: {
+      label: "Source B — Limit Stated in the Same Opinion",
+      meta: "Tinker v. Des Moines, 393 U.S. 503",
+      excerpt: "Conduct by the student, in class or out of it, which materially disrupts classwork or involves substantial disorder or invasion of the rights of others is not immunized by the constitutional guarantee of freedom of speech."
+    },
+    prompt: "According to both excerpts from Tinker v. Des Moines, how does the Supreme Court balance student speech rights in school?",
+    choices: [
+      "Students retain First Amendment rights at school as long as their expression does not materially disrupt learning or infringe on others' rights.",
+      "Public school students have zero constitutional rights until they turn eighteen.",
+      "Students may interrupt any class at any volume because all speech is unlimited.",
+      "Only teachers—never students—are allowed to express political opinions."
+    ],
+    answerIndex: 0,
+    explain: "Close reading both passages shows how constitutional rulings weigh individual rights against the community's need for a functioning school."
+  },
+  {
+    id: "psd-civ-3", domain_id: "civics", topic_id: "civ-constitution", grade_band: "6", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Contextualization",
+    title: "The Vermont Constitution of 1777: A Frontier Experiment",
+    source_provenance: { badge: "Vermont State Archives (Public Domain)", license: "Public Domain" },
+    sourceA: {
+      label: "Source A — Vermont Constitution, Chapter I, Article 1 (1777)",
+      meta: "Adopted in Windsor, Vermont during the American Revolution",
+      excerpt: "All men are born equally free and independent, and have certain natural, inherent, and unalienable rights... Therefore, no male person, born in this country, or brought from over sea, ought to be holden by law, to serve any person, as a servant, slave, or apprentice, after he arrives to the age of twenty-one years."
+    },
+    sourceB: {
+      label: "Source B — Historian's Contextual Note",
+      meta: "Vermont Historical Society Summary",
+      excerpt: "While Vermont's 1777 charter was the first in North America to restrict adult slavery on paper, court records show some enslavers ignored the clause for decades and women were still denied the vote."
+    },
+    prompt: "Why is it essential to read Source A alongside Source B when evaluating Vermont's 1777 Constitution?",
+    choices: [
+      "Together they show both the groundbreaking ideals written into Vermont's charter and the real-world gaps in enforcement and inclusion.",
+      "Source B proves the 1777 Vermont Constitution never actually existed.",
+      "Source A granted immediate voting rights to every resident regardless of gender or age.",
+      "Both sources argue that Vermont remained a British royal colony until 1865."
+    ],
+    answerIndex: 0,
+    explain: "Historians always compare written laws (ideals) with social records (lived reality) to build an honest picture of the past."
+  },
+
+  /* WORLD EARLY (3) */
+  {
     id: "psd-we-1", domain_id: "world_early", topic_id: "we-silkroad", grade_band: "8", bloom_level: 4, c3_dimension: "D3",
     historical_thinking: "Contextualization",
-    source_provenance: { badge: "OER Project / Public Domain Translation", license: "Public Domain" },
     title: "Ibn Battuta in Mali (1352) & Trans-Saharan Gold",
-    source_provenance_detail: "Rihla (Travels), c. 1355",
+    source_provenance: { badge: "OER Project / Public Domain", license: "Public Domain" },
     sourceA: {
       label: "Source A — Ibn Battuta, Moroccan Jurist & Traveler (1352)",
       meta: "Account of the Mali Empire during the reign of Mansa Sulayman",
@@ -766,10 +1134,62 @@ export const PRIMARY_SOURCE_CASES = [
     explain: "Independent North African and European sources confirm Mali's political stability, legal order, and pivotal role in Afro-Eurasian gold commerce."
   },
   {
+    id: "psd-we-2", domain_id: "world_early", topic_id: "we-rivers", grade_band: "8", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Close Reading",
+    title: "Code of Hammurabi (c. 1754 BCE): Justice & Social Hierarchy",
+    source_provenance: { badge: "Library of Congress / Avalon Project", license: "Public Domain" },
+    sourceA: {
+      label: "Source A — Code of Hammurabi, Law 196",
+      meta: "Babylonian basalt stele carved in cuneiform",
+      excerpt: "If a man put out the eye of another man [a noble/free equal], his eye shall be put out."
+    },
+    sourceB: {
+      label: "Source B — Code of Hammurabi, Law 198–199",
+      meta: "Babylonian basalt stele carved in cuneiform",
+      excerpt: "If he put out the eye of a freed man, he shall pay one gold mina. If he put out the eye of a man's slave, he shall pay one-half of its value."
+    },
+    prompt: "What do Laws 196–199 reveal about social structure in ancient Babylon?",
+    choices: [
+      "While Babylonian law was publicly written down, punishments depended heavily on a person's social class rather than equal treatment for all.",
+      "Babylonian society had no enslaved people or social classes.",
+      "Hammurabi banned all fines in gold or silver.",
+      "Nobles received lighter penalties than enslaved people for every crime."
+    ],
+    answerIndex: 0,
+    explain: "Close reading Hammurabi's Code reveals both a milestone in codified law and stark class inequality."
+  },
+  {
+    id: "psd-we-3", domain_id: "world_early", topic_id: "we-mongols", grade_band: "8", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Corroboration",
+    title: "Two Views of the Mongol Empire: Persian Chronicler vs. European Friar",
+    source_provenance: { badge: "OER Project", license: "Public Domain Translation" },
+    sourceA: {
+      label: "Source A — Ibn al-Athir, Muslim Chronicler (c. 1221)",
+      meta: "Writing in Mosul after Mongol armies devastated Central Asian cities",
+      excerpt: "This is the greatest catastrophe and the most dire calamity which befell all men... They spared none, slaying women and men and children."
+    },
+    sourceB: {
+      label: "Source B — Francesco Pegolotti, Florentine Merchant Guide (c. 1340)",
+      meta: "Commercial handbook for Italian traders traveling to China",
+      excerpt: "The road you travel from Tana to Cathay is perfectly safe, whether by day or by night, according to what the merchants say who have used it."
+    },
+    prompt: "Why do Source A (1221) and Source B (1340) paint dramatically different pictures of Mongol rule?",
+    choices: [
+      "Timing and vantage point: Source A witnessed the brutal initial military conquest, while Source B reflects the later Pax Mongolica era when Mongol rulers protected merchant routes.",
+      "Source A was describing the Roman Empire rather than the Mongols.",
+      "European merchants never actually traded along Asian caravan routes.",
+      "The Mongols dissolved their empire completely in 1225."
+    ],
+    answerIndex: 0,
+    explain: "Contextualizing dates (1221 vs. 1340) and author perspectives resolves the apparent contradiction: both extreme conquest violence and later commercial security were real."
+  },
+
+  /* WORLD MODERN (3) */
+  {
     id: "psd-wm-1", domain_id: "world_modern", topic_id: "wm-revolutions", grade_band: "9", bloom_level: 4, c3_dimension: "D3",
     historical_thinking: "Corroboration",
-    source_provenance: { badge: "Library of Congress / OER Project", license: "Public Domain" },
     title: "Rights of Man (1789) vs. Olympe de Gouges (1791)",
+    source_provenance: { badge: "Library of Congress / OER Project", license: "Public Domain" },
     sourceA: {
       label: "Source A — Declaration of the Rights of Man and of the Citizen (1789)",
       meta: "French National Assembly, Article 1",
@@ -791,10 +1211,62 @@ export const PRIMARY_SOURCE_CASES = [
     explain: "Close reading shows how marginalized thinkers used Enlightenment language itself to challenge exclusions inside the Atlantic Revolutions."
   },
   {
-    id: "psd-us-1", domain_id: "us_conflict", topic_id: "us-abolition", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
+    id: "psd-wm-2", domain_id: "world_modern", topic_id: "wm-columbian", grade_band: "9", bloom_level: 4, c3_dimension: "D3",
     historical_thinking: "Sourcing",
-    source_provenance: { badge: "Library of Congress", license: "Public Domain" },
+    title: "Spanish Silver & Forced Labor at Potosí (c. 1600)",
+    source_provenance: { badge: "OER Project / Public Domain", license: "Public Domain" },
+    sourceA: {
+      label: "Source A — Antonio Vázquez de Espinosa, Spanish Friar (1628)",
+      meta: "Eyewitness description of the Potosí silver mountain in the Andes",
+      excerpt: "These Indians are sent out every year under a captain whom they choose... They go up and down ladders made of rawhide carrying fifty pounds of ore in total darkness save for a candle tied to their thumb."
+    },
+    sourceB: {
+      label: "Source B — Ming Dynasty Tax Reform Note (1570s)",
+      meta: "Single Whip Law summary (Historical Record)",
+      excerpt: "By requiring imperial taxes across China to be paid in silver bullion, the Ming state created enormous global demand that drew shiploads of American silver across the Pacific."
+    },
+    prompt: "Connecting Source A and Source B, what global dynamic linked Andean miners to East Asian commerce?",
+    choices: [
+      "Global demand for silver—driven heavily by Ming China's tax system—fueled brutal colonial extraction in the Andes, tying local suffering to a worldwide market.",
+      "Andean miners voluntarily exported silver strictly to buy European snow.",
+      "Ming China prohibited the use of silver coins in the 1570s.",
+      "Potosí mines were worked exclusively by Spanish noblemen."
+    ],
+    answerIndex: 0,
+    explain: "Global history connects distant places: fiscal policy in Beijing and forced mita labor in Bolivia were links in the same early modern silver web."
+  },
+  {
+    id: "psd-wm-3", domain_id: "world_modern", topic_id: "wm-industrial", grade_band: "9", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Corroboration",
+    title: "Industrial Factories: Mill Owner vs. Child Worker Testimony (1832)",
+    source_provenance: { badge: "British Parliamentary Papers (Public Domain)", license: "Public Domain" },
+    sourceA: {
+      label: "Source A — Elizabeth Bentley, Former Textile Mill Worker (1832)",
+      meta: "Testimony before the Sadler Committee of the British Parliament",
+      excerpt: "I worked from five in the morning till nine at night when they were thronged... We were strapped if we were too late, and the dust made my lungs ache."
+    },
+    sourceB: {
+      label: "Source B — Andrew Ure, 'The Philosophy of Manufactures' (1835)",
+      meta: "Pro-factory chemist and defender of industrial mill owners",
+      excerpt: "I have visited many factories and never saw a single instance of corporal chastisement inflicted on a child; the work is light, cheerful, and nimble."
+    },
+    prompt: "Why must a historian carefully evaluate the bias and purpose of both Source A and Source B?",
+    choices: [
+      "Bentley testified to support labor reform from lived hardship, while Ure wrote to defend factory owners—so historians corroborate both with medical and factory inspection records.",
+      "Source B is automatically more accurate because Ure was a published author.",
+      "Source A proves Britain had zero textile factories in 1832.",
+      "Both authors agreed that 16-hour shifts were healthy for children."
+    ],
+    answerIndex: 0,
+    explain: "Every source has a vantage point; corroborating conflicting testimonies against independent evidence (like mortality and inspection logs) yields stronger historical truth."
+  },
+
+  /* U.S. CONFLICT (3) */
+  {
+    id: "psd-us-1", domain_id: "us_conflict", topic_id: "us-abolition", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Contextualization",
     title: "Frederick Douglass: 'What to the Slave is the Fourth of July?' (1852)",
+    source_provenance: { badge: "Library of Congress", license: "Public Domain" },
     sourceA: {
       label: "Source A — Frederick Douglass, Rochester, NY (July 5, 1852)",
       meta: "Keynote address to the Rochester Ladies' Anti-Slavery Sewing Society",
@@ -816,10 +1288,62 @@ export const PRIMARY_SOURCE_CASES = [
     explain: "Contextualizing the 1852 speech alongside the 1850 Fugitive Slave Act explains both Douglass's urgent moral indictment and his strategic appeal to constitutional liberty."
   },
   {
+    id: "psd-us-2", domain_id: "us_conflict", topic_id: "us-propaganda", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Sourcing",
+    title: "WWI Recruiting Poster vs. Wilfred Owen's Trench Poetry (1917)",
+    source_provenance: { badge: "Library of Congress / Public Domain", license: "Public Domain" },
+    sourceA: {
+      label: "Source A — 1917 Government Enlistment Poster Caption",
+      meta: "State-funded war mobilization campaign",
+      excerpt: "Your Country Needs YOU! Step forward with honor and glory to defend civilization—a swift, noble crusade awaits!"
+    },
+    sourceB: {
+      label: "Source B — Wilfred Owen, 'Dulce et Decorum Est' (1917)",
+      meta: "British soldier writing from a war hospital before returning to the front",
+      excerpt: "If you could hear, at every jolt, the blood come gargling from the froth-corrupted lungs... My friend, you would not tell with such high zest to children ardent for some desperate glory, the old Lie: Dulce et decorum est pro patria mori."
+    },
+    prompt: "What contrast emerges when corroborating wartime recruiting media (Source A) against soldier testimony (Source B)?",
+    choices: [
+      "Official propaganda romanticized war as heroic and swift to boost enlistment, whereas frontline witnesses exposed industrial war's brutal physical and moral toll.",
+      "Wilfred Owen wrote his poem to encourage teenagers to enlist immediately.",
+      "Source A accurately described poison gas warfare in the trenches.",
+      "Both sources were published after World War II ended."
+    ],
+    answerIndex: 0,
+    explain: "Comparing state propaganda with frontline veteran voices is central to studying the human costs of war without romanticizing violence."
+  },
+  {
+    id: "psd-us-3", domain_id: "us_conflict", topic_id: "us-peace", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Close Reading",
+    title: "Eisenhower's 'Cross of Iron' Speech (1953): The Opportunity Cost of Militarism",
+    source_provenance: { badge: "National Archives", license: "Public Domain" },
+    sourceA: {
+      label: "Source A — President Dwight D. Eisenhower (April 16, 1953)",
+      meta: "Former 5-Star General speaking to the American Society of Newspaper Editors",
+      excerpt: "Every gun that is made, every warship launched, every rocket fired signifies, in the final sense, a theft from those who hunger and are not fed, those who are cold and are not clothed."
+    },
+    sourceB: {
+      label: "Source B — Eisenhower's Farewell Address (1961)",
+      meta: "Televised address upon leaving the presidency",
+      excerpt: "In the councils of government, we must guard against the acquisition of unwarranted influence, whether sought or unsought, by the military-industrial complex."
+    },
+    prompt: "Why does Eisenhower's background as a five-star Allied commander give special weight to his warnings in Sources A and B?",
+    choices: [
+      "As a lifelong military leader, he could not be dismissed as naive about defense—making his warning about the civic and economic costs of permanent militarization especially striking.",
+      "Eisenhower argued that the United States should abolish all public schools to fund rockets.",
+      "He delivered these speeches before ever serving in the U.S. Army.",
+      "He claimed military spending had zero effect on civilian budgets or democracy."
+    ],
+    answerIndex: 0,
+    explain: "Sourcing the speaker's credibility shows how even supreme military commanders recognized the economic opportunity costs and democratic risks of unchecked militarism."
+  },
+
+  /* ECON & INQUIRY (3) */
+  {
     id: "psd-ei-1", domain_id: "econ_inquiry", topic_id: "ei-lateral", grade_band: "Universal", bloom_level: 4, c3_dimension: "D3",
     historical_thinking: "Lateral Reading",
-    source_provenance: { badge: "Civic Online Reasoning", license: "Open Educational Resource" },
     title: "Evaluating an Online Policy Report ('CleanEnergyFactCheck.org')",
+    source_provenance: { badge: "Civic Online Reasoning", license: "Open Educational Resource" },
     sourceA: {
       label: "Source A — Website 'About Us' Page",
       meta: "CleanEnergyFactCheck.org — Sleek layout, .org domain, no listed authors",
@@ -839,15 +1363,65 @@ export const PRIMARY_SOURCE_CASES = [
     ],
     answerIndex: 0,
     explain: "Anyone can buy a .org domain and write a neutral-sounding 'About' page. Lateral reading quickly reveals who is behind the information."
+  },
+  {
+    id: "psd-ei-2", domain_id: "econ_inquiry", topic_id: "ei-scarcity", grade_band: "6", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Close Reading",
+    title: "Town Budget Trade-Offs: Scarcity & Opportunity Cost in Action",
+    source_provenance: { badge: "C3 Framework (D2.Eco)", license: "Open Educational Resource" },
+    sourceA: {
+      label: "Source A — Vermont Town Selectboard Budget Memo",
+      meta: "Annual Town Meeting Warrant — $250,000 Surplus Available",
+      excerpt: "The town has $250,000 in one-time capital funds. Residents must choose between upgrading the public library's solar heating system OR repaving two miles of rural bridge approaches."
+    },
+    sourceB: {
+      label: "Source B — Resident Public Comment",
+      meta: "Town Meeting Floor Debate",
+      excerpt: "If we fund the solar retrofit this year, we save $18,000 annually on heating bills—but delaying bridge repairs could raise road maintenance costs next winter."
+    },
+    prompt: "Using economic reasoning, what is the 'opportunity cost' if voters choose to fund the library solar retrofit?",
+    choices: [
+      "The immediate safety and maintenance benefits of repaving the bridge approaches this year.",
+      "Zero—because the town already had $250,000 in its account.",
+      "The total cost of building a brand-new highway across New England.",
+      "The $18,000 saved each year on library heating bills."
+    ],
+    answerIndex: 0,
+    explain: "Opportunity cost is always the value of the best forgone alternative—even when spending surplus funds."
+  },
+  {
+    id: "psd-ei-3", domain_id: "econ_inquiry", topic_id: "ei-corroboration", grade_band: "9", bloom_level: 4, c3_dimension: "D3",
+    historical_thinking: "Corroboration",
+    title: "Detecting a Misleading Chart on Social Media",
+    source_provenance: { badge: "Civic Online Reasoning", license: "Open Educational Resource" },
+    sourceA: {
+      label: "Source A — Viral Social Media Bar Graph",
+      meta: "Posted by an anonymous meme account — Y-axis starts at 94% and ends at 98%",
+      excerpt: "Headline: 'CATASTROPHIC COLLAPSE!' The bar for Year 2 looks five times shorter than Year 1, even though the actual number changed from 97.5% to 95.1%."
+    },
+    sourceB: {
+      label: "Source B — Original Bureau of Labor Statistics Table",
+      meta: "Official public dataset with full 0%–100% scale",
+      excerpt: "Full 10-year data shows the metric fluctuated normally between 94.8% and 97.9% every year."
+    },
+    prompt: "How does checking the original dataset (Source B) expose the manipulation in Source A?",
+    choices: [
+      "Source A used a truncated Y-axis (starting at 94% instead of 0%) and cherry-picked two years to exaggerate a minor normal fluctuation.",
+      "Source B proves bar graphs can never represent percentages.",
+      "Anonymous social media charts are always verified by government statisticians.",
+      "A 2.4% shift is mathematically identical to a 90% collapse."
+    ],
+    answerIndex: 0,
+    explain: "Media literacy includes visual data literacy: always inspect axes, time spans, and original underlying datasets."
   }
 ];
 
 /* ==========================================================================
-   4. QUESTION FORGE (Bloom 4-6: Closed -> Open Compelling C3 Inquiry)
+   4. QUESTION FORGE — 12 PROMPTS (2 PER DOMAIN, BLOOM 4-6)
    ========================================================================== */
 export const QUESTION_FORGE_PROMPTS = [
   {
-    id: "qf-geo", domain_id: "geo", topic_id: "geo-hei", grade_band: "6", bloom_level: 5, c3_dimension: "D1",
+    id: "qf-geo-1", domain_id: "geo", topic_id: "geo-hei", grade_band: "6", bloom_level: 5, c3_dimension: "D1",
     source_provenance: { badge: "C3 Framework (D1)", license: "Open Educational Resource" },
     closedQuestion: "What year was the Panama Canal completed?",
     contextHint: "Think about trade networks, human-environment interaction, sovereignty, and who benefited vs. who bore the human cost.",
@@ -860,7 +1434,20 @@ export const QUESTION_FORGE_PROMPTS = [
     ]
   },
   {
-    id: "qf-civics", domain_id: "civics", topic_id: "civ-rights", grade_band: "6", bloom_level: 5, c3_dimension: "D1",
+    id: "qf-geo-2", domain_id: "geo", topic_id: "geo-vermont", grade_band: "6", bloom_level: 5, c3_dimension: "D1",
+    source_provenance: { badge: "C3 Framework (D1)", license: "Open Educational Resource" },
+    closedQuestion: "How long is Lake Champlain?",
+    contextHint: "Connect geography to climate resilience, watershed stewardship, Indigenous history, or border trade with Quebec.",
+    exampleCompelling: "How should Vermont, New York, and Quebec share responsibility for protecting the Lake Champlain watershed as extreme rainfall increases?",
+    rubric: [
+      "Moves beyond a single measurement to a real geographic dilemma",
+      "Involves multiple stakeholders or regions",
+      "Can be investigated with watershed data and local policies",
+      "Invites informed civic or environmental conclusions"
+    ]
+  },
+  {
+    id: "qf-civ-1", domain_id: "civics", topic_id: "civ-rights", grade_band: "6", bloom_level: 5, c3_dimension: "D1",
     source_provenance: { badge: "C3 Framework (D1)", license: "Open Educational Resource" },
     closedQuestion: "How many amendments are in the Bill of Rights?",
     contextHint: "Consider how constitutional rights balance individual freedom against community safety in modern schools or digital spaces.",
@@ -873,7 +1460,20 @@ export const QUESTION_FORGE_PROMPTS = [
     ]
   },
   {
-    id: "qf-world-early", domain_id: "world_early", topic_id: "we-mongols", grade_band: "8", bloom_level: 6, c3_dimension: "D1",
+    id: "qf-civ-2", domain_id: "civics", topic_id: "civ-branches", grade_band: "12", bloom_level: 6, c3_dimension: "D1",
+    source_provenance: { badge: "C3 Framework (D1)", license: "Open Educational Resource" },
+    closedQuestion: "Who vetoes federal bills?",
+    contextHint: "Examine how checks and balances perform during moments of polarization or national crisis.",
+    exampleCompelling: "Do constitutional checks and balances still prevent executive overreach effectively in an era of rapid global crises?",
+    rubric: [
+      "Evaluates an institution's effectiveness rather than naming a basic fact",
+      "Requires historical and modern constitutional evidence",
+      "Open to multiple defensible arguments",
+      "Connects directly to core democratic principles"
+    ]
+  },
+  {
+    id: "qf-we-1", domain_id: "world_early", topic_id: "we-mongols", grade_band: "8", bloom_level: 6, c3_dimension: "D1",
     source_provenance: { badge: "OER Project / C3 D1", license: "CC BY 4.0" },
     closedQuestion: "Who was the founder of the Mongol Empire?",
     contextHint: "Weigh both the immense destruction of Mongol conquests and the cross-cultural exchange of the Pax Mongolica.",
@@ -886,7 +1486,20 @@ export const QUESTION_FORGE_PROMPTS = [
     ]
   },
   {
-    id: "qf-world-modern", domain_id: "world_modern", topic_id: "wm-columbian", grade_band: "9", bloom_level: 6, c3_dimension: "D1",
+    id: "qf-we-2", domain_id: "world_early", topic_id: "we-islamic", grade_band: "8", bloom_level: 5, c3_dimension: "D1",
+    source_provenance: { badge: "OER Project / C3 D1", license: "CC BY 4.0" },
+    closedQuestion: "Where was the House of Wisdom located?",
+    contextHint: "Explore why cross-cultural translation, patronage, and trade networks spark scientific breakthroughs.",
+    exampleCompelling: "Why did cross-cultural exchange in Abbasid Baghdad and Song China accelerate scientific innovation faster than isolated kingdoms?",
+    rubric: [
+      "Asks 'why' or 'how' instead of 'where'",
+      "Compares multiple regions or cultural factors",
+      "Requires historical evidence from trade and scholarship",
+      "Connects to enduring questions about how knowledge grows"
+    ]
+  },
+  {
+    id: "qf-wm-1", domain_id: "world_modern", topic_id: "wm-columbian", grade_band: "9", bloom_level: 6, c3_dimension: "D1",
     source_provenance: { badge: "OER Project / C3 D1", license: "CC BY 4.0" },
     closedQuestion: "Which European explorer sailed to the Caribbean in 1492?",
     contextHint: "Explore ecological, economic, and demographic consequences across the Americas, Africa, and Europe.",
@@ -899,7 +1512,20 @@ export const QUESTION_FORGE_PROMPTS = [
     ]
   },
   {
-    id: "qf-us-conflict", domain_id: "us_conflict", topic_id: "us-propaganda", grade_band: "12", bloom_level: 6, c3_dimension: "D1",
+    id: "qf-wm-2", domain_id: "world_modern", topic_id: "wm-revolutions", grade_band: "9", bloom_level: 6, c3_dimension: "D1",
+    source_provenance: { badge: "OER Project / C3 D1", license: "CC BY 4.0" },
+    closedQuestion: "What year did the Haitian Revolution end?",
+    contextHint: "Compare how Enlightenment rights were interpreted differently in Paris, Philadelphia, and Port-au-Prince.",
+    exampleCompelling: "To what extent did the Haitian Revolution fulfill Enlightenment ideals more radically than the American and French Revolutions?",
+    rubric: [
+      "Uses comparative historical evaluation ('to what extent')",
+      "Connects multiple Atlantic Revolutions",
+      "Requires corroborating primary charters and lived outcomes",
+      "Sparks meaningful historical debate"
+    ]
+  },
+  {
+    id: "qf-us-1", domain_id: "us_conflict", topic_id: "us-propaganda", grade_band: "12", bloom_level: 6, c3_dimension: "D1",
     source_provenance: { badge: "C3 Framework / Costs of War", license: "Open Educational Resource" },
     closedQuestion: "When did the United States enter World War I?",
     contextHint: "Consider wartime propaganda, civil liberties, veteran voices, and how societies remember or sanitize conflict.",
@@ -912,7 +1538,20 @@ export const QUESTION_FORGE_PROMPTS = [
     ]
   },
   {
-    id: "qf-econ-inquiry", domain_id: "econ_inquiry", topic_id: "ei-inequality", grade_band: "Universal", bloom_level: 6, c3_dimension: "D1",
+    id: "qf-us-2", domain_id: "us_conflict", topic_id: "us-civilwar", grade_band: "12", bloom_level: 6, c3_dimension: "D1",
+    source_provenance: { badge: "National Archives / C3 D1", license: "Public Domain" },
+    closedQuestion: "What did the 13th Amendment do?",
+    contextHint: "Examine the gap between constitutional emancipation and the dismantling of Reconstruction.",
+    exampleCompelling: "Why did Reconstruction's constitutional breakthroughs fail to secure lasting political equality in the South for nearly a century?",
+    rubric: [
+      "Investigates causation and historical continuity/change",
+      "Requires primary evidence from freedpeople, lawmakers, and courts",
+      "Open-ended and arguable",
+      "Connects to enduring American constitutional debates"
+    ]
+  },
+  {
+    id: "qf-ei-1", domain_id: "econ_inquiry", topic_id: "ei-inequality", grade_band: "Universal", bloom_level: 6, c3_dimension: "D1",
     source_provenance: { badge: "C3 Framework (D1)", license: "Open Educational Resource" },
     closedQuestion: "What is the definition of scarcity?",
     contextHint: "Apply scarcity, opportunity cost, and equity to a real policy dilemma in your town, state, or the global economy.",
@@ -923,11 +1562,24 @@ export const QUESTION_FORGE_PROMPTS = [
       "Open-ended and arguable",
       "Leads naturally to an evidence-based policy recommendation"
     ]
+  },
+  {
+    id: "qf-ei-2", domain_id: "econ_inquiry", topic_id: "ei-lateral", grade_band: "Universal", bloom_level: 5, c3_dimension: "D1",
+    source_provenance: { badge: "Civic Online Reasoning", license: "Open Educational Resource" },
+    closedQuestion: "What does .org stand for?",
+    contextHint: "Examine how algorithms, ad incentives, and disinformation affect democratic decision-making.",
+    exampleCompelling: "How do social media engagement algorithms reward outrage over accuracy, and what habits protect young citizens from manipulation?",
+    rubric: [
+      "Links media literacy to real civic or economic incentives",
+      "Requires evaluating evidence from multiple studies or examples",
+      "Open-ended and actionable",
+      "Encourages informed digital citizenship"
+    ]
   }
 ];
 
 /* ==========================================================================
-   5. HARVARD PROJECT ZERO THINKING ROUTINES (5 Core Scaffolds across 6 Domains)
+   5. HARVARD PROJECT ZERO THINKING ROUTINES (All 5 Core Scaffolds)
    ========================================================================== */
 export const PROJECT_ZERO_ROUTINES = [
   {
@@ -940,7 +1592,7 @@ export const PROJECT_ZERO_ROUTINES = [
     c3_dimension: "D1",
     source_provenance: { badge: "Harvard Project Zero", license: "Open Educational Framework" },
     artifactTitle: "Satellite Night-Lights Map of Coastal Cities & River Deltas",
-    artifactPrompt: "Imagine observing a satellite image of Earth at night: bright clusters glow along the Nile River ribbon, coastal Japan, Western Europe, and the U.S. Eastern Seaboard, while mountain ranges and arid interiors remain dark.",
+    artifactPrompt: "Observe a satellite image of Earth at night: bright clusters glow along the Nile River ribbon, coastal Japan, Western Europe, and the U.S. Eastern Seaboard, while mountain ranges and arid interiors remain dark.",
     steps: [
       { key: "see", label: "SEE — What concrete geographic patterns do you observe?", placeholder: "Describe where lights cluster vs. where dark zones appear..." },
       { key: "think", label: "THINK — Why do human populations concentrate in those places?", placeholder: "Connect water access, fertile soil, ports, climate, or trade routes..." },
@@ -957,7 +1609,7 @@ export const PROJECT_ZERO_ROUTINES = [
     c3_dimension: "D3",
     source_provenance: { badge: "Harvard Project Zero", license: "Open Educational Framework" },
     artifactTitle: "Debating Youth Voting & Local Civic Representation",
-    artifactPrompt: "Several U.S. towns have debated allowing 16- and 17-year-old residents to vote in local school board and municipal elections (just as Brattleboro, Vermont voted to approve locally).",
+    artifactPrompt: "Several U.S. towns have debated allowing 16- and 17-year-old residents to vote in local school board and municipal elections (as Brattleboro, Vermont voted to approve locally).",
     steps: [
       { key: "claim", label: "CLAIM — State a clear position on local youth voting.", placeholder: "I claim that 16- and 17-year-olds should / should not vote in local elections because..." },
       { key: "support", label: "SUPPORT — What civic principles or evidence back your claim?", placeholder: "Cite representation, civic habits, taxes, or local knowledge..." },
@@ -1008,7 +1660,7 @@ export const PROJECT_ZERO_ROUTINES = [
     c3_dimension: "D3",
     source_provenance: { badge: "Harvard Project Zero", license: "Open Educational Framework" },
     artifactTitle: "Memory, Memorials & The Costs of War",
-    artifactPrompt: "A community is designing a new war memorial and debates whether it should emphasize heroic sacrifice, civilian loss, or diplomacy and peacebuilding.",
+    artifactPrompt: "A community is designing a new war memorial and debates whether it should emphasize service and sacrifice, civilian loss, or diplomacy and peacebuilding.",
     steps: [
       { key: "viewpoint1", label: "PERSPECTIVE A — A Returning Veteran", placeholder: "What truths about service, loss, or moral injury must not be erased?" },
       { key: "viewpoint2", label: "PERSPECTIVE B — A Historian or Civilian Survivor", placeholder: "What wider human costs or historical causes should the memorial teach?" },
@@ -1027,15 +1679,15 @@ export const PROJECT_ZERO_ROUTINES = [
     artifactTitle: "Unit Synthesis: Evidence, Economics & Algorithmic Feeds",
     artifactPrompt: "Reflect on how economic incentives (ad clicks and attention) intersect with historical thinking and lateral reading on modern social media.",
     steps: [
-      { key: "connect", label: "CONNECT — How does this connect to historical propaganda or media you've studied?", placeholder: "Link modern viral outrage to historical pamphlets or wartime posters..." },
+      { key: "connect", label: "CONNECT — How does this connect to historical propaganda or media you have studied?", placeholder: "Link modern viral outrage to historical pamphlets or wartime posters..." },
       { key: "extend", label: "EXTEND — What new habit or idea pushed your thinking further?", placeholder: "Lateral reading or checking funding sources changes how I..." },
-      { key: "challenge", label: "CHALLENGE — What is still tricky or puzzling to apply in real life?", placeholder: "It's still challenging when friends share claims quickly because..." }
+      { key: "challenge", label: "CHALLENGE — What is still tricky or puzzling to apply in real life?", placeholder: "It is still challenging when friends share claims quickly because..." }
     ]
   }
 ];
 
 /* ==========================================================================
-   6. GEO ZONE SPATIAL CHALLENGES (4 Mechanics + Biome Unlock Regions)
+   6. GEO ZONE SPATIAL CHALLENGES (16 Total across 4 Mechanics)
    ========================================================================== */
 export const GEO_CHALLENGES = {
   pinDrop: [
@@ -1044,7 +1696,7 @@ export const GEO_CHALLENGES = {
       domain_id: "geo", topic_id: "geo-vermont", grade_band: "6", bloom_level: 3, c3_dimension: "D2",
       name: "Lake Champlain & Green Mountains (Vermont)",
       clue: "Locate the glaciated valley in northeastern North America bordering Vermont, New York, and Quebec.",
-      targetX: 28, targetY: 31, tolerance: 8,
+      targetX: 28, targetY: 27, tolerance: 8,
       fact: "Lake Champlain was a vital Abenaki waterway, Revolutionary War corridor, and today's centerpiece of Vermont's western watershed."
     },
     {
@@ -1052,7 +1704,7 @@ export const GEO_CHALLENGES = {
       domain_id: "geo", topic_id: "geo-trade", grade_band: "8", bloom_level: 3, c3_dimension: "D2",
       name: "Samarkand (Central Asian Silk Road Hub)",
       clue: "Pin the famed oasis crossroads in Central Asia linking China, Persia, and the Mediterranean.",
-      targetX: 66, targetY: 34, tolerance: 8,
+      targetX: 66, targetY: 31, tolerance: 8,
       fact: "Samarkand thrived as a cosmopolitan Silk Road hub of papermaking, astronomy, and Sogdian merchant caravans."
     },
     {
@@ -1060,7 +1712,7 @@ export const GEO_CHALLENGES = {
       domain_id: "geo", topic_id: "geo-trade", grade_band: "9", bloom_level: 3, c3_dimension: "D2",
       name: "Strait of Malacca (Maritime Chokepoint)",
       clue: "Pin the narrow Southeast Asian strait between the Malay Peninsula and Sumatra connecting the Indian Ocean to the South China Sea.",
-      targetX: 78, targetY: 57, tolerance: 8,
+      targetX: 78, targetY: 51, tolerance: 8,
       fact: "Controlled successively by Srivijaya, Malacca, Portugal, and the Dutch, the Strait of Malacca remains one of the world's busiest shipping lanes."
     },
     {
@@ -1068,7 +1720,7 @@ export const GEO_CHALLENGES = {
       domain_id: "geo", topic_id: "geo-trade", grade_band: "8", bloom_level: 3, c3_dimension: "D2",
       name: "Timbuktu (Niger River Bend, Mali)",
       clue: "Pin the West African crossroads where Saharan salt caravans met Niger River gold and Sankore University scholars.",
-      targetX: 47, targetY: 48, tolerance: 8,
+      targetX: 48, targetY: 43, tolerance: 8,
       fact: "Timbuktu's libraries preserved hundreds of thousands of manuscripts in astronomy, law, poetry, and history."
     },
     {
@@ -1076,8 +1728,16 @@ export const GEO_CHALLENGES = {
       domain_id: "geo", topic_id: "geo-borders", grade_band: "9", bloom_level: 3, c3_dimension: "D2",
       name: "Constantinople / Istanbul (Bosphorus Strait)",
       clue: "Pin the transcontinental city straddling Europe and Asia at the gateway between the Black Sea and Mediterranean.",
-      targetX: 56, targetY: 33, tolerance: 8,
+      targetX: 56, targetY: 29, tolerance: 8,
       fact: "Its strategic chokepoint made it the prized capital of both the Byzantine and Ottoman Empires."
+    },
+    {
+      id: "pin-potosi", region: "alpine", biomeUnlock: "alpine",
+      domain_id: "geo", topic_id: "geo-trade", grade_band: "9", bloom_level: 3, c3_dimension: "D2",
+      name: "Potosí Silver Mountain (Andes, Bolivia)",
+      clue: "Pin the high-altitude Andean mining city in South America whose silver fueled 17th-century global trade.",
+      targetX: 30, targetY: 52, tolerance: 8,
+      fact: "At over 13,000 feet elevation, Potosí became one of the largest cities in the 1600s world—built on forced Indigenous mita labor."
     }
   ],
   tradeRoutes: [
@@ -1093,7 +1753,7 @@ export const GEO_CHALLENGES = {
       id: "tr-indian", biomeUnlock: "maritime",
       domain_id: "geo", topic_id: "geo-trade", grade_band: "8", bloom_level: 3, c3_dimension: "D2",
       title: "Indian Ocean Monsoon Route (West -> East)",
-      prompt: "Trace the monsoon maritime network moving EASTWARD from East Africa to Southeast Asia:",
+      prompt: "Trace the monsoon maritime network moving EASTWARD from East Africa to East Asia:",
       orderedStops: ["Kilwa (Swahili Coast)", "Aden (Arabia)", "Calicut (India)", "Strait of Malacca", "Guangzhou (China)"],
       fact: "Predictable southwest and northeast monsoon winds allowed dhows and junks to carry gold, ivory, pepper, cotton textiles, and porcelain."
     },
@@ -1137,13 +1797,13 @@ export const GEO_CHALLENGES = {
       id: "wiw-1", biomeUnlock: "alpine",
       domain_id: "geo", topic_id: "geo-vermont", grade_band: "6", bloom_level: 3, c3_dimension: "D2",
       clues: [
-        "Clue 1 (Physical): A rugged north-south mountain range formed over 400 million years ago, famous for maple forests and ski peaks.",
+        "Clue 1 (Physical): A rugged north-south mountain range formed over 400 million years ago, famous for maple forests and alpine peaks.",
         "Clue 2 (Watershed): Its western streams flow into Lake Champlain while its eastern streams feed the Connecticut River.",
         "Clue 3 (Human): Home to Vermont Commons School and the state capital of Montpelier."
       ],
       choices: ["The Green Mountains (Vermont)", "The Andes Mountains (Peru)", "The Ural Mountains (Russia)", "The Atlas Mountains (Morocco)"],
       answerIndex: 0,
-      fact: "Vermont's name itself derives from the French 'les verts monts'—the Green Mountains."
+      fact: "Vermont's name derives from the French 'les verts monts'—the Green Mountains."
     },
     {
       id: "wiw-2", biomeUnlock: "silk_road",
@@ -1168,6 +1828,18 @@ export const GEO_CHALLENGES = {
       choices: ["Haiti", "Jamaica", "Cuba", "Puerto Rico"],
       answerIndex: 0,
       fact: "Haiti's 1804 independence inspired abolitionists and anti-colonial movements across the entire Atlantic World."
+    },
+    {
+      id: "wiw-4", biomeUnlock: "silk_road",
+      domain_id: "geo", topic_id: "geo-trade", grade_band: "8", bloom_level: 3, c3_dimension: "D2",
+      clues: [
+        "Clue 1 (Physical): Situated where the Tigris River nears the Euphrates on the fertile Mesopotamian plain.",
+        "Clue 2 (Design): Built in 762 CE as a circular 'Round City' with four gates facing the corners of the empire.",
+        "Clue 3 (Culture): Home to the Abbasid House of Wisdom where algebra, astronomy, and medicine flourished."
+      ],
+      choices: ["Baghdad (Iraq)", "Cordoba (Spain)", "Kyoto (Japan)", "Cuzco (Peru)"],
+      answerIndex: 0,
+      fact: "Abbasid Baghdad became one of the largest, most cosmopolitan cities of the medieval world."
     }
   ]
 };

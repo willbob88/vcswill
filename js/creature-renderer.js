@@ -1,15 +1,16 @@
 /* ==========================================================================
-   VERMONT CREATURE SCHOOL — SOCIAL STUDIES EDITION
-   60fps GRAPHICS, 6-LINEAGE ANIME CREATURES, EVOLUTION & LIVE COSMETICS ENGINE
-   Renders:
-     - Glowing Flying Turtle Academy Emblem (Hero Entry Gate)
-     - 6 Social Studies Domain Creatures (Terrapin-Atlas, Gavel-Owl,
-       Astrolabe-Fox, Sextant-Drake, Lantern-Stag, Prism-Lynx)
-     - 5-Stage Visual Escalation (Stage 3 twinkling charms, Stage 4 dynamic
-       branch aura, Stage 5 Flaming Eyes + Mythic Sovereign emblem)
-     - Terrapin-Atlas Biome Skins (Alpine, Silk Road Desert, Maritime)
-     - 28 Social Studies Shop Items rendered live on any creature
-     - Full-bleed Ambient Canvas + Web Audio SFX + Confetti + Floating Rewards
+   VERMONT CREATURE SCHOOL — SOCIAL STUDIES EDITION (V3 ART ENGINE)
+   60fps SMOOTH CEL-SHADED ANIME / MYTHICAL CREATURES & 5-STAGE EVOLUTION
+   - Smooth organic cubic Bezier curves, multi-stop radial/linear gradients,
+     SVG glow filters, rim lighting, and expressive anime eyes
+   - True anatomical evolution across Stages 1 -> 5:
+       Stage 1 (Initiate): Spirited juvenile companion
+       Stage 2 (Apprentice): Extended wings/tails + glowing chest sigil
+       Stage 3 (Scholar): Ceremonial regalia + twinkling star charms
+       Stage 4 (Specialist): Branch A/B energy plumes + rotating arcane ring
+       Stage 5 (Mythic Sovereign): Blazing flaming eyes + celestial crown +
+                                   full mythic wingspan & stardust aura
+   - 28 Social Studies Shop Items rendered live on any creature
    ========================================================================== */
 (function (global) {
   "use strict";
@@ -81,26 +82,26 @@
 
   function playSfx(kind) {
     if (kind === "crit") {
-      playTone(523.25, 0.11, "sawtooth", 0.09);
-      setTimeout(function () { playTone(783.99, 0.16, "triangle", 0.1); }, 70);
-      setTimeout(function () { playTone(1046.5, 0.24, "sine", 0.11); }, 140);
+      playTone(523.25, 0.11, "sawtooth", 0.08);
+      setTimeout(function () { playTone(783.99, 0.16, "triangle", 0.09); }, 65);
+      setTimeout(function () { playTone(1046.5, 0.24, "sine", 0.1); }, 135);
       triggerScreenShake();
     } else if (kind === "hit") {
-      playTone(440, 0.1, "triangle", 0.08);
-      setTimeout(function () { playTone(659.25, 0.15, "sine", 0.08); }, 65);
+      playTone(440, 0.1, "triangle", 0.07);
+      setTimeout(function () { playTone(659.25, 0.15, "sine", 0.08); }, 60);
     } else if (kind === "damage") {
-      playTone(170, 0.18, "sawtooth", 0.09);
+      playTone(170, 0.18, "sawtooth", 0.08);
       triggerScreenShake();
     } else if (kind === "evolve" || kind === "relic") {
       [392, 523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
-        setTimeout(function () { playTone(f, 0.22, "triangle", 0.09); }, i * 85);
+        setTimeout(function () { playTone(f, 0.22, "triangle", 0.09); }, i * 80);
       });
       spawnConfettiBurst();
     } else if (kind === "coin") {
       playTone(880, 0.09, "sine", 0.07);
       setTimeout(function () { playTone(1174.66, 0.14, "sine", 0.08); }, 60);
     } else {
-      playTone(587.33, 0.08, "sine", 0.05);
+      playTone(587.33, 0.07, "sine", 0.045);
     }
   }
 
@@ -118,8 +119,8 @@
     el.className = "vcs-float-reward";
     el.textContent = text;
     el.style.color = color || "#fde047";
-    el.style.left = (46 + Math.random() * 10) + "%";
-    el.style.top = (38 + Math.random() * 8) + "%";
+    el.style.left = (44 + Math.random() * 12) + "%";
+    el.style.top = (36 + Math.random() * 8) + "%";
     document.body.appendChild(el);
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1300);
   }
@@ -129,10 +130,10 @@
     var colors = ["#fde047", "#2dd4bf", "#38bdf8", "#c084fc", "#fb7185", "#4ade80"];
     var box = document.createElement("div");
     box.className = "vcs-confetti-layer";
-    for (var i = 0; i < 36; i++) {
+    for (var i = 0; i < 42; i++) {
       var p = document.createElement("span");
       p.className = "vcs-confetti-piece";
-      p.style.left = (15 + Math.random() * 70) + "%";
+      p.style.left = (12 + Math.random() * 76) + "%";
       p.style.background = colors[i % colors.length];
       p.style.animationDelay = (Math.random() * 0.35).toFixed(2) + "s";
       p.style.transform = "rotate(" + Math.round(Math.random() * 360) + "deg)";
@@ -147,28 +148,24 @@
       '<svg viewBox="0 0 260 180" role="img" aria-label="Glowing Flying Turtle Emblem of Vermont Creature School">' +
         '<defs>' +
           '<linearGradient id="ft-shell" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#2dd4bf"/>' +
-            '<stop offset="55%" stop-color="#0f766e"/>' +
-            '<stop offset="100%" stop-color="#1e3a8a"/>' +
+            '<stop offset="0%" stop-color="#5eead4"/><stop offset="50%" stop-color="#0f766e"/><stop offset="100%" stop-color="#1e3a8a"/>' +
           '</linearGradient>' +
           '<linearGradient id="ft-wing" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#fde047"/>' +
-            '<stop offset="50%" stop-color="#38bdf8"/>' +
-            '<stop offset="100%" stop-color="#a855f7"/>' +
+            '<stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#c084fc"/>' +
           '</linearGradient>' +
+          '<filter id="ft-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
         '</defs>' +
-        '<ellipse cx="130" cy="96" rx="88" ry="52" fill="none" stroke="url(#ft-wing)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7">' +
+        '<ellipse cx="130" cy="96" rx="90" ry="52" fill="none" stroke="url(#ft-wing)" stroke-width="2" stroke-dasharray="6 6" opacity="0.72">' +
           '<animateTransform attributeName="transform" type="rotate" from="0 130 96" to="360 130 96" dur="18s" repeatCount="indefinite"/>' +
         '</ellipse>' +
-        '<path d="M105 92 C60 40, 22 46, 18 78 C42 74, 58 84, 46 104 C72 98, 88 102, 105 104 Z" fill="url(#ft-wing)" opacity="0.92"/>' +
-        '<path d="M155 92 C200 40, 238 46, 242 78 C218 74, 202 84, 214 104 C188 98, 172 102, 155 104 Z" fill="url(#ft-wing)" opacity="0.92"/>' +
+        '<path d="M105 92 C60 36, 20 44, 16 78 C40 72, 58 84, 46 104 C72 96, 88 102, 105 104 Z" fill="url(#ft-wing)" opacity="0.95" filter="url(#ft-glow)"/>' +
+        '<path d="M155 92 C200 36, 240 44, 244 78 C220 72, 202 84, 214 104 C188 96, 172 102, 155 104 Z" fill="url(#ft-wing)" opacity="0.95" filter="url(#ft-glow)"/>' +
         '<ellipse cx="130" cy="98" rx="44" ry="30" fill="url(#ft-shell)" stroke="#fde047" stroke-width="2.5"/>' +
-        '<polygon points="130,74 148,88 142,110 118,110 112,88" fill="none" stroke="#99f6e4" stroke-width="2"/>' +
+        '<path d="M130 74 L148 88 L142 110 L118 110 L112 88 Z" fill="none" stroke="#99f6e4" stroke-width="2"/>' +
         '<circle cx="130" cy="94" r="6" fill="#fde047"/>' +
         '<ellipse cx="130" cy="56" rx="18" ry="15" fill="#14b8a6" stroke="#fde047" stroke-width="2"/>' +
-        '<circle cx="123" cy="53" r="3.4" fill="#fef08a"/>' +
-        '<circle cx="137" cy="53" r="3.4" fill="#fef08a"/>' +
-        '<polygon points="130,26 135,38 147,38 137,45 141,56 130,49 119,56 123,45 113,38 125,38" fill="#fde047" opacity="0.9"/>' +
+        '<circle cx="123" cy="53" r="3.4" fill="#fef08a"/><circle cx="137" cy="53" r="3.4" fill="#fef08a"/>' +
+        '<polygon points="130,24 135,36 147,36 137,43 141,54 130,47 119,54 123,43 113,36 125,36" fill="#fde047" filter="url(#ft-glow)"/>' +
       '</svg>'
     );
   }
@@ -182,201 +179,244 @@
     return 1;
   }
 
-  function renderAnimeEyes(irisColor, highlightColor, silhouette, flaming) {
+  /* Expressive Cel-Shaded Anime Eyes with Catchlights & Optional Blazing Flames */
+  function renderAnimeEyes(irisTop, irisBot, silhouette, flaming, cy) {
+    var y = cy || 64;
     if (silhouette) {
       return (
-        '<path d="M75 63 L85 65 L77 68 Z" fill="' + highlightColor + '" opacity="0.95"/>' +
-        '<path d="M105 63 L95 65 L103 68 Z" fill="' + highlightColor + '" opacity="0.95"/>'
+        '<path d="M74 ' + (y - 2) + ' Q80 ' + (y - 4) + ' 86 ' + (y + 1) + ' Q80 ' + (y + 3) + ' 74 ' + (y + 1) + ' Z" fill="' + irisTop + '" opacity="0.95"/>' +
+        '<path d="M106 ' + (y - 2) + ' Q100 ' + (y - 4) + ' 94 ' + (y + 1) + ' Q100 ' + (y + 3) + ' 106 ' + (y + 1) + ' Z" fill="' + irisTop + '" opacity="0.95"/>'
       );
     }
-    var flameMarkup = flaming
-      ? '<path class="vcs-flame-eye" d="M71 63 C60 54, 54 60, 46 50 C54 64, 62 68, 72 67 Z" fill="#fde047" opacity="0.92"/>' +
-        '<path class="vcs-flame-eye" d="M109 63 C120 54, 126 60, 134 50 C126 64, 118 68, 108 67 Z" fill="#38bdf8" opacity="0.92"/>'
+    var flames = flaming
+      ? '<path class="vcs-flame-eye" d="M72 ' + (y - 1) + ' C58 ' + (y - 14) + ', 50 ' + (y - 4) + ', 40 ' + (y - 18) + ' C48 ' + (y + 2) + ', 60 ' + (y + 8) + ', 73 ' + (y + 5) + ' Z" fill="#fde047" opacity="0.94"/>' +
+        '<path class="vcs-flame-eye" d="M71 ' + (y) + ' C62 ' + (y - 7) + ', 56 ' + (y - 1) + ', 50 ' + (y - 9) + ' C55 ' + (y + 3) + ', 64 ' + (y + 5) + ', 72 ' + (y + 3) + ' Z" fill="#38bdf8" opacity="0.9"/>' +
+        '<path class="vcs-flame-eye" d="M108 ' + (y - 1) + ' C122 ' + (y - 14) + ', 130 ' + (y - 4) + ', 140 ' + (y - 18) + ' C132 ' + (y + 2) + ', 120 ' + (y + 8) + ', 107 ' + (y + 5) + ' Z" fill="#fde047" opacity="0.94"/>' +
+        '<path class="vcs-flame-eye" d="M109 ' + (y) + ' C118 ' + (y - 7) + ', 124 ' + (y - 1) + ', 130 ' + (y - 9) + ' C125 ' + (y + 3) + ', 116 ' + (y + 5) + ', 108 ' + (y + 3) + ' Z" fill="#38bdf8" opacity="0.9"/>'
       : "";
     return (
       '<g class="vcs-creature-eyes">' +
-        flameMarkup +
-        '<path d="M71 62 Q79 57 86 63 Q84 71 77 71 Q71 70 71 62 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.7"/>' +
-        '<ellipse cx="79.5" cy="65.2" rx="4.2" ry="4.6" fill="' + (flaming ? "#facc15" : irisColor) + '"/>' +
-        '<ellipse cx="79.5" cy="65.5" rx="2.1" ry="2.8" fill="#0f172a"/>' +
-        '<circle cx="77.6" cy="63.3" r="1.7" fill="#ffffff"/>' +
-        '<path d="M70 62 Q78 55.5 87 62" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<path d="M109 62 Q101 57 94 63 Q96 71 103 71 Q109 70 109 62 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.7"/>' +
-        '<ellipse cx="100.5" cy="65.2" rx="4.2" ry="4.6" fill="' + (flaming ? "#38bdf8" : irisColor) + '"/>' +
-        '<ellipse cx="100.5" cy="65.5" rx="2.1" ry="2.8" fill="#0f172a"/>' +
-        '<circle cx="98.6" cy="63.3" r="1.7" fill="#ffffff"/>' +
-        '<path d="M110 62 Q102 55.5 93 62" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>' +
+        flames +
+        /* Left Eye */
+        '<path d="M70 ' + (y - 1) + ' C73 ' + (y - 9) + ', 84 ' + (y - 9) + ', 87 ' + (y - 1) + ' C85 ' + (y + 7) + ', 73 ' + (y + 8) + ', 70 ' + (y - 1) + ' Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>' +
+        '<ellipse cx="79.5" cy="' + (y + 0.5) + '" rx="4.8" ry="5.4" fill="' + (flaming ? "#facc15" : irisTop) + '"/>' +
+        '<ellipse cx="79.5" cy="' + (y + 2.2) + '" rx="3.4" ry="3" fill="' + (flaming ? "#f97316" : irisBot) + '"/>' +
+        '<ellipse cx="79.5" cy="' + (y + 0.5) + '" rx="2.1" ry="2.9" fill="#0f172a"/>' +
+        '<circle cx="77.2" cy="' + (y - 2) + '" r="1.9" fill="#ffffff"/>' +
+        '<circle cx="81.8" cy="' + (y + 2.8) + '" r="1.0" fill="#ffffff" opacity="0.85"/>' +
+        '<path d="M68 ' + (y - 1) + ' C73 ' + (y - 10) + ', 85 ' + (y - 9) + ', 88 ' + (y - 1) + '" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>' +
+        /* Right Eye */
+        '<path d="M110 ' + (y - 1) + ' C107 ' + (y - 9) + ', 96 ' + (y - 9) + ', 93 ' + (y - 1) + ' C95 ' + (y + 7) + ', 107 ' + (y + 8) + ', 110 ' + (y - 1) + ' Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>' +
+        '<ellipse cx="100.5" cy="' + (y + 0.5) + '" rx="4.8" ry="5.4" fill="' + (flaming ? "#38bdf8" : irisTop) + '"/>' +
+        '<ellipse cx="100.5" cy="' + (y + 2.2) + '" rx="3.4" ry="3" fill="' + (flaming ? "#6366f1" : irisBot) + '"/>' +
+        '<ellipse cx="100.5" cy="' + (y + 0.5) + '" rx="2.1" ry="2.9" fill="#0f172a"/>' +
+        '<circle cx="98.2" cy="' + (y - 2) + '" r="1.9" fill="#ffffff"/>' +
+        '<circle cx="102.8" cy="' + (y + 2.8) + '" r="1.0" fill="#ffffff" opacity="0.85"/>' +
+        '<path d="M112 ' + (y - 1) + ' C107 ' + (y - 10) + ', 95 ' + (y - 9) + ', 92 ' + (y - 1) + '" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>' +
       '</g>'
     );
   }
 
-  /* 1. GEOGRAPHY: Terrapin-Atlas (Compass-Shelled Flying Turtle-Cub + Biome Skins) */
+  /* 1. GEOGRAPHY: Terrapin-Atlas (Flowing Celestial Flying Turtle-Spirit + Biome Skins) */
   function renderTerrapinAtlas(stage, silhouette, uid, biomeSkin, flaming) {
     var ink = silhouette ? "#2dd4bf" : "#0f172a";
-    var c1 = biomeSkin === "alpine" ? "#bae6fd" : biomeSkin === "silk_road" ? "#fde047" : biomeSkin === "maritime" ? "#67e8f9" : "#2dd4bf";
+    var c1 = biomeSkin === "alpine" ? "#e0f2fe" : biomeSkin === "silk_road" ? "#fef08a" : biomeSkin === "maritime" ? "#a5f3fc" : "#5eead4";
     var c2 = biomeSkin === "alpine" ? "#0284c7" : biomeSkin === "silk_road" ? "#d97706" : biomeSkin === "maritime" ? "#0891b2" : "#0f766e";
     var c3 = biomeSkin === "alpine" ? "#1e293b" : biomeSkin === "silk_road" ? "#78350f" : biomeSkin === "maritime" ? "#1e1b4b" : "#1e3a8a";
     var fillShell = silhouette ? "#0b1120" : "url(#ta-shell-" + uid + ")";
-    var fillBody = silhouette ? "#0f172a" : c1;
-    var wingSpread = stage >= 3 ? 8 : 0;
+    var fillWing = silhouette ? "#0b1120" : "url(#ta-wing-" + uid + ")";
+    var fillSkin = silhouette ? "#0f172a" : "url(#ta-skin-" + uid + ")";
+    var wSpan = stage >= 4 ? 14 : stage >= 2 ? 7 : 0;
 
     return (
       '<defs>' +
-        '<linearGradient id="ta-shell-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0%" stop-color="' + c1 + '"/>' +
-          '<stop offset="55%" stop-color="' + c2 + '"/>' +
-          '<stop offset="100%" stop-color="' + c3 + '"/>' +
-        '</linearGradient>' +
+        '<radialGradient id="ta-shell-' + uid + '" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="55%" stop-color="' + c2 + '"/><stop offset="100%" stop-color="' + c3 + '"/></radialGradient>' +
+        '<linearGradient id="ta-wing-' + uid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2dd4bf"/></linearGradient>' +
+        '<linearGradient id="ta-skin-' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="100%" stop-color="' + c2 + '"/></linearGradient>' +
       '</defs>' +
+      /* Sweeping Feathered/Astral Wings (Grow dramatically from Stage 1 -> 5) */
       '<g class="vcs-wing-flap">' +
-        '<path d="M58 92 C' + (26 - wingSpread) + ' 56, 16 66, 20 88 C38 86, 48 94, 58 102 Z" fill="' + (silhouette ? "#0b1120" : "#fde047") + '" stroke="' + ink + '" stroke-width="2"/>' +
-        '<path d="M122 92 C' + (154 + wingSpread) + ' 56, 164 66, 160 88 C142 86, 132 94, 122 102 Z" fill="' + (silhouette ? "#0b1120" : "#38bdf8") + '" stroke="' + ink + '" stroke-width="2"/>' +
+        '<path d="M60 92 C' + (28 - wSpan) + ' 42, ' + (12 - wSpan) + ' 58, 16 86 C32 82, 42 90, 34 104 C48 98, 56 100, 62 104 Z" fill="' + fillWing + '" stroke="' + ink + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<path d="M120 92 C' + (152 + wSpan) + ' 42, ' + (168 + wSpan) + ' 58, 164 86 C148 82, 138 90, 146 104 C132 98, 124 100, 118 104 Z" fill="' + fillWing + '" stroke="' + ink + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+        (stage >= 3 && !silhouette ? '<path d="M56 90 C32 58, 22 68, 26 84 C38 80, 48 86, 56 90 Z M124 90 C148 58, 158 68, 154 84 C142 80, 132 86, 124 90 Z" fill="#ffffff" opacity="0.35"/>' : '') +
       '</g>' +
-      '<ellipse cx="90" cy="100" rx="40" ry="26" fill="' + fillShell + '" stroke="' + (silhouette ? "#2dd4bf" : "#fde047") + '" stroke-width="2.4"/>' +
-      /* Compass Rose on Shell */
-      '<polygon points="90,82 95,95 108,100 95,105 90,118 85,105 72,100 85,95" fill="' + (silhouette ? "#1e293b" : "#fde047") + '" opacity="0.9"/>' +
-      '<circle cx="90" cy="100" r="4" fill="' + c3 + '"/>' +
-      '<ellipse cx="66" cy="122" rx="10" ry="5.5" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.8"/>' +
-      '<ellipse cx="114" cy="122" rx="10" ry="5.5" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.8"/>' +
-      /* Head */
-      '<path d="M68 62 Q90 44 112 62 L108 80 Q90 88 72 80 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      renderAnimeEyes("#0f766e", "#fde047", silhouette, flaming) +
-      (!silhouette ? '<path d="M84 76 Q90 80 96 76" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round"/>' : '')
+      /* Flowing Water/Wind Ribbon Tail (Stage 2+) */
+      (stage >= 2 ? '<path class="vcs-tail-sway" d="M114 114 C138 124, 156 112, 152 96 C146 108, 134 114, 112 108 Z" fill="' + fillWing + '" opacity="0.88"/>' : '') +
+      /* Smooth Domed Compass Shell */
+      '<path d="M48 104 C48 74, 132 74, 132 104 C132 122, 112 128, 90 128 C68 128, 48 122, 48 104 Z" fill="' + fillShell + '" stroke="' + (silhouette ? "#2dd4bf" : "#fde047") + '" stroke-width="2.2"/>' +
+      (!silhouette ? '<path d="M58 92 C72 78, 108 78, 122 92" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.45"/>' : '') +
+      /* Ornate 8-Point Compass Rose Emblem */
+      '<path d="M90 84 L94 97 L107 101 L94 105 L90 118 L86 105 L73 101 L86 97 Z" fill="' + (silhouette ? "#1e293b" : "#fde047") + '" opacity="0.92"/>' +
+      '<circle cx="90" cy="101" r="4.2" fill="' + c3 + '" stroke="#fef08a" stroke-width="1"/>' +
+      /* Graceful Paws */
+      '<path d="M58 118 C54 128, 70 130, 74 121 Z M122 118 C126 128, 110 130, 106 121 Z" fill="' + fillSkin + '" stroke="' + ink + '" stroke-width="1.6"/>' +
+      /* Smooth Expressive Anime Head + Head Crest */
+      '<path d="M66 64 C66 42, 114 42, 114 64 C114 78, 103 87, 90 87 C77 87, 66 78, 66 64 Z" fill="' + fillSkin + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      (stage >= 3 ? '<path d="M82 45 C86 30, 94 30, 98 45 C93 40, 87 40, 82 45 Z" fill="#fde047" stroke="' + ink + '" stroke-width="1.3"/>' : '') +
+      (!silhouette ? '<path d="M74 50 C84 44, 96 44, 106 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>' : '') +
+      renderAnimeEyes("#0d9488", "#0f766e", silhouette, flaming, 64) +
+      (!silhouette ? '<path d="M84 76 Q90 81 96 76" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>' : '')
     );
   }
 
-  /* 2. CIVICS: Gavel-Owl (Sharp-Eyed Owl on Bronze Scales Perch) */
+  /* 2. CIVICS: Gavel-Owl (Regal Mythical Owl + Flowing Plumes & Golden Scales) */
   function renderGavelOwl(stage, silhouette, uid, flaming) {
     var ink = silhouette ? "#60a5fa" : "#0f172a";
     var fillBody = silhouette ? "#0b1120" : "url(#go-body-" + uid + ")";
+    var fillPlume = silhouette ? "#0f172a" : "url(#go-plume-" + uid + ")";
+    var wingLift = stage >= 4 ? 14 : stage >= 2 ? 6 : 0;
+
     return (
       '<defs>' +
-        '<linearGradient id="go-body-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0%" stop-color="#93c5fd"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e3a8a"/>' +
-        '</linearGradient>' +
+        '<radialGradient id="go-body-' + uid + '" cx="42%" cy="30%" r="72%"><stop offset="0%" stop-color="#bfdbfe"/><stop offset="50%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient>' +
+        '<linearGradient id="go-plume-' + uid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>' +
       '</defs>' +
-      /* Bronze Scales Perch */
-      '<line x1="48" y1="126" x2="132" y2="126" stroke="' + (silhouette ? "#60a5fa" : "#f59e0b") + '" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<path d="M46 126 L56 134 L36 134 Z M134 126 L144 134 L124 134 Z" fill="' + (silhouette ? "#1e293b" : "#fde047") + '" stroke="' + ink + '" stroke-width="1.4"/>' +
-      /* Wings */
+      /* Sweeping Owl Wings */
       '<g class="vcs-wing-flap">' +
-        '<path d="M64 84 C36 74, 24 94, 38 114 C50 110, 58 106, 66 108 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-        '<path d="M116 84 C144 74, 156 94, 142 114 C130 110, 122 106, 114 108 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
+        '<path d="M64 84 C32 ' + (62 - wingLift) + ', 18 82, 28 112 C42 108, 52 104, 66 110 Z" fill="' + fillPlume + '" stroke="' + ink + '" stroke-width="1.8"/>' +
+        '<path d="M116 84 C148 ' + (62 - wingLift) + ', 162 82, 152 112 C138 108, 128 104, 114 110 Z" fill="' + fillPlume + '" stroke="' + ink + '" stroke-width="1.8"/>' +
       '</g>' +
-      /* Owl Torso & Chest Feathers */
-      '<ellipse cx="90" cy="96" rx="28" ry="26" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      (!silhouette ? '<ellipse cx="90" cy="100" rx="18" ry="17" fill="#e0f2fe" opacity="0.9"/>' : '') +
-      /* Ear Tufts & Head */
-      '<polygon points="66,54 54,32 78,46" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      '<polygon points="114,54 126,32 102,46" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      '<circle cx="90" cy="64" r="24" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      renderAnimeEyes("#f59e0b", "#fde047", silhouette, flaming) +
-      '<polygon points="86,72 94,72 90,80" fill="' + (silhouette ? "#fde047" : "#f59e0b") + '" stroke="' + ink + '" stroke-width="1.3"/>'
+      /* Ornate Bronze Scales Perch */
+      '<path d="M44 128 Q90 122 136 128" fill="none" stroke="' + (silhouette ? "#60a5fa" : "#f59e0b") + '" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<path d="M44 128 C38 136, 52 136, 48 128 M136 128 C130 136, 144 136, 140 128" fill="' + (silhouette ? "#1e293b" : "#fde047") + '"/>' +
+      /* Smooth Curved Torso + Soft Ivory Chest */
+      '<path d="M64 84 C58 108, 70 126, 90 126 C110 126, 122 108, 116 84 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      (!silhouette ? '<path d="M73 88 C71 108, 80 121, 90 121 C100 121, 109 108, 107 88 Q90 94 73 88 Z" fill="#eff6ff" opacity="0.92"/>' : '') +
+      (stage >= 2 && !silhouette ? '<path d="M84 98 L90 92 L96 98 L90 108 Z" fill="#fde047" stroke="#1e3a8a" stroke-width="1.2"/>' : '') +
+      /* Flowing Swept-Back Anime Ear Plumes */
+      '<path d="M68 52 C54 32, 46 28, 52 46 C58 50, 64 54, 68 58 Z" fill="' + fillPlume + '" stroke="' + ink + '" stroke-width="1.7"/>' +
+      '<path d="M112 52 C126 32, 134 28, 128 46 C122 50, 116 54, 112 58 Z" fill="' + fillPlume + '" stroke="' + ink + '" stroke-width="1.7"/>' +
+      /* Smooth Rounded Head + Brow Crest */
+      '<path d="M64 64 C64 42, 116 42, 116 64 C116 80, 104 88, 90 88 C76 88, 64 80, 64 64 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      (!silhouette ? '<path d="M72 52 Q90 44 108 52" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>' : '') +
+      renderAnimeEyes("#f59e0b", "#b45309", silhouette, flaming, 64) +
+      '<path d="M86 72 Q90 70 94 72 L90 81 Z" fill="' + (silhouette ? "#fde047" : "#f59e0b") + '" stroke="' + ink + '" stroke-width="1.3"/>'
     );
   }
 
-  /* 3. EARLY WORLD HISTORY: Astrolabe-Fox (Desert Fennec + Brass Astrolabe Rings) */
+  /* 3. EARLY WORLD HISTORY: Astrolabe-Fox (Graceful Celestial Kitsune + Brass Astrolabe) */
   function renderAstrolabeFox(stage, silhouette, uid, flaming) {
     var ink = silhouette ? "#f59e0b" : "#0f172a";
     var fillBody = silhouette ? "#0b1120" : "url(#af-body-" + uid + ")";
+    var fillTail = silhouette ? "#0b1120" : "url(#af-tail-" + uid + ")";
+
     return (
       '<defs>' +
-        '<linearGradient id="af-body-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>' +
-        '</linearGradient>' +
+        '<radialGradient id="af-body-' + uid + '" cx="42%" cy="30%" r="72%"><stop offset="0%" stop-color="#fef08a"/><stop offset="52%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient>' +
+        '<linearGradient id="af-tail-' + uid + '" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#d97706"/><stop offset="55%" stop-color="#fde047"/><stop offset="100%" stop-color="#fffbeb"/></linearGradient>' +
       '</defs>' +
-      /* Glowing Brass Astrolabe Rings around Tail */
+      /* Flowing Multi-Tail Kitsune Plumes (1 tail Stage 1 -> 2 tails Stage 2 -> 3 tails Stage 4+) */
       '<g class="vcs-tail-sway">' +
-        '<path d="M110 104 C144 102, 162 72, 146 46 C144 66, 130 80, 108 90 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-        '<ellipse cx="144" cy="70" rx="18" ry="8" fill="none" stroke="#fde047" stroke-width="2" transform="rotate(-24 144 70)"/>' +
-        (stage >= 3 ? '<ellipse cx="144" cy="70" rx="13" ry="5" fill="none" stroke="#38bdf8" stroke-width="1.6" transform="rotate(30 144 70)"/>' : '') +
+        '<path d="M108 108 C148 104, 168 68, 148 38 C146 60, 132 78, 106 90 Z" fill="' + fillTail + '" stroke="' + ink + '" stroke-width="1.8"/>' +
+        (stage >= 2 ? '<path d="M112 114 C154 118, 170 90, 158 64 C148 84, 132 98, 108 102 Z" fill="' + fillTail + '" stroke="' + ink + '" stroke-width="1.6" opacity="0.92"/>' : '') +
+        (stage >= 4 ? '<path d="M72 108 C32 104, 14 68, 34 38 C36 60, 50 78, 74 90 Z" fill="' + fillTail + '" stroke="' + ink + '" stroke-width="1.6" opacity="0.9"/>' : '') +
+        /* Orbiting Brass Astrolabe Rings */
+        '<ellipse cx="144" cy="68" rx="20" ry="8" fill="none" stroke="#fde047" stroke-width="2" transform="rotate(-24 144 68)"/>' +
+        (stage >= 3 ? '<ellipse cx="144" cy="68" rx="14" ry="5.5" fill="none" stroke="#38bdf8" stroke-width="1.6" transform="rotate(32 144 68)"/>' : '') +
       '</g>' +
-      '<path d="M66 90 Q90 82 114 90 L116 116 Q90 126 64 116 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      '<path d="M68 86 L76 96 L90 104 L104 96 L112 86 Z" fill="' + (silhouette ? "#1e293b" : "#fef9c3") + '" stroke="' + ink + '" stroke-width="1.5"/>' +
+      /* Sleek Fox Body & Fluffy Neck Ruff */
+      '<path d="M68 88 C62 110, 72 124, 90 124 C108 124, 118 110, 112 88 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      '<path d="M66 84 C74 98, 82 96, 90 106 C98 96, 106 98, 114 84 Q90 90 66 84 Z" fill="' + (silhouette ? "#1e293b" : "#fffbeb") + '" stroke="' + ink + '" stroke-width="1.5"/>' +
+      /* Tall Curved Fennec Ears */
       '<g class="vcs-ear-twitch">' +
-        '<polygon points="70,58 46,18 86,46" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-        '<polygon points="110,58 134,18 94,46" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-        (!silhouette ? '<polygon points="69,52 54,28 80,47" fill="#fef9c3"/><polygon points="111,52 126,28 100,47" fill="#fef9c3"/>' : '') +
+        '<path d="M70 58 C56 36, 44 18, 48 16 C64 24, 78 38, 86 48 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+        '<path d="M110 58 C124 36, 136 18, 132 16 C116 24, 102 38, 94 48 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+        (!silhouette ? '<path d="M69 52 C59 36, 53 26, 54 24 C66 30, 75 40, 81 48 Z M111 52 C121 36, 127 26, 126 24 C114 30, 105 40, 99 48 Z" fill="#fef9c3"/>' : '') +
       '</g>' +
-      '<path d="M64 62 Q90 42 116 62 L110 78 Q90 88 70 78 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      renderAnimeEyes("#0284c7", "#fef08a", silhouette, flaming) +
-      (!silhouette ? '<polygon points="88,73 92,73 90,76" fill="#78350f"/><path d="M85 78 Q90 81 95 78" fill="none" stroke="#0f172a" stroke-width="1.5"/>' : '')
+      /* Graceful Sculpted Fox Face */
+      '<path d="M64 64 C62 46, 118 46, 116 64 C116 74, 106 82, 90 88 C74 82, 64 74, 64 64 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      (!silhouette ? '<path d="M67 72 C76 80, 84 84, 90 86 C96 84, 104 80, 113 72 Q90 77 67 72 Z" fill="#fffbeb" opacity="0.9"/>' : '') +
+      renderAnimeEyes("#0284c7", "#1e3a8a", silhouette, flaming, 64) +
+      (!silhouette ? '<ellipse cx="90" cy="75" rx="2.4" ry="1.7" fill="#78350f"/><path d="M85 79 Q90 82 95 79" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>' : '')
     );
   }
 
-  /* 4. MODERN WORLD NETWORKS: Sextant-Drake (Maritime Sail-Winged Dragon) */
+  /* 4. MODERN WORLD NETWORKS: Sextant-Drake (Sleek Maritime Aether-Dragon) */
   function renderSextantDrake(stage, silhouette, uid, flaming) {
     var ink = silhouette ? "#c084fc" : "#0f172a";
     var fillBody = silhouette ? "#0b1120" : "url(#sd-body-" + uid + ")";
+    var fillWing = silhouette ? "#0b1120" : "url(#sd-wing-" + uid + ")";
+    var wingSpan = stage >= 4 ? 14 : stage >= 2 ? 7 : 0;
+
     return (
       '<defs>' +
-        '<linearGradient id="sd-body-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0%" stop-color="#d8b4fe"/><stop offset="50%" stop-color="#9333ea"/><stop offset="100%" stop-color="#1e1b4b"/>' +
-        '</linearGradient>' +
+        '<radialGradient id="sd-body-' + uid + '" cx="40%" cy="30%" r="72%"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="50%" stop-color="#9333ea"/><stop offset="100%" stop-color="#1e1b4b"/></radialGradient>' +
+        '<linearGradient id="sd-wing-' + uid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>' +
       '</defs>' +
-      /* Sail-like Maritime Dragon Wings */
+      /* Sweeping Billowing Sail-Dragon Wings */
       '<g class="vcs-wing-flap">' +
-        '<path d="M62 84 L20 40 L30 74 L18 86 L46 96 L64 96 Z" fill="' + (silhouette ? "#0b1120" : "#38bdf8") + '" stroke="' + ink + '" stroke-width="2"/>' +
-        '<path d="M118 84 L160 40 L150 74 L162 86 L134 96 L116 96 Z" fill="' + (silhouette ? "#0b1120" : "#38bdf8") + '" stroke="' + ink + '" stroke-width="2"/>' +
+        '<path d="M64 84 C' + (28 - wingSpan) + ' 38, ' + (14 - wingSpan) + ' 44, 22 76 C34 74, 40 84, 30 98 C46 94, 56 96, 64 100 Z" fill="' + fillWing + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+        '<path d="M116 84 C' + (152 + wingSpan) + ' 38, ' + (166 + wingSpan) + ' 44, 158 76 C146 74, 140 84, 150 98 C134 94, 124 96, 116 100 Z" fill="' + fillWing + '" stroke="' + ink + '" stroke-width="1.9"/>' +
       '</g>' +
-      '<path d="M66 88 Q90 80 114 88 L118 118 Q90 128 62 118 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      /* Brass Sextant Arc on Chest */
-      '<path d="M78 96 A14 14 0 0 0 102 96 Z" fill="none" stroke="#fde047" stroke-width="2"/>' +
-      /* Dragon Horns & Head */
-      '<polygon points="72,50 58,28 80,44" fill="' + (silhouette ? "#c084fc" : "#fde047") + '" stroke="' + ink + '" stroke-width="1.6"/>' +
-      '<polygon points="108,50 122,28 100,44" fill="' + (silhouette ? "#c084fc" : "#fde047") + '" stroke="' + ink + '" stroke-width="1.6"/>' +
-      '<path d="M66 60 Q90 42 114 60 L110 78 Q90 86 70 78 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      renderAnimeEyes("#38bdf8", "#fde047", silhouette, flaming) +
-      (!silhouette ? '<path d="M84 76 Q90 79 96 76" fill="none" stroke="#f8fafc" stroke-width="1.6"/>' : '')
+      /* Serpentine Dragon Tail */
+      '<path class="vcs-tail-sway" d="M112 110 C142 122, 162 104, 154 84 C148 98, 134 108, 110 102 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.7"/>' +
+      /* Dragon Torso + Golden Sextant Crest */
+      '<path d="M66 86 C60 110, 72 126, 90 126 C108 126, 120 110, 114 86 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      '<path d="M77 96 C82 112, 98 112, 103 96 Z" fill="none" stroke="#fde047" stroke-width="2.2"/>' +
+      /* Swept Mythical Dragon Horns */
+      '<path d="M72 50 C60 32, 54 22, 62 20 C70 28, 76 38, 82 46 Z" fill="' + (silhouette ? "#c084fc" : "#fde047") + '" stroke="' + ink + '" stroke-width="1.5"/>' +
+      '<path d="M108 50 C120 32, 126 22, 118 20 C110 28, 104 38, 98 46 Z" fill="' + (silhouette ? "#c084fc" : "#fde047") + '" stroke="' + ink + '" stroke-width="1.5"/>' +
+      /* Smooth Anime Dragon Head */
+      '<path d="M66 62 C66 42, 114 42, 114 62 C114 78, 102 86, 90 88 C78 86, 66 78, 66 62 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      renderAnimeEyes("#38bdf8", "#0369a1", silhouette, flaming, 64) +
+      (!silhouette ? '<path d="M84 77 Q90 81 96 77" fill="none" stroke="#f8fafc" stroke-width="1.6" stroke-linecap="round"/>' : '')
     );
   }
 
-  /* 5. U.S. HISTORY & COSTS OF WAR: Lantern-Stag (Watch-Lantern in Antlers) */
+  /* 5. U.S. HISTORY & COSTS OF WAR: Lantern-Stag (Noble Spirit Stag + Glowing Watch-Lantern) */
   function renderLanternStag(stage, silhouette, uid, flaming) {
     var ink = silhouette ? "#fb7185" : "#0f172a";
     var fillBody = silhouette ? "#0b1120" : "url(#ls-body-" + uid + ")";
+    var antlerReach = stage >= 4 ? 10 : stage >= 2 ? 5 : 0;
+
     return (
       '<defs>' +
-        '<linearGradient id="ls-body-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0%" stop-color="#fda4af"/><stop offset="50%" stop-color="#e11d48"/><stop offset="100%" stop-color="#4c0519"/>' +
-        '</linearGradient>' +
+        '<radialGradient id="ls-body-' + uid + '" cx="42%" cy="30%" r="72%"><stop offset="0%" stop-color="#fecdd3"/><stop offset="50%" stop-color="#e11d48"/><stop offset="100%" stop-color="#4c0519"/></radialGradient>' +
+        '<radialGradient id="ls-glow-' + uid + '" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>' +
       '</defs>' +
-      /* Noble Antlers cradling glowing Watch-Lantern */
-      '<path d="M74 48 C62 34, 52 24, 56 14 M64 32 L48 30 M106 48 C118 34, 128 24, 124 14 M116 32 L132 30" fill="none" stroke="' + (silhouette ? "#fb7185" : "#fde047") + '" stroke-width="3" stroke-linecap="round"/>' +
-      '<circle cx="90" cy="24" r="10" fill="#fde047" opacity="0.28"/>' +
-      '<rect x="85" y="18" width="10" height="13" rx="2.5" fill="' + (silhouette ? "#fde047" : "#fef08a") + '" stroke="#92400e" stroke-width="1.5"/>' +
-      /* Body */
-      '<path d="M68 88 Q90 80 112 88 L114 118 Q90 126 66 118 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      '<path d="M74 88 L90 106 L106 88 Z" fill="' + (silhouette ? "#1e293b" : "#ffe4e6") + '" opacity="0.9"/>' +
-      /* Head */
-      '<path d="M68 58 Q90 44 112 58 L108 78 Q90 86 72 78 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      renderAnimeEyes("#f59e0b", "#fef08a", silhouette, flaming) +
-      (!silhouette ? '<polygon points="88,73 92,73 90,76" fill="#0f172a"/>' : '')
+      /* Graceful Branching Antlers Cradling the Watch-Lantern */
+      '<path d="M74 48 C' + (58 - antlerReach) + ' 34, ' + (48 - antlerReach) + ' 20, 56 10 M62 32 C52 28, 44 26, 40 20 M106 48 C' + (122 + antlerReach) + ' 34, ' + (132 + antlerReach) + ' 20, 124 10 M118 32 C128 28, 136 26, 140 20" fill="none" stroke="' + (silhouette ? "#fb7185" : "#fde047") + '" stroke-width="3.2" stroke-linecap="round"/>' +
+      (!silhouette ? '<circle cx="90" cy="24" r="18" fill="url(#ls-glow-' + uid + ')"/>' : '') +
+      '<path d="M84 18 Q90 13 96 18 L95 31 Q90 34 85 31 Z" fill="' + (silhouette ? "#fde047" : "#fef08a") + '" stroke="#92400e" stroke-width="1.5"/>' +
+      /* Flowing Ethereal Cape/Mane (Stage 3+) */
+      (stage >= 3 ? '<path d="M62 86 C42 96, 36 118, 56 124 L124 124 C144 118, 138 96, 118 86 Z" fill="' + (silhouette ? "#0f172a" : "#fda4af") + '" opacity="0.32"/>' : '') +
+      /* Noble Torso & Ivory Chest */
+      '<path d="M68 86 C62 110, 72 126, 90 126 C108 126, 118 110, 112 86 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      (!silhouette ? '<path d="M76 88 C80 104, 86 112, 90 114 C94 112, 100 104, 104 88 Z" fill="#fff1f2" opacity="0.92"/>' : '') +
+      /* Graceful Ears + Head */
+      '<path d="M66 56 C54 48, 52 58, 64 64 Z M114 56 C126 48, 128 58, 116 64 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.6"/>' +
+      '<path d="M68 60 C68 42, 112 42, 112 60 C112 76, 102 86, 90 88 C78 86, 68 76, 68 60 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      renderAnimeEyes("#f59e0b", "#b45309", silhouette, flaming, 63) +
+      (!silhouette ? '<ellipse cx="90" cy="75" rx="2.5" ry="1.8" fill="#0f172a"/>' : '')
     );
   }
 
-  /* 6. ECONOMICS & INQUIRY: Prism-Lynx (Crystal-Lens Eyes Refracting Perspectives) */
+  /* 6. ECONOMICS & INQUIRY: Prism-Lynx (Sleek Crystal-Lens Astral Lynx) */
   function renderPrismLynx(stage, silhouette, uid, flaming) {
     var ink = silhouette ? "#38bdf8" : "#0f172a";
     var fillBody = silhouette ? "#0b1120" : "url(#pl-body-" + uid + ")";
+
     return (
       '<defs>' +
-        '<linearGradient id="pl-body-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0%" stop-color="#bae6fd"/><stop offset="50%" stop-color="#0284c7"/><stop offset="100%" stop-color="#312e81"/>' +
-        '</linearGradient>' +
+        '<radialGradient id="pl-body-' + uid + '" cx="42%" cy="30%" r="72%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#0284c7"/><stop offset="100%" stop-color="#312e81"/></radialGradient>' +
       '</defs>' +
-      /* Crystal Prism Tail & Refraction Beams */
-      (!silhouette ? '<line x1="90" y1="44" x2="46" y2="26" stroke="#f472b6" stroke-width="1.5" opacity="0.65"/><line x1="90" y1="44" x2="134" y2="26" stroke="#fde047" stroke-width="1.5" opacity="0.65"/>' : '') +
-      '<path d="M66 90 Q90 82 114 90 L116 118 Q90 126 64 118 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      '<polygon points="90,88 99,102 90,114 81,102" fill="' + (silhouette ? "#38bdf8" : "#c084fc") + '" stroke="#ffffff" stroke-width="1.4"/>' +
-      /* Tufted Lynx Ears */
-      '<polygon points="66,56 56,28 80,46" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      '<polygon points="114,56 124,28 100,46" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      '<circle cx="56" cy="27" r="3" fill="#fde047"/><circle cx="124" cy="27" r="3" fill="#fde047"/>' +
-      /* Head */
-      '<path d="M64 62 L58 72 L70 78 L90 86 L110 78 L122 72 L116 62 Q110 44 90 44 Q70 44 64 62 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="2"/>' +
-      renderAnimeEyes("#a855f7", "#38bdf8", silhouette, flaming) +
-      (!silhouette ? '<polygon points="88,73 92,73 90,76" fill="#0f172a"/><path d="M85 78 Q90 81 95 78" fill="none" stroke="#0f172a" stroke-width="1.5"/>' : '')
+      /* Prismatic Refraction Rays (Stage 2+) */
+      (!silhouette && stage >= 2 ? '<path d="M90 42 L34 18 M90 42 L146 18 M90 42 L26 48 M90 42 L154 48" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.6"/>' : '') +
+      /* Flowing Astral Lynx Tail */
+      '<path class="vcs-tail-sway" d="M110 108 C142 108, 156 86, 146 66 C140 82, 128 96, 108 98 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.8"/>' +
+      /* Sleek Feline Body + Crystal Heart Prism */
+      '<path d="M68 88 C62 110, 72 126, 90 126 C108 126, 118 110, 112 88 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      '<path d="M90 88 L100 102 L90 116 L80 102 Z" fill="' + (silhouette ? "#38bdf8" : "#c084fc") + '" stroke="#ffffff" stroke-width="1.5"/>' +
+      /* Swept Tufted Lynx Ears */
+      '<g class="vcs-ear-twitch">' +
+        '<path d="M68 56 C58 36, 52 24, 58 24 C68 30, 76 40, 82 48 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+        '<path d="M112 56 C122 36, 128 24, 122 24 C112 30, 104 40, 98 48 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+        '<circle cx="56" cy="24" r="3.2" fill="#fde047"/><circle cx="124" cy="24" r="3.2" fill="#fde047"/>' +
+      '</g>' +
+      /* Soft Curved Cheek Tufts & Anime Lynx Face */
+      '<path d="M64 62 C58 72, 62 78, 72 80 C80 86, 86 88, 90 88 C94 88, 100 86, 108 80 C118 78, 122 72, 116 62 C112 44, 68 44, 64 62 Z" fill="' + fillBody + '" stroke="' + ink + '" stroke-width="1.9"/>' +
+      renderAnimeEyes("#c084fc", "#4f46e5", silhouette, flaming, 64) +
+      (!silhouette ? '<ellipse cx="90" cy="75" rx="2.3" ry="1.6" fill="#0f172a"/><path d="M85 79 Q90 82 95 79" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>' : '')
     );
   }
 
@@ -386,39 +426,37 @@
     var front = "";
     var flamingOverride = false;
 
-    /* Auras */
     if (eq.aura === "au-parchment-gold") {
-      behind += '<circle cx="90" cy="84" r="58" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="6 6" opacity="0.85"/>';
+      behind += '<circle cx="90" cy="84" r="60" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="6 6" opacity="0.88"/>';
     } else if (eq.aura === "au-inkwell-nebula") {
-      behind += '<ellipse cx="90" cy="84" rx="64" ry="48" fill="rgba(126,34,206,0.22)" stroke="#c084fc" stroke-width="2.5"/>';
+      behind += '<ellipse cx="90" cy="84" rx="66" ry="48" fill="rgba(126,34,206,0.24)" stroke="#c084fc" stroke-width="2.5"/>';
     } else if (eq.aura === "au-northern-lights") {
-      behind += '<path d="M22 66 Q60 22 90 48 T158 60" fill="none" stroke="#2dd4bf" stroke-width="4" opacity="0.75"/><path d="M26 78 Q70 36 96 60 T156 72" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.7"/>';
+      behind += '<path d="M18 66 Q60 18 90 48 T162 58" fill="none" stroke="#2dd4bf" stroke-width="4.5" opacity="0.8"/><path d="M22 80 Q70 34 96 60 T160 72" fill="none" stroke="#38bdf8" stroke-width="3.2" opacity="0.72"/>';
     } else if (eq.aura === "au-flaming-eyes") {
       flamingOverride = true;
-      behind += '<circle cx="90" cy="84" r="60" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="10 5" opacity="0.85"/>';
+      behind += '<circle cx="90" cy="84" r="62" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="10 5" opacity="0.88"/>';
     } else if (eq.aura === "au-silk-sandstorm") {
-      behind += '<ellipse cx="90" cy="96" rx="66" ry="36" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="12 5" opacity="0.8"/>';
+      behind += '<ellipse cx="90" cy="96" rx="68" ry="36" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="12 5" opacity="0.82"/>';
     } else if (eq.aura === "au-civic-aegis") {
-      behind += '<polygon points="90,18 152,84 90,142 28,84" fill="none" stroke="#60a5fa" stroke-width="2.2" opacity="0.85"/>';
+      behind += '<polygon points="90,16 154,84 90,144 26,84" fill="none" stroke="#60a5fa" stroke-width="2.2" opacity="0.88"/>';
     } else if (eq.aura === "au-supernova") {
-      behind += '<circle cx="90" cy="84" r="64" fill="none" stroke="#fde047" stroke-width="3"/><circle cx="90" cy="84" r="54" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-dasharray="8 4"/><circle cx="90" cy="84" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/>';
+      behind += '<circle cx="90" cy="84" r="66" fill="none" stroke="#fde047" stroke-width="3"/><circle cx="90" cy="84" r="56" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-dasharray="8 4"/><circle cx="90" cy="84" r="46" fill="none" stroke="#38bdf8" stroke-width="2"/>';
     }
 
-    /* Headgear & Regalia */
     if (eq.headgear === "hg-astrolabe-halo") {
-      front += '<ellipse cx="90" cy="30" rx="22" ry="7" fill="none" stroke="#fde047" stroke-width="2.4"/><circle cx="90" cy="30" r="3.5" fill="#38bdf8"/>';
+      front += '<ellipse cx="90" cy="28" rx="24" ry="7" fill="none" stroke="#fde047" stroke-width="2.5"/><circle cx="90" cy="28" r="3.6" fill="#38bdf8"/>';
     } else if (eq.headgear === "hg-laurel") {
-      front += '<path d="M68 48 Q78 36 90 42 Q102 36 112 48" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round"/><circle cx="90" cy="40" r="3" fill="#fde047"/>';
+      front += '<path d="M66 47 Q78 35 90 41 Q102 35 114 47" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round"/><circle cx="90" cy="39" r="3.2" fill="#fde047"/>';
     } else if (eq.headgear === "hg-compass-crest") {
-      front += '<circle cx="90" cy="44" r="8" fill="#0f172a" stroke="#fde047" stroke-width="2"/><polygon points="90,38 93,44 90,50 87,44" fill="#38bdf8"/>';
+      front += '<circle cx="90" cy="43" r="8" fill="#0f172a" stroke="#fde047" stroke-width="2"/><polygon points="90,37 93,43 90,49 87,43" fill="#38bdf8"/>';
     } else if (eq.headgear === "hg-quill-plume") {
-      front += '<path d="M112 48 C126 26, 138 22, 132 42 C124 46, 118 48, 112 48 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>';
+      front += '<path d="M112 48 C126 24, 140 20, 134 42 C126 46, 118 48, 112 48 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>';
     } else if (eq.headgear === "hg-diplomat-sash") {
       front += '<path d="M68 88 L112 114 L104 120 L62 94 Z" fill="#be123c" stroke="#fde047" stroke-width="1.5"/>';
     } else if (eq.headgear === "hg-spectacles") {
-      front += '<circle cx="79" cy="65" r="7.5" fill="rgba(56,189,248,0.16)" stroke="#e0f2fe" stroke-width="1.8"/><circle cx="101" cy="65" r="7.5" fill="rgba(56,189,248,0.16)" stroke="#e0f2fe" stroke-width="1.8"/><line x1="86.5" y1="65" x2="93.5" y2="65" stroke="#e0f2fe" stroke-width="1.8"/>';
+      front += '<circle cx="79" cy="64" r="7.5" fill="rgba(56,189,248,0.16)" stroke="#e0f2fe" stroke-width="1.8"/><circle cx="101" cy="64" r="7.5" fill="rgba(56,189,248,0.16)" stroke="#e0f2fe" stroke-width="1.8"/><line x1="86.5" y1="64" x2="93.5" y2="64" stroke="#e0f2fe" stroke-width="1.8"/>';
     } else if (eq.headgear === "hg-sovereign-crown") {
-      front += '<polygon points="72,46 76,27 84,37 90,22 96,37 104,27 108,46" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/><circle cx="90" cy="36" r="2.8" fill="#38bdf8"/>';
+      front += '<path d="M72 46 L76 26 L84 36 L90 20 L96 36 L104 26 L108 46 Z" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/><circle cx="90" cy="35" r="2.8" fill="#38bdf8"/>';
     }
 
     return { behind: behind, front: front, flamingOverride: flamingOverride };
@@ -433,9 +471,9 @@
     var biomeSkin = o.biomeSkin || "default";
     var silhouette = Boolean(o.silhouette);
     var mini = Boolean(o.mini);
-    var scale = 0.80 + stage * 0.05;
-    var width = o.width || 180;
-    var height = o.height || 148;
+    var scale = 0.84 + stage * 0.042;
+    var width = o.width || 190;
+    var height = o.height || 156;
     var uid = (++svgUid);
 
     var palMap = {
@@ -451,26 +489,24 @@
     var cosmetics = (silhouette || mini) ? { behind: "", front: "", flamingOverride: false } : renderCosmeticOverlays(o.equipped);
     var flaming = !silhouette && !mini && (stage >= 5 || cosmetics.flamingOverride);
 
-    /* Stage 3+: Twinkling Charms */
     var charmsMarkup = (!silhouette && !mini && stage >= 3)
       ? '<g class="vcs-creature-motes" aria-hidden="true">' +
-          '<polygon class="vcs-creature-mote" points="28,46 32,52 28,58 24,52" fill="' + pal.secondary + '"/>' +
-          '<polygon class="vcs-creature-mote vcs-creature-mote--2" points="152,44 156,50 152,56 148,50" fill="' + pal.mote + '"/>' +
-          '<circle class="vcs-creature-mote vcs-creature-mote--3" cx="26" cy="106" r="3" fill="' + pal.mote + '"/>' +
-          '<circle class="vcs-creature-mote" cx="154" cy="106" r="3" fill="' + pal.secondary + '"/>' +
+          '<polygon class="vcs-creature-mote" points="26,44 30,50 26,56 22,50" fill="' + pal.secondary + '"/>' +
+          '<polygon class="vcs-creature-mote vcs-creature-mote--2" points="154,42 158,48 154,54 150,48" fill="' + pal.mote + '"/>' +
+          '<circle class="vcs-creature-mote vcs-creature-mote--3" cx="24" cy="108" r="3" fill="' + pal.mote + '"/>' +
+          '<circle class="vcs-creature-mote" cx="156" cy="108" r="3" fill="' + pal.secondary + '"/>' +
         '</g>'
       : "";
 
-    /* Stage 4+: Dynamic Aura & Branch Ring */
     var stageAura = "";
     if (!silhouette && !mini && stage >= 4) {
       var ringColor = (branch && branch.color) ? branch.color : pal.secondary;
-      stageAura += '<circle cx="90" cy="84" r="60" fill="none" stroke="' + ringColor + '" stroke-width="2.4" stroke-dasharray="10 5" opacity="0.88">' +
+      stageAura += '<circle cx="90" cy="84" r="62" fill="none" stroke="' + ringColor + '" stroke-width="2.4" stroke-dasharray="10 5" opacity="0.9">' +
         '<animateTransform attributeName="transform" type="rotate" from="0 90 84" to="360 90 84" dur="14s" repeatCount="indefinite"/>' +
       '</circle>';
     }
     if (!silhouette && !mini && stage >= 5) {
-      stageAura += '<polygon points="90,8 95,18 106,18 97,24 100,34 90,28 80,34 83,24 74,18 85,18" fill="#fde047" opacity="0.95"/>';
+      stageAura += '<polygon points="90,6 95,16 106,16 97,22 100,32 90,26 80,32 83,22 74,16 85,16" fill="#fde047" opacity="0.96"/>';
     }
 
     var haloMarkup = "";
@@ -494,11 +530,14 @@
       ? ' data-vcs-creature-interactive="true" data-creature-id="' + id + '" role="button" tabindex="0" aria-label="Tap creature to interact"'
       : ' aria-hidden="true"';
 
-    var auraOpacity = silhouette ? 0.16 : (0.18 + stage * 0.07);
+    var auraOpacity = silhouette ? 0.16 : (0.20 + stage * 0.08);
 
     return (
       '<svg class="vcs-creature-svg ' + (silhouette ? "is-silhouette" : "vcs-creature-alive") + (mini ? " is-mini" : "") + '" viewBox="0 0 180 148" width="' + width + '" height="' + height + '"' + interactiveAttr + '>' +
-        '<ellipse cx="90" cy="88" rx="60" ry="44" fill="' + pal.glow + '" opacity="' + auraOpacity.toFixed(2) + '"/>' +
+        '<defs>' +
+          '<radialGradient id="aura-bg-' + uid + '" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="' + pal.glow + '" stop-opacity="' + auraOpacity.toFixed(2) + '"/><stop offset="100%" stop-color="' + pal.glow + '" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<ellipse cx="90" cy="86" rx="74" ry="56" fill="url(#aura-bg-' + uid + ')"/>' +
         stageAura +
         cosmetics.behind +
         charmsMarkup +
@@ -534,7 +573,7 @@
   }
 
   /* Ambient Canvas */
-  var fogStrength = 0.55;
+  var fogStrength = 0.52;
   var ambientRafId = null;
   var ambientCleanup = null;
 
@@ -558,12 +597,12 @@
     window.addEventListener("resize", resize);
 
     var particles = [];
-    for (var i = 0; i < 40; i++) {
+    for (var i = 0; i < 46; i++) {
       particles.push({
         x: Math.random() * 1400, y: Math.random() * 900,
-        r: 1.4 + Math.random() * 2.4,
-        vx: (Math.random() - 0.5) * 0.4, vy: -0.18 - Math.random() * 0.32,
-        alpha: 0.2 + Math.random() * 0.45
+        r: 1.3 + Math.random() * 2.5,
+        vx: (Math.random() - 0.5) * 0.42, vy: -0.18 - Math.random() * 0.34,
+        alpha: 0.22 + Math.random() * 0.48
       });
     }
     var lastTs = performance.now();
@@ -576,7 +615,7 @@
       if (now - lastTs < 24) return;
       lastTs = now;
       ctx.clearRect(0, 0, w, h);
-      var grad = ctx.createRadialGradient(w * 0.5, h * 0.4, 80, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+      var grad = ctx.createRadialGradient(w * 0.5, h * 0.35, 80, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
       grad.addColorStop(0, "rgba(15, 23, 42, 0)");
       grad.addColorStop(1, "rgba(2, 6, 23, " + (fogStrength * 0.55).toFixed(2) + ")");
       ctx.fillStyle = grad;
@@ -589,7 +628,7 @@
         if (p.x < -10) p.x = w + 10;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = i % 3 === 0 ? "rgba(253, 224, 71, " + p.alpha + ")" : "rgba(45, 212, 191, " + p.alpha + ")";
+        ctx.fillStyle = i % 3 === 0 ? "rgba(253, 224, 71, " + p.alpha + ")" : i % 3 === 1 ? "rgba(45, 212, 191, " + p.alpha + ")" : "rgba(192, 132, 252, " + p.alpha + ")";
         ctx.fill();
       }
     }

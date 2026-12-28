@@ -32,7 +32,17 @@ export function mountGeoZoneArena({ hostEl, profile, onGeoComplete, onLaunchClas
   let sliderChecked = false;
   let clueStep = 1;
   let wiwAnswered = null;
+  let wiwActive = null;
   let roundStreak = 0;
+
+  function shuffleWiw(item) {
+    const indexed = (item.choices || []).map((text, i) => ({ text, ok: i === item.answerIndex }));
+    for (let i = indexed.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+    }
+    return { ...item, choices: indexed.map((x) => x.text), answerIndex: Math.max(0, indexed.findIndex((x) => x.ok)) };
+  }
 
   function initModeState() {
     pulseUsed = false;
@@ -46,6 +56,9 @@ export function mountGeoZoneArena({ hostEl, profile, onGeoComplete, onLaunchClas
       traceOptions = [...item.orderedStops].sort(() => Math.random() - 0.5);
     } else if (mode === "timelineSlider") {
       sliderVal = 1200;
+    } else if (mode === "whereInWorld") {
+      const raw = GEO_CHALLENGES.whereInWorld[idx % GEO_CHALLENGES.whereInWorld.length];
+      wiwActive = shuffleWiw(raw);
     }
   }
   initModeState();
@@ -224,7 +237,8 @@ export function mountGeoZoneArena({ hostEl, profile, onGeoComplete, onLaunchClas
     }
 
     /* whereInWorld */
-    const item = GEO_CHALLENGES.whereInWorld[idx % GEO_CHALLENGES.whereInWorld.length];
+    const item = wiwActive || shuffleWiw(GEO_CHALLENGES.whereInWorld[idx % GEO_CHALLENGES.whereInWorld.length]);
+    wiwActive = item;
     return `
       <span class="ss-badge ss-badge--c3">Where in the World? Clue Deduction</span>
       <h3 style="margin:0.35rem 0 0.5rem;">Deduce the Region with Fewer Clues for Maximum Mastery</h3>
@@ -389,7 +403,7 @@ export function mountGeoZoneArena({ hostEl, profile, onGeoComplete, onLaunchClas
     });
     hostEl.querySelectorAll("[data-wiw-choice]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const item = GEO_CHALLENGES.whereInWorld[idx % GEO_CHALLENGES.whereInWorld.length];
+        const item = wiwActive || GEO_CHALLENGES.whereInWorld[idx % GEO_CHALLENGES.whereInWorld.length];
         wiwAnswered = Number(btn.dataset.wiwChoice);
         const hit = wiwAnswered === item.answerIndex;
         if (hit) { roundStreak += 1; reactTerrapin("crit"); } else { roundStreak = 0; reactTerrapin("damage"); }
