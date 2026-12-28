@@ -5,7 +5,7 @@
    - Uses Stale-While-Revalidate for JS/CSS/JSON static assets.
    - Bumps CACHE_NAME to "vcswill-creature-v3" to purge all old V1/V2 caches.
    ========================================================================== */
-const CACHE_NAME = "vcswill-social-studies-v13";
+const CACHE_NAME = "vcswill-social-studies-v14";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -17,6 +17,12 @@ const CORE_ASSETS = [
   "/public/data/quizzes/manifest.json",
   "/public/data/frameworks.json",
   "/js/creature-renderer.js",
+  "/js/graphics/shaders.js",
+  "/js/graphics/qualityGovernor.js",
+  "/js/graphics/textureWorker.js",
+  "/js/graphics/globalFXStage.js",
+  "/js/graphics/pointerFX.js",
+  "/js/audio/synthEngine.js",
   "/js/vcs-firebase.js",
   "/js/ss-curriculum.js",
   "/js/ss-content-engine.js",

@@ -326,10 +326,15 @@ export function mountGeoZoneArena({ hostEl, profile, onGeoComplete, onLaunchClas
         const item = GEO_CHALLENGES.pinDrop[idx % GEO_CHALLENGES.pinDrop.length];
         const dist = Math.hypot(x - item.targetX, y - item.targetY);
         const hit = dist <= item.tolerance * 1.25;
+        const accPct = Math.max(0, Math.min(100, Math.round(100 - dist * 2.2)));
         pinResult = { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), hit };
+        window.VCS_FX_STAGE?.setBiomeAtmosphere(profile.creatures?.geo?.biomeSkin || "default");
+        window.VCS_FX_STAGE?.triggerPinSonar(e.clientX, e.clientY, accPct);
+        window.VCS_AUDIO?.playGeoPin(hit);
         if (hit) {
           roundStreak += 1;
           reactTerrapin("crit");
+          window.VCS_FX_STAGE?.triggerExpOrbs({ x: e.clientX, y: e.clientY }, { x: rect.left + 80, y: 40 }, 8, "#2dd4bf");
         } else {
           roundStreak = 0;
           reactTerrapin("damage");

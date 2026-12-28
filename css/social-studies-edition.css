@@ -6,23 +6,53 @@
    ========================================================================== */
 :root {
   --ss-bg: #07111e;
+  --ss-bg: oklch(17% 0.032 252);
   --ss-bg-2: #0d1b2e;
+  --ss-bg-2: oklch(22% 0.038 250);
   --ss-surface: rgba(15, 29, 48, 0.88);
   --ss-surface-solid: #0f1d30;
   --ss-card: rgba(17, 34, 56, 0.92);
   --ss-border: rgba(148, 163, 184, 0.22);
+  --ss-border-specular: rgba(255, 255, 255, 0.12);
   --ss-border-gold: rgba(250, 204, 21, 0.45);
   --ss-text: #f1f5f9;
   --ss-muted: #94a3b8;
   --ss-gold: #facc15;
+  --ss-gold: oklch(86% 0.165 92);
   --ss-gold-soft: #fde047;
   --ss-teal: #2dd4bf;
+  --ss-teal: oklch(79% 0.135 178);
   --ss-sky: #38bdf8;
+  --ss-sky: oklch(77% 0.14 232);
   --ss-violet: #c084fc;
+  --ss-violet: oklch(74% 0.16 304);
   --ss-rose: #fb7185;
+  --ss-rose: oklch(72% 0.17 12);
   --ss-emerald: #4ade80;
+  --ss-emerald: oklch(80% 0.16 148);
+  /* Luminous FX tokens (upgraded in Display P3 below) */
+  --fx-aura-glow: oklch(79% 0.15 178);
+  --fx-flame-core: oklch(88% 0.17 88);
+  --fx-halo-gem: oklch(76% 0.18 304);
+  --fx-trophy-sheen: oklch(87% 0.17 90);
+  --fx-crit-burst: oklch(74% 0.19 24);
+  --fx-streak-hot: oklch(78% 0.18 52);
   --ss-radius: 16px;
   --ss-shadow: 0 12px 32px rgba(2, 6, 23, 0.48);
+  --fx-curtain-opacity: 0;
+}
+
+/* Display P3 Wide-Gamut Boost — strictly scoped to creature auras, flaming eyes,
+   Halo Gems, Trophy mythic sheen, Boss critical strikes, and streak accents */
+@media (color-gamut: p3) {
+  :root {
+    --fx-aura-glow: oklch(82% 0.24 176);
+    --fx-flame-core: oklch(91% 0.25 88);
+    --fx-halo-gem: oklch(78% 0.27 306);
+    --fx-trophy-sheen: oklch(90% 0.25 90);
+    --fx-crit-burst: oklch(75% 0.28 24);
+    --fx-streak-hot: oklch(80% 0.26 52);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -31,10 +61,11 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: radial-gradient(circle at 20% 0%, #122846 0%, #07111e 55%, #040911 100%);
+  background: radial-gradient(circle at 20% 0%, oklch(24% 0.055 248) 0%, var(--ss-bg) 55%, oklch(13% 0.025 255) 100%);
   color: var(--ss-text);
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background 0.45s ease;
 }
 
 #vcs-ambient-canvas {
@@ -46,21 +77,67 @@ html, body {
   z-index: 0;
 }
 
+#vcs-fx-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 950;
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+
+body[data-fx-mood="FOCUS_READING"] #vcs-fx-stage {
+  opacity: 0.22;
+}
+
+body[data-fx-mood="EXPLORE"] #vcs-fx-stage {
+  opacity: 0.78;
+}
+
+body[data-fx-mood="CINEMA"] #vcs-fx-stage {
+  opacity: 1;
+}
+
+/* Focus Curtain soft scrim behind reading-heavy inquiry screens */
+body[data-fx-mood="FOCUS_READING"] .ss-main::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 12, 24, 0.48);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.4s ease;
+}
+
+/* Dynamic Boss Battle Phase Lighting */
+body[data-boss-phase="2"] {
+  background: radial-gradient(circle at 50% 0%, oklch(27% 0.09 55) 0%, oklch(16% 0.04 252) 60%, oklch(12% 0.025 255) 100%);
+}
+
+body[data-boss-phase="3"] {
+  background: radial-gradient(circle at 50% 0%, oklch(28% 0.13 22) 0%, oklch(15% 0.05 270) 60%, oklch(11% 0.03 260) 100%);
+}
+
 #vcs-app-root {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   min-height: 100vh;
 }
 
-/* Top Currency & Brand Header */
+/* Top Currency & Brand Header — Restrained Frosted Glassmorphism + Specular Bevel */
 .ss-topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(7, 17, 30, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(7, 17, 30, 0.84);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-top: 1px solid var(--ss-border-specular);
   border-bottom: 1px solid var(--ss-border);
-  padding: 0.65rem 1.25rem;
+  padding: 0.6rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -696,3 +773,174 @@ html.vcs-reduced-motion .ss-bar-fill::after {
 }
 
 .ss-toast--warn { border-color: var(--ss-gold); }
+
+/* ==========================================================================
+   NEXT-GEN LAYER 0: VIEW TRANSITIONS, FLUID RAIL, MULTI-SCREEN & POINTER FX
+   ========================================================================== */
+.ss-main {
+  max-width: 1520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ss-hero-glass {
+  background: rgba(12, 24, 44, 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-top: 1px solid var(--ss-border-specular);
+}
+
+/* Native View Transitions API Hero Morphs */
+.vcs-vt-hero { view-transition-name: vcs-hero-creature; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile Spring-Like Button Rebound & 44x44 Touch Targets */
+.ss-btn, .ss-nav-btn, .ss-choice-btn, .ss-chip {
+  min-height: 44px;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease;
+}
+.ss-btn--sm { min-height: 36px; }
+.ss-choice-btn:active:not(:disabled),
+.ss-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Wrong Answer Supportive Micro-Wobble */
+@keyframes vcs-gentle-wobble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.is-wrong-wobble {
+  animation: vcs-gentle-wobble 0.32s ease;
+}
+
+/* Streak Escalation Combo Meter (3x Gold -> 5x Sapphire Flame -> 10x Iridescent P3) */
+.ss-streak--hot {
+  border-color: var(--fx-streak-hot) !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--fx-streak-hot) 45%, transparent);
+}
+.ss-streak--blaze {
+  border-color: var(--ss-sky) !important;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--ss-sky) 55%, transparent);
+}
+.ss-streak--mythic {
+  border-color: var(--fx-halo-gem) !important;
+  background: linear-gradient(120deg, rgba(192, 132, 252, 0.28), rgba(45, 212, 191, 0.28), rgba(250, 204, 21, 0.28)) !important;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--fx-halo-gem) 58%, transparent);
+}
+
+/* WCAG 2.3.1 Safe Impact Flash Overlay (strictly capped <= 0.35 opacity) */
+.vcs-impact-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  background: radial-gradient(circle at center, var(--fx-crit-burst), transparent 72%);
+  opacity: 0;
+  transition: opacity 0.16s ease-out;
+}
+.vcs-impact-flash.is-active {
+  opacity: 0.32;
+}
+
+/* Zero-Re-Render Pointer Physics (guarded to fine pointer / hover devices only) */
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt-card] {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    will-change: transform;
+    position: relative;
+    overflow: hidden;
+  }
+  [data-tilt-card]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.11), transparent 65%);
+    opacity: var(--hover-alpha, 0);
+    transition: opacity 0.2s ease;
+  }
+  [data-foil-card]::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background: linear-gradient(
+      calc(115deg + var(--ry, 0deg) * 6),
+      transparent 20%,
+      color-mix(in srgb, var(--fx-trophy-sheen) 30%, transparent) 44%,
+      color-mix(in srgb, var(--fx-aura-glow) 28%, transparent) 52%,
+      color-mix(in srgb, var(--fx-halo-gem) 30%, transparent) 60%,
+      transparent 80%
+    );
+    opacity: var(--hover-alpha, 0);
+    mix-blend-mode: screen;
+    transition: opacity 0.22s ease;
+  }
+  [data-parallax-stage] .vcs-parallax-bg {
+    transform: translate3d(calc(var(--px, 0px) * -0.45), calc(var(--py, 0px) * -0.45), 0);
+  }
+  [data-parallax-stage] .vcs-parallax-hero {
+    transform: translate3d(calc(var(--px, 0px) * 0.65), calc(var(--py, 0px) * 0.65), 0);
+  }
+}
+
+/* Short-Height Laptop Safe Layout (1366x768, 1280x720) */
+@media (max-height: 780px) {
+  .ss-topbar { padding: 0.38rem 0.9rem; }
+  .ss-nav { padding: 0.32rem 0.75rem; gap: 0.35rem; }
+  .ss-nav-btn { padding: 0.38rem 0.7rem; font-size: 0.8rem; min-height: 36px; }
+  .ss-main { padding-top: 0.65rem; padding-bottom: 1.25rem; }
+  .ss-creature-stage { padding: 0.55rem; }
+  .ss-creature-stage svg { max-width: 172px; max-height: 172px; }
+  .ss-card { padding: 0.85rem 1rem; }
+}
+
+/* Narrow Split-Screen Window (640px) */
+@media (max-width: 680px) {
+  .ss-grid-hub, .ss-grid-2, .ss-grid-3, .ss-geo-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .ss-hud-bar { gap: 0.3rem; }
+  .ss-pill { font-size: 0.72rem; padding: 0.25rem 0.55rem; }
+}
+
+/* Permanent 1-Click Calm FX Mode (Eco / Classroom Accessibility) */
+html.vcs-calm-fx #vcs-fx-stage { opacity: 0.14 !important; }
+html.vcs-calm-fx .vcs-creature-alive,
+html.vcs-calm-fx .vcs-wing-flap,
+html.vcs-calm-fx .vcs-tail-sway,
+html.vcs-calm-fx .vcs-ear-twitch,
+html.vcs-calm-fx .vcs-creature-mote,
+html.vcs-calm-fx .vcs-flame-eye,
+html.vcs-calm-fx .ss-bar-fill::after,
+html.vcs-calm-fx body.is-shaking {
+  animation: none !important;
+}
+html.vcs-calm-fx [data-tilt-card] {
+  transform: none !important;
+}
+html.vcs-calm-fx .vcs-impact-flash {
+  display: none !important;
+}
+
+/* Volume Slider Pill in Header */
+.ss-vol-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--ss-border);
+}
+.ss-vol-slider {
+  width: 56px;
+  accent-color: var(--ss-teal);
+  cursor: pointer;
+}
