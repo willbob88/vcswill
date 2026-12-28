@@ -16,6 +16,13 @@
    ========================================================================== */
 import { loadGeoDataset } from "./geo/geoLoader.js";
 import {
+  BG_LAND_D,
+  ANTARCTICA_D,
+  COUNTRY_POLYGONS,
+  CAMERA_PRESETS,
+  projectEqualEarth
+} from "./geo/geoVectorAtlas.js";
+import {
   distanceKm,
   kmToMiles,
   bearingDeg,
@@ -48,6 +55,25 @@ function esc(s) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+/* Color-blind-safe thermal scale (Blue -> Cyan -> Gold -> Orange -> Red -> Exact Emerald) */
+function thermalColor(km) {
+  if (km <= 0) return "#4ade80";
+  if (km <= 1200) return "#ef4444";
+  if (km <= 2800) return "#f97316";
+  if (km <= 5800) return "#facc15";
+  if (km <= 9800) return "#22d3ee";
+  return "#3b82f6";
+}
+
+function thermalLabel(km) {
+  if (km <= 0) return "🎯 EXACT";
+  if (km <= 1200) return "🔥 Scorching";
+  if (km <= 2800) return "🟠 Hot";
+  if (km <= 5800) return "🟡 Warm";
+  if (km <= 9800) return "🧊 Cool";
+  return "❄️ Freezing";
+}
+
 const DAILY_LB_KEY = "vcs_geo_daily_lb_v1";
 
 function loadDailyLeaderboard(dateKey) {
@@ -70,14 +96,9 @@ function recordDailyLeaderboard(dateKey, name, score) {
   } catch { /* ignore */ }
 }
 
-/* 3D Orthographic Globe & Equal-Earth Flat Projector */
-function projectPoint(lon, lat, projMode, rotLon, rotLat, w, h) {
+/* 3D Orthographic Globe Projector (secondary toggle) */
+function projectGlobePoint(lon, lat, rotLon, rotLat, w, h) {
   const rad = Math.PI / 180;
-  if (projMode === "flat") {
-    const x = ((lon + 180) / 360) * w;
-    const y = ((90 - lat) / 180) * h;
-    return { x, y, visible: true };
-  }
   const lam = lon * rad, phi = lat * rad;
   const lam0 = rotLon * rad, phi0 = rotLat * rad;
   const cosC = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lam - lam0);
@@ -103,13 +124,16 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
   let atlasRegion = preset?.region || "world";
   let repairWeakSpots = Boolean(preset?.repairWeakSpots);
   let speedSprint = false;
-  let projection = "globe"; // "globe" | "flat"
+  let projection = "atlas"; // "atlas" (Natural Earth Equal-Earth Choropleth) | "globe" (3D Orthographic)
+  let showMasteryOverlay = true;
+  let cam = { x: 0, y: 0, w: 1000, h: 500, preset: "world" };
   let rotLon = 12;
   let rotLat = 18;
   let roundStreak = 0;
   let perkUsedThisRound = false;
   let perkHintText = "";
   let inspectedCountry = null;
+  let lastMapOpts = {};
 
   /* Mode-specific runtime state */
   let dailyState = null;
@@ -121,6 +145,20 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
   let tradeState = null;
   let atlasState = null;
   let relicState = null;
+
+  function clampCamera(nextX, nextY, nextW, nextH) {
+    const w = Math.max(155, Math.min(1000, nextW));
+    const h = Math.max(77.5, Math.min(500, nextH));
+    const x = Math.max(0, Math.min(1000 - w, nextX));
+    const y = Math.max(0, Math.min(500 - h, nextY));
+    return { x, y, w, h };
+  }
+
+  function applyCameraPreset(presetId) {
+    const found = CAMERA_PRESETS.find((p) => p.id === presetId) || CAMERA_PRESETS[0];
+    const [x, y, w, h] = found.vb;
+    cam = { ...clampCamera(x, y, w, h), preset: found.id };
+  }
 
   function reactTerrapin(kind) {
     const svg = hostEl.querySelector(".ss-geo-terrapin svg");
@@ -272,79 +310,248 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     else if (r.type === "relic") initRelic(r.relic);
   }
 
-  function renderGlobeSvg({ highlightIso3 = [], heatMap = {}, arcPts = [], showBeacons = true, interactive = true } = {}) {
-    const w = 520, h = 280;
+  function renderGlobeSvg({
+    highlightIso3 = [],
+    heatMap = {},
+    arcPts = [],
+    candidateIso3 = [],
+    mode = "explore", /* "heat" | "explore" | "quiz" | "bridge" | "bearing" */
+    allowHoverNames = true,
+    interactive = true
+  } = {}) {
+    lastMapOpts = { highlightIso3, heatMap, arcPts, candidateIso3, mode, allowHoverNames, interactive };
     const sp = ensureGeoProgress(profile);
     const masteredSet = new Set(sp.geoMastered || []);
     const highlightSet = new Set(highlightIso3);
+    const candidateSet = new Set(candidateIso3);
     const countries = dataset?.countries || [];
-
-    const bg = projection === "globe"
-      ? `<defs><radialGradient id="vcs-globe-ocean" cx="42%" cy="35%" r="60%"><stop offset="0%" stop-color="#0f3460"/><stop offset="70%" stop-color="#091d3a"/><stop offset="100%" stop-color="#040d1d"/></radialGradient></defs>
-         <circle cx="${w / 2}" cy="${h / 2}" r="${Math.min(w, h) * 0.43}" fill="url(#vcs-globe-ocean)" stroke="rgba(56,189,248,0.45)" stroke-width="1.8"/>`
-      : `<rect width="${w}" height="${h}" rx="12" fill="#071a33" stroke="rgba(56,189,248,0.3)" stroke-width="1.5"/>`;
-
-    const graticule = [];
-    for (let lon = -150; lon <= 180; lon += 30) {
-      const pts = [];
-      for (let lat = -75; lat <= 75; lat += 15) {
-        const p = projectPoint(lon, lat, projection, rotLon, rotLat, w, h);
-        if (p.visible) pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
-      }
-      if (pts.length > 1) graticule.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="0.8"/>`);
-    }
-
-    const nodes = [];
+    const byIso2 = new Map();
     for (const c of countries) {
-      const p = projectPoint(c.point_on_feature[0], c.point_on_feature[1], projection, rotLon, rotLat, w, h);
-      if (!p.visible) continue;
-      const isMicro = c.area_km2 < 5000;
-      const isMastered = masteredSet.has(c.iso_a3);
-      const isHi = highlightSet.has(c.iso_a3);
-      const heat = heatMap[c.iso_a3];
-      const r = isHi ? 8 : isMicro ? 5.2 : Math.min(9.5, Math.max(3.6, Math.log10(c.area_km2 + 10) * 1.35));
-      const fill = heat || (isHi ? "#fde047" : isMastered ? "#2dd4bf" : "rgba(148,163,184,0.58)");
-      const stroke = isHi ? "#ffffff" : isMicro ? "#facc15" : "rgba(7,17,30,0.75)";
-      /* Microstate Hit-Box Rescue: transparent 22px radius (44px diameter) touch target */
-      const hitCircle = interactive && (isMicro || showBeacons)
-        ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isMicro ? 14 : 9}" fill="transparent" data-globe-iso="${c.iso_a3}" style="cursor:pointer;"><title>${esc(c.name)} (${esc(c.capital)})</title></circle>`
-        : "";
-      nodes.push(
-        `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="${isHi ? 2.2 : 1.1}" pointer-events="none"/>${hitCircle}`
-      );
+      if (c.iso_a2) byIso2.set(c.iso_a2.toUpperCase(), c);
     }
 
-    /* Antimeridian-safe Great-Circle Geodesic Arc */
-    let arcSvg = "";
-    if (arcPts.length > 1) {
-      const segs = [];
-      let cur = [];
-      for (let i = 0; i < arcPts.length; i++) {
-        const pt = projectPoint(arcPts[i][0], arcPts[i][1], projection, rotLon, rotLat, w, h);
-        if (!pt.visible || (cur.length && Math.hypot(pt.x - cur[cur.length - 1][0], pt.y - cur[cur.length - 1][1]) > 140)) {
-          if (cur.length > 1) segs.push(cur.map((q) => q.join(",")).join(" "));
-          cur = pt.visible ? [[Number(pt.x.toFixed(1)), Number(pt.y.toFixed(1))]] : [];
-        } else {
-          cur.push([Number(pt.x.toFixed(1)), Number(pt.y.toFixed(1))]);
+    const useAtlas = projection !== "globe";
+    const zoom = useAtlas ? (1000 / Math.max(155, cam.w)) : 1;
+    const invScale = 1 / Math.sqrt(zoom);
+
+    /* Regional Camera Preset Toolbar (placed cleanly ABOVE the map canvas so nothing covers Europe/Caribbean) */
+    const cameraBar = useAtlas ? `
+      <div class="vcs-map-cam-bar" role="toolbar" aria-label="Map Region Quick Zoom">
+        ${CAMERA_PRESETS.map((p) => `
+          <button type="button" class="vcs-cam-pill ${cam.preset === p.id ? "is-active" : ""}" data-map-cam="${p.id}">
+            ${p.icon} ${p.label}
+          </button>
+        `).join("")}
+        <button type="button" class="vcs-cam-pill ${showMasteryOverlay ? "is-active" : ""}" id="geo-toggle-mastery" title="Toggle Fog-of-War Mastery highlight on landmasses">
+          🌫️ Mastery
+        </button>
+      </div>
+    ` : "";
+
+    let mapBody = "";
+    let svgViewBox = `${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}`;
+
+    if (useAtlas) {
+      /* 1. Equal-Earth Ocean + Clean Graticule + Natural Earth 110m World Landmass */
+      const gratLines = [];
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const pts = [];
+        for (let lon = -180; lon <= 180; lon += 15) {
+          const [gx, gy] = projectEqualEarth(lon, lat);
+          pts.push(`${gx},${gy}`);
         }
+        gratLines.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="rgba(148,163,184,0.11)" stroke-width="${(0.8 * invScale).toFixed(2)}"/>`);
       }
-      if (cur.length > 1) segs.push(cur.map((q) => q.join(",")).join(" "));
-      arcSvg = segs.map((pts) => `<polyline points="${pts}" fill="none" stroke="#fde047" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>`).join("");
+      for (let lon = -150; lon <= 150; lon += 30) {
+        const pts = [];
+        for (let lat = -75; lat <= 75; lat += 15) {
+          const [gx, gy] = projectEqualEarth(lon, lat);
+          pts.push(`${gx},${gy}`);
+        }
+        gratLines.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="rgba(148,163,184,0.10)" stroke-width="${(0.75 * invScale).toFixed(2)}"/>`);
+      }
+
+      /* 2. 45 Major Natural Earth Country Choropleth Polygons (Directly Clickable — ZERO Dot Clutter!) */
+      const polyMarkup = [];
+      const polyIso3Set = new Set();
+      for (const [iso2, geom] of Object.entries(COUNTRY_POLYGONS)) {
+        const c = byIso2.get(iso2);
+        if (!c) continue;
+        polyIso3Set.add(c.iso_a3);
+        const heat = heatMap[c.iso_a3];
+        const isHi = highlightSet.has(c.iso_a3);
+        const isMastered = showMasteryOverlay && mode !== "heat" && masteredSet.has(c.iso_a3);
+        const fill = heat
+          ? heat
+          : isHi
+            ? "#fde047"
+            : isMastered
+              ? "rgba(45, 212, 191, 0.48)"
+              : "rgba(30, 58, 95, 0.46)";
+        const stroke = (heat || isHi) ? "#ffffff" : "rgba(148, 163, 184, 0.34)";
+        const sw = ((heat || isHi) ? 1.55 : 0.65) * invScale;
+        polyMarkup.push(
+          `<path d="${geom.d}" class="vcs-map-poly" fill="${fill}" stroke="${stroke}" stroke-width="${sw.toFixed(2)}" ${interactive ? `data-globe-iso="${c.iso_a3}" data-hover-name="${esc(c.name)}" data-hover-sub="${esc(c.subregion || c.continent)}"` : ""}/>`
+        );
+      }
+
+      /* 3. Progressive Semantic-Zoom Pins for Non-Polygon Countries (NEVER 198 overlapping dots!) */
+      const pinMarkup = [];
+      for (const c of countries) {
+        const hasPoly = polyIso3Set.has(c.iso_a3);
+        const heat = heatMap[c.iso_a3];
+        const isHi = highlightSet.has(c.iso_a3);
+        const isCand = candidateSet.has(c.iso_a3);
+
+        /* Determine whether this country should render a pin at current zoom & mode */
+        let showPin = false;
+        if (isHi || heat) {
+          showPin = !hasPoly || isHi; /* Always show pin if highlighted or heated without polygon */
+        } else if (mode === "heat") {
+          /* In Heat-Globe: ZERO unguessed dots! Only show polygon hover/click or zoom>=2.4 subtle pins for small nations */
+          showPin = !hasPoly && zoom >= 2.4 && (c.area_km2 >= 5000 || zoom >= 3.6);
+        } else if (mode === "quiz") {
+          showPin = isCand && !hasPoly;
+        } else if (mode === "explore") {
+          if (!hasPoly) {
+            if (zoom >= 3.2) showPin = true;
+            else if (zoom >= 1.9) showPin = c.area_km2 >= 12000;
+            else showPin = c.area_km2 >= 140000;
+          }
+        }
+        if (!showPin) continue;
+
+        const [px, py] = projectEqualEarth(c.point_on_feature[0], c.point_on_feature[1]);
+        /* Cull pins outside current viewport for 60fps performance */
+        if (px < cam.x - 20 || px > cam.x + cam.w + 20 || py < cam.y - 20 || py > cam.y + cam.h + 20) continue;
+
+        const isMastered = showMasteryOverlay && mode !== "heat" && masteredSet.has(c.iso_a3);
+        const baseR = isHi ? 6.2 : heat ? 5.6 : isCand ? 5.0 : 3.2;
+        const r = Math.max(1.8, baseR * invScale);
+        const hitR = Math.max(5.5, 9.5 * invScale);
+        const fill = heat || (isHi ? "#fde047" : isMastered ? "#2dd4bf" : "#94a3b8");
+        const stroke = (isHi || heat) ? "#ffffff" : "#07111e";
+
+        if (heat || isHi) {
+          pinMarkup.push(`<circle cx="${px}" cy="${py}" r="${(r * 2.1).toFixed(1)}" fill="${fill}" opacity="0.26" pointer-events="none"/>`);
+        }
+        pinMarkup.push(
+          `<circle cx="${px}" cy="${py}" r="${r.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="${(1.1 * invScale).toFixed(2)}" pointer-events="none"/>` +
+          (interactive ? `<circle cx="${px}" cy="${py}" r="${hitR.toFixed(1)}" fill="transparent" class="vcs-map-hit" data-globe-iso="${c.iso_a3}" data-hover-name="${esc(c.name)}" data-hover-sub="${esc(c.subregion || c.continent)}"/>` : "")
+        );
+      }
+
+      /* 4. Antimeridian-safe Great-Circle Geodesic Arc */
+      let arcSvg = "";
+      if (arcPts.length > 1) {
+        const segs = [];
+        let cur = [];
+        for (let i = 0; i < arcPts.length; i++) {
+          const [ax, ay] = projectEqualEarth(arcPts[i][0], arcPts[i][1]);
+          if (cur.length && Math.hypot(ax - cur[cur.length - 1][0], ay - cur[cur.length - 1][1]) > 220) {
+            if (cur.length > 1) segs.push(cur.map((q) => q.join(",")).join(" "));
+            cur = [[ax, ay]];
+          } else {
+            cur.push([ax, ay]);
+          }
+        }
+        if (cur.length > 1) segs.push(cur.map((q) => q.join(",")).join(" "));
+        arcSvg = segs.map((pts) => `<polyline points="${pts}" fill="none" stroke="#fde047" stroke-width="${(2.8 * invScale).toFixed(2)}" stroke-dasharray="${(7 * invScale).toFixed(1)} ${(4.5 * invScale).toFixed(1)}" stroke-linecap="round" pointer-events="none"/>`).join("");
+      }
+
+      mapBody = `
+        <defs>
+          <radialGradient id="vcs-atlas-ocean" cx="50%" cy="46%" r="65%">
+            <stop offset="0%" stop-color="#0c2847"/>
+            <stop offset="72%" stop-color="#071930"/>
+            <stop offset="100%" stop-color="#040d1d"/>
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="1000" height="500" fill="url(#vcs-atlas-ocean)"/>
+        ${gratLines.join("")}
+        <path d="${ANTARCTICA_D}" fill="#102236" stroke="rgba(148,163,184,0.22)" stroke-width="${(0.6 * invScale).toFixed(2)}" pointer-events="none"/>
+        <path d="${BG_LAND_D}" class="vcs-map-land" fill="#162d47" stroke="rgba(45,212,191,0.38)" stroke-width="${(0.85 * invScale).toFixed(2)}" pointer-events="none"/>
+        ${polyMarkup.join("")}
+        ${pinMarkup.join("")}
+        ${arcSvg}
+      `;
+    } else {
+      /* Secondary 3D Orthographic Globe View (Decluttered — shows only relevant / major landmarks) */
+      const w = 520, h = 280;
+      svgViewBox = `0 0 ${w} ${h}`;
+      const graticule = [];
+      for (let lon = -150; lon <= 180; lon += 30) {
+        const pts = [];
+        for (let lat = -75; lat <= 75; lat += 15) {
+          const p = projectGlobePoint(lon, lat, rotLon, rotLat, w, h);
+          if (p.visible) pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        if (pts.length > 1) graticule.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="0.8"/>`);
+      }
+      const nodes = [];
+      for (const c of countries) {
+        const heat = heatMap[c.iso_a3];
+        const isHi = highlightSet.has(c.iso_a3);
+        const isCand = candidateSet.has(c.iso_a3);
+        /* Declutter 3D globe: show highlighted, heated, candidates, or major nations only */
+        if (!isHi && !heat && !isCand && (mode === "heat" || c.area_km2 < 180000)) continue;
+        const p = projectGlobePoint(c.point_on_feature[0], c.point_on_feature[1], rotLon, rotLat, w, h);
+        if (!p.visible) continue;
+        const isMastered = showMasteryOverlay && mode !== "heat" && masteredSet.has(c.iso_a3);
+        const r = isHi || heat ? 6.5 : 4.2;
+        const fill = heat || (isHi ? "#fde047" : isMastered ? "#2dd4bf" : "rgba(148,163,184,0.68)");
+        nodes.push(
+          `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${isHi || heat ? "#fff" : "#07111e"}" stroke-width="1.2" ${interactive ? `data-globe-iso="${c.iso_a3}" data-hover-name="${esc(c.name)}" data-hover-sub="${esc(c.subregion || c.continent)}" style="cursor:pointer;"` : ""}/>`
+        );
+      }
+      let arcSvg = "";
+      if (arcPts.length > 1) {
+        const pts = arcPts.map((pt) => projectGlobePoint(pt[0], pt[1], rotLon, rotLat, w, h)).filter((p) => p.visible).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        if (pts.length > 1) arcSvg = `<polyline points="${pts.join(" ")}" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+      }
+      mapBody = `
+        <defs><radialGradient id="vcs-globe-ocean" cx="42%" cy="35%" r="60%"><stop offset="0%" stop-color="#0f3460"/><stop offset="70%" stop-color="#091d3a"/><stop offset="100%" stop-color="#040d1d"/></radialGradient></defs>
+        <circle cx="${w / 2}" cy="${h / 2}" r="${Math.min(w, h) * 0.43}" fill="url(#vcs-globe-ocean)" stroke="rgba(56,189,248,0.45)" stroke-width="1.8"/>
+        ${graticule.join("")}${nodes.join("")}${arcSvg}
+      `;
     }
+
+    const thermalLegend = mode === "heat" ? `
+      <div class="vcs-thermal-legend" aria-label="Heat Map Proximity Legend">
+        <span class="vcs-tl-item"><i style="background:#3b82f6;"></i>Freezing (&gt;9,800 km)</span>
+        <span class="vcs-tl-item"><i style="background:#22d3ee;"></i>Cool</span>
+        <span class="vcs-tl-item"><i style="background:#facc15;"></i>Warm</span>
+        <span class="vcs-tl-item"><i style="background:#f97316;"></i>Hot</span>
+        <span class="vcs-tl-item"><i style="background:#ef4444;"></i>Scorching (&lt;1,200 km)</span>
+        <span class="vcs-tl-item"><i style="background:#4ade80;"></i>Exact</span>
+      </div>
+    ` : `
+      <div class="vcs-map-status-bar">
+        <span>${useAtlas ? `Equal-Earth Vector Atlas · Zoom ${zoom.toFixed(1)}× · Drag to pan, click regions above to zoom` : "3D Orthographic Globe · Drag to rotate"}</span>
+        <span>${showMasteryOverlay ? "Teal = Mastered · Gold = Selected" : "Gold = Selected"}</span>
+      </div>
+    `;
 
     return `
-      <div style="position:relative;">
-        <svg id="vcs-geo-globe" viewBox="0 0 ${w} ${h}" style="width:100%;max-height:290px;display:block;border-radius:12px;background:#040d1d;cursor:${projection === "globe" ? "grab" : "crosshair"};touch-action:none;">
-          ${bg}${graticule.join("")}${nodes.join("")}${arcSvg}
-        </svg>
-        <div style="position:absolute;top:8px;right:8px;display:flex;gap:0.35rem;">
-          <button type="button" class="ss-btn ss-btn--sm" id="geo-toggle-proj" style="min-height:32px;padding:0.2rem 0.6rem;font-size:0.72rem;">
-            ${projection === "globe" ? "🌍 3D Globe" : "🗺️ Flat Equal-Earth"}
-          </button>
+      <div class="vcs-map-shell">
+        ${cameraBar}
+        <div class="vcs-map-viewport">
+          <svg id="vcs-geo-globe" viewBox="${svgViewBox}" class="vcs-map-svg" style="cursor:${useAtlas ? (zoom > 1.05 ? "grab" : "crosshair") : "grab"};touch-action:none;">
+            ${mapBody}
+          </svg>
+          <div id="vcs-map-hover-pill" class="vcs-map-hover-pill" hidden></div>
+          <div class="vcs-map-controls">
+            ${useAtlas ? `
+              <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-zoom-in" title="Zoom In" aria-label="Zoom In">+</button>
+              <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-zoom-out" title="Zoom Out" aria-label="Zoom Out">−</button>
+              <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-zoom-reset" title="Reset World View" aria-label="Reset World View">↺</button>
+            ` : ""}
+            <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-toggle-proj" title="Switch Map Projection">
+              ${useAtlas ? "🌍 3D" : "🗺️ Atlas"}
+            </button>
+          </div>
         </div>
-        <div style="position:absolute;bottom:8px;left:10px;font-size:0.68rem;color:var(--ss-muted);pointer-events:none;">
-          ${projection === "globe" ? "Drag to rotate 3D Globe · Teal = Fog-of-War Mastered · Gold Ring = Microstate Beacon" : "Flat Regional Projection · Click any territory beacon"}
-        </div>
+        ${thermalLegend}
       </div>
     `;
   }
@@ -354,14 +561,14 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     const dStat = profile.domainStats.geo;
     const evo = evaluateCreatureEvolution("geo", cSlot, dStat);
     const meta = getCreatureMeta("geo");
-    const dispName = getCreatureDisplayName("geo", cSlot);
+    const dispName = cSlot.customName || getCreatureDisplayName("geo", cSlot);
     const branchObj = cSlot.branch ? meta.branches[cSlot.branch] : null;
     const fog = getFogOfWarStats(profile, dataset?.countries?.length || 198);
     const svg = engine
       ? engine.renderCreatureSvg("geo", {
           stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin || "default",
           equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
-          halos: profile.halos, width: 164, height: 164, lod: "card"
+          halos: profile.halos, displayName: dispName, width: 164, height: 164, lod: "card"
         })
       : "";
     const biomeObj = GEO_BIOME_SKINS.find((b) => b.id === (cSlot.biomeSkin || "default")) || GEO_BIOME_SKINS[0];
@@ -381,7 +588,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         <div class="ss-bar-track" style="margin-bottom:0.65rem;"><div class="ss-bar-fill" style="width:${evo.progressPct}%"></div></div>
 
         <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:0.2rem;">
-          <span>🌫️ Fog-of-War Atlas</span>
+          <span>🗺️ Fog-of-War Atlas</span>
           <strong>${fog.count}/${fog.total} (${fog.pct}%)</strong>
         </div>
         <div class="ss-bar-track" style="margin-bottom:0.65rem;"><div class="ss-bar-fill" style="width:${fog.pct}%;background:#2dd4bf;"></div></div>
@@ -546,19 +753,40 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     const st = heatState;
     const heatMap = {};
     st.guesses.forEach((g) => { heatMap[g.iso_a3] = g.color; });
+    const sortedGuesses = [...st.guesses].sort((a, b) => a.km - b.km);
     return `
-      <span class="ss-kicker">Heat-Globe Deduction · Unlimited Guesses · OKLCH Thermal Gradient</span>
-      ${renderGlobeSvg({ highlightIso3: st.solved ? [st.target.iso_a3] : [], heatMap })}
+      <span class="ss-kicker">Heat-Globe Deduction · Click Any Country or Search Below · Color-Blind-Safe Thermal Map</span>
+      ${renderGlobeSvg({
+        highlightIso3: st.solved ? [st.target.iso_a3] : [],
+        heatMap,
+        mode: "heat",
+        allowHoverNames: true
+      })}
       <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;margin-top:0.65rem;">
         ${!st.solved ? `
-          <input id="heat-input" list="vcs-country-datalist" class="ss-input" style="max-width:240px;" placeholder="Type or click globe...">
+          <input id="heat-input" list="vcs-country-datalist" class="ss-input" style="max-width:250px;" placeholder="Type country name or click map...">
           <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" id="heat-guess-btn">Check Heat</button>
-          <span style="font-size:0.78rem;color:var(--ss-muted);">Closest: <strong>${st.closestKm < Infinity ? `${st.closestKm.toLocaleString()} km` : "—"}</strong></span>
+          <span style="font-size:0.78rem;color:var(--ss-muted);">Guesses: <strong>${st.guesses.length}</strong> · Closest: <strong>${st.closestKm < Infinity ? `${st.closestKm.toLocaleString()} km` : "—"}</strong></span>
         ` : `
-          <span class="ss-pill ss-pill--gold">🔥 Found ${esc(st.target.name)} in ${st.guesses.length} guesses!</span>
+          <span class="ss-pill ss-pill--gold">🎯 Found ${esc(st.target.name)} in ${st.guesses.length} ${st.guesses.length === 1 ? "guess" : "guesses"}!</span>
           <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="heat-next-btn">New Mystery Country →</button>
         `}
       </div>
+      ${sortedGuesses.length ? `
+        <div style="margin-top:0.65rem;">
+          <div style="font-size:0.72rem;color:var(--ss-muted);margin-bottom:0.35rem;">Closest-First Thermal Triangulation Log:</div>
+          <div style="display:grid;gap:0.3rem;max-height:190px;overflow-y:auto;">
+            ${sortedGuesses.slice(0, 8).map((g) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.35rem 0.65rem;border-radius:8px;background:rgba(15,23,42,0.78);border-left:4px solid ${g.color};font-size:0.8rem;">
+                <span><strong>${esc(g.name)}</strong> <span style="font-size:0.72rem;color:var(--ss-muted);">${g.label || thermalLabel(g.km)}</span></span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:0.76rem;">
+                  ${g.km === 0 ? "🎯 0 km · EXACT!" : `${g.km.toLocaleString()} km (${kmToMiles(g.km).toLocaleString()} mi) · ${g.arrow || ""}`}
+                </span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : `<p style="margin:0.55rem 0 0;font-size:0.78rem;color:var(--ss-muted);">Tip: Start with a country in Europe, Africa, or Asia — each guess lights up warmer as you close in on the mystery nation!</p>`}
     `;
   }
 
@@ -572,7 +800,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     return `
       <span class="ss-kicker">Border Bridge · Shortest Land-Border Chain (BFS Par: ${par} hops)</span>
       <h3 style="margin:0.2rem 0 0.55rem;">Travel from <span style="color:#2dd4bf;">${esc(startObj.name)}</span> &rarr; <span style="color:#fde047;">${esc(endObj.name)}</span></h3>
-      ${renderGlobeSvg({ highlightIso3: [...st.chain, st.end] })}
+      ${renderGlobeSvg({ highlightIso3: [...st.chain, st.end], mode: "bridge", allowHoverNames: true })}
       <div style="margin:0.6rem 0;font-size:0.82rem;">
         Current Chain: <strong>${st.chain.map((id) => esc(dataset.byIso3.get(id)?.name || id)).join(" → ")}</strong>
       </div>
@@ -633,7 +861,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     return `
       <span class="ss-kicker">True Bearing · Great-Circle Compass Aim (≤ 5° = Critical!)</span>
       <h3 style="margin:0.2rem 0 0.5rem;">Aim from <span style="color:#2dd4bf;">${esc(st.a.name)}</span> toward <span style="color:#fde047;">${esc(st.b.name)}</span></h3>
-      ${renderGlobeSvg({ highlightIso3: [st.a.iso_a3, ...(st.locked ? [st.b.iso_a3] : [])], arcPts: st.arc, interactive: false })}
+      ${renderGlobeSvg({ highlightIso3: [st.a.iso_a3, ...(st.locked ? [st.b.iso_a3] : [])], arcPts: st.arc, mode: "bearing", allowHoverNames: false, interactive: false })}
       <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;margin-top:0.65rem;">
         <label style="font-size:0.84rem;">Compass Heading: <strong id="bearing-readout" style="color:#fde047;">${st.guessDeg}° ${bearingToArrow(st.guessDeg)}</strong></label>
         <input type="range" id="bearing-slider" min="0" max="359" value="${st.guessDeg}" style="flex:1;min-width:160px;" ${st.locked ? "disabled" : ""}>
@@ -682,8 +910,8 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
       const c = inspectedCountry || dataset.byIso3.get("USA") || dataset.countries[0];
       const ind = dataset.indicators[c.iso_a3] || {};
       return `
-        <span class="ss-kicker">Study &amp; Explore Atlas · Zero Timer · Click Any Territory Beacon</span>
-        ${renderGlobeSvg({ highlightIso3: [c.iso_a3] })}
+        <span class="ss-kicker">Study &amp; Explore Atlas · Zero Timer · Click Any Country or Zoom into Regions</span>
+        ${renderGlobeSvg({ highlightIso3: [c.iso_a3], mode: "explore", allowHoverNames: true })}
         <div class="ss-card" style="margin-top:0.65rem;display:flex;gap:0.85rem;align-items:center;flex-wrap:wrap;">
           <img src="${esc(c.flag_path)}" alt="Flag of ${esc(c.name)}" width="72" height="48" style="border-radius:6px;border:1px solid var(--ss-border);">
           <div style="flex:1;min-width:200px;font-size:0.82rem;">
@@ -721,12 +949,17 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
       ? `<div style="text-align:center;margin:0.4rem 0 0.7rem;"><img src="${esc(st.target.flag_path)}" alt="Mystery Flag" width="120" height="80" style="border-radius:8px;border:1.5px solid var(--ss-border);"></div>`
       : st.kind === "capital"
         ? `<h3 style="margin:0.2rem 0 0.6rem;">What is the capital of <span style="color:#fde047;">${esc(st.target.name)}</span>?</h3>`
-        : `<h3 style="margin:0.2rem 0 0.6rem;">${st.kind === "name" ? "Identify the highlighted territory on the globe:" : `Locate <span style="color:#fde047;">${esc(st.target.name)}</span> (${esc(st.target.subregion)}):`}</h3>`;
+        : `<h3 style="margin:0.2rem 0 0.6rem;">${st.kind === "name" ? "Identify the highlighted territory on the map:" : `Locate <span style="color:#fde047;">${esc(st.target.name)}</span> (${esc(st.target.subregion)}):`}</h3>`;
 
     return `
-      ${st.isWeakRepair ? `<span class="ss-badge ss-badge--bloom" style="margin-bottom:0.4rem;">🎯 FSRS Weak-Spot Repair (+50 Bonus 🪙)</span>` : ""}
+      ${st.isWeakRepair ? `<span class="ss-badge ss-badge--bloom" style="margin-bottom:0.4rem;">🎯 FSRS Weak-Spot Repair (+50 Bonus Coins)</span>` : ""}
       ${promptHtml}
-      ${st.kind === "name" || st.kind === "find" ? renderGlobeSvg({ highlightIso3: st.kind === "name" || st.answered ? [st.target.iso_a3] : [] }) : ""}
+      ${st.kind === "name" || st.kind === "find" ? renderGlobeSvg({
+        highlightIso3: st.kind === "name" || st.answered ? [st.target.iso_a3] : [],
+        candidateIso3: st.options.map((o) => o.iso_a3),
+        mode: "quiz",
+        allowHoverNames: false
+      }) : ""}
       <div class="ss-grid-2" style="margin-top:0.65rem;">
         ${st.options.map((o) => `
           <button type="button" class="ss-choice-btn" data-atlas-pick="${o.iso_a3}" ${st.answered ? "disabled" : ""}
@@ -753,7 +986,12 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         “${esc(rel.excerpt)}”
         <div style="font-size:0.72rem;color:var(--ss-muted);margin-top:0.35rem;">Scaffold: ${esc(rel.reading_scaffold)} · Source: ${esc(rel.source_name)}</div>
       </blockquote>
-      ${renderGlobeSvg({ highlightIso3: st.answered ? [st.targetCountry.iso_a3] : [] })}
+      ${renderGlobeSvg({
+        highlightIso3: st.answered ? [st.targetCountry.iso_a3] : [],
+        candidateIso3: st.options.map((o) => o.iso_a3),
+        mode: "quiz",
+        allowHoverNames: false
+      })}
       <div style="margin:0.6rem 0;font-size:0.8rem;display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
         <label>Era Year Estimate: <strong id="relic-era-val">${st.eraGuess} CE</strong></label>
         <input type="range" id="relic-era-slider" min="700" max="1950" step="10" value="${st.eraGuess}" style="flex:1;min-width:150px;" ${st.answered ? "disabled" : ""}>
@@ -779,6 +1017,8 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     const datalist = dataset
       ? `<datalist id="vcs-country-datalist">${dataset.countries.map((c) => `<option value="${esc(c.name)}">`).join("")}</datalist>`
       : "";
+    const geoSlot = profile.creatures?.geo;
+    const geoName = geoSlot?.customName || getCreatureDisplayName("geo", geoSlot);
 
     hostEl.innerHTML = `
       ${datalist}
@@ -787,7 +1027,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
             <div>
               <span class="ss-kicker">GEO Zone · Unified Spatial RPG Arena</span>
-              <h2 class="ss-title" style="margin:0;">4 Pillars · 3D Globe · Live Terrapin-Atlas Sync</h2>
+              <h2 class="ss-title" style="margin:0;">4 Pillars · Natural Earth Atlas · Live ${esc(geoName)} Sync</h2>
             </div>
             <button type="button" class="ss-btn ss-btn--sm" id="geo-classic-atlas">🗺️ Classic Equal Earth Atlas</button>
           </div>
@@ -859,9 +1099,33 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     hostEl.querySelector("#geo-classic-atlas")?.addEventListener("click", () => onLaunchClassicGeo?.());
     hostEl.querySelector("#geo-open-sanctum")?.addEventListener("click", () => onOpenSanctum?.("geo"));
     hostEl.querySelector("#geo-toggle-proj")?.addEventListener("click", () => {
-      projection = projection === "globe" ? "flat" : "globe";
+      projection = projection === "globe" ? "atlas" : "globe";
       render();
     });
+    hostEl.querySelector("#geo-toggle-mastery")?.addEventListener("click", () => {
+      showMasteryOverlay = !showMasteryOverlay;
+      render();
+    });
+
+    /* Regional Camera Presets & Zoom Buttons */
+    hostEl.querySelectorAll("[data-map-cam]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyCameraPreset(btn.dataset.mapCam);
+        window.VCS_AUDIO?.playClick();
+        render();
+      });
+    });
+    function zoomAtlasBy(factor) {
+      const cx = cam.x + cam.w * 0.5;
+      const cy = cam.y + cam.h * 0.5;
+      const nextW = cam.w / factor;
+      const nextH = cam.h / factor;
+      cam = { ...clampCamera(cx - nextW * 0.5, cy - nextH * 0.5, nextW, nextH), preset: "custom" };
+      render();
+    }
+    hostEl.querySelector("#geo-zoom-in")?.addEventListener("click", () => zoomAtlasBy(1.45));
+    hostEl.querySelector("#geo-zoom-out")?.addEventListener("click", () => zoomAtlasBy(1 / 1.45));
+    hostEl.querySelector("#geo-zoom-reset")?.addEventListener("click", () => { applyCameraPreset("world"); render(); });
 
     const COUNTRY_ALIASES = {
       uk: "GBR", britain: "GBR", "great britain": "GBR", england: "GBR",
@@ -883,9 +1147,73 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
       ) || null;
     }
 
-    /* Drag-to-rotate 3D Globe (zero-leak pointerup attached only during active drag) */
+    /* 60fps Direct-DOM Pan, Wheel Zoom & Quiz-Safe Hover Inspector */
     const globeSvg = hostEl.querySelector("#vcs-geo-globe");
-    if (globeSvg && projection === "globe") {
+    const hoverPill = hostEl.querySelector("#vcs-map-hover-pill");
+    let didPanDrag = false;
+
+    if (globeSvg && projection !== "globe") {
+      let panning = false, sx = 0, sy = 0, startCamX = 0, startCamY = 0;
+      const onPanUp = () => {
+        if (!panning) return;
+        panning = false;
+        window.removeEventListener("pointerup", onPanUp);
+        if (didPanDrag) render(); /* Refresh culled semantic-zoom markers after pan */
+      };
+      globeSvg.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        didPanDrag = false;
+        panning = true;
+        sx = e.clientX; sy = e.clientY;
+        startCamX = cam.x; startCamY = cam.y;
+        window.addEventListener("pointerup", onPanUp);
+      });
+      globeSvg.addEventListener("pointermove", (e) => {
+        if (panning) {
+          const dxPx = e.clientX - sx;
+          const dyPx = e.clientY - sy;
+          if (!didPanDrag && Math.hypot(dxPx, dyPx) >= 6) didPanDrag = true;
+          if (didPanDrag) {
+            const rect = globeSvg.getBoundingClientRect();
+            const scaleX = cam.w / Math.max(1, rect.width);
+            const scaleY = cam.h / Math.max(1, rect.height);
+            const next = clampCamera(startCamX - dxPx * scaleX, startCamY - dyPx * scaleY, cam.w, cam.h);
+            cam = { ...next, preset: "custom" };
+            globeSvg.setAttribute("viewBox", `${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}`);
+          }
+          return;
+        }
+        /* Quiz-Safe Hover Pill (in-place DOM update, zero re-render) */
+        if (hoverPill) {
+          const target = e.target;
+          if (target?.dataset?.globeIso) {
+            const label = lastMapOpts.allowHoverNames
+              ? `${target.dataset.hoverName || ""}${target.dataset.hoverSub ? ` · ${target.dataset.hoverSub}` : ""}`
+              : "Click to select territory";
+            hoverPill.textContent = label;
+            hoverPill.hidden = false;
+          } else {
+            hoverPill.hidden = true;
+          }
+        }
+      });
+      globeSvg.addEventListener("pointerleave", () => { if (hoverPill) hoverPill.hidden = true; });
+      globeSvg.addEventListener("wheel", (e) => {
+        if (!e.ctrlKey && Math.abs(e.deltaY) < 4) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.25 : 0.8;
+        const rect = globeSvg.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const relY = (e.clientY - rect.top) / Math.max(1, rect.height);
+        const anchorX = cam.x + relX * cam.w;
+        const anchorY = cam.y + relY * cam.h;
+        const nextW = cam.w / factor;
+        const nextH = cam.h / factor;
+        cam = { ...clampCamera(anchorX - relX * nextW, anchorY - relY * nextH, nextW, nextH), preset: "custom" };
+        render();
+      }, { passive: false });
+    } else if (globeSvg && projection === "globe") {
+      /* Drag-to-rotate 3D Globe */
       let dragging = false, sx = 0, sy = 0, lastMove = 0;
       const onUp = () => { dragging = false; window.removeEventListener("pointerup", onUp); };
       globeSvg.addEventListener("pointerdown", (e) => {
@@ -905,9 +1233,10 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
       });
     }
 
-    /* Clickable territory beacons on globe */
+    /* Clickable territory polygons & semantic-zoom pins (guarded by 6px drag threshold) */
     hostEl.querySelectorAll("[data-globe-iso]").forEach((el) => {
       el.addEventListener("click", (e) => {
+        if (didPanDrag) { didPanDrag = false; return; }
         const iso3 = el.dataset.globeIso;
         const c = dataset.byIso3.get(iso3);
         if (!c) return;
@@ -965,11 +1294,20 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     hostEl.querySelector("#sil-input")?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitSilhouette(); } });
     hostEl.querySelector("#sil-next-btn")?.addEventListener("click", () => { initSilhouette(); render(); });
 
-    /* Heat-Globe */
+    /* Heat-Globe (Color-Blind-Safe Thermal + Bearing Arrow + Deduplicated Guesses) */
     function submitHeatGuess(match) {
       if (!match || !heatState || heatState.solved) return;
+      if (heatState.guesses.some((g) => g.iso_a3 === match.iso_a3)) return;
       const km = match.iso_a3 === heatState.target.iso_a3 ? 0 : distanceKm(match.point_on_feature, heatState.target.point_on_feature);
-      heatState.guesses.push({ iso_a3: match.iso_a3, name: match.name, km, color: heatColorOklch(km) });
+      const deg = km === 0 ? 0 : bearingDeg(match.point_on_feature, heatState.target.point_on_feature);
+      heatState.guesses.push({
+        iso_a3: match.iso_a3,
+        name: match.name,
+        km,
+        arrow: km === 0 ? "🎯" : bearingToArrow(deg),
+        color: thermalColor(km),
+        label: thermalLabel(km)
+      });
       heatState.closestKm = Math.min(heatState.closestKm, km);
       if (km === 0) {
         heatState.solved = true; roundStreak++; reactTerrapin("crit");
