@@ -1,0 +1,1106 @@
+{
+  "schema_version": "1.0.0",
+  "primary_domain": "econ_inquiry",
+  "count": 37,
+  "items": [
+    {
+      "id": "qc-ei-1",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In economics, what is the 'opportunity cost' of a decision?",
+      "choices": [
+        "The value of the next-best alternative given up when you choose one option over another.",
+        "The total sticker price printed on a store receipt plus sales tax.",
+        "The amount of gold bullion stored inside a national central bank.",
+        "A guaranteed financial profit earned from any business investment."
+      ],
+      "answerIndex": 0,
+      "explain": "Because resources such as time and public budgets are scarce, every choice carries an opportunity cost—what you could have gained from your next-best alternative.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-ei-2",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did early modern mercantilism differ from Adam Smith's vision of market capitalism?",
+      "choices": [
+        "Mercantilism treated global wealth as fixed and relied on state monopolies and tariffs; Smith argued open trade and specialization expand total wealth.",
+        "Mercantilism abolished all tariffs and taxes on imported goods.",
+        "Adam Smith argued that kings should personally own every farm and factory.",
+        "Both systems banned the use of currency and banking."
+      ],
+      "answerIndex": 0,
+      "explain": "Mercantilist states hoarded bullion and restricted colonial trade, whereas Smith's 'Wealth of Nations' (1776) championed competition and division of labor.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-ei-3",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In a competitive market, what typically happens when consumer demand for a scarce good surges while supply stays fixed?",
+      "choices": [
+        "The market price tends to rise, signaling producers to supply more if they can.",
+        "The price automatically drops to zero.",
+        "Stores stop accepting currency and switch to bartering.",
+        "Supply doubles overnight without any extra labor or materials."
+      ],
+      "answerIndex": 0,
+      "explain": "Prices act as information signals balancing scarce supply against shifting consumer demand.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-ei-4",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What does cultural anthropology warn against when studying societies different from our own?",
+      "choices": [
+        "Ethnocentrism—judging another culture strictly by the standards and assumptions of one's own culture.",
+        "Learning local languages before interviewing community elders.",
+        "Examining artifacts, oral traditions, and written records together.",
+        "Comparing how different societies solve universal needs like shelter and governance."
+      ],
+      "answerIndex": 0,
+      "explain": "Cultural relativism encourages understanding practices in their own social context before making moral or analytical judgments.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-ei-5",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "Stanford DIG / SHEG",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "According to the Historical Thinking skill of 'Sourcing,' what should a historian check FIRST before reading a document's claims?",
+      "choices": [
+        "Who created the source, when and where it was produced, for what audience, and with what purpose.",
+        "Whether the document is longer than five pages and uses formal vocabulary.",
+        "Whether the author agrees with modern textbook summaries.",
+        "Only the final sentence of the document."
+      ],
+      "answerIndex": 0,
+      "explain": "Sourcing frames how we interpret evidence—knowing a writer's vantage point, date, and motives reveals both strengths and blind spots.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-ei-6",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "historiography_oral",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "Stanford DIG / SHEG",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What does it mean to 'corroborate' historical evidence?",
+      "choices": [
+        "Comparing multiple independent sources to see where accounts agree, conflict, or fill in missing context.",
+        "Copying a single eyewitness quote without checking any other records.",
+        "Discarding every primary source written before 1900 as unreliable.",
+        "Translating a document from one language into another."
+      ],
+      "answerIndex": 0,
+      "explain": "Corroboration tests reliability across multiple viewpoints rather than taking any single account at face value.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-ei-7",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "Civic Online Reasoning",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How do professional fact-checkers practice 'lateral reading' when they land on an unfamiliar website?",
+      "choices": [
+        "They leave the site immediately and open new tabs to investigate who funds and runs the organization according to independent sources.",
+        "They read the site's own 'About Us' page from top to bottom and trust its logo and .org domain.",
+        "They count how many colorful charts appear on the homepage.",
+        "They assume any article shared by thousands of accounts is verified."
+      ],
+      "answerIndex": 0,
+      "explain": "Civic Online Reasoning research shows that reading laterally across outside sources beats reading vertically inside an unverified site.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-ei-8",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [
+        "world_early"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What is 'historiography' in advanced Social Studies?",
+      "choices": [
+        "The study of how historians' interpretations of the past have changed over time based on new evidence and shifting questions.",
+        "A list of battle dates memorized in chronological order.",
+        "The physical process of binding ancient leather books.",
+        "A rule requiring every historian to reach the exact same conclusion."
+      ],
+      "answerIndex": 0,
+      "explain": "Historiography reminds us that history is an active, evidence-based conversation—not a fixed list of facts carved in stone.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "exp-g8-his-009",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do historians corroborate a battle account written by a winning general with letters from soldiers and civilians?",
+      "choices": [
+        "To detect exaggeration or omission and construct a fuller, multi-perspective account.",
+        "To copy the general's exact phrasing word-for-word without questioning bias.",
+        "To prove that eyewitness accounts written during wartime are always unusable.",
+        "To reduce the total number of primary sources cited in a final essay."
+      ],
+      "answerIndex": 0,
+      "explain": "Single perspectives rarely tell the complete story.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g9-med-001",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In the SIFT fact-checking protocol, what is the exact purpose of the first step ('Stop')?",
+      "choices": [
+        "Pause before reacting or sharing so emotion does not replace verification.",
+        "Share the post quickly to gather opinions from classmates in the comments.",
+        "Read every paragraph closely inside the website before checking who owns it.",
+        "Screenshot only the headline and discard any links to original reporting."
+      ],
+      "answerIndex": 0,
+      "explain": "Break automatic scrolling before you start investigating.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g9-med-002",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How does 'lateral reading' differ from reading an unfamiliar website vertically top-to-bottom?",
+      "choices": [
+        "You open new tabs to see what independent sources say about the site's credibility.",
+        "You read only the site's own 'About Us' page to verify its neutrality.",
+        "You judge trustworthiness strictly by whether the URL ends in '.org'.",
+        "You skip checking authors whenever the webpage features clean graphic design."
+      ],
+      "answerIndex": 0,
+      "explain": "Leave the page briefly to verify the page.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g12-chi-001",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "According to Chicago Style footnote formatting rules, where should the superscript number be placed?",
+      "choices": [
+        "Immediately AFTER the ending period or closing quotation mark.",
+        "Immediately BEFORE the period inside the final word of the sentence.",
+        "At the very beginning of the sentence before the opening capital letter.",
+        "Inside parentheses placed directly after the borrowed author's first name."
+      ],
+      "answerIndex": 0,
+      "explain": "Check the example: ...by 1150 CE.¹",
+      "needs_teacher_review": true,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g12-med-001",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In media literacy, what does 'framing' refer to when a news outlet reports on a major event?",
+      "choices": [
+        "Selecting which facts, angles, and language to highlight to shape how audiences interpret it.",
+        "Choosing the physical screen resolution for publishing photographs online.",
+        "Translating foreign headlines directly into English without editing syntax.",
+        "Printing exact stock-market ticker numbers beneath every front-page article."
+      ],
+      "answerIndex": 0,
+      "explain": "Two outlets can report the same true facts with very different emphasis.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g12-thk-001",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "public_history"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "When applying 'Parts, Purposes, Complexities' to a historical system, what does 'Complexities' push you to ask?",
+      "choices": [
+        "How parts interact unpredictably, create trade-offs, or produce unintended consequences.",
+        "Which single year in the timeline contains the most memorable battle date.",
+        "How to condense the entire system down to one simple dictionary definition.",
+        "Which historical figure looks most heroic inside contemporary museum portraits."
+      ],
+      "answerIndex": 0,
+      "explain": "Look beyond listing components to how the system strains and shifts.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g12-wri-001",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why does acknowledging and answering a strong counterclaim make a historical thesis MORE persuasive?",
+      "choices": [
+        "It shows you weighed competing evidence honestly instead of cherry-picking facts.",
+        "It proves that your original thesis statement contained no verifiable evidence.",
+        "It lets you avoid citing primary sources in the body paragraphs that follow.",
+        "It guarantees that opposing historians will never disagree with your conclusion."
+      ],
+      "answerIndex": 0,
+      "explain": "Strong arguments steel-man the best objection before answering it.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-e1",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A town has $50,000 left in its budget and chooses to repave a bike path instead of upgrading park lights. What is the opportunity cost?",
+      "choices": [
+        "The park lighting upgrade that the town gave up by choosing the bike path.",
+        "The total dollar price of gravel, asphalt, and yellow paint used on the trail.",
+        "The exact number of cyclists who will ride along the repaved path next summer.",
+        "Zero cost, because taxpayers already approved spending the leftover budget funds."
+      ],
+      "answerIndex": 0,
+      "explain": "Opportunity cost is the value of the next-best alternative you give up whenever scarce resources force a choice.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-e2",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "After an unusually warm winter cuts Vermont's maple sap harvest in half while customer demand stays steady, what usually happens to syrup prices?",
+      "choices": [
+        "Prices tend to rise because fewer gallons are available for eager buyers.",
+        "Prices drop to zero because stores want to clear empty shelves faster.",
+        "Prices stay permanently frozen because weather never influences agricultural supply.",
+        "Demand disappears overnight because consumers stop eating pancakes during winter months."
+      ],
+      "answerIndex": 0,
+      "explain": "When supply falls sharply while demand stays high, scarcity pushes market prices upward.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-e3",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A bakery flyer shows a bar chart where sales rose from 100 to 105 pies, yet Bar 2 looks five times taller because the y-axis starts at 99. What is misleading?",
+      "choices": [
+        "The truncated y-axis visually exaggerates a modest 5% sales bump to look huge.",
+        "Bar charts should never display food items sold during weekend farmers' markets.",
+        "A five-pie increase is mathematically impossible to calculate without a timeline.",
+        "The x-axis is broken because every sales chart must start at the year 1900."
+      ],
+      "answerIndex": 0,
+      "explain": "Always check the vertical baseline: cutting off zero exaggerates tiny differences visually.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-e4",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [
+        "geo",
+        "world_early"
+      ],
+      "subfield_tags": [
+        "archaeology",
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did ancient river towns specialize into weavers, potters, and scribes once grain harvests grew large surpluses?",
+      "choices": [
+        "Food surpluses freed workers from farming full-time so they could trade specialized crafts.",
+        "Ancient laws banned more than ten families per village from planting wheat or barley.",
+        "Pottery clay only existed inside cities that had completely abandoned agricultural farming.",
+        "Specialization lowered overall skill quality by forcing one person to make every item."
+      ],
+      "answerIndex": 0,
+      "explain": "Agricultural surplus makes division of labor possible, boosting craft skill and voluntary trade.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-e5",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Claim: Farmers' markets boost local towns. Evidence: 75% of market dollars stay inside the county. Which Reasoning best connects them?",
+      "choices": [
+        "Because local growers spend those earnings at nearby hardware stores and bakeries, money circulates locally.",
+        "Farmers' markets open early every Saturday morning from May through late October.",
+        "Therefore, the 75% figure clearly proves that my initial claim sentence is completely correct.",
+        "Fresh heirloom tomatoes and sweet corn taste noticeably better than long-shipped supermarket produce."
+      ],
+      "answerIndex": 0,
+      "explain": "Strong CER reasoning explains the economic mechanism—local recirculation—linking evidence to the claim.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-e6",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Vermont pays a 5-cent refundable deposit on returned cans and bottles. How does this economic incentive work?",
+      "choices": [
+        "Rewarding returns financially motivates residents to recycle containers instead of tossing them as litter.",
+        "It punishes beverage makers by banning aluminum cans from grocery store shelves statewide.",
+        "It raises trash volume by encouraging shoppers to throw empty containers into roadside ditches.",
+        "It eliminates the need for municipal recycling centers or glass sorting trucks."
+      ],
+      "answerIndex": 0,
+      "explain": "Deposit refunds align personal financial incentives with cleaner public spaces and higher recycling rates.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-e7",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A town adds a 1% local sales tax to fund summer youth camps. Which analysis fairly weighs economic trade-offs?",
+      "choices": [
+        "Families gain affordable childcare and recreation, while everyday shoppers pay slightly more at registers.",
+        "A 1% local tax has zero financial impact on any shopper, business owner, or visitor.",
+        "Youth camps provide no community value because children can play at home for free.",
+        "Raising sales tax by 1% will force every downtown shop in Vermont to close within a week."
+      ],
+      "answerIndex": 0,
+      "explain": "Balanced economic thinking weighs both concrete public benefits and real household costs without exaggeration.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h1",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "historiography_oral",
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which source is a PRIMARY source for studying Vermont's 1927 flood?",
+      "choices": [
+        "A handwritten diary entry written by a Montpelier shopkeeper on November 4, 1927.",
+        "A 2024 documentary film summarizing flood recovery using historians' interviews.",
+        "A middle-school textbook chapter printed in 2019 describing New England weather disasters.",
+        "An encyclopedia article comparing the 1927 flood with Tropical Storm Irene in 2011."
+      ],
+      "answerIndex": 0,
+      "explain": "Primary sources are created firsthand during the time period being studied; textbooks and documentaries are secondary.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-e2",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A town installs new park benches in May, and summer tourist cafe sales jump in July. Claiming 'the benches caused the tourist boom' commits which error?",
+      "choices": [
+        "Post Hoc / correlation-vs-causation—ignoring seasonal summer tourism that naturally peaks in July.",
+        "Ad Hominem—insulting local cafe owners instead of checking summer sales receipts.",
+        "Straw Man—twisting the town's park budget into an extreme proposal to ban chairs.",
+        "Bandwagon—arguing benches boost coffee sales solely because neighboring towns bought them."
+      ],
+      "answerIndex": 0,
+      "explain": "Sequence alone isn't cause; a third factor (warm summer vacation season) naturally drives July cafe traffic.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-e3",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did surviving peasant wages rise sharply across Western Europe in the decades after the 1347–1351 Black Death?",
+      "choices": [
+        "Severe labor scarcity gave surviving workers greater leverage to demand higher pay or lower rents.",
+        "Kings voluntarily doubled every village wage out of pure sympathy without economic pressure.",
+        "Crop prices fell to zero because nobody needed grain after city guilds disbanded.",
+        "Massive gold mines suddenly opened beneath London and Paris during the winter of 1350."
+      ],
+      "answerIndex": 0,
+      "explain": "Basic supply and demand shifted bargaining power: far fewer workers meant surviving labor became much more valuable.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-e6",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [
+        "world_early"
+      ],
+      "subfield_tags": [
+        "archaeology",
+        "public_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A museum label reads: 'Gold jewelry found in this royal tomb proves the whole kingdom lived in luxury.' What hidden premise is flawed?",
+      "choices": [
+        "It assumes elite royal grave goods represent ordinary farmers' and laborers' daily living standards.",
+        "It assumes ancient artisans knew how to melt and hammer gold ore into decorative bracelets.",
+        "It relies on archaeology even though physical artifacts never provide clues about wealth.",
+        "It overlooks that gold was completely useless for making royal crowns or jewelry."
+      ],
+      "answerIndex": 0,
+      "explain": "Elite tombs reflect top-tier wealth, not average household prosperity—always check class distribution!",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-e8",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban",
+        "environmental_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A merchant guild declares, 'Either the city blocks all outside cloth completely, or every local weaver starves.' Which fallacy is this?",
+      "choices": [
+        "False Dilemma—erasing middle options like quality labels, modest duties, or shared apprenticeships.",
+        "Ad Hominem—insulting foreign weavers' families instead of discussing textile prices.",
+        "Post Hoc—claiming outside cloth caused last winter's severe sheep disease automatically.",
+        "Appeal to Emotion—citing exact municipal wool output ledgers from the past decade."
+      ],
+      "answerIndex": 0,
+      "explain": "Presenting only two extreme outcomes hides practical middle-ground economic policies.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-e2",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did joint-stock companies like the Dutch VOC transform risk in 17th-century long-distance trade?",
+      "choices": [
+        "Selling shares pooled vast capital while limiting individual investors' loss if a voyage sank.",
+        "Joint-stock charters guaranteed every single spice ship arrived safely without storms or pirates.",
+        "They distributed equal company ownership shares to enslaved plantation workers across Banda.",
+        "They banned European governments from granting armed naval monopolies in Asia."
+      ],
+      "answerIndex": 0,
+      "explain": "Pooling capital and spreading risk funded huge armed fleets—fueling both commercial scale and colonial coercion.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-h7",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why does Backward Planning build a 1-day Buffer Day before a major Global Studies research paper deadline?",
+      "choices": [
+        "To absorb Planning Fallacy underestimates—like slow Chicago citation audits or unexpected tech snags—without sacrificing revision.",
+        "So students can skip writing a rough draft and compose the entire paper during the final evening.",
+        "Because Google Docs requires twenty-four hours to process inserted footnotes before printing.",
+        "To let students delete their counterargument paragraph if time runs low on Thursday."
+      ],
+      "answerIndex": 0,
+      "explain": "Humans systematically underestimate how long citing and revising take; a buffer day protects quality.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-e1",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do macroeconomists flag comparing the U.S. federal treasury directly to a family kitchen credit card as a False Analogy?",
+      "choices": [
+        "Sovereign states levy taxes, issue currency, and invest in multi-decade growth—traits households completely lack.",
+        "Federal treasuries never pay interest on bonds and never face inflation trade-offs.",
+        "Families can legally print dollars whenever grocery bills exceed their monthly paychecks.",
+        "Economic analogies are always invalid because fiscal policy never involves borrowing or budgets."
+      ],
+      "answerIndex": 0,
+      "explain": "Sound fiscal debate tests real limits like inflation and debt-to-GDP rather than misleading household analogies.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-e2",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "When colonial officials paid cash bounties for dead cobras, residents began breeding cobras for profit—worsening the infestation. What principle does this illustrate?",
+      "choices": [
+        "Perverse incentives ('Cobra Effect')—poorly designed rewards accidentally incentivize the exact harm they target.",
+        "Sunk-cost persistence—officials continued paying bounties solely out of pride after cobras vanished.",
+        "Survivorship bias—only healthy cobras survived inside colonial agricultural census ledgers.",
+        "False authority—asking snake charmers instead of economists to draft municipal tax codes."
+      ],
+      "answerIndex": 0,
+      "explain": "Always ask 'How could rational actors game this metric?' to anticipate unintended second-order outcomes.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-e4",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A podcast cites a famous tech-gadget influencer—with zero trade-economics training—to declare tariffs 'mathematically risk-free.' Which fallacy is committed?",
+      "choices": [
+        "False Authority—treating fame or skill in an unrelated arena as authoritative economic proof.",
+        "Tu Quoque—accusing trade economists of buying imported electronics for their own offices.",
+        "Circular Reasoning—defining import tariffs as taxes imposed on imported consumer goods.",
+        "Straw Man—exaggerating rival tariff opponents as wanting to close all domestic ports."
+      ],
+      "answerIndex": 0,
+      "explain": "Authority only carries weight inside the speaker's actual field of verified expertise and transparent data.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-e5",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A state keeps pouring millions into a failing software contract strictly 'so the $40 million already spent isn't wasted.' Which bias is active?",
+      "choices": [
+        "Sunk-cost fallacy—letting unrecoverable past spending dictate throwing good money after bad.",
+        "Opportunity-cost discipline—comparing future return per dollar against alternative public needs.",
+        "Balancing feedback—automatically cutting failed programs once independent audits flag delays.",
+        "Steel-manning—giving the software vendor's critics a fair hearing before canceling."
+      ],
+      "answerIndex": 0,
+      "explain": "Past sunk costs are already gone; rational policy weighs only future marginal costs against future benefits.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-e6",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How do ad-funded social platforms' business incentives directly fuel political polarization?",
+      "choices": [
+        "Algorithms optimize for watch-time and clicks, disproportionately amplifying moral outrage over nuanced policy reporting.",
+        "Platforms earn higher ad revenue whenever users log off quickly to read long print books.",
+        "Engagement metrics reward calm, uncontroversial municipal zoning memos above viral clips.",
+        "Ad incentives have zero relationship to which posts appear atop users' algorithmic feeds."
+      ],
+      "answerIndex": 0,
+      "explain": "Connecting platform revenue incentives to outrage amplification explains media framing loops systematically.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-e8",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A company ad boasts 'Wages jumped 12% since 2020!' while hiding that local inflation rose 22% over the exact same period. What flaw is this?",
+      "choices": [
+        "Card-stacking / omitting real-wage context—nominal gains actually masked a drop in household purchasing power.",
+        "Circular reasoning—using hourly pay figures to calculate total annual worker compensation.",
+        "Post hoc error—blaming wage increases on unrelated international shipping weather.",
+        "False analogy—comparing factory salaries directly to volunteer neighborhood sports coaches."
+      ],
+      "answerIndex": 0,
+      "explain": "Separating nominal dollars from inflation-adjusted real purchasing power catches economic card-stacking.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-h2",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [
+        "civics"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why does relying solely on elite presidential papers create 'survivorship bias' when writing Early U.S. History?",
+      "choices": [
+        "Well-funded institutions preserved elite correspondence while poor, enslaved, and Indigenous voices require counter-archives to recover.",
+        "Presidential papers were written in secret ciphers that modern historians cannot translate accurately.",
+        "Ordinary citizens never participated in petitions, newspapers, court cases, or oral traditions.",
+        "Elite archives always contain fabricated calendar dates that contradict newspapers."
+      ],
+      "answerIndex": 0,
+      "explain": "Power governs what gets archived; counter-researching court dockets, petitions, and oral histories rebalances the record.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "sf-pubhist-3",
+      "primary_domain": "econ_inquiry",
+      "secondary_domains": [
+        "civics"
+      ],
+      "subfield_tags": [
+        "public_history",
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        6,
+        8,
+        9,
+        12
+      ],
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "Smithsonian Open Access / Public History OER",
+        "license": "CC0",
+        "canonical_url": "https://www.si.edu/openaccess"
+      },
+      "prompt": "Why do museum curators include provenance labels explaining how an artifact arrived in a collection?",
+      "choices": [
+        "Transparent provenance lets visitors evaluate ethical acquisition, historical context, and potential colonial looting.",
+        "Provenance labels list only the gift shop price of replica postcards.",
+        "Curators add provenance strictly to hide which country an object came from.",
+        "Museums are required to destroy provenance records once an object is displayed."
+      ],
+      "answerIndex": 0,
+      "explain": "Public history ethics require honest transparency about where artifacts originated and how institutions acquired them.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    }
+  ]
+}

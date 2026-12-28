@@ -19,6 +19,23 @@ export const GEO_BIOME_SKINS = [
   { id: "maritime", name: "Maritime Archipelago", unlockHint: "Complete a GEO Zone Maritime or Indian Ocean challenge", colors: ["#67e8f9", "#0891b2", "#1e1b4b"] }
 ];
 
+export const SUBFIELD_RELICS = [
+  { id: "archaeology", subfieldName: "Archaeology & Material Culture", relicName: "Trowel of Çatalhöyük", icon: "🏺", color: "#f59e0b", bonusPct: 5, desc: "+5% EXP on Archaeology & Material Culture questions + golden excavation charm." },
+  { id: "law_jurisprudence", subfieldName: "Law, Jurisprudence & Street Law", relicName: "Scales of Precedent", icon: "⚖️", color: "#60a5fa", bonusPct: 5, desc: "+5% EXP on Law & Jurisprudence questions + luminous bronze scales charm." },
+  { id: "public_history", subfieldName: "Public History, Archival & Museum Studies", relicName: "Curator's Lantern Key", icon: "🏛️", color: "#fde047", bonusPct: 5, desc: "+5% EXP on Public History & Archives questions + archival key charm." },
+  { id: "historiography_oral", subfieldName: "Historiography & Oral History", relicName: "Storyteller's Cylinder", icon: "🎙️", color: "#c084fc", bonusPct: 5, desc: "+5% EXP on Historiography & Oral History questions + chronicle echo charm." },
+  { id: "demography_urban", subfieldName: "Demography & Urban Studies", relicName: "Civic Grid Astrolabe", icon: "🏙️", color: "#38bdf8", bonusPct: 5, desc: "+5% EXP on Demography & Urban Studies questions + skyline astrolabe charm." },
+  { id: "comparative_religion", subfieldName: "Comparative Religion & Mythology", relicName: "Prism of Myth", icon: "✨", color: "#e879f9", bonusPct: 5, desc: "+5% EXP on Comparative Religion & Mythology questions + prismatic lens charm." },
+  { id: "cultural_media_history", subfieldName: "Cultural, Art, Food, Sports & Media History", relicName: "Gilded Printing Block", icon: "🎨", color: "#fb923c", bonusPct: 5, desc: "+5% EXP on Cultural & Media History questions + woodblock press charm." },
+  { id: "environmental_history", subfieldName: "Environmental History & Human-Environment", relicName: "Watershed Amber Leaf", icon: "🌿", color: "#4ade80", bonusPct: 5, desc: "+5% EXP on Environmental History questions + emerald watershed charm." },
+  { id: "peace_conflict_studies", subfieldName: "Peace, Conflict, Security & Reconciliation", relicName: "Olive-Branch Compass", icon: "🕊️", color: "#fb7185", bonusPct: 5, desc: "+5% EXP on Peace & Conflict Studies questions + dove-compass charm." },
+  { id: "global_issues_leadership", subfieldName: "Current Events, Global Issues & Leadership", relicName: "Summit Envoy Medallion", icon: "🌐", color: "#2dd4bf", bonusPct: 5, desc: "+5% EXP on Global Issues & Leadership questions + envoy medallion charm." }
+];
+
+export function getSubfieldRelic(subfieldId) {
+  return SUBFIELD_RELICS.find((r) => r.id === subfieldId) || null;
+}
+
 export const SS_CREATURES = [
   {
     id: "geo",

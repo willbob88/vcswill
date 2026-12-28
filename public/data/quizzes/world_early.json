@@ -1,0 +1,915 @@
+{
+  "schema_version": "1.0.0",
+  "primary_domain": "world_early",
+  "count": 30,
+  "items": [
+    {
+      "id": "qc-we-1",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "geo",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did agricultural surplus in early river valleys (Mesopotamia, Nile, Indus, Huang He) transform human societies?",
+      "choices": [
+        "It supported larger settled populations, job specialization, writing systems, and centralized states.",
+        "It caused early humans to abandon permanent villages in favor of nomadic foraging.",
+        "It eliminated social hierarchies so every resident held equal land and wealth.",
+        "It prevented trade between neighboring valleys because cities became completely isolated."
+      ],
+      "answerIndex": 0,
+      "explain": "Reliable crop surpluses freed portions of the population to become artisans, scribes, priests, merchants, and rulers, sparking early urbanization.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-we-2",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "civics",
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did both the Roman Empire and the Han Dynasty sustain governance across vast territories?",
+      "choices": [
+        "By building extensive road networks, standardized currencies, written law codes, and trained bureaucracies.",
+        "By outlawing all long-distance trade and dismantling imperial highways.",
+        "By allowing every frontier province to ignore imperial taxes.",
+        "By abandoning agriculture to rely solely on coastal fishing."
+      ],
+      "answerIndex": 0,
+      "explain": "Roads, standardized weights and coins, and civil administration allowed classical empires to collect taxes, move troops, and integrate diverse regions.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-we-3",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which ethical principle sits at the heart of Confucianism in East Asian history?",
+      "choices": [
+        "Social harmony achieved through filial piety, mutual duties in relationships, and moral leadership by example.",
+        "Complete withdrawal from family, government, and education.",
+        "Strict reliance on harsh punishments as the only way to control citizens.",
+        "Rejection of all written history and classical texts."
+      ],
+      "answerIndex": 0,
+      "explain": "Confucius taught that respectful reciprocal roles—and ethical, educated officials—create a stable society, shaping East Asian civil service exams for centuries.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-we-4",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What role did the House of Wisdom (Bayt al-Hikma) in Abbasid Baghdad play during the Islamic Golden Age?",
+      "choices": [
+        "It served as a major center of scholarship where scholars translated, preserved, and expanded Greek, Persian, and Indian science and math.",
+        "It was a fortified sea wall guarding the Strait of Gibraltar.",
+        "It was a royal mint that banned the use of paper currency across Eurasia.",
+        "It was a feudal manor dedicated strictly to medieval European knights."
+      ],
+      "answerIndex": 0,
+      "explain": "Scholars like al-Khwarizmi (algebra) and Ibn Sina (medicine) advanced mathematics, optics, astronomy, and philosophy through cross-cultural synthesis.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-we-5",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "comparative_religion",
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Besides luxury goods like silk and spices, what else traveled along the Silk Road and profoundly shaped Afro-Eurasia?",
+      "choices": [
+        "Religions (such as Buddhism and Islam), papermaking technology, artistic motifs, and epidemic diseases.",
+        "Only military armies; civilians and monks were barred from oasis towns.",
+        "American potatoes and tomatoes during the Roman Republic.",
+        "Electric telegraph lines linking Baghdad and Xi'an."
+      ],
+      "answerIndex": 0,
+      "explain": "Trade networks are cultural and biological highways: Buddhist cave art in Dunhuang, paper reaching Baghdad and Europe, and plague outbreaks all followed caravan routes.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-we-6",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "us_conflict",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "cultural_media_history",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What was a major long-term effect of the 'Pax Mongolica' (Mongol Peace) across 13th–14th century Eurasia?",
+      "choices": [
+        "Safer overland relay routes boosted Silk Road trade, diplomacy, and technology transfer—while also accelerating the spread of the Black Death.",
+        "The Mongols closed all overland trade routes and destroyed every bridge from China to Persia.",
+        "European kingdoms conquered the Mongolian steppe in 1258.",
+        "Printing presses and gunpowder were forbidden from leaving Central Asia."
+      ],
+      "answerIndex": 0,
+      "explain": "Unified Mongol rule protected merchants with passport tablets (paiza) and postal stations (yam), integrating Afro-Eurasia while inadvertently enabling plague transmission.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-we-7",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which key innovations emerged or scaled dramatically during China's Tang and Song Dynasties?",
+      "choices": [
+        "Woodblock/movable-type printing, magnetic compass, gunpowder, and paper money.",
+        "Steam locomotives, telegraph wires, and Bessemer steel.",
+        "Caravel sails, astrolabes invented in Lisbon, and cotton gins.",
+        "Roman concrete aqueducts and Athenian trireme warships."
+      ],
+      "answerIndex": 0,
+      "explain": "Tang and Song technological breakthroughs transformed navigation, literacy, commerce, and warfare across Afro-Eurasia.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-we-8",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In medieval European feudalism, what core exchange bound a lord and a vassal?",
+      "choices": [
+        "The lord granted land (a fief) and protection in exchange for the vassal's military service and loyalty.",
+        "Vassals paid salaries in paper banknotes to elected parliamentary senators.",
+        "Lords surrendered all land titles to urban merchant guilds every five years.",
+        "Peasants voted annually to select which king would rule the continent."
+      ],
+      "answerIndex": 0,
+      "explain": "Feudalism arose as a decentralized web of reciprocal obligations when central imperial authority weakened in Western Europe.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g8-his-001",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "geo",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did Trans-Saharan gold-and-salt trade directly support scholarship in Timbuktu?",
+      "choices": [
+        "Steady trade tariffs funded Sankore University, paper imports, and vast manuscript libraries.",
+        "Merchants outlawed religious texts in favor of strictly military training manuals.",
+        "Salt caravans eliminated the need for written accounting systems across the region.",
+        "Timbuktu remained completely isolated from traders outside its immediate river valley."
+      ],
+      "answerIndex": 0,
+      "explain": "Follow the tax revenue collected from passing caravans.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g8-his-002",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "geo",
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What was the primary effect of the Pax Mongolica on overland Silk Road trade in the 1200s–1300s?",
+      "choices": [
+        "Unified rule and relay posts made long-distance travel faster, safer, and more reliable.",
+        "Overland trade stopped completely in favor of unmapped Atlantic Ocean voyages.",
+        "Border walls blocked merchants from exchanging paper, spices, or silk textiles.",
+        "Independent city-states banned diplomatic passports across Central Asian steppes."
+      ],
+      "answerIndex": 0,
+      "explain": "Think about what happens when one empire guarantees security across a trade corridor.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g8-his-004",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did woodblock printing and movable type transform society in Song Dynasty China?",
+      "choices": [
+        "Lower book costs expanded literacy, civil-service exam access, and record-keeping.",
+        "Cheaper printing eliminated the need for agricultural irrigation along major rivers.",
+        "New presses ended maritime commerce with ports in Southeast Asia and India.",
+        "Printed texts restricted reading exclusively to ruling military generals."
+      ],
+      "answerIndex": 0,
+      "explain": "Ask what shifts when copying written ideas becomes fast and inexpensive.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g8-his-005",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "When evaluating an unfamiliar historical or scientific claim, why do historians check the publication date first?",
+      "choices": [
+        "To confirm whether the claim reflects current evidence or outdated understanding.",
+        "To guarantee the shortest possible bibliography at the end of a slide deck.",
+        "To avoid reading any primary sources written more than twenty years ago.",
+        "To prove that older accounts automatically contain zero factual inaccuracies."
+      ],
+      "answerIndex": 0,
+      "explain": "Check currency alongside evidence quality, believability, and argument strength.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g8-his-008",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "civics"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Analyzing how a state collects grain taxes to pay road builders fits which historical lens?",
+      "choices": [
+        "Economic & Infrastructure — linking state revenue directly to public systems.",
+        "Literary Criticism — evaluating poetic meter and metaphor in court dramas.",
+        "Meteorological Mapping — charting seasonal rainfall averages across decades.",
+        "Aesthetic Analysis — comparing brushstroke pigments used in royal portraits."
+      ],
+      "answerIndex": 0,
+      "explain": "Tax collection and road funding are classic resource-and-state questions.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-e8",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did West African kingdoms like Ghana and Mali trade abundant gold for Saharan rock salt?",
+      "choices": [
+        "Salt was scarce in humid southern regions yet vital for health and preserving food.",
+        "Saharan salt mines contained hidden diamonds inside every gray crystal block.",
+        "Gold was completely worthless in West Africa until nineteenth-century railroads arrived.",
+        "Northern desert traders refused to carry anything lighter than solid marble statues."
+      ],
+      "answerIndex": 0,
+      "explain": "Trade thrives on complementary scarcity—each region traded an abundant resource for a vital scarce one.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-e1",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did Song China's invention of paper money ('jiaozi') and standardized copper coins reshape regional commerce?",
+      "choices": [
+        "Lighter portable currency reduced transport friction and sped up long-distance merchant transactions.",
+        "Paper notes replaced all agricultural farming so villagers no longer needed rice harvests.",
+        "Paper money eliminated inflation permanently because merchants could print unlimited bills freely.",
+        "Merchants stopped sailing overseas once paper notes could only buy local bamboo baskets."
+      ],
+      "answerIndex": 0,
+      "explain": "Portable paper credit slashed the weight and robbery risk of hauling heavy metal strings across provinces.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-e5",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What economic problem did medieval caravanserais (fortified roadside inns spaced a day's march apart) solve along the Silk Road?",
+      "choices": [
+        "They lowered trade friction by offering safe water, storage, and trustworthy broker hubs for merchants.",
+        "They forced every caravan to surrender 90% of its silk before crossing desert oases.",
+        "They replaced camels with horse-drawn canal barges across mountainous Central Asia.",
+        "They banned merchants from different faiths from speaking or trading under the same roof."
+      ],
+      "answerIndex": 0,
+      "explain": "Caravanserais cut robbery risk and connected distant buyers, dramatically boosting overland trade flow.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-h2",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which Chicago Style footnote is formatted accurately for a published history book?",
+      "choices": [
+        "Peter Frankopan, *The Silk Roads* (New York: Vintage, 2017), 92.",
+        "Frankopan, Peter. \"The Silk Roads.\" New York, Vintage, 2017, p. 92.",
+        "Peter Frankopan. *The Silk Roads* (Vintage: New York, 2017) page 92.",
+        "(Frankopan, *The Silk Roads*, 2017, p. 92)"
+      ],
+      "answerIndex": 0,
+      "explain": "Chicago footnotes use First Last, commas, italicized book title, (City: Publisher, Year), and a bare page number.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-h3",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why is changing five words with a thesaurus while keeping an author's exact sentence structure still plagiarism?",
+      "choices": [
+        "Patchwriting borrows the author's syntax and phrasing; true paraphrasing builds fresh structure plus a footnote.",
+        "Thesaurus words are usually longer than the original textbook words and hurt readability.",
+        "Changing fewer than ten words is fine as long as you delete the author's name.",
+        "History essays forbid paraphrasing completely and require direct quotes in every sentence."
+      ],
+      "answerIndex": 0,
+      "explain": "Read–Cover–Write–Check builds genuinely original sentence structure—and still cites the source via footnote.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-h4",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In VCS's comparative formula C-E-A-B-E-A-S, what exact job does the 'B' (Bridge) perform?",
+      "choices": [
+        "It pivots explicitly from Subject A to Subject B by naming a concrete similarity or contrast.",
+        "It lists all bibliography books alphabetically before introducing the second society.",
+        "It gives background biographical dates for whichever ruler was born earlier.",
+        "It wraps up the entire essay without mentioning Subject B's specific evidence."
+      ],
+      "answerIndex": 0,
+      "explain": "The Bridge links Subject A directly into Subject B so the paragraph compares instead of listing two isolated summaries.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-h5",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What mistake does a student make when writing, 'Medieval Venice's 40-day ship quarantine was silly because they didn't test sailors for bacteria'?",
+      "choices": [
+        "Presentism—judging 14th-century actors by modern germ theory discovered five centuries later.",
+        "Corroboration—cross-checking Venetian harbor laws against medieval medical notebooks.",
+        "Ad Hominem—insulting modern physicians who study infectious maritime diseases.",
+        "Bandwagon—claiming quarantines worked solely because neighboring ports copied Venice."
+      ],
+      "answerIndex": 0,
+      "explain": "Historical context evaluates decisions within the era's actual knowledge—Venice spotted contagion patterns centuries before microscopes.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-h6",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why was Baghdad's Abbasid House of Wisdom (9th–13th centuries) a pivotal turning point in global knowledge?",
+      "choices": [
+        "Scholars translated, tested, and advanced Greek, Persian, and Indian math, medicine, and astronomy.",
+        "It locked ancient scrolls inside secret vaults so European and Asian readers could never study them.",
+        "It replaced written Arabic mathematics with oral poetry across all imperial tax bureaus.",
+        "It survived completely undamaged after the 1258 Mongol siege without losing any manuscripts."
+      ],
+      "answerIndex": 0,
+      "explain": "Cross-cultural translation and original breakthroughs like algebra preserved and expanded Eurasian science.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-h7",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do historians classify the 1450s European movable-type printing press as a structural turning point?",
+      "choices": [
+        "Slashing book costs permanently reshaped literacy, scientific peer review, and religious reform movements.",
+        "Every single European villager learned to read Latin fluently within twelve months of 1455.",
+        "Movable type had never existed anywhere in East Asia prior to Gutenberg's Mainz workshop.",
+        "Printed pamphlets immediately ended all royal censorship and warfare across Europe."
+      ],
+      "answerIndex": 0,
+      "explain": "Turning points redirect long-term trajectories—while honoring earlier East Asian woodblock and ceramic movable type!",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-h8",
+      "primary_domain": "world_early",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How do you transform a 'quote bomb' into smoothly woven historical evidence?",
+      "choices": [
+        "Introduce the speaker/context and blend a crisp 3–12 word phrase directly into your own sentence.",
+        "Drop a five-line block quote by itself and move straight to your next body paragraph.",
+        "Remove the quotation marks around borrowed phrases so the sentence looks smoother.",
+        "Add the phrase 'Here is a great quote:' immediately before every quoted sentence."
+      ],
+      "answerIndex": 0,
+      "explain": "Micro-quotes anchored with speaker context keep your grammatical voice and analytical argument in command.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g8-ws-ibnbattuta",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "comparative_religion",
+        "environmental_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 4,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Wikisource",
+        "license": "Public Domain",
+        "canonical_url": "https://en.wikisource.org/wiki/Author:Ibn_Battuta"
+      },
+      "prompt": "What does Ibn Battuta's ability to work as a judge in both Delhi and the Maldives reveal about the 14th-century Afro-Eurasian world?",
+      "choices": [
+        "Shared Islamic legal traditions and Arabic scholarship connected distant regions into a mobile cultural network.",
+        "Every medieval kingdom across Asia and Africa was ruled by a single unified emperor in Morocco.",
+        "Long-distance travel was impossible by sea before the invention of coal-powered steamships.",
+        "Medieval merchants refused to trade with travelers who spoke more than one language."
+      ],
+      "answerIndex": 0,
+      "explain": "Ibn Battuta's career shows how shared legal training (Sharia) and scholarly networks allowed educated travelers to move and work across vast regions of Dar al-Islam.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g8-si-songmoney",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Smithsonian_Open_Access",
+        "license": "CC0",
+        "canonical_url": "https://www.si.edu/openaccess"
+      },
+      "prompt": "Why did the introduction of paper currency (jiaozi) accelerate commercial growth in Song Dynasty China?",
+      "choices": [
+        "Lighter, portable notes lowered the cost and physical risk of transporting wealth over long distances.",
+        "Paper notes replaced the need for rice farming along the Yangtze River valley.",
+        "Song officials banned all overland and maritime commerce with neighboring kingdoms.",
+        "Copper coins were outlawed solely so artisans could melt them into printing presses."
+      ],
+      "answerIndex": 0,
+      "explain": "Carrying thousands of heavy metal coins slowed long-distance merchants down; portable paper currency made large-scale commercial exchange far more efficient.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "sf-arch-1",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "archaeology",
+        "demography_urban"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "OER Project / UNESCO",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://whc.unesco.org/en/list/1405/"
+      },
+      "prompt": "What do tightly packed rooftop-entry mudbrick houses at Neolithic Çatalhöyük reveal to archaeologists?",
+      "choices": [
+        "Early settled farming communities organized dense egalitarian neighborhoods without palace citadels.",
+        "Neolithic residents built steel skyscrapers connected by elevated paved highways.",
+        "Early Anatolian villagers lived strictly as solitary nomadic hunters without shelters.",
+        "Çatalhöyük was an industrial coal-mining port city built along the Atlantic coast."
+      ],
+      "answerIndex": 0,
+      "explain": "Archaeologists read architecture and household artifacts as primary evidence when a society left no written records.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "sf-arch-2",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "archaeology"
+      ],
+      "grade_bands": [
+        6,
+        8
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "Smithsonian Open Access",
+        "license": "CC0",
+        "canonical_url": "https://www.si.edu/openaccess"
+      },
+      "prompt": "Why do archaeologists record the exact soil layer (stratigraphy) where a pottery shard or coin is found?",
+      "choices": [
+        "Deeper undisturbed strata are generally older, anchoring artifacts in relative chronological context.",
+        "Soil layers determine the monetary price a museum can charge for selling the artifact.",
+        "Artifacts automatically dissolve if they are photographed before being washed.",
+        "Stratigraphy only applies to modern plastic objects buried after 1950."
+      ],
+      "answerIndex": 0,
+      "explain": "Without stratigraphic context, an artifact loses crucial chronological and cultural clues about how people lived.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "sf-arch-3",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "archaeology",
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        6,
+        8
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "OER Project / British Museum OER",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://www.oerproject.com/"
+      },
+      "prompt": "How do carved Indus Valley soapstone seals discovered in Mesopotamian ruins serve as archaeological evidence?",
+      "choices": [
+        "They provide physical proof of long-distance maritime and overland trade linking South Asia and Mesopotamia.",
+        "They prove that Indus Valley cities had zero contact with neighboring civilizations.",
+        "They were modern tourist souvenirs buried by 20th-century hikers.",
+        "They show that Mesopotamian merchants used paper credit cards instead of clay."
+      ],
+      "answerIndex": 0,
+      "explain": "Finding Indus seals in Mesopotamian trade ports corroborates ancient commercial links even where the Indus script remains undeciphered.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "sf-relig-1",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "comparative_religion",
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://www.oerproject.com/"
+      },
+      "prompt": "How did Buddhism adapt culturally as it traveled along Silk Road trade routes from India into China and Japan?",
+      "choices": [
+        "It blended with local Daoist and Confucian ideas and art styles, illustrating religious syncretism.",
+        "It remained completely unchanged in language, architecture, and practice across every region.",
+        "It spread exclusively by naval conquest across the Atlantic Ocean.",
+        "Merchants were forbidden from donating to monasteries along caravan routes."
+      ],
+      "answerIndex": 0,
+      "explain": "World religions frequently adapt to local languages, philosophies, and visual traditions as they diffuse across regions.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "sf-relig-2",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "civics"
+      ],
+      "subfield_tags": [
+        "comparative_religion"
+      ],
+      "grade_bands": [
+        8,
+        9
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://www.oerproject.com/"
+      },
+      "prompt": "Which shared ethical theme appears across Judaism, Christianity, Islam, Hinduism, Buddhism, and Indigenous worldviews?",
+      "choices": [
+        "Reciprocity, compassion toward neighbors, and moral responsibility toward community and creation.",
+        "A requirement that every follower live in a coastal port city.",
+        "Identical calendars, sacred languages, and temple blueprints worldwide.",
+        "Complete rejection of storytelling, music, and communal festivals."
+      ],
+      "answerIndex": 0,
+      "explain": "Comparative religion highlights both distinct theological beliefs and shared human ethical commitments.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    }
+  ]
+}

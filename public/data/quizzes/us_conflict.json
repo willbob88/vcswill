@@ -1,0 +1,637 @@
+{
+  "schema_version": "1.0.0",
+  "primary_domain": "us_conflict",
+  "count": 20,
+  "items": [
+    {
+      "id": "qc-us-1",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "civics"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did the Haudenosaunee (Iroquois) Confederacy's Great Law of Peace influence political life in northeastern North America?",
+      "choices": [
+        "It united sovereign nations under a council of consensus, checks on leaders, and shared defense—long before European arrival.",
+        "It established a European-style feudal monarchy centered in Boston.",
+        "It prohibited diplomacy or treaties between different Indigenous nations.",
+        "It was written by British Parliament after the 1783 Treaty of Paris."
+      ],
+      "answerIndex": 0,
+      "explain": "The Haudenosaunee Confederacy modeled federated council governance and diplomacy that colonial leaders such as Benjamin Franklin observed and studied.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-us-2",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did Thomas Paine's 1776 pamphlet 'Common Sense' shift colonial public opinion toward independence?",
+      "choices": [
+        "Written in plain, urgent language for ordinary readers, it attacked hereditary monarchy directly and argued reconciliation with Britain was no longer viable.",
+        "It was a secret Latin treaty read only by royal governors.",
+        "It urged colonists to pay double taxes to Parliament to avoid conflict.",
+        "It proposed making George III the elected president of Pennsylvania."
+      ],
+      "answerIndex": 0,
+      "explain": "Selling over 100,000 copies within months, 'Common Sense' transformed a tax dispute into a popular movement for republican independence.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-us-3",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did 19th-century 'Manifest Destiny' expansion intensify both Indigenous dispossession and sectional conflict over slavery?",
+      "choices": [
+        "Westward land seizures displaced Native nations while forcing fierce Congressional battles over whether new territories would permit or ban slavery.",
+        "Westward expansion peacefully resolved all debates between Northern and Southern states.",
+        "The federal government returned all western territories to Spain in 1848.",
+        "No settlers moved west of the Mississippi River until after 1900."
+      ],
+      "answerIndex": 0,
+      "explain": "The Indian Removal Act (1830), Mexican-American War (1846–1848), and Kansas-Nebraska Act tied continental expansion directly to Indigenous displacement and the road to Civil War.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-us-4",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "civics",
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did Black abolitionists such as Frederick Douglass, Harriet Tubman, and Sojourner Truth reshape the anti-slavery movement?",
+      "choices": [
+        "Their firsthand testimony, Underground Railroad rescues, and incisive speeches grounded abolition in lived moral urgency and full citizenship rights.",
+        "They argued that slavery should be expanded into Northern industrial cities.",
+        "They opposed publishing newspapers or petitioning Congress.",
+        "They only spoke to European audiences and avoided American politics."
+      ],
+      "answerIndex": 0,
+      "explain": "Formerly enslaved activists challenged both Southern slaveholders and Northern complacency, insisting on immediate emancipation and equal rights.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-us-5",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "civics"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "National Archives",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What transformative constitutional change did the 14th Amendment (1868) establish during Reconstruction?",
+      "choices": [
+        "Birthright citizenship and equal protection of the laws for all persons born or naturalized in the United States.",
+        "The immediate creation of the Federal Reserve banking system.",
+        "Term limits restricting U.S. presidents to a single two-year term.",
+        "The repeal of the Bill of Rights inside former Confederate states."
+      ],
+      "answerIndex": 0,
+      "explain": "Together with the 13th (abolishing slavery) and 15th (voting rights) Amendments, the 14th Amendment fundamentally redefined American citizenship.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-us-6",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 Framework / Ethics OER",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In Just War Theory, what is the difference between 'jus ad bellum' and 'jus in bello'?",
+      "choices": [
+        "Jus ad bellum evaluates the moral justification for entering a war; jus in bello governs ethical conduct and civilian protection during combat.",
+        "Jus ad bellum applies only to naval battles; jus in bello applies only to land treaties.",
+        "Both terms mean that any tactic is permitted once a war formally begins.",
+        "Jus in bello refers strictly to post-war financial reparations."
+      ],
+      "answerIndex": 0,
+      "explain": "Just War ethics separates why a state goes to war (last resort, just cause, proportionality) from how it fights (distinction between combatants and civilians).",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-us-7",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did governments establish agencies like the U.S. Committee on Public Information (CPI) during World War I?",
+      "choices": [
+        "To shape public opinion, boost enlistment and war bond sales, and frame the conflict through posters, films, and speeches.",
+        "To publish classified enemy battle plans in daily newspapers.",
+        "To negotiate an immediate ceasefire without Congressional approval.",
+        "To ban all photography and printing presses during wartime."
+      ],
+      "answerIndex": 0,
+      "explain": "Modern total war relied heavily on state-sponsored media campaigns that mobilized home-front support—often at the expense of dissent and civil liberties.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-us-8",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "cultural_media_history",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "National Archives / Costs of War OER",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What does the concept of 'moral injury' describe in studies of veterans and the human costs of war?",
+      "choices": [
+        "Deep psychological and ethical distress from witnessing, failing to prevent, or participating in acts that transgress one's core moral beliefs.",
+        "Physical wounds sustained strictly during peacetime training exercises.",
+        "Economic inflation caused by printing wartime currency.",
+        "A legal fine imposed on countries that break maritime trade treaties."
+      ],
+      "answerIndex": 0,
+      "explain": "Distinguished from—though often overlapping with—PTSD, moral injury highlights the lasting ethical and social toll of combat on veterans and communities.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "exp-g9-his-001",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "geo",
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which statement captures a major Continuity and Change Over Time (CCOT) pattern in the 1500s–1700s Atlantic World?",
+      "choices": [
+        "Maritime trade expanded global silver and sugar networks while entrenching chattel slavery.",
+        "European kingdoms abandoned ocean sailing in favor of isolated regional farming.",
+        "American societies remained completely cut off from Afro-Eurasian crops and diseases.",
+        "Global trade networks eliminated all forms of coerced labor across the colonies."
+      ],
+      "answerIndex": 0,
+      "explain": "Pair an expanding network with how labor systems changed alongside it.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g12-war-001",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How does 'moral injury' differ conceptually from fear-based trauma in studies of warfare?",
+      "choices": [
+        "It stems from witnessing or taking part in acts that violate core ethical beliefs.",
+        "It refers strictly to physical concussion injuries caused by artillery blasts.",
+        "It describes financial debts incurred by nations after prolonged conflicts.",
+        "It occurs only during peacetime diplomatic negotiations between allies."
+      ],
+      "answerIndex": 0,
+      "explain": "Focus on conscience, betrayal, and ethical conflict rather than startle response.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g12-war-002",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What core structural argument did Marine General Smedley Butler advance in 'War Is a Racket' (1935)?",
+      "choices": [
+        "Small elites capture war profits while human and financial costs fall on the public.",
+        "Modern mechanized warfare had become cheap enough to eliminate national debt.",
+        "Only agrarian republics ever authorized overseas military interventions.",
+        "Industrial manufacturers universally opposed government defense contracts."
+      ],
+      "answerIndex": 0,
+      "explain": "Compare who absorbs the cost versus who keeps the profit.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g12-war-003",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "peace_conflict_studies",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do researchers studying the 'costs of war' track indirect costs alongside battlefield casualties?",
+      "choices": [
+        "Displacement, damaged infrastructure, and long-term care persist decades after fighting ends.",
+        "Battlefield casualties are legally excluded from international historical archives.",
+        "Infrastructure repairs are funded automatically by opposing military treaties.",
+        "Economic effects disappear immediately the morning a ceasefire is signed."
+      ],
+      "answerIndex": 0,
+      "explain": "Think about the long tail of war beyond the battlefield date.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g12-us-001",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "When reading Early U.S. treaties and boundary maps, why must historians cross-check them with Indigenous records?",
+      "choices": [
+        "Maps often reflected competing ideas of sovereignty and land stewardship, obscuring dispossession.",
+        "Colonial surveyors used identical borders across every draft without revisions.",
+        "Indigenous nations lacked diplomatic traditions or preserved historical accounts.",
+        "Territorial boundaries in the 1700s were rarely contested by European settlers."
+      ],
+      "answerIndex": 0,
+      "explain": "Ask whose perspective is treated as neutral on an official map.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-h1",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "archaeology",
+        "demography_urban",
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why should a historian read a conqueror's victory stele alongside a conquered city's tax records or letters?",
+      "choices": [
+        "Corroborating competing vantage points corrects royal propaganda and exposes lived civilian realities.",
+        "Conquerors' stone inscriptions are always 100% fictional and never list real dates or kings.",
+        "Combining two sources eliminates the need to check who wrote each document or why.",
+        "Tax records were written exclusively by foreign travelers who never entered conquered cities."
+      ],
+      "answerIndex": 0,
+      "explain": "Pairing official propaganda with everyday administrative records catches spin and fills out the human picture.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-e5",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "world_modern"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did the 1600–1800 Atlantic sugar plantation system link Europe, West Africa, and the Americas economically?",
+      "choices": [
+        "European capital, kidnapped enslaved African labor, and American land formed an integrated coercive commodity system.",
+        "Caribbean plantations relied purely on voluntary seasonal European migrant farmers paid high hourly wages.",
+        "Sugar crops remained minor local snacks with negligible impact on European shipping or finance.",
+        "West African kingdoms exported finished refined cane sugar directly to Caribbean islands."
+      ],
+      "answerIndex": 0,
+      "explain": "The plantation complex fused racialized chattel slavery with emerging Atlantic finance, shipping, and consumer markets.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-e3",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do Costs of War economists emphasize borrowing interest and multi-decade veteran healthcare alongside immediate Pentagon appropriations?",
+      "choices": [
+        "Debt-financed wars and lifelong medical obligations often double total fiscal costs long after combat ends.",
+        "Immediate military equipment purchases never appear in federal congressional budgets during wartime.",
+        "Postwar veteran care costs decline to zero within two years of signing a peace treaty.",
+        "Borrowing to finance wars eliminates opportunity costs for roads, schools, and clinics."
+      ],
+      "answerIndex": 0,
+      "explain": "Full-cost accounting captures deferred debt interest, veteran care, and foregone civilian investments.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-h1",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did W. E. B. Du Bois's *Black Reconstruction* (1935) challenge the then-dominant Dunning School of Reconstruction history?",
+      "choices": [
+        "Du Bois centered Black agency, labor, and public-school building using primary evidence the Dunning School had ignored.",
+        "Du Bois argued Reconstruction never occurred and relied solely on fictional novels for proof.",
+        "The Dunning School already celebrated Black lawmakers' public-education achievements across the South.",
+        "Both schools agreed completely on every cause and outcome of Reconstruction's end in 1877."
+      ],
+      "answerIndex": 0,
+      "explain": "Historiography shows how challenging racist source omissions reshaped American historical understanding.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e12-h6",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "peace_conflict_studies",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        12
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did rigid mobilization timetables and alliance treaties act as a 'reinforcing feedback loop' during July 1914?",
+      "choices": [
+        "Each nation's partial mobilization pressured rivals to mobilize faster, shrinking diplomatic space until war became self-fulfilling.",
+        "Alliance treaties acted as balancing loops that automatically delayed military call-ups by six months.",
+        "European capitals lacked telegraph lines in 1914, preventing diplomats from speaking before August.",
+        "Every European leader eagerly desired a four-year global trench war from the very first day."
+      ],
+      "answerIndex": 0,
+      "explain": "Systems analysis reveals how tight coupling and mutual fear can trap states inside an accelerating spiral.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "oer-g9-ws-equiano",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "world_early",
+        "world_modern"
+      ],
+      "subfield_tags": [
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 4,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Wikisource",
+        "license": "Public Domain",
+        "canonical_url": "https://en.wikisource.org/wiki/The_Interesting_Narrative_of_the_Life_of_Olaudah_Equiano"
+      },
+      "prompt": "When sourcing Olaudah Equiano's 1789 Narrative, why is identifying his intended audience essential for historical analysis?",
+      "choices": [
+        "He wrote directly to persuade British readers and Parliament to end the transatlantic slave trade.",
+        "He wrote strictly as a private ship's ledger never meant to be read by the public.",
+        "He composed the narrative as a fictional medieval poem about ancient Roman trade routes.",
+        "He wrote exclusively to defend royal monopolies over Caribbean sugar plantations."
+      ],
+      "answerIndex": 0,
+      "explain": "Sourcing a text means asking who wrote it and why: Equiano crafted his firsthand testimony to build moral and political pressure in Britain for abolition.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "sf-pubhist-1",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "civics"
+      ],
+      "subfield_tags": [
+        "public_history",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        9,
+        12
+      ],
+      "bloom_level": 4,
+      "c3_dimension": "D4",
+      "provenance": {
+        "source_name": "National Archives / Public History OER",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://www.archives.gov/"
+      },
+      "prompt": "How does public history (such as museums, oral archives, and memorials) differ from a purely academic monograph?",
+      "choices": [
+        "Public historians collaborate directly with communities to interpret contested pasts in accessible civic spaces.",
+        "Public historians avoid using primary sources so exhibits stay shorter for visitors.",
+        "Museums are legally prohibited from updating exhibit labels when new archival evidence appears.",
+        "Public history only covers ancient civilizations before 500 CE."
+      ],
+      "answerIndex": 0,
+      "explain": "Public history bridges archival scholarship and civic dialogue—shaping how communities remember conflict, justice, and identity.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    }
+  ]
+}

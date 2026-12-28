@@ -1,0 +1,883 @@
+{
+  "schema_version": "1.0.0",
+  "primary_domain": "world_modern",
+  "count": 28,
+  "items": [
+    {
+      "id": "qc-wm-1",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "geo",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "cultural_media_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do historians describe the 1500s as the birth of a truly 'global Human Web'?",
+      "choices": [
+        "Sustained oceanic voyages permanently linked Afro-Eurasia and the Americas in continuous ecological, silver, and cultural exchange.",
+        "All regional empires dissolved into a single peaceful world federation in 1501.",
+        "Overland caravan trade in Asia vanished overnight after 1492.",
+        "Printing presses were invented simultaneously in every continent in 1550."
+      ],
+      "answerIndex": 0,
+      "explain": "For the first time since the end of the Ice Age, the Eastern and Western Hemispheres were permanently linked by regular maritime commerce and migration.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-wm-2",
+      "primary_domain": "world_modern",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "demography_urban",
+        "environmental_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which statement best captures the demographic and ecological impact of the Columbian Exchange after 1492?",
+      "choices": [
+        "Afro-Eurasian diseases devastated Indigenous populations in the Americas, while American crops like potatoes and maize fueled population growth across Afro-Eurasia.",
+        "Only luxury spices moved between hemispheres, leaving diets and populations unchanged.",
+        "Horses and wheat were native to the Andes and exported to Europe for the first time.",
+        "Old World and New World ecosystems remained isolated until the 1900s."
+      ],
+      "answerIndex": 0,
+      "explain": "The Columbian Exchange permanently reshaped global ecology, diets, and demographics—bringing catastrophic epidemic losses to Indigenous Americas alongside massive crop transfers.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-wm-3",
+      "primary_domain": "world_modern",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which three land-based Islamic empires are traditionally grouped as the 'Gunpowder Empires' of the early modern era?",
+      "choices": [
+        "The Ottoman, Safavid, and Mughal Empires",
+        "The Mali, Songhai, and Aksum Empires",
+        "The Inca, Aztec, and Maya Empires",
+        "The Han, Tang, and Song Dynasties"
+      ],
+      "answerIndex": 0,
+      "explain": "The Ottoman (Anatolia/Mediterranean), Safavid (Persia), and Mughal (South Asia) empires combined artillery, centralized bureaucracies, and monumental art.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "qc-wm-4",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Library of Congress / OER Project",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did the Transatlantic Slave Trade differ from many earlier forms of unfree labor in world history?",
+      "choices": [
+        "It was an industrial-scale, race-based chattel system that forcibly trafficked over 12.5 million Africans across the Atlantic into hereditary plantation bondage.",
+        "It was a brief five-year trade limited strictly to Mediterranean islands.",
+        "Enslaved people in Caribbean sugar colonies were automatically freed after three years.",
+        "It had no lasting economic impact on European ports or African societies."
+      ],
+      "answerIndex": 0,
+      "explain": "Chattel slavery treated human beings as inheritable property, generating immense Atlantic wealth while inflicting generational devastation across West and Central Africa and the Americas.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-wm-5",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "civics",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What core political argument did Enlightenment thinker John Locke advance in his 'Two Treatises of Government' (1689)?",
+      "choices": [
+        "People possess natural rights (life, liberty, property) and may replace a government that violates the social contract.",
+        "Absolute monarchs rule by divine mandate and must never be questioned by citizens.",
+        "Colonies exist solely to export raw silver to royal treasuries.",
+        "Science and reason should be replaced by hereditary guild customs."
+      ],
+      "answerIndex": 0,
+      "explain": "Locke's social contract theory directly inspired the American Declaration of Independence, the French Declaration of the Rights of Man, and Latin American independence charters.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-wm-6",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "geo",
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why was the Haitian Revolution (1791–1804) a watershed moment in the Atlantic Revolutions?",
+      "choices": [
+        "It was the only successful revolution led by enslaved people that permanently abolished slavery and established an independent Black republic.",
+        "It restored the French Bourbon monarchy across all Caribbean islands.",
+        "It was a bloodless parliamentary reform passed in London.",
+        "It merged Saint-Domingue into the Spanish viceroyalty of Peru."
+      ],
+      "answerIndex": 0,
+      "explain": "Led by figures such as Toussaint Louverture and Jean-Jacques Dessalines, Haiti exposed the contradictions between Enlightenment liberty and colonial slavery.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-wm-7",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did Tokugawa Japan restrict foreign trade primarily to Dutch and Chinese ships at Nagasaki's Dejima port?",
+      "choices": [
+        "To maintain internal political stability and curb European missionary and colonial influence while still monitoring foreign science and trade.",
+        "Because Japan had no harbors capable of docking wooden ships.",
+        "Because the Tokugawa shogunate had been conquered by Portugal in 1603.",
+        "To force all samurai to migrate to Europe."
+      ],
+      "answerIndex": 0,
+      "explain": "Tokugawa policy was selective control ('maritime restrictions'), not total ignorance—Dutch scholars at Dejima still introduced European medicine and astronomy ('Rangaku').",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "qc-wm-8",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "us_conflict",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "environmental_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which combination of geographic and economic advantages helped Britain industrialize first in the late 1700s?",
+      "choices": [
+        "Accessible coal deposits, navigable rivers/ports, capital from global trade, and mechanized textile inventions.",
+        "A total lack of overseas colonies and complete isolation from Atlantic commerce.",
+        "Tropical plantation agriculture powered exclusively by wind turbines.",
+        "A ban on all private patents and factory steam engines."
+      ],
+      "answerIndex": 0,
+      "explain": "Britain's coal near industrial towns, capital accumulation, maritime access, and steam-powered textile machinery launched the Industrial Revolution.",
+      "needs_teacher_review": false,
+      "quality_flags": [
+        "length_variance_gt_40pct"
+      ]
+    },
+    {
+      "id": "exp-g8-his-003",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What central role did the House of Wisdom in Abbasid Baghdad serve during the Islamic Golden Age?",
+      "choices": [
+        "Scholars translated, preserved, and expanded Greek, Persian, and Indian scientific texts.",
+        "Engineers designed coastal fortresses to seal off Mediterranean shipping lanes.",
+        "Officials used the building solely to store silver taxes collected from caravans.",
+        "Commanders trained hereditary cavalry units exclusively in siege engineering."
+      ],
+      "answerIndex": 0,
+      "explain": "Focus on cross-cultural translation and advances in algebra, optics, and medicine.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g8-his-006",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "world_early",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "demography_urban",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did feudal obligations take root across much of Western Europe after Rome's central authority collapsed?",
+      "choices": [
+        "Local landholders traded military protection for labor and loyalty without strong states.",
+        "Global silver fleets financed permanent national armies in every European village.",
+        "Widespread urban factories drew nearly all peasants away from farming estates.",
+        "Direct democratic assemblies governed every kingdom uniformly across the continent."
+      ],
+      "answerIndex": 0,
+      "explain": "Consider how people seek security when centralized courts and armies disappear.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g9-his-002",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "geo",
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did Mughal South Asia draw intense competition from European joint-stock companies in the 1600s?",
+      "choices": [
+        "It produced high-demand cotton textiles and spices traded across global markets.",
+        "European monarchs wanted to export heavy wool coats exclusively to tropical ports.",
+        "The Mughal Empire had surrendered every coastal port to inland steppe rivals.",
+        "Joint-stock charters barred merchants from purchasing any cloth or spices."
+      ],
+      "answerIndex": 0,
+      "explain": "Think about global manufacturing dominance before the Industrial Revolution.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g9-his-003",
+      "primary_domain": "world_modern",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "public_history",
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "When analyzing a historical engraving or cartoon with OPTIC, what does 'I' (Interrelationships) examine?",
+      "choices": [
+        "How visual elements interact—such as size, posture, and who looks dominant or boxed-in.",
+        "Only the exact dictionary definition of words printed inside the image's title.",
+        "Whether the original printing press used colored ink or monochrome black ink.",
+        "The personal biography of the modern museum curator archiving the artwork."
+      ],
+      "answerIndex": 0,
+      "explain": "Examine the relationships *between* symbols inside the frame.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g9-his-004",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "geo",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "cultural_media_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did silver mined in Potosí (Andes) link the Americas, Europe, and Ming China in the late 1500s?",
+      "choices": [
+        "Manila galleons and Atlantic fleets carried silver to buy Chinese silk and porcelain.",
+        "Andean silver circulated strictly within coastal towns along the Pacific Ocean.",
+        "Ming China outlawed all foreign silver imports throughout the sixteenth century.",
+        "European states dumped silver coins because they preferred bartering grain."
+      ],
+      "answerIndex": 0,
+      "explain": "Follow the global demand for silver taxes in Ming China.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g9-thk-001",
+      "primary_domain": "world_modern",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What is the main goal of Harvard Project Zero's 'Circle of Viewpoints' routine during historical inquiry?",
+      "choices": [
+        "To examine how different stakeholders experience the same event based on their position.",
+        "To force every student in the seminar to agree on one single consensus opinion.",
+        "To memorize key dates in chronological order without analyzing human motives.",
+        "To rank historical empires strictly by total square miles of territory held."
+      ],
+      "answerIndex": 0,
+      "explain": "Step inside distinct roles before judging an event.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-e4",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "world_early",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why is claiming 'Rome fell purely because silver coins lost purity' an incomplete economic explanation?",
+      "choices": [
+        "It commits a single-cause fallacy—ignoring how frontier wars, tax flight, and political civil wars drove coin debasement.",
+        "Silver purity never affects prices, soldier pay, or merchant confidence inside ancient empires.",
+        "Roman emperors minted exclusively paper bills rather than gold or silver metal coinage.",
+        "Historians have zero archaeological coins surviving from the third or fourth centuries CE."
+      ],
+      "answerIndex": 0,
+      "explain": "Coin debasement was intertwined with military overstretch and fiscal breakdown—not an isolated solo cause.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-e7",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did the Inca Empire collect public 'taxes' across the Andes without using minted coins?",
+      "choices": [
+        "Through mita—organized rotational labor building roads, terraces, and state storehouses.",
+        "By printing standardized silver paper notes backed by European maritime banks.",
+        "By seizing all private family homes permanently every winter harvest season.",
+        "Through voluntary merchant donations collected exclusively inside Pacific harbor ports."
+      ],
+      "answerIndex": 0,
+      "explain": "Mita mobilized seasonal labor to build roads and storehouses that also provided famine relief in bad harvest years.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-e1",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "cultural_media_history",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did massive quantities of silver mined at Potosi (Bolivia) and Zacatecas (Mexico) end up flowing across the Pacific to Ming China?",
+      "choices": [
+        "Ming China's silver tax reforms and unmatched silk/porcelain exports created immense Asian demand for silver.",
+        "Spanish kings ordered galleons to dump surplus silver into Manila harbors to lighten ships.",
+        "Ming China possessed no silk, tea, or porcelain workshops capable of exporting overseas goods.",
+        "European consumers refused to accept silver coins for domestic taxes between 1550 and 1750."
+      ],
+      "answerIndex": 0,
+      "explain": "Asian economic gravity—not European dominance alone—pulled American silver into a truly global currency circuit.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-e3",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Mercantilist theorists argued global wealth was a fixed pie—so one nation's gain always meant a rival's loss. What economic premise did Adam Smith challenge in 1776?",
+      "choices": [
+        "That voluntary specialization and productive labor can expand total wealth rather than zero-sum bullion hoarding.",
+        "That gold and silver coins were physically too heavy to carry across Atlantic trading ships.",
+        "That nations should eliminate all courts, contracts, and public roads to maximize royal monopolies.",
+        "That colonial monopolies never affected consumer prices inside European port cities."
+      ],
+      "answerIndex": 0,
+      "explain": "Challenging the zero-sum hidden premise shifted economics from bullion hoarding toward productivity and exchange.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-e4",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "An author writes: 'While tariffs boosted one steel mill, they raised costs for twenty factories.' Quoting only '...tariffs boosted one steel mill...' commits which error?",
+      "choices": [
+        "Contextomy / quote-mining—trimming a source with ellipses to invert the author's actual conclusion.",
+        "Steel-manning—fairly presenting the strongest economic case for industrial tariff policy.",
+        "Lateral reading—checking independent manufacturing statistics in a second browser tab.",
+        "Paraphrasing—putting the economist's data cleanly into fresh original sentence structure."
+      ],
+      "answerIndex": 0,
+      "explain": "Selective ellipsis trimming that flips a writer's real point violates scholarly honesty and misleads readers.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-e6",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Between 1550 and 1600, both Spanish silver imports and European wool prices rose sharply. Why must historians check economic mechanism—not just correlation?",
+      "choices": [
+        "Confirming money-supply inflation plus population growth proves causation instead of relying on mere coincidence.",
+        "Whenever two historical graphs slope upward during the same century, one automatically caused the other.",
+        "Economic historians ignore price ledgers completely because inflation cannot be measured before 1900.",
+        "Wool prices fell to historic lows across Europe throughout the entire sixteenth century."
+      ],
+      "answerIndex": 0,
+      "explain": "Pairing correlation with concrete causal mechanisms (more silver chasing scarce goods + population rebound) proves causation.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-e7",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A debate team quotes two thriving colonial Boston shipyards to claim 'every 1760 New England household enjoyed booming prosperity.' What flaw is present?",
+      "choices": [
+        "Hasty Generalization—generalizing from two wealthy maritime businesses while omitting indebted farmers and enslaved laborers.",
+        "Ad Hominem—attacking Boston shipyard owners instead of reading their shipping ledgers.",
+        "Slippery Slope—predicting shipyard wages will inevitably cause colonial revolutions.",
+        "Red Herring—bringing up Boston fishing boats during a debate about Asian silver."
+      ],
+      "answerIndex": 0,
+      "explain": "Two elite firms are a biased, tiny sample that masks rural debt, tenant poverty, and unfree labor.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-e8",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "archaeology",
+        "cultural_media_history",
+        "environmental_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did European trading companies eagerly seek Indian calicoes and Chinese porcelain between 1500 and 1750?",
+      "choices": [
+        "South and East Asian workshops led the world in textile dyeing, kiln mastery, and manufacturing scale.",
+        "Asian workshops gave goods away for free because rulers placed zero value on silver currency.",
+        "Europe lacked sheep wool, linen flax, or clay deposits anywhere north of the Alps.",
+        "Indian textile weavers already operated coal-powered steam looms by the year 1520."
+      ],
+      "answerIndex": 0,
+      "explain": "Recognizing Asian manufacturing leadership corrects Eurocentric myths about early modern global trade.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-h1",
+      "primary_domain": "world_modern",
+      "secondary_domains": [],
+      "subfield_tags": [
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which thesis on the Printing Press & Reformation (1517–1600) best demonstrates 'Although X, Y because Z' nuance?",
+      "choices": [
+        "Although printing spread reform pamphlets rapidly, political rivalries among German princes proved equally decisive in sheltering Protestantism.",
+        "The printing press had many good and bad effects across Europe throughout the sixteenth century.",
+        "Martin Luther posted his Ninety-Five Theses in Wittenberg in 1517, and printers copied them quickly.",
+        "Either the printing press caused the entire Reformation alone, or books played zero role at all."
+      ],
+      "answerIndex": 0,
+      "explain": "Weighing printing technology ('Although X') alongside princely protection ('Y because Z') produces a sharp, arguable thesis.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-h2",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "civics",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "historiography_oral",
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "After citing a 1581 Ming silver tax edict, which sentence hits Rung 3 (Significance) of the 3-Step Commentary Ladder?",
+      "choices": [
+        "Ultimately, this domestic Chinese fiscal reform anchored global trade, disproving Eurocentric claims that Europe alone drove globalization.",
+        "The Single Whip Law consolidated multiple household labor and grain taxes into silver payments.",
+        "This quotation comes directly from chapter four of our Global Studies primary source reader.",
+        "Next, we will read a different document written by a Spanish silver inspector in Lima."
+      ],
+      "answerIndex": 0,
+      "explain": "Rung 3 connects decoded evidence and mechanism directly upward to your essay's overarching thesis.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-h3",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why do historians today criticize calling Tokugawa Japan (1639–1853) 'completely closed to the outside world'?",
+      "choices": [
+        "Japan maintained regulated diplomatic and trade links with Korea, China, Ryukyu, Ainu, and Dutch merchants at Nagasaki.",
+        "Tokugawa shoguns actually welcomed unrestricted Portuguese military bases across every Japanese harbor.",
+        "Japan colonized South America directly during the seventeenth century using massive treasure fleets.",
+        "Historical trade logs from Nagasaki were completely lost, leaving zero evidence either way."
+      ],
+      "answerIndex": 0,
+      "explain": "Regulated selective trade—not total isolation—captures the real CCOT nuance of Tokugawa foreign policy.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-h4",
+      "primary_domain": "world_modern",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which sentence follows exact American Chicago Style punctuation with a woven quote and footnote?",
+      "choices": [
+        "Bartolomé de las Casas protested that forced labor left towns \"utterly desolate.\"¹",
+        "Bartolomé de las Casas protested that forced labor left towns \"utterly desolate\"¹.",
+        "Bartolomé de las Casas protested that forced labor left towns \"utterly desolate.¹\"",
+        "Bartolomé de las Casas protested that forced labor left towns \"utterly desolate\". (1)"
+      ],
+      "answerIndex": 0,
+      "explain": "Period goes inside the closing quotation mark, and the Chicago superscript footnote sits right outside both.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-h6",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "us_conflict",
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How did earlier Islamic, Indian, and Chinese scholarship feed directly into Europe's 16th–17th century Scientific Revolution?",
+      "choices": [
+        "Algebra, optics, astronomical tables, and papermaking transmitted via Iberia and trade routes underpinned later breakthroughs.",
+        "European astronomers ignored all prior mathematics and invented decimals and telescopes from scratch.",
+        "Scientific societies banned translated Arabic and Sanskrit treatises from university libraries after 1500.",
+        "Printed books never circulated across national borders in Europe until the nineteenth century."
+      ],
+      "answerIndex": 0,
+      "explain": "Global knowledge diffusion—not isolated invention—powered early modern scientific breakthroughs.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e9-h8",
+      "primary_domain": "world_modern",
+      "secondary_domains": [],
+      "subfield_tags": [],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Which sentence best bridges Ottoman devshirme bureaucracy and Qing banner administration into genuine comparative synthesis?",
+      "choices": [
+        "Both Ottoman devshirme and Qing Manchu-Han balancing curbed rival elites to steady diverse rule.",
+        "The Ottoman Empire governed from Istanbul while the Qing Dynasty ruled from Beijing after 1644.",
+        "Both early modern empires lasted several centuries and employed thousands of clerks and tax collectors.",
+        "Next, this essay will summarize how Qing civil service exams operated across northern Chinese provinces."
+      ],
+      "answerIndex": 0,
+      "explain": "Naming each distinct mechanism and connecting both to a shared imperial strategy creates authentic synthesis.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    }
+  ]
+}

@@ -13,7 +13,7 @@
      - Daily 3-Quest Tracker
    ========================================================================== */
 import { SS_DOMAINS, getBloomMultiplier } from "./ss-curriculum.js";
-import { evaluateCreatureEvolution, GEO_BIOME_SKINS } from "./ss-creatures.js";
+import { evaluateCreatureEvolution, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js";
 
 export const RIBBON_CATALOG = [
   { id: "founders-relic", name: "Founder's Relic", icon: "🏛️", desc: "Carried legacy VCS knowledge into the Social Studies Edition." },
@@ -165,9 +165,41 @@ export function getDomainMedal(domainStat) {
 }
 
 /**
+ * Red-Team Patch #1 (Cross-Tagged Anti-Double-Dipping):
+ * Tracks 24h completion by unique question_id (NOT domain tab) so answering an
+ * interdisciplinary question under world_early and again under geo within 24h
+ * applies diminishing returns (100% -> 50% -> 10%).
+ */
+export function computeQuestionAntiDoubleDip(profile, questionIds = [], isBounty = false) {
+  if (isBounty || !Array.isArray(questionIds) || !questionIds.length) {
+    return { factor: 1.0, note: null };
+  }
+  profile.studyProgress = profile.studyProgress || { deckBuckets: {}, recentRuns: {}, recentQuestionRuns: {}, savedRoutines: [], forgedQuestions: [] };
+  profile.studyProgress.recentQuestionRuns = profile.studyProgress.recentQuestionRuns || {};
+  const now = Date.now();
+  let sumFactors = 0;
+  let repeatCount = 0;
+  for (const qId of questionIds) {
+    const prev = (profile.studyProgress.recentQuestionRuns[qId] || []).filter((ts) => now - ts < DAY_MS);
+    const runNum = prev.length + 1;
+    prev.push(now);
+    profile.studyProgress.recentQuestionRuns[qId] = prev.slice(-5);
+    if (runNum === 1) sumFactors += 1.0;
+    else if (runNum === 2) { sumFactors += 0.5; repeatCount += 1; }
+    else { sumFactors += 0.1; repeatCount += 1; }
+  }
+  const avgFactor = Number((sumFactors / questionIds.length).toFixed(2));
+  return {
+    factor: avgFactor,
+    note: repeatCount > 0 ? `Anti-Double-Dip Guard (${Math.round(avgFactor * 100)}% EXP) — ${repeatCount} question(s) already answered in the last 24h.` : null
+  };
+}
+
+/**
  * Unified Activity Completion Reward Processor.
- * Updates Domain Stats, Creature XP/Evolution, Biome Unlocks, Currencies,
- * Anti-Farm checks, Mystery Relics, Halo Gems, Accolades & Daily Quests.
+ * Updates Primary + Secondary (25% Splash) Creature XP, 10 Subfield Relic Meters,
+ * Equipped Relic (+5% EXP), Challenge Mode (+25% EXP), Anti-Double-Dipping,
+ * Biome Unlocks, Currencies, Mystery Relics, Halo Gems, Accolades & Daily Quests.
  */
 export function recordActivityCompletion(profile, {
   domainId = "geo",
@@ -180,20 +212,43 @@ export function recordActivityCompletion(profile, {
   baseXp = 45,
   baseCoins = 25,
   isBounty = false,
-  biomeUnlock = null
+  biomeUnlock = null,
+  secondaryDomains = [],
+  subfieldTags = [],
+  questionIds = [],
+  challengeMode = false
 }) {
   const dId = profile.creatures?.[domainId] ? domainId : "geo";
   const acc = totalCount > 0 ? Math.round((rightCount / totalCount) * 100) : 100;
-  const qualified = acc >= 70; /* Red-Team Patch #2: >= 70% required for streak bonuses & Mystery Relics */
+  const qualified = acc >= 70;
 
-  /* Anti-Farm Diminishing Returns (Red-Team Patch #1) */
-  const dim = (activityType === "quickcheck")
+  /* Anti-Farm + Cross-Tagged Anti-Double-Dipping (Red-Team Patch #1) */
+  const qDim = questionIds.length
+    ? computeQuestionAntiDoubleDip(profile, questionIds, isBounty)
+    : { factor: 1.0, note: null };
+  const actDim = (activityType === "quickcheck" && !questionIds.length)
     ? computeDiminishingFactor(profile, activityKey, bloomLevel, isBounty)
     : { factor: 1.0, runCount24h: 1, note: null };
+  const effFactor = Math.min(qDim.factor, actDim.factor);
+  const dimNote = qDim.note || actDim.note;
 
   const bloomMult = getBloomMultiplier(bloomLevel);
   let doubleExpUsed = false;
-  let xpMult = bloomMult * dim.factor;
+  let xpMult = bloomMult * effFactor;
+
+  /* Red-Team Patch #2: Challenge Mode (+25% Bonus EXP) */
+  if (challengeMode && qualified) {
+    xpMult *= 1.25;
+  }
+
+  /* Equipped Subfield Relic (+5% EXP bonus when subfield matches!) */
+  const activeRelicId = profile.creatures?.[dId]?.equippedRelic || profile.creatures?.[profile.activeCreatureId]?.equippedRelic || null;
+  let relicBonusApplied = false;
+  if (activeRelicId && Array.isArray(subfieldTags) && subfieldTags.includes(activeRelicId)) {
+    xpMult *= 1.05;
+    relicBonusApplied = true;
+  }
+
   if ((profile.perks?.doubleExp || 0) > 0 && qualified) {
     xpMult *= 2;
     profile.perks.doubleExp -= 1;
@@ -201,7 +256,7 @@ export function recordActivityCompletion(profile, {
   }
 
   let earnedXp = Math.max(5, Math.round(baseXp * xpMult));
-  let earnedCoins = Math.max(2, Math.round(baseCoins * dim.factor));
+  let earnedCoins = Math.max(2, Math.round(baseCoins * effFactor));
 
   /* Bounty Bonus (+50 Coins, +35 extra if Bounty Charm owned) */
   if (isBounty && qualified) {
@@ -243,13 +298,43 @@ export function recordActivityCompletion(profile, {
   if (activityType === "qforge") dStat.questionsForged += 1;
   if (activityType === "geo") dStat.geoRoundsDone += 1;
 
-  /* Feed Domain Creature XP & check evolution */
+  /* Feed 100% EXP to Primary Domain Creature */
   const cSlot = profile.creatures[dId];
   const prevStage = cSlot.stage || 1;
   cSlot.xp = (cSlot.xp || 0) + earnedXp;
   const evo = evaluateCreatureEvolution(dId, cSlot, dStat);
   cSlot.stage = evo.stage;
   const evolved = evo.stage > prevStage;
+
+  /* Red-Team Patch #3: Cross-Domain 25% Splash EXP to Secondary Domain Creatures */
+  const splashAwards = [];
+  const splashXp = Math.max(1, Math.round(earnedXp * 0.25));
+  const uniqueSecondary = Array.from(new Set((secondaryDomains || []).filter((sd) => sd && sd !== dId && profile.creatures?.[sd])));
+  for (const sd of uniqueSecondary) {
+    const sSlot = profile.creatures[sd];
+    sSlot.xp = (sSlot.xp || 0) + splashXp;
+    const sEvo = evaluateCreatureEvolution(sd, sSlot, profile.domainStats[sd]);
+    sSlot.stage = sEvo.stage;
+    splashAwards.push({ domainId: sd, xp: splashXp });
+  }
+
+  /* 10 Subfield Relic Mastery Meters (0 -> 100%, auto-unlocks Relic at 100%) */
+  profile.accolades.subfieldMeters = profile.accolades.subfieldMeters || {};
+  profile.accolades.unlockedRelics = Array.isArray(profile.accolades.unlockedRelics) ? profile.accolades.unlockedRelics : [];
+  const newlyUnlockedRelics = [];
+  const uniqueSubfields = Array.from(new Set(subfieldTags || []));
+  for (const sf of uniqueSubfields) {
+    const rMeta = SUBFIELD_RELICS.find((r) => r.id === sf);
+    if (!rMeta) continue;
+    const prevMeter = Number(profile.accolades.subfieldMeters[sf]) || 0;
+    const gain = qualified ? 25 : 10;
+    const nextMeter = Math.min(100, prevMeter + gain);
+    profile.accolades.subfieldMeters[sf] = nextMeter;
+    if (nextMeter >= 100 && !profile.accolades.unlockedRelics.includes(sf)) {
+      profile.accolades.unlockedRelics.push(sf);
+      newlyUnlockedRelics.push(rMeta.relicName);
+    }
+  }
 
   /* GEO Zone Biome Skin Unlock */
   let unlockedBiomeName = null;
@@ -358,13 +443,16 @@ export function recordActivityCompletion(profile, {
     qualified,
     bloomMult,
     doubleExpUsed,
-    diminishingNote: dim.note,
+    diminishingNote: dimNote,
     evolved,
     newStage: cSlot.stage,
     canChooseBranch: evo.canChooseBranch,
     unlockedBiomeName,
     earnedHalo,
     mysteryRelic,
-    newRibbons
+    newRibbons,
+    splashAwards,
+    newlyUnlockedRelics,
+    relicBonusApplied
   };
 }

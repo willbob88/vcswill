@@ -519,6 +519,18 @@
       });
     }
 
+    /* Live Equipped Subfield Relic Orbital Charm + Aura Ring */
+    var relicMarkup = "";
+    if (!silhouette && !mini && o.equippedRelic) {
+      var rColor = o.equippedRelic.color || "#fde047";
+      relicMarkup =
+        '<g class="vcs-creature-mote" transform="translate(152 46)">' +
+          '<circle cx="0" cy="0" r="14" fill="rgba(7,17,30,0.9)" stroke="' + rColor + '" stroke-width="2.2"/>' +
+          '<polygon points="0,-8 7,0 0,8 -7,0" fill="' + rColor + '" opacity="0.92"/>' +
+          '<circle cx="0" cy="0" r="2.6" fill="#ffffff"/>' +
+        '</g>';
+    }
+
     var bodyShape = id === "geo" ? renderTerrapinAtlas(stage, silhouette, uid, biomeSkin, flaming)
       : id === "civics" ? renderGavelOwl(stage, silhouette, uid, flaming)
       : id === "world_early" ? renderAstrolabeFox(stage, silhouette, uid, flaming)
@@ -546,6 +558,7 @@
           cosmetics.front +
         '</g>' +
         haloMarkup +
+        relicMarkup +
       '</svg>'
     );
   }
