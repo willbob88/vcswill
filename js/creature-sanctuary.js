@@ -380,13 +380,18 @@ function celebrateReward(res) {
   const engine = window.VCS_CREATURE_ENGINE;
   if (engine) {
     engine.spawnFloatingReward(`+${res.earnedXp} EXP  +${res.earnedCoins} 🪙`, "#fde047");
-    if (res.evolved || res.mysteryRelic || res.earnedHalo) engine.playSfx("evolve");
+    if (res.evolved || res.mysteryRelic || res.earnedHalo || (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length)) engine.playSfx("evolve");
     else if (res.qualified) engine.playSfx("coin");
   }
   const parts = [`+${res.earnedXp} EXP`, `+${res.earnedCoins} Coins`];
   if (res.bloomMult > 1) parts.push(`Bloom ${res.bloomMult}x!`);
+  if (res.relicBonusApplied) parts.push(`+5% Relic Bonus!`);
+  if (res.splashAwards && res.splashAwards.length) {
+    parts.push(`+${res.splashAwards[0].xp} Splash EXP`);
+  }
   if (res.evolved) parts.push(`EVOLVED to Stage ${res.newStage}!`);
   if (res.unlockedBiomeName) parts.push(`Unlocked ${res.unlockedBiomeName} Biome!`);
+  if (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length) parts.push(`Unlocked Relic: ${res.newlyUnlockedRelics.join(", ")}!`);
   if (res.earnedHalo) parts.push(`+1 Rare Halo Gem!`);
   if (res.mysteryRelic) parts.push(res.mysteryRelic.title);
   if (res.diminishingNote) showToast(res.diminishingNote, true);
@@ -585,7 +590,9 @@ function renderCommandHub() {
     ${p.accolades?.founderRelic?.awarded ? `
       <div class="ss-card ss-card--gold" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;padding:0.75rem 1rem;">
         <span>🏛️ <strong>Founder's Relic Active:</strong> Legacy progress archived safely · +${p.accolades.founderRelic.bonusCoins} Coins honored!</span>
-        <span class="ss-badge ss-badge--prov">Legacy Archive Preserved</span>
+        ${(p.accolades.founderRelic.bonusChestPending || 0) > 0
+          ? `<button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-claim-founder-chest">🎁 Claim Remaining +${p.accolades.founderRelic.bonusChestPending} Coins</button>`
+          : `<span class="ss-badge ss-badge--prov">Legacy Archive Preserved</span>`}
       </div>
     ` : ""}
 
@@ -1002,7 +1009,10 @@ function renderCreatureSanctum() {
         const isSel = cr.id === cId;
         const isActive = cr.id === p.activeCreatureId;
         const miniSvg = engine
-          ? engine.renderCreatureSvg(cr.id, { stage: slot.stage, biomeSkin: slot.biomeSkin, equipped: slot.equipped, width: 96, height: 80 })
+          ? engine.renderCreatureSvg(cr.id, {
+              stage: slot.stage, biomeSkin: slot.biomeSkin, equipped: slot.equipped,
+              equippedRelic: getSubfieldRelic(slot.equippedRelic), width: 96, height: 80
+            })
           : "";
         return `
           <div class="ss-card" data-sanctum-select="${cr.id}" title="${esc(cr.tooltipLore)}"
@@ -1201,6 +1211,25 @@ function renderTrophyAndShop() {
             }).join("")}
           </tbody>
         </table>
+      </section>
+
+      <section class="ss-card" style="margin-bottom:1.1rem;">
+        <span class="ss-kicker">10 Specialized Subfield Mastery Meters (100% Unlocks Equippable Relic)</span>
+        <div class="ss-grid-2" style="margin-top:0.55rem;">
+          ${SUBFIELD_RELICS.map((r) => {
+            const pct = Math.min(100, Number(p.accolades?.subfieldMeters?.[r.id]) || 0);
+            const unlocked = (p.accolades?.unlockedRelics || []).includes(r.id) || pct >= 100;
+            return `
+              <div style="padding:0.55rem 0.7rem;border-radius:10px;background:rgba(15,23,42,0.75);border:1px solid ${unlocked ? r.color : "var(--ss-border)"};">
+                <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+                  <strong>${r.icon} ${esc(r.subfieldName)}</strong>
+                  <span style="color:${unlocked ? "#4ade80" : "var(--ss-muted)"};font-weight:700;">${unlocked ? `✓ ${esc(r.relicName)}` : `${pct}%`}</span>
+                </div>
+                <div class="ss-bar-track" style="height:6px;margin-top:0.35rem;"><div class="ss-bar-fill" style="width:${pct}%;background:${r.color};"></div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
       </section>
 
       <div class="ss-grid-2">
@@ -1494,6 +1523,18 @@ function render() {
   });
 
   /* Command Hub events */
+  root.querySelector("#hub-claim-founder-chest")?.addEventListener("click", () => {
+    const fr = state.profile.accolades?.founderRelic;
+    if (!fr || !(fr.bonusChestPending > 0)) return;
+    const bonus = fr.bonusChestPending;
+    fr.bonusChestPending = 0;
+    state.profile.coins = (state.profile.coins || 0) + bonus;
+    window.VCS_CREATURE_ENGINE?.playSfx("evolve");
+    showToast(`🎁 Founder's Relic Chest Claimed! +${bonus} Coins added!`);
+    render();
+    flushStudentProgress(state.profile, "shop_or_evolution");
+  });
+
   root.querySelector("#hub-warmup-btn")?.addEventListener("click", () => {
     state.expDomain = state.profile.activeCreatureId || "geo";
     state.expMode = "quickcheck";
@@ -2008,6 +2049,7 @@ async function boot() {
       const restored = await restoreStudentSession(saved.studentId, saved.pinHash);
       if (restored) {
         state.profile = restored;
+        state.expGrade = restored.grade || "6";
         applyTheme(restored.theme);
         const hashTab = (window.location.hash || "").replace("#", "");
         if (VALID_TABS.includes(hashTab)) state.tab = hashTab;
