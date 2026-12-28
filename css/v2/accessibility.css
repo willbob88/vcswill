@@ -156,10 +156,18 @@ html.vcs-a11y-contrast .ss-btn--teal {
   border: 2px solid #ffffff !important;
 }
 html.vcs-a11y-contrast .ss-chip.is-active,
-html.vcs-a11y-contrast .ss-nav-btn.is-active {
+html.vcs-a11y-contrast .ss-nav-btn.is-active,
+html.vcs-a11y-contrast .vcs-cam-pill.is-active {
   background: #fde047 !important;
   color: #000000 !important;
   border-color: #ffffff !important;
+}
+html.vcs-a11y-contrast .vcs-map-viewport {
+  border-color: #fde047 !important;
+  background: #000000 !important;
+}
+html.vcs-a11y-contrast .vcs-map-land {
+  stroke: #fde047 !important;
 }
 html.vcs-a11y-contrast a,
 html.vcs-a11y-contrast button {

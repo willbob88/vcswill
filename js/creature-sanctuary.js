@@ -68,7 +68,7 @@ import {
   recordActivityCompletion
 } from "./ss-rewards.js?v=17";
 
-import { mountGeoZoneArena } from "./ss-geo-arena.js?v=17";
+import { mountGeoZoneArena } from "./ss-geo-arena.js?v=18";
 import { mountBossArena } from "./ss-boss-arena.js?v=17";
 import { loadContentManifest, drawFreshItems, drawQuizArchiveItems, markItemServed } from "./ss-content-engine.js?v=17";
 
