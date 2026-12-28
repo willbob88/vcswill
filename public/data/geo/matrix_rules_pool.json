@@ -1,0 +1,126 @@
+[
+  {
+    "id": "mx_global_1",
+    "title": "Global Cartographer's Trial",
+    "rows": [
+      {
+        "id": "r_eu",
+        "label": "In Europe",
+        "rule": {
+          "field": "continent",
+          "op": "eq",
+          "value": "Europe"
+        }
+      },
+      {
+        "id": "r_as",
+        "label": "In Asia",
+        "rule": {
+          "field": "continent",
+          "op": "eq",
+          "value": "Asia"
+        }
+      },
+      {
+        "id": "r_af",
+        "label": "In Africa",
+        "rule": {
+          "field": "continent",
+          "op": "eq",
+          "value": "Africa"
+        }
+      }
+    ],
+    "cols": [
+      {
+        "id": "c_ll",
+        "label": "Landlocked",
+        "rule": {
+          "field": "landlocked",
+          "op": "eq",
+          "value": true
+        }
+      },
+      {
+        "id": "c_b4",
+        "label": "4+ Borders",
+        "rule": {
+          "field": "borders_gte",
+          "op": "gte",
+          "value": 4
+        }
+      },
+      {
+        "id": "c_red",
+        "label": "Red on Flag",
+        "rule": {
+          "field": "flag_color",
+          "op": "includes",
+          "value": "#DC2626"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mx_trade_2",
+    "title": "World Networks & Empires",
+    "rows": [
+      {
+        "id": "r_am",
+        "label": "In the Americas",
+        "rule": {
+          "field": "continent",
+          "op": "eq",
+          "value": "Americas"
+        }
+      },
+      {
+        "id": "r_eu2",
+        "label": "In Europe",
+        "rule": {
+          "field": "continent",
+          "op": "eq",
+          "value": "Europe"
+        }
+      },
+      {
+        "id": "r_as2",
+        "label": "In Asia",
+        "rule": {
+          "field": "continent",
+          "op": "eq",
+          "value": "Asia"
+        }
+      }
+    ],
+    "cols": [
+      {
+        "id": "c_isl",
+        "label": "Island Nation",
+        "rule": {
+          "field": "island",
+          "op": "eq",
+          "value": true
+        }
+      },
+      {
+        "id": "c_big",
+        "label": "Area > 200k km²",
+        "rule": {
+          "field": "area_gte",
+          "op": "gte",
+          "value": 200000
+        }
+      },
+      {
+        "id": "c_blue",
+        "label": "Blue on Flag",
+        "rule": {
+          "field": "flag_color",
+          "op": "includes",
+          "value": "#1D4ED8"
+        }
+      }
+    ]
+  }
+]

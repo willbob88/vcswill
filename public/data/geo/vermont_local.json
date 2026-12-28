@@ -1,0 +1,134 @@
+[
+  {
+    "id": "vt_montpelier",
+    "name": "Montpelier",
+    "kind": "capital",
+    "coords": [
+      -72.575,
+      44.26
+    ],
+    "county": "Washington",
+    "fact": "State capital of Vermont (smallest U.S. state capital by population) on the Winooski River."
+  },
+  {
+    "id": "vt_burlington",
+    "name": "Burlington",
+    "kind": "city",
+    "coords": [
+      -73.212,
+      44.476
+    ],
+    "county": "Chittenden",
+    "fact": "Vermont's largest city overlooking Lake Champlain and the Adirondack Mountains."
+  },
+  {
+    "id": "vt_vcs",
+    "name": "South Burlington (VCS)",
+    "kind": "landmark",
+    "coords": [
+      -73.171,
+      44.467
+    ],
+    "county": "Chittenden",
+    "fact": "Home of Vermont Commons School in the Champlain Valley!"
+  },
+  {
+    "id": "vt_champlain",
+    "name": "Lake Champlain",
+    "kind": "water",
+    "coords": [
+      -73.32,
+      44.55
+    ],
+    "county": "Chittenden/Grand Isle",
+    "fact": "120-mile glacial lake forming the border between Vermont, New York, and Quebec."
+  },
+  {
+    "id": "vt_mansfield",
+    "name": "Mount Mansfield",
+    "kind": "mountain",
+    "coords": [
+      -72.814,
+      44.544
+    ],
+    "county": "Lamoille/Chittenden",
+    "fact": "Highest peak in Vermont (4,393 ft) with rare alpine tundra along its ridgeline."
+  },
+  {
+    "id": "vt_camels_hump",
+    "name": "Camel's Hump",
+    "kind": "mountain",
+    "coords": [
+      -72.886,
+      44.319
+    ],
+    "county": "Washington/Chittenden",
+    "fact": "Iconic undeveloped Green Mountain peak featured on the Vermont state quarter."
+  },
+  {
+    "id": "vt_ct_river",
+    "name": "Connecticut River",
+    "kind": "river",
+    "coords": [
+      -72.32,
+      43.65
+    ],
+    "county": "Eastern Border",
+    "fact": "New England's longest river, forming Vermont's entire eastern border with New Hampshire."
+  },
+  {
+    "id": "vt_bennington",
+    "name": "Bennington",
+    "kind": "town",
+    "coords": [
+      -73.197,
+      42.878
+    ],
+    "county": "Bennington",
+    "fact": "Site of the 1777 Revolutionary War Battle of Bennington monument in southern Vermont."
+  },
+  {
+    "id": "vt_brattleboro",
+    "name": "Brattleboro",
+    "kind": "town",
+    "coords": [
+      -72.558,
+      42.851
+    ],
+    "county": "Windham",
+    "fact": "Historic southeastern Vermont river town near the Massachusetts and New Hampshire borders."
+  },
+  {
+    "id": "vt_middlebury",
+    "name": "Middlebury",
+    "kind": "town",
+    "coords": [
+      -73.167,
+      44.015
+    ],
+    "county": "Addison",
+    "fact": "Champlain Valley agricultural and college town along Otter Creek."
+  },
+  {
+    "id": "vt_stowe",
+    "name": "Stowe",
+    "kind": "town",
+    "coords": [
+      -72.687,
+      44.465
+    ],
+    "county": "Lamoille",
+    "fact": "Mountain valley town nestled beside Smugglers' Notch and Mount Mansfield."
+  },
+  {
+    "id": "vt_rutland",
+    "name": "Rutland",
+    "kind": "city",
+    "coords": [
+      -72.973,
+      43.611
+    ],
+    "county": "Rutland",
+    "fact": "Historic 'Marble City' railroad crossroads in central-western Vermont."
+  }
+]

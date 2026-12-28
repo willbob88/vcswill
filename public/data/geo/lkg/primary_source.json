@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "geo",
+  "mode": "primary_source",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_geo_psd-geo-1",
+      "content_hash": "sha256_7a68a2620a50d255df9cc07428f4f1f16f93cc098a0d793473d1a7f4f40edb58",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-maps",
+      "mode": "primary_source",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 13.9,
+        "scaffolded_summary": "In making this representation of the world we have progressively increased the degrees of latitude toward each pole so that a..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Mercator's 1569 World Chart vs. Equal-Area Mapping",
+        "sourceA": {
+          "label": "Source A — Gerardus Mercator's 1569 Chart Legend (Adapted)",
+          "meta": "Flemish cartographer, Duisburg, 1569 — Designed for ocean navigators",
+          "excerpt": "In making this representation of the world we have progressively increased the degrees of latitude toward each pole so that a navigator's compass course appears as a straight line across the sea."
+        },
+        "sourceB": {
+          "label": "Source B — Modern Equal-Area Atlas Note",
+          "meta": "Cartographic Commentary (USGS / C3)",
+          "excerpt": "On a Mercator chart, Greenland appears roughly the same size as all of Africa, even though Africa's true land area is about fourteen times larger than Greenland's."
+        },
+        "prompt": "Corroborating Source A and Source B, why is it misleading to use a Mercator wall map to compare the territorial size of countries?",
+        "choices": [
+          "Mercator intentionally stretched high-latitude areas to keep compass bearings straight for sailors, which severely exaggerates landmasses near the poles.",
+          "Mercator did not know Africa existed south of the Equator in 1569.",
+          "Equal-area maps are only accurate for oceans and cannot depict continents.",
+          "Greenland's ice sheet has shrunk fourteen times since 1569."
+        ],
+        "answerIndex": 0,
+        "explain": "Sourcing Mercator's purpose (ocean navigation) explains the distortion: it was a brilliant sailing tool, not a fair size-comparison map."
+      }
+    },
+    {
+      "item_id": "ss_geo_psd-geo-2",
+      "content_hash": "sha256_c324b649347564faf6faa0f074b91f95258647ee8e4241cfb77b8bfe431fc600",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-vermont",
+      "mode": "primary_source",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.6,
+        "scaffolded_summary": "Every drop of rainfall or snowmelt in a drainage basin flows downhill through streams, soil, and storm drains toward one shared outlet...."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "USGS Water Science",
+        "license": "Public Domain",
+        "attribution": "USGS Water Science (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Lake Champlain Watershed: Upstream Farms & Downstream Algal Blooms",
+        "sourceA": {
+          "label": "Source A — USGS Watershed Definition",
+          "meta": "U.S. Geological Survey Educational Brief",
+          "excerpt": "Every drop of rainfall or snowmelt in a drainage basin flows downhill through streams, soil, and storm drains toward one shared outlet."
+        },
+        "sourceB": {
+          "label": "Source B — Lake Champlain Basin Report Summary",
+          "meta": "Regional Water Quality Monitoring (Public Data)",
+          "excerpt": "Excess phosphorus from urban stormwater, paved parking lots, and agricultural runoff dozens of miles inland feeds summer cyanobacteria blooms along shallow lake bays."
+        },
+        "prompt": "Using both sources, why can a lakeside town not solve Lake Champlain water quality strictly by regulating its own shoreline?",
+        "choices": [
+          "Because runoff from inland towns across the entire watershed flows downhill into the lake, requiring basin-wide cooperation.",
+          "Because Lake Champlain receives water exclusively from underground ocean tunnels.",
+          "Because rainwater evaporates before touching inland roads or farms.",
+          "Because phosphorus only enters water from winter snowfall."
+        ],
+        "answerIndex": 0,
+        "explain": "Watershed geography connects inland land-use choices directly to downstream ecosystems across town and state borders."
+      }
+    },
+    {
+      "item_id": "ss_geo_psd-geo-3",
+      "content_hash": "sha256_52de5d20762a00e5b7000f3ba8c9ac2cc6625a00f66df2fd26f86d21fa546cf2",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-borders",
+      "mode": "primary_source",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Any Power which henceforth takes possession of a tract of land on the coasts of the African continent shall notify the other Signatory..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "sourcing",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "The Berlin Conference General Act (1885) & Partitioned Africa",
+        "sourceA": {
+          "label": "Source A — General Act of the Berlin Conference (Feb 1885)",
+          "meta": "Signed by 14 European powers and the U.S. — Zero African representatives invited",
+          "excerpt": "Any Power which henceforth takes possession of a tract of land on the coasts of the African continent shall notify the other Signatory Powers of the present Act."
+        },
+        "sourceB": {
+          "label": "Source B — Post-Independence African Geographer's Analysis",
+          "meta": "Comparative Political Geography (OER)",
+          "excerpt": "Over forty percent of modern African international borders follow straight geometric lines that sliced directly through existing Somali, Maasai, Bakongo, and Yoruba homelands."
+        },
+        "prompt": "What does sourcing the attendees of the 1885 Berlin Conference alongside Source B reveal about modern African political geography?",
+        "choices": [
+          "European diplomats prioritized avoiding war with one another over respecting African sovereignty, leaving superimposed borders that divided communities.",
+          "African monarchs convened the Berlin Conference to standardize railway gauges.",
+          "Straight borders were drawn along ancient riverbeds that dried up in 1900.",
+          "The Berlin Conference immediately granted full independence to all African nations."
+        ],
+        "answerIndex": 0,
+        "explain": "Sourcing who was in the room (and who was excluded) explains why colonial cartography created enduring geopolitical fault lines."
+      }
+    },
+    {
+      "item_id": "ss_geo_dpla_champlain_canal",
+      "content_hash": "sha256_dcdf082186a2006161ee2dc0f5780c84a3908db411472f81bb7e677064a03bb8",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-vermont",
+      "mode": "primary_source",
+      "grade_bands": [
+        6,
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.5,
+        "scaffolded_summary": "With the opening of the Champlain Canal connecting Lake Champlain southward to the Hudson River, sloops and canal boats now carry..."
+      },
+      "bloom_level": 4,
+      "c3_dimension": "D3",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Burlington Harbor, Lake Champlain, Vermont",
+        "repository_location": "Digital Public Library of America / Vermont Digital Archive"
+      },
+      "provenance": {
+        "source_name": "Digital Public Library of America (DPLA)",
+        "license": "Public Domain",
+        "attribution": "Digital Public Library of America (Public Domain)",
+        "canonical_url": "https://dp.la/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "title": "Champlain Canal (1823): Linking Vermont's Timber & Marble to New York City",
+        "sourceA": {
+          "label": "Source A — 1823 Lake Champlain Shipping Notice (DPLA Public Domain)",
+          "meta": "Burlington waterfront commercial ledger",
+          "excerpt": "With the opening of the Champlain Canal connecting Lake Champlain southward to the Hudson River, sloops and canal boats now carry Vermont lumber, wool, and marble directly to Albany and New York Harbor."
+        },
+        "sourceB": {
+          "label": "Source B — Geographic Impact Note",
+          "meta": "New England Economic Geography",
+          "excerpt": "Before 1823, Lake Champlain drained exclusively north toward Montreal; engineering the 60-mile canal reversed Vermont's primary commercial orientation southward toward U.S. Atlantic ports."
+        },
+        "prompt": "How did the 1823 Champlain Canal demonstrate human-environment interaction transforming Vermont's economic geography?",
+        "choices": [
+          "By digging an artificial waterway over the watershed divide, engineers connected Vermont's north-flowing lake to the south-flowing Hudson River market.",
+          "The canal drained Lake Champlain completely to create flat farmland.",
+          "The canal connected Vermont directly to the Pacific Ocean.",
+          "It halted all boat traffic between Burlington and New York."
+        ],
+        "answerIndex": 0,
+        "explain": "Canals overcome natural watershed divides, rapidly reshaping regional trade corridors, town growth, and land use."
+      }
+    }
+  ]
+}

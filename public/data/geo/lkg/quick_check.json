@@ -1,0 +1,451 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "geo",
+  "mode": "quick_check",
+  "generated_at": "2026-12-28",
+  "items": [
+    {
+      "item_id": "ss_geo_qc-geo-1",
+      "content_hash": "sha256_2d23c80c78abbb1be1ef82c5554bcb192fd2322f65df49c8e1a2312425454eb4",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-maps",
+      "mode": "quick_check",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Why does every flat world map (such as Mercator or Robinson) contain some distortion? Every map projection trades off accuracy in at..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "close_reading",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "USGS / C3 Framework",
+        "license": "Public Domain",
+        "attribution": "USGS / C3 Framework (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why does every flat world map (such as Mercator or Robinson) contain some distortion?",
+        "choices": [
+          "Flattening a curved 3D sphere onto a 2D plane inevitably stretches area, shape, distance, or direction.",
+          "Cartographers intentionally hide mountain ranges to keep maps easy to print.",
+          "Earth's continents drift several hundred miles every decade, making maps outdated overnight.",
+          "Only satellite cameras can show latitude lines accurately on flat paper."
+        ],
+        "answerIndex": 0,
+        "explain": "Every map projection trades off accuracy in at least one geometric property—Mercator preserves compass angles for sailing but dramatically inflates Greenland and polar regions."
+      }
+    },
+    {
+      "item_id": "ss_geo_qc-geo-2",
+      "content_hash": "sha256_595b886c830bf8399fda6651cfc30be09c95567847badae51e073920936f4f4b",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-vermont",
+      "mode": "quick_check",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 9.5,
+        "scaffolded_summary": "Which major watershed drains western Vermont—including South Burlington and the Winooski River—northward toward the St. Lawrence River?..."
+      },
+      "bloom_level": 1,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "USGS Water Science",
+        "license": "Public Domain",
+        "attribution": "USGS Water Science (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Which major watershed drains western Vermont—including South Burlington and the Winooski River—northward toward the St. Lawrence River?",
+        "choices": [
+          "The Lake Champlain Basin",
+          "The Connecticut River Basin",
+          "The Hudson Bay Tundra Basin",
+          "The Chesapeake Estuary Basin"
+        ],
+        "answerIndex": 0,
+        "explain": "Western Vermont rivers such as the Winooski, Lamoille, and Otter Creek flow into Lake Champlain, which drains north via the Richelieu River into the St. Lawrence."
+      }
+    },
+    {
+      "item_id": "ss_geo_qc-geo-3",
+      "content_hash": "sha256_26a69ec48719809e7c12dea2b78a96cef4d86ffc3189e879dcd8799069682442",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-landforms",
+      "mode": "quick_check",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.1,
+        "scaffolded_summary": "How does a mountain range create a 'rain shadow' desert on its leeward (downwind) side? Orographic lift forces moist air upward to cool..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "USGS / Geography for Life",
+        "license": "Public Domain",
+        "attribution": "USGS / Geography for Life (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How does a mountain range create a 'rain shadow' desert on its leeward (downwind) side?",
+        "choices": [
+          "Moist air rises and drops precipitation on the windward slope, leaving dry air to descend on the opposite side.",
+          "Mountain peaks block sunlight all year so clouds cannot form downwind.",
+          "Ocean currents reverse direction whenever they touch a coastal mountain chain.",
+          "Glaciers absorb all rainfall before it can reach lower valleys."
+        ],
+        "answerIndex": 0,
+        "explain": "Orographic lift forces moist air upward to cool and condense on the windward slope, creating arid rain shadows like the Great Basin east of the Sierra Nevada or the Gobi north of the Himalayas."
+      }
+    },
+    {
+      "item_id": "ss_geo_qc-geo-4",
+      "content_hash": "sha256_d9d7afa2553879318aaa99bd3b9eeaac27b3483b6a6d367bb0f8c6d6b1f7f4c3",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-hei",
+      "mode": "quick_check",
+      "grade_bands": [
+        6
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 11.4,
+        "scaffolded_summary": "Terrace farming in the Andes Mountains and rice paddies in Southeast Asia are classic examples of which geographic theme? Terracing..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Terrace farming in the Andes Mountains and rice paddies in Southeast Asia are classic examples of which geographic theme?",
+        "choices": [
+          "Human-environment interaction: modifying steep landscapes to retain water and grow crops.",
+          "Absolute location: measuring exact longitude west of Greenwich.",
+          "Superimposed borders: dividing nations along straight geometric lines.",
+          "Suburban sprawl: expanding highway rings around coastal megacities."
+        ],
+        "answerIndex": 0,
+        "explain": "Terracing slows soil erosion and traps rainwater on steep slopes, showing how societies adapt to and reshape physical terrain."
+      }
+    },
+    {
+      "item_id": "ss_geo_qc-geo-5",
+      "content_hash": "sha256_ebd5d17b3c8496805af44e7540123ab2406b254604ee32632e3c06a8999c5ec2",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-trade",
+      "mode": "quick_check",
+      "grade_bands": [
+        8
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "How did seasonal monsoon winds shape Indian Ocean trade networks before steamships? Predictable monsoon reversals turned the Indian..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "OER Project",
+        "license": "CC BY 4.0",
+        "attribution": "OER Project (CC BY 4.0)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "How did seasonal monsoon winds shape Indian Ocean trade networks before steamships?",
+        "choices": [
+          "Predictable wind reversals allowed merchants to sail reliably between East Africa, Arabia, India, and Southeast Asia in set seasons.",
+          "Monsoons permanently blocked ships from crossing the Arabian Sea, forcing all trade overland.",
+          "Monsoon winds only blew westward, so ships could never return to India.",
+          "Monsoons froze Indian Ocean ports for six months each winter."
+        ],
+        "answerIndex": 0,
+        "explain": "Predictable monsoon reversals turned the Indian Ocean into a dependable maritime highway and fostered multicultural merchant diaspora communities in port cities."
+      }
+    },
+    {
+      "item_id": "ss_geo_qc-geo-6",
+      "content_hash": "sha256_9431bb0e52af40c174a4501dca0d93cb872e6ea139f16bad52ef072def07f0b4",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-migration",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.7,
+        "scaffolded_summary": "In migration geography, which of the following is an example of a 'push factor'? Push factors compel people to leave their origin..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "In migration geography, which of the following is an example of a 'push factor'?",
+        "choices": [
+          "Prolonged drought, famine, or armed conflict forcing families to leave their home region.",
+          "Higher wages and affordable farmland in a destination city.",
+          "Religious freedom guaranteed by a neighboring country's constitution.",
+          "Family networks already settled in a welcoming port town."
+        ],
+        "answerIndex": 0,
+        "explain": "Push factors compel people to leave their origin (conflict, drought, persecution), whereas pull factors attract migrants to a destination (jobs, safety, family ties)."
+      }
+    },
+    {
+      "item_id": "ss_geo_qc-geo-7",
+      "content_hash": "sha256_00498d77599566d1b5887f61acada4721fc3c0acbb7dd03a7a731a8bc0d1e823",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-urban",
+      "mode": "quick_check",
+      "grade_bands": [
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "Why have many of the world's largest megacities historically developed along river deltas and natural harbors? Access to navigable..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "C3 Framework",
+        "license": "Open Educational Resource",
+        "attribution": "C3 Framework (Open Educational Resource)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "Why have many of the world's largest megacities historically developed along river deltas and natural harbors?",
+        "choices": [
+          "Freshwater, fertile alluvial soil, and low-cost water transport supported dense trade and food supplies.",
+          "Deltas are completely immune to seasonal flooding and storm surges.",
+          "Inland mountains are legally off-limits to permanent towns.",
+          "Harbors generate electricity automatically without infrastructure."
+        ],
+        "answerIndex": 0,
+        "explain": "Access to navigable waterways and productive agricultural hinterlands lowered transport costs and anchored commercial hubs—though coastal deltas also face climate risks today."
+      }
+    },
+    {
+      "item_id": "ss_geo_qc-geo-8",
+      "content_hash": "sha256_a49d556cc0a1cf07f6aace53595a2f6c7bfa0ca1aa7680bf682e729afe4af23e",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-borders",
+      "mode": "quick_check",
+      "grade_bands": [
+        12
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 14,
+        "scaffolded_summary": "What is a 'superimposed boundary' in political geography? Superimposed borders—such as many drawn during the 1884–1885 Berlin Conference..."
+      },
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "historical_skill": "contextualization",
+      "geo_anchor": {
+        "origin_coords": [
+          44.4759,
+          -73.2121
+        ],
+        "origin_label": "Lake Champlain & Global Cartography",
+        "repository_location": "USGS / Natural Earth Open Data"
+      },
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "attribution": "Library of Congress (Public Domain)",
+        "canonical_url": "https://vcswill.com/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "What is a 'superimposed boundary' in political geography?",
+        "choices": [
+          "A border drawn by an outside power that ignores existing ethnic, linguistic, or cultural communities on the ground.",
+          "A natural mountain ridge that separates two ancient kingdoms.",
+          "A maritime trade lane agreed upon by coastal fishing towns.",
+          "A historical wall that no longer serves any political function."
+        ],
+        "answerIndex": 0,
+        "explain": "Superimposed borders—such as many drawn during the 1884–1885 Berlin Conference in Africa—often split communities across states and fueled long-term geopolitical conflict."
+      }
+    },
+    {
+      "item_id": "ss_geo_oer_climate_adapt",
+      "content_hash": "sha256_deb4b0e08e33ff251bfd917a6b4a02c51a9aa3acef926a6f016807edffb14f5a",
+      "status": "published",
+      "domain_id": "geo",
+      "topic_id": "geo-hei",
+      "mode": "quick_check",
+      "grade_bands": [
+        6,
+        8,
+        9
+      ],
+      "reading_level": {
+        "flesch_kincaid_grade": 12.6,
+        "scaffolded_summary": "After severe river flooding in narrow mountain valleys like Vermont's Winooski Valley, which land-use strategy best reduces future flood..."
+      },
+      "bloom_level": 3,
+      "c3_dimension": "D2",
+      "historical_skill": "spatial_analysis",
+      "geo_anchor": {
+        "origin_coords": [
+          44.2601,
+          -72.5754
+        ],
+        "origin_label": "Winooski River Floodplain, Vermont",
+        "repository_location": "OER Commons / Open Geography"
+      },
+      "provenance": {
+        "source_name": "OER Commons / OASIS",
+        "license": "CC BY 4.0",
+        "attribution": "OER Commons K-12 Social Studies (CC BY 4.0)",
+        "canonical_url": "https://oercommons.org/",
+        "last_verified": "2026-12-28"
+      },
+      "freshness": {
+        "ingested_at": "2026-12-28",
+        "times_served_bucket": 0,
+        "freshness_score": 100
+      },
+      "payload": {
+        "prompt": "After severe river flooding in narrow mountain valleys like Vermont's Winooski Valley, which land-use strategy best reduces future flood damage?",
+        "choices": [
+          "Restoring upstream wetlands and riparian floodplains so water can spread and slow naturally before reaching downtown centers.",
+          "Paving over all valley meadows with asphalt parking lots.",
+          "Removing every culvert and drainage channel near hillside roads.",
+          "Building taller concrete walls directly inside the narrowest river bend."
+        ],
+        "answerIndex": 0,
+        "explain": "Wetlands act like natural sponges, absorbing peak stormwater runoff and lowering flood crests downstream."
+      }
+    }
+  ]
+}

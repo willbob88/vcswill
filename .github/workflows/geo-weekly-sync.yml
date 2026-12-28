@@ -1,0 +1,85 @@
+name: GEO Zone Weekly Autonomous Sync & 14-Gate Validator
+
+on:
+  schedule:
+    - cron: "0 4 * * 0" # Every Sunday at 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: geo-weekly-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Stage upstream GEO Zone datasets into temp directory
+        run: node --experimental-strip-types scripts/geo/syncSources.ts --staging tmp/geo_staging
+
+      - name: Run 14 Automated Integrity Gates on staging
+        id: validate
+        continue-on-error: true
+        run: |
+          node --experimental-strip-types scripts/geo/validateGeoSuite.ts --dir tmp/geo_staging > geo-gate-report.json
+          cat geo-gate-report.json
+
+      - name: Run Single-Location Route Integrity & Poison-Test Self-Check
+        id: route_check
+        if: steps.validate.outcome == 'success'
+        continue-on-error: true
+        run: |
+          node --experimental-strip-types tests/geo-single-location.test.ts
+          node --experimental-strip-types scripts/geo/validateGeoSuite.ts --test-poison
+
+      - name: Atomic Publish (rotate previous production -> lkg/)
+        if: steps.validate.outcome == 'success' && steps.route_check.outcome == 'success'
+        run: |
+          node --experimental-strip-types scripts/geo/syncSources.ts --publish
+          rm -rf tmp/geo_staging
+          if [ -n "$(git status --porcelain public/data/geo)" ]; then
+            git config user.name "vcs-geo-bot"
+            git config user.email "vcs-geo-bot@users.noreply.github.com"
+            git add public/data/geo
+            git commit -m "chore(geo): weekly verified GEO Zone data & LKG sync [skip ci]"
+            git push
+          else
+            echo "No GEO Zone data diff; production already up to date."
+          fi
+
+      - name: Auto-close geo-auto-heal issue on clean pass
+        if: steps.validate.outcome == 'success' && steps.route_check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ISSUE_NUM=$(gh issue list --label geo-auto-heal --state open --json number --jq '.[0].number // empty')
+          if [ -n "$ISSUE_NUM" ]; then
+            gh issue close "$ISSUE_NUM" --comment "All 14 GEO Zone integrity gates passed cleanly; auto-closing."
+          fi
+
+      - name: Safe Freeze & Deduplicated geo-auto-heal Issue on Gate Failure
+        if: steps.validate.outcome != 'success' || steps.route_check.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf tmp/geo_staging
+          BODY="### GEO Auto-Heal Gatekeeper Blocked Publish (Production Frozen on LKG)\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\n\`\`\`json\n$(cat geo-gate-report.json 2>/dev/null || echo 'Validation failed')\n\`\`\`"
+          ISSUE_NUM=$(gh issue list --label geo-auto-heal --state open --json number --jq '.[0].number // empty')
+          if [ -n "$ISSUE_NUM" ]; then
+            gh issue comment "$ISSUE_NUM" --body "$BODY"
+          else
+            gh label create geo-auto-heal --color B60205 --description "Automated GEO Zone self-healing alert" 2>/dev/null || true
+            gh issue create --title "GEO Zone Auto-Heal: Sync Gate Failure" --label geo-auto-heal --body "$BODY"
+          fi
+          exit 1

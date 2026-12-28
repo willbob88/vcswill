@@ -34,6 +34,8 @@ import {
 import { GlobalFXStage } from "./graphics/globalFXStage.js?v=14";
 import { attachPointerPhysics } from "./graphics/pointerFX.js?v=14";
 import { synthAudio } from "./audio/synthEngine.js?v=14";
+import { loadGeoDataset, getGeoHealthStatus } from "./geo/geoLoader.js?v=15";
+import { getFogOfWarStats, getWeakSpotQueue } from "./geo/geoFsrs.js?v=15";
 
 import {
   SS_DOMAINS,
@@ -1022,7 +1024,39 @@ function renderExpActivityPanel() {
   `;
 }
 
+function renderGeoSmartPortalCard() {
+  const p = state.profile;
+  const gStat = p.domainStats?.geo || { right: 0, wrong: 0 };
+  const tot = (gStat.right || 0) + (gStat.wrong || 0);
+  const acc = tot ? Math.round((gStat.right / tot) * 100) : 0;
+  const fog = getFogOfWarStats(p, 198);
+  const weakCount = getWeakSpotQueue(p, []).length;
+
+  return `
+    <div class="ss-card ss-card--gold ss-hero-glass" data-tilt-card>
+      <span class="ss-kicker">GEO Zone Smart Portal · Single Unified Geography Arena</span>
+      <h3 class="ss-title" style="margin:0.15rem 0 0.45rem;">🌍 All Geography Practice Lives in the GEO Zone</h3>
+      <p style="color:var(--ss-muted);font-size:0.86rem;margin:0 0 0.85rem;">
+        To keep your 3D Globe, Fog-of-War World Atlas, FSRS Weak-Spot Radar, and Terrapin-Atlas Biome Skins 100% synced, every geography activity launches directly in the unified <strong>GEO Zone</strong>.
+      </p>
+      <div class="ss-grid-3" style="margin-bottom:0.9rem;">
+        <div class="ss-card" style="padding:0.65rem;"><div style="font-size:0.72rem;color:var(--ss-muted);">GEO Accuracy</div><strong style="font-size:1.25rem;color:#2dd4bf;">${tot ? `${acc}%` : "New"}</strong></div>
+        <div class="ss-card" style="padding:0.65rem;"><div style="font-size:0.72rem;color:var(--ss-muted);">Fog-of-War Atlas</div><strong style="font-size:1.25rem;color:#fde047;">${fog.pct}% (${fog.count}/${fog.total})</strong></div>
+        <div class="ss-card" style="padding:0.65rem;"><div style="font-size:0.72rem;color:var(--ss-muted);">FSRS Weak Spots</div><strong style="font-size:1.25rem;color:#fb7185;">${weakCount} due</strong></div>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" class="ss-btn ss-btn--gold" data-geo-portal-preset="daily">🌟 Launch Daily Voyage</button>
+        <button type="button" class="ss-btn ss-btn--teal" data-geo-portal-preset="expedition">🧭 Expedition Modes (6)</button>
+        <button type="button" class="ss-btn" data-geo-portal-preset="needs_work">🎯 Repair Weak Spots (+50 🪙)</button>
+        <button type="button" class="ss-btn" data-geo-portal-preset="vermont">🍁 Vermont &amp; NE Lab</button>
+        <button type="button" class="ss-btn" data-geo-portal-preset="relic">🏛️ Time &amp; Place Relics</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderExpZone() {
+  const isGeoPortal = state.expDomain === "geo";
   return `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
       <div>
@@ -1041,23 +1075,30 @@ function renderExpZone() {
     <div class="ss-chip-row">
       ${SS_DOMAINS.map((d) => `
         <button type="button" class="ss-chip ${state.expDomain === d.id ? "is-active" : ""}" data-exp-domain="${d.id}">
-          ${d.icon} ${esc(d.shortName)}
+          ${d.icon} ${esc(d.shortName)}${d.id === "geo" ? " → GEO Zone" : ""}
         </button>
       `).join("")}
     </div>
 
-    <div class="ss-chip-row">
-      <button type="button" class="ss-chip ${state.expMode === "quickcheck" ? "is-active" : ""}" data-exp-mode="quickcheck">⚡ Quick Checks</button>
-      <button type="button" class="ss-chip ${state.expMode === "deck" ? "is-active" : ""}" data-exp-mode="deck">🗂️ Study Decks</button>
-      <button type="button" class="ss-chip ${state.expMode === "primary" ? "is-active" : ""}" data-exp-mode="primary">🔎 Primary Source Detective</button>
-      <button type="button" class="ss-chip ${state.expMode === "qforge" ? "is-active" : ""}" data-exp-mode="qforge">⚒️ Question Forge</button>
-      <button type="button" class="ss-chip ${state.expMode === "routine" ? "is-active" : ""}" data-exp-mode="routine">💡 Project Zero Routines</button>
-    </div>
+    ${isGeoPortal ? `
+      <div class="ss-geo-layout">
+        <div>${renderGeoSmartPortalCard()}</div>
+        ${renderBloomsPyramidWidget()}
+      </div>
+    ` : `
+      <div class="ss-chip-row">
+        <button type="button" class="ss-chip ${state.expMode === "quickcheck" ? "is-active" : ""}" data-exp-mode="quickcheck">⚡ Quick Checks</button>
+        <button type="button" class="ss-chip ${state.expMode === "deck" ? "is-active" : ""}" data-exp-mode="deck">🗂️ Study Decks</button>
+        <button type="button" class="ss-chip ${state.expMode === "primary" ? "is-active" : ""}" data-exp-mode="primary">🔎 Primary Source Detective</button>
+        <button type="button" class="ss-chip ${state.expMode === "qforge" ? "is-active" : ""}" data-exp-mode="qforge">⚒️ Question Forge</button>
+        <button type="button" class="ss-chip ${state.expMode === "routine" ? "is-active" : ""}" data-exp-mode="routine">💡 Project Zero Routines</button>
+      </div>
 
-    <div class="ss-geo-layout">
-      <div>${renderExpActivityPanel()}</div>
-      ${renderBloomsPyramidWidget()}
-    </div>
+      <div class="ss-geo-layout">
+        <div>${renderExpActivityPanel()}</div>
+        ${renderBloomsPyramidWidget()}
+      </div>
+    `}
   `;
 }
 
@@ -1533,6 +1574,22 @@ function renderTeacherDrawer() {
           </div>
         </div>
 
+        <div class="ss-card" style="margin-bottom:0.9rem;">
+          <span class="ss-kicker">GEO Zone Self-Healing Data Health</span>
+          ${(() => {
+            const gh = getGeoHealthStatus();
+            return `
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.3rem 0.6rem;font-size:0.75rem;margin:0.4rem 0 0.6rem;">
+                <div>Source: <strong style="color:${gh.source === "lkg_fallback" ? "#fde047" : "#4ade80"};">${esc(gh.source)}</strong></div>
+                <div>Version: <strong>${esc(gh.version)}</strong></div>
+                <div>Countries: <strong>${gh.countryCount || 198} (${gh.microstateCount || 30} beacons)</strong></div>
+                <div>Synced: <strong>${esc(String(gh.syncedAt || "—").slice(0, 10))}</strong></div>
+              </div>
+              <button type="button" class="ss-btn ss-btn--sm" id="geo-force-reload-manifest">🔄 Force Reload Fresh Manifest</button>
+            `;
+          })()}
+        </div>
+
         <button type="button" class="ss-btn ss-btn--gold" style="width:100%;" id="teacher-open-full">Open Full Firebase Teacher Admin &rarr;</button>
       </div>
     </div>
@@ -1770,7 +1827,8 @@ function render() {
   root.querySelectorAll("[data-bounty-launch]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const [dId, mode] = btn.dataset.bountyLaunch.split(":");
-      if (mode === "geo") {
+      if (dId === "geo" || mode === "geo") {
+        state.geoPreset = { pillar: "atlas", flavor: "find", repairWeakSpots: true };
         navigateTab("geo");
       } else {
         state.expDomain = dId;
@@ -2012,12 +2070,40 @@ function render() {
   });
   root.querySelector("#pz-reset-btn")?.addEventListener("click", () => { state.pzSubmitted = false; state.pzInputs = {}; render(); });
 
+  /* GEO Smart Portal Deep-Link Presets & Teacher Manifest Reload */
+  root.querySelectorAll("[data-geo-portal-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.geoPortalPreset;
+      if (k === "daily") state.geoPreset = { pillar: "daily" };
+      else if (k === "expedition") state.geoPreset = { pillar: "expedition", expMode: "silhouette" };
+      else if (k === "needs_work") state.geoPreset = { pillar: "atlas", flavor: "find", repairWeakSpots: true };
+      else if (k === "vermont") state.geoPreset = { pillar: "atlas", flavor: "vermont" };
+      else if (k === "relic") state.geoPreset = { pillar: "relic" };
+      else state.geoPreset = null;
+      synthAudio.playClick();
+      navigateTab("geo");
+    });
+  });
+
+  root.querySelector("#geo-force-reload-manifest")?.addEventListener("click", async () => {
+    try {
+      const b = await loadGeoDataset({ forceReload: true });
+      showToast(`GEO Manifest reloaded (${b.health.source} · ${b.countries.length} countries)`);
+      render();
+    } catch {
+      showToast("GEO Manifest reload failed — LKG protection active", true);
+    }
+  });
+
   /* GEO Zone Mount */
   if (state.tab === "geo") {
     const geoHost = root.querySelector("#ss-geo-mount");
+    const presetToUse = state.geoPreset || null;
+    state.geoPreset = null;
     mountGeoZoneArena({
       hostEl: geoHost,
       profile: state.profile,
+      preset: presetToUse,
       onGeoComplete: async (payload) => {
         const res = recordActivityCompletion(state.profile, {
           domainId: "geo",
@@ -2027,8 +2113,8 @@ function render() {
           c3Dimension: "D2",
           rightCount: payload.rightCount,
           totalCount: payload.totalCount,
-          baseXp: 55,
-          baseCoins: 30,
+          baseXp: payload.baseXp || 45,
+          baseCoins: payload.baseCoins || 25,
           biomeUnlock: payload.biomeUnlock
         });
         celebrateReward(res);
