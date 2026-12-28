@@ -859,22 +859,46 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
       render();
     });
 
-    /* Drag-to-rotate 3D Globe */
+    const COUNTRY_ALIASES = {
+      uk: "GBR", britain: "GBR", "great britain": "GBR", england: "GBR",
+      usa: "USA", us: "USA", america: "USA", "united states of america": "USA",
+      "ivory coast": "CIV", "cote d'ivoire": "CIV", "czech republic": "CZE",
+      burma: "MMR", swaziland: "SWZ", holland: "NLD", "south korea": "KOR",
+      "north korea": "PRK", uae: "ARE", drc: "COD", "cape verde": "CPV",
+      turkiye: "TUR", "türkiye": "TUR"
+    };
+    function findCountryByQuery(raw) {
+      const q = String(raw || "").trim().toLowerCase();
+      if (!q || !dataset) return null;
+      if (COUNTRY_ALIASES[q]) return dataset.byIso3.get(COUNTRY_ALIASES[q]) || null;
+      return dataset.countries.find((c) =>
+        c.name.toLowerCase() === q ||
+        c.iso_a3.toLowerCase() === q ||
+        c.iso_a2.toLowerCase() === q ||
+        (c.alt_names || []).includes(q)
+      ) || null;
+    }
+
+    /* Drag-to-rotate 3D Globe (zero-leak pointerup attached only during active drag) */
     const globeSvg = hostEl.querySelector("#vcs-geo-globe");
     if (globeSvg && projection === "globe") {
-      let dragging = false, sx = 0, sy = 0;
+      let dragging = false, sx = 0, sy = 0, lastMove = 0;
+      const onUp = () => { dragging = false; window.removeEventListener("pointerup", onUp); };
       globeSvg.addEventListener("pointerdown", (e) => {
         if (e.target.dataset?.globeIso) return;
         dragging = true; sx = e.clientX; sy = e.clientY;
+        window.addEventListener("pointerup", onUp);
       });
       globeSvg.addEventListener("pointermove", (e) => {
         if (!dragging) return;
+        const now = performance.now();
+        if (now - lastMove < 28) return;
+        lastMove = now;
         rotLon = ((rotLon - (e.clientX - sx) * 0.45 + 540) % 360) - 180;
         rotLat = Math.max(-65, Math.min(65, rotLat + (e.clientY - sy) * 0.35));
         sx = e.clientX; sy = e.clientY;
         render();
       });
-      window.addEventListener("pointerup", () => { dragging = false; }, { once: true });
     }
 
     /* Clickable territory beacons on globe */
@@ -890,6 +914,12 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
           render();
         } else if (pillar === "expedition" && expMode === "heatglobe" && heatState && !heatState.solved) {
           submitHeatGuess(c);
+        } else if (pillar === "atlas" && atlasState && !atlasState.answered && atlasState.kind === "find") {
+          const btn = hostEl.querySelector(`[data-atlas-pick="${iso3}"]`);
+          if (btn) btn.click();
+        } else if (pillar === "relic" && relicState && !relicState.answered) {
+          const btn = hostEl.querySelector(`[data-relic-pick="${iso3}"]`);
+          if (btn) btn.click();
         }
       });
     });
@@ -909,9 +939,8 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     });
 
     /* Silhouette Voyager */
-    hostEl.querySelector("#sil-guess-btn")?.addEventListener("click", () => {
-      const val = (hostEl.querySelector("#sil-input")?.value || "").trim().toLowerCase();
-      const match = dataset.countries.find((c) => c.name.toLowerCase() === val || c.iso_a3.toLowerCase() === val);
+    function submitSilhouette() {
+      const match = findCountryByQuery(hostEl.querySelector("#sil-input")?.value);
       if (!match || !silState) return;
       const km = match.iso_a3 === silState.target.iso_a3 ? 0 : distanceKm(match.point_on_feature, silState.target.point_on_feature);
       const deg = bearingDeg(match.point_on_feature, silState.target.point_on_feature);
@@ -927,7 +956,9 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         emitReward({ targetId: silState.target.iso_a3, activityKey: `sil_${silState.target.iso_a3}`, bloomLevel: 3, rightCount: 0, totalCount: 1 });
       }
       render();
-    });
+    }
+    hostEl.querySelector("#sil-guess-btn")?.addEventListener("click", submitSilhouette);
+    hostEl.querySelector("#sil-input")?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitSilhouette(); } });
     hostEl.querySelector("#sil-next-btn")?.addEventListener("click", () => { initSilhouette(); render(); });
 
     /* Heat-Globe */
@@ -943,10 +974,9 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
       }
       render();
     }
-    hostEl.querySelector("#heat-guess-btn")?.addEventListener("click", () => {
-      const val = (hostEl.querySelector("#heat-input")?.value || "").trim().toLowerCase();
-      submitHeatGuess(dataset.countries.find((c) => c.name.toLowerCase() === val || c.iso_a3.toLowerCase() === val));
-    });
+    const triggerHeatInput = () => submitHeatGuess(findCountryByQuery(hostEl.querySelector("#heat-input")?.value));
+    hostEl.querySelector("#heat-guess-btn")?.addEventListener("click", triggerHeatInput);
+    hostEl.querySelector("#heat-input")?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); triggerHeatInput(); } });
     hostEl.querySelector("#heat-next-btn")?.addEventListener("click", () => { initHeatGlobe(); render(); });
 
     /* Border Bridge */
@@ -974,10 +1004,9 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         render();
       });
     });
-    hostEl.querySelector("#mx-submit-btn")?.addEventListener("click", () => {
+    function submitMatrixCell() {
       if (!matrixState || !matrixState.selectedCell) return;
-      const val = (hostEl.querySelector("#mx-input")?.value || "").trim().toLowerCase();
-      const c = dataset.countries.find((x) => x.name.toLowerCase() === val || x.iso_a3.toLowerCase() === val);
+      const c = findCountryByQuery(hostEl.querySelector("#mx-input")?.value);
       const [ri, ci] = matrixState.selectedCell.split("_").map(Number);
       const row = matrixState.tpl.rows[ri], col = matrixState.tpl.cols[ci];
       if (c && matchMatrixRule(c, row.rule) && matchMatrixRule(c, col.rule)) {
@@ -994,7 +1023,9 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
       } else {
         window.VCS_AUDIO?.playWrong();
       }
-    });
+    }
+    hostEl.querySelector("#mx-submit-btn")?.addEventListener("click", submitMatrixCell);
+    hostEl.querySelector("#mx-input")?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitMatrixCell(); } });
 
     /* True Bearing */
     hostEl.querySelector("#bearing-slider")?.addEventListener("input", (e) => {

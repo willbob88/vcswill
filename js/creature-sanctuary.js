@@ -1827,7 +1827,8 @@ function render() {
   root.querySelectorAll("[data-bounty-launch]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const [dId, mode] = btn.dataset.bountyLaunch.split(":");
-      if (mode === "geo") {
+      if (dId === "geo" || mode === "geo") {
+        state.geoPreset = { pillar: "atlas", flavor: "find", repairWeakSpots: true };
         navigateTab("geo");
       } else {
         state.expDomain = dId;
