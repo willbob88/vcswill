@@ -576,7 +576,7 @@ function renderCommandHub() {
     ? engine.renderCreatureSvg(cId, {
         stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
         equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
-        halos: p.halos, width: 230, height: 190
+        halos: p.halos, width: 240, height: 240, lod: "hero"
       })
     : "";
 
@@ -1008,10 +1008,11 @@ function renderCreatureSanctum() {
         const slot = p.creatures[cr.id];
         const isSel = cr.id === cId;
         const isActive = cr.id === p.activeCreatureId;
+        const branchForMini = slot.branch ? cr.branches[slot.branch] : null;
         const miniSvg = engine
           ? engine.renderCreatureSvg(cr.id, {
-              stage: slot.stage, biomeSkin: slot.biomeSkin, equipped: slot.equipped,
-              equippedRelic: getSubfieldRelic(slot.equippedRelic), width: 96, height: 80
+              stage: slot.stage, branch: branchForMini, biomeSkin: slot.biomeSkin, equipped: slot.equipped,
+              equippedRelic: getSubfieldRelic(slot.equippedRelic), width: 92, height: 92, lod: "card"
             })
           : "";
         return `
@@ -1049,7 +1050,7 @@ function renderCreatureSanctum() {
           const stSvg = engine
             ? engine.renderCreatureSvg(cId, {
                 stage: st.stage, silhouette: !unlocked, biomeSkin: cSlot.biomeSkin,
-                branch: st.stage >= 4 ? branchObj : null, width: 92, height: 76
+                branch: st.stage >= 4 ? branchObj : null, width: 92, height: 92, lod: "card"
               })
             : "";
           return `
@@ -1064,13 +1065,36 @@ function renderCreatureSanctum() {
       </div>
 
       <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--ss-border);">
-        <span class="ss-kicker">Stage 4/5 Branching Specialization Preview</span>
+        <span class="ss-kicker">Stage 4/5 Branching Specialization Preview (7 Distinct Forms per Lineage)</span>
         <div class="ss-grid-2" style="margin-top:0.45rem;">
           ${["A", "B"].map((bk) => {
             const br = cMeta.branches[bk];
             const chosen = cSlot.branch === bk;
+            const brS4Svg = engine
+              ? engine.renderCreatureSvg(cId, {
+                  stage: 4, branch: br, biomeSkin: cSlot.biomeSkin,
+                  width: 84, height: 84, lod: "card"
+                })
+              : "";
+            const brS5Svg = engine
+              ? engine.renderCreatureSvg(cId, {
+                  stage: 5, branch: br, biomeSkin: cSlot.biomeSkin,
+                  width: 84, height: 84, lod: "card"
+                })
+              : "";
             return `
               <div class="ss-card" style="padding:0.8rem;border-color:${chosen ? br.color : "var(--ss-border)"};">
+                <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-bottom:0.45rem;">
+                  <div style="text-align:center;">
+                    ${brS4Svg}
+                    <div style="font-size:0.66rem;color:var(--ss-muted);">Stage 4${bk}</div>
+                  </div>
+                  <span style="color:var(--ss-muted);font-weight:800;">&rarr;</span>
+                  <div style="text-align:center;">
+                    ${brS5Svg}
+                    <div style="font-size:0.66rem;color:#fde047;font-weight:700;">Stage 5${bk}</div>
+                  </div>
+                </div>
                 <strong style="color:${br.color};">Branch ${bk}: ${esc(br.name)}</strong>
                 <div style="font-size:0.78rem;color:var(--ss-muted);margin:0.2rem 0 0.55rem;">Focus: ${esc(br.focus)} · Stage 5: ${esc(br.mythicName)}</div>
                 <button type="button" class="ss-btn ${chosen ? "ss-btn--gold" : "ss-btn--sm"}" data-choose-branch="${bk}" ${cSlot.stage < 4 ? "disabled" : ""}>
@@ -1277,9 +1301,13 @@ function renderTrophyAndShop() {
     if (prevItem.slot === "frame") previewFrame = prevItem.id;
     else previewEq[prevItem.slot] = prevItem.id;
   }
+  const cMetaShop = getCreatureMeta(cId);
+  const shopBranchObj = cSlot.branch ? cMetaShop.branches[cSlot.branch] : null;
   const previewSvg = engine
     ? engine.renderCreatureSvg(cId, {
-        stage: cSlot.stage, biomeSkin: cSlot.biomeSkin, equipped: previewEq, halos: p.halos, width: 200, height: 166
+        stage: cSlot.stage, branch: shopBranchObj, biomeSkin: cSlot.biomeSkin,
+        equipped: previewEq, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
+        halos: p.halos, width: 220, height: 220, lod: "hero"
       })
     : "";
 
@@ -1972,6 +2000,8 @@ function render() {
     showToast(`Equipped ${it.name}!`);
     render();
   });
+
+  window.VCS_CREATURE_ENGINE?.observeCreatureAnimations(root);
 }
 
 /* ==========================================================================

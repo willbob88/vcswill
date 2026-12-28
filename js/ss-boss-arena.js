@@ -9,7 +9,7 @@
    - Nickname-only high-score leaderboard
    ========================================================================== */
 import { QUICK_CHECKS, PRIMARY_SOURCE_CASES, GEO_CHALLENGES } from "./ss-curriculum.js";
-import { getCreatureMeta, getCreatureDisplayName } from "./ss-creatures.js";
+import { getCreatureMeta, getCreatureDisplayName, getSubfieldRelic } from "./ss-creatures.js";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -140,7 +140,8 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     const creatureSvg = engine
       ? engine.renderCreatureSvg(cId, {
           stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
-          equipped: cSlot.equipped, halos: profile.halos, width: 135, height: 112
+          equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
+          halos: profile.halos, width: 136, height: 136, lod: "card"
         })
       : "";
 
