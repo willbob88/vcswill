@@ -31,6 +31,10 @@ import {
   listAllStudentsForTeacher
 } from "./vcs-firebase.js?v=8";
 
+import { GlobalFXStage } from "./graphics/globalFXStage.js?v=14";
+import { attachPointerPhysics } from "./graphics/pointerFX.js?v=14";
+import { synthAudio } from "./audio/synthEngine.js?v=14";
+
 import {
   SS_DOMAINS,
   C3_DIMENSIONS,
@@ -360,9 +364,52 @@ function startPrimarySourceCase() {
   }, 250);
 }
 
+const fxStage = new GlobalFXStage({
+  onStepDownNotice: (tierId) => showToast(`Graphics auto-tuned to ${tierId} for smooth performance`)
+});
+if (typeof window !== "undefined") {
+  window.VCS_FX_STAGE = fxStage;
+  window.VCS_AUDIO = synthAudio;
+}
+
+function computeFocusMood() {
+  if (state.tab === "exp" && ["primary", "routine", "forge"].includes(state.expMode)) {
+    return "FOCUS_READING";
+  }
+  if (
+    state.tab === "geo" ||
+    state.tab === "sanctum" ||
+    (state.tab === "exp" && ["quickcheck", "deck"].includes(state.expMode)) ||
+    (state.tab === "trophy-shop" && state.trophySubTab === "shop")
+  ) {
+    return "EXPLORE";
+  }
+  return "CINEMA";
+}
+
+function runSafeViewTransition(domUpdateFn) {
+  const calm = fxStage.governor.calmFx ||
+    (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (calm || typeof document === "undefined" || typeof document.startViewTransition !== "function") {
+    domUpdateFn();
+    return;
+  }
+  try {
+    const transition = document.startViewTransition(() => { domUpdateFn(); });
+    /* Failsafe Back-Button Guard: never stall longer than 450ms */
+    const guardTimer = setTimeout(() => {
+      try { transition.skipTransition(); } catch { /* already finished */ }
+    }, 450);
+    transition.finished?.finally?.(() => clearTimeout(guardTimer)).catch?.(() => clearTimeout(guardTimer));
+  } catch {
+    domUpdateFn();
+  }
+}
+
 function navigateTab(nextTab, { pushHistory = true } = {}) {
   const valid = VALID_TABS.includes(nextTab) ? nextTab : "hub";
   clearPrimaryLockTimer();
+  fxStage.onRouteExit();
   state.tab = valid;
   if (valid === "exp" && state.expMode === "quickcheck" && !state.qcPool.length) {
     startQuickCheckRound();
@@ -373,7 +420,7 @@ function navigateTab(nextTab, { pushHistory = true } = {}) {
   if (pushHistory && typeof window !== "undefined" && window.history && window.location.hash !== "#" + valid) {
     try { window.history.pushState({ tab: valid }, "", "#" + valid); } catch { /* ignore */ }
   }
-  render();
+  runSafeViewTransition(() => render());
 }
 
 function celebrateReward(res) {
@@ -382,6 +429,25 @@ function celebrateReward(res) {
     engine.spawnFloatingReward(`+${res.earnedXp} EXP  +${res.earnedCoins} 🪙`, "#fde047");
     if (res.evolved || res.mysteryRelic || res.earnedHalo || (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length)) engine.playSfx("evolve");
     else if (res.qualified) engine.playSfx("coin");
+  }
+  /* Layer 1 GPU + Web Audio Feedback Choreography */
+  const cx = typeof window !== "undefined" ? window.innerWidth * 0.5 : 640;
+  const cy = typeof window !== "undefined" ? window.innerHeight * 0.45 : 360;
+  if (res.evolved) {
+    fxStage.triggerEvolutionBurst(cx, cy);
+    synthAudio.playFanfare();
+  } else if (res.mysteryRelic || res.earnedHalo || (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length)) {
+    fxStage.triggerShockwave(cx, cy, "#c084fc", 260);
+    fxStage.triggerExpOrbs({ x: cx, y: cy + 40 }, { x: 180, y: 36 }, 14, "#fde047");
+    synthAudio.playFanfare();
+  } else if (res.bloomMult > 1) {
+    fxStage.triggerShockwave(cx, cy, "#38bdf8", 210);
+    fxStage.triggerExpOrbs({ x: cx, y: cy + 40 }, { x: 180, y: 36 }, 12, "#2dd4bf");
+    fxStage.triggerSafeFlash();
+    synthAudio.playCorrect(state.profile?.streak || 3);
+  } else if (res.qualified) {
+    fxStage.triggerExpOrbs({ x: cx, y: cy + 40 }, { x: 180, y: 36 }, 8, "#2dd4bf");
+    synthAudio.playCorrect(state.profile?.streak || 1);
   }
   const parts = [`+${res.earnedXp} EXP`, `+${res.earnedCoins} Coins`];
   if (res.bloomMult > 1) parts.push(`Bloom ${res.bloomMult}x!`);
@@ -602,8 +668,8 @@ function renderCommandHub() {
           <span class="ss-kicker">${rank.icon} ${esc(rank.title)} · Tap Creature to Interact</span>
           <span class="ss-badge ss-badge--c3">Stage ${cSlot.stage} / 5</span>
         </div>
-        <div class="ss-creature-stage" title="${esc(cMeta.tooltipLore)}">
-          ${svg}
+        <div class="ss-creature-stage ss-hero-glass" data-parallax-stage title="${esc(cMeta.tooltipLore)}">
+          <div class="vcs-parallax-hero vcs-vt-hero">${svg}</div>
           <h2 class="ss-title" style="margin:0.35rem 0 0.1rem;text-align:center;">${esc(dispName)}</h2>
           <div style="font-size:0.8rem;color:var(--ss-muted);margin-bottom:0.7rem;">${esc(getDomainById(cId).name)}</div>
           <div style="width:100%;max-width:350px;">
@@ -1392,13 +1458,15 @@ function renderTeacherDrawer() {
   });
   const classAcc = (totalRight + totalWrong) ? Math.round((totalRight / (totalRight + totalWrong)) * 100) : 0;
 
+  const diag = fxStage.getDiagnostics();
+
   return `
     <div id="teacher-backdrop" style="position:fixed;inset:0;z-index:900;background:rgba(2,6,23,0.78);display:flex;justify-content:flex-end;">
-      <div style="width:100%;max-width:460px;background:#0b1728;border-left:1.5px solid var(--ss-gold);padding:1.25rem;overflow-y:auto;">
+      <div class="ss-hero-glass" style="width:100%;max-width:480px;background:rgba(11,23,40,0.92);border-left:1.5px solid var(--ss-gold);padding:1.25rem;overflow-y:auto;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
           <div>
             <span class="ss-kicker">Teacher Command Drawer</span>
-            <h3 style="margin:0;">Class Analytics &amp; Needs Work</h3>
+            <h3 style="margin:0;">Class Analytics &amp; GPU Diagnostics</h3>
           </div>
           <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="teacher-close">✕ Close</button>
         </div>
@@ -1419,6 +1487,40 @@ function renderTeacherDrawer() {
               <strong style="color:${tot && acc < 70 ? "#fb7185" : "#2dd4bf"};">${tot ? `${acc}%` : "No data yet"}</strong>
             </div>`;
           }).join("")}
+        </div>
+
+        <div class="ss-card ss-card--gold" style="margin-bottom:0.9rem;" data-tilt-card data-foil-card>
+          <span class="ss-kicker">Graphics Engine Telemetry (Layer 0/1/2)</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.35rem 0.65rem;font-size:0.76rem;margin:0.45rem 0 0.7rem;">
+            <div>Renderer: <strong style="color:#2dd4bf;">${esc(diag.renderer)}</strong></div>
+            <div>Display P3: <strong>${diag.displayP3 ? "Active" : "sRGB"}</strong></div>
+            <div>FPS / EMA: <strong style="color:#fde047;">${diag.fps} fps (${diag.emaFrameMs}ms)</strong></div>
+            <div>Tier: <strong>${esc(diag.activeTier)} (${esc(diag.mode)})</strong></div>
+            <div>Particles: <strong>${diag.activeParticles} / ${diag.maxParticles}</strong></div>
+            <div>Backing: <strong>${esc(diag.backingResolution)}</strong></div>
+            <div>FX Mood: <strong>${esc(diag.mood)}</strong></div>
+            <div>Shaders: <strong>${diag.warmedShaderCount}/${diag.totalShaders} Warm</strong></div>
+          </div>
+
+          <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;margin-bottom:0.55rem;">
+            <label style="font-size:0.74rem;color:var(--ss-muted);">Quality:
+              <select id="gpu-quality-select" class="ss-select" style="width:auto;padding:0.25rem 0.5rem;font-size:0.76rem;margin-left:0.25rem;">
+                ${["Auto", "Ultra", "High", "Balanced", "Eco"].map((m) => `<option value="${m}" ${diag.mode === m ? "selected" : ""}>${m}</option>`).join("")}
+              </select>
+            </label>
+            <label style="font-size:0.74rem;color:var(--ss-muted);display:inline-flex;align-items:center;gap:0.3rem;cursor:pointer;">
+              <input type="checkbox" id="gpu-max-cinema" ${diag.maxGpuCinema ? "checked" : ""}>
+              Max GPU Cinema (Plugged In)
+            </label>
+          </div>
+
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+            <button type="button" class="ss-btn ss-btn--sm" id="gpu-test-shock">⚡ Shockwave</button>
+            <button type="button" class="ss-btn ss-btn--sm" id="gpu-test-beam">🔥 Crit Beam</button>
+            <button type="button" class="ss-btn ss-btn--sm" id="gpu-test-evolve">✨ Evolution Burst</button>
+            <button type="button" class="ss-btn ss-btn--sm" id="gpu-test-foil">🌈 Foil Card</button>
+            <button type="button" class="ss-btn ss-btn--sm" id="gpu-test-loss">🔄 Context Loss (${diag.contextLossRecoveries})</button>
+          </div>
         </div>
 
         <button type="button" class="ss-btn ss-btn--gold" style="width:100%;" id="teacher-open-full">Open Full Firebase Teacher Admin &rarr;</button>
@@ -1454,14 +1556,21 @@ function render() {
   if (!root) return;
 
   if (!state.profile) {
+    fxStage.setMood("CINEMA");
     renderEntryGate(root);
     return;
   }
 
   const p = state.profile;
   const level = 1 + Math.floor((p.xp || 0) / 200);
-  const soundOn = getSoundEnabled();
+  const soundOn = synthAudio.isEnabled();
+  const volPct = Math.round(synthAudio.getVolume() * 100);
+  const calmOn = fxStage.governor.calmFx;
   const isObsidian = (p.theme || "vibrant-arcane") === "obsidian-vanguard";
+  const streakCls = (p.streak || 0) >= 10 ? "ss-streak--mythic" : (p.streak || 0) >= 5 ? "ss-streak--blaze" : (p.streak || 0) >= 3 ? "ss-streak--hot" : "";
+
+  fxStage.setMood(computeFocusMood());
+  fxStage.setBiomeAtmosphere(p.creatures?.geo?.biomeSkin || "default");
 
   let bodyHtml = "";
   if (state.tab === "hub") bodyHtml = renderCommandHub();
@@ -1484,10 +1593,14 @@ function render() {
         <span class="ss-pill ss-pill--teal">LVL ${level} · ${p.xp} EXP</span>
         <span class="ss-pill ss-pill--gold">🪙 ${p.coins}</span>
         <span class="ss-pill ss-pill--violet">💎 ${(p.halos || []).length}</span>
-        <span class="ss-pill ss-pill--rose">🔥 ${p.streak}d</span>
+        <span class="ss-pill ss-pill--rose ${streakCls}">🔥 ${p.streak}d</span>
+        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-calm-btn" title="Toggle Calm FX (Eco / Classroom Reduced Motion)">${calmOn ? "🌿 Calm ON" : "✨ FX"}</button>
         <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-theme-btn" title="Switch HUD Theme">${isObsidian ? "🌌 Obsidian" : "🧭 Cartographer"}</button>
-        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-sound-btn" title="Toggle Sound FX">${soundOn ? "🔊" : "🔇"}</button>
-        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-teacher-btn" title="Teacher Analytics (Ctrl+Shift+T)">📊 Teacher</button>
+        <span class="ss-vol-wrap">
+          <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-sound-btn" style="padding:0.2rem 0.45rem;min-height:28px;" title="Toggle Procedural Audio (Muted by default)">${soundOn ? "🔊" : "🔇"}</button>
+          <input type="range" id="ss-vol-slider" class="ss-vol-slider" min="0" max="100" value="${volPct}" aria-label="Sound Volume">
+        </span>
+        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-teacher-btn" title="Teacher Analytics & GPU Diagnostics (Ctrl+Shift+T)">📊 Teacher</button>
         <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-logout-btn">Sign Out</button>
       </div>
     </header>
@@ -1508,9 +1621,16 @@ function render() {
   /* Top-level Nav & Controls */
   root.querySelectorAll("[data-nav-go]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      synthAudio.playClick();
       state.expIsBounty = false;
       navigateTab(btn.dataset.navGo);
     });
+  });
+
+  root.querySelector("#ss-calm-btn")?.addEventListener("click", () => {
+    fxStage.governor.setCalmFx(!fxStage.governor.calmFx);
+    showToast(fxStage.governor.calmFx ? "Calm FX enabled (Eco / Reduced Motion)" : "Full Hybrid GPU FX restored!");
+    render();
   });
 
   root.querySelector("#ss-theme-btn")?.addEventListener("click", () => {
@@ -1521,12 +1641,22 @@ function render() {
   });
 
   root.querySelector("#ss-sound-btn")?.addEventListener("click", () => {
-    localStorage.setItem("vcs_v2_sound", soundOn ? "off" : "on");
+    const next = !synthAudio.isEnabled();
+    synthAudio.setEnabled(next);
+    localStorage.setItem("vcs_v2_sound", next ? "on" : "off");
+    if (next) synthAudio.playClick();
     render();
+  });
+
+  root.querySelector("#ss-vol-slider")?.addEventListener("input", (e) => {
+    const v = Number(e.target.value) / 100;
+    synthAudio.setVolume(v);
+    if (v > 0 && !synthAudio.isEnabled()) synthAudio.setEnabled(true);
   });
 
   root.querySelector("#ss-logout-btn")?.addEventListener("click", async () => {
     clearPrimaryLockTimer();
+    fxStage.onRouteExit();
     await flushStudentProgress(state.profile, "sign_out");
     clearSessionLocal();
     state.profile = null;
@@ -1543,6 +1673,36 @@ function render() {
   root.querySelector("#teacher-close")?.addEventListener("click", () => { state.teacherOpen = false; render(); });
   root.querySelector("#teacher-backdrop")?.addEventListener("click", (e) => {
     if (e.target.id === "teacher-backdrop") { state.teacherOpen = false; render(); }
+  });
+  root.querySelector("#gpu-quality-select")?.addEventListener("change", (e) => {
+    fxStage.governor.setManualMode(e.target.value);
+    render();
+  });
+  root.querySelector("#gpu-max-cinema")?.addEventListener("change", (e) => {
+    fxStage.governor.setMaxGpuCinema(e.target.checked);
+    showToast(e.target.checked ? "Max GPU Cinema (high-performance) saved" : "Battery-friendly low-power GPU mode active");
+    render();
+  });
+  root.querySelector("#gpu-test-shock")?.addEventListener("click", () => {
+    fxStage.triggerShockwave(window.innerWidth * 0.45, window.innerHeight * 0.45, "#38bdf8", 260);
+    synthAudio.playClick();
+  });
+  root.querySelector("#gpu-test-beam")?.addEventListener("click", () => {
+    fxStage.triggerEnergyBeam({ x: 180, y: window.innerHeight * 0.55 }, { x: window.innerWidth * 0.55, y: 180 }, "#fde047");
+    synthAudio.playBossStrike();
+  });
+  root.querySelector("#gpu-test-evolve")?.addEventListener("click", () => {
+    fxStage.triggerEvolutionBurst(window.innerWidth * 0.45, window.innerHeight * 0.45);
+    synthAudio.playFanfare();
+  });
+  root.querySelector("#gpu-test-foil")?.addEventListener("click", () => {
+    fxStage.triggerShockwave(window.innerWidth * 0.45, window.innerHeight * 0.45, "#c084fc", 210);
+    showToast("Hover any Trophy or Diagnostics card to inspect 3D Holographic Foil!");
+  });
+  root.querySelector("#gpu-test-loss")?.addEventListener("click", () => {
+    const count = fxStage.simulateContextLoss();
+    showToast(`Context Loss Recovery #${count} succeeded silently!`);
+    render();
   });
   root.querySelector("#teacher-open-full")?.addEventListener("click", async () => {
     try {
@@ -1727,6 +1887,7 @@ function render() {
   /* Study Deck Handlers */
   root.querySelector("#deck-flip-card")?.addEventListener("click", () => {
     state.deckFlipped = !state.deckFlipped;
+    synthAudio.playFlip();
     window.VCS_CREATURE_ENGINE?.playSfx("click");
     render();
   });
@@ -2014,6 +2175,8 @@ function render() {
    ========================================================================== */
 async function boot() {
   window.VCS_CREATURE_ENGINE?.startAmbientCanvas("vcs-ambient-canvas");
+  fxStage.mount(document.getElementById("vcs-fx-stage"));
+  attachPointerPhysics(document.getElementById("vcs-app-root"));
   subscribeLiveConfig(() => {});
   initFirebase().catch(() => {});
 
@@ -2092,7 +2255,14 @@ async function boot() {
     }
   } catch { /* ignore */ }
 
+  /* Phase 1: Instant interactive shell paint */
   render();
+
+  /* Phase 2: Asynchronous GPU FX hydration & 6-shader pre-warmup (never blocks Login/FCP) */
+  const scheduleHydration = typeof window !== "undefined" && typeof window.requestIdleCallback === "function"
+    ? (fn) => window.requestIdleCallback(fn, { timeout: 600 })
+    : (fn) => setTimeout(fn, 120);
+  scheduleHydration(() => { fxStage.hydrateAsync().catch(() => {}); });
 }
 
 boot();

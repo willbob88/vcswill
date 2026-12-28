@@ -382,15 +382,32 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
           battleState.score += 120;
           battleState.log = `${activeBoss.name}: "${activeBoss.quips?.playerCrit || "Direct hit!"}" (-${dmg} HP)`;
           engine?.playSfx("crit");
+          window.VCS_AUDIO?.playBossStrike();
+          const hpRatio = battleState.bossHp / Math.max(1, battleState.bossMaxHp);
+          const phase = hpRatio <= 0.34 ? 3 : hpRatio <= 0.67 ? 2 : 1;
+          window.VCS_FX_STAGE?.setBossPhase(phase);
+          const crRect = hostEl.querySelector(".vcs-creature-svg")?.getBoundingClientRect();
+          const btnRect = btn.getBoundingClientRect();
+          window.VCS_FX_STAGE?.triggerEnergyBeam(
+            crRect ? { x: crRect.left + crRect.width * 0.65, y: crRect.top + crRect.height * 0.4 } : null,
+            { x: btnRect.left + btnRect.width * 0.5, y: Math.max(120, btnRect.top - 90) },
+            phase === 3 ? "#fb7185" : "#fde047"
+          );
+          if (!document.documentElement.classList.contains("vcs-calm-fx")) {
+            document.body.classList.add("is-shaking");
+            setTimeout(() => document.body.classList.remove("is-shaking"), 280);
+          }
         } else {
           if (battleState.shieldNextHit) {
             battleState.shieldNextHit = false;
             battleState.log = "Shield absorbed the Boss's counterattack (0 damage taken)!";
             engine?.playSfx("hit");
+            window.VCS_AUDIO?.playClick();
           } else {
             battleState.playerHp = Math.max(0, battleState.playerHp - battleState.atk);
             battleState.log = `${activeBoss.name}: "${activeBoss.quips?.bossAttack || "Check your evidence!"}" (-${battleState.atk} HP)`;
             engine?.playSfx("damage");
+            window.VCS_AUDIO?.playWrong();
           }
         }
         render();
