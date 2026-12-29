@@ -20,8 +20,9 @@ import {
   ANTARCTICA_D,
   COUNTRY_POLYGONS,
   CAMERA_PRESETS,
-  projectEqualEarth
-} from "./geo/geoVectorAtlas.js";
+  projectEqualEarth,
+  getGlobeGeoRings
+} from "./geo/geoVectorAtlas.js?v=19";
 import {
   distanceKm,
   kmToMiles,
@@ -54,6 +55,8 @@ function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+
+const RESET_ICON_SVG = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`;
 
 /* Color-blind-safe thermal scale (Blue -> Cyan -> Gold -> Orange -> Red -> Exact Emerald) */
 function thermalColor(km) {
@@ -96,16 +99,99 @@ function recordDailyLeaderboard(dateKey, name, score) {
   } catch { /* ignore */ }
 }
 
-/* 3D Orthographic Globe Projector (secondary toggle) */
-function projectGlobePoint(lon, lat, rotLon, rotLat, w, h) {
+/* 3D Orthographic Globe Projector with zoom + exact front-hemisphere polygon clipping */
+function projectGlobePoint(lon, lat, rotLon, rotLat, w, h, zoom = 1) {
   const rad = Math.PI / 180;
   const lam = lon * rad, phi = lat * rad;
   const lam0 = rotLon * rad, phi0 = rotLat * rad;
-  const cosC = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lam - lam0);
-  const r = Math.min(w, h) * 0.43;
-  const x = w * 0.5 + r * Math.cos(phi) * Math.sin(lam - lam0);
-  const y = h * 0.5 - r * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(lam - lam0));
-  return { x, y, visible: cosC >= -0.05 };
+  const dLam = lam - lam0;
+  const cosPhi = Math.cos(phi), sinPhi = Math.sin(phi);
+  const cosPhi0 = Math.cos(phi0), sinPhi0 = Math.sin(phi0);
+  const cosC = sinPhi0 * sinPhi + cosPhi0 * cosPhi * Math.cos(dLam);
+  const r = Math.min(w, h) * 0.44 * zoom;
+  const x = w * 0.5 + r * cosPhi * Math.sin(dLam);
+  const y = h * 0.5 - r * (cosPhi0 * sinPhi - sinPhi0 * cosPhi * Math.cos(dLam));
+  return { x, y, visible: cosC >= 0, cosC };
+}
+
+function projectGlobeRingsToPath(rings, rotLon, rotLat, w, h, zoom = 1) {
+  if (!rings || !rings.length) return "";
+  const rad = Math.PI / 180;
+  const lam0 = rotLon * rad, phi0 = rotLat * rad;
+  const cosPhi0 = Math.cos(phi0), sinPhi0 = Math.sin(phi0);
+  const cx = w * 0.5, cy = h * 0.5;
+  const r = Math.min(w, h) * 0.44 * zoom;
+  const parts = [];
+
+  for (let ri = 0; ri < rings.length; ri++) {
+    const ring = rings[ri];
+    const n = ring.length;
+    if (n < 3) continue;
+    const verts = new Array(n);
+    let anyFront = false;
+    for (let i = 0; i < n; i++) {
+      const lam = ring[i][0] * rad;
+      const phi = ring[i][1] * rad;
+      const dLam = lam - lam0;
+      const cosPhi = Math.cos(phi), sinPhi = Math.sin(phi);
+      const vx = cosPhi * Math.sin(dLam);
+      const vy = cosPhi0 * sinPhi - sinPhi0 * cosPhi * Math.cos(dLam);
+      const vz = sinPhi0 * sinPhi + cosPhi0 * cosPhi * Math.cos(dLam);
+      if (vz >= 0) anyFront = true;
+      verts[i] = [vx, vy, vz];
+    }
+    if (!anyFront) continue;
+
+    /* Sutherland-Hodgman clip against z >= 0 plane */
+    const clipped = [];
+    for (let i = 0; i < n; i++) {
+      const a = verts[i];
+      const b = verts[(i + 1) % n];
+      const aIn = a[2] >= 0;
+      const bIn = b[2] >= 0;
+      if (aIn) {
+        clipped.push([a[0], a[1], false]);
+      }
+      if (aIn !== bIn) {
+        const t = a[2] / (a[2] - b[2] || 1e-9);
+        let ix = a[0] + (b[0] - a[0]) * t;
+        let iy = a[1] + (b[1] - a[1]) * t;
+        const len = Math.hypot(ix, iy) || 1;
+        ix /= len;
+        iy /= len;
+        clipped.push([ix, iy, true]);
+      }
+    }
+    if (clipped.length < 3) continue;
+
+    let d = "";
+    for (let i = 0; i < clipped.length; i++) {
+      const p = clipped[i];
+      const prev = clipped[(i - 1 + clipped.length) % clipped.length];
+      /* Smoothly hug the spherical limb between consecutive horizon intersection points */
+      if (i > 0 && p[2] && prev[2]) {
+        let a1 = Math.atan2(prev[1], prev[0]);
+        let a2 = Math.atan2(p[1], p[0]);
+        let diff = a2 - a1;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        if (Math.abs(diff) > 0.14 && Math.abs(diff) < Math.PI * 0.92) {
+          const steps = Math.max(2, Math.min(10, Math.ceil(Math.abs(diff) / 0.18)));
+          for (let s = 1; s < steps; s++) {
+            const ang = a1 + (diff * s) / steps;
+            const ax = (cx + r * Math.cos(ang)).toFixed(1);
+            const ay = (cy - r * Math.sin(ang)).toFixed(1);
+            d += `L${ax} ${ay}`;
+          }
+        }
+      }
+      const sx = (cx + r * p[0]).toFixed(1);
+      const sy = (cy - r * p[1]).toFixed(1);
+      d += (i === 0 ? "M" : "L") + sx + " " + sy;
+    }
+    parts.push(d + "Z");
+  }
+  return parts.join("");
 }
 
 export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSanctum, onLaunchClassicGeo }) {
@@ -129,6 +215,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
   let cam = { x: 0, y: 0, w: 1000, h: 500, preset: "world" };
   let rotLon = 12;
   let rotLat = 18;
+  let globeZoom = 1.0;
   let roundStreak = 0;
   let perkUsedThisRound = false;
   let perkHintText = "";
@@ -158,6 +245,11 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     const found = CAMERA_PRESETS.find((p) => p.id === presetId) || CAMERA_PRESETS[0];
     const [x, y, w, h] = found.vb;
     cam = { ...clampCamera(x, y, w, h), preset: found.id };
+    if (found.globe) {
+      rotLon = found.globe.lon;
+      rotLat = found.globe.lat;
+      globeZoom = found.globe.zoom;
+    }
   }
 
   function reactTerrapin(kind) {
@@ -331,11 +423,11 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     }
 
     const useAtlas = projection !== "globe";
-    const zoom = useAtlas ? (1000 / Math.max(155, cam.w)) : 1;
-    const invScale = 1 / Math.sqrt(zoom);
+    const zoom = useAtlas ? (1000 / Math.max(155, cam.w)) : globeZoom;
+    const invScale = 1 / Math.sqrt(Math.max(0.8, zoom));
 
     /* Regional Camera Preset Toolbar (placed cleanly ABOVE the map canvas so nothing covers Europe/Caribbean) */
-    const cameraBar = useAtlas ? `
+    const cameraBar = `
       <div class="vcs-map-cam-bar" role="toolbar" aria-label="Map Region Quick Zoom">
         ${CAMERA_PRESETS.map((p) => `
           <button type="button" class="vcs-cam-pill ${cam.preset === p.id ? "is-active" : ""}" data-map-cam="${p.id}">
@@ -346,7 +438,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
           🌫️ Mastery
         </button>
       </div>
-    ` : "";
+    `;
 
     let mapBody = "";
     let svgViewBox = `${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}`;
@@ -380,7 +472,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         polyIso3Set.add(c.iso_a3);
         const heat = heatMap[c.iso_a3];
         const isHi = highlightSet.has(c.iso_a3);
-        const isMastered = showMasteryOverlay && mode !== "heat" && masteredSet.has(c.iso_a3);
+        const isMastered = showMasteryOverlay && mode !== "heat" && mode !== "quiz" && masteredSet.has(c.iso_a3);
         const fill = heat
           ? heat
           : isHi
@@ -395,7 +487,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         );
       }
 
-      /* 3. Progressive Semantic-Zoom Pins for Non-Polygon Countries (NEVER 198 overlapping dots!) */
+      /* 3. Progressive Semantic-Zoom Pins & Invisible Quiz Hit-Regions (ZERO Spoiler Dots in Atlas Drills!) */
       const pinMarkup = [];
       for (const c of countries) {
         const hasPoly = polyIso3Set.has(c.iso_a3);
@@ -403,42 +495,48 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         const isHi = highlightSet.has(c.iso_a3);
         const isCand = candidateSet.has(c.iso_a3);
 
-        /* Determine whether this country should render a pin at current zoom & mode */
-        let showPin = false;
+        let showVisiblePin = false;
+        let showSilentHit = false;
         if (isHi || heat) {
-          showPin = !hasPoly || isHi; /* Always show pin if highlighted or heated without polygon */
+          showVisiblePin = !hasPoly || isHi;
         } else if (mode === "heat") {
-          /* In Heat-Globe: ZERO unguessed dots! Only show polygon hover/click or zoom>=2.4 subtle pins for small nations */
-          showPin = !hasPoly && zoom >= 2.4 && (c.area_km2 >= 5000 || zoom >= 3.6);
+          showVisiblePin = !hasPoly && zoom >= 2.4 && (c.area_km2 >= 5000 || zoom >= 3.6);
+          showSilentHit = !hasPoly && !showVisiblePin && interactive;
         } else if (mode === "quiz") {
-          showPin = isCand && !hasPoly;
+          /* Unspoiled Atlas Drill map: NEVER render white candidate spoiler dots; keep invisible clickable hit regions/microstate buffers */
+          showVisiblePin = false;
+          showSilentHit = !hasPoly && interactive;
         } else if (mode === "explore") {
           if (!hasPoly) {
-            if (zoom >= 3.2) showPin = true;
-            else if (zoom >= 1.9) showPin = c.area_km2 >= 12000;
-            else showPin = c.area_km2 >= 140000;
+            if (zoom >= 3.2) showVisiblePin = true;
+            else if (zoom >= 1.9) showVisiblePin = c.area_km2 >= 12000;
+            else showVisiblePin = c.area_km2 >= 140000;
           }
         }
-        if (!showPin) continue;
+        if (!showVisiblePin && !showSilentHit) continue;
 
         const [px, py] = projectEqualEarth(c.point_on_feature[0], c.point_on_feature[1]);
-        /* Cull pins outside current viewport for 60fps performance */
         if (px < cam.x - 20 || px > cam.x + cam.w + 20 || py < cam.y - 20 || py > cam.y + cam.h + 20) continue;
 
-        const isMastered = showMasteryOverlay && mode !== "heat" && masteredSet.has(c.iso_a3);
-        const baseR = isHi ? 6.2 : heat ? 5.6 : isCand ? 5.0 : 3.2;
-        const r = Math.max(1.8, baseR * invScale);
-        const hitR = Math.max(5.5, 9.5 * invScale);
-        const fill = heat || (isHi ? "#fde047" : isMastered ? "#2dd4bf" : "#94a3b8");
-        const stroke = (isHi || heat) ? "#ffffff" : "#07111e";
-
-        if (heat || isHi) {
-          pinMarkup.push(`<circle cx="${px}" cy="${py}" r="${(r * 2.1).toFixed(1)}" fill="${fill}" opacity="0.26" pointer-events="none"/>`);
+        const hitR = Math.max(6.5, (isCand ? 12.5 : 9.5) * invScale);
+        if (showVisiblePin) {
+          const isMastered = showMasteryOverlay && mode !== "heat" && mode !== "quiz" && masteredSet.has(c.iso_a3);
+          const baseR = isHi ? 6.2 : heat ? 5.6 : 3.2;
+          const r = Math.max(1.8, baseR * invScale);
+          const fill = heat || (isHi ? "#fde047" : isMastered ? "#2dd4bf" : "#94a3b8");
+          const stroke = (isHi || heat) ? "#ffffff" : "#07111e";
+          if (heat || isHi) {
+            pinMarkup.push(`<circle cx="${px}" cy="${py}" r="${(r * 2.1).toFixed(1)}" fill="${fill}" opacity="0.26" pointer-events="none"/>`);
+          }
+          pinMarkup.push(
+            `<circle cx="${px}" cy="${py}" r="${r.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="${(1.1 * invScale).toFixed(2)}" pointer-events="none"/>`
+          );
         }
-        pinMarkup.push(
-          `<circle cx="${px}" cy="${py}" r="${r.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="${(1.1 * invScale).toFixed(2)}" pointer-events="none"/>` +
-          (interactive ? `<circle cx="${px}" cy="${py}" r="${hitR.toFixed(1)}" fill="transparent" class="vcs-map-hit" data-globe-iso="${c.iso_a3}" data-hover-name="${esc(c.name)}" data-hover-sub="${esc(c.subregion || c.continent)}"/>` : "")
-        );
+        if (interactive) {
+          pinMarkup.push(
+            `<circle cx="${px}" cy="${py}" r="${hitR.toFixed(1)}" fill="transparent" class="vcs-map-hit" data-globe-iso="${c.iso_a3}" data-hover-name="${esc(c.name)}" data-hover-sub="${esc(c.subregion || c.continent)}"/>`
+          );
+        }
       }
 
       /* 4. Antimeridian-safe Great-Circle Geodesic Arc */
@@ -476,43 +574,133 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         ${arcSvg}
       `;
     } else {
-      /* Secondary 3D Orthographic Globe View (Decluttered — shows only relevant / major landmarks) */
-      const w = 520, h = 280;
+      /* Full Natural Earth 3D Orthographic Globe (Continents, Country Borders, Clickable Polygons & Zoom) */
+      const w = 640, h = 320;
+      const cx = w * 0.5, cy = h * 0.5;
+      const globeR = Math.min(w, h) * 0.44 * globeZoom;
       svgViewBox = `0 0 ${w} ${h}`;
+      const geoRings = getGlobeGeoRings();
+
       const graticule = [];
       for (let lon = -150; lon <= 180; lon += 30) {
-        const pts = [];
-        for (let lat = -75; lat <= 75; lat += 15) {
-          const p = projectGlobePoint(lon, lat, rotLon, rotLat, w, h);
-          if (p.visible) pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        let seg = [];
+        for (let lat = -80; lat <= 80; lat += 10) {
+          const p = projectGlobePoint(lon, lat, rotLon, rotLat, w, h, globeZoom);
+          if (p.visible) seg.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+          else { if (seg.length > 1) graticule.push(`<polyline points="${seg.join(" ")}" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="0.7"/>`); seg = []; }
         }
-        if (pts.length > 1) graticule.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="0.8"/>`);
+        if (seg.length > 1) graticule.push(`<polyline points="${seg.join(" ")}" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="0.7"/>`);
       }
+      for (let lat = -60; lat <= 60; lat += 30) {
+        let seg = [];
+        for (let lon = -180; lon <= 180; lon += 10) {
+          const p = projectGlobePoint(lon, lat, rotLon, rotLat, w, h, globeZoom);
+          if (p.visible) seg.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+          else { if (seg.length > 1) graticule.push(`<polyline points="${seg.join(" ")}" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="0.7"/>`); seg = []; }
+        }
+        if (seg.length > 1) graticule.push(`<polyline points="${seg.join(" ")}" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="0.7"/>`);
+      }
+
+      const antD = projectGlobeRingsToPath(geoRings.antarctica, rotLon, rotLat, w, h, globeZoom);
+      const landD = projectGlobeRingsToPath(geoRings.bgLand, rotLon, rotLat, w, h, globeZoom);
+
+      const polyMarkup = [];
+      const polyIso3Set = new Set();
+      for (const [iso2, rings] of Object.entries(geoRings.countries)) {
+        const c = byIso2.get(iso2);
+        if (!c) continue;
+        polyIso3Set.add(c.iso_a3);
+        const pd = projectGlobeRingsToPath(rings, rotLon, rotLat, w, h, globeZoom);
+        if (!pd) continue;
+        const heat = heatMap[c.iso_a3];
+        const isHi = highlightSet.has(c.iso_a3);
+        const isMastered = showMasteryOverlay && mode !== "heat" && mode !== "quiz" && masteredSet.has(c.iso_a3);
+        const fill = heat
+          ? heat
+          : isHi
+            ? "#fde047"
+            : isMastered
+              ? "rgba(45, 212, 191, 0.50)"
+              : "rgba(30, 64, 102, 0.62)";
+        const stroke = (heat || isHi) ? "#ffffff" : "rgba(148, 163, 184, 0.42)";
+        const sw = (heat || isHi) ? 1.45 : 0.7;
+        polyMarkup.push(
+          `<path d="${pd}" class="vcs-map-poly" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${interactive ? `data-globe-iso="${c.iso_a3}" data-hover-name="${esc(c.name)}" data-hover-sub="${esc(c.subregion || c.continent)}"` : ""}/>`
+        );
+      }
+
       const nodes = [];
       for (const c of countries) {
+        const hasPoly = polyIso3Set.has(c.iso_a3);
         const heat = heatMap[c.iso_a3];
         const isHi = highlightSet.has(c.iso_a3);
         const isCand = candidateSet.has(c.iso_a3);
-        /* Declutter 3D globe: show highlighted, heated, candidates, or major nations only */
-        if (!isHi && !heat && !isCand && (mode === "heat" || c.area_km2 < 180000)) continue;
-        const p = projectGlobePoint(c.point_on_feature[0], c.point_on_feature[1], rotLon, rotLat, w, h);
+        let showPin = false;
+        let showSilentHit = false;
+        if (isHi || heat) {
+          showPin = !hasPoly || isHi;
+        } else if (mode === "quiz") {
+          showPin = false;
+          showSilentHit = !hasPoly && interactive;
+        } else if (mode === "explore") {
+          showPin = !hasPoly && (globeZoom >= 1.8 || c.area_km2 >= 180000);
+        } else if (mode === "heat") {
+          showSilentHit = !hasPoly && interactive;
+        }
+        if (!showPin && !showSilentHit) continue;
+        const p = projectGlobePoint(c.point_on_feature[0], c.point_on_feature[1], rotLon, rotLat, w, h, globeZoom);
         if (!p.visible) continue;
-        const isMastered = showMasteryOverlay && mode !== "heat" && masteredSet.has(c.iso_a3);
-        const r = isHi || heat ? 6.5 : 4.2;
-        const fill = heat || (isHi ? "#fde047" : isMastered ? "#2dd4bf" : "rgba(148,163,184,0.68)");
-        nodes.push(
-          `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${isHi || heat ? "#fff" : "#07111e"}" stroke-width="1.2" ${interactive ? `data-globe-iso="${c.iso_a3}" data-hover-name="${esc(c.name)}" data-hover-sub="${esc(c.subregion || c.continent)}" style="cursor:pointer;"` : ""}/>`
-        );
+        const hitR = isCand ? 11 : 8;
+        if (showPin) {
+          const isMastered = showMasteryOverlay && mode !== "heat" && mode !== "quiz" && masteredSet.has(c.iso_a3);
+          const r = isHi || heat ? 5.2 : 3.2;
+          const fill = heat || (isHi ? "#fde047" : isMastered ? "#2dd4bf" : "rgba(148,163,184,0.75)");
+          if (isHi || heat) {
+            nodes.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(r * 2.1).toFixed(1)}" fill="${fill}" opacity="0.26" pointer-events="none"/>`);
+          }
+          nodes.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${isHi || heat ? "#fff" : "#07111e"}" stroke-width="1.1" pointer-events="none"/>`);
+        }
+        if (interactive) {
+          nodes.push(
+            `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${hitR}" fill="transparent" class="vcs-map-hit" data-globe-iso="${c.iso_a3}" data-hover-name="${esc(c.name)}" data-hover-sub="${esc(c.subregion || c.continent)}"/>`
+          );
+        }
       }
+
       let arcSvg = "";
       if (arcPts.length > 1) {
-        const pts = arcPts.map((pt) => projectGlobePoint(pt[0], pt[1], rotLon, rotLat, w, h)).filter((p) => p.visible).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`);
-        if (pts.length > 1) arcSvg = `<polyline points="${pts.join(" ")}" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+        const pts = arcPts.map((pt) => projectGlobePoint(pt[0], pt[1], rotLon, rotLat, w, h, globeZoom)).filter((p) => p.visible).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        if (pts.length > 1) arcSvg = `<polyline points="${pts.join(" ")}" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" pointer-events="none"/>`;
       }
+
       mapBody = `
-        <defs><radialGradient id="vcs-globe-ocean" cx="42%" cy="35%" r="60%"><stop offset="0%" stop-color="#0f3460"/><stop offset="70%" stop-color="#091d3a"/><stop offset="100%" stop-color="#040d1d"/></radialGradient></defs>
-        <circle cx="${w / 2}" cy="${h / 2}" r="${Math.min(w, h) * 0.43}" fill="url(#vcs-globe-ocean)" stroke="rgba(56,189,248,0.45)" stroke-width="1.8"/>
-        ${graticule.join("")}${nodes.join("")}${arcSvg}
+        <defs>
+          <radialGradient id="vcs-globe-ocean" cx="40%" cy="34%" r="64%">
+            <stop offset="0%" stop-color="#113b6e"/>
+            <stop offset="68%" stop-color="#091f3e"/>
+            <stop offset="100%" stop-color="#040d1d"/>
+          </radialGradient>
+          <radialGradient id="vcs-globe-shine" cx="34%" cy="28%" r="62%">
+            <stop offset="0%" stop-color="rgba(186,230,253,0.16)"/>
+            <stop offset="55%" stop-color="rgba(56,189,248,0.03)"/>
+            <stop offset="100%" stop-color="rgba(2,6,23,0.34)"/>
+          </radialGradient>
+          <clipPath id="vcs-globe-clip">
+            <circle cx="${cx}" cy="${cy}" r="${globeR.toFixed(1)}"/>
+          </clipPath>
+        </defs>
+        <rect x="0" y="0" width="${w}" height="${h}" fill="#040d1d"/>
+        <circle cx="${cx}" cy="${cy}" r="${(globeR + 3).toFixed(1)}" fill="none" stroke="rgba(45,212,191,0.22)" stroke-width="4" pointer-events="none"/>
+        <circle cx="${cx}" cy="${cy}" r="${globeR.toFixed(1)}" fill="url(#vcs-globe-ocean)" stroke="rgba(56,189,248,0.52)" stroke-width="1.6"/>
+        <g clip-path="url(#vcs-globe-clip)">
+          ${graticule.join("")}
+          ${antD ? `<path d="${antD}" fill="#102236" stroke="rgba(148,163,184,0.24)" stroke-width="0.65" pointer-events="none"/>` : ""}
+          ${landD ? `<path d="${landD}" class="vcs-map-land" fill="#173352" stroke="rgba(45,212,191,0.44)" stroke-width="0.85" pointer-events="none"/>` : ""}
+          ${polyMarkup.join("")}
+          ${nodes.join("")}
+          ${arcSvg}
+          <circle cx="${cx}" cy="${cy}" r="${globeR.toFixed(1)}" fill="url(#vcs-globe-shine)" pointer-events="none"/>
+        </g>
       `;
     }
 
@@ -527,8 +715,8 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
       </div>
     ` : `
       <div class="vcs-map-status-bar">
-        <span>${useAtlas ? `Equal-Earth Vector Atlas · Zoom ${zoom.toFixed(1)}× · Drag to pan, click regions above to zoom` : "3D Orthographic Globe · Drag to rotate"}</span>
-        <span>${showMasteryOverlay ? "Teal = Mastered · Gold = Selected" : "Gold = Selected"}</span>
+        <span>${useAtlas ? `Equal-Earth Vector Atlas · Zoom ${zoom.toFixed(1)}× · Drag to pan, click regions above to zoom` : `3D Orthographic Globe · Zoom ${globeZoom.toFixed(1)}× · Drag to rotate, scroll or use +/− to zoom`}</span>
+        <span>${showMasteryOverlay && mode !== "quiz" ? "Teal = Mastered · Gold = Selected" : "Gold = Selected"}</span>
       </div>
     `;
 
@@ -541,11 +729,9 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
           </svg>
           <div id="vcs-map-hover-pill" class="vcs-map-hover-pill" hidden></div>
           <div class="vcs-map-controls">
-            ${useAtlas ? `
-              <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-zoom-in" title="Zoom In" aria-label="Zoom In">+</button>
-              <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-zoom-out" title="Zoom Out" aria-label="Zoom Out">−</button>
-              <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-zoom-reset" title="Reset World View" aria-label="Reset World View">↺</button>
-            ` : ""}
+            <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-zoom-in" title="Zoom In" aria-label="Zoom In">+</button>
+            <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-zoom-out" title="Zoom Out" aria-label="Zoom Out">−</button>
+            <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-zoom-reset" title="Reset World View" aria-label="Reset World View">${RESET_ICON_SVG}</button>
             <button type="button" class="ss-btn ss-btn--sm vcs-map-ctrl-btn" id="geo-toggle-proj" title="Switch Map Projection">
               ${useAtlas ? "🌍 3D" : "🗺️ Atlas"}
             </button>
@@ -717,8 +903,12 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     return `
       <span class="ss-kicker">Silhouette Voyager · 6 Guesses + Geodesic Bearing</span>
       <div style="display:grid;grid-template-columns:160px 1fr;gap:1rem;align-items:center;margin:0.65rem 0;">
-        <svg viewBox="0 0 100 100" style="width:150px;height:150px;background:rgba(15,23,42,0.85);border:1px solid var(--ss-border);border-radius:14px;">
-          <path d="${st.target.silhouette_path}" fill="#2dd4bf" stroke="#fde047" stroke-width="2" ${st.rotateHard ? 'transform="rotate(42 50 50)"' : ""}/>
+        <svg viewBox="0 0 100 100" style="width:154px;height:154px;background:radial-gradient(circle at 50% 42%, #0e2a4a, #071426 78%);border:1.5px solid rgba(45,212,191,0.35);border-radius:14px;">
+          <g stroke="rgba(148,163,184,0.12)" stroke-width="0.6" pointer-events="none">
+            <line x1="25" y1="0" x2="25" y2="100"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="75" y1="0" x2="75" y2="100"/>
+            <line x1="0" y1="25" x2="100" y2="25"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="0" y1="75" x2="100" y2="75"/>
+          </g>
+          <path d="${st.target.silhouette_path}" fill="#2dd4bf" fill-opacity="0.88" stroke="#fde047" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" ${st.rotateHard ? 'transform="rotate(42 50 50)"' : ""}/>
         </svg>
         <div>
           <p style="margin:0 0 0.5rem;font-size:0.86rem;color:var(--ss-muted);">Identify this territory. Each guess shows exact great-circle distance, compass arrow, and proximity %.</p>
@@ -1115,7 +1305,13 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         render();
       });
     });
-    function zoomAtlasBy(factor) {
+    function zoomMapBy(factor) {
+      if (projection === "globe") {
+        globeZoom = Math.max(0.85, Math.min(3.0, Math.round(globeZoom * factor * 100) / 100));
+        cam.preset = "custom";
+        render();
+        return;
+      }
       const cx = cam.x + cam.w * 0.5;
       const cy = cam.y + cam.h * 0.5;
       const nextW = cam.w / factor;
@@ -1123,8 +1319,8 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
       cam = { ...clampCamera(cx - nextW * 0.5, cy - nextH * 0.5, nextW, nextH), preset: "custom" };
       render();
     }
-    hostEl.querySelector("#geo-zoom-in")?.addEventListener("click", () => zoomAtlasBy(1.45));
-    hostEl.querySelector("#geo-zoom-out")?.addEventListener("click", () => zoomAtlasBy(1 / 1.45));
+    hostEl.querySelector("#geo-zoom-in")?.addEventListener("click", () => zoomMapBy(1.35));
+    hostEl.querySelector("#geo-zoom-out")?.addEventListener("click", () => zoomMapBy(1 / 1.35));
     hostEl.querySelector("#geo-zoom-reset")?.addEventListener("click", () => { applyCameraPreset("world"); render(); });
 
     const COUNTRY_ALIASES = {
@@ -1151,6 +1347,19 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     const globeSvg = hostEl.querySelector("#vcs-geo-globe");
     const hoverPill = hostEl.querySelector("#vcs-map-hover-pill");
     let didPanDrag = false;
+
+    const updateHoverPill = (target) => {
+      if (!hoverPill) return;
+      if (target?.dataset?.globeIso) {
+        const label = lastMapOpts.allowHoverNames
+          ? `${target.dataset.hoverName || ""}${target.dataset.hoverSub ? ` · ${target.dataset.hoverSub}` : ""}`
+          : "Click to select territory";
+        hoverPill.textContent = label;
+        hoverPill.hidden = false;
+      } else {
+        hoverPill.hidden = true;
+      }
+    };
 
     if (globeSvg && projection !== "globe") {
       let panning = false, sx = 0, sy = 0, startCamX = 0, startCamY = 0;
@@ -1183,19 +1392,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
           }
           return;
         }
-        /* Quiz-Safe Hover Pill (in-place DOM update, zero re-render) */
-        if (hoverPill) {
-          const target = e.target;
-          if (target?.dataset?.globeIso) {
-            const label = lastMapOpts.allowHoverNames
-              ? `${target.dataset.hoverName || ""}${target.dataset.hoverSub ? ` · ${target.dataset.hoverSub}` : ""}`
-              : "Click to select territory";
-            hoverPill.textContent = label;
-            hoverPill.hidden = false;
-          } else {
-            hoverPill.hidden = true;
-          }
-        }
+        updateHoverPill(e.target);
       });
       globeSvg.addEventListener("pointerleave", () => { if (hoverPill) hoverPill.hidden = true; });
       globeSvg.addEventListener("wheel", (e) => {
@@ -1213,24 +1410,60 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         render();
       }, { passive: false });
     } else if (globeSvg && projection === "globe") {
-      /* Drag-to-rotate 3D Globe */
-      let dragging = false, sx = 0, sy = 0, lastMove = 0;
+      /* Drag-to-rotate + Wheel-to-zoom 3D Orthographic Globe */
+      let dragging = false, sx = 0, sy = 0, startX = 0, startY = 0, lastMove = 0;
       const onUp = () => { dragging = false; window.removeEventListener("pointerup", onUp); };
       globeSvg.addEventListener("pointerdown", (e) => {
-        if (e.target.dataset?.globeIso) return;
-        dragging = true; sx = e.clientX; sy = e.clientY;
+        if (e.button !== 0) return;
+        didPanDrag = false;
+        dragging = true;
+        sx = startX = e.clientX;
+        sy = startY = e.clientY;
         window.addEventListener("pointerup", onUp);
       });
       globeSvg.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
+        if (!dragging) {
+          updateHoverPill(e.target);
+          return;
+        }
+        if (!didPanDrag && Math.hypot(e.clientX - startX, e.clientY - startY) >= 6) didPanDrag = true;
+        if (!didPanDrag) return;
         const now = performance.now();
-        if (now - lastMove < 28) return;
+        if (now - lastMove < 26) return;
         lastMove = now;
-        rotLon = ((rotLon - (e.clientX - sx) * 0.45 + 540) % 360) - 180;
-        rotLat = Math.max(-65, Math.min(65, rotLat + (e.clientY - sy) * 0.35));
+        const sens = 0.45 / Math.sqrt(globeZoom);
+        rotLon = ((rotLon - (e.clientX - sx) * sens + 540) % 360) - 180;
+        rotLat = Math.max(-70, Math.min(70, rotLat + (e.clientY - sy) * sens * 0.85));
         sx = e.clientX; sy = e.clientY;
+        cam.preset = "custom";
         render();
       });
+      globeSvg.addEventListener("pointerleave", () => { if (hoverPill) hoverPill.hidden = true; });
+      globeSvg.addEventListener("wheel", (e) => {
+        if (!e.ctrlKey && Math.abs(e.deltaY) < 4) return;
+        e.preventDefault();
+        zoomMapBy(e.deltaY < 0 ? 1.2 : 0.84);
+      }, { passive: false });
+    }
+
+    function submitAtlasPick(pickedKey) {
+      if (!atlasState || atlasState.answered) return;
+      atlasState.answered = pickedKey;
+      const targetKey = atlasState.target.iso_a3 || atlasState.target.id;
+      const hit = atlasState.answered === targetKey;
+      if (hit) { roundStreak++; reactTerrapin("crit"); window.VCS_AUDIO?.playCorrect(roundStreak); }
+      else { roundStreak = 0; reactTerrapin("damage"); window.VCS_AUDIO?.playWrong(); }
+      if (pillar === "daily") dailyState.totalScore += hit ? 850 : 150;
+      emitReward({
+        targetId: targetKey,
+        activityKey: `atlas_${atlasState.kind}_${targetKey}`,
+        bloomLevel: 2,
+        rightCount: hit ? 1 : 0,
+        totalCount: 1,
+        isBounty: Boolean(atlasState.isWeakRepair),
+        biomeUnlock: atlasState.kind === "vermont" ? "alpine" : null
+      });
+      render();
     }
 
     /* Clickable territory polygons & semantic-zoom pins (guarded by 6px drag threshold) */
@@ -1248,8 +1481,9 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
         } else if (pillar === "expedition" && expMode === "heatglobe" && heatState && !heatState.solved) {
           submitHeatGuess(c);
         } else if (pillar === "atlas" && atlasState && !atlasState.answered && atlasState.kind === "find") {
-          const btn = hostEl.querySelector(`[data-atlas-pick="${iso3}"]`);
-          if (btn) btn.click();
+          submitAtlasPick(iso3);
+        } else if (pillar === "daily" && dailyState?.rounds?.[dailyState.step]?.type === "pin" && atlasState && !atlasState.answered) {
+          submitAtlasPick(iso3);
         } else if (pillar === "relic" && relicState && !relicState.answered) {
           const btn = hostEl.querySelector(`[data-relic-pick="${iso3}"]`);
           if (btn) btn.click();

@@ -320,12 +320,24 @@ body[data-boss-phase="3"] {
 }
 
 .ss-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--ss-sky); }
-.ss-btn:disabled { opacity: 0.52; cursor: not-allowed; }
 .ss-btn--gold { background: linear-gradient(135deg, #facc15, #f59e0b); color: #0f172a; border-color: #fde047; }
 .ss-btn--teal { background: linear-gradient(135deg, #2dd4bf, #0ea5e9); color: #07111e; border-color: #5eead4; }
 .ss-btn--rose { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; border-color: #fda4af; }
 .ss-btn--ghost { background: transparent; color: var(--ss-muted); }
 .ss-btn--sm { padding: 0.38rem 0.72rem; font-size: 0.78rem; }
+.ss-btn:disabled,
+.ss-btn--gold:disabled,
+.ss-btn--teal:disabled,
+.ss-btn--rose:disabled {
+  opacity: 0.45;
+  background: rgba(51, 65, 85, 0.78);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow: none;
+  filter: grayscale(0.75);
+  cursor: not-allowed;
+  transform: none;
+}
 
 /* Badges & Provenance */
 .ss-badge {
@@ -645,6 +657,25 @@ html.vcs-reduced-motion .ss-bar-fill::after {
   border-color: #fde047;
 }
 
+.ss-pyramid-row.is-live-bloom {
+  transform: scale(1.03);
+  border-width: 1.5px;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.36), inset 0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+.ss-bloom-live-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.08rem 0.38rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: #fde047;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
 /* Evolution Roadmap */
 .ss-roadmap {
   display: grid;
@@ -755,11 +786,11 @@ html.vcs-reduced-motion .ss-bar-fill::after {
 
 .ss-textarea { min-height: 78px; resize: vertical; }
 
-/* Toast (positioned safely above the bottom-right Aa Accessibility trigger) */
+/* Toast (positioned safely above the floating Aa Accessibility trigger & footer) */
 .ss-toast {
   position: fixed;
-  bottom: 4.1rem;
-  right: 1.2rem;
+  bottom: 6.8rem;
+  right: 1rem;
   z-index: 9999;
   max-width: min(380px, calc(100vw - 2.4rem));
   background: #0f172a;
@@ -784,11 +815,18 @@ html.vcs-reduced-motion .ss-bar-fill::after {
 .ss-nav::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
 .ss-nav::-webkit-scrollbar-thumb { background: rgba(45, 212, 191, 0.45); border-radius: 999px; }
 
-/* Semantic App Footer */
+#vcs-app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Semantic App Footer (anchored cleanly at page bottom, clear of Aa & toasts) */
 .ss-footer {
+  width: 100%;
   max-width: 1520px;
-  margin: 1.5rem auto 0;
-  padding: 0.9rem 1.25rem 3.5rem;
+  margin: auto auto 0;
+  padding: 0.95rem 4.5rem 1.25rem 1.25rem;
   border-top: 1px solid var(--ss-border);
   display: flex;
   justify-content: space-between;
@@ -805,7 +843,9 @@ html.vcs-reduced-motion .ss-bar-fill::after {
    NEXT-GEN LAYER 0: VIEW TRANSITIONS, FLUID RAIL, MULTI-SCREEN & POINTER FX
    ========================================================================== */
 .ss-main {
+  width: 100%;
   max-width: 1520px;
+  flex: 1 0 auto;
   margin-left: auto;
   margin-right: auto;
 }

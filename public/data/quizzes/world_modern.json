@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "primary_domain": "world_modern",
-  "count": 28,
+  "count": 29,
   "items": [
     {
       "id": "qc-wm-1",
@@ -876,6 +876,39 @@
       ],
       "answerIndex": 0,
       "explain": "Naming each distinct mechanism and connecting both to a shared imperial strategy creates authentic synthesis.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g9-his-005",
+      "primary_domain": "world_modern",
+      "secondary_domains": [
+        "civics",
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "law_jurisprudence",
+        "peace_conflict_studies"
+      ],
+      "grade_bands": [
+        9
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What made the Haitian Revolution (1791–1804) uniquely transformative among the Atlantic Revolutions?",
+      "choices": [
+        "Enslaved people overthrew colonial rule and slavery to create an independent republic.",
+        "Plantation owners preserved slavery by signing a peaceful trade deal with France.",
+        "European monarchs restored direct feudal estates throughout Saint-Domingue.",
+        "British naval treaties prevented Haiti from declaring independence until 1900."
+      ],
+      "answerIndex": 0,
+      "explain": "Compare who claimed Enlightenment rights in Haiti versus the U.S. or France.",
       "needs_teacher_review": false,
       "quality_flags": []
     }

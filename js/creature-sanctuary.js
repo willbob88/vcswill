@@ -31,7 +31,7 @@ import {
   listAllStudentsForTeacher
 } from "./vcs-firebase.js?v=17";
 
-import { GlobalFXStage } from "./graphics/globalFXStage.js?v=17";
+import { GlobalFXStage } from "./graphics/globalFXStage.js?v=19";
 import { attachPointerPhysics } from "./graphics/pointerFX.js?v=17";
 import { synthAudio } from "./audio/synthEngine.js?v=17";
 import { loadGeoDataset, getGeoHealthStatus } from "./geo/geoLoader.js?v=17";
@@ -68,11 +68,12 @@ import {
   recordActivityCompletion
 } from "./ss-rewards.js?v=17";
 
-import { mountGeoZoneArena } from "./ss-geo-arena.js?v=18";
-import { mountBossArena } from "./ss-boss-arena.js?v=17";
+import { mountGeoZoneArena } from "./ss-geo-arena.js?v=19";
+import { mountBossArena } from "./ss-boss-arena.js?v=19";
 import { loadContentManifest, drawFreshItems, drawQuizArchiveItems, markItemServed } from "./ss-content-engine.js?v=17";
 
 const SESSION_KEY = "vcs_ss_v3_session";
+const GUEST_SESSION_KEY = "vcs_ss_v3_guest_session";
 const SEEN_KEY = "vcs_ss_seen_v3";
 const VALID_TABS = ["hub", "exp", "geo", "sanctum", "bosses", "trophy-shop"];
 const loadedScripts = new Set();
@@ -438,7 +439,7 @@ function runSafeViewTransition(domUpdateFn) {
   }
 }
 
-function navigateTab(nextTab, { pushHistory = true } = {}) {
+function navigateTab(nextTab, { pushHistory = true, skipTransition = false } = {}) {
   const valid = VALID_TABS.includes(nextTab) ? nextTab : "hub";
   clearPrimaryLockTimer();
   fxStage.onRouteExit();
@@ -452,7 +453,11 @@ function navigateTab(nextTab, { pushHistory = true } = {}) {
   if (pushHistory && typeof window !== "undefined" && window.history && window.location.hash !== "#" + valid) {
     try { window.history.pushState({ tab: valid }, "", "#" + valid); } catch { /* ignore */ }
   }
-  runSafeViewTransition(() => render());
+  if (skipTransition) {
+    render();
+  } else {
+    runSafeViewTransition(() => render());
+  }
 }
 
 function celebrateReward(res) {
@@ -497,14 +502,33 @@ function celebrateReward(res) {
 }
 
 function saveSessionLocal(profile) {
-  if (!profile || profile.isGuest) return;
+  if (!profile) return;
   try {
+    if (profile.isGuest) {
+      const payload = JSON.stringify({ isGuest: true, profile });
+      sessionStorage.setItem(SESSION_KEY, payload);
+      localStorage.setItem(GUEST_SESSION_KEY, payload);
+      return;
+    }
     sessionStorage.setItem(SESSION_KEY, JSON.stringify({ studentId: profile.studentId, pinHash: profile.pinHash }));
+    localStorage.removeItem(GUEST_SESSION_KEY);
   } catch { /* ignore */ }
 }
 
 function clearSessionLocal() {
-  try { sessionStorage.removeItem(SESSION_KEY); } catch { /* ignore */ }
+  try {
+    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(GUEST_SESSION_KEY);
+  } catch { /* ignore */ }
+}
+
+function hideEntryGateCleanly(root) {
+  const gate = root?.querySelector(".ss-gate-wrap");
+  if (gate) {
+    gate.style.opacity = "0";
+    gate.style.visibility = "hidden";
+    gate.style.display = "none";
+  }
 }
 
 function getCompanionLabel(domainId, creatureSlot) {
@@ -638,6 +662,7 @@ function renderEntryGate(root) {
       render();
       return;
     }
+    hideEntryGateCleanly(root);
     state.profile = res.profile;
     state.expGrade = res.profile.grade || "6";
     state.sanctumCreatureId = res.profile.activeCreatureId || "geo";
@@ -648,16 +673,18 @@ function renderEntryGate(root) {
     if (res.profile._justMigratedFounder) {
       showToast("🏛️ Founder's Relic Awarded! Legacy progress archived safely + Bonus Coins!", false);
     }
-    navigateTab("hub");
+    navigateTab("hub", { skipTransition: true });
   });
 
   root.querySelector("#auth-guest-btn")?.addEventListener("click", () => {
+    hideEntryGateCleanly(root);
     state.profile = createGuestProfile(state.authGrade);
     state.expGrade = state.profile.grade || "6";
     state.sanctumCreatureId = state.profile.activeCreatureId || "geo";
     applyTheme(state.profile.theme);
+    saveSessionLocal(state.profile);
     engine?.playSfx("hit");
-    navigateTab("hub");
+    navigateTab("hub", { skipTransition: true });
   });
 }
 
@@ -782,32 +809,64 @@ function renderCommandHub() {
 /* ==========================================================================
    TAB 2: EXP ZONE (6 DOMAINS, 5 ACTIVITY MODES & INTERACTIVE BLOOM'S PYRAMID)
    ========================================================================== */
+function getCurrentExpBloomLevel() {
+  if (state.expDomain === "geo") {
+    return state.expBloomFilter || state.profile?.domainStats?.geo?.highestBloom || 3;
+  }
+  if (state.expMode === "quickcheck") {
+    const q = state.qcPool.length ? state.qcPool[state.qcIdx % state.qcPool.length] : null;
+    return Number(q?.bloom_level) || 2;
+  }
+  if (state.expMode === "deck") return 1;
+  if (state.expMode === "primary") {
+    return Number(state.psdActive?.bloom_level) || 4;
+  }
+  if (state.expMode === "qforge") {
+    const domainPrompts = QUESTION_FORGE_PROMPTS.filter((q) => q.domain_id === state.expDomain);
+    const list = domainPrompts.length ? domainPrompts : QUESTION_FORGE_PROMPTS;
+    const item = list[state.qfIdx % Math.max(1, list.length)];
+    return Number(item?.bloom_level) || 6;
+  }
+  const routine = PROJECT_ZERO_ROUTINES.find((r) => r.domain_id === state.expDomain) || PROJECT_ZERO_ROUTINES[0];
+  return Number(routine?.bloom_level) || 5;
+}
+
 function renderBloomsPyramidWidget() {
   const dStat = state.profile.domainStats[state.expDomain] || {};
   const highest = dStat.highestBloom || 1;
+  const liveLevel = getCurrentExpBloomLevel();
   const rows = [...BLOOM_META].reverse();
-  const selMeta = BLOOM_META.find((b) => b.level === (state.expBloomFilter || highest)) || BLOOM_META[0];
+  const selMeta = BLOOM_META.find((b) => b.level === liveLevel) || BLOOM_META[0];
 
   return `
-    <aside class="ss-card">
+    <aside class="ss-card" id="ss-bloom-widget" data-live-bloom="${liveLevel}">
       <span class="ss-kicker">Interactive Bloom's Revised Taxonomy</span>
-      <h3 style="margin:0.1rem 0 0.3rem;font-size:1.02rem;">Climb for 1.5x–2.5x EXP</h3>
+      <h3 style="margin:0.1rem 0 0.2rem;font-size:1.02rem;">Climb for 1.5x–2.5x EXP</h3>
+      <div style="font-size:0.75rem;color:var(--ss-muted);margin-bottom:0.45rem;">
+        Active Level: <strong style="color:${selMeta.color};">L${selMeta.level} ${esc(selMeta.name)}</strong> (${selMeta.mult}x EXP)
+      </div>
       <div class="ss-pyramid">
         ${rows.map((b) => {
           const wPct = 104 - b.level * 8;
           const reached = highest >= b.level;
-          const isSel = state.expBloomFilter === b.level;
+          const isLive = b.level === liveLevel;
+          const bg = isLive
+            ? `linear-gradient(90deg, ${b.color}66, ${b.color}33)`
+            : reached
+              ? `linear-gradient(90deg, ${b.color}2b, ${b.color}14)`
+              : "rgba(15,23,42,0.8)";
+          const border = isLive ? b.color : reached ? `${b.color}99` : "var(--ss-border)";
           return `
-            <button type="button" class="ss-pyramid-row ${isSel ? "is-selected" : ""}" data-bloom-tier="${b.level}"
-              style="width:${wPct}%;background:${reached ? `linear-gradient(90deg, ${b.color}44, ${b.color}22)` : "rgba(15,23,42,0.8)"};border-color:${reached ? b.color : "var(--ss-border)"};">
-              <span>L${b.level} ${b.name}</span>
+            <button type="button" class="ss-pyramid-row ${isLive ? "is-selected is-live-bloom" : ""}" data-bloom-tier="${b.level}" aria-current="${isLive ? "step" : "false"}"
+              style="width:${wPct}%;background:${bg};border-color:${border};">
+              <span>L${b.level} ${b.name}${isLive ? '<span class="ss-bloom-live-badge">ACTIVE</span>' : ""}</span>
               <span style="font-size:0.72rem;color:#fde047;">${b.mult}x</span>
             </button>
           `;
         }).join("")}
       </div>
       <div style="margin-top:0.65rem;padding-top:0.6rem;border-top:1px solid var(--ss-border);">
-        <div style="font-size:0.74rem;color:var(--ss-muted);margin-bottom:0.35rem;">Clickable Action Verbs (switches to matching mode):</div>
+        <div style="font-size:0.74rem;color:var(--ss-muted);margin-bottom:0.35rem;">L${selMeta.level} ${esc(selMeta.name)} Action Verbs (click to switch mode):</div>
         <div class="ss-chip-row" style="margin-bottom:0;">
           ${selMeta.verbs.map((v) => `<button type="button" class="ss-chip" data-bloom-verb="${selMeta.level}">${esc(v)}</button>`).join("")}
         </div>
@@ -881,7 +940,8 @@ function renderExpActivityPanel() {
   if (state.expMode === "deck") {
     const deck = STUDY_DECKS.find((d) => d.domain_id === state.expDomain) || STUDY_DECKS[0];
     const buckets = state.profile.studyProgress?.deckBuckets || {};
-    const card = deck.cards[state.deckIdx % deck.cards.length];
+    const safeIdx = ((state.deckIdx % deck.cards.length) + deck.cards.length) % deck.cards.length;
+    const card = deck.cards[safeIdx];
     const masteredCount = deck.cards.filter((c) => buckets[c.id] === "mastered").length;
     const cardStatus = buckets[card.id] || "learning";
 
@@ -892,7 +952,7 @@ function renderExpActivityPanel() {
             <span class="ss-badge ss-badge--prov">📚 ${esc(deck.source_provenance.badge)}</span>
             <span class="ss-badge ss-badge--c3">Mastered: ${masteredCount} / ${deck.cards.length}</span>
           </div>
-          <span style="font-size:0.8rem;color:var(--ss-muted);">Card ${(state.deckIdx % deck.cards.length) + 1} / ${deck.cards.length} · Space to Flip</span>
+          <span style="font-size:0.8rem;color:var(--ss-muted);">Card ${safeIdx + 1} / ${deck.cards.length} · Space to Flip · &larr;/&rarr; Navigate</span>
         </div>
 
         <div class="ss-flip-card" id="deck-flip-card" role="button" tabindex="0">
@@ -905,9 +965,11 @@ function renderExpActivityPanel() {
           </span>
         </div>
 
-        <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin-top:0.9rem;">
+        <div style="display:flex;justify-content:center;align-items:center;gap:0.55rem;flex-wrap:wrap;margin-top:0.9rem;">
+          <button type="button" class="ss-btn ss-btn--sm" id="deck-prev-btn" aria-label="Previous Card">&larr; Previous</button>
           <button type="button" class="ss-btn ss-btn--rose ss-btn--sm" id="deck-mark-learning">🔁 Still Learning</button>
           <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" id="deck-mark-mastered">✅ Mark Mastered (+EXP)</button>
+          <button type="button" class="ss-btn ss-btn--sm" id="deck-next-btn" aria-label="Next Card">Next &rarr;</button>
         </div>
       </div>
     `;
@@ -1087,6 +1149,8 @@ function renderGeoSmartPortalCard() {
 
 function renderExpZone() {
   const isGeoPortal = state.expDomain === "geo";
+  const activityHtml = isGeoPortal ? renderGeoSmartPortalCard() : renderExpActivityPanel();
+  const bloomHtml = renderBloomsPyramidWidget();
   return `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
       <div>
@@ -1112,8 +1176,8 @@ function renderExpZone() {
 
     ${isGeoPortal ? `
       <div class="ss-geo-layout">
-        <div>${renderGeoSmartPortalCard()}</div>
-        ${renderBloomsPyramidWidget()}
+        <div>${activityHtml}</div>
+        ${bloomHtml}
       </div>
     ` : `
       <div class="ss-chip-row">
@@ -1125,8 +1189,8 @@ function renderExpZone() {
       </div>
 
       <div class="ss-geo-layout">
-        <div>${renderExpActivityPanel()}</div>
-        ${renderBloomsPyramidWidget()}
+        <div>${activityHtml}</div>
+        ${bloomHtml}
       </div>
     `}
   `;
@@ -1671,6 +1735,7 @@ function render() {
   }
 
   const p = state.profile;
+  if (p.isGuest) saveSessionLocal(p);
   const level = 1 + Math.floor((p.xp || 0) / 200);
   const soundOn = synthAudio.isEnabled();
   const volPct = Math.round(synthAudio.getVolume() * 100);
@@ -1703,7 +1768,7 @@ function render() {
         <span class="ss-pill ss-pill--gold">🪙 ${p.coins}</span>
         <span class="ss-pill ss-pill--violet">💎 ${(p.halos || []).length}</span>
         <span class="ss-pill ss-pill--rose ${streakCls}">🔥 ${p.streak}d</span>
-        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-calm-btn" title="Toggle Calm FX (Eco / Classroom Reduced Motion)">${calmOn ? "🌿 Calm ON" : "✨ FX"}</button>
+        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-calm-btn" aria-pressed="${calmOn}" title="Toggle Calm FX (Eco / Classroom Reduced Motion)">${calmOn ? "🌿 Calm ON" : "✨ FX"}</button>
         <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-theme-btn" title="Switch HUD Theme">${isObsidian ? "🌌 Obsidian" : "🧭 Cartographer"}</button>
         <span class="ss-vol-wrap">
           <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-sound-btn" style="padding:0.2rem 0.45rem;min-height:28px;" title="Toggle Procedural Audio (Muted by default)">${soundOn ? "🔊" : "🔇"}</button>
@@ -2044,17 +2109,34 @@ function render() {
     window.VCS_CREATURE_ENGINE?.playSfx("click");
     render();
   });
+  root.querySelector("#deck-prev-btn")?.addEventListener("click", () => {
+    const deck = STUDY_DECKS.find((d) => d.domain_id === state.expDomain) || STUDY_DECKS[0];
+    state.deckIdx = (((state.deckIdx - 1) % deck.cards.length) + deck.cards.length) % deck.cards.length;
+    state.deckFlipped = false;
+    synthAudio.playClick();
+    render();
+  });
+  root.querySelector("#deck-next-btn")?.addEventListener("click", () => {
+    const deck = STUDY_DECKS.find((d) => d.domain_id === state.expDomain) || STUDY_DECKS[0];
+    state.deckIdx = (state.deckIdx + 1) % deck.cards.length;
+    state.deckFlipped = false;
+    synthAudio.playClick();
+    render();
+  });
   root.querySelector("#deck-mark-learning")?.addEventListener("click", () => {
     const deck = STUDY_DECKS.find((d) => d.domain_id === state.expDomain) || STUDY_DECKS[0];
-    const card = deck.cards[state.deckIdx % deck.cards.length];
+    const safeIdx = ((state.deckIdx % deck.cards.length) + deck.cards.length) % deck.cards.length;
+    const card = deck.cards[safeIdx];
     state.profile.studyProgress.deckBuckets[card.id] = "learning";
-    state.deckIdx += 1; state.deckFlipped = false;
+    state.deckIdx = (safeIdx + 1) % deck.cards.length;
+    state.deckFlipped = false;
     bufferStudentProgress(state.profile);
     render();
   });
   root.querySelector("#deck-mark-mastered")?.addEventListener("click", async () => {
     const deck = STUDY_DECKS.find((d) => d.domain_id === state.expDomain) || STUDY_DECKS[0];
-    const card = deck.cards[state.deckIdx % deck.cards.length];
+    const safeIdx = ((state.deckIdx % deck.cards.length) + deck.cards.length) % deck.cards.length;
+    const card = deck.cards[safeIdx];
     state.profile.studyProgress.deckBuckets[card.id] = "mastered";
     const res = recordActivityCompletion(state.profile, {
       domainId: state.expDomain, activityKey: `deck-${card.id}`, activityType: "deck",
@@ -2062,7 +2144,8 @@ function render() {
       subfieldTags: getDefaultSubfieldTags(state.expDomain)
     });
     celebrateReward(res);
-    state.deckIdx += 1; state.deckFlipped = false;
+    state.deckIdx = (safeIdx + 1) % deck.cards.length;
+    state.deckFlipped = false;
     await flushStudentProgress(state.profile, "activity_complete");
     render();
   });
@@ -2451,21 +2534,49 @@ async function boot() {
         } else if (e.key === "Enter" && state.psdAnswered !== null) {
           document.getElementById("psd-next-btn")?.click();
         }
-      } else if (state.expMode === "deck" && e.key === " ") {
-        e.preventDefault();
-        document.getElementById("deck-flip-card")?.click();
+      } else if (state.expMode === "deck") {
+        if (e.key === " ") {
+          e.preventDefault();
+          document.getElementById("deck-flip-card")?.click();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          document.getElementById("deck-prev-btn")?.click();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          document.getElementById("deck-next-btn")?.click();
+        }
       }
     }
   });
 
-  /* Restore active session if refreshed */
+  /* Bidirectional sync between Aa Accessibility Tools Reduced Motion and Header FX toggle */
+  window.addEventListener("vcs:reduced-motion-changed", (ev) => {
+    const enabled = Boolean(ev?.detail?.enabled);
+    const btn = document.getElementById("ss-calm-btn");
+    if (btn) {
+      btn.textContent = enabled ? "🌿 Calm ON" : "✨ FX";
+      btn.setAttribute("aria-pressed", String(enabled));
+    }
+  });
+
+  /* Restore active student or guest session (preserves Guest mode across classroom.html round-trip) */
   try {
-    const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-    if (saved?.studentId && saved?.pinHash) {
+    const rawSess = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(GUEST_SESSION_KEY);
+    const saved = JSON.parse(rawSess || "null");
+    if (saved?.isGuest && saved?.profile) {
+      state.profile = saved.profile;
+      state.expGrade = saved.profile.grade || "6";
+      state.sanctumCreatureId = saved.profile.activeCreatureId || "geo";
+      applyTheme(saved.profile.theme);
+      saveSessionLocal(saved.profile);
+      const hashTab = (window.location.hash || "").replace("#", "");
+      state.tab = VALID_TABS.includes(hashTab) ? hashTab : "hub";
+    } else if (saved?.studentId && saved?.pinHash) {
       const restored = await restoreStudentSession(saved.studentId, saved.pinHash);
       if (restored) {
         state.profile = restored;
         state.expGrade = restored.grade || "6";
+        state.sanctumCreatureId = restored.activeCreatureId || "geo";
         applyTheme(restored.theme);
         const hashTab = (window.location.hash || "").replace("#", "");
         if (VALID_TABS.includes(hashTab)) state.tab = hashTab;

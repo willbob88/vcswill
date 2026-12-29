@@ -104,6 +104,199 @@ function recordLocalLeaderboard(nickname, bossName, score, grade) {
   try { localStorage.setItem("vcs_ss_boss_lb_v1", JSON.stringify(lb.slice(0, 12))); } catch { /* ignore */ }
 }
 
+let bossSvgCounter = 0;
+
+function renderBossSpriteSvg(boss, { width = 136, height = 136, compact = false } = {}) {
+  bossSvgCounter += 1;
+  const uid = `vcs_boss_${bossSvgCounter}`;
+  const b = boss || {};
+  const p = b.pal || { primary: "#f59e0b", secondary: "#fde047", dark: "#451a03", aura: "#fbbf24", eye: "#fef08a", beam: "#fde047" };
+  const sil = b.silhouette || "griffin";
+  const ink = "#101324";
+  const sw = compact ? 3.2 : 2.6;
+  const hasFlames = Boolean(b.twinFlameEyes || b.tier >= 4);
+
+  let backWings = "";
+  let tail = "";
+  let body = "";
+  let headAndCrest = "";
+  let face = "";
+
+  if (sil === "griffin") {
+    /* Luminous Griffin-Owl / Tempest Griffin: feathered owl wings, facial disc, hooked golden beak, ear plumes */
+    backWings = `
+      <g class="vcs-wing-flap">
+        <path d="M84 114 C36 62, 14 78, 22 122 C44 112, 60 120, 48 144 C66 134, 78 134, 90 132 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <path d="M136 114 C184 62, 206 78, 198 122 C176 112, 160 120, 172 144 C154 134, 142 134, 130 132 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <path d="M34 102 C50 96, 66 102, 80 112 M186 102 C170 96, 154 102, 140 112" fill="none" stroke="${p.secondary}" stroke-width="2" opacity="0.78"/>
+      </g>`;
+    tail = `<path class="vcs-tail-sway" d="M96 164 L110 194 L124 164 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+    body = `
+      <path d="M78 112 C72 148, 84 172, 110 174 C136 172, 148 148, 142 112 C136 96, 84 96, 78 112 Z" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>
+      <path d="M92 116 C96 146, 124 146, 128 116 C120 128, 100 128, 92 116 Z" fill="${p.secondary}" opacity="0.9"/>
+      <path d="M88 170 L82 182 M94 172 L92 184 M126 172 L128 184 M132 170 L138 182" stroke="${p.secondary}" stroke-width="3.2" stroke-linecap="round"/>`;
+    headAndCrest = `
+      <g class="vcs-ear-twitch">
+        <path d="M84 74 C66 44, 54 44, 62 66 C68 74, 76 78, 82 82 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}"/>
+        <path d="M136 74 C154 44, 166 44, 158 66 C152 74, 144 78, 138 82 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}"/>
+      </g>
+      <ellipse cx="110" cy="86" rx="34" ry="30" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>
+      <path d="M84 82 C92 68, 106 72, 110 82 C114 72, 128 68, 136 82 C138 98, 124 108, 110 108 C96 108, 82 98, 84 82 Z" fill="#fef3c7" opacity="0.88"/>`;
+    face = `<path d="M104 94 Q110 90 116 94 L110 108 Z" fill="#facc15" stroke="${ink}" stroke-width="2.2"/>`;
+  } else if (sil === "stag") {
+    /* Runic Stone Stag / Floating Nebula Deer: grand branching antlers & noble deer head */
+    backWings = `
+      <g class="vcs-ear-twitch">
+        <path d="M88 64 C66 46, 48 34, 38 18 M62 42 L58 20 M70 50 L44 46" fill="none" stroke="${p.secondary}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M132 64 C154 46, 172 34, 182 18 M158 42 L162 20 M150 50 L176 46" fill="none" stroke="${p.secondary}" stroke-width="5" stroke-linecap="round"/>
+      </g>`;
+    body = `
+      <path d="M80 114 C74 148, 84 176, 110 178 C136 176, 146 148, 140 114 C132 98, 88 98, 80 114 Z" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>
+      <polygon points="110,118 124,136 110,156 96,136" fill="${p.secondary}" opacity="0.85" stroke="${ink}" stroke-width="2"/>`;
+    headAndCrest = `
+      <path d="M82 72 L64 60 L78 84 Z M138 72 L156 60 L142 84 Z" fill="${p.primary}" stroke="${ink}" stroke-width="${sw}"/>
+      <path d="M82 82 C82 58, 138 58, 138 82 C138 104, 124 118, 110 118 C96 118, 82 104, 82 82 Z" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>`;
+    face = `<ellipse cx="110" cy="104" rx="8" ry="5" fill="${ink}"/><path d="M104 112 Q110 116 116 112" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>`;
+  } else if (sil === "phoenix" || sil === "pegasus") {
+    /* Starlight Phoenix / Fractal Thunder Hawk / Flame-Maned Pegasus */
+    backWings = `
+      <g class="vcs-wing-flap">
+        <path d="M82 114 C24 44, 10 88, 28 134 C48 118, 62 128, 52 152 C70 138, 80 136, 90 134 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <path d="M138 114 C196 44, 210 88, 192 134 C172 118, 158 128, 168 152 C150 138, 140 136, 130 134 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+      </g>`;
+    tail = `<path class="vcs-tail-sway" d="M92 162 C98 188, 110 202, 110 202 C110 202, 122 188, 128 162 L110 176 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}"/>`;
+    body = `<ellipse cx="110" cy="138" rx="32" ry="38" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>`;
+    headAndCrest = `
+      <path d="M96 62 L110 26 L124 62 L116 54 L110 66 L104 54 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <ellipse cx="110" cy="86" rx="30" ry="27" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>`;
+    face = sil === "phoenix"
+      ? `<path d="M104 94 Q110 89 116 94 L110 108 Z" fill="#fde047" stroke="${ink}" stroke-width="2.2"/>`
+      : `<path d="M98 102 Q110 112 122 102" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`;
+  } else if (sil === "dragon" || sil === "chimera" || sil === "leviathan") {
+    /* Dragon / Chimera / Three-Winged Celestial Leviathan */
+    const extraWings = sil === "leviathan"
+      ? `<path d="M84 96 C26 24, 8 46, 36 88 Z M136 96 C194 24, 212 46, 184 88 Z" fill="${p.aura}" stroke="${ink}" stroke-width="${sw}" opacity="0.9"/>
+         <path d="M84 142 C24 148, 22 184, 62 170 Z M136 142 C196 148, 198 184, 158 170 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}" opacity="0.9"/>`
+      : "";
+    backWings = `
+      <g class="vcs-wing-flap">
+        ${extraWings}
+        <path d="M84 114 C22 52, 12 104, 44 142 L88 134 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <path d="M136 114 C198 52, 208 104, 176 142 L132 134 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+      </g>`;
+    tail = `<path class="vcs-tail-sway" d="M132 162 C164 172, 186 148, 178 122 L166 138 L146 148 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}"/>`;
+    body = `
+      <path d="M78 110 C70 148, 86 176, 110 178 C134 176, 150 148, 142 110 C134 94, 86 94, 78 110 Z" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>
+      <path d="M94 122 L126 122 L120 166 L100 166 Z" fill="${p.secondary}" opacity="0.82"/>`;
+    const crown = sil === "chimera" || sil === "leviathan"
+      ? `<polygon points="94,58 100,38 110,50 120,38 126,58" fill="#fde047" stroke="${ink}" stroke-width="2.2"/>`
+      : "";
+    headAndCrest = `
+      <path d="M86 68 L62 30 L96 58 Z M134 68 L158 30 L124 58 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+      ${crown}
+      <path d="M78 86 C78 58, 142 58, 142 86 C142 108, 126 118, 110 118 C94 118, 78 108, 78 86 Z" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>`;
+    face = `<path d="M98 104 L104 109 L110 104 L116 109 L122 104" fill="none" stroke="${p.eye}" stroke-width="2.4" stroke-linecap="round"/>`;
+  } else if (sil === "serpent") {
+    /* Ethereal Raven-Serpent */
+    backWings = `
+      <g class="vcs-wing-flap">
+        <path d="M80 104 C28 66, 22 116, 66 126 Z M140 104 C192 66, 198 116, 154 126 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}"/>
+      </g>`;
+    body = `<path d="M84 96 C82 126, 144 128, 136 156 C130 176, 76 184, 72 162 C70 144, 114 142, 110 116 Z" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>`;
+    headAndCrest = `
+      <path d="M98 58 Q110 30 122 58 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}"/>
+      <ellipse cx="110" cy="84" rx="30" ry="26" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>`;
+    face = `<path d="M100 100 Q110 108 120 100" fill="none" stroke="${p.eye}" stroke-width="2.3" stroke-linecap="round"/>`;
+  } else if (sil === "bear" || sil === "sphinx") {
+    /* Armored Rune-Bear / Astral Time-Sphinx */
+    backWings = sil === "sphinx"
+      ? `<g class="vcs-wing-flap"><path d="M80 114 C24 58, 22 118, 66 138 Z M140 114 C196 58, 198 118, 154 138 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}"/></g>`
+      : `<path d="M60 116 Q50 152 74 166 L86 152 Z M160 116 Q170 152 146 166 L134 152 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}"/>`;
+    body = `
+      <rect x="70" y="100" width="80" height="78" rx="32" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>
+      <path d="M92 120 L110 112 L128 120 L110 150 Z" fill="${p.secondary}" opacity="0.85" stroke="${ink}" stroke-width="2"/>`;
+    headAndCrest = sil === "sphinx"
+      ? `<path d="M72 98 L82 54 L138 54 L148 98 L134 114 L86 114 Z" fill="${p.secondary}" stroke="${ink}" stroke-width="${sw}"/>
+         <ellipse cx="110" cy="86" rx="28" ry="26" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>`
+      : `<circle cx="80" cy="66" r="13" fill="${p.primary}" stroke="${ink}" stroke-width="${sw}"/>
+         <circle cx="140" cy="66" r="13" fill="${p.primary}" stroke="${ink}" stroke-width="${sw}"/>
+         <ellipse cx="110" cy="86" rx="35" ry="30" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>`;
+    face = `<ellipse cx="110" cy="100" rx="12" ry="8" fill="#fef3c7" opacity="0.88"/><ellipse cx="110" cy="98" rx="5" ry="3.5" fill="${ink}"/>`;
+  } else {
+    /* Fox, Wolf, Feline (Astral Fox, Winged Kitsune, Prism Wolf, Lynx, Panther, Jaguar) */
+    backWings = sil === "fox"
+      ? `<g class="vcs-tail-sway">
+           <path d="M74 148 C24 134, 24 84, 68 106 C38 104, 38 138, 72 158 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}"/>
+           <path d="M146 148 C196 134, 196 84, 152 106 C182 104, 182 138, 148 158 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}"/>
+         </g>`
+      : `<g class="vcs-wing-flap">
+           <path d="M80 116 C30 74, 32 124, 72 138 Z M140 116 C190 74, 188 124, 148 138 Z" fill="url(#${uid}_w)" stroke="${ink}" stroke-width="${sw}"/>
+         </g>`;
+    body = `
+      <path d="M78 112 C74 148, 86 176, 110 178 C134 176, 146 148, 142 112 C134 96, 86 96, 78 112 Z" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>
+      <path d="M94 114 L110 134 L126 114 L118 156 L102 156 Z" fill="#fef3c7" opacity="0.86"/>`;
+    headAndCrest = `
+      <g class="vcs-ear-twitch">
+        <polygon points="82,76 66,32 102,62" fill="${p.primary}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <polygon points="138,76 154,32 118,62" fill="${p.primary}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <polygon points="83,70 73,44 96,63" fill="${p.secondary}"/>
+        <polygon points="137,70 147,44 124,63" fill="${p.secondary}"/>
+      </g>
+      <path d="M76 86 C76 58, 144 58, 144 86 C142 106, 124 118, 110 118 C96 118, 78 106, 76 86 Z" fill="url(#${uid}_b)" stroke="${ink}" stroke-width="${sw}"/>`;
+    face = `<polygon points="106,99 114,99 110,104" fill="${ink}"/><path d="M101 108 Q110 113 119 108" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>`;
+  }
+
+  const eyeFlames = hasFlames
+    ? `<path class="vcs-flame-eye" d="M88 86 C72 76, 60 80, 50 70 C62 88, 74 96, 90 92 Z" fill="${p.beam}" opacity="0.88"/>
+       <path class="vcs-flame-eye" d="M132 86 C148 76, 160 80, 170 70 C158 88, 146 96, 130 92 Z" fill="${p.beam}" opacity="0.88"/>`
+    : "";
+
+  const eyes = `
+    ${eyeFlames}
+    <g>
+      <path d="M86 84 C90 74, 102 76, 104 86 C100 94, 88 94, 86 84 Z" fill="#ffffff" stroke="${ink}" stroke-width="2.2"/>
+      <circle cx="96" cy="85" r="4.8" fill="${p.eye}"/>
+      <path d="M96 81 L98.5 85 L96 89 L93.5 85 Z" fill="${ink}"/>
+      <circle cx="93.5" cy="82.5" r="1.8" fill="#ffffff"/>
+      <path d="M134 84 C130 74, 118 76, 116 86 C120 94, 132 94, 134 84 Z" fill="#ffffff" stroke="${ink}" stroke-width="2.2"/>
+      <circle cx="124" cy="85" r="4.8" fill="${p.eye}"/>
+      <path d="M124 81 L126.5 85 L124 89 L121.5 85 Z" fill="${ink}"/>
+      <circle cx="121.5" cy="82.5" r="1.8" fill="#ffffff"/>
+    </g>`;
+
+  return `
+    <svg class="vcs-creature-svg vcs-creature-alive vcs-boss-svg" viewBox="0 0 220 220" width="${width}" height="${height}" role="img" aria-label="${esc(b.name || "Guardian")} — ${esc(b.beastName || "Disciplinary Guardian")}" style="flex-shrink:0;">
+      <defs>
+        <radialGradient id="${uid}_aura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="${p.aura}" stop-opacity="0.34"/>
+          <stop offset="70%" stop-color="${p.primary}" stop-opacity="0.1"/>
+          <stop offset="100%" stop-color="${p.dark}" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="${uid}_b" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${p.primary}"/>
+          <stop offset="68%" stop-color="${p.dark}"/>
+          <stop offset="100%" stop-color="${p.secondary}"/>
+        </linearGradient>
+        <linearGradient id="${uid}_w" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${p.secondary}"/>
+          <stop offset="100%" stop-color="${p.primary}"/>
+        </linearGradient>
+      </defs>
+      <circle cx="110" cy="112" r="96" fill="url(#${uid}_aura)"/>
+      <circle cx="110" cy="112" r="82" fill="none" stroke="${p.aura}" stroke-width="1.6" stroke-dasharray="10 7" opacity="0.5"/>
+      <ellipse cx="110" cy="192" rx="54" ry="11" fill="rgba(2,6,23,0.48)"/>
+      ${backWings}
+      ${tail}
+      ${body}
+      ${headAndCrest}
+      ${eyes}
+      ${face}
+      <circle class="vcs-creature-mote" cx="38" cy="54" r="3.5" fill="${p.secondary}"/>
+      <circle class="vcs-creature-mote vcs-creature-mote--2" cx="182" cy="64" r="3" fill="${p.aura}"/>
+      <circle class="vcs-creature-mote vcs-creature-mote--3" cx="174" cy="166" r="2.8" fill="${p.eye}"/>
+    </svg>`;
+}
+
 export function mountBossArena({ hostEl, profile, onBossVictory }) {
   if (!hostEl) return;
   const engine = window.VCS_CREATURE_ENGINE;
@@ -111,7 +304,9 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     TIERS: [{ tier: 1, name: "Tier 1 — Campus Gatekeepers", unlockAt: 0 }],
     BOSSES: [{
       id: "char-danis", num: 1, tier: 1, name: "Char Danis", title: "Guardian of the Front Desk",
-      beastName: "Luminous Griffin-Owl", maxHp: 560, atk: 18, coins: 65, xp: 60,
+      beastName: "Luminous Griffin-Owl", silhouette: "griffin",
+      pal: { primary: "#f59e0b", secondary: "#fde047", dark: "#451a03", aura: "#fbbf24", eye: "#fef08a", beam: "#fde047" },
+      maxHp: 560, atk: 18, coins: 65, xp: 60,
       quips: { intro: "Prove your Social Studies mastery!", playerCrit: "Sharp evidence!", bossAttack: "Check your sources!", defeat: "Cleared for the upper halls!" }
     }]
   };
@@ -135,7 +330,8 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
       atk: Math.round((boss.atk || 18) * scale.atkMult),
       perkUsedThisPhase: false,
       doubleNextStrike: false,
-      shieldNextHit: false,
+      perkShield: false,
+      wardArmed: false,
       eliminatedChoices: [],
       answered: false,
       chosenIdx: null,
@@ -164,6 +360,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
           halos: profile.halos, displayName: shortName, width: 136, height: 136, lod: "card"
         })
       : "";
+    const bossSvg = renderBossSpriteSvg(b, { width: 136, height: 136 });
 
     if (st.bossHp <= 0 || st.playerHp <= 0 || st.idx >= st.questions.length) {
       const answeredTotal = Math.max(1, st.answeredCount || st.idx);
@@ -193,7 +390,11 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
         <div class="ss-card ss-card--gold" style="text-align:center;max-width:680px;margin:0 auto;">
           <span class="ss-kicker">${won ? "Disciplinary Guardian Cleared!" : "Retreat & Regroup"}</span>
           <h2 class="ss-title">${won ? `🏆 Victory over ${esc(b.name)}!` : `⚔️ ${esc(b.name)} Held the Line`}</h2>
-          <div style="margin:0.5rem 0;">${creatureSvg}</div>
+          <div style="display:flex;justify-content:center;align-items:center;gap:1.25rem;margin:0.5rem 0;">
+            ${creatureSvg}
+            <span style="font-weight:800;color:var(--ss-muted);">VS</span>
+            <div style="opacity:${won ? "0.45" : "1"};">${bossSvg}</div>
+          </div>
           <p style="color:var(--ss-muted);">${won ? esc(b.quips?.defeat || "Outstanding synthesis!") : "Review your Primary Source Detective cases or upgrade your companion, then challenge again!"}</p>
           <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin:1rem 0;">
             <span class="ss-pill ss-pill--teal">Accuracy: ${st.rightCount} / ${answeredTotal}</span>
@@ -211,6 +412,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     const pPct = Math.max(0, Math.round((st.playerHp / st.playerMaxHp) * 100));
     const bPct = Math.max(0, Math.round((st.bossHp / st.bossMaxHp) * 100));
     const bossShieldPhase = st.idx >= 3 && st.idx <= 4;
+    const wardCount = profile.perks?.bossShield || 0;
 
     return `
       <div class="ss-card ss-card--gold">
@@ -233,20 +435,29 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
                 <div class="ss-bar-track"><div class="ss-bar-fill" style="width:${pPct}%;background:linear-gradient(90deg,#4ade80,#2dd4bf);"></div></div>
               </div>
             </div>
-            <div style="margin-top:0.65rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <div style="margin-top:0.65rem;display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
               <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" id="boss-use-perk" ${st.perkUsedThisPhase || st.answered ? "disabled" : ""}>
                 ✨ Companion Perk: ${esc(cMeta.bossPerk.name)}
               </button>
-              ${(profile.perks?.bossShield || 0) > 0 && !st.shieldNextHit && !st.answered ? `<button type="button" class="ss-btn ss-btn--sm" id="boss-use-ward">🛡️ Shield Ward (${profile.perks.bossShield})</button>` : ""}
+              ${st.wardArmed
+                ? `<span class="ss-badge ss-badge--c3" id="boss-ward-active">🛡️ Shield Ward Armed (${wardCount})</span>`
+                : (wardCount > 0
+                    ? `<button type="button" class="ss-btn ss-btn--sm" id="boss-use-ward" ${st.answered ? "disabled" : ""}>🛡️ Shield Ward (${wardCount})</button>`
+                    : "")}
             </div>
           </div>
 
           <div class="ss-card" style="padding:0.85rem;">
-            <span class="ss-kicker">VCS Disciplinary Guardian · Tier ${b.tier}</span>
-            <h3 style="margin:0.1rem 0 0.15rem;">${esc(b.name)}</h3>
-            <div style="font-size:0.78rem;color:var(--ss-muted);margin-bottom:0.4rem;">${esc(b.title)} · ${esc(b.beastName || "Guardian Beast")}</div>
-            <div style="font-size:0.78rem;margin-bottom:0.2rem;">Boss HP ${st.bossHp} / ${st.bossMaxHp}</div>
-            <div class="ss-bar-track"><div class="ss-bar-fill" style="width:${bPct}%;background:linear-gradient(90deg,#fb7185,#f97316);"></div></div>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              ${bossSvg}
+              <div style="flex:1;min-width:0;">
+                <span class="ss-kicker">VCS Disciplinary Guardian · Tier ${b.tier}</span>
+                <h3 style="margin:0.1rem 0 0.15rem;">${esc(b.name)}</h3>
+                <div style="font-size:0.78rem;color:var(--ss-muted);margin-bottom:0.4rem;">${esc(b.title)} · ${esc(b.beastName || "Guardian Beast")}</div>
+                <div style="font-size:0.78rem;margin-bottom:0.2rem;">Boss HP ${st.bossHp} / ${st.bossMaxHp}</div>
+                <div class="ss-bar-track"><div class="ss-bar-fill" style="width:${bPct}%;background:linear-gradient(90deg,#fb7185,#f97316);"></div></div>
+              </div>
+            </div>
             <p style="margin:0.55rem 0 0;font-size:0.8rem;color:#fde047;font-style:italic;">${esc(st.log)}</p>
           </div>
         </div>
@@ -334,8 +545,13 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
                       <span style="color:#facc15;font-size:0.82rem;">${stars}</span>
                       <span class="ss-badge ${isBeat ? "ss-badge--c3" : ""}">${isBeat ? "✓ Defeated" : `HP ${scaledHp}`}</span>
                     </div>
-                    <h4 style="margin:0.15rem 0;">${esc(b.name)}</h4>
-                    <div style="font-size:0.78rem;color:var(--ss-muted);margin-bottom:0.65rem;">${esc(b.title)} · ${esc(b.beastName || "Guardian")}</div>
+                    <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.6rem;">
+                      ${renderBossSpriteSvg(b, { width: 58, height: 58, compact: true })}
+                      <div style="min-width:0;flex:1;">
+                        <h4 style="margin:0.1rem 0;">${esc(b.name)}</h4>
+                        <div style="font-size:0.76rem;color:var(--ss-muted);">${esc(b.title)} · ${esc(b.beastName || "Guardian")}</div>
+                      </div>
+                    </div>
                     <button type="button" class="ss-btn ${isBeat ? "" : "ss-btn--gold"} ss-btn--sm" style="width:100%;" data-challenge-boss="${esc(b.id)}" ${unlocked ? "" : "disabled"}>
                       ${isBeat ? "⚔️ Rematch" : "⚔️ Challenge Guardian"}
                     </button>
@@ -390,7 +606,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
         battleState.bossHp = Math.max(0, battleState.bossHp - 60);
         battleState.log = `${actorName} unleashed Cartographer's Strike for 60 spatial damage!`;
       } else if (cId === "civics") {
-        battleState.shieldNextHit = true;
+        battleState.perkShield = true;
         battleState.playerHp = Math.min(battleState.playerMaxHp, battleState.playerHp + 20);
         battleState.log = `${actorName} invoked Constitutional Veto (+20 HP & Shield Active)!`;
       } else if (cId === "world_early" || cId === "econ_inquiry") {
@@ -409,10 +625,10 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     });
 
     hostEl.querySelector("#boss-use-ward")?.addEventListener("click", () => {
-      if ((profile.perks?.bossShield || 0) > 0) {
-        profile.perks.bossShield -= 1;
-        battleState.shieldNextHit = true;
-        battleState.log = "Boss Shield Ward equipped — next incoming attack will be blocked!";
+      if ((profile.perks?.bossShield || 0) > 0 && battleState && !battleState.wardArmed) {
+        /* Arm the Shield Ward without consuming it until it actually absorbs damage on a wrong answer */
+        battleState.wardArmed = true;
+        battleState.log = "Boss Shield Ward armed — will absorb damage only if you miss an answer!";
         render();
       }
     });
@@ -440,20 +656,27 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
           const phase = hpRatio <= 0.34 ? 3 : hpRatio <= 0.67 ? 2 : 1;
           window.VCS_FX_STAGE?.setBossPhase(phase);
           const crRect = hostEl.querySelector(".vcs-creature-svg")?.getBoundingClientRect();
+          const bossRect = hostEl.querySelector(".vcs-boss-svg")?.getBoundingClientRect();
           const btnRect = btn.getBoundingClientRect();
           window.VCS_FX_STAGE?.triggerEnergyBeam(
             crRect ? { x: crRect.left + crRect.width * 0.65, y: crRect.top + crRect.height * 0.4 } : null,
-            { x: btnRect.left + btnRect.width * 0.5, y: Math.max(120, btnRect.top - 90) },
+            bossRect ? { x: bossRect.left + bossRect.width * 0.5, y: bossRect.top + bossRect.height * 0.45 } : { x: btnRect.left + btnRect.width * 0.5, y: Math.max(120, btnRect.top - 90) },
             phase === 3 ? "#fb7185" : "#fde047"
           );
-          if (!document.documentElement.classList.contains("vcs-calm-fx")) {
+          if (!document.documentElement.classList.contains("vcs-calm-fx") && !document.documentElement.classList.contains("vcs-reduced-motion")) {
             document.body.classList.add("is-shaking");
             setTimeout(() => document.body.classList.remove("is-shaking"), 280);
           }
         } else {
-          if (battleState.shieldNextHit) {
-            battleState.shieldNextHit = false;
-            battleState.log = "Shield absorbed the Boss's counterattack (0 damage taken)!";
+          if (battleState.perkShield) {
+            battleState.perkShield = false;
+            battleState.log = "Constitutional Veto Shield absorbed the Boss's counterattack (0 damage taken)!";
+            engine?.playSfx("hit");
+            window.VCS_AUDIO?.playClick();
+          } else if (battleState.wardArmed && (profile.perks?.bossShield || 0) > 0) {
+            battleState.wardArmed = false;
+            profile.perks.bossShield = Math.max(0, (profile.perks.bossShield || 0) - 1);
+            battleState.log = "Shield Ward absorbed the Boss's counterattack (0 damage taken)!";
             engine?.playSfx("hit");
             window.VCS_AUDIO?.playClick();
           } else {

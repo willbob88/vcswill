@@ -10,30 +10,60 @@ window.VCS_A11Y = (function () {
   "use strict";
 
   var KEY = "vcs_a11y_v1";
+  var CALM_KEY = "vcs_gfx_calm_fx";
 
   function loadPrefs() {
+    var base = { dyslexia: false, highContrast: false, reducedMotion: false };
     try {
       var raw = localStorage.getItem(KEY);
-      return raw ? JSON.parse(raw) : { dyslexia: false, highContrast: false, reducedMotion: false };
-    } catch (e) {
-      return { dyslexia: false, highContrast: false, reducedMotion: false };
-    }
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        base.dyslexia = Boolean(parsed.dyslexia);
+        base.highContrast = Boolean(parsed.highContrast);
+        base.reducedMotion = Boolean(parsed.reducedMotion);
+      } else {
+        base.reducedMotion = localStorage.getItem(CALM_KEY) === "true";
+      }
+    } catch (e) { /* ignore */ }
+    return base;
   }
 
   function savePrefs(p) {
-    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* ignore */ }
+    try {
+      localStorage.setItem(KEY, JSON.stringify(p));
+      localStorage.setItem(CALM_KEY, String(Boolean(p.reducedMotion)));
+    } catch (e) { /* ignore */ }
   }
 
   function applyPrefs(p) {
     var root = document.documentElement;
+    var rm = Boolean(p.reducedMotion);
     root.classList.toggle("vcs-a11y-dyslexia", Boolean(p.dyslexia));
     root.classList.toggle("vcs-a11y-contrast", Boolean(p.highContrast));
-    root.classList.toggle("vcs-reduced-motion", Boolean(p.reducedMotion));
+    root.classList.toggle("vcs-reduced-motion", rm);
+    root.classList.toggle("vcs-calm-fx", rm);
     if (document.body) {
-      document.body.classList.toggle("is-calm-mode", Boolean(p.reducedMotion));
+      document.body.classList.toggle("is-calm-mode", rm);
     }
     var seasonal = document.getElementById("v2-seasonal-canvas");
-    if (seasonal) seasonal.style.display = p.reducedMotion ? "none" : "";
+    if (seasonal) seasonal.style.display = rm ? "none" : "";
+    var motEl = document.getElementById("v2-a11y-mot");
+    if (motEl && motEl.checked !== rm) motEl.checked = rm;
+  }
+
+  function setReducedMotion(enabled, opts) {
+    var emit = !opts || opts.emit !== false;
+    var p = loadPrefs();
+    p.reducedMotion = Boolean(enabled);
+    savePrefs(p);
+    applyPrefs(p);
+    if (emit) {
+      try {
+        window.dispatchEvent(new CustomEvent("vcs:reduced-motion-changed", {
+          detail: { enabled: p.reducedMotion, source: "a11y" }
+        }));
+      } catch (e) { /* ignore */ }
+    }
   }
 
   function speakActiveContent() {
@@ -105,9 +135,15 @@ window.VCS_A11Y = (function () {
       var p = loadPrefs(); p.highContrast = ev.target.checked; savePrefs(p); applyPrefs(p);
     });
     document.getElementById("v2-a11y-mot").addEventListener("change", function (ev) {
-      var p = loadPrefs(); p.reducedMotion = ev.target.checked; savePrefs(p); applyPrefs(p);
+      setReducedMotion(ev.target.checked, { emit: true });
     });
     document.getElementById("v2-a11y-tts").addEventListener("click", speakActiveContent);
+
+    window.addEventListener("vcs:reduced-motion-changed", function (ev) {
+      if (ev && ev.detail && ev.detail.source === "a11y") return;
+      var enabled = Boolean(ev && ev.detail && ev.detail.enabled);
+      setReducedMotion(enabled, { emit: false });
+    });
   }
 
   /* Register PWA Service Worker safely on http/https */
@@ -124,5 +160,9 @@ window.VCS_A11Y = (function () {
     registerPwa();
   }
 
-  return { getPrefs: loadPrefs, speakActiveContent: speakActiveContent };
+  return {
+    getPrefs: loadPrefs,
+    setReducedMotion: setReducedMotion,
+    speakActiveContent: speakActiveContent
+  };
 })();

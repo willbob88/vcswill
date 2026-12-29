@@ -421,37 +421,6 @@
       "quality_flags": []
     },
     {
-      "id": "e8-h1",
-      "primary_domain": "us_conflict",
-      "secondary_domains": [],
-      "subfield_tags": [
-        "archaeology",
-        "demography_urban",
-        "cultural_media_history"
-      ],
-      "grade_bands": [
-        8
-      ],
-      "bloom_level": 2,
-      "c3_dimension": "D2",
-      "provenance": {
-        "source_name": "VCS Social Studies Archive",
-        "license": "Open Educational Resource",
-        "canonical_url": "https://vcswill.com/"
-      },
-      "prompt": "Why should a historian read a conqueror's victory stele alongside a conquered city's tax records or letters?",
-      "choices": [
-        "Corroborating competing vantage points corrects royal propaganda and exposes lived civilian realities.",
-        "Conquerors' stone inscriptions are always 100% fictional and never list real dates or kings.",
-        "Combining two sources eliminates the need to check who wrote each document or why.",
-        "Tax records were written exclusively by foreign travelers who never entered conquered cities."
-      ],
-      "answerIndex": 0,
-      "explain": "Pairing official propaganda with everyday administrative records catches spin and fills out the human picture.",
-      "needs_teacher_review": false,
-      "quality_flags": []
-    },
-    {
       "id": "e9-e5",
       "primary_domain": "us_conflict",
       "secondary_domains": [
@@ -632,6 +601,40 @@
       "quality_flags": [
         "length_variance_gt_40pct"
       ]
+    },
+    {
+      "id": "sf-pubhist-2",
+      "primary_domain": "us_conflict",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "public_history",
+        "historiography_oral"
+      ],
+      "grade_bands": [
+        6,
+        8,
+        12
+      ],
+      "bloom_level": 3,
+      "c3_dimension": "D3",
+      "provenance": {
+        "source_name": "Library of Congress",
+        "license": "Public Domain",
+        "canonical_url": "https://www.loc.gov/programs/veterans-history-project/"
+      },
+      "prompt": "Why does the Library of Congress Veterans History Project collect firsthand audio interviews alongside official military orders?",
+      "choices": [
+        "Oral histories preserve everyday human experiences and moral perspectives that official command memos often omit.",
+        "Official military records never include dates, troop numbers, or geographic locations.",
+        "Audio interviews replace the need to corroborate any written historical documents.",
+        "The project only interviews political leaders who never served in uniform."
+      ],
+      "answerIndex": 0,
+      "explain": "Pairing oral history with institutional archives gives historians a fuller, more human account of historical events.",
+      "needs_teacher_review": false,
+      "quality_flags": []
     }
   ]
 }
