@@ -9,7 +9,7 @@
    - Nickname-only high-score leaderboard
    ========================================================================== */
 import { QUICK_CHECKS, PRIMARY_SOURCE_CASES, GEO_CHALLENGES } from "./ss-curriculum.js";
-import { getCreatureMeta, getCreatureDisplayName, getSubfieldRelic } from "./ss-creatures.js";
+import { getCreatureMeta, getCreatureDisplayName, getSubfieldRelic, getActiveSpirit } from "./ss-creatures.js?v=25";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -348,12 +348,15 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     const scale = getGradeScaling(profile.grade);
     const maxHp = Math.round((boss.maxHp || 480) * scale.hpMult);
     const questions = buildBossQuestions(profile.grade);
+    const activeSpirit = getActiveSpirit(profile);
+    const bonusHp = activeSpirit?.bonus?.kind === "boss_hp" ? (Number(activeSpirit.bonus.value) || 15) : 0;
+    const startPlayerHp = 100 + bonusHp;
     battleState = {
       questions,
       idx: 0,
       answeredCount: 0,
-      playerHp: 100,
-      playerMaxHp: 100,
+      playerHp: startPlayerHp,
+      playerMaxHp: startPlayerHp,
       bossHp: maxHp,
       bossMaxHp: maxHp,
       atk: Math.round((boss.atk || 18) * scale.atkMult),
@@ -378,6 +381,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     const cId = profile.activeCreatureId || "geo";
     const cMeta = getCreatureMeta(cId);
     const cSlot = profile.creatures[cId];
+    const activeSpirit = getActiveSpirit(profile);
     const stageName = getCreatureDisplayName(cId, cSlot);
     const cName = cSlot.customName ? `${cSlot.customName} (${stageName})` : stageName;
     const shortName = cSlot.customName || stageName;
@@ -385,6 +389,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     const creatureSvg = engine
       ? engine.renderCreatureSvg(cId, {
           stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
+          eclipse: Boolean(cSlot.eclipseMode), magicCircle: cMeta.magicCircle,
           equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
           halos: profile.halos, displayName: shortName, width: 136, height: 136, lod: "card"
         })
@@ -459,9 +464,10 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
             <div style="display:flex;align-items:center;gap:0.75rem;">
               ${creatureSvg}
               <div style="flex:1;">
-                <strong>${esc(cName)}</strong> <span style="font-size:0.75rem;color:var(--ss-muted);">Stage ${cSlot.stage}</span>
+                <strong>${esc(cName)}</strong> <span style="font-size:0.75rem;color:var(--ss-muted);">Stage ${cSlot.stage}${cSlot.eclipseMode ? " · 🌙 Eclipse" : ""}</span>
                 <div style="font-size:0.78rem;margin:0.3rem 0 0.2rem;">HP ${st.playerHp} / ${st.playerMaxHp}</div>
                 <div class="ss-bar-track"><div class="ss-bar-fill" style="width:${pPct}%;background:linear-gradient(90deg,#4ade80,#2dd4bf);"></div></div>
+                ${activeSpirit ? `<div style="margin-top:0.35rem;font-size:0.72rem;color:#c4b5fd;">🗝️ Partner: <strong>${esc(activeSpirit.name)}</strong> (${esc(activeSpirit.bonus.label)})</div>` : ""}
               </div>
             </div>
             <div style="margin-top:0.65rem;display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
@@ -679,7 +685,9 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
         if (ci === q.answerIndex) {
           battleState.rightCount += 1;
           const power = getGradeWeightedBossPower(profile);
-          const baseDmg = Math.round((95 + (cSlot.stage || 1) * 18) * power.dmgMult);
+          const activeSpirit = getActiveSpirit(profile);
+          const spiritCritMult = activeSpirit?.bonus?.kind === "boss_crit" ? (1 + (Number(activeSpirit.bonus.pct) || 10) / 100) : 1.0;
+          const baseDmg = Math.round((95 + (cSlot.stage || 1) * 18) * power.dmgMult * spiritCritMult);
           const dmg = battleState.doubleNextStrike ? baseDmg * 2 : baseDmg;
           battleState.doubleNextStrike = false;
           battleState.bossHp = Math.max(0, battleState.bossHp - dmg);

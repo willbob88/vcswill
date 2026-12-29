@@ -49,7 +49,7 @@ import {
   getCreatureDisplayName,
   getSubfieldRelic,
   GEO_BIOME_SKINS
-} from "./ss-creatures.js";
+} from "./ss-creatures.js?v=25";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -753,6 +753,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     const svg = engine
       ? engine.renderCreatureSvg("geo", {
           stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin || "default",
+          eclipse: Boolean(cSlot.eclipseMode), magicCircle: meta.magicCircle,
           equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
           halos: profile.halos, displayName: dispName, width: 164, height: 164, lod: "card"
         })

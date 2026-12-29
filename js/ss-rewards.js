@@ -13,7 +13,7 @@
      - Daily 3-Quest Tracker
    ========================================================================== */
 import { SS_DOMAINS, getBloomMultiplier } from "./ss-curriculum.js";
-import { evaluateCreatureEvolution, getCreatureDisplayName, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js";
+import { evaluateCreatureEvolution, getCreatureDisplayName, evaluateUnlockedSpirits, getActiveSpirit, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js?v=25";
 
 export const AP_APEX_SKINS = [
   { id: "ap-apex-solar", name: "AP Apex Solar Crown Halo", icon: "☀️", color: "#facc15", unlockReq: "Complete 1 AP Stimulus-Based MCQ session with >= 70% accuracy" },
@@ -385,6 +385,23 @@ export function recordActivityCompletion(profile, {
     relicBonusApplied = true;
   }
 
+  /* Active Summoned Gate-Key Familiar Passive Bonus */
+  const activeSpirit = getActiveSpirit(profile);
+  const spBonus = activeSpirit?.bonus || null;
+  let spiritBonusApplied = null;
+  if (qualified && spBonus) {
+    if (spBonus.kind === "domain_xp" && spBonus.domain === dId) {
+      xpMult *= (1 + (spBonus.pct || 5) / 100);
+      spiritBonusApplied = `${activeSpirit.name} (+${spBonus.pct}% EXP)`;
+    } else if (spBonus.kind === "activity_xp" && Array.isArray(spBonus.types) && spBonus.types.includes(activityType)) {
+      xpMult *= (1 + (spBonus.pct || 5) / 100);
+      spiritBonusApplied = `${activeSpirit.name} (+${spBonus.pct}% EXP)`;
+    } else if (spBonus.kind === "bloom_xp" && Number(bloomLevel) >= (spBonus.minBloom || 4)) {
+      xpMult *= (1 + (spBonus.pct || 8) / 100);
+      spiritBonusApplied = `${activeSpirit.name} (+${spBonus.pct}% Bloom EXP)`;
+    }
+  }
+
   if ((profile.perks?.doubleExp || 0) > 0 && qualified) {
     xpMult *= 2;
     profile.perks.doubleExp -= 1;
@@ -406,6 +423,12 @@ export function recordActivityCompletion(profile, {
   /* Terrapin-Atlas Stage 3+ Passive Perk: Trade Wind (+10% Coins in GEO Zone on qualified runs) */
   if (activityType === "geo" && qualified && (profile.creatures?.geo?.stage || 1) >= 3) {
     earnedCoins = Math.round(earnedCoins * 1.1);
+  }
+
+  /* Active Gate-Key Familiar Coin Bonus (e.g. Aera-Puff +5% Coins) */
+  if (qualified && spBonus?.kind === "streak_coins") {
+    earnedCoins = Math.round(earnedCoins * (1 + (spBonus.pct || 5) / 100));
+    spiritBonusApplied = `${activeSpirit.name} (+${spBonus.pct}% Coins)`;
   }
 
   /* Preserve standard 6-12 XP balance even for AP Arena (AP milestones unlock Apex skins/halos) */
@@ -662,6 +685,9 @@ export function recordActivityCompletion(profile, {
     }
   }
 
+  /* Gate-Key Magical Spirit Bestiary Auto-Unlock Check */
+  const spiritEval = evaluateUnlockedSpirits(profile, { persist: true });
+
   return {
     earnedXp,
     earnedCoins,
@@ -681,6 +707,8 @@ export function recordActivityCompletion(profile, {
     newRibbons,
     splashAwards,
     newlyUnlockedRelics,
-    relicBonusApplied
+    relicBonusApplied,
+    newlyUnlockedSpirits: spiritEval.newlyUnlocked,
+    spiritBonusApplied
   };
 }

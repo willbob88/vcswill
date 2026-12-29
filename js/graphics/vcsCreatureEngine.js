@@ -277,17 +277,415 @@
       irisGlow: "#A5F3FC",
       blush: "rgba(244, 114, 182, 0.46)",
       ringColor: "#E879F9"
+    },
+    /* --- 12 GATE-KEY MAGICAL SPIRIT PALETTES --- */
+    sky_feline: {
+      ink: "#15254A",
+      bodyTop: "#7DD3FC",
+      bodyMid: "#38BDF8",
+      bodyBot: "#0284C7",
+      belly: "#FFFFFF",
+      bellyShade: "#E0F2FE",
+      shellTop: "#60A5FA",
+      shellMid: "#2563EB",
+      shellBot: "#1E3A8A",
+      accent: "#FDE047",
+      accentBright: "#FEF9C3",
+      accentDeep: "#CA8A04",
+      rim: "#E0F2FE",
+      glow: "#38BDF8",
+      hairRoot: "#0284C7",
+      hairMid: "#7DD3FC",
+      hairTip: "#FFFFFF",
+      hairBloom: "#BAE6FD",
+      wingTop: "#FFFFFF",
+      wingMid: "#E0F2FE",
+      wingBot: "#93C5FD",
+      irisTop: "#1E3A8A",
+      irisMid: "#38BDF8",
+      irisGlow: "#FEF08A",
+      blush: "rgba(251, 113, 133, 0.50)",
+      ringColor: "#7DD3FC"
+    },
+    compass_penguin: {
+      ink: "#2E1226",
+      bodyTop: "#FDA4AF",
+      bodyMid: "#E11D48",
+      bodyBot: "#881337",
+      belly: "#FFFDF7",
+      bellyShade: "#FFE4E6",
+      shellTop: "#FACC15",
+      shellMid: "#D97706",
+      shellBot: "#78350F",
+      accent: "#FACC15",
+      accentBright: "#FEF9C3",
+      accentDeep: "#B45309",
+      rim: "#FFE4E6",
+      glow: "#FB7185",
+      hairRoot: "#BE123C",
+      hairMid: "#FB7185",
+      hairTip: "#FEF08A",
+      hairBloom: "#FDA4AF",
+      wingTop: "#FDA4AF",
+      wingMid: "#E11D48",
+      wingBot: "#9F1239",
+      irisTop: "#1E3A8A",
+      irisMid: "#38BDF8",
+      irisGlow: "#FEF08A",
+      blush: "rgba(253, 164, 175, 0.52)",
+      ringColor: "#FACC15"
+    },
+    pendulum_owl: {
+      ink: "#1E1938",
+      bodyTop: "#FDE68A",
+      bodyMid: "#B45309",
+      bodyBot: "#451A03",
+      belly: "#FFFBEB",
+      bellyShade: "#FDE68A",
+      shellTop: "#60A5FA",
+      shellMid: "#1D4ED8",
+      shellBot: "#172554",
+      accent: "#FACC15",
+      accentBright: "#FEF9C3",
+      accentDeep: "#92400E",
+      rim: "#FEF08A",
+      glow: "#F59E0B",
+      hairRoot: "#1D4ED8",
+      hairMid: "#F59E0B",
+      hairTip: "#FEF9C3",
+      hairBloom: "#FDE047",
+      wingTop: "#93C5FD",
+      wingMid: "#2563EB",
+      wingBot: "#1E3A8A",
+      irisTop: "#78350F",
+      irisMid: "#F59E0B",
+      irisGlow: "#FEF9C3",
+      blush: "rgba(251, 146, 60, 0.42)",
+      ringColor: "#FBBF24"
+    },
+    winged_koi: {
+      ink: "#112A3E",
+      bodyTop: "#99F6E4",
+      bodyMid: "#14B8A6",
+      bodyBot: "#0F766E",
+      belly: "#F0FDFA",
+      bellyShade: "#CCFBF1",
+      shellTop: "#FB7185",
+      shellMid: "#EC4899",
+      shellBot: "#9D174D",
+      accent: "#FDE047",
+      accentBright: "#FEF9C3",
+      accentDeep: "#CA8A04",
+      rim: "#CCFBF1",
+      glow: "#2DD4BF",
+      hairRoot: "#0D9488",
+      hairMid: "#F472B6",
+      hairTip: "#FEF08A",
+      hairBloom: "#99F6E4",
+      wingTop: "#FFF1F2",
+      wingMid: "#F9A8D4",
+      wingBot: "#2DD4BF",
+      irisTop: "#134E4A",
+      irisMid: "#2DD4BF",
+      irisGlow: "#FEF08A",
+      blush: "rgba(244, 114, 182, 0.46)",
+      ringColor: "#5EEAD4"
+    },
+    machias_golem: {
+      ink: "#101E38",
+      bodyTop: "#E2E8F0",
+      bodyMid: "#64748B",
+      bodyBot: "#1E293B",
+      belly: "#F8FAFC",
+      bellyShade: "#CBD5E1",
+      shellTop: "#38BDF8",
+      shellMid: "#0284C7",
+      shellBot: "#1E3A8A",
+      accent: "#38BDF8",
+      accentBright: "#E0F2FE",
+      accentDeep: "#0369A1",
+      rim: "#BAE6FD",
+      glow: "#38BDF8",
+      hairRoot: "#0284C7",
+      hairMid: "#38BDF8",
+      hairTip: "#E0F2FE",
+      hairBloom: "#7DD3FC",
+      wingTop: "#E0F2FE",
+      wingMid: "#38BDF8",
+      wingBot: "#1D4ED8",
+      irisTop: "#0369A1",
+      irisMid: "#22D3EE",
+      irisGlow: "#ECFEFF",
+      blush: "rgba(56, 189, 248, 0.36)",
+      ringColor: "#38BDF8"
+    },
+    vulcan_titan: {
+      ink: "#14223B",
+      bodyTop: "#E0F2FE",
+      bodyMid: "#7DD3FC",
+      bodyBot: "#1E40AF",
+      belly: "#F8FAFC",
+      bellyShade: "#DBEAFE",
+      shellTop: "#94A3B8",
+      shellMid: "#475569",
+      shellBot: "#1E293B",
+      accent: "#38BDF8",
+      accentBright: "#FEF08A",
+      accentDeep: "#0369A1",
+      rim: "#E0F2FE",
+      glow: "#60A5FA",
+      hairRoot: "#1D4ED8",
+      hairMid: "#93C5FD",
+      hairTip: "#FFFFFF",
+      hairBloom: "#BAE6FD",
+      wingTop: "#F0F9FF",
+      wingMid: "#7DD3FC",
+      wingBot: "#2563EB",
+      irisTop: "#1E3A8A",
+      irisMid: "#FACC15",
+      irisGlow: "#FEF9C3",
+      blush: "rgba(147, 197, 253, 0.42)",
+      ringColor: "#7DD3FC"
+    },
+    sand_leviathan: {
+      ink: "#2E190E",
+      bodyTop: "#FDE68A",
+      bodyMid: "#D97706",
+      bodyBot: "#78350F",
+      belly: "#FFFBEB",
+      bellyShade: "#FDE68A",
+      shellTop: "#38BDF8",
+      shellMid: "#1D4ED8",
+      shellBot: "#172554",
+      accent: "#FACC15",
+      accentBright: "#FEF9C3",
+      accentDeep: "#92400E",
+      rim: "#FEF08A",
+      glow: "#F59E0B",
+      hairRoot: "#B45309",
+      hairMid: "#FACC15",
+      hairTip: "#FEF9C3",
+      hairBloom: "#FDE047",
+      wingTop: "#FEF3C7",
+      wingMid: "#F59E0B",
+      wingBot: "#1D4ED8",
+      irisTop: "#0F766E",
+      irisMid: "#2DD4BF",
+      irisGlow: "#CCFBF1",
+      blush: "rgba(251, 146, 60, 0.42)",
+      ringColor: "#FACC15"
+    },
+    world_seed: {
+      ink: "#122B22",
+      bodyTop: "#86EFAC",
+      bodyMid: "#16A34A",
+      bodyBot: "#14532D",
+      belly: "#F0FDF4",
+      bellyShade: "#DCFCE7",
+      shellTop: "#A16207",
+      shellMid: "#713F12",
+      shellBot: "#422006",
+      accent: "#4ADE80",
+      accentBright: "#FEF08A",
+      accentDeep: "#15803D",
+      rim: "#BBF7D0",
+      glow: "#4ADE80",
+      hairRoot: "#15803D",
+      hairMid: "#4ADE80",
+      hairTip: "#FEF08A",
+      hairBloom: "#86EFAC",
+      wingTop: "#DCFCE7",
+      wingMid: "#4ADE80",
+      wingBot: "#15803D",
+      irisTop: "#14532D",
+      irisMid: "#22C55E",
+      irisGlow: "#FEF08A",
+      blush: "rgba(244, 114, 182, 0.42)",
+      ringColor: "#4ADE80"
+    },
+    solar_phoenix: {
+      ink: "#301014",
+      bodyTop: "#FDE047",
+      bodyMid: "#EA580C",
+      bodyBot: "#991B1B",
+      belly: "#FFFBEB",
+      bellyShade: "#FDE68A",
+      shellTop: "#FACC15",
+      shellMid: "#D97706",
+      shellBot: "#7C2D12",
+      accent: "#FDE047",
+      accentBright: "#FFFFFF",
+      accentDeep: "#B91C1C",
+      rim: "#FEF08A",
+      glow: "#F97316",
+      hairRoot: "#DC2626",
+      hairMid: "#F97316",
+      hairTip: "#FEF08A",
+      hairBloom: "#FDE047",
+      wingTop: "#FEF08A",
+      wingMid: "#F97316",
+      wingBot: "#DC2626",
+      irisTop: "#991B1B",
+      irisMid: "#FACC15",
+      irisGlow: "#FFFFFF",
+      blush: "rgba(251, 146, 60, 0.45)",
+      ringColor: "#FACC15"
+    },
+    nine_tail_yokai: {
+      ink: "#23123A",
+      bodyTop: "#FAF5FF",
+      bodyMid: "#E9D5FF",
+      bodyBot: "#9333EA",
+      belly: "#FFFFFF",
+      bellyShade: "#F3E8FF",
+      shellTop: "#F472B6",
+      shellMid: "#A855F7",
+      shellBot: "#4C1D95",
+      accent: "#F472B6",
+      accentBright: "#FEF08A",
+      accentDeep: "#7E22CE",
+      rim: "#F5D0FE",
+      glow: "#E879F9",
+      hairRoot: "#9333EA",
+      hairMid: "#E879F9",
+      hairTip: "#FEF08A",
+      hairBloom: "#F0ABFC",
+      wingTop: "#FAF5FF",
+      wingMid: "#E879F9",
+      wingBot: "#7E22CE",
+      irisTop: "#581C87",
+      irisMid: "#FACC15",
+      irisGlow: "#FEF9C3",
+      blush: "rgba(244, 114, 182, 0.50)",
+      ringColor: "#E879F9"
+    },
+    abyssal_kraken: {
+      ink: "#0B1936",
+      bodyTop: "#67E8F9",
+      bodyMid: "#0284C7",
+      bodyBot: "#1E1B4B",
+      belly: "#ECFEFF",
+      bellyShade: "#CFFAFE",
+      shellTop: "#22D3EE",
+      shellMid: "#1D4ED8",
+      shellBot: "#0F172A",
+      accent: "#22D3EE",
+      accentBright: "#FEF08A",
+      accentDeep: "#0E7490",
+      rim: "#A5F3FC",
+      glow: "#22D3EE",
+      hairRoot: "#1D4ED8",
+      hairMid: "#22D3EE",
+      hairTip: "#CCFBF1",
+      hairBloom: "#67E8F9",
+      wingTop: "#A5F3FC",
+      wingMid: "#06B6D4",
+      wingBot: "#1E3A8A",
+      irisTop: "#0F172A",
+      irisMid: "#22D3EE",
+      irisGlow: "#FEF08A",
+      blush: "rgba(56, 189, 248, 0.42)",
+      ringColor: "#22D3EE"
+    },
+    grimoire_seraph: {
+      ink: "#181030",
+      bodyTop: "#C084FC",
+      bodyMid: "#5B21B6",
+      bodyBot: "#1E1B4B",
+      belly: "#FEF9C3",
+      bellyShade: "#FDE68A",
+      shellTop: "#FACC15",
+      shellMid: "#A855F7",
+      shellBot: "#312E81",
+      accent: "#FACC15",
+      accentBright: "#FEF9C3",
+      accentDeep: "#7E22CE",
+      rim: "#E9D5FF",
+      glow: "#C084FC",
+      hairRoot: "#4C1D95",
+      hairMid: "#C084FC",
+      hairTip: "#FEF08A",
+      hairBloom: "#E879F9",
+      wingTop: "#FEF9C3",
+      wingMid: "#E9D5FF",
+      wingBot: "#9333EA",
+      irisTop: "#3B0764",
+      irisMid: "#38BDF8",
+      irisGlow: "#FEF08A",
+      blush: "rgba(192, 132, 252, 0.46)",
+      ringColor: "#C084FC"
     }
   };
 
-  function resolvePalette(lineageId, biomeSkin) {
+  var DEFAULT_MAGIC_CIRCLES = {
+    geo: "compass",
+    civics: "zodiac",
+    world_early: "kitsune",
+    world_modern: "alchemy",
+    us_conflict: "worldtree",
+    econ_inquiry: "grimoire",
+    sky_feline: "zodiac",
+    compass_penguin: "compass",
+    pendulum_owl: "alchemy",
+    winged_koi: "compass",
+    machias_golem: "alchemy",
+    vulcan_titan: "worldtree",
+    sand_leviathan: "kitsune",
+    world_seed: "worldtree",
+    solar_phoenix: "zodiac",
+    nine_tail_yokai: "kitsune",
+    abyssal_kraken: "compass",
+    grimoire_seraph: "grimoire"
+  };
+
+  var ECLIPSE_PALETTE_CACHE = {};
+
+  function applyEclipsePalette(basePal, cacheKey) {
+    if (ECLIPSE_PALETTE_CACHE[cacheKey]) return ECLIPSE_PALETTE_CACHE[cacheKey];
+    var ep = {
+      ink: "#09071A",
+      bodyTop: "#818CF8",
+      bodyMid: "#312E81",
+      bodyBot: "#0F172A",
+      belly: "#E0E7FF",
+      bellyShade: "#A5B4FC",
+      shellTop: "#C084FC",
+      shellMid: "#4C1D95",
+      shellBot: "#1E1B4B",
+      accent: basePal.accent || "#FDE047",
+      accentBright: "#FEF9C3",
+      accentDeep: "#7E22CE",
+      rim: "#A5F3FC",
+      glow: "#C084FC",
+      hairRoot: "#312E81",
+      hairMid: "#E879F9",
+      hairTip: "#A5F3FC",
+      hairBloom: "#F0ABFC",
+      wingTop: "#ECFEFF",
+      wingMid: "#C084FC",
+      wingBot: "#312E81",
+      irisTop: "#1E1B4B",
+      irisMid: "#FACC15",
+      irisGlow: "#FEF9C3",
+      blush: "rgba(232, 121, 249, 0.50)",
+      ringColor: "#E879F9"
+    };
+    ECLIPSE_PALETTE_CACHE[cacheKey] = ep;
+    return ep;
+  }
+
+  function resolvePalette(lineageId, biomeSkin, eclipse) {
+    var base;
     if (lineageId === "geo") {
-      if (biomeSkin === "alpine" || biomeSkin === "alpine_frost") return PALETTES.geo_alpine;
-      if (biomeSkin === "silk_road" || biomeSkin === "silk_sandstone") return PALETTES.geo_silk_road;
-      if (biomeSkin === "maritime" || biomeSkin === "maritime_coral") return PALETTES.geo_maritime;
-      return PALETTES.geo;
+      if (biomeSkin === "alpine" || biomeSkin === "alpine_frost") base = PALETTES.geo_alpine;
+      else if (biomeSkin === "silk_road" || biomeSkin === "silk_sandstone") base = PALETTES.geo_silk_road;
+      else if (biomeSkin === "maritime" || biomeSkin === "maritime_coral") base = PALETTES.geo_maritime;
+      else base = PALETTES.geo;
+    } else {
+      base = PALETTES[lineageId] || PALETTES.geo;
     }
-    return PALETTES[lineageId] || PALETTES.geo;
+    if (eclipse) return applyEclipsePalette(base, (lineageId || "geo") + "_" + (biomeSkin || "default"));
+    return base;
   }
 
   function isCalmActive() {
@@ -657,8 +1055,8 @@
 
     ctx.scale(1, openFactor);
 
-    /* Mythic Flame-Eye Wisp (Stage 5 or Flaming Eyes Shop Aura) */
-    if (flaming) {
+    /* Mythic Flame-Eye Wisp (Stage 5, Eclipse Resonance, or Flaming Eyes Shop Aura) */
+    if (flaming || (state && state.eclipse)) {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
       var fw = Math.sin(state.t * 6.5 + (isRight ? 1.2 : 0)) * 4;
@@ -909,6 +1307,158 @@
       ctx.setLineDash([]);
       ctx.restore();
     }
+  }
+
+  /* ========================================================================
+     6B. ANIMATED ARCANE MAGIC CIRCLES (6 MOTIFS + ECLIPSE RESONANCE BOOST)
+     Pure lightweight vector strokes (zero shadowBlur) for Chromebook 60fps.
+     ======================================================================== */
+  function drawMagicCircleSigil(ctx, circleType, pal, stage, t, eclipse, silhouette, lod, isSpirit) {
+    if (silhouette || !circleType) return;
+    /* Show full circle for Gate-Key Spirits, Eclipse forms, and Stage 3+ Core Lineages;
+       subtle apprentice seal for Stage 1-2 Core Lineages on hero/card LOD */
+    var activeFull = Boolean(isSpirit || eclipse || stage >= 3);
+    if (!activeFull && lod === "badge") return;
+
+    var baseR = lod === "badge" ? 112 : (eclipse ? 132 : (stage >= 5 ? 136 : (isSpirit ? 124 : 118)));
+    var alpha = eclipse ? 0.44 : (activeFull ? (lod === "hero" ? 0.34 : 0.28) : 0.16);
+    var primaryCol = eclipse ? "#E879F9" : pal.ringColor;
+    var secondaryCol = eclipse ? "#67E8F9" : pal.accentBright;
+
+    ctx.save();
+    ctx.translate(200, 198);
+    ctx.globalCompositeOperation = "lighter";
+
+    /* Outer Counter-Rotating Runic Ring */
+    ctx.save();
+    ctx.rotate(t * (eclipse ? 0.34 : 0.20));
+    ctx.strokeStyle = primaryCol;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = eclipse ? 2.4 : 1.8;
+    ctx.beginPath();
+    ctx.arc(0, 0, baseR, 0, TWO_PI);
+    ctx.stroke();
+
+    ctx.strokeStyle = secondaryCol;
+    ctx.globalAlpha = alpha * 0.78;
+    ctx.lineWidth = 1.3;
+    ctx.setLineDash([8, 7]);
+    ctx.beginPath();
+    ctx.arc(0, 0, baseR - 10, 0, TWO_PI);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    /* Cardinal / Zodiac Tick Marks */
+    var tickCount = circleType === "zodiac" ? 12 : (circleType === "worldtree" ? 5 : 8);
+    for (var i = 0; i < tickCount; i++) {
+      var a = (i * TWO_PI) / tickCount;
+      var ca = Math.cos(a), sa = Math.sin(a);
+      ctx.strokeStyle = i % 2 === 0 ? secondaryCol : primaryCol;
+      ctx.lineWidth = i % 2 === 0 ? 2.0 : 1.2;
+      ctx.beginPath();
+      ctx.moveTo(ca * (baseR - 12), sa * (baseR - 12));
+      ctx.lineTo(ca * (baseR + 5), sa * (baseR + 5));
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    /* Inner Motif Geometry (Opposite Rotation) */
+    if (lod !== "badge") {
+      ctx.save();
+      ctx.rotate(-t * (eclipse ? 0.28 : 0.14));
+      ctx.strokeStyle = secondaryCol;
+      ctx.globalAlpha = alpha * 0.85;
+      ctx.lineWidth = 1.6;
+      var rIn = baseR * 0.76;
+
+      if (circleType === "compass") {
+        /* 8-Point Navigator Compass Rose */
+        ctx.beginPath();
+        for (var c = 0; c < 16; c++) {
+          var ca2 = (c * TWO_PI) / 16;
+          var cr = c % 2 === 0 ? rIn : rIn * 0.44;
+          if (c === 0) ctx.moveTo(Math.cos(ca2) * cr, Math.sin(ca2) * cr);
+          else ctx.lineTo(Math.cos(ca2) * cr, Math.sin(ca2) * cr);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      } else if (circleType === "zodiac") {
+        /* Celestial Hexagram Star (Two Interlocking Triangles) */
+        for (var tr = 0; tr < 2; tr++) {
+          ctx.beginPath();
+          for (var v = 0; v < 3; v++) {
+            var va = (v * TWO_PI) / 3 + (tr === 1 ? Math.PI : 0);
+            if (v === 0) ctx.moveTo(Math.cos(va) * rIn, Math.sin(va) * rIn);
+            else ctx.lineTo(Math.cos(va) * rIn, Math.sin(va) * rIn);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+      } else if (circleType === "kitsune") {
+        /* Triple Spirit Crescent Ring + 9 Floating Foxfire Pips */
+        for (var k = 0; k < 3; k++) {
+          var ka = (k * TWO_PI) / 3;
+          ctx.beginPath();
+          ctx.arc(Math.cos(ka) * (rIn * 0.26), Math.sin(ka) * (rIn * 0.26), rIn * 0.56, ka - 1.1, ka + 1.1);
+          ctx.stroke();
+        }
+        ctx.fillStyle = secondaryCol;
+        for (var f = 0; f < 9; f++) {
+          var fa = (f * TWO_PI) / 9;
+          drawDiamond(ctx, Math.cos(fa) * rIn, Math.sin(fa) * rIn, 3.2, 5.2);
+          ctx.fill();
+        }
+      } else if (circleType === "alchemy") {
+        /* Alchemical Transmutation Inscribed Pentagon + Inner Circle */
+        ctx.beginPath();
+        for (var p = 0; p < 5; p++) {
+          var pa = (p * TWO_PI) / 5 - Math.PI * 0.5;
+          if (p === 0) ctx.moveTo(Math.cos(pa) * rIn, Math.sin(pa) * rIn);
+          else ctx.lineTo(Math.cos(pa) * rIn, Math.sin(pa) * rIn);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, rIn * 0.62, 0, TWO_PI);
+        ctx.stroke();
+      } else if (circleType === "worldtree") {
+        /* Five-Orb Canopy Rosette */
+        for (var w = 0; w < 5; w++) {
+          var wa = (w * TWO_PI) / 5 - Math.PI * 0.5;
+          var ox = Math.cos(wa) * (rIn * 0.78);
+          var oy = Math.sin(wa) * (rIn * 0.78);
+          ctx.beginPath();
+          ctx.arc(ox, oy, 11, 0, TWO_PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(ox * 0.85, oy * 0.85);
+          ctx.stroke();
+        }
+      } else {
+        /* Grimoire Interlocking Octagram (Two Counter-Rotated Squares) */
+        for (var sq = 0; sq < 2; sq++) {
+          ctx.save();
+          ctx.rotate(sq * (Math.PI / 4));
+          var hs = rIn * 0.72;
+          ctx.strokeRect(-hs, -hs, hs * 2, hs * 2);
+          ctx.restore();
+        }
+      }
+
+      /* Eclipse Outer Prismatic Crescent Halo */
+      if (eclipse) {
+        ctx.strokeStyle = "#FDE047";
+        ctx.globalAlpha = 0.5;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, baseR + 9, -Math.PI * 0.65, Math.PI * 0.35);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    ctx.restore();
   }
 
   /* ========================================================================
@@ -2330,8 +2880,33 @@
     var bodyX = hx - 20;
     var bodyY = stage === 1 ? 274 : stage === 2 ? 264 : 254;
 
-    /* 6A. Branch B Astral Sphinx Wings (Stage 4B/5B) OR Branch A Alchemical Crystal Halo (Stage 4A/5A) */
-    if (stage >= 4 && isB) {
+    /* 6A. Stage 1-3 Aera Winged Feline Wings | Stage 4B/5B Astral Sphinx Wings | Stage 4A/5A Crystal Halo */
+    if (stage <= 3) {
+      var aw = stage === 1 ? 66 : stage === 2 ? 78 : 94;
+      var aFlap = Math.sin(t * 3.4) * 0.16;
+      ctx.save();
+      ctx.translate(bodyX - 18, bodyY - 22);
+      ctx.rotate(aFlap);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(-aw * 0.42, -aw * 0.72, -aw * 0.96, -aw * 0.44, -aw, 6);
+      ctx.bezierCurveTo(-aw * 0.68, 12, -aw * 0.44, 24, -aw * 0.52, 36);
+      ctx.bezierCurveTo(-aw * 0.24, 26, -aw * 0.08, 28, 6, 22);
+      ctx.closePath();
+      fillCelShape(ctx, -aw, -aw * 0.6, 6, 36, "#FFFFFF", pal.wingTop, pal.wingBot, pal.ink, lw * 0.9, silhouette, pal.rim);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(bodyX + 22, bodyY - 24);
+      ctx.rotate(-aFlap);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(aw * 0.36, -aw * 0.62, aw * 0.78, -aw * 0.38, aw * 0.74, 10);
+      ctx.bezierCurveTo(aw * 0.46, 16, aw * 0.24, 24, 4, 22);
+      ctx.closePath();
+      fillCelShape(ctx, 0, -aw * 0.55, aw * 0.76, 24, "#FFFFFF", pal.wingTop, pal.wingMid, pal.ink, lw * 0.85, silhouette, pal.rim);
+      ctx.restore();
+    } else if (stage >= 4 && isB) {
       var sp = stage === 5 ? 162 : 142;
       ctx.save();
       ctx.translate(bodyX - 10, bodyY - 26);
@@ -2508,7 +3083,7 @@
     var eyeS = stage === 1 ? 1.0 : stage === 2 ? 0.92 : stage === 3 ? 0.86 : 0.82;
     var eyeL = { x: hx - headR * 0.24, y: hy + 3, s: eyeS };
     var eyeR = { x: hx + headR * 0.52, y: hy + 2, s: eyeS * 0.9 };
-    var flaming = !silhouette && (stage >= 5 || (state.equipped && state.equipped.aura === "au-flaming-eyes"));
+    var flaming = !silhouette && (stage >= 5 || state.eclipse || (state.equipped && state.equipped.aura === "au-flaming-eyes"));
     if (!silhouette) {
       drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
       drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, stage, state, flaming, false);
@@ -2524,13 +3099,1156 @@
     };
   }
 
+  /* ========================================================================
+     8B. 12 GATE-KEY MAGICAL SPIRIT SPECIES DRAWERS (SILVER, GOLD & ECLIPSE)
+     ======================================================================== */
+
+  /* S1. SKY_FELINE — AERA-PUFF (Winged Sky-Feline Familiar) */
+  function drawSpiritSkyFeline(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.6;
+    var bob = Math.sin(t * 2.8) * 7.5;
+    var flap = Math.sin(t * 5.2) * 0.24;
+    var hx = 204, hy = 176, hr = 48;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Fluttering Angelic Aera Feathered Wings */
+    for (var side = -1; side <= 1; side += 2) {
+      ctx.save();
+      ctx.translate(hx + side * 34, hy + 56);
+      ctx.scale(side, 1);
+      ctx.rotate(-0.18 + flap);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(36, -68, 96, -54, 102, -4);
+      ctx.bezierCurveTo(78, 4, 66, 22, 74, 38);
+      ctx.bezierCurveTo(46, 28, 22, 34, 2, 24);
+      ctx.closePath();
+      fillCelShape(ctx, 0, -64, 102, 38, pal.wingTop, pal.wingMid, pal.wingBot, pal.ink, lw, silhouette, pal.rim);
+      ctx.restore();
+    }
+
+    /* Curled Happy Sky-Blue Tail with White Tip */
+    var tw = Math.sin(t * 3.1) * 10;
+    ctx.beginPath();
+    ctx.moveTo(hx - 24, hy + 96);
+    ctx.bezierCurveTo(hx - 90, hy + 104, hx - 116, hy + 50 + tw, hx - 88, hy + 24 + tw);
+    ctx.bezierCurveTo(hx - 70, hy + 46 + tw * 0.5, hx - 58, hy + 82, hx - 16, hy + 80);
+    ctx.closePath();
+    fillCelShape(ctx, hx - 116, hy + 20, hx - 16, hy + 104, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.arc(hx - 90, hy + 26 + tw, 11, 0, TWO_PI);
+      fillCelShape(ctx, hx - 102, hy + 14 + tw, hx - 78, hy + 38 + tw, "#FFFFFF", pal.belly, pal.bellyShade, pal.ink, 2.0, false, pal.rim);
+    }
+
+    /* Chibi Feline Body + White Belly + Star Scarf */
+    ctx.beginPath();
+    ctx.ellipse(hx, hy + 72, 42, 46, 0, 0, TWO_PI);
+    fillCelShape(ctx, hx - 42, hy + 26, hx + 42, hy + 118, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.ellipse(hx + 2, hy + 76, 26, 30, 0, 0, TWO_PI);
+      ctx.fillStyle = pal.belly;
+      ctx.fill();
+      /* Cheerful Floating Paws */
+      ctx.beginPath();
+      ctx.ellipse(hx - 26, hy + 112, 13, 10, -0.2, 0, TWO_PI);
+      ctx.ellipse(hx + 28, hy + 112, 13, 10, 0.2, 0, TWO_PI);
+      fillCelShape(ctx, hx - 40, hy + 100, hx + 42, hy + 124, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, 2.2, false, pal.rim);
+      /* Golden Star Scarf Collar */
+      ctx.beginPath();
+      ctx.roundRect(hx - 32, hy + 36, 64, 15, 8);
+      fillCelShape(ctx, hx - 32, hy + 36, hx + 32, hy + 51, pal.accentBright, pal.accent, pal.accentDeep, pal.ink, 2.0, false, pal.rim);
+      ctx.fillStyle = "#FFFFFF";
+      drawFourPointStar(ctx, hx, hy + 43, 7, 2.5, t * 0.6);
+    }
+
+    /* Pointed Cat Ears */
+    ctx.beginPath();
+    ctx.moveTo(hx - 38, hy - 22); ctx.lineTo(hx - 54, hy - 74); ctx.lineTo(hx - 6, hy - 42); ctx.closePath();
+    fillCelShape(ctx, hx - 54, hy - 74, hx - 6, hy - 22, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    ctx.beginPath();
+    ctx.moveTo(hx + 38, hy - 22); ctx.lineTo(hx + 54, hy - 74); ctx.lineTo(hx + 6, hy - 42); ctx.closePath();
+    fillCelShape(ctx, hx + 6, hy - 74, hx + 54, hy - 22, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    if (!silhouette) {
+      ctx.fillStyle = "#FBCFE8";
+      ctx.beginPath(); ctx.moveTo(hx - 36, hy - 28); ctx.lineTo(hx - 46, hy - 58); ctx.lineTo(hx - 16, hy - 38); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(hx + 36, hy - 28); ctx.lineTo(hx + 46, hy - 58); ctx.lineTo(hx + 16, hy - 38); ctx.closePath(); ctx.fill();
+    }
+
+    /* Round Chibi Cat Head */
+    ctx.beginPath();
+    ctx.ellipse(hx, hy, hr, hr * 0.9, 0, 0, TWO_PI);
+    fillCelShape(ctx, hx - hr, hy - hr, hx + hr, hy + hr, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.ellipse(hx, hy + 18, 28, 16, 0, 0, TWO_PI);
+      ctx.fillStyle = pal.belly;
+      ctx.fill();
+      ctx.fillStyle = "#FB7185";
+      ctx.beginPath(); ctx.moveTo(hx - 5, hy + 10); ctx.lineTo(hx + 5, hy + 10); ctx.lineTo(hx, hy + 16); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = pal.ink; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(hx - 12, hy + 21); ctx.quadraticCurveTo(hx - 5, hy + 27, hx, hy + 19);
+      ctx.quadraticCurveTo(hx + 5, hy + 27, hx + 12, hy + 21); ctx.stroke();
+    }
+
+    var eyeL = { x: hx - 20, y: hy - 2, s: 1.04 };
+    var eyeR = { x: hx + 20, y: hy - 2, s: 1.04 };
+    var flaming = !silhouette && Boolean(state.eclipse);
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 3, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 3, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: hx, y: hy - hr + bob, s: 1.0 },
+      neck: { x: hx, y: hy + 44 + bob, s: 0.9 }
+    };
+  }
+
+  /* S2. COMPASS_PENGUIN — PYXIS-PIP (Celestial Compass Avian) */
+  function drawSpiritCompassPenguin(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.6;
+    var bob = Math.sin(t * 2.6) * 4.5;
+    var waddle = Math.sin(t * 3.4) * 0.08;
+    var cx = 200, cy = 224;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Fluttering Crimson Flippers */
+    for (var side = -1; side <= 1; side += 2) {
+      ctx.save();
+      ctx.translate(cx + side * 46, cy - 6);
+      ctx.scale(side, 1);
+      ctx.rotate(0.35 + Math.sin(t * 4.2 + side) * 0.22);
+      ctx.beginPath();
+      ctx.ellipse(22, 16, 30, 14, 0.35, 0, TWO_PI);
+      fillCelShape(ctx, -4, 0, 52, 34, pal.wingTop, pal.wingMid, pal.wingBot, pal.ink, lw, silhouette, pal.rim);
+      ctx.restore();
+    }
+
+    /* Golden Webbed Feet */
+    for (var f = -1; f <= 1; f += 2) {
+      ctx.beginPath();
+      ctx.ellipse(cx + f * 24, cy + 78, 19, 10, f * 0.14, 0, TWO_PI);
+      fillCelShape(ctx, cx + f * 24 - 18, cy + 68, cx + f * 24 + 18, cy + 88, pal.accentBright, pal.accent, pal.accentDeep, pal.ink, 2.2, silhouette, pal.rim);
+    }
+
+    /* Plump Crimson Penguin Body + Snowy Belly */
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(waddle);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 56, 74, 0, 0, TWO_PI);
+    fillCelShape(ctx, -56, -74, 56, 74, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.ellipse(0, 14, 38, 52, 0, 0, TWO_PI);
+      ctx.fillStyle = pal.belly;
+      ctx.fill();
+      /* Decorative Brass Sash Belt */
+      ctx.beginPath();
+      ctx.roundRect(-48, 8, 96, 12, 6);
+      fillCelShape(ctx, -48, 8, 48, 20, pal.accentBright, pal.accent, pal.accentDeep, pal.ink, 2.0, false, pal.rim);
+    }
+
+    /* Celestial Brass Compass Crown on Head with Spinning Needle! */
+    ctx.save();
+    ctx.translate(0, -82);
+    ctx.beginPath();
+    ctx.arc(0, 0, 26, 0, TWO_PI);
+    fillCelShape(ctx, -26, -26, 26, 26, pal.accentBright, pal.accent, pal.accentDeep, pal.ink, 2.4, silhouette, pal.rim);
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 19, 0, TWO_PI);
+      ctx.fillStyle = "#0F172A";
+      ctx.fill();
+      /* Spinning Magnetic Compass Needle */
+      ctx.save();
+      ctx.rotate(Math.sin(t * 1.6) * 0.65 + t * 0.45);
+      ctx.fillStyle = "#FB7185";
+      ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(5, 0); ctx.lineTo(-5, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#E0F2FE";
+      ctx.beginPath(); ctx.moveTo(0, 16); ctx.lineTo(5, 0); ctx.lineTo(-5, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#FACC15";
+      ctx.beginPath(); ctx.arc(0, 0, 3.5, 0, TWO_PI); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    /* Crisp Golden Penguin Beak */
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.moveTo(-10, -24); ctx.quadraticCurveTo(0, -30, 10, -24); ctx.lineTo(0, -10); ctx.closePath();
+      fillCelShape(ctx, -10, -30, 10, -10, "#FEF08A", "#F59E0B", "#B45309", pal.ink, 2.2, false, pal.rim);
+    }
+
+    var eyeL = { x: -20, y: -38, s: 0.96 };
+    var eyeR = { x: 20, y: -38, s: 0.96 };
+    var flaming = !silhouette && Boolean(state.eclipse);
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 3, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 3, state, flaming, true);
+    }
+    ctx.restore();
+    ctx.restore();
+    return {
+      eyeL: { x: cx - 20, y: cy - 38 + bob, s: 0.96 },
+      eyeR: { x: cx + 20, y: cy - 38 + bob, s: 0.96 },
+      crown: { x: cx, y: cy - 108 + bob, s: 0.92 },
+      neck: { x: cx, y: cy + 12 + bob, s: 0.9 }
+    };
+  }
+
+  /* S3. PENDULUM_OWL — CHRONO-CHIME (Celestial Pendulum Owl) */
+  function drawSpiritPendulumOwl(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.6;
+    var bob = Math.sin(t * 2.1) * 5.0;
+    var swing = Math.sin(t * 2.9) * 0.42;
+    var cx = 200, cy = 206;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Arched Royal Sapphire Wings */
+    for (var side = -1; side <= 1; side += 2) {
+      ctx.save();
+      ctx.translate(cx + side * 42, cy - 10);
+      ctx.scale(side, 1);
+      ctx.rotate(Math.sin(t * 2.4) * 0.12);
+      ctx.beginPath();
+      ctx.moveTo(0, -16);
+      ctx.bezierCurveTo(54, -46, 98, -8, 86, 54);
+      ctx.bezierCurveTo(58, 44, 34, 52, 2, 46);
+      ctx.closePath();
+      fillCelShape(ctx, 0, -44, 92, 54, pal.wingTop, pal.wingMid, pal.wingBot, pal.ink, lw, silhouette, pal.rim);
+      ctx.restore();
+    }
+
+    /* Bronze Grandfather-Clock Owl Body */
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 26, 52, 64, 0, 0, TWO_PI);
+    fillCelShape(ctx, cx - 52, cy - 38, cx + 52, cy + 90, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    /* Recessed Clock-Case Chest + Swinging Golden Pendulum! */
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.roundRect(cx - 26, cy - 2, 52, 64, 22);
+      ctx.fillStyle = "#172554";
+      ctx.fill();
+      ctx.strokeStyle = pal.accent;
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+
+      /* Swinging Brass Pendulum */
+      ctx.save();
+      ctx.translate(cx, cy + 8);
+      ctx.rotate(swing);
+      ctx.strokeStyle = "#FDE047";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 36); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 40, 10, 0, TWO_PI);
+      fillCelShape(ctx, -10, 30, 10, 50, "#FEF9C3", "#FACC15", "#B45309", pal.ink, 1.8, false, pal.rim);
+      ctx.restore();
+
+      /* Mini Clock Dial Above Pendulum */
+      ctx.beginPath();
+      ctx.arc(cx, cy + 6, 13, 0, TWO_PI);
+      ctx.fillStyle = "#FFFBEB";
+      ctx.fill();
+      ctx.strokeStyle = pal.accent; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(cx, cy + 6); ctx.lineTo(cx + Math.cos(t * 1.2) * 8, cy + 6 + Math.sin(t * 1.2) * 8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy + 6); ctx.lineTo(cx, cy - 1); ctx.stroke();
+    }
+
+    /* Owl Head + Fanned Clock-Key Ear Tufts */
+    for (var et = -1; et <= 1; et += 2) {
+      ctx.beginPath();
+      ctx.moveTo(cx + et * 24, cy - 62);
+      ctx.lineTo(cx + et * 56, cy - 102);
+      ctx.lineTo(cx + et * 42, cy - 48);
+      ctx.closePath();
+      fillCelShape(ctx, cx - 56, cy - 102, cx + 56, cy - 48, pal.accentBright, pal.accent, pal.accentDeep, pal.ink, lw, silhouette, pal.rim);
+    }
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 46, 46, 38, 0, 0, TWO_PI);
+    fillCelShape(ctx, cx - 46, cy - 84, cx + 46, cy - 8, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - 42, 34, 24, 0, 0, TWO_PI);
+      ctx.fillStyle = pal.belly;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx - 7, cy - 36); ctx.lineTo(cx + 7, cy - 36); ctx.lineTo(cx, cy - 23); ctx.closePath();
+      fillCelShape(ctx, cx - 7, cy - 36, cx + 7, cy - 23, "#FEF08A", "#F59E0B", "#92400E", pal.ink, 2.0, false, pal.rim);
+    }
+
+    var eyeL = { x: cx - 18, y: cy - 48, s: 0.96 };
+    var eyeR = { x: cx + 18, y: cy - 48, s: 0.96 };
+    var flaming = !silhouette && Boolean(state.eclipse);
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 3, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 3, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: cx, y: cy - 84 + bob, s: 0.92 },
+      neck: { x: cx, y: cy - 6 + bob, s: 0.9 }
+    };
+  }
+
+  /* S4. WINGED_KOI — HANE-RIPPLE (Gossamer Sky-Koi Spirit) */
+  function drawSpiritWingedKoi(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.5;
+    var bob = Math.sin(t * 2.5) * 8.0;
+    var flap = Math.sin(t * 4.4) * 0.20;
+    var cx = 216, cy = 200;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Flowing Silk Ribbon Tail Fins */
+    for (var f = 0; f < 4; f++) {
+      var ff = f / 3;
+      drawFlowingHairStrand(ctx, {
+        x: cx - 64,
+        y: cy + 8 + (ff - 0.5) * 26,
+        len: 108 + (f % 2) * 22,
+        dirX: -0.96,
+        dirY: (ff - 0.5) * 0.65,
+        width: 24,
+        amp: 15,
+        arch: (ff - 0.5) * 28,
+        speed: 2.8 + f * 0.2,
+        phase: f * 0.8,
+        segs: 12,
+        rootCol: pal.hairRoot,
+        midCol: pal.hairMid,
+        tipCol: pal.hairTip,
+        bloomCol: pal.hairBloom
+      }, t, pal, silhouette);
+    }
+
+    /* Translucent Gossamer Feather-Wing Pectoral Fins */
+    ctx.save();
+    ctx.translate(cx - 10, cy - 22);
+    ctx.rotate(-0.25 + flap);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-40, -90, 48, -104, 78, -42);
+    ctx.bezierCurveTo(50, -24, 34, -8, 6, 10);
+    ctx.closePath();
+    fillCelShape(ctx, -36, -98, 78, 10, pal.wingTop, pal.wingMid, pal.wingBot, pal.ink, lw, silhouette, pal.rim);
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(cx + 8, cy + 20);
+    ctx.rotate(0.28 - flap * 0.8);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-24, 68, 44, 76, 66, 26);
+    ctx.bezierCurveTo(40, 18, 22, 6, 4, -6);
+    ctx.closePath();
+    fillCelShape(ctx, -20, -6, 66, 74, pal.wingTop, pal.wingMid, pal.wingBot, pal.ink, lw * 0.9, silhouette, pal.rim);
+    ctx.restore();
+
+    /* Sleek Curved Sky-Koi Body */
+    ctx.beginPath();
+    ctx.moveTo(cx + 76, cy - 6);
+    ctx.bezierCurveTo(cx + 68, cy - 52, cx - 24, cy - 54, cx - 72, cy + 6);
+    ctx.bezierCurveTo(cx - 26, cy + 56, cx + 62, cy + 48, cx + 76, cy - 6);
+    ctx.closePath();
+    fillCelShape(ctx, cx - 72, cy - 54, cx + 76, cy + 54, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    if (!silhouette) {
+      /* Coral-Rose Koi Markings */
+      ctx.save();
+      ctx.clip();
+      ctx.fillStyle = pal.shellMid;
+      ctx.globalAlpha = 0.82;
+      ctx.beginPath(); ctx.ellipse(cx - 12, cy - 28, 30, 18, -0.2, 0, TWO_PI); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx + 28, cy + 22, 24, 15, 0.25, 0, TWO_PI); ctx.fill();
+      ctx.restore();
+
+      /* Flowing Golden Koi Whiskers */
+      ctx.strokeStyle = pal.accent;
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      var ws = Math.sin(t * 3.5) * 6;
+      ctx.beginPath();
+      ctx.moveTo(cx + 66, cy + 8);
+      ctx.quadraticCurveTo(cx + 96, cy + 24 + ws, cx + 108, cy + 6 + ws);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + 60, cy + 16);
+      ctx.quadraticCurveTo(cx + 84, cy + 38 - ws, cx + 96, cy + 28 - ws);
+      ctx.stroke();
+    }
+
+    var eyeL = { x: cx + 24, y: cy - 6, s: 1.02 };
+    var eyeR = { x: cx + 56, y: cy - 8, s: 0.82 };
+    var flaming = !silhouette && Boolean(state.eclipse);
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 3, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 3, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: cx + 18, y: cy - 48 + bob, s: 0.92 },
+      neck: { x: cx - 4, y: cy + 38 + bob, s: 0.88 }
+    };
+  }
+
+  /* S5. MACHIAS_GOLEM — ALCHE-CORE (Runic Machias Automaton) */
+  function drawSpiritMachiasGolem(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.6;
+    var bob = Math.sin(t * 2.2) * 6.0;
+    var cx = 200, cy = 202;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Orbiting Alchemical Shoulder Gears */
+    if (!silhouette) {
+      for (var gSide = -1; gSide <= 1; gSide += 2) {
+        ctx.save();
+        ctx.translate(cx + gSide * 84, cy - 16);
+        ctx.rotate(t * gSide * 1.1);
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 4.2;
+        ctx.beginPath(); ctx.arc(0, 0, 22, 0, TWO_PI); ctx.stroke();
+        for (var gt = 0; gt < 8; gt++) {
+          var ga = (gt * TWO_PI) / 8;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(ga) * 18, Math.sin(ga) * 18);
+          ctx.lineTo(Math.cos(ga) * 28, Math.sin(ga) * 28);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    /* Hovering Armored Gauntlets */
+    for (var arm = -1; arm <= 1; arm += 2) {
+      var aFloat = Math.sin(t * 2.9 + arm) * 6;
+      ctx.beginPath();
+      ctx.roundRect(cx + arm * 76 - 18, cy + 16 + aFloat, 36, 48, 14);
+      fillCelShape(ctx, cx + arm * 76 - 18, cy + 16 + aFloat, cx + arm * 76 + 18, cy + 64 + aFloat, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+      if (!silhouette) {
+        drawDiamond(ctx, cx + arm * 76, cy + 40 + aFloat, 7, 11);
+        ctx.fillStyle = pal.accent; ctx.fill();
+      }
+    }
+
+    /* Sculpted Machias Torso + Glowing Aether Core */
+    ctx.beginPath();
+    ctx.moveTo(cx - 46, cy - 2);
+    ctx.lineTo(cx + 46, cy - 2);
+    ctx.lineTo(cx + 34, cy + 84);
+    ctx.lineTo(cx, cy + 104);
+    ctx.lineTo(cx - 34, cy + 84);
+    ctx.closePath();
+    fillCelShape(ctx, cx - 46, cy - 2, cx + 46, cy + 104, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    if (!silhouette) {
+      /* Glowing Cyan Crystal Core */
+      ctx.beginPath(); ctx.arc(cx, cy + 38, 22, 0, TWO_PI);
+      ctx.fillStyle = "#0F172A"; ctx.fill();
+      ctx.strokeStyle = pal.accent; ctx.lineWidth = 3; ctx.stroke();
+      drawDiamond(ctx, cx, cy + 38, 13, 17);
+      fillCelShape(ctx, cx - 13, cy + 21, cx + 13, cy + 55, "#FFFFFF", "#38BDF8", "#1D4ED8", pal.ink, 1.8, false, pal.rim);
+    }
+
+    /* Beveled Mecha-Crest Head + Antenna Fin */
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 110); ctx.lineTo(cx + 12, cy - 78); ctx.lineTo(cx - 12, cy - 78); ctx.closePath();
+    fillCelShape(ctx, cx - 12, cy - 110, cx + 12, cy - 78, pal.accentBright, pal.accent, pal.accentDeep, pal.ink, 2.2, silhouette, pal.rim);
+
+    ctx.beginPath();
+    ctx.roundRect(cx - 48, cy - 82, 96, 72, 24);
+    fillCelShape(ctx, cx - 48, cy - 82, cx + 48, cy - 10, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    if (!silhouette) {
+      /* Dark Sapphire Optical Visor Band framing bright Jewel Eyes */
+      ctx.beginPath();
+      ctx.roundRect(cx - 38, cy - 64, 76, 36, 14);
+      ctx.fillStyle = "#0F172A";
+      ctx.fill();
+      ctx.strokeStyle = pal.accent; ctx.lineWidth = 2; ctx.stroke();
+    }
+
+    var eyeL = { x: cx - 18, y: cy - 46, s: 0.92 };
+    var eyeR = { x: cx + 18, y: cy - 46, s: 0.92 };
+    var flaming = !silhouette && Boolean(state.eclipse);
+    if (!silhouette) {
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 4, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 4, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: cx, y: cy - 88 + bob, s: 0.95 },
+      neck: { x: cx, y: cy + 2 + bob, s: 0.95 }
+    };
+  }
+
+  /* S6. VULCAN_TITAN — FROST-CRAG (Alpine Peak Guardian) */
+  function drawSpiritVulcanTitan(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.7;
+    var bob = Math.sin(t * 2.0) * 3.8;
+    var cx = 200, cy = 206;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Flowing Silver-Frost Alpine Mane Behind Shoulders */
+    for (var m = 0; m < 6; m++) {
+      var side = m < 3 ? -1 : 1;
+      var idx = m % 3;
+      drawFlowingHairStrand(ctx, {
+        x: cx + side * 34,
+        y: cy - 58 + idx * 24,
+        len: 96 + idx * 14,
+        dirX: side * 0.92,
+        dirY: 0.22 + idx * 0.14,
+        width: 24,
+        amp: 10,
+        arch: -10,
+        speed: 2.2 + idx * 0.2,
+        phase: m * 0.7,
+        segs: 12,
+        rootCol: pal.hairRoot,
+        midCol: pal.hairMid,
+        tipCol: pal.hairTip,
+        bloomCol: pal.hairBloom
+      }, t, pal, silhouette);
+    }
+
+    /* Broad Muscular Alpine Guardian Torso & Shoulders */
+    ctx.beginPath();
+    ctx.moveTo(cx - 66, cy + 16);
+    ctx.bezierCurveTo(cx - 78, cy - 38, cx + 78, cy - 38, cx + 66, cy + 16);
+    ctx.bezierCurveTo(cx + 58, cy + 88, cx + 34, cy + 104, cx, cy + 104);
+    ctx.bezierCurveTo(cx - 34, cy + 104, cx - 58, cy + 88, cx - 66, cy + 16);
+    ctx.closePath();
+    fillCelShape(ctx, cx - 72, cy - 36, cx + 72, cy + 104, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 32, 36, 48, 0, 0, TWO_PI);
+      ctx.fillStyle = pal.shellMid;
+      ctx.fill();
+      /* Glowing Mountain Rune Marks on Chest */
+      ctx.fillStyle = "#FEF08A";
+      for (var r = -1; r <= 1; r++) {
+        drawDiamond(ctx, cx + r * 18, cy + 28 + Math.abs(r) * 10, 5, 8);
+        ctx.fill();
+      }
+    }
+
+    /* Twin Curved Alpine Horns */
+    for (var h = -1; h <= 1; h += 2) {
+      ctx.beginPath();
+      ctx.moveTo(cx + h * 34, cy - 64);
+      ctx.bezierCurveTo(cx + h * 76, cy - 78, cx + h * 78, cy - 118, cx + h * 48, cy - 118);
+      ctx.bezierCurveTo(cx + h * 58, cy - 98, cx + h * 52, cy - 82, cx + h * 26, cy - 74);
+      ctx.closePath();
+      fillCelShape(ctx, cx - 78, cy - 118, cx + 78, cy - 64, "#FFFFFF", "#E0F2FE", "#94A3B8", pal.ink, lw, silhouette, pal.rim);
+    }
+
+    /* Noble Shaggy Highland Guardian Head */
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 48, 46, 42, 0, 0, TWO_PI);
+    fillCelShape(ctx, cx - 46, cy - 90, cx + 46, cy - 6, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - 34, 30, 20, 0, 0, TWO_PI);
+      ctx.fillStyle = pal.belly;
+      ctx.fill();
+      /* Two Glowing Forehead Peak Runes (5 total with chest!) */
+      ctx.fillStyle = pal.accent;
+      drawDiamond(ctx, cx - 9, cy - 72, 4.5, 7); ctx.fill();
+      drawDiamond(ctx, cx + 9, cy - 72, 4.5, 7); ctx.fill();
+      ctx.strokeStyle = pal.ink; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(cx - 12, cy - 26); ctx.quadraticCurveTo(cx, cy - 18, cx + 12, cy - 26); ctx.stroke();
+    }
+
+    var eyeL = { x: cx - 18, y: cy - 48, s: 0.94 };
+    var eyeR = { x: cx + 18, y: cy - 48, s: 0.94 };
+    var flaming = !silhouette && Boolean(state.eclipse);
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 4, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 4, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: cx, y: cy - 92 + bob, s: 0.95 },
+      neck: { x: cx, y: cy - 4 + bob, s: 0.95 }
+    };
+  }
+
+  /* S7. SAND_LEVIATHAN — DUNE-SERPENT (Oasis Sand-Wyrm) */
+  function drawSpiritSandLeviathan(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.6;
+    var bob = Math.sin(t * 2.3) * 5.5;
+    var sway = Math.sin(t * 2.6) * 8;
+    var hx = 216, hy = 148;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Flowing Sun-Gold Sand Plumes */
+    for (var p = 0; p < 5; p++) {
+      var pf = p / 4;
+      drawFlowingHairStrand(ctx, {
+        x: hx - 22,
+        y: hy - 14 + pf * 24,
+        len: 112 + (p % 2) * 20,
+        dirX: -0.95,
+        dirY: -0.25 + pf * 0.4,
+        width: 19,
+        amp: 14,
+        arch: -16,
+        speed: 2.7 + p * 0.16,
+        phase: p * 0.6,
+        segs: 12,
+        rootCol: pal.hairRoot,
+        midCol: pal.hairMid,
+        tipCol: pal.hairTip,
+        bloomCol: pal.hairBloom
+      }, t, pal, silhouette);
+    }
+
+    /* S-Coiled Armored Desert Wyrm Body */
+    ctx.beginPath();
+    ctx.moveTo(hx - 18, hy + 20);
+    ctx.bezierCurveTo(hx - 64, hy + 66, hx + 66 + sway, hy + 82, hx + 36 + sway, hy + 128);
+    ctx.bezierCurveTo(hx + 6, hy + 174, hx - 98, hy + 168, hx - 104 + sway * 0.6, hy + 114);
+    ctx.bezierCurveTo(hx - 82, hy + 132, hx - 28, hy + 134, hx - 8 + sway * 0.5, hy + 110);
+    ctx.bezierCurveTo(hx + 12, hy + 86, hx - 96, hy + 72, hx - 52, hy + 12);
+    ctx.closePath();
+    fillCelShape(ctx, hx - 104, hy + 12, hx + 68, hy + 172, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    /* Lapis-Lazuli Armored Hood Crest */
+    ctx.beginPath();
+    ctx.moveTo(hx - 54, hy + 10);
+    ctx.bezierCurveTo(hx - 66, hy - 54, cx2(hx, 64), hy - 54, hx + 52, hy + 12);
+    ctx.bezierCurveTo(hx + 24, hy + 30, hx - 24, hy + 30, hx - 54, hy + 10);
+    ctx.closePath();
+    fillCelShape(ctx, hx - 60, hy - 54, hx + 60, hy + 30, pal.shellTop, pal.shellMid, pal.shellBot, pal.ink, lw, silhouette, pal.rim);
+
+    /* Sculpted Golden Serpent-Dragon Head */
+    ctx.beginPath();
+    ctx.ellipse(hx, hy, 40, 34, 0, 0, TWO_PI);
+    fillCelShape(ctx, hx - 40, hy - 34, hx + 40, hy + 34, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    if (!silhouette) {
+      drawDiamond(ctx, hx, hy - 22, 8, 12);
+      fillCelShape(ctx, hx - 8, hy - 34, hx + 8, hy - 10, "#CCFBF1", "#2DD4BF", "#0F766E", pal.ink, 1.8, false, pal.rim);
+    }
+
+    var eyeL = { x: hx - 14, y: hy + 2, s: 0.94 };
+    var eyeR = { x: hx + 20, y: hy + 2, s: 0.88 };
+    var flaming = !silhouette && Boolean(state.eclipse);
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 4, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 4, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: hx, y: hy - 44 + bob, s: 0.92 },
+      neck: { x: hx - 4, y: hy + 36 + bob, s: 0.9 }
+    };
+  }
+  function cx2(x, off) { return x + off; }
+
+  /* S8. WORLD_SEED — SYLVA-ORB (Five-Orb World-Tree Sprite) */
+  function drawSpiritWorldSeed(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.6;
+    var bob = Math.sin(t * 2.1) * 6.0;
+    var cx = 200, cy = 208;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Branching Living-Wood Crown Antlers + Blossoming Emerald Canopy */
+    ctx.strokeStyle = silhouette ? "rgba(18, 28, 56, 0.94)" : pal.shellMid;
+    ctx.lineWidth = 7;
+    ctx.lineCap = "round";
+    for (var b = -1; b <= 1; b += 2) {
+      ctx.beginPath();
+      ctx.moveTo(cx + b * 22, cy - 64);
+      ctx.quadraticCurveTo(cx + b * 52, cy - 102, cx + b * 74, cy - 118);
+      ctx.moveTo(cx + b * 46, cy - 92);
+      ctx.lineTo(cx + b * 42, cy - 122);
+      ctx.stroke();
+    }
+
+    /* Leafy Mantle Cloak */
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 22);
+    ctx.bezierCurveTo(cx - 72, cy + 4, cx - 68, cy + 88, cx - 22, cy + 96);
+    ctx.quadraticCurveTo(cx, cy + 112, cx + 22, cy + 96);
+    ctx.bezierCurveTo(cx + 68, cy + 88, cx + 72, cy + 4, cx, cy - 22);
+    ctx.closePath();
+    fillCelShape(ctx, cx - 68, cy - 22, cx + 68, cy + 108, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    /* Living Cedar Inner Trunk Core */
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 42, 26, 44, 0, 0, TWO_PI);
+    fillCelShape(ctx, cx - 26, cy - 2, cx + 26, cy + 86, pal.shellTop, pal.shellMid, pal.shellBot, pal.ink, 2.2, silhouette, pal.rim);
+
+    /* Forest Sprite Head */
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 42, 42, 38, 0, 0, TWO_PI);
+    fillCelShape(ctx, cx - 42, cy - 80, cx + 42, cy - 4, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - 36, 30, 24, 0, 0, TWO_PI);
+      ctx.fillStyle = pal.belly;
+      ctx.fill();
+    }
+
+    /* FIVE ORBITING DOMAIN RESONANCE ORBS (Geography, Civics, History, Economics, Inquiry) */
+    if (!silhouette) {
+      var orbCols = ["#2DD4BF", "#818CF8", "#FACC15", "#E879F9", "#4ADE80"];
+      for (var o = 0; o < 5; o++) {
+        var oa = t * 0.9 + (o * TWO_PI) / 5;
+        var ox = cx + Math.cos(oa) * 98;
+        var oy = cy - 6 + Math.sin(oa) * 66;
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = orbCols[o];
+        ctx.globalAlpha = 0.35;
+        ctx.beginPath(); ctx.arc(ox, oy, 16, 0, TWO_PI); ctx.fill();
+        ctx.restore();
+        ctx.beginPath(); ctx.arc(ox, oy, 10, 0, TWO_PI);
+        fillCelShape(ctx, ox - 10, oy - 10, ox + 10, oy + 10, "#FFFFFF", orbCols[o], pal.ink, pal.ink, 1.8, false, pal.rim);
+      }
+    }
+
+    var eyeL = { x: cx - 15, y: cy - 40, s: 0.96 };
+    var eyeR = { x: cx + 15, y: cy - 40, s: 0.96 };
+    var flaming = !silhouette && Boolean(state.eclipse);
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 4, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 4, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: cx, y: cy - 82 + bob, s: 0.92 },
+      neck: { x: cx, y: cy - 2 + bob, s: 0.9 }
+    };
+  }
+
+  /* S9. SOLAR_PHOENIX — IGNIS-AURA (Immortal Relic Phoenix with Triple Vertical Crest Gems) */
+  function drawSpiritSolarPhoenix(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.6;
+    var bob = Math.sin(t * 2.6) * 7.0;
+    var flap = Math.sin(t * 3.4) * 0.18;
+    var cx = 200, cy = 196;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Flowing Molten-Gold Phoenix Tail Plumes */
+    for (var tp = 0; tp < 5; tp++) {
+      var tf = (tp - 2) * 0.28;
+      drawFlowingHairStrand(ctx, {
+        x: cx + (tp - 2) * 10,
+        y: cy + 56,
+        len: 105 + (tp === 2 ? 26 : 0),
+        dirX: tf,
+        dirY: 0.94,
+        width: 19,
+        amp: 12,
+        arch: tf * 24,
+        speed: 2.9 + tp * 0.15,
+        phase: tp * 0.65,
+        segs: 12,
+        rootCol: pal.hairRoot,
+        midCol: pal.hairMid,
+        tipCol: pal.hairTip,
+        bloomCol: pal.hairBloom
+      }, t, pal, silhouette);
+    }
+
+    /* Sweeping Blazing Solar Phoenix Wings */
+    for (var side = -1; side <= 1; side += 2) {
+      ctx.save();
+      ctx.translate(cx + side * 34, cy - 6);
+      ctx.scale(side, 1);
+      ctx.rotate(-0.14 + flap);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(44, -92, 128, -86, 134, -10);
+      ctx.bezierCurveTo(106, -4, 90, 18, 102, 44);
+      ctx.bezierCurveTo(66, 26, 42, 34, 46, 56);
+      ctx.bezierCurveTo(22, 34, 8, 30, 0, 22);
+      ctx.closePath();
+      fillCelShape(ctx, 0, -88, 134, 56, pal.wingTop, pal.wingMid, pal.wingBot, pal.ink, lw, silhouette, pal.rim);
+      ctx.restore();
+    }
+
+    /* Armored Golden-Crimson Torso */
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 20, 40, 52, 0, 0, TWO_PI);
+    fillCelShape(ctx, cx - 40, cy - 32, cx + 40, cy + 72, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    if (!silhouette) {
+      /* Golden Chest Crest Plate */
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, cy - 6); ctx.lineTo(cx + 24, cy - 6); ctx.lineTo(cx + 14, cy + 44); ctx.lineTo(cx, cy + 56); ctx.lineTo(cx - 14, cy + 44); ctx.closePath();
+      fillCelShape(ctx, cx - 24, cy - 6, cx + 24, cy + 56, pal.accentBright, pal.accent, pal.accentDeep, pal.ink, 2.0, false, pal.rim);
+    }
+
+    /* Royal Crowned Phoenix Head + Triple Vertical Forehead Gems! */
+    ctx.beginPath();
+    ctx.moveTo(cx - 18, cy - 72); ctx.lineTo(cx, cy - 122); ctx.lineTo(cx + 18, cy - 72); ctx.closePath();
+    fillCelShape(ctx, cx - 18, cy - 122, cx + 18, cy - 72, "#FEF08A", "#F97316", "#B91C1C", pal.ink, lw, silhouette, pal.rim);
+
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 48, 36, 33, 0, 0, TWO_PI);
+    fillCelShape(ctx, cx - 36, cy - 81, cx + 36, cy - 15, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    if (!silhouette) {
+      /* Signature Triple Vertical Crest Gems */
+      var gemY = [cy - 98, cy - 84, cy - 70];
+      var gemCols = ["#FFFFFF", "#FDE047", "#FB7185"];
+      for (var g = 0; g < 3; g++) {
+        drawDiamond(ctx, cx, gemY[g], 5.5 - g * 0.4, 7.5 - g * 0.4);
+        fillCelShape(ctx, cx - 6, gemY[g] - 8, cx + 6, gemY[g] + 8, "#FFFFFF", gemCols[g], "#991B1B", pal.ink, 1.5, false, pal.rim);
+      }
+      /* Sharp Golden Beak */
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, cy - 36); ctx.lineTo(cx + 8, cy - 36); ctx.lineTo(cx, cy - 20); ctx.closePath();
+      fillCelShape(ctx, cx - 8, cy - 36, cx + 8, cy - 20, "#FEF9C3", "#FACC15", "#B45309", pal.ink, 2.0, false, pal.rim);
+    }
+
+    var eyeL = { x: cx - 16, y: cy - 46, s: 0.94 };
+    var eyeR = { x: cx + 16, y: cy - 46, s: 0.94 };
+    var flaming = !silhouette; /* Immortal Phoenix always shines with fiery eyes */
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 5, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 5, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: cx, y: cy - 116 + bob, s: 0.95 },
+      neck: { x: cx, y: cy - 12 + bob, s: 0.9 }
+    };
+  }
+
+  /* S10. NINE_TAIL_YOKAI — ASTRAL-KITSUNE (Nine-Tailed Spirit Fox) */
+  function drawSpiritNineTailYokai(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.5;
+    var bob = Math.sin(t * 2.4) * 6.0;
+    var cx = 204, cy = 212;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* NINE RADIANT FLOWING SILK TAILS FANNING IN A MAJESTIC ARC */
+    for (var k = 0; k < 9; k++) {
+      var frac = (k / 8) - 0.5; /* -0.5 .. +0.5 */
+      var ang = -Math.PI * 0.5 + frac * 2.5;
+      drawFlowingHairStrand(ctx, {
+        x: cx - 10 + frac * 34,
+        y: cy + 36,
+        len: 122 + (1 - Math.abs(frac) * 1.4) * 32,
+        dirX: Math.cos(ang),
+        dirY: Math.sin(ang),
+        width: 22,
+        amp: 13,
+        arch: frac * 26,
+        speed: 2.5 + (k % 3) * 0.25,
+        phase: k * 0.55,
+        segs: 13,
+        rootCol: pal.bodyTop,
+        midCol: pal.hairMid,
+        tipCol: pal.hairTip,
+        bloomCol: pal.hairBloom
+      }, t, pal, silhouette);
+    }
+
+    /* Slender Moonlit Spirit Fox Body + Amethyst Sash */
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 34, 34, 48, 0, 0, TWO_PI);
+    fillCelShape(ctx, cx - 34, cy - 14, cx + 34, cy + 82, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    if (!silhouette) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 36, 20, 32, 0, 0, TWO_PI);
+      ctx.fillStyle = pal.belly;
+      ctx.fill();
+      /* Royal Violet Scarf Collar */
+      ctx.beginPath();
+      ctx.roundRect(cx - 28, cy - 6, 56, 14, 7);
+      fillCelShape(ctx, cx - 28, cy - 6, cx + 28, cy + 8, "#F472B6", "#A855F7", "#4C1D95", pal.ink, 2.0, false, pal.rim);
+    }
+
+    /* Tall Pointed Kitsune Ears */
+    for (var ke = -1; ke <= 1; ke += 2) {
+      ctx.beginPath();
+      ctx.moveTo(cx + ke * 14, cy - 58);
+      ctx.lineTo(cx + ke * 48, cy - 122);
+      ctx.lineTo(cx + ke * 38, cy - 42);
+      ctx.closePath();
+      fillCelShape(ctx, cx - 48, cy - 122, cx + 48, cy - 42, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+      if (!silhouette) {
+        ctx.fillStyle = "#F472B6";
+        ctx.beginPath();
+        ctx.moveTo(cx + ke * 19, cy - 62);
+        ctx.lineTo(cx + ke * 41, cy - 104);
+        ctx.lineTo(cx + ke * 34, cy - 50);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    /* Graceful Spirit Fox Head + Forehead Crescent Mark */
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 38, 38, 34, 0, 0, TWO_PI);
+    fillCelShape(ctx, cx - 38, cy - 72, cx + 38, cy - 4, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+    if (!silhouette) {
+      ctx.fillStyle = pal.accent;
+      drawDiamond(ctx, cx, cy - 58, 5, 8); ctx.fill();
+      ctx.fillStyle = pal.ink;
+      ctx.beginPath(); ctx.moveTo(cx - 4, cy - 22); ctx.lineTo(cx + 4, cy - 22); ctx.lineTo(cx, cy - 17); ctx.closePath(); ctx.fill();
+    }
+
+    var eyeL = { x: cx - 16, y: cy - 36, s: 0.96 };
+    var eyeR = { x: cx + 16, y: cy - 36, s: 0.96 };
+    var flaming = !silhouette;
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 5, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 5, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: cx, y: cy - 82 + bob, s: 0.95 },
+      neck: { x: cx, y: cy - 2 + bob, s: 0.9 }
+    };
+  }
+
+  /* S11. ABYSSAL_KRAKEN — THALASSA-DEEP (Abyssal Ocean Leviathan) */
+  function drawSpiritAbyssalKraken(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.6;
+    var bob = Math.sin(t * 2.1) * 7.0;
+    var cx = 200, cy = 176;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Six Undulating Bioluminescent Ocean Tentacles */
+    for (var tn = 0; tn < 6; tn++) {
+      var tf = (tn / 5) - 0.5;
+      drawFlowingHairStrand(ctx, {
+        x: cx + tf * 78,
+        y: cy + 36,
+        len: 108 + (tn % 2) * 20,
+        dirX: tf * 0.72,
+        dirY: 0.92,
+        width: 24,
+        amp: 15,
+        arch: tf * 30,
+        speed: 2.3 + tn * 0.22,
+        phase: tn * 0.8,
+        segs: 12,
+        rootCol: pal.bodyMid,
+        midCol: pal.bodyTop,
+        tipCol: pal.hairTip,
+        bloomCol: pal.hairBloom
+      }, t, pal, silhouette);
+    }
+
+    /* Royal Golden-Coral Crown Atop Mantle */
+    ctx.beginPath();
+    ctx.moveTo(cx - 28, cy - 68);
+    ctx.lineTo(cx - 34, cy - 102);
+    ctx.lineTo(cx - 12, cy - 84);
+    ctx.lineTo(cx, cy - 112);
+    ctx.lineTo(cx + 12, cy - 84);
+    ctx.lineTo(cx + 34, cy - 102);
+    ctx.lineTo(cx + 28, cy - 68);
+    ctx.closePath();
+    fillCelShape(ctx, cx - 34, cy - 112, cx + 34, cy - 68, "#FEF9C3", "#FACC15", "#B45309", pal.ink, 2.2, silhouette, pal.rim);
+
+    /* Luminous Crowned Abyssal Mantle Dome */
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 14, 58, 66, 0, 0, TWO_PI);
+    fillCelShape(ctx, cx - 58, cy - 80, cx + 58, cy + 52, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    if (!silhouette) {
+      /* Glowing Bioluminescent Mantle Spots */
+      ctx.fillStyle = "#A5F3FC";
+      ctx.globalAlpha = 0.82;
+      ctx.beginPath(); ctx.arc(cx - 28, cy - 44, 6, 0, TWO_PI); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 28, cy - 44, 6, 0, TWO_PI); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy - 58, 7, 0, TWO_PI); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    var eyeL = { x: cx - 22, y: cy + 2, s: 1.02 };
+    var eyeR = { x: cx + 22, y: cy + 2, s: 1.02 };
+    var flaming = !silhouette;
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 5, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 5, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: cx, y: cy - 108 + bob, s: 0.95 },
+      neck: { x: cx, y: cy + 44 + bob, s: 0.95 }
+    };
+  }
+
+  /* S12. GRIMOIRE_SERAPH — CODEX-ETHER (Runic Grimoire Seraph) */
+  function drawSpiritGrimoireSeraph(ctx, stage, branch, pal, t, state, silhouette) {
+    var lw = 2.6;
+    var bob = Math.sin(t * 2.3) * 7.5;
+    var flap = Math.sin(t * 3.1) * 0.14;
+    var cx = 200, cy = 198;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* Six Feathered Parchment-and-Amethyst Seraph Wings */
+    for (var tier = 0; tier < 3; tier++) {
+      var span = tier === 0 ? 128 : tier === 1 ? 106 : 82;
+      var yOff = -28 + tier * 26;
+      for (var side = -1; side <= 1; side += 2) {
+        ctx.save();
+        ctx.translate(cx + side * 36, cy + yOff);
+        ctx.scale(side, 1);
+        ctx.rotate((-0.3 + tier * 0.34) + flap * (tier === 1 ? -1 : 1));
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(span * 0.42, -span * 0.46, span * 0.95, -span * 0.32, span, 6);
+        ctx.bezierCurveTo(span * 0.65, 16, span * 0.32, 22, 0, 14);
+        ctx.closePath();
+        fillCelShape(ctx, 0, -span * 0.42, span, 22, pal.wingTop, pal.wingMid, pal.wingBot, pal.ink, lw * 0.85, silhouette, pal.rim);
+        ctx.restore();
+      }
+    }
+
+    /* Floating Obsidian & Gold Open Archival Grimoire */
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 48);
+    ctx.quadraticCurveTo(cx - 42, cy - 62, cx - 72, cy - 46);
+    ctx.lineTo(cx - 72, cy + 56);
+    ctx.quadraticCurveTo(cx - 40, cy + 42, cx, cy + 58);
+    ctx.quadraticCurveTo(cx + 40, cy + 42, cx + 72, cy + 56);
+    ctx.lineTo(cx + 72, cy - 46);
+    ctx.quadraticCurveTo(cx + 42, cy - 62, cx, cy - 48);
+    ctx.closePath();
+    fillCelShape(ctx, cx - 72, cy - 60, cx + 72, cy + 58, pal.bodyTop, pal.bodyMid, pal.bodyBot, pal.ink, lw, silhouette, pal.rim);
+
+    if (!silhouette) {
+      /* Illuminated Parchment Pages */
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 40);
+      ctx.quadraticCurveTo(cx - 34, cy - 52, cx - 60, cy - 38);
+      ctx.lineTo(cx - 60, cy + 44);
+      ctx.quadraticCurveTo(cx - 32, cy + 32, cx, cy + 46);
+      ctx.quadraticCurveTo(cx + 32, cy + 32, cx + 60, cy + 44);
+      ctx.lineTo(cx + 60, cy - 38);
+      ctx.quadraticCurveTo(cx + 34, cy - 52, cx, cy - 40);
+      ctx.closePath();
+      ctx.fillStyle = pal.belly;
+      ctx.fill();
+      ctx.strokeStyle = pal.accent; ctx.lineWidth = 2.2; ctx.stroke();
+
+      /* Glowing Center Spine + Starlight Crown Gem */
+      ctx.strokeStyle = pal.accent; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, cy - 42); ctx.lineTo(cx, cy + 48); ctx.stroke();
+      drawDiamond(ctx, cx, cy - 76, 12, 18);
+      fillCelShape(ctx, cx - 12, cy - 94, cx + 12, cy - 58, "#FFFFFF", "#FACC15", "#9333EA", pal.ink, 2.0, false, pal.rim);
+    }
+
+    var eyeL = { x: cx - 28, y: cy - 2, s: 0.96 };
+    var eyeR = { x: cx + 28, y: cy - 2, s: 0.96 };
+    var flaming = !silhouette;
+    if (!silhouette) {
+      drawAnimeFaceExtras(ctx, eyeL, eyeR, pal, state, silhouette);
+      drawSingleJewelEye(ctx, eyeL.x, eyeL.y, eyeL.s, pal, 5, state, flaming, false);
+      drawSingleJewelEye(ctx, eyeR.x, eyeR.y, eyeR.s, pal, 5, state, flaming, true);
+    }
+
+    ctx.restore();
+    return {
+      eyeL: { x: eyeL.x, y: eyeL.y + bob, s: eyeL.s },
+      eyeR: { x: eyeR.x, y: eyeR.y + bob, s: eyeR.s },
+      crown: { x: cx, y: cy - 96 + bob, s: 0.95 },
+      neck: { x: cx, y: cy + 56 + bob, s: 0.92 }
+    };
+  }
+
+  var SPIRIT_SPECIES_SET = {
+    sky_feline: true,
+    compass_penguin: true,
+    pendulum_owl: true,
+    winged_koi: true,
+    machias_golem: true,
+    vulcan_titan: true,
+    sand_leviathan: true,
+    world_seed: true,
+    solar_phoenix: true,
+    nine_tail_yokai: true,
+    abyssal_kraken: true,
+    grimoire_seraph: true
+  };
+
   var SPECIES_DRAWERS = {
     geo: drawSpeciesGeo,
     civics: drawSpeciesCivics,
     world_early: drawSpeciesWorldEarly,
     world_modern: drawSpeciesWorldModern,
     us_conflict: drawSpeciesUsConflict,
-    econ_inquiry: drawSpeciesEconInquiry
+    econ_inquiry: drawSpeciesEconInquiry,
+    sky_feline: drawSpiritSkyFeline,
+    compass_penguin: drawSpiritCompassPenguin,
+    pendulum_owl: drawSpiritPendulumOwl,
+    winged_koi: drawSpiritWingedKoi,
+    machias_golem: drawSpiritMachiasGolem,
+    vulcan_titan: drawSpiritVulcanTitan,
+    sand_leviathan: drawSpiritSandLeviathan,
+    world_seed: drawSpiritWorldSeed,
+    solar_phoenix: drawSpiritSolarPhoenix,
+    nine_tail_yokai: drawSpiritNineTailYokai,
+    abyssal_kraken: drawSpiritAbyssalKraken,
+    grimoire_seraph: drawSpiritGrimoireSeraph
   };
 
   /* ========================================================================
@@ -2710,6 +4428,8 @@
       branch: String(branchLetter).toUpperCase() === "B" ? "B" : "A",
       branchColor: branchCol,
       biomeSkin: c.biomeSkin || "default",
+      eclipse: Boolean(c.eclipse),
+      magicCircle: c.magicCircle || null,
       equipped: c.equipped || null,
       equippedRelic: c.equippedRelic || null,
       halos: Array.isArray(c.halos) ? c.halos : [],
@@ -2720,7 +4440,7 @@
       height: height,
       lod: lod
     };
-    this._pal = resolvePalette(this._config.lineageId, this._config.biomeSkin);
+    this._pal = resolvePalette(this._config.lineageId, this._config.biomeSkin, this._config.eclipse);
     if (this._canvas) this._resize();
   };
 
@@ -2923,12 +4643,15 @@
     var cfg = this._config;
     var pal = this._pal;
     var drawer = SPECIES_DRAWERS[cfg.lineageId] || SPECIES_DRAWERS.geo;
+    var isSpirit = Boolean(SPIRIT_SPECIES_SET[cfg.lineageId]);
+    var circleType = cfg.magicCircle || DEFAULT_MAGIC_CIRCLES[cfg.lineageId] || "zodiac";
     var renderState = {
       t: this._t,
       blink: this._blink,
       happyTimer: this._happyTimer,
       lookX: this._lookX,
       lookY: this._lookY,
+      eclipse: cfg.eclipse,
       equipped: cfg.equipped
     };
 
@@ -2940,6 +4663,9 @@
 
     /* Layer 0: Atmospheric Sanctuary Backdrop, God-Rays, Contact Shadow & Pedestal Ring */
     drawSanctuaryBackdrop(ctx, pal, cfg.stage, this._t, cfg.lod, cfg.silhouette, calm);
+
+    /* Layer 0B: Animated Arcane Magic Circle Sigil (Compass, Zodiac, Kitsune, Alchemy, Worldtree, Grimoire) */
+    drawMagicCircleSigil(ctx, circleType, pal, cfg.stage, this._t, cfg.eclipse, cfg.silhouette, cfg.lod, isSpirit);
 
     /* Layer 1: Back Hagoromo Scarf & Shop Back-Accessories */
     drawHagoromoScarf(ctx, "back", cfg.stage, this._t, pal, cfg.silhouette);

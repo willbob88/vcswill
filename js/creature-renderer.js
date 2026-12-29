@@ -948,6 +948,8 @@
           ? { id: branchLetter, color: o.branch.color || null }
           : branchLetter,
         biomeSkin: o.biomeSkin || "default",
+        eclipse: Boolean(o.eclipse),
+        magicCircle: o.magicCircle || null,
         equipped: o.equipped || null,
         equippedRelic: o.equippedRelic
           ? (typeof o.equippedRelic === "object" ? { id: o.equippedRelic.id, color: o.equippedRelic.color } : o.equippedRelic)
@@ -961,11 +963,11 @@
         lod: lod
       };
       var interactiveAttrCanvas = (!silhouette && lod !== "badge")
-        ? ' data-vcs-creature-interactive="true" data-creature-id="' + lineageId + '" data-form-id="' + formId + '" data-lod="' + lod + '" role="button" tabindex="0" aria-label="Tap ' + safeAriaName + ' to interact"'
-        : ' data-creature-id="' + lineageId + '" data-form-id="' + formId + '" data-lod="' + lod + '" aria-hidden="true"';
+        ? ' data-vcs-creature-interactive="true" data-creature-id="' + lineageId + '" data-form-id="' + formId + '" data-lod="' + lod + '"' + (o.eclipse ? ' data-eclipse="true"' : '') + ' role="button" tabindex="0" aria-label="Tap ' + safeAriaName + ' to interact"'
+        : ' data-creature-id="' + lineageId + '" data-form-id="' + formId + '" data-lod="' + lod + '"' + (o.eclipse ? ' data-eclipse="true"' : '') + ' aria-hidden="true"';
 
       return (
-        '<div class="vcs-creature-svg vcs-creature-canvas-host ' + (silhouette ? "is-silhouette" : "vcs-creature-alive") + (lod === "badge" ? " is-mini" : "") + '"' +
+        '<div class="vcs-creature-svg vcs-creature-canvas-host ' + (silhouette ? "is-silhouette" : "vcs-creature-alive") + (o.eclipse ? " is-eclipse" : "") + (lod === "badge" ? " is-mini" : "") + '"' +
           interactiveAttrCanvas +
           ' data-vcs-creature-canvas=\'' + escapeAttrJson(canvasCfg) + '\'' +
           ' style="width:' + width + 'px;height:' + height + 'px;">' +

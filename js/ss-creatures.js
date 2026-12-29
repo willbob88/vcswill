@@ -1,16 +1,28 @@
 /* ==========================================================================
-   VERMONT CREATURE SCHOOL — 42-FORM SOCIAL STUDIES CREATURE ROSTER
-   6 Core Lineages x 7 Distinct Evolutionary Forms = 42 Forms
-   (S1 Initiate -> S2 Apprentice -> S3 Scholar -> S4A/S4B -> S5A/S5B)
-   Includes GEO Zone Biome Skins & 10 Specialized Subfield Relics.
+   VERMONT CREATURE SCHOOL — MAGICAL CREATURES OVERHAUL (18 SPECIES · 96 FORMS)
+   Inspired by iconic fantasy magical-creature taxonomy (Celestial Spirits,
+   Elemental Dragons, Aera Winged Felines, Alchemical Machias, Five-Orb World-Tree
+   Guardians, Immortal Phoenixes, Nine-Tailed Yokai, Alpine Guardians, Abyssal
+   Leviathans & Runic Grimoire Seraphs) — 100% original, copyright-safe, and
+   grounded in Social Studies mastery:
+     - 6 Core Evolving Disciplinary Lineages x 7 Forms x Normal/Eclipse = 84 Forms
+     - 12 Summonable Gate-Key Magical Familiars (4 Silver, 4 Gold, 4 Eclipse Keys)
+     - 4 GEO Zone Biome Skins & 10 Specialized Subfield Relics
+     - 100% backward-compatible with legacy student profiles & Firestore rules
    ========================================================================== */
 
 export const STAGE_LABELS = [
-  { stage: 1, title: "Initiate", xpReq: 0, ratio: "1 : 1.0", visualNote: "Chibi hatchling/cub, giant sparkling anime eyes, gentle float" },
-  { stage: 2, title: "Apprentice", xpReq: 100, ratio: "1 : 1.45", visualNote: "Agile juvenile, diagonal lean, emerging horns & scarf-fins" },
-  { stage: 3, title: "Scholar", xpReq: 280, ratio: "1 : 2.1", visualNote: "Heroic anime beast/drake, full wing span, disciplinary regalia & charms" },
-  { stage: 4, title: "Branch Specialist (A / B)", xpReq: 540, ratio: "1 : 2.7", visualNote: "Dramatic divergent silhouette split, sweeping armor/plumes & intense aura" },
-  { stage: 5, title: "Mythic Sovereign (A / B)", xpReq: 900, ratio: "1 : 3.4", visualNote: "Colossal levitating mythic dragon/sovereign + blazing flaming eyes" }
+  { stage: 1, title: "Initiate", xpReq: 0, ratio: "1 : 1.0", visualNote: "Chibi magical familiar, sparkling jewel anime eyes, gentle Aera float" },
+  { stage: 2, title: "Apprentice", xpReq: 100, ratio: "1 : 1.45", visualNote: "Agile awakened beast, emerging wings, runic crests & flowing ribbons" },
+  { stage: 3, title: "Scholar", xpReq: 280, ratio: "1 : 2.1", visualNote: "Heroic magical guardian, full wing span, rotating Magic Circle & Eclipse Resonance unlock" },
+  { stage: 4, title: "Branch Specialist (A / B)", xpReq: 540, ratio: "1 : 2.7", visualNote: "Dramatic divergent silhouette split, sweeping astral armor/plumes & radiant seal" },
+  { stage: 5, title: "Mythic Sovereign (A / B)", xpReq: 900, ratio: "1 : 3.4", visualNote: "Colossal levitating sovereign dragon/spirit + blazing celestial eyes & grand magic ring" }
+];
+
+export const GATE_KEY_TIERS = [
+  { id: "silver", label: "🥈 Silver Gate Keys", color: "#94A3B8", desc: "Loyal field familiars unlocked right away or through early study milestones." },
+  { id: "gold", label: "🥇 Gold Gate Keys", color: "#FACC15", desc: "Rare mythic guardians forged through domain mastery, sourcing, and exploration." },
+  { id: "eclipse", label: "🌙 Eclipse Gate Keys", color: "#C084FC", desc: "Apex starlight & grimoire spirits awakened by Boss triumphs, Bloom L5-6, and AP rigor." }
 ];
 
 export const GEO_BIOME_SKINS = [
@@ -37,14 +49,22 @@ export function getSubfieldRelic(subfieldId) {
   return SUBFIELD_RELICS.find((r) => r.id === subfieldId) || null;
 }
 
+/* ==========================================================================
+   6 CORE EVOLVING DISCIPLINARY LINEAGES (42 NORMAL + 42 ECLIPSE = 84 FORMS)
+   ========================================================================== */
 export const SS_CREATURES = [
   {
     id: "geo",
     prefix: "geo",
     domainId: "geo",
-    starterName: "Pebble-Terra",
-    archetype: "Sky-Turtle Dragon Lineage (GEO Zone Wired)",
-    tooltipLore: "Echoing the VCS flying-turtle emblem, the Geography lineage evolves from spirited Pebble-Terra into the colossal Cartographer Leviathan or Silk-Wind Navigator.",
+    starterName: "Pyxi-Shell",
+    archetype: "Elemental Sky-Turtle Dragon Lineage (GEO Zone Wired)",
+    magicClass: "Elemental Dragon & Sea-Beast",
+    element: "Aether-Tide",
+    magicCircle: "compass",
+    signatureMagic: "Aera Trade-Winds & Tectonic Compass Seal",
+    eclipseTitle: "Eclipse Abyssal Cartographer",
+    tooltipLore: "Honoring Vermont Creature School's flying-turtle emblem, this Elemental Dragon lineage evolves from compass-winged Pyxi-Shell into the colossal World-Tide Leviathan Dragon or Astral Monsoon Wyvern.",
     palette: { ink: "#0F2630", primary: "#1FA89A", shadow: "#115E6B", rim: "#A6FFEE", accent: "#F7C948", cream: "#EAFBF0" },
     geoPerks: [
       { stage: 2, name: "Compass Pulse", desc: "Free target-zone pulse hint once per GEO Zone round." },
@@ -52,126 +72,390 @@ export const SS_CREATURES = [
     ],
     bossPerk: { name: "Cartographer's Strike", desc: "Deals 60 bonus spatial damage and reveals a geographic clue." },
     stages: [
-      { stage: 1, formId: "geo_s1", name: "Pebble-Terra", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "geo_s2", name: "Atoll-Wyrmling", reqText: "100 Geo XP + 1 GEO Zone Round" },
-      { stage: 3, formId: "geo_s3", name: "Compass-Drake", reqText: "280 Geo XP + 2 GEO Zone Rounds" },
+      { stage: 1, formId: "geo_s1", name: "Pyxi-Shell", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "geo_s2", name: "Tide-Wyrmling", reqText: "100 Geo XP + 1 GEO Zone Round" },
+      { stage: 3, formId: "geo_s3", name: "Aera-Draco", reqText: "280 Geo XP + 2 GEO Zone Rounds (Unlocks Eclipse Form)" },
       { stage: 4, formId: "geo_s4a", name: "Branch Specialist", reqText: "540 Geo XP + Primary Source + Bloom 4" },
       { stage: 5, formId: "geo_s5a", name: "Mythic Sovereign", reqText: "900 Geo XP + Stage 4 Branch + 3 GEO Rounds" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "geo_s4a", s5FormId: "geo_s5a", name: "Tectonic Atlas-Wyrm", focus: "Physical Geography & Geopolitics", color: "#38BDF8", mythicName: "Cartographer Leviathan" },
-      B: { id: "B", s4FormId: "geo_s4b", s5FormId: "geo_s5b", name: "Tradewind Glider", focus: "Human Geography & Trade Networks", color: "#F7C948", mythicName: "Silk-Wind Navigator" }
+      A: { id: "A", s4FormId: "geo_s4a", s5FormId: "geo_s5a", name: "Tectonic Atlas-Wyrm", focus: "Physical Geography & Geopolitics", color: "#38BDF8", mythicName: "World-Tide Leviathan Dragon" },
+      B: { id: "B", s4FormId: "geo_s4b", s5FormId: "geo_s5b", name: "Tradewind Glider", focus: "Human Geography & Trade Networks", color: "#F7C948", mythicName: "Astral Monsoon Wyvern" }
     }
   },
   {
     id: "civics",
     prefix: "civ",
     domainId: "civics",
-    starterName: "Pip-Chime",
-    archetype: "Owl-Griffin & Phoenix Lineage",
-    tooltipLore: "From keen-eyed fledgling owl-griffin Pip-Chime to Constitutional Phoenix or Agora Griffin, weighing justice, charters, and civic voice.",
+    starterName: "Aera-Pip",
+    archetype: "Celestial Scales & Immortal Phoenix Lineage",
+    magicClass: "Celestial Spirit & Immortal Phoenix",
+    element: "Solar-Justice",
+    magicCircle: "zodiac",
+    signatureMagic: "Heavenly Scales Sigil & Solar Rebirth Flame",
+    eclipseTitle: "Eclipse Star-Tribune Phoenix",
+    tooltipLore: "A celestial-feathered scholar owl-griffin bearing the Golden Scales constellation, ascending into the Immortal Constitutional Phoenix or Sovereign Celestial Griffin.",
     palette: { ink: "#1C1536", primary: "#4C3F91", shadow: "#2E2463", rim: "#DDD6FE", accent: "#FFCF4D", cream: "#F8F3E6" },
     bossPerk: { name: "Constitutional Veto", desc: "Blocks the Boss's next attack and restores +20 HP." },
     stages: [
-      { stage: 1, formId: "civ_s1", name: "Pip-Chime", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "civ_s2", name: "Clause-Talon", reqText: "100 Civics XP + 1 Quick Check" },
-      { stage: 3, formId: "civ_s3", name: "Tribune-Gryph", reqText: "280 Civics XP + 1 Project Zero Routine" },
+      { stage: 1, formId: "civ_s1", name: "Aera-Pip", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "civ_s2", name: "Libra-Talon", reqText: "100 Civics XP + 1 Quick Check" },
+      { stage: 3, formId: "civ_s3", name: "Seraph-Gryph", reqText: "280 Civics XP + 1 Project Zero Routine (Unlocks Eclipse Form)" },
       { stage: 4, formId: "civ_s4a", name: "Branch Specialist", reqText: "540 Civics XP + Primary Source + Bloom 4" },
       { stage: 5, formId: "civ_s5a", name: "Mythic Sovereign", reqText: "900 Civics XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "civ_s4a", s5FormId: "civ_s5a", name: "Charter-Phoenix", focus: "Law & Institutions", color: "#FFCF4D", mythicName: "Constitutional Phoenix" },
-      B: { id: "B", s4FormId: "civ_s4b", s5FormId: "civ_s5b", name: "Civic-Warden", focus: "Civic Action & Democracy", color: "#38BDF8", mythicName: "Agora Griffin" }
+      A: { id: "A", s4FormId: "civ_s4a", s5FormId: "civ_s5a", name: "Solar Charter-Phoenix", focus: "Law & Constitutional Institutions", color: "#FFCF4D", mythicName: "Immortal Constitutional Phoenix" },
+      B: { id: "B", s4FormId: "civ_s4b", s5FormId: "civ_s5b", name: "Astral Scales-Warden", focus: "Civic Action & Democratic Voice", color: "#38BDF8", mythicName: "Sovereign Celestial Griffin" }
     }
   },
   {
     id: "world_early",
     prefix: "we",
     domainId: "world_early",
-    starterName: "Cinder-Fennec",
-    archetype: "Celestial Kitsune & Thunder-Kirin Lineage",
-    tooltipLore: "A starry desert fennec evolving into the 9-tailed Caliphate Celestial Kitsune or crackling Steppe Thunder-Kirin.",
+    starterName: "Ember-Kit",
+    archetype: "Nine-Tailed Spirit Fox & Storm-Kirin Lineage",
+    magicClass: "Nine-Tailed Yokai & Spirit Beast",
+    element: "Starlight-Flame",
+    magicCircle: "kitsune",
+    signatureMagic: "Nine-Orb Foxfire & Astrolabe Mirage",
+    eclipseTitle: "Eclipse Moonlit Nine-Tail",
+    tooltipLore: "A radiant spirit-fox cub wreathed in astral embers, evolving into the Nine-Tailed Caliphate Kitsune or crackling Steppe Thunder-Kirin.",
     palette: { ink: "#22122B", primary: "#26468A", shadow: "#172554", rim: "#FDE68A", accent: "#F5B700", cream: "#FEF3C7" },
     bossPerk: { name: "Astrolabe Sight", desc: "Eliminates 2 wrong distractors on the current Boss question." },
     stages: [
-      { stage: 1, formId: "we_s1", name: "Cinder-Fennec", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "we_s2", name: "Mirage-Vulpix", reqText: "100 World (to 1500s) XP + 1 Quick Check" },
-      { stage: 3, formId: "we_s3", name: "Astrolabe-Fox", reqText: "280 World XP + 1 Study Deck Session" },
+      { stage: 1, formId: "we_s1", name: "Ember-Kit", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "we_s2", name: "Mirage-Vulpis", reqText: "100 World (to 1500s) XP + 1 Quick Check" },
+      { stage: 3, formId: "we_s3", name: "Astrolabe-Kitsune", reqText: "280 World XP + 1 Study Deck Session (Unlocks Eclipse Form)" },
       { stage: 4, formId: "we_s4a", name: "Branch Specialist", reqText: "540 World XP + Primary Source + Bloom 4" },
       { stage: 5, formId: "we_s5a", name: "Mythic Sovereign", reqText: "900 World XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "we_s4a", s5FormId: "we_s5a", name: "Starlight Nine-Tail", focus: "Golden Ages & Silk Road", color: "#F5B700", mythicName: "Caliphate Celestial Kitsune" },
-      B: { id: "B", s4FormId: "we_s4b", s5FormId: "we_s5b", name: "Gale-Steppe Drake", focus: "Empires & Cross-Cultural Exchange", color: "#2DD4BF", mythicName: "Steppe Thunder-Kirin" }
+      A: { id: "A", s4FormId: "we_s4a", s5FormId: "we_s5a", name: "Starlight Nine-Tail", focus: "Golden Ages & Silk Road", color: "#F5B700", mythicName: "Astral Nine-Tailed Kitsune" },
+      B: { id: "B", s4FormId: "we_s4b", s5FormId: "we_s5b", name: "Dune-Steppe Kirin", focus: "Empires & Cross-Cultural Exchange", color: "#2DD4BF", mythicName: "Celestial Steppe Thunder-Kirin" }
     }
   },
   {
     id: "world_modern",
     prefix: "wm",
     domainId: "world_modern",
-    starterName: "Quill-Pip",
-    archetype: "Sky-Sail Wyvern & Prismatic Dragon Lineage",
-    tooltipLore: "Starting as ink-winged wyvern Quill-Pip, soaring into the Enlightenment Aether-Dragon or Global Web Sovereign.",
+    starterName: "Quill-Spark",
+    archetype: "Alchemical Machias & Aether-Wyvern Lineage",
+    magicClass: "Alchemical Machias & Sky-Wyvern",
+    element: "Chrono-Alloy",
+    magicCircle: "alchemy",
+    signatureMagic: "Alchemical Transmutation & Clockwork Surge",
+    eclipseTitle: "Eclipse Obsidian Chrono-Dragon",
+    tooltipLore: "Forged where Enlightenment ink meets living clockwork alchemy, ascending from Quill-Spark into the Chronos Aether-Dragon or Grand Alchemical Sky-Sovereign.",
     palette: { ink: "#141933", primary: "#1E3A5F", shadow: "#0F1E36", rim: "#BAE6FD", accent: "#F97316", cream: "#E0F2FE" },
     bossPerk: { name: "Enlightenment Surge", desc: "Doubles damage on your next correct strike against the Boss." },
     stages: [
-      { stage: 1, formId: "wm_s1", name: "Quill-Pip", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "wm_s2", name: "Sextant-Drake", reqText: "100 World (1500–Present) XP + 1 Quick Check" },
-      { stage: 3, formId: "wm_s3", name: "Galleon-Wyvern", reqText: "280 World XP + 1 Project Zero Routine" },
+      { stage: 1, formId: "wm_s1", name: "Quill-Spark", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "wm_s2", name: "Chrono-Drake", reqText: "100 World (1500–Present) XP + 1 Quick Check" },
+      { stage: 3, formId: "wm_s3", name: "Machias-Wyvern", reqText: "280 World XP + 1 Project Zero Routine (Unlocks Eclipse Form)" },
       { stage: 4, formId: "wm_s4a", name: "Branch Specialist", reqText: "540 World XP + Primary Source + Bloom 4" },
       { stage: 5, formId: "wm_s5a", name: "Mythic Sovereign", reqText: "900 World XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "wm_s4a", s5FormId: "wm_s5a", name: "Prism-Wyrm", focus: "Ideas & Revolutions", color: "#38BDF8", mythicName: "Enlightenment Aether-Dragon" },
-      B: { id: "B", s4FormId: "wm_s4b", s5FormId: "wm_s5b", name: "Meridian Serpent", focus: "Global Convergence & Empires", color: "#F97316", mythicName: "Global Web Sovereign" }
+      A: { id: "A", s4FormId: "wm_s4a", s5FormId: "wm_s5a", name: "Aether-Automaton", focus: "Ideas, Science & Revolutions", color: "#38BDF8", mythicName: "Chronos Aether-Dragon" },
+      B: { id: "B", s4FormId: "wm_s4b", s5FormId: "wm_s5b", name: "Meridian-Legion", focus: "Global Convergence & Geopolitics", color: "#F97316", mythicName: "Grand Alchemical Sky-Sovereign" }
     }
   },
   {
     id: "us_conflict",
     prefix: "us",
     domainId: "us_conflict",
-    starterName: "Ember-Fawn",
-    archetype: "Forest-Spirit Dragon-Stag Lineage",
-    tooltipLore: "An ethereal forest-spirit fawn carrying a warm watch-lantern—embodying primary witness, memory, empathy, and peacemaking.",
+    starterName: "Sprout-Fawn",
+    archetype: "Five-Orb World-Tree Spirit & Lantern-Stag Lineage",
+    magicClass: "Ancient Grove Seed & Forest Spirit",
+    element: "Sylvan-Amber",
+    magicCircle: "worldtree",
+    signatureMagic: "Five-Orb Canopy Shield & Lantern of Witness",
+    eclipseTitle: "Eclipse Twilight Grove Sentinel",
+    tooltipLore: "An ancient grove-spirit fawn carrying the watch-lantern of primary memory, awakening five floating resonance orbs as the Five-Orb World-Tree Sentinel or Radiant Peacemaker Guardian.",
     palette: { ink: "#1C1B2E", primary: "#475569", shadow: "#1E3F35", rim: "#FEF08A", accent: "#FBBF24", cream: "#FEF3C7" },
     bossPerk: { name: "Lantern of Witness", desc: "Heals +30 HP and fortifies your creature against Static fog." },
     stages: [
-      { stage: 1, formId: "us_s1", name: "Ember-Fawn", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "us_s2", name: "Vigil-Buck", reqText: "100 U.S. History XP + 1 Quick Check" },
-      { stage: 3, formId: "us_s3", name: "Lantern-Stag", reqText: "280 U.S. History XP + 1 Primary Source Case" },
+      { stage: 1, formId: "us_s1", name: "Sprout-Fawn", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "us_s2", name: "Vigil-Bough", reqText: "100 U.S. History XP + 1 Quick Check" },
+      { stage: 3, formId: "us_s3", name: "Orb-Stag", reqText: "280 U.S. History XP + 1 Primary Source Case (Unlocks Eclipse Form)" },
       { stage: 4, formId: "us_s4a", name: "Branch Specialist", reqText: "540 U.S. History XP + Thinking Routine + Bloom 4" },
       { stage: 5, formId: "us_s5a", name: "Mythic Sovereign", reqText: "900 U.S. History XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "us_s4a", s5FormId: "us_s5a", name: "Memory-Warden", focus: "Primary Witness & Truth", color: "#FBBF24", mythicName: "Sentinel of Memory" },
-      B: { id: "B", s4FormId: "us_s4b", s5FormId: "us_s5b", name: "Olive-Strider", focus: "Diplomacy & Reconciliation", color: "#4ADE80", mythicName: "Dove-Crowned Peacemaker" }
+      A: { id: "A", s4FormId: "us_s4a", s5FormId: "us_s5a", name: "Memory-Elder", focus: "Primary Witness & Historical Truth", color: "#FBBF24", mythicName: "Five-Orb World-Tree Sentinel" },
+      B: { id: "B", s4FormId: "us_s4b", s5FormId: "us_s5b", name: "Olive-Seraph", focus: "Diplomacy, Rights & Reconciliation", color: "#4ADE80", mythicName: "Radiant Peacemaker Guardian" }
     }
   },
   {
     id: "econ_inquiry",
     prefix: "eq",
     domainId: "econ_inquiry",
-    starterName: "Facet-Kit",
-    archetype: "Crystal-Panther & Sphinx-Dragon Lineage",
-    tooltipLore: "Starting as crystal-eared lynx Facet-Kit, evolving into the sharp Market Alchemist or truth-seeing Archivist Sphinx.",
+    starterName: "Aera-Kit",
+    archetype: "Aera Winged Sky-Feline & Grimoire Sphinx Lineage",
+    magicClass: "Aera Winged Feline & Runic Grimoire",
+    element: "Prism-Arcane",
+    magicCircle: "grimoire",
+    signatureMagic: "Aera Wing-Flight, Battle Shift & Grimoire Sight",
+    eclipseTitle: "Eclipse Astral Grimoire Sovereign",
+    tooltipLore: "Born as an angelic winged sky-feline mastering Aera flight and sharp analysis, transforming via Battle-Shift into the Regulus Market Sovereign or Obsidian Tome-Archivist.",
     palette: { ink: "#1F1635", primary: "#4A2B7A", shadow: "#2E1065", rim: "#F5D0FE", accent: "#E879F9", cream: "#FEF9C3" },
     bossPerk: { name: "Lateral Lens", desc: "Eliminates 2 wrong distractors AND deals +35 critical analysis damage." },
     stages: [
-      { stage: 1, formId: "eq_s1", name: "Facet-Kit", reqText: "Starter Companion (Unlocked)" },
+      { stage: 1, formId: "eq_s1", name: "Aera-Kit", reqText: "Starter Companion (Unlocked)" },
       { stage: 2, formId: "eq_s2", name: "Ledger-Lynx", reqText: "100 Inquiry XP + 1 Quick Check" },
-      { stage: 3, formId: "eq_s3", name: "Prism-Lynx", reqText: "280 Inquiry XP + 1 Question Forge" },
+      { stage: 3, formId: "eq_s3", name: "Prism-Wing Panther", reqText: "280 Inquiry XP + 1 Question Forge (Unlocks Eclipse Form)" },
       { stage: 4, formId: "eq_s4a", name: "Branch Specialist", reqText: "540 Inquiry XP + Primary Source + Bloom 4" },
       { stage: 5, formId: "eq_s5a", name: "Mythic Sovereign", reqText: "900 Inquiry XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "eq_s4a", s5FormId: "eq_s5a", name: "Gilded Chimera-Lion", focus: "Economics & Systems", color: "#FACC15", mythicName: "Market Alchemist" },
-      B: { id: "B", s4FormId: "eq_s4b", s5FormId: "eq_s5b", name: "Scroll-Sphinx", focus: "Sourcing, Corroboration & Media Literacy", color: "#67E8F9", mythicName: "Archivist Sphinx" }
+      A: { id: "A", s4FormId: "eq_s4a", s5FormId: "eq_s5a", name: "Gilded Werelion Alchemist", focus: "Economics, Markets & Systems", color: "#FACC15", mythicName: "Regulus Market Sovereign" },
+      B: { id: "B", s4FormId: "eq_s4b", s5FormId: "eq_s5b", name: "Grimoire Sphinx", focus: "Sourcing, Corroboration & Media Literacy", color: "#67E8F9", mythicName: "Obsidian Tome-Archivist" }
     }
+  }
+];
+
+/* ==========================================================================
+   12 SUMMONABLE GATE-KEY MAGICAL SPIRITS & FAMILIARS (BESTIARY OVERHAUL)
+   Inspired by the full breadth of Magical Creature archetypes (Silver, Gold,
+   and Eclipse Gate Keys), each with bespoke HiDPI Canvas2D rendering!
+   ========================================================================== */
+export const MAGICAL_SPIRIT_BESTIARY = [
+  /* --- SILVER GATE KEYS (4 Field Familiars) --- */
+  {
+    id: "sky_feline",
+    name: "Aera-Puff",
+    title: "Winged Sky-Feline Familiar",
+    keyTier: "silver",
+    magicClass: "Aera Sky-Feline",
+    element: "Sky-Wind",
+    magicCircle: "zodiac",
+    color: "#38BDF8",
+    icon: "🪽",
+    coinCost: 0,
+    unlockHint: "Starter Silver Key (Unlocked for all scholars!)",
+    lore: "A spirited sky-blue winged cat familiar born with innate Aera flight magic. Cheerfully hovers beside scholars during Quick Checks and Boss duels.",
+    bonus: { kind: "streak_coins", pct: 5, label: "+5% Coin Bonus on Qualifying Activities" },
+    checkUnlock: () => true
+  },
+  {
+    id: "compass_penguin",
+    name: "Pyxis-Pip",
+    title: "Celestial Compass Avian",
+    keyTier: "silver",
+    magicClass: "Celestial Constellation Spirit",
+    element: "True-North",
+    magicCircle: "compass",
+    color: "#FB7185",
+    icon: "🧭",
+    coinCost: 60,
+    unlockHint: "Complete 1 GEO Zone Round (or 60 Coins)",
+    lore: "A crimson-plumaged celestial penguin crowned with a spinning golden brass compass dial that always points toward magnetic north and hidden map coordinates.",
+    bonus: { kind: "domain_xp", domain: "geo", pct: 5, label: "+5% GEO Zone & Geography EXP" },
+    checkUnlock: (p) => (p?.domainStats?.geo?.geoRoundsDone || 0) >= 1
+  },
+  {
+    id: "pendulum_owl",
+    name: "Chrono-Chime",
+    title: "Celestial Pendulum Owl",
+    keyTier: "silver",
+    magicClass: "Celestial Timepiece Spirit",
+    element: "Chrono-Brass",
+    magicCircle: "alchemy",
+    color: "#FBBF24",
+    icon: "🕰️",
+    coinCost: 75,
+    unlockHint: "Reach 150 Total EXP (or 75 Coins)",
+    lore: "A bronze-and-sapphire timepiece spirit owl whose chest holds a gently swinging golden pendulum, helping scholars pace timed essays and historical timelines.",
+    bonus: { kind: "activity_xp", types: ["quickcheck", "ap_mcq", "ap_frq"], pct: 5, label: "+5% Quick Check & Timed AP EXP" },
+    checkUnlock: (p) => (p?.xp || 0) >= 150
+  },
+  {
+    id: "winged_koi",
+    name: "Hane-Ripple",
+    title: "Gossamer Sky-Koi Spirit",
+    keyTier: "silver",
+    magicClass: "Aerial Aquatic Spirit",
+    element: "Tidal-Mist",
+    magicCircle: "compass",
+    color: "#2DD4BF",
+    icon: "🐟",
+    coinCost: 75,
+    unlockHint: "Master 2 Study Deck Cards (or 75 Coins)",
+    lore: "An iridescent sky-swimming fish spirit with translucent gossamer wing-fins, symbolizing maritime trade currents and cultural exchange across open oceans.",
+    bonus: { kind: "domain_xp", domain: "world_modern", pct: 5, label: "+5% Modern World & Trade EXP" },
+    checkUnlock: (p) => Object.values(p?.studyProgress?.deckBuckets || {}).filter((v) => v === "mastered").length >= 2
+  },
+
+  /* --- GOLD GATE KEYS (4 Mythic Guardians) --- */
+  {
+    id: "machias_golem",
+    name: "Alche-Core",
+    title: "Runic Machias Automaton",
+    keyTier: "gold",
+    magicClass: "Alchemical Machias & Golem",
+    element: "Aether-Alloy",
+    magicCircle: "alchemy",
+    color: "#60A5FA",
+    icon: "⚙️",
+    coinCost: 120,
+    unlockHint: "Reach 300 Total EXP (or 120 Coins)",
+    lore: "A living metallic-crystal automaton powered by geometric transmutation circles and precision optical lenses that analyze economic systems and civic institutions.",
+    bonus: { kind: "domain_xp", domain: "econ_inquiry", pct: 6, label: "+6% Economics & Inquiry EXP" },
+    checkUnlock: (p) => (p?.xp || 0) >= 300
+  },
+  {
+    id: "vulcan_titan",
+    name: "Frost-Crag",
+    title: "Alpine Peak Guardian",
+    keyTier: "gold",
+    magicClass: "Mountain Highland Titan",
+    element: "Alpine-Frost",
+    magicCircle: "worldtree",
+    color: "#7DD3FC",
+    icon: "🏔️",
+    coinCost: 130,
+    unlockHint: "Defeat 1 Boss Arena Guardian (or 130 Coins)",
+    lore: "A noble snow-maned highland guardian dwelling in high Green Mountain passes, adorned with five luminous alpine rune-marks that fortify allies in Boss Arena trials.",
+    bonus: { kind: "boss_hp", value: 15, label: "+15 Max HP in Boss Arena Battles" },
+    checkUnlock: (p) => (p?.bossProgress?.defeated?.length || 0) >= 1
+  },
+  {
+    id: "sand_leviathan",
+    name: "Dune-Serpent",
+    title: "Oasis Sand-Wyrm",
+    keyTier: "gold",
+    magicClass: "Desert Serpent & Star-Beast",
+    element: "Amber-Dune",
+    magicCircle: "kitsune",
+    color: "#F59E0B",
+    icon: "🐉",
+    coinCost: 130,
+    unlockHint: "Solve 2 Primary Source Cases (or 130 Coins)",
+    lore: "An armored gold-and-lapis desert wyrm gliding over Silk Road dunes and trans-Saharan caravan trails, unearthing buried primary manuscripts.",
+    bonus: { kind: "domain_xp", domain: "world_early", pct: 6, label: "+6% Ancient & Medieval World EXP" },
+    checkUnlock: (p) => Object.values(p?.domainStats || {}).reduce((s, d) => s + (d?.primarySourcesDone || 0), 0) >= 2
+  },
+  {
+    id: "world_seed",
+    name: "Sylva-Orb",
+    title: "Five-Orb World-Tree Sprite",
+    keyTier: "gold",
+    magicClass: "World-Tree Seed Guardian",
+    element: "Verdant-Aether",
+    magicCircle: "worldtree",
+    color: "#4ADE80",
+    icon: "🌳",
+    coinCost: 140,
+    unlockHint: "Complete 2 Project Zero Routines (or 140 Coins)",
+    lore: "A living-wood canopy guardian orbited by five hovering emerald resonance orbs—one for each of the Five Core Social Studies Domains.",
+    bonus: { kind: "activity_xp", types: ["primary", "routine", "qforge"], pct: 6, label: "+6% Sourcing, Project Zero & Question Forge EXP" },
+    checkUnlock: (p) => (p?.studyProgress?.savedRoutines?.length || 0) >= 2
+  },
+
+  /* --- ECLIPSE GATE KEYS (4 Apex Spirits) --- */
+  {
+    id: "solar_phoenix",
+    name: "Ignis-Aura",
+    title: "Immortal Relic Phoenix",
+    keyTier: "eclipse",
+    magicClass: "Immortal Phoenix & Seraph",
+    element: "Solar-Rebirth",
+    magicCircle: "zodiac",
+    color: "#F97316",
+    icon: "🔥",
+    coinCost: 220,
+    unlockHint: "Defeat 3 Boss Guardians (or 220 Coins)",
+    lore: "An armored golden-crimson rebirth phoenix crowned by three luminous vertical crest gems, unleashing scorching insight strikes in Disciplinary Boss duels.",
+    bonus: { kind: "boss_crit", pct: 10, label: "+10% Boss Battle Strike Damage" },
+    checkUnlock: (p) => (p?.bossProgress?.defeated?.length || 0) >= 3
+  },
+  {
+    id: "nine_tail_yokai",
+    name: "Astral-Kitsune",
+    title: "Nine-Tailed Spirit Fox",
+    keyTier: "eclipse",
+    magicClass: "Nine-Tailed Mythic Yokai",
+    element: "Moon-Spirit",
+    magicCircle: "kitsune",
+    color: "#E879F9",
+    icon: "🦊",
+    coinCost: 240,
+    unlockHint: "Reach 500 EXP & Bloom Level 5+ (or 240 Coins)",
+    lore: "A moonlit silver-and-violet spirit fox whose nine flowing flame-tipped tails illuminate hidden author bias, multiple viewpoints, and deep historical causation.",
+    bonus: { kind: "bloom_xp", minBloom: 4, pct: 8, label: "+8% EXP on Bloom Level 4–6 Mastery" },
+    checkUnlock: (p) => (p?.xp || 0) >= 500 && Object.values(p?.domainStats || {}).some((s) => (s?.highestBloom || 1) >= 5)
+  },
+  {
+    id: "abyssal_kraken",
+    name: "Thalassa-Deep",
+    title: "Abyssal Ocean Leviathan",
+    keyTier: "eclipse",
+    magicClass: "Abyssal Sea-Guardian",
+    element: "Bioluminescent-Tide",
+    magicCircle: "compass",
+    color: "#22D3EE",
+    icon: "🐙",
+    coinCost: 240,
+    unlockHint: "Complete 3 GEO Zone Rounds (or 240 Coins)",
+    lore: "A crowned deep-ocean sapphire leviathan trailing glowing bioluminescent currents, commanding maritime geography, strait chokepoints, and world atlases.",
+    bonus: { kind: "domain_xp", domain: "geo", pct: 10, label: "+10% GEO Zone & Spatial Atlas EXP" },
+    checkUnlock: (p) => (p?.domainStats?.geo?.geoRoundsDone || 0) >= 3
+  },
+  {
+    id: "grimoire_seraph",
+    name: "Codex-Ether",
+    title: "Runic Grimoire Seraph",
+    keyTier: "eclipse",
+    magicClass: "Tome-Construct & Eclipse Seraph",
+    element: "Starlight-Obsidian",
+    magicCircle: "grimoire",
+    color: "#C084FC",
+    icon: "📖",
+    coinCost: 260,
+    unlockHint: "Complete an AP Activity or Reach Stage 4 (or 260 Coins)",
+    lore: "Born from an illuminated archival grimoire surrounded by interlocking Eclipse Magic Circles, channeling peak synthesis across AP DBQs, LEQs, and C3 Inquiries.",
+    bonus: { kind: "activity_xp", types: ["ap_mcq", "ap_frq", "ap_deck", "routine"], pct: 10, label: "+10% AP Mastery Arena & Inquiry EXP" },
+    checkUnlock: (p) =>
+      ((p?.apProgress?.mcqTotal || 0) + (p?.apProgress?.frqsCompleted || 0)) >= 1 ||
+      Object.values(p?.creatures || {}).some((c) => (c?.stage || 1) >= 4)
   }
 ];
 
 export function getCreatureMeta(domainId) {
   return SS_CREATURES.find((c) => c.id === domainId) || SS_CREATURES[0];
+}
+
+export function getSpiritMeta(spiritId) {
+  return MAGICAL_SPIRIT_BESTIARY.find((s) => s.id === spiritId) || null;
+}
+
+/**
+ * Computes all unlocked Gate-Key Spirits from both stored profile unlocks and live milestones.
+ * Non-mutating read unless persist=true; guarantees Starter Silver Key ("sky_feline") is always unlocked.
+ */
+export function evaluateUnlockedSpirits(profile, { persist = false } = {}) {
+  const stored = Array.isArray(profile?.accolades?.unlockedSpirits) ? profile.accolades.unlockedSpirits : [];
+  const unlocked = new Set(["sky_feline", ...stored]);
+  const newlyUnlocked = [];
+  for (const sp of MAGICAL_SPIRIT_BESTIARY) {
+    if (!unlocked.has(sp.id) && typeof sp.checkUnlock === "function" && sp.checkUnlock(profile)) {
+      unlocked.add(sp.id);
+      newlyUnlocked.push(sp.name);
+    }
+  }
+  const list = Array.from(unlocked);
+  if (persist && profile) {
+    profile.accolades = profile.accolades || {};
+    profile.accolades.unlockedSpirits = list;
+    if (!profile.accolades.activeSpiritId) profile.accolades.activeSpiritId = "sky_feline";
+  }
+  return { unlockedIds: list, newlyUnlocked };
+}
+
+export function getActiveSpirit(profile) {
+  const activeId = profile?.accolades?.activeSpiritId || "sky_feline";
+  return getSpiritMeta(activeId) || MAGICAL_SPIRIT_BESTIARY[0];
 }
 
 export function evaluateCreatureEvolution(domainId, creatureState, domainStat) {

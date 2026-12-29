@@ -55,13 +55,18 @@ import {
 
 import {
   SS_CREATURES,
+  GATE_KEY_TIERS,
+  MAGICAL_SPIRIT_BESTIARY,
   GEO_BIOME_SKINS,
   SUBFIELD_RELICS,
   getSubfieldRelic,
   getCreatureMeta,
+  getSpiritMeta,
+  evaluateUnlockedSpirits,
+  getActiveSpirit,
   evaluateCreatureEvolution,
   getCreatureDisplayName
-} from "./ss-creatures.js?v=17";
+} from "./ss-creatures.js?v=25";
 
 import {
   AP_APEX_SKINS,
@@ -72,10 +77,10 @@ import {
   getDomainMedal,
   getPathwayToMastery,
   recordActivityCompletion
-} from "./ss-rewards.js?v=24";
+} from "./ss-rewards.js?v=25";
 
-import { mountGeoZoneArena } from "./ss-geo-arena.js?v=21";
-import { mountBossArena } from "./ss-boss-arena.js?v=24";
+import { mountGeoZoneArena } from "./ss-geo-arena.js?v=25";
+import { mountBossArena } from "./ss-boss-arena.js?v=25";
 import { mountApMasteryArena, AP_COURSE_CATALOG } from "./ss-ap-arena.js?v=24";
 import { mountSkillsHubPanel } from "./ss-skills-hub.js?v=24";
 import {
@@ -233,10 +238,14 @@ const state = {
   qfSubmitted: false,
   pzInputs: {},
   pzSubmitted: false,
-  /* Creature Sanctum */
+  /* Creature Sanctum & Gate-Key Bestiary */
+  sanctumSub: "lineages", /* lineages | bestiary */
   sanctumCreatureId: "geo",
   sanctumPreviewStage: null,
   sanctumPreviewBranch: null,
+  sanctumPreviewEclipse: false,
+  bestiaryTier: "all", /* all | silver | gold | eclipse */
+  bestiaryPreviewId: null,
   /* Trophy Room & Shop */
   trophyShopSub: "skills",
   shopCategory: "all",
@@ -609,7 +618,7 @@ function celebrateReward(res) {
   const engine = window.VCS_CREATURE_ENGINE;
   if (engine) {
     engine.spawnFloatingReward(`+${res.earnedXp} EXP  +${res.earnedCoins} 🪙`, "#fde047");
-    if (res.evolved || res.mysteryRelic || res.earnedHalo || (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length)) engine.playSfx("evolve");
+    if (res.evolved || res.mysteryRelic || res.earnedHalo || (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length) || (res.newlyUnlockedSpirits && res.newlyUnlockedSpirits.length)) engine.playSfx("evolve");
     else if (res.qualified) engine.playSfx("coin");
   }
   /* Layer 1 GPU + Web Audio Feedback Choreography */
@@ -619,7 +628,7 @@ function celebrateReward(res) {
     fxStage.triggerEvolutionBurst(cx, cy);
     window.VCS_CREATURE_CANVAS_REGISTRY?.triggerAllEvolve(document.getElementById("vcs-app-root"));
     synthAudio.playFanfare();
-  } else if (res.mysteryRelic || res.earnedHalo || (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length)) {
+  } else if (res.mysteryRelic || res.earnedHalo || (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length) || (res.newlyUnlockedSpirits && res.newlyUnlockedSpirits.length)) {
     fxStage.triggerShockwave(cx, cy, "#c084fc", 260);
     fxStage.triggerExpOrbs({ x: cx, y: cy + 40 }, { x: 180, y: 36 }, 14, "#fde047");
     synthAudio.playFanfare();
@@ -635,12 +644,14 @@ function celebrateReward(res) {
   const parts = [`+${res.earnedXp} EXP`, `+${res.earnedCoins} Coins`];
   if (res.bloomMult > 1) parts.push(`Bloom ${res.bloomMult}x!`);
   if (res.relicBonusApplied) parts.push(`+5% Relic Bonus!`);
+  if (res.spiritBonusApplied) parts.push(`🗝️ ${res.spiritBonusApplied}`);
   if (res.splashAwards && res.splashAwards.length) {
     parts.push(`+${res.splashAwards[0].xp} Splash EXP`);
   }
   if (res.evolved) parts.push(`EVOLVED to Stage ${res.newStage}!`);
   if (res.unlockedBiomeName) parts.push(`Unlocked ${res.unlockedBiomeName} Biome!`);
   if (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length) parts.push(`Unlocked Relic: ${res.newlyUnlockedRelics.join(", ")}!`);
+  if (res.newlyUnlockedSpirits && res.newlyUnlockedSpirits.length) parts.push(`🗝️ Gate Key Awakened: ${res.newlyUnlockedSpirits.join(", ")}!`);
   if (res.unlockedApexSkins && res.unlockedApexSkins.length) parts.push(`🎓 AP Apex Unlocked: ${res.unlockedApexSkins.join(", ")}!`);
   if (res.earnedHalo) parts.push(`+1 Rare Halo Gem!`);
   if (res.mysteryRelic) parts.push(res.mysteryRelic.title);
@@ -917,13 +928,24 @@ function renderCommandHub() {
   const branchObj = cSlot.branch ? cMeta.branches[cSlot.branch] : null;
   const rank = getScholarRank(p.xp);
   const activeApex = AP_APEX_SKINS.find((s) => s.id === p.apProgress?.equippedApexSkin) || null;
+  const activeSpirit = getActiveSpirit(p);
+  const spiritEval = evaluateUnlockedSpirits(p, { persist: false });
+  const spiritEclipse = Boolean(p.accolades?.spiritEclipse);
   const svg = engine
     ? engine.renderCreatureSvg(cId, {
         stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
+        eclipse: Boolean(cSlot.eclipseMode), magicCircle: cMeta.magicCircle,
         equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
         halos: p.halos, displayName: dispName, width: 240, height: 240, lod: "hero"
       })
     : "";
+  const spiritSvg = engine && activeSpirit
+    ? engine.renderCreatureSvg(activeSpirit.id, {
+        stage: 3, eclipse: spiritEclipse, magicCircle: activeSpirit.magicCircle,
+        displayName: activeSpirit.name, width: 88, height: 88, lod: "card"
+      })
+    : "";
+  const spiritTierMeta = GATE_KEY_TIERS.find((t) => t.id === activeSpirit?.keyTier) || GATE_KEY_TIERS[0];
 
   const dailyQuests = getDailyQuestList(p);
   const bounties = getNeedsWorkBounties(p);
@@ -948,6 +970,7 @@ function renderCommandHub() {
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.5rem;">
           <span class="ss-kicker">${rank.icon} ${esc(rank.title)} · Tap Creature to Interact</span>
           <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+            ${cSlot.eclipseMode ? `<span class="ss-badge" style="border-color:#c084fc;color:#e9d5ff;">🌙 Eclipse Resonance</span>` : ""}
             ${activeApex ? `<span class="ss-badge ss-badge--prov" style="border-color:${activeApex.color};color:${activeApex.color};">${activeApex.icon} ${esc(activeApex.name)}</span>` : ""}
             <span class="ss-badge ss-badge--c3">Stage ${cSlot.stage} / 5</span>
           </div>
@@ -955,7 +978,8 @@ function renderCommandHub() {
         <div class="ss-creature-stage ss-hero-glass" data-parallax-stage title="${esc(cMeta.tooltipLore)}">
           <div class="vcs-parallax-hero vcs-vt-hero">${svg}</div>
           <h2 class="ss-title" style="margin:0.35rem 0 0.1rem;text-align:center;">${esc(dispName)}</h2>
-          <div style="font-size:0.8rem;color:var(--ss-muted);margin-bottom:0.7rem;">${esc(getDomainById(cId).name)}</div>
+          <div style="font-size:0.8rem;color:var(--ss-muted);margin-bottom:0.25rem;text-align:center;">${esc(getDomainById(cId).name)} · <span style="color:#67e8f9;">${esc(cMeta.element)}</span></div>
+          <div style="font-size:0.72rem;color:#c4b5fd;margin-bottom:0.65rem;text-align:center;">${esc(cMeta.magicClass)}</div>
           <div style="width:100%;max-width:350px;">
             <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:0.25rem;">
               <span>Domain EXP: <strong>${cSlot.xp}</strong></span>
@@ -966,8 +990,24 @@ function renderCommandHub() {
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-top:0.8rem;">
             <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-warmup-btn">⚡ 60-Second Quick Warmup</button>
             ${evo.canChooseBranch ? `<button type="button" class="ss-btn ss-btn--teal ss-btn--sm" data-nav-go="sanctum">🌟 Choose Stage 4 Branch!</button>` : `<button type="button" class="ss-btn ss-btn--sm" data-nav-go="sanctum">🐉 Evolution Roadmap</button>`}
+            <button type="button" class="ss-btn ss-btn--sm" data-open-bestiary="true" style="border-color:rgba(192,132,252,0.55);color:#e9d5ff;">🗝️ Gate-Key Bestiary (${spiritEval.unlockedIds.length}/12)</button>
           </div>
         </div>
+
+        ${activeSpirit ? `
+          <div style="margin-top:0.8rem;padding:0.65rem 0.8rem;border-radius:13px;background:linear-gradient(135deg, rgba(49,46,129,0.45), rgba(15,23,42,0.85));border:1px solid ${spiritTierMeta.color};display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            ${spiritSvg}
+            <div style="flex:1;min-width:170px;">
+              <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                <span class="ss-kicker" style="color:${spiritTierMeta.color};margin:0;">🗝️ Summoned Gate-Key Familiar</span>
+                ${spiritEclipse ? `<span class="ss-badge" style="border-color:#c084fc;color:#e9d5ff;font-size:0.66rem;">🌙 Eclipse</span>` : ""}
+              </div>
+              <strong style="font-size:0.95rem;display:block;margin:0.1rem 0;">${activeSpirit.icon} ${esc(activeSpirit.name)} <span style="font-size:0.74rem;color:var(--ss-muted);font-weight:500;">· ${esc(activeSpirit.title)}</span></strong>
+              <div style="font-size:0.76rem;color:#fde047;">Passive: ${esc(activeSpirit.bonus.label)}</div>
+            </div>
+            <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" data-open-bestiary="true">Switch Key &rarr;</button>
+          </div>
+        ` : ""}
 
         <div style="margin-top:0.85rem;">
           <div style="font-size:0.75rem;color:var(--ss-muted);margin-bottom:0.4rem;">Quick-Switch Active Social Studies Companion:</div>
@@ -1459,11 +1499,126 @@ function renderExpZone() {
 }
 
 /* ==========================================================================
-   TAB 4: CREATURE SANCTUM (6 LINEAGES, 5-STAGE ROADMAP, CUSTOM NAMES, EQUIPPER)
+   TAB 4: CREATURE SANCTUM (6 EVOLVING LINEAGES + 12 GATE-KEY BESTIARY SPECIES)
    ========================================================================== */
 function renderCreatureSanctum() {
   const p = state.profile;
   const engine = window.VCS_CREATURE_ENGINE;
+  const spiritEval = evaluateUnlockedSpirits(p, { persist: false });
+  const unlockedSpiritSet = new Set(spiritEval.unlockedIds);
+  const sub = state.sanctumSub === "bestiary" ? "bestiary" : "lineages";
+
+  const sanctumHeader = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.9rem;">
+      <div>
+        <span class="ss-kicker">Magical Creature Sanctum · 18 Species · 96 Animated Forms</span>
+        <h2 class="ss-title" style="margin:0;">${sub === "bestiary" ? "Gate-Key Magical Bestiary &amp; Summoning" : "Evolving Lineages, Eclipse Forms &amp; Regalia"}</h2>
+      </div>
+      <div class="ss-chip-row" style="margin:0;">
+        <button type="button" class="ss-chip ${sub === "lineages" ? "is-active" : ""}" data-sanctum-sub="lineages">🧬 Core Lineages (6 · 84 Forms)</button>
+        <button type="button" class="ss-chip ${sub === "bestiary" ? "is-active" : ""}" data-sanctum-sub="bestiary">🗝️ Gate-Key Bestiary (${unlockedSpiritSet.size}/12)</button>
+      </div>
+    </div>
+  `;
+
+  if (sub === "bestiary") {
+    const activeSp = getActiveSpirit(p);
+    const showcaseSp = getSpiritMeta(state.bestiaryPreviewId) || activeSp;
+    const isShowUnlocked = unlockedSpiritSet.has(showcaseSp.id);
+    const isShowActive = activeSp?.id === showcaseSp.id;
+    const spiritEclipse = Boolean(p.accolades?.spiritEclipse);
+    const showTier = GATE_KEY_TIERS.find((t) => t.id === showcaseSp.keyTier) || GATE_KEY_TIERS[0];
+    const heroSpiritSvg = engine
+      ? engine.renderCreatureSvg(showcaseSp.id, {
+          stage: 4, eclipse: spiritEclipse, magicCircle: showcaseSp.magicCircle,
+          displayName: showcaseSp.name, width: 215, height: 215, lod: "hero"
+        })
+      : "";
+    const filteredSpirits = state.bestiaryTier === "all"
+      ? MAGICAL_SPIRIT_BESTIARY
+      : MAGICAL_SPIRIT_BESTIARY.filter((sp) => sp.keyTier === state.bestiaryTier);
+
+    return `
+      ${sanctumHeader}
+
+      <section class="ss-card ss-card--gold" style="margin-bottom:1.1rem;border-color:${showTier.color};">
+        <div class="ss-creature-stage ss-hero-glass" style="padding:0.95rem 1.1rem;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:1.35rem;flex-wrap:wrap;width:100%;">
+            ${heroSpiritSvg}
+            <div style="flex:1;min-width:230px;max-width:480px;text-align:left;">
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+                <span class="ss-badge" style="border-color:${showTier.color};color:${showTier.color};">${esc(showTier.label)}</span>
+                <span class="ss-badge ss-badge--c3">${esc(showcaseSp.magicClass)}</span>
+                <span class="ss-badge ss-badge--prov">${esc(showcaseSp.element)}</span>
+                ${spiritEclipse ? `<span class="ss-badge" style="border-color:#c084fc;color:#e9d5ff;">🌙 Eclipse Resonance</span>` : ""}
+              </div>
+              <h3 style="margin:0.15rem 0 0.25rem;font-size:1.25rem;color:#fde047;">${showcaseSp.icon} ${esc(showcaseSp.name)} <span style="font-size:0.82rem;color:var(--ss-muted);font-weight:500;">— ${esc(showcaseSp.title)}</span></h3>
+              <p style="margin:0 0 0.55rem;font-size:0.82rem;color:var(--ss-muted);line-height:1.45;">${esc(showcaseSp.lore)}</p>
+              <div style="padding:0.45rem 0.65rem;border-radius:10px;background:rgba(15,23,42,0.75);border:1px solid rgba(250,204,21,0.35);font-size:0.8rem;margin-bottom:0.65rem;">
+                <strong style="color:#fde047;">⚡ Summoned Passive:</strong> ${esc(showcaseSp.bonus.label)}
+              </div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+                ${isShowUnlocked
+                  ? (isShowActive
+                      ? `<span class="ss-pill ss-pill--gold">✓ Summoned Partner Active</span>`
+                      : `<button type="button" class="ss-btn ss-btn--teal ss-btn--sm" data-summon-spirit="${showcaseSp.id}">🗝️ Summon as Partner</button>`)
+                  : `<button type="button" class="ss-btn ss-btn--gold ss-btn--sm" data-buy-spirit="${showcaseSp.id}" ${(p.coins || 0) < showcaseSp.coinCost ? "disabled" : ""}>🪙 Unlock Gate Key (${showcaseSp.coinCost} Coins)</button>
+                     <span style="font-size:0.74rem;color:var(--ss-muted);">Or earn free: ${esc(showcaseSp.unlockHint)}</span>`}
+                <button type="button" class="ss-btn ss-btn--sm" id="bestiary-toggle-eclipse" style="border-color:${spiritEclipse ? "#c084fc" : "var(--ss-border)"};color:${spiritEclipse ? "#e9d5ff" : "var(--ss-text)"};">
+                  ${spiritEclipse ? "☀️ Standard Celestial Form" : "🌙 Activate Eclipse Form"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ss-chip-row" style="margin-bottom:0.85rem;">
+        <button type="button" class="ss-chip ${state.bestiaryTier === "all" ? "is-active" : ""}" data-bestiary-tier="all">🗝️ All Gate Keys (12)</button>
+        ${GATE_KEY_TIERS.map((tier) => {
+          const cnt = MAGICAL_SPIRIT_BESTIARY.filter((s) => s.keyTier === tier.id).length;
+          return `<button type="button" class="ss-chip ${state.bestiaryTier === tier.id ? "is-active" : ""}" data-bestiary-tier="${tier.id}">${esc(tier.label)} (${cnt})</button>`;
+        }).join("")}
+      </div>
+
+      <div class="ss-grid-3">
+        ${filteredSpirits.map((sp) => {
+          const has = unlockedSpiritSet.has(sp.id);
+          const isAct = activeSp?.id === sp.id;
+          const isPrev = showcaseSp?.id === sp.id;
+          const tierObj = GATE_KEY_TIERS.find((t) => t.id === sp.keyTier) || GATE_KEY_TIERS[0];
+          const cardSvg = engine
+            ? engine.renderCreatureSvg(sp.id, {
+                stage: 3, silhouette: !has, eclipse: has && spiritEclipse,
+                magicCircle: sp.magicCircle, displayName: sp.name, width: 112, height: 112, lod: "card"
+              })
+            : "";
+          return `
+            <div class="ss-card" data-preview-spirit="${sp.id}" style="cursor:pointer;border-color:${isAct ? "#fde047" : isPrev ? tierObj.color : "var(--ss-border)"};display:flex;flex-direction:column;gap:0.45rem;padding:0.85rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.35rem;">
+                <span class="ss-badge" style="border-color:${tierObj.color};color:${tierObj.color};font-size:0.68rem;">${esc(tierObj.label.replace(" Gate Keys", ""))}</span>
+                <span style="font-size:0.72rem;color:${has ? "#4ade80" : "var(--ss-muted)"};font-weight:700;">${isAct ? "★ Active" : has ? "✓ Unlocked" : "🔒 Locked"}</span>
+              </div>
+              <div style="display:flex;justify-content:center;">${cardSvg}</div>
+              <div style="text-align:center;">
+                <strong style="font-size:0.98rem;">${sp.icon} ${esc(sp.name)}</strong>
+                <div style="font-size:0.74rem;color:#c4b5fd;">${esc(sp.title)}</div>
+                <div style="font-size:0.73rem;color:#fde047;margin-top:0.2rem;">${esc(sp.bonus.label)}</div>
+                ${!has ? `<div style="font-size:0.7rem;color:var(--ss-muted);margin-top:0.2rem;">${esc(sp.unlockHint)}</div>` : ""}
+              </div>
+              <div style="display:flex;gap:0.4rem;margin-top:auto;padding-top:0.35rem;">
+                ${has
+                  ? `<button type="button" class="ss-btn ${isAct ? "ss-btn--gold" : "ss-btn--teal"} ss-btn--sm" style="flex:1;" data-summon-spirit="${sp.id}">${isAct ? "✓ Summoned" : "🗝️ Summon"}</button>`
+                  : `<button type="button" class="ss-btn ss-btn--gold ss-btn--sm" style="flex:1;" data-buy-spirit="${sp.id}" ${(p.coins || 0) < sp.coinCost ? "disabled" : ""}>🪙 ${sp.coinCost} Coins</button>`}
+                <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-preview-spirit="${sp.id}" title="Inspect Live Form">👁️</button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
   const cId = state.sanctumCreatureId || p.activeCreatureId || "geo";
   const cMeta = getCreatureMeta(cId);
   const cSlot = p.creatures[cId];
@@ -1471,10 +1626,11 @@ function renderCreatureSanctum() {
   const branchObj = cSlot.branch ? cMeta.branches[cSlot.branch] : null;
   const catalog = engine?.SHOP_CATALOG || [];
   const ownedGear = catalog.filter((it) => it.category !== "perk" && (p.ownedCosmetics || []).includes(it.id));
+  const eclipseActive = Boolean(cSlot.eclipseMode);
+  const pvEclipse = state.sanctumPreviewEclipse || eclipseActive;
 
   return `
-    <span class="ss-kicker">Creature Sanctum · 6 Disciplinary Lineages</span>
-    <h2 class="ss-title" style="margin-bottom:0.85rem;">Evolution Roadmaps, Branching Specializations &amp; Regalia</h2>
+    ${sanctumHeader}
 
     <div class="ss-grid-3" style="margin-bottom:1.1rem;">
       ${SS_CREATURES.map((cr) => {
@@ -1484,8 +1640,10 @@ function renderCreatureSanctum() {
         const branchForMini = slot.branch ? cr.branches[slot.branch] : null;
         const miniSvg = engine
           ? engine.renderCreatureSvg(cr.id, {
-              stage: slot.stage, branch: branchForMini, biomeSkin: slot.biomeSkin, equipped: slot.equipped,
-              equippedRelic: getSubfieldRelic(slot.equippedRelic), width: 92, height: 92, lod: "card"
+              stage: slot.stage, branch: branchForMini, biomeSkin: slot.biomeSkin,
+              eclipse: Boolean(slot.eclipseMode), magicCircle: cr.magicCircle,
+              equipped: slot.equipped, equippedRelic: getSubfieldRelic(slot.equippedRelic),
+              width: 92, height: 92, lod: "card"
             })
           : "";
         return `
@@ -1493,9 +1651,9 @@ function renderCreatureSanctum() {
             style="cursor:pointer;border-color:${isSel ? "#fde047" : "var(--ss-border)"};display:flex;align-items:center;gap:0.75rem;padding:0.8rem;">
             ${miniSvg}
             <div style="flex:1;min-width:0;">
-              <div style="font-size:0.72rem;color:var(--ss-teal);font-weight:700;">${getDomainById(cr.id).icon} ${esc(getDomainById(cr.id).shortName)}</div>
+              <div style="font-size:0.72rem;color:var(--ss-teal);font-weight:700;">${getDomainById(cr.id).icon} ${esc(getDomainById(cr.id).shortName)} · ${esc(cr.element)}</div>
               <strong style="font-size:0.95rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(getCompanionLabel(cr.id, slot))}</strong>
-              <div style="font-size:0.76rem;color:var(--ss-muted);">Stage ${slot.stage} · ${slot.xp} EXP</div>
+              <div style="font-size:0.74rem;color:var(--ss-muted);">Stage ${slot.stage} · ${slot.xp} EXP${slot.eclipseMode ? " · 🌙" : ""}</div>
               ${isActive ? `<span class="ss-badge ss-badge--prov" style="margin-top:0.25rem;">★ Active Companion</span>` : ""}
             </div>
           </div>
@@ -1506,7 +1664,7 @@ function renderCreatureSanctum() {
     <section class="ss-card ss-card--gold" style="margin-bottom:1.1rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.8rem;">
         <div>
-          <span class="ss-kicker">5-Stage Evolution Roadmap · ${esc(cMeta.archetype)}</span>
+          <span class="ss-kicker">5-Stage Evolution Roadmap · ${esc(cMeta.magicClass)}</span>
           <h3 style="margin:0.1rem 0 0;">${esc(dispName)} (Stage ${cSlot.stage} / 5 · ${cSlot.xp} EXP)</h3>
         </div>
         <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
@@ -1528,24 +1686,35 @@ function renderCreatureSanctum() {
         const heroCanvas = engine
           ? engine.renderCreatureSvg(cId, {
               stage: pvStage, branch: pvBranchObj, biomeSkin: cSlot.biomeSkin,
+              eclipse: pvEclipse, magicCircle: cMeta.magicCircle,
               equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
-              halos: p.halos, displayName: pvFormName, width: 210, height: 210, lod: "hero"
+              halos: p.halos, displayName: pvFormName, width: 215, height: 215, lod: "hero"
             })
           : "";
         return `
           <div class="ss-creature-stage ss-hero-glass" style="margin-bottom:0.95rem;padding:0.85rem 1rem;">
             <div style="display:flex;align-items:center;justify-content:center;gap:1.25rem;flex-wrap:wrap;width:100%;">
               ${heroCanvas}
-              <div style="flex:1;min-width:220px;max-width:440px;text-align:left;">
-                <span class="ss-kicker">Live Sanctum Showcase · Tap Creature to Pet</span>
-                <h4 style="margin:0.1rem 0 0.25rem;font-size:1.12rem;color:#fde047;">${esc(pvFormName)} <span style="font-size:0.78rem;color:var(--ss-muted);">(Stage ${pvStage}${pvStage >= 4 ? pvBranchKey : ""})</span></h4>
+              <div style="flex:1;min-width:220px;max-width:460px;text-align:left;">
+                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.25rem;">
+                  <span class="ss-badge ss-badge--c3">${esc(cMeta.element)}</span>
+                  <span class="ss-badge ss-badge--prov">✨ ${esc(cMeta.signatureMagic)}</span>
+                  ${pvEclipse ? `<span class="ss-badge" style="border-color:#c084fc;color:#e9d5ff;">🌙 ${esc(cMeta.eclipseTitle)}</span>` : ""}
+                </div>
+                <h4 style="margin:0.15rem 0 0.25rem;font-size:1.12rem;color:#fde047;">${esc(pvFormName)} <span style="font-size:0.78rem;color:var(--ss-muted);">(Stage ${pvStage}${pvStage >= 4 ? pvBranchKey : ""})</span></h4>
                 <p style="margin:0 0 0.65rem;font-size:0.8rem;color:var(--ss-muted);line-height:1.45;">${esc(cMeta.tooltipLore)}</p>
-                <div class="ss-chip-row" style="margin-bottom:0;">
+                <div class="ss-chip-row" style="margin-bottom:0.55rem;">
                   <button type="button" class="ss-chip ${!state.sanctumPreviewStage ? "is-active" : ""}" data-sanctum-preview="current">My Stage (${cSlot.stage})</button>
                   <button type="button" class="ss-chip ${state.sanctumPreviewStage === 1 ? "is-active" : ""}" data-sanctum-preview="1:A">Stage 1</button>
                   <button type="button" class="ss-chip ${state.sanctumPreviewStage === 3 ? "is-active" : ""}" data-sanctum-preview="3:A">Stage 3</button>
                   <button type="button" class="ss-chip ${state.sanctumPreviewStage === 5 && state.sanctumPreviewBranch === "A" ? "is-active" : ""}" data-sanctum-preview="5:A">Stage 5A</button>
                   <button type="button" class="ss-chip ${state.sanctumPreviewStage === 5 && state.sanctumPreviewBranch === "B" ? "is-active" : ""}" data-sanctum-preview="5:B">Stage 5B</button>
+                  <button type="button" class="ss-chip ${state.sanctumPreviewEclipse ? "is-active" : ""}" data-sanctum-preview-eclipse="true">🌙 Preview Eclipse</button>
+                </div>
+                <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+                  <button type="button" class="ss-btn ss-btn--sm" id="sanctum-toggle-eclipse" ${cSlot.stage < 3 ? "disabled" : ""} style="${eclipseActive ? "background:linear-gradient(135deg,#6d28d9,#a855f7);color:#ffffff;border-color:#e9d5ff;" : ""}" title="Eclipse Resonance unlocks permanently at Stage 3 (280 EXP)">
+                    ${eclipseActive ? "🌙 Eclipse Form Equipped (Switch to Standard)" : cSlot.stage >= 3 ? "🌙 Equip Eclipse Resonance Form" : "🔒 Eclipse Resonance Unlocks at Stage 3 (280 EXP)"}
+                  </button>
                 </div>
               </div>
             </div>
@@ -1560,6 +1729,7 @@ function renderCreatureSanctum() {
           const stSvg = engine
             ? engine.renderCreatureSvg(cId, {
                 stage: st.stage, silhouette: !unlocked, biomeSkin: cSlot.biomeSkin,
+                eclipse: unlocked && pvEclipse, magicCircle: cMeta.magicCircle,
                 branch: st.stage >= 4 ? (branchObj || cMeta.branches.A) : null, width: 96, height: 96, lod: "card"
               })
             : "";
@@ -1580,7 +1750,7 @@ function renderCreatureSanctum() {
       </div>
 
       <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--ss-border);">
-        <span class="ss-kicker">Stage 4/5 Branching Specialization Preview (7 Distinct Forms per Lineage)</span>
+        <span class="ss-kicker">Stage 4/5 Branching Specialization Preview (7 Forms x Normal/Eclipse = 14 Variants)</span>
         <div class="ss-grid-2" style="margin-top:0.45rem;">
           ${["A", "B"].map((bk) => {
             const br = cMeta.branches[bk];
@@ -1588,12 +1758,14 @@ function renderCreatureSanctum() {
             const brS4Svg = engine
               ? engine.renderCreatureSvg(cId, {
                   stage: 4, branch: br, biomeSkin: cSlot.biomeSkin,
+                  eclipse: pvEclipse, magicCircle: cMeta.magicCircle,
                   width: 96, height: 96, lod: "card"
                 })
               : "";
             const brS5Svg = engine
               ? engine.renderCreatureSvg(cId, {
                   stage: 5, branch: br, biomeSkin: cSlot.biomeSkin,
+                  eclipse: pvEclipse, magicCircle: cMeta.magicCircle,
                   width: 104, height: 104, lod: "card"
                 })
               : "";
@@ -1827,6 +1999,7 @@ function renderTrophyAndShop() {
   const previewSvg = engine
     ? engine.renderCreatureSvg(cId, {
         stage: cSlot.stage, branch: shopBranchObj, biomeSkin: cSlot.biomeSkin,
+        eclipse: Boolean(cSlot.eclipseMode), magicCircle: cMetaShop.magicCircle,
         equipped: previewEq, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
         halos: p.halos, displayName: shopDispName, width: 220, height: 220, lod: "hero"
       })
@@ -2783,16 +2956,32 @@ function render() {
         flushStudentProgress(state.profile, "activity_complete").catch(() => {});
       },
       onLaunchClassicGeo: openClassicGeoOverlay,
-      onOpenSanctum: (id) => { state.sanctumCreatureId = id; navigateTab("sanctum"); }
+      onOpenSanctum: (id) => { state.sanctumSub = "lineages"; state.sanctumCreatureId = id; navigateTab("sanctum"); }
     });
   }
 
-  /* Creature Sanctum Handlers */
+  /* Hub Shortcut to Gate-Key Bestiary */
+  root.querySelectorAll("[data-open-bestiary]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.sanctumSub = "bestiary";
+      navigateTab("sanctum");
+    });
+  });
+
+  /* Creature Sanctum & Gate-Key Bestiary Handlers */
+  root.querySelectorAll("[data-sanctum-sub]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.sanctumSub = btn.dataset.sanctumSub === "bestiary" ? "bestiary" : "lineages";
+      synthAudio.playClick();
+      render();
+    });
+  });
   root.querySelectorAll("[data-sanctum-select]").forEach((card) => {
     card.addEventListener("click", () => {
       state.sanctumCreatureId = card.dataset.sanctumSelect;
       state.sanctumPreviewStage = null;
       state.sanctumPreviewBranch = null;
+      state.sanctumPreviewEclipse = false;
       render();
     });
   });
@@ -2810,6 +2999,92 @@ function render() {
       synthAudio.playClick();
       render();
     });
+  });
+  root.querySelectorAll("[data-sanctum-preview-eclipse]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.sanctumPreviewEclipse = !state.sanctumPreviewEclipse;
+      synthAudio.playClick();
+      render();
+    });
+  });
+  root.querySelector("#sanctum-toggle-eclipse")?.addEventListener("click", () => {
+    const cId = state.sanctumCreatureId || state.profile.activeCreatureId || "geo";
+    const slot = state.profile.creatures[cId];
+    if (!slot || (slot.stage || 1) < 3) {
+      showToast("Eclipse Resonance unlocks permanently at Stage 3 (280 EXP)!", true);
+      return;
+    }
+    slot.eclipseMode = !slot.eclipseMode;
+    state.sanctumPreviewEclipse = Boolean(slot.eclipseMode);
+    window.VCS_CREATURE_ENGINE?.playSfx(slot.eclipseMode ? "evolve" : "hit");
+    showToast(slot.eclipseMode ? "🌙 Eclipse Resonance Form Activated!" : "☀️ Returned to Standard Celestial Form.");
+    render();
+    flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
+  });
+  root.querySelectorAll("[data-bestiary-tier]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.bestiaryTier = btn.dataset.bestiaryTier || "all";
+      synthAudio.playClick();
+      render();
+    });
+  });
+  root.querySelectorAll("[data-preview-spirit]").forEach((el) => {
+    el.addEventListener("click", (ev) => {
+      if (ev.target.closest("[data-summon-spirit],[data-buy-spirit]")) return;
+      state.bestiaryPreviewId = el.dataset.previewSpirit || null;
+      synthAudio.playClick();
+      render();
+    });
+  });
+  root.querySelectorAll("[data-summon-spirit]").forEach((btn) => {
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const spId = btn.dataset.summonSpirit;
+      const sp = getSpiritMeta(spId);
+      const evalRes = evaluateUnlockedSpirits(state.profile, { persist: true });
+      if (!sp || !evalRes.unlockedIds.includes(spId)) return;
+      state.profile.accolades = state.profile.accolades || {};
+      state.profile.accolades.activeSpiritId = spId;
+      state.bestiaryPreviewId = spId;
+      window.VCS_CREATURE_ENGINE?.playSfx("hit");
+      synthAudio.playClick();
+      showToast(`🗝️ Summoned ${sp.name} (${sp.bonus.label})!`);
+      render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
+    });
+  });
+  root.querySelectorAll("[data-buy-spirit]").forEach((btn) => {
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const spId = btn.dataset.buySpirit;
+      const sp = getSpiritMeta(spId);
+      if (!sp) return;
+      const evalRes = evaluateUnlockedSpirits(state.profile, { persist: true });
+      if (evalRes.unlockedIds.includes(spId)) return;
+      if ((state.profile.coins || 0) < sp.coinCost) {
+        showToast(`Need ${sp.coinCost} Coins (or earn free: ${sp.unlockHint}).`, true);
+        return;
+      }
+      state.profile.coins = Math.max(0, (state.profile.coins || 0) - sp.coinCost);
+      state.profile.accolades = state.profile.accolades || {};
+      state.profile.accolades.unlockedSpirits = Array.from(new Set([...evalRes.unlockedIds, spId]));
+      state.profile.accolades.activeSpiritId = spId;
+      state.bestiaryPreviewId = spId;
+      window.VCS_CREATURE_ENGINE?.playSfx("evolve");
+      synthAudio.playFanfare();
+      showToast(`🗝️ Gate Key Awakened & Summoned: ${sp.name}!`);
+      syncHudPills();
+      render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
+    });
+  });
+  root.querySelector("#bestiary-toggle-eclipse")?.addEventListener("click", () => {
+    state.profile.accolades = state.profile.accolades || {};
+    state.profile.accolades.spiritEclipse = !state.profile.accolades.spiritEclipse;
+    window.VCS_CREATURE_ENGINE?.playSfx(state.profile.accolades.spiritEclipse ? "evolve" : "hit");
+    showToast(state.profile.accolades.spiritEclipse ? "🌙 Gate-Key Spirits Resonating in Eclipse Form!" : "☀️ Gate-Key Spirits Restored to Standard Form.");
+    render();
+    flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
   });
   root.querySelector("#sanctum-rename-btn")?.addEventListener("click", () => {
     const raw = (root.querySelector("#sanctum-rename-input")?.value || "").trim().replace(/\s+/g, " ");
