@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vcswill.com/schemas/content-schema.json",
+  "title": "vcswill.com Universal Grades 6-12 & AP Social Studies Content Item Schema",
+  "description": "Strict legal, pedagogical, and multi-framework standards schema for sharded Grades 6-12 and AP Social Studies curriculum items.",
+  "type": "object",
+  "required": [
+    "id",
+    "grade_levels",
+    "domain",
+    "subdomain",
+    "era",
+    "blooms_level",
+    "standards_alignments",
+    "pz_routine_id",
+    "lexile_tier",
+    "format",
+    "source_name",
+    "source_url",
+    "license",
+    "overlay_tags"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9._:-]+$",
+      "description": "Globally unique, immutable content identifier. Legacy VCS IDs are preserved verbatim."
+    },
+    "legacy_id": {
+      "type": ["string", "null"],
+      "description": "Original pre-overhaul VCS identifier if migrated or remapped."
+    },
+    "legacy_domain_id": {
+      "type": ["string", "null"],
+      "enum": ["geo", "civics", "world_early", "world_modern", "us_conflict", "econ_inquiry", null],
+      "description": "Backward-compatible creature lineage / legacy VCS domain key."
+    },
+    "grade_levels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["6", "7", "8", "9", "10", "11", "12", "AP"]
+      }
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "History",
+        "Geography",
+        "Civics & Government",
+        "Economics",
+        "Inquiry & Skills"
+      ],
+      "description": "One of the 5 Core Social Studies Domains."
+    },
+    "subdomain": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "era": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "blooms_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "description": "Bloom's Revised Taxonomy level (1=Remember .. 6=Create)."
+    },
+    "standards_alignments": {
+      "type": "object",
+      "description": "Standards codes keyed by framework ID; every code MUST exist in /public/data/standards/standards-registry.json.",
+      "properties": {
+        "c3": { "type": "array", "items": { "type": "string" } },
+        "ncss_themes": { "type": "array", "items": { "type": "string" } },
+        "ccss_rh": { "type": "array", "items": { "type": "string" } },
+        "ead": { "type": "array", "items": { "type": "string" } },
+        "nchs": { "type": "array", "items": { "type": "string" } },
+        "ngs": { "type": "array", "items": { "type": "string" } },
+        "nscg": { "type": "array", "items": { "type": "string" } },
+        "ncee": { "type": "array", "items": { "type": "string" } },
+        "apa_psych": { "type": "array", "items": { "type": "string" } },
+        "asa_soc": { "type": "array", "items": { "type": "string" } },
+        "lfj": { "type": "array", "items": { "type": "string" } },
+        "ap_ced": { "type": "array", "items": { "type": "string" } },
+        "overlay_standards": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "pz_routine_id": {
+      "type": ["string", "null"],
+      "description": "Optional Harvard Project Zero Thinking Routine ID from /public/data/skills/project-zero.json."
+    },
+    "lexile_tier": {
+      "type": "string",
+      "enum": ["middle", "high", "ap"]
+    },
+    "flesch_kincaid_grade": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "plain_language_glossary": {
+      "type": "array",
+      "description": "Optional reading scaffold terms for Grades 6-8 and multilingual learners.",
+      "items": {
+        "type": "object",
+        "required": ["term", "definition"],
+        "properties": {
+          "term": { "type": "string", "minLength": 1 },
+          "definition": { "type": "string", "minLength": 3 }
+        }
+      }
+    },
+    "format": {
+      "type": "string",
+      "enum": ["mcq", "stimulus_mcq", "flashcard", "thinking_routine", "saq", "dbq", "leq"]
+    },
+    "source_name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 200
+    },
+    "source_url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "license": {
+      "type": "string",
+      "enum": [
+        "Public Domain",
+        "Public Domain Translation",
+        "USGov-Public-Domain",
+        "CC0",
+        "CC BY 4.0",
+        "CC BY-SA 4.0",
+        "CC BY-NC 4.0",
+        "CC BY-NC-SA 4.0",
+        "Open Access",
+        "Open Educational Resource",
+        "Open Educational Framework",
+        "Public AP Central Released Material"
+      ]
+    },
+    "overlay_tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    "subfield_tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "secondary_domains": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "course_id": {
+      "type": ["string", "null"],
+      "description": "AP course identifier when grade_levels includes 'AP'."
+    },
+    "unit": {
+      "type": ["string", "null"]
+    },
+    "title": {
+      "type": ["string", "null"]
+    },
+    "prompt": {
+      "type": ["string", "null"]
+    },
+    "stimulus": {
+      "type": ["object", "null"],
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "date": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "source_b": {
+          "type": ["object", "null"],
+          "properties": {
+            "title": { "type": "string" },
+            "author": { "type": "string" },
+            "date": { "type": "string" },
+            "excerpt": { "type": "string" }
+          }
+        },
+        "data_table": {
+          "type": ["object", "null"],
+          "properties": {
+            "caption": { "type": "string" },
+            "headers": { "type": "array", "items": { "type": "string" } },
+            "rows": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "choices": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "answerIndex": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rationale": {
+      "type": ["string", "null"]
+    },
+    "explain": {
+      "type": ["string", "null"]
+    },
+    "term": {
+      "type": ["string", "null"]
+    },
+    "definition": {
+      "type": ["string", "null"]
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "def"],
+        "properties": {
+          "id": { "type": "string" },
+          "term": { "type": "string", "minLength": 1 },
+          "def": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "time_limit_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "rubric": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "points", "criteria"],
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "type": "string" },
+          "points": { "type": "integer", "minimum": 1 },
+          "criteria": { "type": "string" }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["doc_id", "source", "excerpt"],
+        "properties": {
+          "doc_id": { "type": "string" },
+          "source": { "type": "string" },
+          "date": { "type": "string" },
+          "excerpt": { "type": "string" },
+          "hipp_hint": { "type": "string" }
+        }
+      }
+    },
+    "sample_thesis": {
+      "type": ["string", "null"]
+    },
+    "steps": {
+      "type": "array"
+    }
+  }
+}

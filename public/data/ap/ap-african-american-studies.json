@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "2.0.0",
+  "course_id": "ap-african-american-studies",
+  "title": "AP African American Studies",
+  "shortName": "AP AAS",
+  "icon": "✨",
+  "domain": "History",
+  "legacy_domain_id": "us_conflict",
+  "cedUrl": "https://apcentral.collegeboard.org/courses/ap-african-american-studies",
+  "units": [
+    "Unit 1: Origins of the African Diaspora",
+    "Unit 2: Freedom, Enslavement & Resistance",
+    "Unit 3: The Practice of Freedom",
+    "Unit 4: Movements & Debates"
+  ],
+  "generatedAt": "2026-12-29",
+  "count": 3,
+  "items": [
+    {
+      "id": "apaas-mcq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APAAS.1.A"
+        ],
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.WH.5",
+          "NCHS.US.2",
+          "NCHS.HT.2"
+        ],
+        "lfj": [
+          "LFJ.DI.10"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 13.9,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Smithsonian Open Access / Library of Congress Timbuktu Manuscripts Exhibition",
+      "source_url": "https://www.loc.gov/exhibits/mali/",
+      "license": "USGov-Public-Domain",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-african-american-studies",
+      "unit": "Unit 1: Origins of the African Diaspora",
+      "title": "Sankore University & Timbuktu Manuscripts (Mali & Songhai)",
+      "prompt": "How does Leo Africanus's 1526 account challenge older Eurocentric myths about pre-colonial West Africa?",
+      "stimulus": {
+        "title": "Description of Timbuktu, Leo Africanus (1526)",
+        "author": "Al-Hasan ibn Muhammad al-Wazzan (Leo Africanus)",
+        "date": "1526",
+        "excerpt": "Here are great store of doctors, judges, priests, and other learned men, that are bountifully maintained at the king's cost and charges. And hither are brought divers manuscripts or written books out of Barbary, which are sold for more money than any other merchandise."
+      },
+      "choices": [
+        "It documents thriving centers of higher scholarship, law, astronomy, and book commerce in Mali and Songhai financed by African states and trans-Saharan trade.",
+        "It proves West African empires had no written records or urban centers prior to European colonization.",
+        "It shows Timbuktu rejected Islamic jurisprudence and banned trade with North Africa.",
+        "It indicates European universities copied their entire curriculum from maritime Portuguese forts."
+      ],
+      "answerIndex": 0,
+      "rationale": "Timbuktu's Sankore libraries housed hundreds of thousands of manuscripts across law, medicine, astronomy, and poetry, evidencing deep African intellectual traditions.",
+      "explain": "Timbuktu's Sankore libraries housed hundreds of thousands of manuscripts across law, medicine, astronomy, and poetry, evidencing deep African intellectual traditions."
+    },
+    {
+      "id": "apaas-dbq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "African American & Diaspora Studies",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 6,
+      "standards_alignments": {
+        "ap_ced": [
+          "APAAS.3.A"
+        ],
+        "c3": [
+          "D2.His.16.9-12",
+          "D3.3.9-12",
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.9",
+          "WHST.11-12.1",
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.US.7",
+          "NCHS.US.1",
+          "NCHS.HT.2"
+        ],
+        "lfj": [
+          "LFJ.JU.15",
+          "LFJ.JU.13"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "dbq",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-african-american-studies",
+      "unit": "Unit 3: The Practice of Freedom",
+      "title": "AP AAS DBQ Workshop — The Great Migration & Harlem Renaissance (1916–1935)",
+      "prompt": "Evaluate the extent to which the Great Migration transformed Black cultural expression, political organizing, and community institutions between 1916 and 1935.",
+      "time_limit_minutes": 60,
+      "rubric": [
+        {
+          "id": "thesis",
+          "category": "Thesis / Claim",
+          "points": 1,
+          "criteria": "Responds to the prompt with a historically defensible thesis/claim that establishes a clear line of reasoning."
+        },
+        {
+          "id": "context",
+          "category": "Contextualization",
+          "points": 1,
+          "criteria": "Describes a broader historical context (events, developments, or processes immediately before, during, or continuing after) relevant to the prompt."
+        },
+        {
+          "id": "ev-docs-1",
+          "category": "Evidence from Documents (Basic)",
+          "points": 1,
+          "criteria": "Uses the content of at least 3 documents to address the topic of the prompt."
+        },
+        {
+          "id": "ev-docs-2",
+          "category": "Evidence from Documents (Argument)",
+          "points": 1,
+          "criteria": "Supports an argument in response to the prompt using at least 4 documents accurately."
+        },
+        {
+          "id": "ev-outside",
+          "category": "Evidence Beyond the Documents",
+          "points": 1,
+          "criteria": "Uses at least 1 additional piece of specific historical evidence beyond those found in the documents to support or qualify an argument."
+        },
+        {
+          "id": "sourcing",
+          "category": "Sourcing (HIPP Analysis)",
+          "points": 1,
+          "criteria": "Explains how or why the document's Historical situation, Intended audience, Point of view, or Purpose (HIPP) is relevant to an argument for at least 2 documents."
+        },
+        {
+          "id": "complexity",
+          "category": "Complexity",
+          "points": 1,
+          "criteria": "Demonstrates a complex understanding of the historical development (e.g., nuance across regions/groups, corroboration/qualification, or continuity and change)."
+        }
+      ],
+      "documents": [
+        {
+          "doc_id": "Doc 1",
+          "source": "The Chicago Defender Editorial (1917)",
+          "date": "1917",
+          "excerpt": "Come North where there is more humanity, some justice, and industrial wages far beyond sharecropping debts in the Delta.",
+          "hipp_hint": "Purpose: Black press actively mobilized Southern families by publishing train schedules, factory openings, and reports on Jim Crow violence."
+        },
+        {
+          "doc_id": "Doc 2",
+          "source": "Alain Locke, The New Negro (1925)",
+          "date": "1925",
+          "excerpt": "Harlem has the same role to play for the New Negro as Dublin has had for the New Ireland—a laboratory of self-determination and artistic pride.",
+          "hipp_hint": "Point of view: Philosopher framing the Harlem Renaissance as a conscious cultural and political rebirth."
+        },
+        {
+          "doc_id": "Doc 3",
+          "source": "U.S. Census Bureau Migration Statistics (1910–1930)",
+          "date": "1930",
+          "excerpt": "Between 1910 and 1930, New York City's Black population grew from 91,709 to 327,706; Chicago's rose from 44,103 to 233,903; Detroit's rose from 5,741 to 120,066.",
+          "hipp_hint": "Historical context: WWI industrial labor demand combined with European immigration restrictions and Southern boll weevil/Jim Crow push factors."
+        },
+        {
+          "doc_id": "Doc 4",
+          "source": "NAACP Crisis Magazine Report on Restrictive Covenants (1926)",
+          "date": "1926",
+          "excerpt": "Though migrants escaped Southern statutory segregation, Northern housing covenants and Red Summer riots proved racial barriers persisted in new urban forms.",
+          "hipp_hint": "Qualification/complexity: Demonstrates continuity of systemic discrimination alongside transformative urban agency."
+        }
+      ],
+      "sample_thesis": "Between 1916 and 1935, the Great Migration profoundly reshaped Black American life by concentrating urban political power, energizing the Black press, and sparking the artistic self-determination of the Harlem Renaissance, even as Northern migrants confronted residential segregation and racial violence."
+    },
+    {
+      "id": "apaas-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "African American & Diaspora Studies",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "ap_ced": [
+          "APAAS.2.A",
+          "APAAS.3.A",
+          "APAAS.4.A"
+        ],
+        "c3": [
+          "D2.His.4.9-12",
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.2",
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.US.9",
+          "NCHS.US.10",
+          "NCHS.HT.2"
+        ],
+        "lfj": [
+          "LFJ.ID.1",
+          "LFJ.JU.15",
+          "LFJ.JU.13"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 7.9,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-african-american-studies",
+      "unit": "Units 1–4 CED Key Concepts",
+      "title": "AP African American Studies CED Deck",
+      "term": "Double Consciousness (W.E.B. Du Bois)",
+      "definition": "Coined in The Souls of Black Folk (1903): the internal tension of navigating both an authentic Black identity and how one is perceived through a racialized society.",
+      "cards": [
+        {
+          "id": "apaas-c1",
+          "term": "Maroon Communities",
+          "def": "Autonomous settlements founded by self-emancipated Africans across the Americas (e.g., Palmares, Jamaica's Blue Mountains, Great Dismal Swamp)."
+        },
+        {
+          "id": "apaas-c2",
+          "term": "HBCUs (Morrill Acts & Freedmen's Bureau)",
+          "def": "Historically Black Colleges and Universities founded during Reconstruction and after to expand Black higher education and leadership."
+        },
+        {
+          "id": "apaas-c3",
+          "term": "Double Consciousness",
+          "def": "W.E.B. Du Bois's 1903 concept describing the dual awareness of being both Black and American in a segregated society."
+        },
+        {
+          "id": "apaas-c4",
+          "term": "SNCC & Grassroots Organizing",
+          "def": "Student Nonviolent Coordinating Committee led sit-ins, Freedom Rides, and voter registration championed by Ella Baker."
+        },
+        {
+          "id": "apaas-c5",
+          "term": "Intersectionality",
+          "def": "Analytical framework examining how overlapping social identities (race, gender, class) interact with systems of power."
+        }
+      ]
+    }
+  ]
+}

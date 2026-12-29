@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "2.0.0",
+  "course_id": "ap-psychology",
+  "title": "AP Psychology",
+  "shortName": "AP Psych",
+  "icon": "🧠",
+  "domain": "Inquiry & Skills",
+  "legacy_domain_id": "econ_inquiry",
+  "cedUrl": "https://apcentral.collegeboard.org/courses/ap-psychology",
+  "units": [
+    "Unit 1: Biological Bases of Behavior",
+    "Unit 2: Cognition",
+    "Unit 3: Development & Learning",
+    "Unit 4: Social Psychology & Personality",
+    "Unit 5: Mental & Physical Health"
+  ],
+  "generatedAt": "2026-12-29",
+  "count": 3,
+  "items": [
+    {
+      "id": "appsych-mcq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "Psychology & Behavioral Inquiry",
+      "era": "Ancient & Classical Era (to 500 CE)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APPSYCH.3.A"
+        ],
+        "c3": [
+          "D3.2.9-12",
+          "D1.1.9-12",
+          "D3.1.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.7",
+          "RH.11-12.6"
+        ],
+        "apa_psych": [
+          "APA.DEV.1"
+        ],
+        "ncss_themes": [
+          "NCSS.2",
+          "NCSS.4"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 15.2,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "OpenStax Psychology 2e",
+      "source_url": "https://openstax.org/details/books/psychology-2e",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-psychology",
+      "unit": "Unit 3: Development & Learning",
+      "title": "Operant Conditioning Reinforcement Schedules",
+      "prompt": "According to B.F. Skinner's operant conditioning principles, which schedule describes Group B and why does it generate the highest resistance to extinction?",
+      "stimulus": {
+        "title": "Empirical Learning Schedule Study (OpenStax Psychology 2e)",
+        "author": "OpenStax Psychology 2e (CC BY 4.0)",
+        "date": "2024",
+        "excerpt": "In a study of student engagement, Group A received a reward badge after every 5 completed problems, whereas Group B received a surprise Mystery Relic after an unpredictable average of every 4 problems (ranging from 3 to 5)."
+      },
+      "choices": [
+        "Variable-ratio schedule; unpredictable response-based reinforcement sustains high steady response rates and resists extinction longest.",
+        "Fixed-interval schedule; participants pause immediately after every timed interval.",
+        "Classical extinction; pairing an unconditioned stimulus eliminates voluntary behavior.",
+        "Negative punishment; removing a pleasant stimulus decreases problem completion."
+      ],
+      "answerIndex": 0,
+      "rationale": "Variable-ratio schedules reinforce behavior after an unpredictable number of responses, yielding high, steady engagement and high extinction resistance (APA.DEV.1).",
+      "explain": "Variable-ratio schedules reinforce behavior after an unpredictable number of responses, yielding high, steady engagement and high extinction resistance (APA.DEV.1)."
+    },
+    {
+      "id": "appsych-saq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "Psychology & Behavioral Inquiry",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 5,
+      "standards_alignments": {
+        "ap_ced": [
+          "APPSYCH.2.A",
+          "APPSYCH.5.A"
+        ],
+        "c3": [
+          "D3.2.9-12",
+          "D1.1.9-12",
+          "D3.1.9-12"
+        ],
+        "ccss_rh": [
+          "WHST.11-12.1",
+          "RH.11-12.6"
+        ],
+        "apa_psych": [
+          "APA.SI.1",
+          "APA.COG.1"
+        ],
+        "ncss_themes": [
+          "NCSS.2",
+          "NCSS.4"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 12.4,
+      "plain_language_glossary": [],
+      "format": "saq",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-psychology",
+      "unit": "Unit 2 & 4: Article Analysis / Evidence-Based Question (EBQ)",
+      "title": "AP Psychology FRQ — Research Design & Cognitive Memory",
+      "prompt": "Researchers investigate whether retrieval practice (low-stakes quizzing) improves long-term historical recall more than rereading notes. Half of 120 randomly assigned high school students reread a passage three times; the other half completed spaced flashcards. One week later, the retrieval group scored 18% higher (p < 0.01). (A) Identify the independent variable, dependent variable, and operational definition of memory performance. (B) Explain why random assignment strengthens internal validity. (C) Apply the spacing effect or testing effect to explain the cognitive mechanism behind the results.",
+      "time_limit_minutes": 25,
+      "rubric": [
+        {
+          "id": "part-a",
+          "category": "Part (A) Claim & Evidence",
+          "points": 1,
+          "criteria": "Accurately answers Part A with specific disciplinary evidence (ACE: Answer, Cite, Explain)."
+        },
+        {
+          "id": "part-b",
+          "category": "Part (B) Analysis / Causation",
+          "points": 1,
+          "criteria": "Accurately answers Part B with a clear analytical connection to the concept or stimulus."
+        },
+        {
+          "id": "part-c",
+          "category": "Part (C) Synthesis / Comparison",
+          "points": 1,
+          "criteria": "Accurately answers Part C with distinct, non-redundant reasoning or counter-perspective."
+        }
+      ],
+      "sample_thesis": "Study method (retrieval practice vs. rereading) is the independent variable and 1-week recall score is the dependent variable; random assignment controls participant confounds, while the testing effect strengthens retrieval cues in long-term memory."
+    },
+    {
+      "id": "appsych-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "Psychology & Behavioral Inquiry",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "ap_ced": [
+          "APPSYCH.1.A",
+          "APPSYCH.2.A",
+          "APPSYCH.4.A",
+          "APPSYCH.5.A"
+        ],
+        "c3": [
+          "D3.2.9-12",
+          "D1.1.9-12",
+          "D3.1.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.2",
+          "RH.11-12.6"
+        ],
+        "apa_psych": [
+          "APA.BIO.1",
+          "APA.COG.1",
+          "APA.SOC.1",
+          "APA.MH.1"
+        ],
+        "ncss_themes": [
+          "NCSS.2",
+          "NCSS.4"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-psychology",
+      "unit": "Units 1–5 CED Key Concepts",
+      "title": "AP Psychology (2024+ Redesigned CED) Deck",
+      "term": "Fundamental Attribution Error",
+      "definition": "Tendency when explaining others' behavior to overestimate dispositional/personality traits and underestimate situational factors.",
+      "cards": [
+        {
+          "id": "appsych-c1",
+          "term": "Action Potential (All-or-None)",
+          "def": "Brief electrical depolarization traveling down a neuron's axon once threshold is reached, triggering neurotransmitter release."
+        },
+        {
+          "id": "appsych-c2",
+          "term": "Long-Term Potentiation (LTP)",
+          "def": "Strengthening of synaptic connections through repeated activation—the neural basis of learning and memory."
+        },
+        {
+          "id": "appsych-c3",
+          "term": "Availability Heuristic",
+          "def": "Judging the likelihood of an event by how vividly or easily examples come to mind, often distorting risk estimates."
+        },
+        {
+          "id": "appsych-c4",
+          "term": "Fundamental Attribution Error",
+          "def": "Overestimating internal personality traits and underestimating situational context when judging others."
+        },
+        {
+          "id": "appsych-c5",
+          "term": "Cognitive Behavioral Therapy (CBT)",
+          "def": "Evidence-based therapy identifying and reframing maladaptive thought patterns alongside behavioral practice."
+        }
+      ]
+    }
+  ]
+}

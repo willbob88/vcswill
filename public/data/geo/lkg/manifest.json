@@ -31,7 +31,7 @@
     }
   ],
   "checksums": {
-    "countries_core.json": "1afdf3d7aecef3168699e4fc3f4e877bf7af7d86577b8bb1d60e14463b9994be",
+    "countries_core.json": "6453f8551934073a2927057e0c4064622a73556a0332ac59a3ac6fa0c2959ea8",
     "microstates_beacons.json": "32572d4ae0bef306d031691e35c2cc937176400507e90309abaecdc5b63e0622",
     "indicators_worldbank.json": "a3b96d52560dfc0d3976bb45dd1998edd7acfbb1d7847603c93bd8821a60da6f",
     "physical_features.json": "7a8e217f9e32324eafba85b50e3f8d0d1108306548b59602ca23dd85ad92bb74",

@@ -5,7 +5,7 @@
    - Uses Stale-While-Revalidate for JS/CSS/JSON static assets.
    - Bumps CACHE_NAME to "vcswill-creature-v3" to purge all old V1/V2 caches.
    ========================================================================== */
-const CACHE_NAME = "vcswill-social-studies-v22";
+const CACHE_NAME = "vcswill-social-studies-v24";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -14,6 +14,9 @@ const CORE_ASSETS = [
   "/css/v2/accessibility.css",
   "/geo-zone.css",
   "/public/data/manifest.json",
+  "/public/data/standards/standards-registry.json",
+  "/public/data/skills/project-zero.json",
+  "/public/data/legacyIdMap.json",
   "/public/data/quizzes/manifest.json",
   "/public/data/frameworks.json",
   "/public/data/geo/manifest.json",
@@ -25,6 +28,7 @@ const CORE_ASSETS = [
   "/js/graphics/globalFXStage.js",
   "/js/graphics/pointerFX.js",
   "/js/audio/synthEngine.js",
+  "/js/loading-overlay.js",
   "/js/geo/geoLoader.js",
   "/js/geo/geoMath.js",
   "/js/geo/geoFsrs.js",
@@ -36,6 +40,8 @@ const CORE_ASSETS = [
   "/js/ss-rewards.js",
   "/js/ss-geo-arena.js",
   "/js/ss-boss-arena.js",
+  "/js/ss-ap-arena.js",
+  "/js/ss-skills-hub.js",
   "/js/creature-sanctuary.js",
   "/js/v2-teacher-admin.js",
   "/data-geo.js",

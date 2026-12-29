@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "2.0.0",
+  "course_id": "ap-us-gov",
+  "title": "AP U.S. Government & Politics",
+  "shortName": "AP US Gov",
+  "icon": "⚖️",
+  "domain": "Civics & Government",
+  "legacy_domain_id": "civics",
+  "cedUrl": "https://apcentral.collegeboard.org/courses/ap-united-states-government-and-politics",
+  "units": [
+    "Unit 1: Foundations of American Democracy",
+    "Unit 2: Interactions Among Branches",
+    "Unit 3: Civil Liberties & Civil Rights",
+    "Unit 4: American Political Ideologies",
+    "Unit 5: Political Participation"
+  ],
+  "generatedAt": "2026-12-29",
+  "count": 3,
+  "items": [
+    {
+      "id": "apgov-mcq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APGOV.1.A"
+        ],
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.6",
+          "RH.11-12.1"
+        ],
+        "nscg": [
+          "NSCG.III.A",
+          "NSCG.V.B"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 10.9,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Yale Law School Avalon Project — The Federalist Papers",
+      "source_url": "https://avalon.law.yale.edu/subject_menus/fed.asp",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-us-gov",
+      "unit": "Unit 1: Foundations of American Democracy",
+      "title": "Federalist No. 10 vs. Brutus No. 1 — Large vs. Small Republic",
+      "prompt": "Which core constitutional disagreement is illustrated by comparing Federalist No. 10 and Brutus No. 1?",
+      "stimulus": {
+        "title": "The Federalist No. 10 (1787) & Brutus No. 1 (1787)",
+        "author": "James Madison ('Publius') vs. Anti-Federalist 'Brutus'",
+        "date": "1787",
+        "excerpt": "Madison (Fed. 10): 'Extend the sphere, and you take in a greater variety of parties and interests; you make it less probable that a majority of the whole will have a common motive to invade the rights of other citizens.'",
+        "source_b": {
+          "title": "Brutus No. 1 (October 18, 1787)",
+          "author": "Anti-Federalist 'Brutus'",
+          "date": "1787",
+          "excerpt": "In a republic of such vast extent, the manners, sentiments, and interests of the people would be so diverse that a distant central government could govern only by force, eroding state sovereignty."
+        }
+      },
+      "choices": [
+        "Whether an extended federal republic best controls the tyranny of factions (Madison) or whether a strong national government threatens liberty and local participatory democracy (Brutus).",
+        "Whether the United States should adopt a hereditary parliamentary monarchy.",
+        "Whether the Bill of Rights should be abolished immediately after ratification.",
+        "Whether federal judges should be elected annually by popular referendum."
+      ],
+      "answerIndex": 0,
+      "rationale": "Federalist 10 defends a large pluralist republic against majority faction, while Brutus 1 warns that the Necessary and Proper and Supremacy Clauses will swallow state authority.",
+      "explain": "Federalist 10 defends a large pluralist republic against majority faction, while Brutus 1 warns that the Necessary and Proper and Supremacy Clauses will swallow state authority."
+    },
+    {
+      "id": "apgov-leq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 6,
+      "standards_alignments": {
+        "ap_ced": [
+          "APGOV.1.A",
+          "APGOV.3.A"
+        ],
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D4.1.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ccss_rh": [
+          "WHST.11-12.1",
+          "RH.11-12.1"
+        ],
+        "nscg": [
+          "NSCG.III.A",
+          "NSCG.V.B"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-step-inside",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 9.2,
+      "plain_language_glossary": [],
+      "format": "leq",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-us-gov",
+      "unit": "Unit 1–2: Argument Essay (FRQ 4)",
+      "title": "AP U.S. Gov Argument Essay — Federalism & Constitutional Balance",
+      "prompt": "Develop an argument on whether the expanded power of the federal government since 1787 has strengthened or weakened American constitutional democracy. Use at least ONE foundational document (e.g., U.S. Constitution, Federalist No. 51, Brutus No. 1, Letter from Birmingham Jail) and ONE additional specific piece of evidence (e.g., McCulloch v. Maryland, U.S. v. Lopez, or federal civil-rights legislation).",
+      "time_limit_minutes": 40,
+      "rubric": [
+        {
+          "id": "claim",
+          "category": "Claim / Thesis",
+          "points": 1,
+          "criteria": "Articulates a defensible claim/thesis establishing a line of reasoning."
+        },
+        {
+          "id": "ev-foundational",
+          "category": "Foundational Document Evidence",
+          "points": 2,
+          "criteria": "Provides specific, accurate evidence from at least one listed foundational document and explains how it supports the thesis."
+        },
+        {
+          "id": "ev-second",
+          "category": "Second Specific Evidence",
+          "points": 2,
+          "criteria": "Provides a second specific constitutional, SCOTUS, or historical example and connects it cleanly to the argument."
+        },
+        {
+          "id": "rebuttal",
+          "category": "Alternate Perspective / Refutation",
+          "points": 1,
+          "criteria": "Responds to an opposing perspective using concession, refutation, or rebuttal."
+        }
+      ],
+      "sample_thesis": "While Brutus No. 1 rightly warned that centralized authority can distance policy from local voters, federal constitutional supremacy—illustrated by McCulloch v. Maryland and the Voting Rights Act of 1965—has ultimately strengthened democracy by securing equal civil rights nationwide."
+    },
+    {
+      "id": "apgov-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "ap_ced": [
+          "APGOV.1.A",
+          "APGOV.2.A",
+          "APGOV.3.A"
+        ],
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.2",
+          "RH.11-12.1"
+        ],
+        "nscg": [
+          "NSCG.III.D",
+          "NSCG.III.A"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 9.4,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-us-gov",
+      "unit": "Required SCOTUS Cases & Foundational Docs",
+      "title": "AP U.S. Gov Required Cases & Docs Deck",
+      "term": "McCulloch v. Maryland (1819)",
+      "definition": "Upheld implied congressional powers under the Necessary and Proper Clause and affirmed federal Supremacy Clause immunity from state taxation.",
+      "cards": [
+        {
+          "id": "apgov-c1",
+          "term": "McCulloch v. Maryland (1819)",
+          "def": "Confirmed implied powers (Necessary & Proper Clause) and federal supremacy over states."
+        },
+        {
+          "id": "apgov-c2",
+          "term": "United States v. Lopez (1995)",
+          "def": "First modern limit on Congress's Commerce Clause power, striking down the Gun-Free School Zones Act."
+        },
+        {
+          "id": "apgov-c3",
+          "term": "Federalist No. 70 (Hamilton)",
+          "def": "Argues for a vigorous, single unitary executive for energy, decisiveness, and clear accountability."
+        },
+        {
+          "id": "apgov-c4",
+          "term": "Federalist No. 78 (Hamilton)",
+          "def": "Defends life tenure for an independent federal judiciary possessing the power of judicial review."
+        },
+        {
+          "id": "apgov-c5",
+          "term": "Gideon v. Wainwright (1963)",
+          "def": "Selectively incorporated the 6th Amendment right to court-appointed counsel for indigent felony defendants."
+        },
+        {
+          "id": "apgov-c6",
+          "term": "Citizens United v. FEC (2010)",
+          "def": "Ruled that independent political expenditures by corporations and unions are protected First Amendment speech."
+        }
+      ]
+    }
+  ]
+}

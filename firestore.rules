@@ -14,10 +14,18 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Supports composite keys (e.g., "6_alexm", "12_samk") and legacy keys
+    // Supports Grades 6-12 + AP composite keys (e.g., "6_alexm", "11_maya", "AP_samk") and legacy keys
     function isValidStudentId(studentId) {
-      return studentId.matches('^(6|8|9|12)_[a-z0-9]{2,16}$')
+      return studentId.matches('^(6|7|8|9|10|11|12|AP)_[a-z0-9]{2,16}$')
         || studentId.matches('^[a-z0-9_]{3,16}$');
+    }
+
+    function isValidCohort(cohort) {
+      return cohort in ['VCS', 'PUBLIC'];
+    }
+
+    function isValidGrade(grade) {
+      return grade in ['6', '7', '8', '9', '10', '11', '12', 'AP'];
     }
 
     // Strict integer-enforced anti-cheat deltas (blocks F12 DevTools spikes)
@@ -60,10 +68,55 @@ service cloud.firestore {
     }
 
     // -------------------------------------------------------------------------
-    // 1. STUDENTS COLLECTION (Composite grade_nickname + Salted SHA-256 PIN)
+    // 1A. COHORT + GRADE PARTITIONED STUDENTS (Scalable VCS vs PUBLIC + Grades 6-12/AP)
+    //     Path: cohorts/{cohort}/grades/{grade}/students/{studentId}
+    // -------------------------------------------------------------------------
+    match /cohorts/{cohort}/grades/{grade}/students/{studentId} {
+      allow get: if isSignedIn() && isValidCohort(cohort) && isValidGrade(grade) && isValidStudentId(studentId);
+      allow list: if isTeacher();
+
+      allow create: if isSignedIn()
+        && isValidCohort(cohort)
+        && isValidGrade(grade)
+        && isValidStudentId(studentId)
+        && request.resource.data.keys().size() <= 42
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.pinHash is string
+        && request.resource.data.pinHash.size() == 64
+        && request.resource.data.pinResetRequired == false
+        && request.resource.data.xp is int && request.resource.data.xp == 0
+        && request.resource.data.coins is int && request.resource.data.coins == 0
+        && request.resource.data.pendingXp is int && request.resource.data.pendingXp == 0
+        && request.resource.data.teacherSealedNodes is list && request.resource.data.teacherSealedNodes.size() == 0
+        && request.resource.data.curriculumArchitect == false;
+
+      allow update: if isTeacher() || (
+        isSignedIn()
+        && isValidCohort(cohort)
+        && isValidGrade(grade)
+        && isValidStudentId(studentId)
+        && request.resource.data.keys().size() <= 42
+        && (
+          isAuthorizedPinReset()
+          || (
+            (
+              resource.data.ownerUid == request.auth.uid
+              || request.resource.data.pinHash == resource.data.pinHash
+            )
+            && request.resource.data.ownerUid == request.auth.uid
+            && validStudentDeltas()
+            && teacherFieldsUnchanged()
+          )
+        )
+      );
+
+      allow delete: if isTeacher();
+    }
+
+    // -------------------------------------------------------------------------
+    // 1B. LEGACY STUDENTS COLLECTION (100% Backward Compatibility for Existing VCS Accounts)
     // -------------------------------------------------------------------------
     match /students/{studentId} {
-      // Single-doc lookup by exact composite key; NEVER allow students to list roster
       allow get: if isSignedIn() && isValidStudentId(studentId);
       allow list: if isTeacher();
 
@@ -163,7 +216,6 @@ service cloud.firestore {
 
     // -------------------------------------------------------------------------
     // 5. LIVE CONFIG (liveConfig/global + liveConfig/accessGate)
-    //    Students may read hashed Access Gate & Focus Lock; ONLY Teacher writes!
     // -------------------------------------------------------------------------
     match /liveConfig/{docId} {
       allow read: if isSignedIn();

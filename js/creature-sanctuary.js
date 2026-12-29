@@ -16,6 +16,7 @@
    ========================================================================== */
 import {
   EMOJI_ITEMS,
+  VALID_GRADES,
   initFirebase,
   subscribeLiveConfig,
   isDeviceUnlocked,
@@ -28,14 +29,17 @@ import {
   createGuestProfile,
   bufferStudentProgress,
   flushStudentProgress,
+  getOfflineQueueStatus,
+  flushOfflineWriteQueue,
   listAllStudentsForTeacher
-} from "./vcs-firebase.js?v=17";
+} from "./vcs-firebase.js?v=24";
 
 import { GlobalFXStage } from "./graphics/globalFXStage.js?v=19";
 import { attachPointerPhysics } from "./graphics/pointerFX.js?v=17";
 import { synthAudio } from "./audio/synthEngine.js?v=17";
 import { loadGeoDataset, getGeoHealthStatus } from "./geo/geoLoader.js?v=17";
 import { getFogOfWarStats, getWeakSpotQueue } from "./geo/geoFsrs.js?v=17";
+import { startLoadingOverlay, setLoadingProgress, finishLoadingOverlay } from "./loading-overlay.js?v=4";
 
 import {
   SS_DOMAINS,
@@ -60,24 +64,39 @@ import {
 } from "./ss-creatures.js?v=17";
 
 import {
+  AP_APEX_SKINS,
   RIBBON_CATALOG,
   TROPHY_CATALOG,
   getDailyQuestList,
   getNeedsWorkBounties,
   getDomainMedal,
+  getPathwayToMastery,
   recordActivityCompletion
-} from "./ss-rewards.js?v=17";
+} from "./ss-rewards.js?v=24";
 
 import { mountGeoZoneArena } from "./ss-geo-arena.js?v=21";
-import { mountBossArena } from "./ss-boss-arena.js?v=21";
-import { loadContentManifest, drawFreshItems, drawQuizArchiveItems, markItemServed } from "./ss-content-engine.js?v=17";
+import { mountBossArena } from "./ss-boss-arena.js?v=24";
+import { mountApMasteryArena, AP_COURSE_CATALOG } from "./ss-ap-arena.js?v=24";
+import { mountSkillsHubPanel } from "./ss-skills-hub.js?v=24";
+import {
+  loadContentManifest,
+  loadGradeShard,
+  loadLegacyIdMap,
+  resolveLegacyId,
+  drawUniversalGradeItems,
+  drawFreshItems,
+  drawQuizArchiveItems,
+  markItemServed,
+  getCacheDiagnostics
+} from "./ss-content-engine.js?v=24";
 
 const SESSION_KEY = "vcs_ss_v3_session";
 const GUEST_SESSION_KEY = "vcs_ss_v3_guest_session";
 const SEEN_KEY = "vcs_ss_seen_v3";
-const VALID_TABS = ["hub", "exp", "geo", "sanctum", "bosses", "trophy-shop"];
+const VALID_TABS = ["hub", "exp", "ap", "geo", "sanctum", "bosses", "trophy-shop"];
 const loadedScripts = new Set();
 const loadedStyles = new Set();
+let activeRouteCleanup = null;
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -178,10 +197,15 @@ const state = {
   tab: "hub",
   /* Entry Gate */
   authMode: getLastExplorer() ? "returning" : "new",
-  authGrade: "6",
+  authCohort: getLastExplorer()?.cohort || "VCS",
+  authOverlay: (getLastExplorer()?.cohort || "VCS") === "VCS" ? "VCS" : "NATIONAL",
+  authGrade: getLastExplorer()?.grade || "6",
   authNick: "",
   authPin: [],
   authError: "",
+  /* AP Arena & Skills Hub */
+  apCourseId: "ap-us-history",
+  skillsAttachedSource: null,
   /* EXP Zone */
   expDomain: "geo",
   expGrade: "All",
@@ -214,7 +238,7 @@ const state = {
   sanctumPreviewStage: null,
   sanctumPreviewBranch: null,
   /* Trophy Room & Shop */
-  trophyShopSub: "trophy",
+  trophyShopSub: "skills",
   shopCategory: "all",
   shopPreviewItem: null,
   /* Teacher Drawer */
@@ -306,13 +330,36 @@ function mapCanonicalPsd(it) {
   };
 }
 
+function mapUniversalMcq(it, fallbackDomain) {
+  return {
+    id: it.id,
+    domain_id: it.legacy_domain_id || fallbackDomain,
+    core_domain: it.domain,
+    secondary_domains: it.secondary_domains || [],
+    subfield_tags: it.subfield_tags || [],
+    bloom_level: it.blooms_level || 2,
+    c3_dimension: (it.standards_alignments?.c3?.[0] || "D2").slice(0, 2),
+    standards_alignments: it.standards_alignments || null,
+    plain_language_glossary: it.plain_language_glossary || [],
+    pz_routine_id: it.pz_routine_id || null,
+    overlay_tags: it.overlay_tags || [],
+    source_provenance: { badge: `${it.source_name} (${it.license})`, license: it.license, url: it.source_url },
+    prompt: it.prompt,
+    stimulus: it.stimulus || null,
+    choices: it.choices,
+    answerIndex: it.answerIndex,
+    explain: it.rationale || it.explain || ""
+  };
+}
+
 let roundLoadSeq = 0;
 
 function startQuickCheckRound() {
   const domain = state.expDomain;
-  const studentGrade = state.profile?.grade || "6";
+  const studentGrade = state.profile?.grade === "AP" ? "12" : (state.profile?.grade || "6");
   const challengeMode = state.expGrade === "All";
-  const activeGrade = challengeMode ? studentGrade : state.expGrade;
+  const activeGrade = challengeMode ? studentGrade : (state.expGrade === "AP" ? "12" : state.expGrade);
+  const overlayMode = state.profile?.schoolOverlay || "VCS";
   const seq = ++roundLoadSeq;
   state.qcIdx = 0;
   state.qcScore = 0;
@@ -329,48 +376,129 @@ function startQuickCheckRound() {
   }
   state.qcPool = pickUnseenShuffled(base.length ? base : QUICK_CHECKS, 5);
 
-  /* Hydrate from reorganized /public/data/quizzes/{domain}.json shard (196 items, original IDs, subfield_tags & secondary_domains) */
+  /* Hydrate from manifest-driven IndexedDB Grade 6-12 shard first, with legacy quiz archive fallback */
   const startedAt = Date.now();
-  drawQuizArchiveItems(domain, { count: 5, grade: activeGrade, challengeMode }).then((fresh) => {
-    if (seq !== roundLoadSeq || !fresh.length || state.expDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null || state.qcEliminated.length > 0) return;
-    if (Date.now() - startedAt > 400) return;
-    state.qcPool = fresh.map((q) => ({
-      id: q.id,
-      domain_id: q.primary_domain,
-      secondary_domains: q.secondary_domains || [],
-      subfield_tags: q.subfield_tags || [],
-      bloom_level: q.bloom_level || 2,
-      c3_dimension: q.c3_dimension || "D2",
-      source_provenance: { badge: `${q.provenance?.source_name || "VCS Archive"} (${q.provenance?.license || "OER"})` },
-      prompt: q.prompt,
-      choices: q.choices,
-      answerIndex: q.answerIndex,
-      explain: q.explain
-    }));
-    if (state.tab === "exp" && state.expMode === "quickcheck") render();
+  drawUniversalGradeItems(activeGrade, {
+    legacyDomainId: challengeMode ? null : domain,
+    formats: ["mcq", "stimulus_mcq"],
+    overlayMode,
+    count: 5
+  }).then(async (univ) => {
+    if (seq !== roundLoadSeq || state.expDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null || state.qcEliminated.length > 0) return;
+    if (Date.now() - startedAt > 2500) return;
+    let chosen = univ;
+    /* If specific legacy domain in Grade 7/10/11 has fewer than 3 items, top up from the same grade's shard */
+    if (chosen.length < 3 && !challengeMode) {
+      const broader = await drawUniversalGradeItems(activeGrade, {
+        legacyDomainId: null,
+        formats: ["mcq", "stimulus_mcq"],
+        overlayMode,
+        count: 5
+      });
+      if (seq !== roundLoadSeq || state.expDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null || state.qcEliminated.length > 0) return;
+      const seenIds = new Set(chosen.map((x) => x.id));
+      for (const b of broader) {
+        if (!seenIds.has(b.id) && chosen.length < 5) {
+          seenIds.add(b.id);
+          chosen.push(b);
+        }
+      }
+    }
+    if (chosen.length >= 3) {
+      state.qcPool = chosen.map((it) => shuffleChoices(mapUniversalMcq(it, domain)));
+      if (state.tab === "exp" && state.expMode === "quickcheck") render();
+      return;
+    }
+    drawQuizArchiveItems(domain, { count: 5, grade: activeGrade, challengeMode }).then((fresh) => {
+      if (seq !== roundLoadSeq || !fresh.length || state.expDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null || state.qcEliminated.length > 0) return;
+      state.qcPool = fresh.map((q) => shuffleChoices({
+        id: q.id,
+        domain_id: q.primary_domain,
+        secondary_domains: q.secondary_domains || [],
+        subfield_tags: q.subfield_tags || [],
+        bloom_level: q.bloom_level || 2,
+        c3_dimension: q.c3_dimension || "D2",
+        source_provenance: { badge: `${q.provenance?.source_name || "VCS Archive"} (${q.provenance?.license || "OER"})` },
+        prompt: q.prompt,
+        choices: q.choices,
+        answerIndex: q.answerIndex,
+        explain: q.explain
+      }));
+      if (state.tab === "exp" && state.expMode === "quickcheck") render();
+    });
   });
 }
 
 function startPrimarySourceCase() {
   clearPrimaryLockTimer();
   const domain = state.expDomain;
-  const grade = state.expGrade === "All" ? (state.profile?.grade || "6") : state.expGrade;
+  const grade = state.expGrade === "All" ? (state.profile?.grade === "AP" ? "11" : (state.profile?.grade || "6")) : (state.expGrade === "AP" ? "11" : state.expGrade);
+  const overlayMode = state.profile?.schoolOverlay || "VCS";
   const seq = ++roundLoadSeq;
   const cases = PRIMARY_SOURCE_CASES.filter((c) => c.domain_id === domain);
   const picked = pickUnseenShuffled(cases.length ? cases : PRIMARY_SOURCE_CASES, 1)[0];
-  state.psdActive = picked;
+  state.psdActive = { ...picked, domain_id: domain };
   markSeenId(picked.id);
   markItemServed(picked.id);
 
   const startedAt = Date.now();
-  drawFreshItems(domain, "primary_source", { count: 1, grade }).then((fresh) => {
-    if (seq !== roundLoadSeq || !fresh.length || state.expDomain !== domain || state.psdAnswered !== null) return;
-    if (Date.now() - startedAt > 400) return; /* Never swap primary source mid-read */
-    const mapped = mapCanonicalPsd(fresh[0]);
-    state.psdActive = mapped;
-    markSeenId(mapped.id);
-    markItemServed(mapped.id);
-    if (state.tab === "exp" && state.expMode === "primary") render();
+  drawUniversalGradeItems(grade, { legacyDomainId: domain, format: "stimulus_mcq", overlayMode, count: 1 }).then(async (univStim) => {
+    if (seq !== roundLoadSeq || state.expDomain !== domain || state.psdAnswered !== null) return;
+    if (Date.now() - startedAt > 2500) return;
+    let pool = univStim.filter((x) => x.stimulus?.excerpt);
+    if (!pool.length) {
+      const anyStim = await drawUniversalGradeItems(grade, { format: "stimulus_mcq", overlayMode, count: 1 });
+      if (seq !== roundLoadSeq || state.expDomain !== domain || state.psdAnswered !== null) return;
+      pool = anyStim.filter((x) => x.stimulus?.excerpt);
+    }
+    if (pool.length) {
+      const it = pool[0];
+      state.psdActive = shuffleChoices({
+        id: it.id,
+        domain_id: domain,
+        core_domain: it.domain,
+        bloom_level: it.blooms_level || 4,
+        c3_dimension: (it.standards_alignments?.c3?.[0] || "D3").slice(0, 2),
+        standards_alignments: it.standards_alignments || null,
+        plain_language_glossary: it.plain_language_glossary || [],
+        pz_routine_id: it.pz_routine_id || "pz-claim-support-question",
+        historical_thinking: "Sourcing & Corroboration",
+        source_provenance: { badge: `${it.source_name} (${it.license})`, license: it.license, url: it.source_url },
+        title: it.title || it.stimulus.title || "Primary Source Case",
+        sourceA: {
+          label: it.stimulus.title || "Primary Source A",
+          meta: [it.stimulus.author, it.stimulus.date].filter(Boolean).join(" · "),
+          excerpt: it.stimulus.excerpt
+        },
+        sourceB: it.stimulus.source_b
+          ? {
+              label: it.stimulus.source_b.title || "Primary Source B",
+              meta: [it.stimulus.source_b.author, it.stimulus.source_b.date].filter(Boolean).join(" · "),
+              excerpt: it.stimulus.source_b.excerpt
+            }
+          : {
+              label: "Historical Context & Standards Lens",
+              meta: `${it.era} · ${it.domain}`,
+              excerpt: `Corroborate Source A against broader ${it.era} developments (${(it.standards_alignments?.c3 || []).join(", ")}).`
+            },
+        prompt: it.prompt,
+        choices: it.choices,
+        answerIndex: it.answerIndex,
+        explain: it.rationale || it.explain || ""
+      });
+      markSeenId(it.id);
+      markItemServed(it.id);
+      if (state.tab === "exp" && state.expMode === "primary") render();
+      return;
+    }
+    drawFreshItems(domain, "primary_source", { count: 1, grade }).then((fresh) => {
+      if (seq !== roundLoadSeq || !fresh.length || state.expDomain !== domain || state.psdAnswered !== null) return;
+      const mapped = shuffleChoices({ ...mapCanonicalPsd(fresh[0]), domain_id: domain });
+      state.psdActive = mapped;
+      markSeenId(mapped.id);
+      markItemServed(mapped.id);
+      if (state.tab === "exp" && state.expMode === "primary") render();
+    });
   });
   state.psdAnswered = null;
   state.psdHintShown = false;
@@ -398,7 +526,7 @@ if (typeof window !== "undefined") {
 }
 
 function computeFocusMood() {
-  if (state.tab === "exp" && ["primary", "routine", "qforge"].includes(state.expMode)) {
+  if (state.tab === "ap" || (state.tab === "exp" && ["primary", "routine", "qforge"].includes(state.expMode))) {
     return "FOCUS_READING";
   }
   if (
@@ -443,6 +571,10 @@ function runSafeViewTransition(domUpdateFn) {
 
 function navigateTab(nextTab, { pushHistory = true, skipTransition = false } = {}) {
   const valid = VALID_TABS.includes(nextTab) ? nextTab : "hub";
+  if (typeof activeRouteCleanup === "function") {
+    try { activeRouteCleanup(); } catch { /* ignore */ }
+    activeRouteCleanup = null;
+  }
   clearPrimaryLockTimer();
   fxStage.onRouteExit();
   window.VCS_CREATURE_CANVAS_REGISTRY?.destroyAllIn(document.getElementById("vcs-app-root"));
@@ -499,6 +631,7 @@ function celebrateReward(res) {
   if (res.evolved) parts.push(`EVOLVED to Stage ${res.newStage}!`);
   if (res.unlockedBiomeName) parts.push(`Unlocked ${res.unlockedBiomeName} Biome!`);
   if (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length) parts.push(`Unlocked Relic: ${res.newlyUnlockedRelics.join(", ")}!`);
+  if (res.unlockedApexSkins && res.unlockedApexSkins.length) parts.push(`🎓 AP Apex Unlocked: ${res.unlockedApexSkins.join(", ")}!`);
   if (res.earnedHalo) parts.push(`+1 Rare Halo Gem!`);
   if (res.mysteryRelic) parts.push(res.mysteryRelic.title);
   if (res.diminishingNote) showToast(res.diminishingNote, true);
@@ -514,7 +647,12 @@ function saveSessionLocal(profile) {
       localStorage.setItem(GUEST_SESSION_KEY, payload);
       return;
     }
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ studentId: profile.studentId, pinHash: profile.pinHash }));
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      studentId: profile.studentId,
+      pinHash: profile.pinHash,
+      cohort: profile.cohort || "VCS",
+      grade: profile.grade || "6"
+    }));
     localStorage.removeItem(GUEST_SESSION_KEY);
   } catch { /* ignore */ }
 }
@@ -541,15 +679,15 @@ function getCompanionLabel(domainId, creatureSlot) {
 }
 
 /* ==========================================================================
-   ENTRY GATE (VCS FLYING TURTLE + NICKNAME + 3-EMOJI PIN)
+   ENTRY GATE (VCS FLYING TURTLE + COHORT + GRADES 6-12/AP + 3-EMOJI PIN)
    ========================================================================== */
 function renderEntryGate(root) {
   const engine = window.VCS_CREATURE_ENGINE;
   const turtleSvg = engine ? engine.renderFlyingTurtleSvg() : "";
-  const unlocked = isDeviceUnlocked();
+  const unlocked = isDeviceUnlocked(state.authCohort);
   const last = getLastExplorer();
 
-  if (!unlocked) {
+  if (!unlocked && state.authCohort === "VCS") {
     root.innerHTML = `
       <div class="ss-gate-wrap">
         <div class="ss-gate-card" style="text-align:center;">
@@ -558,7 +696,10 @@ function renderEntryGate(root) {
           <h1 class="ss-title">Enter Today's Classroom Code</h1>
           <input type="text" id="gate-code-input" class="ss-input" placeholder="VCS Access Code" style="margin:0.75rem 0;">
           ${state.authError ? `<p style="color:#fb7185;font-size:0.84rem;">${esc(state.authError)}</p>` : ""}
-          <button type="button" class="ss-btn ss-btn--gold" id="gate-code-submit" style="width:100%;">Unlock Device</button>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <button type="button" class="ss-btn ss-btn--gold" id="gate-code-submit" style="width:100%;">Unlock VCS Device</button>
+            <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="gate-switch-public">🌐 Or Continue with Public / Guest Cohort (No Code Needed) &rarr;</button>
+          </div>
         </div>
       </div>
     `;
@@ -568,10 +709,16 @@ function renderEntryGate(root) {
       state.authError = res.ok ? "" : res.error;
       render();
     });
+    root.querySelector("#gate-switch-public")?.addEventListener("click", () => {
+      state.authCohort = "PUBLIC";
+      state.authOverlay = "NATIONAL";
+      state.authError = "";
+      render();
+    });
     return;
   }
 
-  const isUpperSchool = state.authGrade === "9" || state.authGrade === "12";
+  const isUpperSchool = ["9", "10", "11", "12", "AP"].includes(state.authGrade);
   const newCtaLabel = isUpperSchool ? "Create Scholar Profile & Enter" : "Create Explorer Profile & Begin";
 
   root.innerHTML = `
@@ -579,25 +726,32 @@ function renderEntryGate(root) {
       <div class="ss-gate-card">
         <div style="text-align:center;margin-bottom:0.85rem;">
           <div style="max-width:205px;margin:0 auto;">${turtleSvg}</div>
-          <span class="ss-kicker">vcswill.com · Dedicated Social Studies RPG &amp; Inquiry Platform</span>
+          <span class="ss-kicker">vcswill.com · Grades 6–12 &amp; AP Social Studies Mastery RPG</span>
           <h1 class="ss-title" style="font-size:1.65rem;">Vermont Creature School</h1>
-          <p style="margin:0;color:var(--ss-muted);font-size:0.84rem;">Private School Login · Nickname + 3-Emoji PIN (No Email Needed)</p>
+          <p style="margin:0;color:var(--ss-muted);font-size:0.82rem;">Zero-PII Login · Nickname + 3-Emoji PIN (No Email Needed)</p>
         </div>
 
-        <div class="ss-chip-row" style="justify-content:center;">
-          <button type="button" class="ss-chip ${state.authMode === "returning" ? "is-active" : ""}" data-auth-mode="returning">Returning Scholar</button>
-          <button type="button" class="ss-chip ${state.authMode === "new" ? "is-active" : ""}" data-auth-mode="new">New Scholar</button>
+        <div style="margin-bottom:0.65rem;">
+          <div style="font-size:0.72rem;color:var(--ss-muted);text-align:center;margin-bottom:0.35rem;">Choose Cohort &amp; Curriculum View:</div>
+          <div class="ss-chip-row" style="justify-content:center;margin-bottom:0.4rem;">
+            <button type="button" class="ss-chip ${state.authCohort === "VCS" ? "is-active" : ""}" data-auth-cohort="VCS">🌲 Vermont Commons School</button>
+            <button type="button" class="ss-chip ${state.authCohort === "PUBLIC" ? "is-active" : ""}" data-auth-cohort="PUBLIC">🌐 Public / National Cohort</button>
+          </div>
+          <div class="ss-chip-row" style="justify-content:center;margin-bottom:0;">
+            <button type="button" class="ss-chip ${state.authMode === "returning" ? "is-active" : ""}" data-auth-mode="returning">Returning Scholar</button>
+            <button type="button" class="ss-chip ${state.authMode === "new" ? "is-active" : ""}" data-auth-mode="new">New Scholar</button>
+          </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:110px 1fr;gap:0.6rem;margin-bottom:0.75rem;">
+        <div style="display:grid;grid-template-columns:138px 1fr;gap:0.6rem;margin-bottom:0.75rem;">
           <div>
-            <label style="font-size:0.75rem;color:var(--ss-muted);display:block;margin-bottom:0.25rem;">Grade</label>
+            <label for="auth-grade" style="font-size:0.75rem;color:var(--ss-muted);display:block;margin-bottom:0.25rem;">Grade / Track</label>
             <select id="auth-grade" class="ss-select">
-              ${["6", "8", "9", "12"].map((g) => `<option value="${g}" ${state.authGrade === g ? "selected" : ""}>Grade ${g}</option>`).join("")}
+              ${VALID_GRADES.map((g) => `<option value="${g}" ${state.authGrade === g ? "selected" : ""}>${g === "AP" ? "🎓 AP Track" : `Grade ${g}`}</option>`).join("")}
             </select>
           </div>
           <div>
-            <label style="font-size:0.75rem;color:var(--ss-muted);display:block;margin-bottom:0.25rem;">Nickname (Letters &amp; Numbers)</label>
+            <label for="auth-nick" style="font-size:0.75rem;color:var(--ss-muted);display:block;margin-bottom:0.25rem;">Nickname (Letters &amp; Numbers)</label>
             <div style="display:flex;gap:0.4rem;">
               <input id="auth-nick" class="ss-input" maxlength="16" placeholder="${state.authMode === "returning" && last ? esc(last.displayName) : "e.g. MapleFox24"}" value="${esc(state.authNick)}">
               <button type="button" class="ss-btn ss-btn--sm" id="auth-rand-nick" title="Generate random nickname">🎲</button>
@@ -622,16 +776,24 @@ function renderEntryGate(root) {
 
         <div style="display:flex;flex-direction:column;gap:0.5rem;">
           <button type="button" class="ss-btn ss-btn--gold" id="auth-submit-btn" style="width:100%;">
-            ${state.authMode === "new" ? newCtaLabel : "Enter Vermont Creature School"}
+            ${state.authMode === "new" ? newCtaLabel : "Enter Mastery Platform"}
           </button>
           <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="auth-guest-btn">
-            Explore as Guest (No Cloud Save) &rarr;
+            Explore as Public / Guest (Instant Play, No Cloud Save) &rarr;
           </button>
         </div>
       </div>
     </div>
   `;
 
+  root.querySelectorAll("[data-auth-cohort]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.authCohort = btn.dataset.authCohort;
+      state.authOverlay = state.authCohort === "VCS" ? "VCS" : "NATIONAL";
+      state.authError = "";
+      render();
+    });
+  });
   root.querySelectorAll("[data-auth-mode]").forEach((btn) => {
     btn.addEventListener("click", () => { state.authMode = btn.dataset.authMode; state.authError = ""; render(); });
   });
@@ -659,7 +821,9 @@ function renderEntryGate(root) {
       nickname: state.authNick,
       pinArray: state.authPin,
       grade: state.authGrade,
-      mode: state.authMode
+      mode: state.authMode,
+      cohort: state.authCohort,
+      schoolOverlay: state.authOverlay
     });
     if (!res.ok) {
       state.authError = res.error || "Could not sign in.";
@@ -668,7 +832,7 @@ function renderEntryGate(root) {
     }
     hideEntryGateCleanly(root);
     state.profile = res.profile;
-    state.expGrade = res.profile.grade || "6";
+    state.expGrade = res.profile.grade === "AP" ? "12" : (res.profile.grade || "6");
     state.sanctumCreatureId = res.profile.activeCreatureId || "geo";
     state.authError = "";
     applyTheme(res.profile.theme);
@@ -677,24 +841,60 @@ function renderEntryGate(root) {
     if (res.profile._justMigratedFounder) {
       showToast("🏛️ Founder's Relic Awarded! Legacy progress archived safely + Bonus Coins!", false);
     }
-    navigateTab("hub", { skipTransition: true });
+    navigateTab(res.profile.grade === "AP" ? "ap" : "hub", { skipTransition: true });
   });
 
   root.querySelector("#auth-guest-btn")?.addEventListener("click", () => {
     hideEntryGateCleanly(root);
-    state.profile = createGuestProfile(state.authGrade);
-    state.expGrade = state.profile.grade || "6";
+    state.profile = createGuestProfile(state.authGrade, "PUBLIC", state.authOverlay);
+    state.expGrade = state.profile.grade === "AP" ? "12" : (state.profile.grade || "6");
     state.sanctumCreatureId = state.profile.activeCreatureId || "geo";
     applyTheme(state.profile.theme);
     saveSessionLocal(state.profile);
     engine?.playSfx("hit");
-    navigateTab("hub", { skipTransition: true });
+    navigateTab(state.profile.grade === "AP" ? "ap" : "hub", { skipTransition: true });
   });
 }
 
 /* ==========================================================================
-   TAB 1: COMMAND HUB
+   TAB 1: COMMAND HUB (WITH UNIFIED PATHWAY TO MASTERY BAR & AP PORTAL)
    ========================================================================== */
+function renderPathwayToMasteryBanner(p) {
+  const pw = getPathwayToMastery(p);
+  const gradeLabel = pw.grade === "AP" ? "AP Mastery Track" : `Grade ${pw.grade}`;
+  const overlayLabel = (p.schoolOverlay || "VCS") === "VCS" ? "Vermont Commons School Overlay" : "National Standard View";
+  return `
+    <section class="ss-card ss-card--gold" id="ss-pathway-bar" style="margin-bottom:1rem;padding:0.9rem 1.05rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
+        <div>
+          <span class="ss-kicker">Unified Pathway to Mastery · ${esc(gradeLabel)} · ${esc(overlayLabel)}</span>
+          <h3 style="margin:0.1rem 0 0;font-size:1rem;">Overall Pathway Mastery: <span style="color:#fde047;">${pw.overallPct}%</span></h3>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <span class="ss-badge ss-badge--c3">5 Domains: ${pw.domainMasteryPct}%</span>
+          <span class="ss-badge ss-badge--bloom">Bloom Tier: L${pw.highestBloomTier}/6</span>
+          <span class="ss-badge ss-badge--prov">Creature Stage: ${pw.maxCreatureStage}/5${pw.apApexCount ? ` · 🎓 ${pw.apApexCount} AP Apex` : ""}</span>
+          <span class="ss-badge" style="border-color:#fb7185;color:#fda4af;" title="Earned from ${esc(gradeLabel)} work to prevent lower-grade XP farming">⚔️ Boss Readiness: ${pw.bossReadinessPct}%</span>
+        </div>
+      </div>
+      <div class="ss-bar-track" style="height:10px;margin-bottom:0.65rem;">
+        <div class="ss-bar-fill" style="width:${pw.overallPct}%;background:linear-gradient(90deg,#2dd4bf,#38bdf8,#facc15);"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0.45rem;">
+        ${pw.domainBreakdown.map((d) => `
+          <div style="padding:0.4rem 0.55rem;border-radius:9px;background:rgba(15,23,42,0.72);border:1px solid var(--ss-border);font-size:0.73rem;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.2rem;">
+              <strong>${esc(d.name)}</strong>
+              <span style="color:#5eead4;">${d.pct}%</span>
+            </div>
+            <div class="ss-bar-track" style="height:5px;"><div class="ss-bar-fill" style="width:${d.pct}%;"></div></div>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+  `;
+}
+
 function renderCommandHub() {
   const p = state.profile;
   const engine = window.VCS_CREATURE_ENGINE;
@@ -706,6 +906,7 @@ function renderCommandHub() {
   const dispName = getCompanionLabel(cId, cSlot);
   const branchObj = cSlot.branch ? cMeta.branches[cSlot.branch] : null;
   const rank = getScholarRank(p.xp);
+  const activeApex = AP_APEX_SKINS.find((s) => s.id === p.apProgress?.equippedApexSkin) || null;
   const svg = engine
     ? engine.renderCreatureSvg(cId, {
         stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
@@ -730,11 +931,16 @@ function renderCommandHub() {
       </div>
     ` : ""}
 
+    ${renderPathwayToMasteryBanner(p)}
+
     <div class="ss-grid-hub">
       <section class="ss-card ${frameCls}">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.5rem;">
           <span class="ss-kicker">${rank.icon} ${esc(rank.title)} · Tap Creature to Interact</span>
-          <span class="ss-badge ss-badge--c3">Stage ${cSlot.stage} / 5</span>
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+            ${activeApex ? `<span class="ss-badge ss-badge--prov" style="border-color:${activeApex.color};color:${activeApex.color};">${activeApex.icon} ${esc(activeApex.name)}</span>` : ""}
+            <span class="ss-badge ss-badge--c3">Stage ${cSlot.stage} / 5</span>
+          </div>
         </div>
         <div class="ss-creature-stage ss-hero-glass" data-parallax-stage title="${esc(cMeta.tooltipLore)}">
           <div class="vcs-parallax-hero vcs-vt-hero">${svg}</div>
@@ -794,6 +1000,17 @@ function renderCommandHub() {
             </button>
           </section>
         ` : ""}
+
+        <section class="ss-card" style="background:linear-gradient(135deg, rgba(126,34,206,0.26), rgba(30,64,175,0.22));border-color:rgba(192,132,252,0.48);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="ss-kicker">10 College Board CED Courses</span>
+              <h3 style="margin:0.1rem 0 0.2rem;font-size:1.02rem;">🎓 Enter the AP Mastery Arena</h3>
+              <p style="margin:0;font-size:0.79rem;color:var(--ss-muted);">Stimulus MCQs, timed SAQ/DBQ/LEQ Rubric Workshops, FSRS CED Decks &amp; AP Apex Halos.</p>
+            </div>
+            <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" data-nav-go="ap">Launch AP &rarr;</button>
+          </div>
+        </section>
 
         <section class="ss-card" style="background:linear-gradient(135deg, rgba(15,118,110,0.28), rgba(14,165,233,0.18));border-color:rgba(45,212,191,0.45);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
@@ -912,6 +1129,21 @@ function renderExpActivityPanel() {
           </div>
           <span style="font-size:0.8rem;color:var(--ss-muted);">Q ${state.qcIdx + 1} / ${list.length} · Keys 1–4</span>
         </div>
+        ${q.stimulus && q.stimulus.excerpt ? `
+          <div class="ss-source-box" style="margin-bottom:0.65rem;">
+            <strong style="font-size:0.8rem;color:#fde047;">${esc(q.stimulus.title || "Source Excerpt")}</strong>
+            ${q.stimulus.author || q.stimulus.date ? `<div style="font-size:0.72rem;color:var(--ss-muted);">${esc([q.stimulus.author, q.stimulus.date].filter(Boolean).join(" · "))}</div>` : ""}
+            <blockquote>"${esc(q.stimulus.excerpt)}"</blockquote>
+          </div>
+        ` : ""}
+        ${Array.isArray(q.plain_language_glossary) && q.plain_language_glossary.length ? `
+          <details class="ss-source-box" style="margin-bottom:0.65rem;border-left-color:#2dd4bf;">
+            <summary style="cursor:pointer;font-size:0.76rem;font-weight:700;color:#5eead4;">📖 Plain-Language Glossary (${q.plain_language_glossary.length} Terms)</summary>
+            <div style="margin-top:0.35rem;display:grid;gap:0.25rem;font-size:0.76rem;">
+              ${q.plain_language_glossary.map((g) => `<div><strong style="color:#fde047;">${esc(g.term)}:</strong> ${esc(g.definition)}</div>`).join("")}
+            </div>
+          </details>
+        ` : ""}
         <h3 style="margin:0.2rem 0 0.85rem;font-size:1.06rem;line-height:1.45;">${esc(q.prompt)}</h3>
         ${(state.profile.perks?.hint5050 || 0) > 0 && state.qcAnswered === null && !state.qcEliminated.length ? `
           <button type="button" class="ss-btn ss-btn--sm" style="margin-bottom:0.7rem;" id="qc-use-5050">🛡️ Use 50/50 Shield (${state.profile.perks.hint5050})</button>
@@ -1014,6 +1246,19 @@ function renderExpActivityPanel() {
           </div>
         </div>
 
+        ${Array.isArray(item.plain_language_glossary) && item.plain_language_glossary.length ? `
+          <details class="ss-source-box" style="margin-bottom:0.65rem;border-left-color:#2dd4bf;">
+            <summary style="cursor:pointer;font-size:0.78rem;font-weight:700;color:#5eead4;">📖 Plain-Language Glossary Scaffold (${item.plain_language_glossary.length} Terms)</summary>
+            <div style="margin-top:0.4rem;display:grid;gap:0.28rem;font-size:0.78rem;">
+              ${item.plain_language_glossary.map((g) => `<div><strong style="color:#fde047;">${esc(g.term)}:</strong> ${esc(g.definition)}</div>`).join("")}
+            </div>
+          </details>
+        ` : ""}
+
+        <div style="display:flex;justify-content:flex-end;margin-bottom:0.5rem;">
+          <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="psd-attach-pz-btn">💡 Run Harvard Project Zero Routine on this Source</button>
+        </div>
+
         ${state.psdHintShown ? `<div style="font-size:0.82rem;color:#fde047;margin-bottom:0.6rem;">🔍 Magnifier Clue (${esc(item.historical_thinking || "Sourcing")}): Compare <strong>${esc(item.sourceA?.meta || item.sourceA?.label || "Source A")}</strong> against <strong>${esc(item.sourceB?.meta || item.sourceB?.label || "Source B")}</strong> — note who wrote each source, when, and what tension connects them.</div>` : ""}
         <p style="font-weight:700;margin:0.35rem 0 0.65rem;">${esc(item.prompt)}</p>
         ${locked ? `<div id="psd-lock-banner" style="font-size:0.78rem;color:#fde047;margin-bottom:0.5rem;">⏳ Close-Reading Lock (${(state.psdLockRemaining / 1000).toFixed(1)}s) — Examine both primary sources before answering...</div>` : ""}
@@ -1041,7 +1286,8 @@ function renderExpActivityPanel() {
   /* 4. QUESTION FORGE */
   if (state.expMode === "qforge") {
     const domainPrompts = QUESTION_FORGE_PROMPTS.filter((q) => q.domain_id === state.expDomain);
-    const item = (domainPrompts.length ? domainPrompts : QUESTION_FORGE_PROMPTS)[state.qfIdx % Math.max(1, domainPrompts.length)];
+    const qfList = domainPrompts.length ? domainPrompts : QUESTION_FORGE_PROMPTS;
+    const item = qfList[state.qfIdx % Math.max(1, qfList.length)];
     const checkedCount = state.qfChecks.filter(Boolean).length;
     const trimmedQf = state.qfText.trim();
     const wordCount = trimmedQf ? trimmedQf.split(/\s+/).length : 0;
@@ -1155,18 +1401,20 @@ function renderExpZone() {
   const isGeoPortal = state.expDomain === "geo";
   const activityHtml = isGeoPortal ? renderGeoSmartPortalCard() : renderExpActivityPanel();
   const bloomHtml = renderBloomsPyramidWidget();
+  const overlayTag = (state.profile?.schoolOverlay || "VCS") === "VCS" ? "🌲 VCS Overlay" : "🌐 National Standard";
   return `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
       <div>
-        <span class="ss-kicker">EXP Zone · Study, Sourcing &amp; Inquiry Engine</span>
-        <h2 class="ss-title" style="margin:0;">6 Social Studies Domains &amp; Thinking Routines</h2>
+        <span class="ss-kicker">EXP Zone · Grades 6–12 Study, Sourcing &amp; Inquiry Engine · ${overlayTag}</span>
+        <h2 class="ss-title" style="margin:0;">Social Studies Domains &amp; Thinking Routines</h2>
       </div>
       <div class="ss-chip-row" style="margin:0;">
-        ${["6", "8", "9", "12", "All"].map((g) => `
+        ${["6", "7", "8", "9", "10", "11", "12", "All"].map((g) => `
           <button type="button" class="ss-chip ${state.expGrade === g ? "is-active" : ""}" data-exp-grade="${g}">
-            ${g === "All" ? "🔥 Show All Grades (Challenge +25% EXP)" : `Gr. ${g}`}
+            ${g === "All" ? "🔥 All Grades (+25% EXP)" : `Gr. ${g}`}
           </button>
         `).join("")}
+        <button type="button" class="ss-chip" data-nav-go="ap">🎓 AP Arena →</button>
       </div>
     </div>
 
@@ -1429,15 +1677,20 @@ function renderTrophyAndShop() {
   const header = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:1rem;">
       <div>
-        <span class="ss-kicker">Mastery Diagnostics, Accolades &amp; Archival Armory</span>
-        <h2 class="ss-title" style="margin:0;">Trophy Room &amp; Accessory Shop</h2>
+        <span class="ss-kicker">Project Zero Studio, Multi-Framework Standards, Accolades &amp; Archival Armory</span>
+        <h2 class="ss-title" style="margin:0;">Skills Hub, Trophy Room &amp; Shop</h2>
       </div>
       <div class="ss-chip-row" style="margin:0;">
-        <button type="button" class="ss-chip ${state.trophyShopSub === "trophy" ? "is-active" : ""}" data-ts-sub="trophy">🏆 Standards Trophy Room</button>
+        <button type="button" class="ss-chip ${state.trophyShopSub === "skills" ? "is-active" : ""}" data-ts-sub="skills">💡 Skills Hub &amp; Standards</button>
+        <button type="button" class="ss-chip ${state.trophyShopSub === "trophy" ? "is-active" : ""}" data-ts-sub="trophy">🏆 Trophy Room &amp; Bounties</button>
         <button type="button" class="ss-chip ${state.trophyShopSub === "shop" ? "is-active" : ""}" data-ts-sub="shop">🛍️ Accessory &amp; Perks Shop (28)</button>
       </div>
     </div>
   `;
+
+  if (state.trophyShopSub === "skills") {
+    return `${header}<div id="ss-skills-hub-mount"></div>`;
+  }
 
   if (state.trophyShopSub === "trophy") {
     const bounties = getNeedsWorkBounties(p);
@@ -1737,6 +1990,23 @@ function renderTeacherDrawer() {
           })()}
         </div>
 
+        <div class="ss-card" style="margin-bottom:0.9rem;">
+          <span class="ss-kicker">Universal Shards IndexedDB Cache &amp; Offline Sync Queue</span>
+          ${(() => {
+            const cd = getCacheDiagnostics();
+            const oq = getOfflineQueueStatus();
+            return `
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.3rem 0.6rem;font-size:0.75rem;margin:0.4rem 0 0.6rem;">
+                <div>Schema Ver: <strong style="color:#38bdf8;">${esc(cd.schemaVersion || "unloaded")}</strong></div>
+                <div>Cached Shards: <strong style="color:#4ade80;">${cd.memoryShardCount || 0} loaded</strong></div>
+                <div>IndexedDB: <strong>${cd.indexedDbSupported ? "Active" : "Memory Only"}</strong></div>
+                <div>Offline Queue: <strong style="color:${oq.pendingCount ? "#fde047" : "#4ade80"};">${oq.pendingCount} pending (${oq.online ? "Online" : "Offline"})</strong></div>
+              </div>
+              <button type="button" class="ss-btn ss-btn--sm" id="teacher-flush-queue">☁️ Sync Offline Queue Now</button>
+            `;
+          })()}
+        </div>
+
         <button type="button" class="ss-btn ss-btn--gold" style="width:100%;" id="teacher-open-full">Open Full Firebase Teacher Admin &rarr;</button>
       </div>
     </div>
@@ -1768,6 +2038,10 @@ async function ensureBossDataLoaded() {
 function render() {
   const root = document.getElementById("vcs-app-root");
   if (!root) return;
+  if (typeof activeRouteCleanup === "function") {
+    try { activeRouteCleanup(); } catch { /* ignore */ }
+    activeRouteCleanup = null;
+  }
   window.VCS_CREATURE_CANVAS_REGISTRY?.destroyAllIn(root);
 
   if (!state.profile) {
@@ -1784,6 +2058,8 @@ function render() {
   const calmOn = fxStage.governor.calmFx;
   const isObsidian = (p.theme || "vibrant-arcane") === "obsidian-vanguard";
   const streakCls = (p.streak || 0) >= 10 ? "ss-streak--mythic" : (p.streak || 0) >= 5 ? "ss-streak--blaze" : (p.streak || 0) >= 3 ? "ss-streak--hot" : "";
+  const isVcsOverlay = (p.schoolOverlay || "VCS") === "VCS";
+  const syncStatus = getOfflineQueueStatus();
 
   fxStage.setMood(computeFocusMood());
   fxStage.setBiomeAtmosphere(p.creatures?.geo?.biomeSkin || "default");
@@ -1791,9 +2067,10 @@ function render() {
   let bodyHtml = "";
   if (state.tab === "hub") bodyHtml = renderCommandHub();
   else if (state.tab === "exp") bodyHtml = renderExpZone();
+  else if (state.tab === "ap") bodyHtml = `<div id="ss-ap-mount"></div>`;
   else if (state.tab === "geo") bodyHtml = `<div id="ss-geo-mount"></div>`;
   else if (state.tab === "sanctum") bodyHtml = renderCreatureSanctum();
-  else if (state.tab === "bosses") bodyHtml = `<div id="ss-boss-mount"><p style="color:var(--ss-muted);">Summoning VCS Faculty Guardians...</p></div>`;
+  else if (state.tab === "bosses") bodyHtml = `<div id="ss-boss-mount"><p style="color:var(--ss-muted);">Summoning Disciplinary Guardians...</p></div>`;
   else bodyHtml = renderTrophyAndShop();
 
   root.innerHTML = `
@@ -1802,14 +2079,23 @@ function render() {
         <span style="font-size:1.5rem;" aria-hidden="true">🐢</span>
         <div>
           <h1 class="ss-brand-title">Vermont Creature School</h1>
-          <span class="ss-brand-sub">Social Studies Edition · ${esc(p.displayName)} (Gr. ${esc(p.grade)})</span>
+          <span class="ss-brand-sub">${isVcsOverlay ? "VCS Overlay" : "National Standard"} · ${esc(p.displayName)} (${p.grade === "AP" ? "AP Track" : `Gr. ${esc(p.grade)}`})</span>
         </div>
       </div>
       <div class="ss-hud-bar">
+        <select id="ss-grade-switcher" class="ss-select ss-grade-switcher" aria-label="Switch Grade or AP Track" title="Switch Grade / AP Track">
+          ${VALID_GRADES.map((g) => `<option value="${g}" ${String(p.grade) === g ? "selected" : ""}>${g === "AP" ? "🎓 AP Track" : `Gr. ${g}`}</option>`).join("")}
+        </select>
+        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-overlay-toggle" title="Switch between National Standard & Vermont Commons School Overlay">
+          ${isVcsOverlay ? "🌲 VCS" : "🌐 National"}
+        </button>
         <span class="ss-pill ss-pill--teal">LVL ${level} · ${p.xp} EXP</span>
         <span class="ss-pill ss-pill--gold">🪙 ${p.coins}</span>
         <span class="ss-pill ss-pill--violet">💎 ${(p.halos || []).length}</span>
         <span class="ss-pill ss-pill--rose ${streakCls}">🔥 ${p.streak}d</span>
+        <button type="button" class="ss-sync-pill ${syncStatus.pendingCount > 0 ? "is-queued" : ""}" id="ss-sync-pill" title="Cloud Sync & Offline Queue Status">
+          ${syncStatus.pendingCount > 0 ? `📡 ${syncStatus.pendingCount} Queued` : (syncStatus.online ? "☁️ Synced" : "📴 Offline Ready")}
+        </button>
         <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-calm-btn" aria-pressed="${calmOn}" title="Toggle Calm FX (Eco / Classroom Reduced Motion)">${calmOn ? "🌿 Calm ON" : "✨ FX"}</button>
         <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-theme-btn" title="Switch HUD Theme">${isObsidian ? "🌌 Obsidian" : "🧭 Cartographer"}</button>
         <span class="ss-vol-wrap">
@@ -1824,18 +2110,19 @@ function render() {
     <nav class="ss-nav" aria-label="Primary Navigation">
       <button type="button" class="ss-nav-btn ${state.tab === "hub" ? "is-active" : ""}" data-nav-go="hub">🏠 Command Hub</button>
       <button type="button" class="ss-nav-btn ${state.tab === "exp" ? "is-active" : ""}" data-nav-go="exp">📚 EXP Zone</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "ap" ? "is-active" : ""}" data-nav-go="ap">🎓 AP Arena</button>
       <button type="button" class="ss-nav-btn ${state.tab === "geo" ? "is-active" : ""}" data-nav-go="geo">🧭 GEO Zone</button>
       <button type="button" class="ss-nav-btn ${state.tab === "sanctum" ? "is-active" : ""}" data-nav-go="sanctum">🐉 Creature Sanctum</button>
       <button type="button" class="ss-nav-btn ${state.tab === "bosses" ? "is-active" : ""}" data-nav-go="bosses">⚔️ Boss Arena</button>
-      <button type="button" class="ss-nav-btn ${state.tab === "trophy-shop" ? "is-active" : ""}" data-nav-go="trophy-shop">🏆 Trophy Room &amp; Shop</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "trophy-shop" ? "is-active" : ""}" data-nav-go="trophy-shop">🏆 Skills, Trophy &amp; Shop</button>
     </nav>
 
     <main class="ss-main">${bodyHtml}</main>
     <footer class="ss-footer" aria-label="Vermont Creature School Footer">
-      <span>Vermont Creature School · Social Studies Edition (<strong>vcswill.com</strong>)</span>
+      <span>Vermont Creature School · Grades 6–12 &amp; AP Social Studies Platform (<strong>vcswill.com</strong>)</span>
       <span style="display:flex;gap:1rem;flex-wrap:wrap;">
         <a href="classroom.html">Class Screen Projector</a>
-        <span>Private School Login · No Email Stored</span>
+        <span>Zero-PII Login (${esc(p.cohort || "VCS")} Cohort) · Public Domain &amp; Open Access OER</span>
       </span>
     </footer>
     ${renderTeacherDrawer()}
@@ -1852,6 +2139,55 @@ function render() {
       navigateTab(btn.dataset.navGo);
     });
   });
+
+  /* Persistent Grade / Track Switcher (6-12 + AP) */
+  root.querySelector("#ss-grade-switcher")?.addEventListener("change", (e) => {
+    const nextGrade = String(e.target.value);
+    if (!VALID_GRADES.includes(nextGrade)) return;
+    state.profile.grade = nextGrade;
+    state.expGrade = nextGrade === "AP" ? "12" : nextGrade;
+    state.profile.theme = ["9", "10", "11", "12", "AP"].includes(nextGrade) ? "obsidian-vanguard" : "vibrant-arcane";
+    applyTheme(state.profile.theme);
+    saveSessionLocal(state.profile);
+    bufferStudentProgress(state.profile);
+    if (nextGrade === "AP") {
+      showToast("🎓 Switched to AP Mastery Track!");
+      navigateTab("ap");
+      return;
+    }
+    loadGradeShard(nextGrade).catch(() => {});
+    if (state.tab === "exp") {
+      if (state.expMode === "quickcheck") startQuickCheckRound();
+      if (state.expMode === "primary") startPrimarySourceCase();
+    }
+    showToast(`Switched active track to Grade ${nextGrade}`);
+    render();
+  });
+
+  /* Persistent School Overlay Toggle (VCS <-> National Standard) */
+  root.querySelector("#ss-overlay-toggle")?.addEventListener("click", () => {
+    const nextOverlay = (state.profile.schoolOverlay || "VCS") === "VCS" ? "NATIONAL" : "VCS";
+    state.profile.schoolOverlay = nextOverlay;
+    saveSessionLocal(state.profile);
+    bufferStudentProgress(state.profile);
+    if (state.tab === "exp") {
+      if (state.expMode === "quickcheck") startQuickCheckRound();
+      if (state.expMode === "primary") startPrimarySourceCase();
+    }
+    showToast(nextOverlay === "VCS" ? "🌲 Vermont Commons School Overlay Active" : "🌐 National Standard View Active");
+    render();
+  });
+
+  /* Offline Write Queue Sync Trigger */
+  const handleFlushQueue = async () => {
+    const res = await flushOfflineWriteQueue();
+    if (res.flushed > 0) showToast(`☁️ Synced ${res.flushed} queued update(s) to cloud!`);
+    else if (res.remaining > 0) showToast(`📡 Still offline — ${res.remaining} update(s) safely buffered.`, true);
+    else showToast("☁️ All student progress is up to date!");
+    render();
+  };
+  root.querySelector("#ss-sync-pill")?.addEventListener("click", handleFlushQueue);
+  root.querySelector("#teacher-flush-queue")?.addEventListener("click", handleFlushQueue);
 
   /* Visual + Audio Companion Tap Feedback (works even when sound is muted) */
   root.querySelectorAll('[data-vcs-creature-interactive="true"]').forEach((svgEl) => {
@@ -1898,6 +2234,10 @@ function render() {
   });
 
   root.querySelector("#ss-logout-btn")?.addEventListener("click", async () => {
+    if (typeof activeRouteCleanup === "function") {
+      try { activeRouteCleanup(); } catch { /* ignore */ }
+      activeRouteCleanup = null;
+    }
     clearPrimaryLockTimer();
     fxStage.onRouteExit();
     await flushStudentProgress(state.profile, "sign_out");
@@ -2111,8 +2451,20 @@ function render() {
       const sfTags = rawSfTags.length ? rawSfTags : getDefaultSubfieldTags(state.expDomain);
       const qIds = list.map((q) => q.id).filter(Boolean);
       const maxBloom = Math.max(2, ...list.map((q) => Number(q.bloom_level) || 2));
+      const mergedStandards = {};
+      for (const item of list) {
+        if (item.standards_alignments && typeof item.standards_alignments === "object") {
+          for (const [fw, codes] of Object.entries(item.standards_alignments)) {
+            if (!Array.isArray(codes)) continue;
+            mergedStandards[fw] = Array.from(new Set([...(mergedStandards[fw] || []), ...codes]));
+          }
+        }
+      }
       const res = recordActivityCompletion(state.profile, {
         domainId: state.expDomain,
+        coreDomain: list[0]?.core_domain || null,
+        activityGrade: state.expGrade === "All" ? state.profile.grade : state.expGrade,
+        standardsAlignments: Object.keys(mergedStandards).length ? mergedStandards : null,
         activityKey: `qc-${state.expDomain}-${state.expGrade}`,
         activityType: "quickcheck",
         bloomLevel: maxBloom,
@@ -2181,15 +2533,17 @@ function render() {
     const card = deck.cards[safeIdx];
     state.profile.studyProgress.deckBuckets[card.id] = "mastered";
     const res = recordActivityCompletion(state.profile, {
-      domainId: state.expDomain, activityKey: `deck-${card.id}`, activityType: "deck",
+      domainId: state.expDomain,
+      activityGrade: state.expGrade === "All" ? state.profile.grade : state.expGrade,
+      activityKey: `deck-${card.id}`, activityType: "deck",
       bloomLevel: 1, c3Dimension: "D2", rightCount: 1, totalCount: 1, baseXp: 15, baseCoins: 8,
       subfieldTags: getDefaultSubfieldTags(state.expDomain)
     });
     celebrateReward(res);
     state.deckIdx = (safeIdx + 1) % deck.cards.length;
     state.deckFlipped = false;
-    await flushStudentProgress(state.profile, "activity_complete");
     render();
+    flushStudentProgress(state.profile, "activity_complete").catch(() => {});
   });
 
   /* Primary Source Detective Handlers */
@@ -2200,6 +2554,20 @@ function render() {
     bufferStudentProgress(state.profile);
     render();
   });
+  root.querySelector("#psd-attach-pz-btn")?.addEventListener("click", () => {
+    const item = state.psdActive;
+    if (!item) return;
+    state.skillsAttachedSource = {
+      id: item.id,
+      title: item.title || item.sourceA?.label || "Primary Source",
+      author: item.sourceA?.meta || item.source_provenance?.badge || "",
+      excerpt: item.sourceA?.excerpt || "",
+      recommendedRoutineId: item.pz_routine_id || "pz-see-think-wonder",
+      standards_alignments: item.standards_alignments || null
+    };
+    state.trophyShopSub = "skills";
+    navigateTab("trophy-shop");
+  });
   root.querySelectorAll("[data-psd-choice]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = state.psdActive;
@@ -2208,8 +2576,12 @@ function render() {
       state.psdAnswered = ci;
       const ok = ci === item.answerIndex;
       const res = recordActivityCompletion(state.profile, {
-        domainId: state.expDomain, activityKey: item.id, activityType: "primary",
-        bloomLevel: 4, c3Dimension: "D3", rightCount: ok ? 1 : 0, totalCount: 1,
+        domainId: state.expDomain,
+        coreDomain: item.core_domain || null,
+        activityGrade: state.expGrade === "All" ? state.profile.grade : state.expGrade,
+        standardsAlignments: item.standards_alignments || null,
+        activityKey: item.id, activityType: "primary",
+        bloomLevel: item.bloom_level || 4, c3Dimension: "D3", rightCount: ok ? 1 : 0, totalCount: 1,
         baseXp: 65, baseCoins: 35, isBounty: state.expIsBounty,
         subfieldTags: (item.subfield_tags && item.subfield_tags.length) ? item.subfield_tags : getDefaultSubfieldTags(state.expDomain)
       });
@@ -2253,7 +2625,11 @@ function render() {
       ...(state.profile.studyProgress.forgedQuestions || [])
     ].slice(0, 20);
     const res = recordActivityCompletion(state.profile, {
-      domainId: state.expDomain, activityKey: `qf-${state.expDomain}-${state.qfIdx}`, activityType: "qforge",
+      domainId: state.expDomain,
+      coreDomain: "Inquiry & Skills",
+      activityGrade: state.expGrade === "All" ? state.profile.grade : state.expGrade,
+      standardsAlignments: { c3: ["D1.1.6-8", "D1.1.9-12"] },
+      activityKey: `qf-${state.expDomain}-${state.qfIdx}`, activityType: "qforge",
       bloomLevel: 6, c3Dimension: "D1", rightCount: 1, totalCount: 1, baseXp: 60, baseCoins: 40,
       subfieldTags: getDefaultSubfieldTags(state.expDomain)
     });
@@ -2285,7 +2661,11 @@ function render() {
       ...(state.profile.studyProgress.savedRoutines || [])
     ].slice(0, 20);
     const res = recordActivityCompletion(state.profile, {
-      domainId: state.expDomain, activityKey: routine.id, activityType: "routine",
+      domainId: state.expDomain,
+      coreDomain: "Inquiry & Skills",
+      activityGrade: state.expGrade === "All" ? state.profile.grade : state.expGrade,
+      standardsAlignments: { c3: ["D3.3.6-8", "D3.3.9-12"] },
+      activityKey: routine.id, activityType: "routine",
       bloomLevel: routine.bloom_level || 5, c3Dimension: routine.c3_dimension || "D3",
       rightCount: 1, totalCount: 1, baseXp: 60, baseCoins: 40,
       subfieldTags: getDefaultSubfieldTags(state.expDomain)
@@ -2295,6 +2675,47 @@ function render() {
     flushStudentProgress(state.profile, "activity_complete");
   });
   root.querySelector("#pz-reset-btn")?.addEventListener("click", () => { state.pzSubmitted = false; state.pzInputs = {}; render(); });
+
+  /* Helper to live-refresh HUD pills without tearing down mounted sub-arenas */
+  const syncHudPills = () => {
+    const pills = document.querySelectorAll(".ss-hud-bar .ss-pill");
+    if (pills[0]) pills[0].textContent = `LVL ${1 + Math.floor((state.profile.xp || 0) / 200)} · ${state.profile.xp} EXP`;
+    if (pills[1]) pills[1].textContent = `🪙 ${state.profile.coins}`;
+    if (pills[2]) pills[2].textContent = `💎 ${(state.profile.halos || []).length}`;
+  };
+
+  /* AP Mastery Arena Mount */
+  if (state.tab === "ap") {
+    const apHost = root.querySelector("#ss-ap-mount");
+    const handle = mountApMasteryArena({
+      hostEl: apHost,
+      profile: state.profile,
+      initialCourseId: state.apCourseId || AP_COURSE_CATALOG[3].id,
+      onActivityComplete: async (payload) => {
+        if (payload.courseId) state.apCourseId = payload.courseId;
+        const res = recordActivityCompletion(state.profile, {
+          ...payload,
+          subfieldTags: getDefaultSubfieldTags(payload.domainId || "us_conflict")
+        });
+        celebrateReward(res);
+        syncHudPills();
+        await flushStudentProgress(state.profile, "activity_complete");
+      },
+      onLaunchProjectZero: (sourcePayload) => {
+        state.skillsAttachedSource = sourcePayload;
+        state.trophyShopSub = "skills";
+        navigateTab("trophy-shop");
+      },
+      onEquipApexSkin: (skinId) => {
+        state.profile.apProgress = state.profile.apProgress || { mcqRight: 0, mcqTotal: 0, frqsCompleted: 0, coursesStudied: [], fsrsCards: {}, apexSkins: [], equippedApexSkin: null };
+        state.profile.apProgress.equippedApexSkin = state.profile.apProgress.equippedApexSkin === skinId ? null : skinId;
+        showToast(state.profile.apProgress.equippedApexSkin ? "🎓 AP Apex Halo Equipped!" : "AP Apex Halo unequipped.");
+        flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
+      },
+      onNotify: (msg, warn) => showToast(msg, Boolean(warn))
+    });
+    activeRouteCleanup = handle?.destroy || null;
+  }
 
   /* GEO Smart Portal Deep-Link Presets & Teacher Manifest Reload */
   root.querySelectorAll("[data-geo-portal-preset]").forEach((btn) => {
@@ -2330,9 +2751,12 @@ function render() {
       hostEl: geoHost,
       profile: state.profile,
       preset: presetToUse,
-      onGeoComplete: async (payload) => {
+      onGeoComplete: (payload) => {
         const res = recordActivityCompletion(state.profile, {
           domainId: "geo",
+          coreDomain: "Geography",
+          activityGrade: state.profile.grade || "6",
+          standardsAlignments: { ngs: ["NGS.1", "NGS.3"], c3: ["D2.Geo.1.6-8", "D2.Geo.2.9-12"] },
           activityKey: payload.activityKey,
           activityType: "geo",
           bloomLevel: payload.bloomLevel || 3,
@@ -2345,11 +2769,8 @@ function render() {
           subfieldTags: getDefaultSubfieldTags("geo")
         });
         celebrateReward(res);
-        await flushStudentProgress(state.profile, "activity_complete");
-        const pills = document.querySelectorAll(".ss-hud-bar .ss-pill");
-        if (pills[0]) pills[0].textContent = `LVL ${1 + Math.floor((state.profile.xp || 0) / 200)} · ${state.profile.xp} EXP`;
-        if (pills[1]) pills[1].textContent = `🪙 ${state.profile.coins}`;
-        if (pills[2]) pills[2].textContent = `💎 ${(state.profile.halos || []).length}`;
+        syncHudPills();
+        flushStudentProgress(state.profile, "activity_complete").catch(() => {});
       },
       onLaunchClassicGeo: openClassicGeoOverlay,
       onOpenSanctum: (id) => { state.sanctumCreatureId = id; navigateTab("sanctum"); }
@@ -2380,13 +2801,13 @@ function render() {
       render();
     });
   });
-  root.querySelector("#sanctum-rename-btn")?.addEventListener("click", async () => {
+  root.querySelector("#sanctum-rename-btn")?.addEventListener("click", () => {
     const raw = (root.querySelector("#sanctum-rename-input")?.value || "").trim().replace(/\s+/g, " ");
     if (!raw) {
       state.profile.creatures[state.sanctumCreatureId].customName = "";
-      await flushStudentProgress(state.profile, "shop_or_evolution");
       showToast("Companion name reset to default.");
       render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
       return;
     }
     if (raw.length < 2 || raw.length > 20 || !/^[a-zA-Z0-9][a-zA-Z0-9 -]*[a-zA-Z0-9]$/.test(raw)) {
@@ -2394,51 +2815,51 @@ function render() {
       return;
     }
     state.profile.creatures[state.sanctumCreatureId].customName = raw;
-    await flushStudentProgress(state.profile, "shop_or_evolution");
     showToast(`Companion named "${raw}"!`);
     render();
+    flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
   });
-  root.querySelector("#sanctum-set-active")?.addEventListener("click", async () => {
+  root.querySelector("#sanctum-set-active")?.addEventListener("click", () => {
     state.profile.activeCreatureId = state.sanctumCreatureId;
-    await flushStudentProgress(state.profile, "shop_or_evolution");
     showToast("Active Social Studies Companion updated!");
     render();
+    flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
   });
   root.querySelectorAll("[data-choose-branch]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => {
       const cId = state.sanctumCreatureId;
       state.profile.creatures[cId].branch = btn.dataset.chooseBranch;
       const evo = evaluateCreatureEvolution(cId, state.profile.creatures[cId], state.profile.domainStats[cId]);
       state.profile.creatures[cId].stage = evo.stage;
       window.VCS_CREATURE_ENGINE?.playSfx("evolve");
-      await flushStudentProgress(state.profile, "shop_or_evolution");
       showToast(`Branch ${btn.dataset.chooseBranch} Evolution Locked In!`);
       render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
     });
   });
   root.querySelectorAll("[data-equip-biome]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => {
       state.profile.creatures.geo.biomeSkin = btn.dataset.equipBiome;
-      await flushStudentProgress(state.profile, "shop_or_evolution");
       const geoLabel = state.profile.creatures?.geo?.customName || getCreatureDisplayName("geo", state.profile.creatures?.geo);
       showToast(`${geoLabel} Biome Skin equipped!`);
       render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
     });
   });
   root.querySelectorAll("[data-equip-relic]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => {
       const rId = btn.dataset.equipRelic;
       const slot = state.profile.creatures[state.sanctumCreatureId];
       slot.equippedRelic = slot.equippedRelic === rId ? null : rId;
       const rObj = getSubfieldRelic(rId);
       window.VCS_CREATURE_ENGINE?.playSfx("hit");
-      await flushStudentProgress(state.profile, "shop_or_evolution");
       showToast(slot.equippedRelic ? `Equipped ${rObj?.relicName || rId} (+5% Subfield EXP)!` : "Subfield Relic unequipped.");
       render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
     });
   });
   root.querySelectorAll("[data-toggle-equip]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => {
       const itemId = btn.dataset.toggleEquip;
       const it = (window.VCS_CREATURE_ENGINE?.SHOP_CATALOG || []).find((x) => x.id === itemId);
       if (!it) return;
@@ -2448,8 +2869,8 @@ function render() {
         const eq = state.profile.creatures[state.sanctumCreatureId].equipped;
         eq[it.slot] = eq[it.slot] === itemId ? null : itemId;
       }
-      await flushStudentProgress(state.profile, "shop_or_evolution");
       render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
     });
   });
 
@@ -2461,22 +2882,41 @@ function render() {
       mountBossArena({
         hostEl: host,
         profile: state.profile,
-        onBossVictory: async ({ boss, domainId, rightCount, totalCount }) => {
+        onBossVictory: ({ boss, domainId, rightCount, totalCount }) => {
           const res = recordActivityCompletion(state.profile, {
-            domainId, activityKey: `boss-${boss.id}`, activityType: "boss",
+            domainId,
+            activityGrade: state.profile.grade || "8",
+            activityKey: `boss-${boss.id}`, activityType: "boss",
             bloomLevel: 5, c3Dimension: "D3", rightCount, totalCount,
             baseXp: boss.xp || 80, baseCoins: boss.coins || 70,
             subfieldTags: getDefaultSubfieldTags(domainId)
           });
           celebrateReward(res);
-          const pills = document.querySelectorAll(".ss-hud-bar .ss-pill");
-          if (pills[0]) pills[0].textContent = `LVL ${1 + Math.floor((state.profile.xp || 0) / 200)} · ${state.profile.xp} EXP`;
-          if (pills[1]) pills[1].textContent = `🪙 ${state.profile.coins}`;
-          if (pills[2]) pills[2].textContent = `💎 ${(state.profile.halos || []).length}`;
-          await flushStudentProgress(state.profile, "activity_complete");
+          syncHudPills();
+          flushStudentProgress(state.profile, "activity_complete").catch(() => {});
         }
       });
     });
+  }
+
+  /* Skills Hub Mount (inside Skills, Trophy & Shop tab) */
+  if (state.tab === "trophy-shop" && state.trophyShopSub === "skills") {
+    const skillsHost = root.querySelector("#ss-skills-hub-mount");
+    const handle = mountSkillsHubPanel({
+      hostEl: skillsHost,
+      profile: state.profile,
+      attachedSource: state.skillsAttachedSource,
+      onRoutineComplete: (payload) => {
+        const res = recordActivityCompletion(state.profile, {
+          ...payload,
+          subfieldTags: getDefaultSubfieldTags(payload.domainId || "econ_inquiry")
+        });
+        celebrateReward(res);
+        syncHudPills();
+        flushStudentProgress(state.profile, "activity_complete").catch(() => {});
+      }
+    });
+    activeRouteCleanup = handle?.destroy || null;
   }
 
   /* Trophy Room & Shop Handlers */
@@ -2494,26 +2934,25 @@ function render() {
       render();
     });
   });
-  root.querySelector("#shop-buy-preview")?.addEventListener("click", async () => {
+  root.querySelector("#shop-buy-preview")?.addEventListener("click", () => {
     const it = state.shopPreviewItem;
     if (!it || (state.profile.coins || 0) < it.cost) return;
     state.profile.coins -= it.cost;
     if (it.category === "perk" && it.perkKey) {
       state.profile.perks[it.perkKey] = (state.profile.perks[it.perkKey] || 0) + 1;
       window.VCS_CREATURE_ENGINE?.playSfx("evolve");
-      await flushStudentProgress(state.profile, "shop_or_evolution");
       showToast(`Purchased: ${it.name} (+1)!`);
     } else {
       if (!state.profile.ownedCosmetics.includes(it.id)) state.profile.ownedCosmetics.push(it.id);
       if (it.slot === "frame") state.profile.activeFrame = it.id;
       else state.profile.creatures[state.profile.activeCreatureId || "geo"].equipped[it.slot] = it.id;
       window.VCS_CREATURE_ENGINE?.playSfx("evolve");
-      await flushStudentProgress(state.profile, "shop_or_evolution");
       showToast(`Unlocked & Equipped: ${it.name}!`);
     }
     render();
+    flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
   });
-  root.querySelector("#shop-equip-preview")?.addEventListener("click", async () => {
+  root.querySelector("#shop-equip-preview")?.addEventListener("click", () => {
     const it = state.shopPreviewItem;
     if (!it) return;
     let nowEquipped = true;
@@ -2525,9 +2964,9 @@ function render() {
       nowEquipped = eq[it.slot] !== it.id;
       eq[it.slot] = nowEquipped ? it.id : null;
     }
-    await flushStudentProgress(state.profile, "shop_or_evolution");
     showToast(nowEquipped ? `Equipped ${it.name}!` : `Unequipped ${it.name}.`);
     render();
+    flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
   });
 
   window.VCS_CREATURE_ENGINE?.observeCreatureAnimations(root);
@@ -2537,13 +2976,27 @@ function render() {
    BOOT & GLOBAL LISTENERS (HISTORY BACK/FORWARD, KEYBOARD, GEO SYNC)
    ========================================================================== */
 async function boot() {
+  startLoadingOverlay({ immediate: false, initialPct: 15, status: "Opening the Mastery Sanctuary..." });
   window.VCS_CREATURE_ENGINE?.startAmbientCanvas("vcs-ambient-canvas");
   fxStage.mount(document.getElementById("vcs-fx-stage"));
   attachPointerPhysics(document.getElementById("vcs-app-root"));
   subscribeLiveConfig(() => {});
   initFirebase().catch(() => {});
 
+  setLoadingProgress(45, "Syncing Manifest & Standards Registry...");
   loadContentManifest().catch(() => {});
+  loadLegacyIdMap().catch(() => {});
+
+  if (typeof window !== "undefined") {
+    window.VCS_UNIVERSAL_API = {
+      resolveLegacyId,
+      getCacheDiagnostics,
+      getOfflineQueueStatus,
+      flushOfflineWriteQueue,
+      loadGradeShard,
+      getPathwayToMastery: () => (state.profile ? getPathwayToMastery(state.profile) : null)
+    };
+  }
 
   /* Browser Back / Forward Navigation (Zero Blank-Page Freeze) */
   window.addEventListener("popstate", (ev) => {
@@ -2554,16 +3007,29 @@ async function boot() {
     navigateTab(target, { pushHistory: false });
   });
 
+  /* Offline Queue Auto-Sync Toast & Pill Refresh */
+  window.addEventListener("vcs:offline-queue-synced", (ev) => {
+    const flushed = ev?.detail?.flushed || 0;
+    if (flushed > 0) showToast(`☁️ Synced ${flushed} offline progress update(s) to cloud!`);
+    const pill = document.getElementById("ss-sync-pill");
+    if (pill) {
+      const st = getOfflineQueueStatus();
+      pill.classList.toggle("is-queued", st.pendingCount > 0);
+      pill.textContent = st.pendingCount > 0 ? `📡 ${st.pendingCount} Queued` : (st.online ? "☁️ Synced" : "📴 Offline Ready");
+    }
+  });
+
   /* Classic Equal Earth VCS_GEO_ZONE completion sync */
-  window.addEventListener("vcs:state-changed", async (ev) => {
+  window.addEventListener("vcs:state-changed", (ev) => {
     if (!state.profile || !ev?.detail?.geoDelta) return;
     const res = recordActivityCompletion(state.profile, {
-      domainId: "geo", activityKey: "classic-geo-atlas", activityType: "geo",
+      domainId: "geo", coreDomain: "Geography", activityGrade: state.profile.grade || "6",
+      activityKey: "classic-geo-atlas", activityType: "geo",
       bloomLevel: 3, c3Dimension: "D2", rightCount: 1, totalCount: 1, baseXp: 45, baseCoins: 25
     });
     celebrateReward(res);
-    await flushStudentProgress(state.profile, "activity_complete");
     render();
+    flushStudentProgress(state.profile, "activity_complete").catch(() => {});
   });
 
   /* Keyboard Shortcuts (1-4 choices, Enter next, Space flip, Escape close, Ctrl+Shift+T Teacher) */
@@ -2622,22 +3088,23 @@ async function boot() {
   });
 
   /* Restore active student or guest session (preserves Guest mode across classroom.html round-trip) */
+  setLoadingProgress(75, "Restoring Scholar Profile & Companions...");
   try {
     const rawSess = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(GUEST_SESSION_KEY);
     const saved = JSON.parse(rawSess || "null");
     if (saved?.isGuest && saved?.profile) {
       state.profile = saved.profile;
-      state.expGrade = saved.profile.grade || "6";
+      state.expGrade = saved.profile.grade === "AP" ? "12" : (saved.profile.grade || "6");
       state.sanctumCreatureId = saved.profile.activeCreatureId || "geo";
       applyTheme(saved.profile.theme);
       saveSessionLocal(saved.profile);
       const hashTab = (window.location.hash || "").replace("#", "");
       state.tab = VALID_TABS.includes(hashTab) ? hashTab : "hub";
     } else if (saved?.studentId && saved?.pinHash) {
-      const restored = await restoreStudentSession(saved.studentId, saved.pinHash);
+      const restored = await restoreStudentSession(saved.studentId, saved.pinHash, saved.cohort || "VCS", saved.grade || null);
       if (restored) {
         state.profile = restored;
-        state.expGrade = restored.grade || "6";
+        state.expGrade = restored.grade === "AP" ? "12" : (restored.grade || "6");
         state.sanctumCreatureId = restored.activeCreatureId || "geo";
         applyTheme(restored.theme);
         const hashTab = (window.location.hash || "").replace("#", "");
@@ -2648,6 +3115,7 @@ async function boot() {
 
   /* Phase 1: Instant interactive shell paint */
   render();
+  finishLoadingOverlay();
 
   /* Phase 2: Asynchronous GPU FX hydration & 6-shader pre-warmup (never blocks Login/FCP) */
   const scheduleHydration = typeof window !== "undefined" && typeof window.requestIdleCallback === "function"

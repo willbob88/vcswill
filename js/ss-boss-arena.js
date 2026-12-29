@@ -17,11 +17,40 @@ function esc(s) {
 }
 
 function getGradeScaling(grade) {
-  const g = String(grade || "6");
-  if (g === "6") return { hpMult: 0.72, atkMult: 0.8, label: "Grade 6 Balanced" };
-  if (g === "8") return { hpMult: 0.88, atkMult: 0.9, label: "Grade 8 Scholar" };
-  if (g === "9") return { hpMult: 1.0, atkMult: 1.0, label: "Grade 9 Vanguard" };
-  return { hpMult: 1.15, atkMult: 1.1, label: "Grade 12 Honors" };
+  const g = String(grade || "6").toUpperCase();
+  if (g === "6") return { hpMult: 0.72, atkMult: 0.80, label: "Grade 6 Explorer", minGradeXp: 40 };
+  if (g === "7") return { hpMult: 0.80, atkMult: 0.85, label: "Grade 7 Wayfarer", minGradeXp: 60 };
+  if (g === "8") return { hpMult: 0.88, atkMult: 0.90, label: "Grade 8 Scholar", minGradeXp: 80 };
+  if (g === "9") return { hpMult: 0.98, atkMult: 0.98, label: "Grade 9 Vanguard", minGradeXp: 110 };
+  if (g === "10") return { hpMult: 1.05, atkMult: 1.04, label: "Grade 10 Archivist", minGradeXp: 130 };
+  if (g === "11") return { hpMult: 1.12, atkMult: 1.08, label: "Grade 11 Strategist", minGradeXp: 150 };
+  if (g === "12") return { hpMult: 1.18, atkMult: 1.12, label: "Grade 12 Honors", minGradeXp: 170 };
+  return { hpMult: 1.32, atkMult: 1.22, label: "AP Apex Exam Tier", minGradeXp: 200 };
+}
+
+/**
+ * Grade-Weighted Boss Damage Scaling:
+ * Prevents lower-grade XP farming from trivializing upper-grade/AP bosses.
+ * Evaluates current-grade weighted mastery to compute an authentic damage multiplier (0.72x–1.15x).
+ */
+function getGradeWeightedBossPower(profile) {
+  const g = String(profile?.grade || "6").toUpperCase();
+  const scale = getGradeScaling(g);
+  const gStat = profile?.gradeMastery?.[g] || { weightedXp: 0 };
+  const legacyFloor = (!gStat.weightedXp && profile?.xp > 0 && ["6", "8", "9", "12"].includes(g))
+    ? Math.round(profile.xp * 0.4)
+    : 0;
+  const effXp = (gStat.weightedXp || 0) + legacyFloor;
+  const ratio = Math.min(1.2, effXp / Math.max(1, scale.minGradeXp));
+  const isUpper = ["9", "10", "11", "12", "AP"].includes(g);
+  const dmgMult = isUpper ? Number((0.72 + Math.min(0.43, ratio * 0.38)).toFixed(2)) : Number((0.92 + Math.min(0.2, ratio * 0.18)).toFixed(2));
+  return {
+    grade: g,
+    effXp,
+    targetXp: scale.minGradeXp,
+    dmgMult,
+    readyPct: Math.min(100, Math.round((effXp / Math.max(1, scale.minGradeXp)) * 100))
+  };
 }
 
 function shuffleArr(arr) {
@@ -511,16 +540,19 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
   function renderRoster() {
     const defeated = profile.bossProgress?.defeated || [];
     const scale = getGradeScaling(profile.grade);
+    const power = getGradeWeightedBossPower(profile);
+    const isVcsOverlay = (profile.schoolOverlay || "VCS") === "VCS";
     const lb = readLocalLeaderboard();
 
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:1rem;">
         <div>
-          <span class="ss-kicker">Vermont Commons School · Disciplinary Guardians</span>
-          <h2 class="ss-title" style="margin:0;">VCS Faculty &amp; Staff Boss Arena</h2>
+          <span class="ss-kicker">${isVcsOverlay ? "Vermont Commons School · Faculty Disciplinary Guardians" : "National Social Studies · Disciplinary Guardian Trials"}</span>
+          <h2 class="ss-title" style="margin:0;">${isVcsOverlay ? "VCS Faculty &amp; Staff Boss Arena" : "Disciplinary Guardian Boss Arena"}</h2>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <span class="ss-pill ss-pill--teal">Difficulty Scaling: ${esc(scale.label)}</span>
+          <span class="ss-pill ss-pill--teal">Scaling: ${esc(scale.label)}</span>
+          <span class="ss-pill ss-pill--violet" title="Earned strictly from current-grade/AP content to prevent lower-grade XP farming">Grade Power: ${Math.round(power.dmgMult * 100)}% (${power.readyPct}% Ready)</span>
           <span class="ss-pill ss-pill--gold">Defeated: ${defeated.length} / ${bossData.BOSSES.length}</span>
         </div>
       </div>
@@ -575,7 +607,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
                 </div>
               `).join("")}
             </div>`
-          : `<p style="margin:0;color:var(--ss-muted);font-size:0.85rem;">Defeat any VCS Faculty Guardian to claim the #1 spot on the board!</p>`}
+          : `<p style="margin:0;color:var(--ss-muted);font-size:0.85rem;">Defeat any Disciplinary Guardian to claim the #1 spot on the board!</p>`}
       </section>
     `;
   }
@@ -646,12 +678,13 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
         const cSlot = profile.creatures[profile.activeCreatureId || "geo"];
         if (ci === q.answerIndex) {
           battleState.rightCount += 1;
-          const baseDmg = 95 + (cSlot.stage || 1) * 18;
+          const power = getGradeWeightedBossPower(profile);
+          const baseDmg = Math.round((95 + (cSlot.stage || 1) * 18) * power.dmgMult);
           const dmg = battleState.doubleNextStrike ? baseDmg * 2 : baseDmg;
           battleState.doubleNextStrike = false;
           battleState.bossHp = Math.max(0, battleState.bossHp - dmg);
           battleState.score += 120;
-          battleState.log = `${activeBoss.name}: "${activeBoss.quips?.playerCrit || "Direct hit!"}" (-${dmg} HP)`;
+          battleState.log = `${activeBoss.name}: "${activeBoss.quips?.playerCrit || "Direct hit!"}" (-${dmg} HP · ${Math.round(power.dmgMult * 100)}% Grade Power)`;
           engine?.playSfx("crit");
           window.VCS_AUDIO?.playBossStrike();
           const hpRatio = battleState.bossHp / Math.max(1, battleState.bossMaxHp);

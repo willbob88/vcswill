@@ -15,6 +15,12 @@
 import { SS_DOMAINS, getBloomMultiplier } from "./ss-curriculum.js";
 import { evaluateCreatureEvolution, getCreatureDisplayName, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js";
 
+export const AP_APEX_SKINS = [
+  { id: "ap-apex-solar", name: "AP Apex Solar Crown Halo", icon: "☀️", color: "#facc15", unlockReq: "Complete 1 AP Stimulus-Based MCQ session with >= 70% accuracy" },
+  { id: "ap-apex-obsidian", name: "AP Apex Obsidian Sovereign Aura", icon: "💠", color: "#38bdf8", unlockReq: "Complete 1 timed AP FRQ / SAQ / DBQ / LEQ Rubric Workshop" },
+  { id: "ap-apex-celestial", name: "AP Apex Celestial Laurels", icon: "👑", color: "#c084fc", unlockReq: "Study 3+ AP courses or complete 10 AP CED Flashcard reviews" }
+];
+
 export const RIBBON_CATALOG = [
   { id: "founders-relic", name: "Founder's Relic", icon: "🏛️", desc: "Carried legacy VCS knowledge into the Social Studies Edition." },
   { id: "first-corroboration", name: "First Corroboration", icon: "🔎", desc: "Solved a Primary Source Detective case with evidence." },
@@ -22,17 +28,137 @@ export const RIBBON_CATALOG = [
   { id: "question-forger", name: "Question Forger", icon: "⚒️", desc: "Transformed a closed fact into an open C3 compelling question." },
   { id: "pz-scholar", name: "Project Zero Scholar", icon: "💡", desc: "Completed a Harvard Project Zero Thinking Routine." },
   { id: "bounty-hunter", name: "Bounty Repair Specialist", icon: "🎯", desc: "Repaired a 'Needs Work' Bounty Quest." },
-  { id: "boss-challenger", name: "Disciplinary Challenger", icon: "⚔️", desc: "Defeated a VCS Faculty Disciplinary Guardian." }
+  { id: "boss-challenger", name: "Disciplinary Challenger", icon: "⚔️", desc: "Defeated a Disciplinary Guardian Boss." },
+  { id: "ap-stimulus-scholar", name: "AP Stimulus Analyst", icon: "📜", desc: "Mastered an AP Stimulus-Based MCQ primary source set." },
+  { id: "ap-rubric-master", name: "AP Rubric Strategist", icon: "✍️", desc: "Completed a timed AP SAQ / DBQ / LEQ Workshop with College Board rubric self-scoring." },
+  { id: "ap-ced-strategist", name: "AP CED FSRS Scholar", icon: "🧠", desc: "Completed spaced-repetition AP CED Key Concept flashcards." },
+  { id: "ap-apex-sovereign", name: "AP Apex Sovereign", icon: "🎓", desc: "Unlocked all 3 exclusive AP Apex creature halos." }
 ];
 
 export const TROPHY_CATALOG = [
   { id: "geo-grandmaster", name: "GEO Zone Grandmaster", icon: "🌍", desc: "Unlock 3 GEO Zone Biome Skins or complete 5 GEO rounds." },
   { id: "constitutional-architect", name: "Constitutional Architect", icon: "⚖️", desc: "Reach 280+ XP in Civics & complete a Civics Primary Source or Routine." },
   { id: "silk-road-master", name: "Master of the Silk Road", icon: "🐫", desc: "Reach 280+ XP in World History to 1500s." },
-  { id: "faculty-conqueror", name: "VCS Faculty Conqueror", icon: "🏆", desc: "Defeat 3 or more VCS Faculty Bosses." },
+  { id: "faculty-conqueror", name: "VCS Faculty Conqueror", icon: "🏆", desc: "Defeat 3 or more Disciplinary Guardian Bosses." },
   { id: "bloom-climber", name: "Bloom's Mythic Climber", icon: "🔺", desc: "Complete activities across Bloom Levels 1 through 5+." },
-  { id: "archivist-sovereign", name: "Archivist Sovereign", icon: "💎", desc: "Earn 5 or more rare Halo Gems." }
+  { id: "archivist-sovereign", name: "Archivist Sovereign", icon: "💎", desc: "Earn 5 or more rare Halo Gems." },
+  { id: "ap-apex-master", name: "AP Apex Mastery Crest", icon: "🎓", desc: "Earn Stimulus MCQ, FRQ Workshop, and CED FSRS mastery in the AP Arena." }
 ];
+
+export const CORE_DOMAIN_MAP = {
+  geo: "Geography",
+  civics: "Civics & Government",
+  world_early: "History",
+  world_modern: "History",
+  us_conflict: "History",
+  econ_inquiry: "Economics"
+};
+
+function gradeRank(g) {
+  const s = String(g || "6").toUpperCase();
+  if (s === "AP") return 13;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : 6;
+}
+
+/**
+ * Prevents lower-grade XP farming to beat upper-grade/AP bosses:
+ * If a student plays content strictly >= 2 grades below their enrolled grade/AP track,
+ * grade-weighted boss mastery credit scales down (0.35x) while still awarding standard study XP.
+ */
+export function computeGradeWeightFactor(studentGrade, activityGrade) {
+  if (!activityGrade || String(activityGrade) === "All") return 1.0;
+  const sRank = gradeRank(studentGrade);
+  const aRank = gradeRank(activityGrade);
+  const gap = sRank - aRank;
+  if (gap >= 3) return 0.3;
+  if (gap >= 2) return 0.5;
+  if (gap < 0) return 1.15; /* Bonus rigor for stretching upward */
+  return 1.0;
+}
+
+/**
+ * Computes Unified "Pathway to Mastery" metrics for ANY Grade (6-12, AP):
+ *  - Domain Mastery across the 5 Core Social Studies Domains
+ *  - Bloom's Evolution Tier (1-6)
+ *  - Creature Evolutions (Stages 1-5 + AP Apex Skins)
+ *  - Grade-Weighted Boss Readiness (0-100%, anti-lower-grade farming)
+ */
+export function getPathwayToMastery(profile) {
+  const grade = String(profile?.grade || "6");
+  const coreDomains = ["History", "Geography", "Civics & Government", "Economics", "Inquiry & Skills"];
+  const coreStats = profile?.coreDomainStats || {};
+  const legacyStats = profile?.domainStats || {};
+
+  let masteredDomains = 0;
+  let totalCorePct = 0;
+  const domainBreakdown = coreDomains.map((name) => {
+    const cs = coreStats[name] || { right: 0, wrong: 0, xp: 0, highestBloom: 1 };
+    let xp = cs.xp || 0;
+    let highestBloom = cs.highestBloom || 1;
+    /* Bridge legacy domainStats so returning VCS students see full credit immediately */
+    if (name === "Geography") {
+      xp = Math.max(xp, profile?.creatures?.geo?.xp || 0);
+      highestBloom = Math.max(highestBloom, legacyStats.geo?.highestBloom || 1);
+    } else if (name === "Civics & Government") {
+      xp = Math.max(xp, profile?.creatures?.civics?.xp || 0);
+      highestBloom = Math.max(highestBloom, legacyStats.civics?.highestBloom || 1);
+    } else if (name === "History") {
+      xp = Math.max(xp, (profile?.creatures?.world_early?.xp || 0) + (profile?.creatures?.world_modern?.xp || 0) + (profile?.creatures?.us_conflict?.xp || 0));
+      highestBloom = Math.max(highestBloom, legacyStats.world_early?.highestBloom || 1, legacyStats.world_modern?.highestBloom || 1, legacyStats.us_conflict?.highestBloom || 1);
+    } else if (name === "Economics" || name === "Inquiry & Skills") {
+      xp = Math.max(xp, Math.round((profile?.creatures?.econ_inquiry?.xp || 0) * 0.6));
+      highestBloom = Math.max(highestBloom, legacyStats.econ_inquiry?.highestBloom || 1);
+    }
+    const pct = Math.min(100, Math.round((xp / 280) * 100));
+    if (pct >= 70) masteredDomains += 1;
+    totalCorePct += pct;
+    return { name, xp, pct, highestBloom };
+  });
+
+  const domainMasteryPct = Math.round(totalCorePct / coreDomains.length);
+  const highestBloomTier = Math.max(
+    1,
+    ...domainBreakdown.map((d) => d.highestBloom),
+    ...Object.values(legacyStats).map((s) => Number(s?.highestBloom) || 1)
+  );
+  const stages = Object.values(profile?.creatures || {}).map((c) => Number(c?.stage) || 1);
+  const maxCreatureStage = stages.length ? Math.max(...stages) : 1;
+  const totalStageSteps = stages.reduce((acc, s) => acc + s, 0);
+  const creatureEvoPct = Math.min(100, Math.round((totalStageSteps / (Math.max(1, stages.length) * 5)) * 100));
+
+  /* Grade-Weighted Boss Readiness: strictly derived from current-grade mastery + AP progress */
+  const gStat = profile?.gradeMastery?.[grade] || { weightedXp: 0, right: 0, wrong: 0, activities: 0 };
+  const targetBossXp = grade === "AP" ? 260 : gradeRank(grade) >= 11 ? 220 : gradeRank(grade) >= 9 ? 180 : 120;
+  /* Returning VCS students who have XP in their legacy grade retain partial readiness credit */
+  const legacyFloor = (!gStat.weightedXp && profile?.xp > 0 && ["6", "8", "9", "12"].includes(grade))
+    ? Math.min(targetBossXp * 0.65, Math.round(profile.xp * 0.4))
+    : 0;
+  const effectiveGradeXp = Math.round((gStat.weightedXp || 0) + legacyFloor);
+  const bossReadinessPct = Math.min(100, Math.round((effectiveGradeXp / targetBossXp) * 100));
+
+  const overallPct = Math.round(
+    domainMasteryPct * 0.35 +
+    (highestBloomTier / 6) * 100 * 0.2 +
+    creatureEvoPct * 0.2 +
+    bossReadinessPct * 0.25
+  );
+
+  return {
+    grade,
+    overallPct,
+    domainMasteryPct,
+    masteredDomains,
+    domainBreakdown,
+    highestBloomTier,
+    maxCreatureStage,
+    creatureEvoPct,
+    effectiveGradeXp,
+    targetBossXp,
+    bossReadinessPct,
+    apApexCount: (profile?.apProgress?.apexSkins || []).length
+  };
+}
 
 const DAY_MS = 86400000;
 
@@ -205,8 +331,12 @@ export function computeQuestionAntiDoubleDip(profile, questionIds = [], isBounty
  */
 export function recordActivityCompletion(profile, {
   domainId = "geo",
+  coreDomain = null,
   activityKey = "general",
-  activityType = "quickcheck", /* quickcheck | deck | primary | qforge | routine | geo | boss */
+  activityType = "quickcheck", /* quickcheck | deck | primary | qforge | routine | geo | boss | ap_mcq | ap_frq | ap_deck */
+  activityGrade = null,
+  courseId = null,
+  standardsAlignments = null,
   bloomLevel = 1,
   c3Dimension = "D2",
   rightCount = 0,
@@ -232,7 +362,11 @@ export function recordActivityCompletion(profile, {
     ? computeDiminishingFactor(profile, activityKey, bloomLevel, isBounty)
     : { factor: 1.0, runCount24h: 1, note: null };
   const effFactor = Math.min(qDim.factor, actDim.factor);
-  const dimNote = qDim.note || actDim.note;
+  const gradeWeight = computeGradeWeightFactor(profile.grade, activityGrade || profile.grade);
+  let dimNote = qDim.note || actDim.note;
+  if (!dimNote && gradeWeight < 0.9) {
+    dimNote = `Lower-grade content earns ${Math.round(gradeWeight * 100)}% Grade-Weighted Boss Mastery — practice Grade ${profile.grade} or AP for 100%!`;
+  }
 
   const bloomMult = getBloomMultiplier(bloomLevel);
   let doubleExpUsed = false;
@@ -274,6 +408,11 @@ export function recordActivityCompletion(profile, {
     earnedCoins = Math.round(earnedCoins * 1.1);
   }
 
+  /* Preserve standard 6-12 XP balance even for AP Arena (AP milestones unlock Apex skins/halos) */
+  if (activityType.startsWith("ap_")) {
+    earnedXp = Math.min(135, earnedXp);
+  }
+
   /* Clamp single-flush delta to respect Firestore rules */
   earnedXp = Math.min(240, earnedXp);
   earnedCoins = Math.min(145, earnedCoins);
@@ -295,10 +434,81 @@ export function recordActivityCompletion(profile, {
   if (c3Dimension && dStat.c3Progress && dStat.c3Progress[c3Dimension] !== undefined) {
     dStat.c3Progress[c3Dimension] += 1;
   }
-  if (activityType === "primary") dStat.primarySourcesDone += 1;
+  if (activityType === "primary" || activityType === "ap_mcq") dStat.primarySourcesDone += 1;
   if (activityType === "routine") dStat.routinesDone += 1;
-  if (activityType === "qforge") dStat.questionsForged += 1;
+  if (activityType === "qforge" || activityType === "ap_frq") dStat.questionsForged += 1;
   if (activityType === "geo") dStat.geoRoundsDone += 1;
+
+  /* 5 Core Social Studies Domain Mastery tracking */
+  const resolvedCore = coreDomain || (activityType === "routine" || activityType === "qforge" ? "Inquiry & Skills" : CORE_DOMAIN_MAP[dId] || "History");
+  profile.coreDomainStats = profile.coreDomainStats || {};
+  const cs = profile.coreDomainStats[resolvedCore] || { right: 0, wrong: 0, xp: 0, highestBloom: 1 };
+  cs.right += rightCount;
+  cs.wrong += Math.max(0, totalCount - rightCount);
+  cs.xp += earnedXp;
+  if (bloomLevel > (cs.highestBloom || 1)) cs.highestBloom = bloomLevel;
+  profile.coreDomainStats[resolvedCore] = cs;
+
+  /* Grade-Weighted Mastery tracking (anti-lower-grade boss farming) */
+  const enrolledGrade = String(profile.grade || "6").toUpperCase();
+  profile.gradeMastery = profile.gradeMastery || {};
+  const gm = profile.gradeMastery[enrolledGrade] || { weightedXp: 0, right: 0, wrong: 0, activities: 0 };
+  gm.weightedXp += Math.round(earnedXp * gradeWeight);
+  gm.right += rightCount;
+  gm.wrong += Math.max(0, totalCount - rightCount);
+  gm.activities += 1;
+  profile.gradeMastery[enrolledGrade] = gm;
+
+  /* Standards Mastery tracking across ALL frameworks */
+  if (standardsAlignments && typeof standardsAlignments === "object" && qualified) {
+    profile.standardsMastery = profile.standardsMastery || {};
+    for (const [fw, val] of Object.entries(standardsAlignments)) {
+      if (fw === "overlay_standards" && val && typeof val === "object") {
+        for (const ovCodes of Object.values(val)) {
+          for (const code of Array.isArray(ovCodes) ? ovCodes : []) {
+            profile.standardsMastery[code] = (profile.standardsMastery[code] || 0) + 1;
+          }
+        }
+      } else if (Array.isArray(val)) {
+        for (const code of val) {
+          profile.standardsMastery[code] = (profile.standardsMastery[code] || 0) + 1;
+        }
+      }
+    }
+  }
+
+  /* AP Arena Progression & Exclusive AP Apex Halos/Skins */
+  const unlockedApexSkins = [];
+  if (activityType.startsWith("ap_")) {
+    profile.apProgress = profile.apProgress || {
+      mcqRight: 0, mcqTotal: 0, frqsCompleted: 0, coursesStudied: [], fsrsCards: {}, apexSkins: [], equippedApexSkin: null
+    };
+    profile.apProgress.coursesStudied = Array.isArray(profile.apProgress.coursesStudied) ? profile.apProgress.coursesStudied : [];
+    profile.apProgress.apexSkins = Array.isArray(profile.apProgress.apexSkins) ? profile.apProgress.apexSkins : [];
+    if (courseId && !profile.apProgress.coursesStudied.includes(courseId)) {
+      profile.apProgress.coursesStudied.push(courseId);
+    }
+    if (activityType === "ap_mcq") {
+      profile.apProgress.mcqRight += rightCount;
+      profile.apProgress.mcqTotal += totalCount;
+      if (qualified && !profile.apProgress.apexSkins.includes("ap-apex-solar")) {
+        profile.apProgress.apexSkins.push("ap-apex-solar");
+        unlockedApexSkins.push("AP Apex Solar Crown Halo");
+      }
+    }
+    if (activityType === "ap_frq") {
+      profile.apProgress.frqsCompleted += 1;
+      if (!profile.apProgress.apexSkins.includes("ap-apex-obsidian")) {
+        profile.apProgress.apexSkins.push("ap-apex-obsidian");
+        unlockedApexSkins.push("AP Apex Obsidian Sovereign Aura");
+      }
+    }
+    const fsrsReviewed = Object.keys(profile.apProgress.fsrsCards || {}).length;
+    if ((profile.apProgress.coursesStudied.length >= 3 || fsrsReviewed >= 5) && !profile.apProgress.apexSkins.includes("ap-apex-celestial")) {
+      profile.apProgress.apexSkins.push("ap-apex-celestial");
+      unlockedApexSkins.push("AP Apex Celestial Laurels");
+    }
+  }
 
   /* Feed 100% EXP to Primary Domain Creature */
   const cSlot = profile.creatures[dId];
@@ -354,6 +564,8 @@ export function recordActivityCompletion(profile, {
   const qualifiesHalo = (
     activityType === "boss"
     || (activityType === "primary" && acc >= 90)
+    || (activityType === "ap_mcq" && acc >= 80)
+    || activityType === "ap_frq"
     || activityType === "routine"
     || activityType === "qforge"
   );
@@ -365,8 +577,8 @@ export function recordActivityCompletion(profile, {
       profile.halos.push({
         id: haloKey,
         domainId: dId,
-        label: activityType === "boss" ? "Faculty Boss Gem" : activityType === "primary" ? "Primary Source Gem" : "Inquiry Mastery Gem",
-        color: domainObj ? domainObj.color : "#fde047",
+        label: activityType.startsWith("ap_") ? "AP Apex Halo Gem" : activityType === "boss" ? "Faculty Boss Gem" : activityType === "primary" ? "Primary Source Gem" : "Inquiry Mastery Gem",
+        color: activityType.startsWith("ap_") ? "#facc15" : (domainObj ? domainObj.color : "#fde047"),
         ts: new Date().toISOString()
       });
       earnedHalo = true;
@@ -380,7 +592,7 @@ export function recordActivityCompletion(profile, {
     const threshold = 3 + ((profile.xp || 0) % 3); /* 3, 4, or 5 */
     if (profile.accolades.relicProgress >= threshold) {
       profile.accolades.relicProgress = 0;
-      const catalog = window.VCS_CREATURE_ENGINE?.SHOP_CATALOG || [];
+      const catalog = (typeof window !== "undefined" ? window.VCS_CREATURE_ENGINE?.SHOP_CATALOG : []) || [];
       const unownedCommon = catalog.filter((it) => it.category !== "perk" && (it.rarity === "Common" || it.rarity === "Rare") && !(profile.ownedCosmetics || []).includes(it.id));
       if (unownedCommon.length && Math.random() < 0.55) {
         const prize = unownedCommon[Math.floor(Math.random() * unownedCommon.length)];
@@ -413,6 +625,10 @@ export function recordActivityCompletion(profile, {
   if (activityType === "routine") grantRibbon("pz-scholar");
   if (isBounty && qualified) grantRibbon("bounty-hunter");
   if (activityType === "boss") grantRibbon("boss-challenger");
+  if (activityType === "ap_mcq" && qualified) grantRibbon("ap-stimulus-scholar");
+  if (activityType === "ap_frq") grantRibbon("ap-rubric-master");
+  if (activityType === "ap_deck") grantRibbon("ap-ced-strategist");
+  if ((profile.apProgress?.apexSkins?.length || 0) >= 3) grantRibbon("ap-apex-sovereign");
 
   /* Domain Medal Update */
   profile.accolades.medals[dId] = getDomainMedal(dStat).tier;
@@ -427,12 +643,13 @@ export function recordActivityCompletion(profile, {
   if ((profile.bossProgress?.defeated?.length || 0) >= 3) grantTrophy("faculty-conqueror");
   if (Object.values(profile.domainStats).some((s) => (s.highestBloom || 1) >= 5)) grantTrophy("bloom-climber");
   if ((profile.halos?.length || 0) >= 5) grantTrophy("archivist-sovereign");
+  if ((profile.apProgress?.mcqTotal || 0) >= 1 && (profile.apProgress?.frqsCompleted || 0) >= 1) grantTrophy("ap-apex-master");
 
   /* Daily Quests Update */
   const dq = ensureDailyQuests(profile);
-  if (activityType === "quickcheck" || activityType === "deck") dq.counts.quickChecks = (dq.counts.quickChecks || 0) + 1;
+  if (activityType === "quickcheck" || activityType === "deck" || activityType === "ap_deck") dq.counts.quickChecks = (dq.counts.quickChecks || 0) + 1;
   if (activityType === "geo") dq.counts.geoRounds = (dq.counts.geoRounds || 0) + 1;
-  if (activityType === "primary" || activityType === "qforge" || activityType === "routine") {
+  if (activityType === "primary" || activityType === "qforge" || activityType === "routine" || activityType === "ap_mcq" || activityType === "ap_frq") {
     dq.counts.primaryOrRoutine = (dq.counts.primaryOrRoutine || 0) + 1;
   }
   const dqList = getDailyQuestList(profile);
@@ -451,12 +668,14 @@ export function recordActivityCompletion(profile, {
     acc,
     qualified,
     bloomMult,
+    gradeWeight,
     doubleExpUsed,
     diminishingNote: dimNote,
     evolved,
     newStage: cSlot.stage,
     canChooseBranch: evo.canChooseBranch,
     unlockedBiomeName,
+    unlockedApexSkins,
     earnedHalo,
     mysteryRelic,
     newRibbons,

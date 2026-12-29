@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "2.0.0",
+  "course_id": "ap-macroeconomics",
+  "title": "AP Macroeconomics",
+  "shortName": "AP Macro",
+  "icon": "📈",
+  "domain": "Economics",
+  "legacy_domain_id": "econ_inquiry",
+  "cedUrl": "https://apcentral.collegeboard.org/courses/ap-macroeconomics",
+  "units": [
+    "Unit 1: Basic Economic Concepts",
+    "Unit 2: Economic Indicators & Business Cycle",
+    "Unit 3: National Income & Price Determination",
+    "Unit 4: Financial Sector",
+    "Unit 5: Long-Run Stabilization Policies",
+    "Unit 6: Open Economy & Foreign Exchange"
+  ],
+  "generatedAt": "2026-12-29",
+  "count": 3,
+  "items": [
+    {
+      "id": "apmacro-mcq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Economics",
+      "subdomain": "Macroeconomics & Global Trade",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APMACRO.3.A"
+        ],
+        "c3": [
+          "D2.Eco.12.9-12",
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.7"
+        ],
+        "ncee": [
+          "NCEE.20",
+          "NCEE.19"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 10,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "OpenStax Principles of Economics 3e",
+      "source_url": "https://openstax.org/details/books/principles-economics-3e",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-macroeconomics",
+      "unit": "Unit 3: National Income & Price Determination",
+      "title": "AD-AS Recessionary Gap & Spending Multiplier",
+      "prompt": "Assuming no crowding out and a constant price level, what is the maximum theoretical increase in aggregate demand from the $50 billion spending increase?",
+      "stimulus": {
+        "title": "Macroeconomic Indicators Scenario (OpenStax Principles of Macroeconomics)",
+        "author": "OpenStax / FRED Pedagogical Model",
+        "date": "2024",
+        "excerpt": "An economy operating below full-employment output (Y1 < Yf) has an unemployment rate of 7.8% and a marginal propensity to consume (MPC) of 0.80. Congress passes $50 billion in new infrastructure spending."
+      },
+      "choices": [
+        "$250 billion, because the government spending multiplier is 1 / (1 - MPC) = 1 / 0.20 = 5.",
+        "$50 billion, because government spending never circulates as household income.",
+        "$200 billion, because the government spending multiplier equals MPC / (1 - MPC) = 4.",
+        "$40 billion, because households save 80% of every new dollar earned."
+      ],
+      "answerIndex": 0,
+      "rationale": "With MPC = 0.80, MPS = 0.20, so the spending multiplier is 1 / 0.20 = 5. Multiplying $50B × 5 yields a maximum $250B rightward shift in AD.",
+      "explain": "With MPC = 0.80, MPS = 0.20, so the spending multiplier is 1 / 0.20 = 5. Multiplying $50B × 5 yields a maximum $250B rightward shift in AD."
+    },
+    {
+      "id": "apmacro-saq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Economics",
+      "subdomain": "Macroeconomics & Global Trade",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 5,
+      "standards_alignments": {
+        "ap_ced": [
+          "APMACRO.4.A",
+          "APMACRO.6.A"
+        ],
+        "c3": [
+          "D2.Eco.12.9-12",
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ccss_rh": [
+          "WHST.11-12.1",
+          "RH.11-12.7"
+        ],
+        "ncee": [
+          "NCEE.20",
+          "NCEE.19"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 7.3,
+      "plain_language_glossary": [],
+      "format": "saq",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-macroeconomics",
+      "unit": "Unit 4–5: Monetary Policy & Crowding Out",
+      "title": "AP Macro FRQ — Ample Reserves Monetary Policy & Foreign Exchange",
+      "prompt": "Suppose the U.S. economy is experiencing high inflation above full employment (Y1 > Yf) in an ample-reserves banking system. (A) State the specific administered interest rate tool the Federal Reserve should adjust to fight inflation and the direction of change. (B) Explain how that rate change affects real interest rates, gross private investment, and aggregate demand in the short run. (C) Explain how higher U.S. real interest rates affect international demand for the U.S. dollar and U.S. net exports.",
+      "time_limit_minutes": 25,
+      "rubric": [
+        {
+          "id": "part-a",
+          "category": "Part (A) Claim & Evidence",
+          "points": 1,
+          "criteria": "Accurately answers Part A with specific disciplinary evidence (ACE: Answer, Cite, Explain)."
+        },
+        {
+          "id": "part-b",
+          "category": "Part (B) Analysis / Causation",
+          "points": 1,
+          "criteria": "Accurately answers Part B with a clear analytical connection to the concept or stimulus."
+        },
+        {
+          "id": "part-c",
+          "category": "Part (C) Synthesis / Comparison",
+          "points": 1,
+          "criteria": "Accurately answers Part C with distinct, non-redundant reasoning or counter-perspective."
+        }
+      ],
+      "sample_thesis": "In an ample-reserves regime, raising Interest on Reserve Balances (IORB) increases real interest rates, curbing interest-sensitive investment and AD while attracting foreign financial capital that appreciates the U.S. dollar and reduces net exports."
+    },
+    {
+      "id": "apmacro-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Economics",
+      "subdomain": "Macroeconomics & Global Trade",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "ap_ced": [
+          "APMACRO.2.A",
+          "APMACRO.3.A",
+          "APMACRO.4.A",
+          "APMACRO.5.A",
+          "APMACRO.6.A"
+        ],
+        "c3": [
+          "D2.Eco.10.9-12",
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.2",
+          "RH.11-12.7"
+        ],
+        "ncee": [
+          "NCEE.18",
+          "NCEE.20"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-macroeconomics",
+      "unit": "Units 1–6 CED Key Concepts",
+      "title": "AP Macroeconomics CED Formulas & Models Deck",
+      "term": "Crowding Out",
+      "definition": "When deficit-financed expansionary fiscal policy raises demand for loanable funds, driving up real interest rates and partially reducing private investment spending.",
+      "cards": [
+        {
+          "id": "apmacro-c1",
+          "term": "Real GDP",
+          "def": "Total market value of all final goods and services produced within a country in a year, adjusted for inflation."
+        },
+        {
+          "id": "apmacro-c2",
+          "term": "Spending Multiplier",
+          "def": "1 / MPS (or 1 / (1 - MPC)); measures total AD shift resulting from an autonomous change in spending."
+        },
+        {
+          "id": "apmacro-c3",
+          "term": "Ample Reserves Policy Tool",
+          "def": "Federal Reserve adjusts administered rates—primarily Interest on Reserve Balances (IORB)—to steer the policy rate."
+        },
+        {
+          "id": "apmacro-c4",
+          "term": "Phillips Curve (SRPC vs. LRPC)",
+          "def": "Short-run inverse trade-off between inflation and unemployment; vertical in the long run at the natural rate of unemployment (NRU)."
+        },
+        {
+          "id": "apmacro-c5",
+          "term": "Current Account vs. Capital/Financial Account",
+          "def": "Balance of payments identity: Current Account (goods/services/income) + Financial Account (asset flows) = 0."
+        }
+      ]
+    }
+  ]
+}

@@ -1153,3 +1153,121 @@ html.vcs-calm-fx .vcs-impact-flash {
   border-radius: 3px;
   border: 1px solid rgba(255, 255, 255, 0.45);
 }
+
+/* ==========================================================================
+   UNIVERSAL GRADES 6-12 & AP TOPBAR CONTROLS + PERCENTAGE LOADING OVERLAY
+   ========================================================================== */
+.ss-grade-switcher {
+  width: auto !important;
+  min-height: 34px;
+  padding: 0.25rem 0.6rem !important;
+  border-radius: 999px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+  background: rgba(15, 23, 42, 0.88) !important;
+  color: #f8fafc !important;
+  cursor: pointer;
+}
+
+.ss-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 32px;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  background: rgba(20, 83, 45, 0.35);
+  color: #bbf7d0;
+  cursor: pointer;
+}
+
+.ss-sync-pill.is-queued {
+  border-color: rgba(250, 204, 21, 0.65);
+  background: rgba(113, 63, 18, 0.45);
+  color: #fde047;
+}
+
+.vcs-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, rgba(15, 118, 110, 0.28), rgba(4, 10, 20, 0.94) 70%);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.vcs-loading-overlay.is-visible {
+  opacity: 1;
+}
+
+.vcs-loading-overlay[hidden] {
+  display: none !important;
+}
+
+.vcs-loading-card {
+  width: min(420px, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: rgba(11, 23, 40, 0.96);
+  border: 1.5px solid rgba(45, 212, 191, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.vcs-loading-emblem {
+  font-size: 2.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.vcs-loading-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.vcs-loading-status {
+  font-size: 0.84rem;
+  color: #94a3b8;
+  margin: 0.35rem 0 0.85rem;
+}
+
+.vcs-loading-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  overflow: hidden;
+}
+
+.vcs-loading-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2dd4bf, #38bdf8, #facc15);
+  transition: width 0.14s linear;
+}
+
+.vcs-loading-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+.vcs-loading-pct {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 800;
+  color: #fde047;
+}
+

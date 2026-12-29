@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "2.0.0",
+  "course_id": "ap-comp-gov",
+  "title": "AP Comparative Government & Politics",
+  "shortName": "AP Comp Gov",
+  "icon": "🏛️",
+  "domain": "Civics & Government",
+  "legacy_domain_id": "civics",
+  "cedUrl": "https://apcentral.collegeboard.org/courses/ap-comparative-government-and-politics",
+  "units": [
+    "Unit 1: Political Systems & Regimes",
+    "Unit 2: Political Institutions",
+    "Unit 3: Political Culture & Participation",
+    "Unit 4: Party & Electoral Systems",
+    "Unit 5: Political & Economic Changes"
+  ],
+  "generatedAt": "2026-12-29",
+  "count": 3,
+  "items": [
+    {
+      "id": "apcgov-mcq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Comparative Government & Politics",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APCGOV.2.A"
+        ],
+        "c3": [
+          "D2.Civ.1.9-12",
+          "D2.Civ.4.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.6",
+          "RH.11-12.1"
+        ],
+        "nscg": [
+          "NSCG.IV.A"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 16.2,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "OpenStax Introduction to Political Science",
+      "source_url": "https://openstax.org/details/books/introduction-political-science",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-comp-gov",
+      "unit": "Unit 2: Political Institutions",
+      "title": "Parliamentary vs. Presidential Executive Fusion",
+      "prompt": "Which institutional consequence typically distinguishes a parliamentary system like the UK from a presidential system like Nigeria?",
+      "stimulus": {
+        "title": "Institutional Comparison: United Kingdom vs. Mexico & Nigeria",
+        "author": "OpenStax Introduction to Political Science (CC BY 4.0)",
+        "date": "2024",
+        "excerpt": "In the United Kingdom's parliamentary system, the Prime Minister is chosen by the majority party in the House of Commons and can be removed by a vote of no confidence. In Mexico and Nigeria's presidential systems, the President is elected directly by voters for a fixed term independent of the legislature."
+      },
+      "choices": [
+        "Fusion of executive and legislative power in the UK makes passing the majority party's legislation faster, whereas fixed terms and separated powers in Nigeria create greater potential for divided-government gridlock.",
+        "The UK Prime Minister cannot serve inside the legislature, whereas Nigeria's President sits in the Senate.",
+        "Parliamentary elections occur only once every twenty years regardless of coalition collapse.",
+        "Presidential systems prohibit independent judicial review or subnational federalism."
+      ],
+      "answerIndex": 0,
+      "rationale": "Parliamentary systems fuse executive and legislative authority, speeding policy enactment while making executive tenure contingent on legislative confidence.",
+      "explain": "Parliamentary systems fuse executive and legislative authority, speeding policy enactment while making executive tenure contingent on legislative confidence."
+    },
+    {
+      "id": "apcgov-saq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Comparative Government & Politics",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 5,
+      "standards_alignments": {
+        "ap_ced": [
+          "APCGOV.5.A"
+        ],
+        "c3": [
+          "D2.Civ.5.9-12",
+          "D2.Eco.15.9-12",
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ccss_rh": [
+          "WHST.11-12.1",
+          "RH.11-12.1"
+        ],
+        "nscg": [
+          "NSCG.IV.A"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 11.4,
+      "plain_language_glossary": [],
+      "format": "saq",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-comp-gov",
+      "unit": "Unit 5: Political & Economic Changes",
+      "title": "AP Comparative Gov FRQ — Rentier States & Legitimacy",
+      "prompt": "Natural resource wealth shapes state capacity across the AP6 course countries. (A) Define a rentier state. (B) Identify ONE AP6 course country (e.g., Nigeria, Iran, or Russia) that exhibits rentier-state characteristics and explain how oil/gas revenues affect taxation and citizen accountability. (C) Explain ONE economic vulnerability rentier states face when global commodity prices drop.",
+      "time_limit_minutes": 25,
+      "rubric": [
+        {
+          "id": "part-a",
+          "category": "Part (A) Claim & Evidence",
+          "points": 1,
+          "criteria": "Accurately answers Part A with specific disciplinary evidence (ACE: Answer, Cite, Explain)."
+        },
+        {
+          "id": "part-b",
+          "category": "Part (B) Analysis / Causation",
+          "points": 1,
+          "criteria": "Accurately answers Part B with a clear analytical connection to the concept or stimulus."
+        },
+        {
+          "id": "part-c",
+          "category": "Part (C) Synthesis / Comparison",
+          "points": 1,
+          "criteria": "Accurately answers Part C with distinct, non-redundant reasoning or counter-perspective."
+        }
+      ],
+      "sample_thesis": "Rentier states such as Nigeria and Iran derive substantial state revenue from state-controlled hydrocarbon exports, reducing dependence on citizen income taxes—which can weaken democratic accountability while exposing public budgets to volatile global oil prices."
+    },
+    {
+      "id": "apcgov-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Comparative Government & Politics",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "ap_ced": [
+          "APCGOV.1.A",
+          "APCGOV.3.A",
+          "APCGOV.4.A",
+          "APCGOV.5.A"
+        ],
+        "c3": [
+          "D2.Civ.1.9-12",
+          "D2.Civ.4.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.2",
+          "RH.11-12.1"
+        ],
+        "nscg": [
+          "NSCG.IV.A"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-comp-gov",
+      "unit": "AP6 Course Countries Core Concepts",
+      "title": "AP Comparative Gov CED Deck",
+      "term": "Duverger's Law",
+      "definition": "Single-member district (SMD) plurality ('first-past-the-post') electoral systems tend to produce two-party systems, whereas proportional representation encourages multiparty systems.",
+      "cards": [
+        {
+          "id": "apcgov-c1",
+          "term": "State vs. Regime vs. Government",
+          "def": "State = sovereign territory/institutions; Regime = constitutional rules (democratic/authoritarian); Government = current officeholders."
+        },
+        {
+          "id": "apcgov-c2",
+          "term": "Duverger's Law",
+          "def": "SMD plurality rules favor two-party systems (UK/US), while proportional representation favors multiparty coalitions."
+        },
+        {
+          "id": "apcgov-c3",
+          "term": "Rentier State",
+          "def": "State relying heavily on external resource rents (e.g., oil exports) rather than broad domestic taxation."
+        },
+        {
+          "id": "apcgov-c4",
+          "term": "Democratic Backsliding",
+          "def": "Gradual weakening of democratic institutions such as judicial independence, free press, and fair electoral competition."
+        },
+        {
+          "id": "apcgov-c5",
+          "term": "Cross-Cutting vs. Coinciding Cleavages",
+          "def": "Cross-cutting cleavages moderate conflict by overlapping identities; coinciding cleavages deepen polarization."
+        }
+      ]
+    }
+  ]
+}

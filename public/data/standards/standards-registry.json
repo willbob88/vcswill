@@ -1,0 +1,480 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatedAt": "2026-12-29",
+  "description": "Official public U.S. Social Studies & AP multi-framework standards registry with modular state and school overlay crosswalks for vcswill.com.",
+  "domains": [
+    "History",
+    "Geography",
+    "Civics & Government",
+    "Economics",
+    "Inquiry & Skills"
+  ],
+  "frameworks": {
+    "c3": {
+      "name": "NCSS C3 Framework for Social Studies State Standards",
+      "category": "overarching",
+      "url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Framework",
+      "codes": {
+        "D1.1.6-8": { "band": "6-8", "dimension": "D1", "description": "Explain how a question represents key ideas in the field." },
+        "D1.2.6-8": { "band": "6-8", "dimension": "D1", "description": "Explain points of agreement experts have about interpretations and applications of disciplinary concepts and ideas associated with a compelling question." },
+        "D1.4.6-8": { "band": "6-8", "dimension": "D1", "description": "Explain how the relationship between supporting questions and compelling questions is mutually reinforcing." },
+        "D1.5.6-8": { "band": "6-8", "dimension": "D1", "description": "Determine the kinds of sources that will be helpful in answering compelling and supporting questions." },
+        "D1.1.9-12": { "band": "9-12", "dimension": "D1", "description": "Explain how a question reflects an enduring issue in the field." },
+        "D1.2.9-12": { "band": "9-12", "dimension": "D1", "description": "Explain points of agreement and disagreement experts have about interpretations and applications of disciplinary concepts and ideas associated with a compelling question." },
+        "D1.4.9-12": { "band": "9-12", "dimension": "D1", "description": "Explain how supporting questions contribute to an inquiry and how, through engaging source work, new compelling and supporting questions emerge." },
+        "D1.5.9-12": { "band": "9-12", "dimension": "D1", "description": "Determine the kinds of sources that will be helpful in answering compelling and supporting questions, taking into consideration multiple points of view." },
+
+        "D2.Civ.1.6-8": { "band": "6-8", "dimension": "D2", "description": "Distinguish the powers and responsibilities of citizens, political parties, interest groups, and the media." },
+        "D2.Civ.2.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain specific roles played by citizens (such as voters, jurors, taxpayers, members of the armed forces, petitioners, protesters, and office-holders)." },
+        "D2.Civ.3.6-8": { "band": "6-8", "dimension": "D2", "description": "Examine the origins, purposes, and impact of constitutions, laws, treaties, and international agreements." },
+        "D2.Civ.4.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain the powers and limits of the three branches of government, public officials, and bureaucracies at different levels in the United States and other countries." },
+        "D2.Civ.10.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain the relevance of personal interests and perspectives, civic virtues, and democratic principles when people address issues and problems." },
+        "D2.Civ.14.6-8": { "band": "6-8", "dimension": "D2", "description": "Compare historical and contemporary means of changing societies, and promoting the common good." },
+        "D2.Civ.1.9-12": { "band": "9-12", "dimension": "D2", "description": "Distinguish the powers and responsibilities of local, state, tribal, national, and international civic and political institutions." },
+        "D2.Civ.2.9-12": { "band": "9-12", "dimension": "D2", "description": "Analyze the role of citizens in the U.S. political system, with attention to various theories of democracy, changes in Americans' participation over time, and alternative models." },
+        "D2.Civ.4.9-12": { "band": "9-12", "dimension": "D2", "description": "Explain how the U.S. Constitution establishes a system of government that has powers, responsibilities, and limits that have changed over time and that are still contested." },
+        "D2.Civ.5.9-12": { "band": "9-12", "dimension": "D2", "description": "Evaluate citizens' and institutions' effectiveness in addressing social and political problems at the local, state, tribal, national, and/or international level." },
+        "D2.Civ.10.9-12": { "band": "9-12", "dimension": "D2", "description": "Analyze the impact and the appropriate roles of personal interests and perspectives on the application of civic virtues, democratic principles, constitutional rights, and human rights." },
+        "D2.Civ.14.9-12": { "band": "9-12", "dimension": "D2", "description": "Analyze historical, contemporary, and emerging means of changing societies, promoting the common good, and protecting rights." },
+
+        "D2.Eco.1.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain how economic decisions affect the well-being of individuals, businesses, and society." },
+        "D2.Eco.2.6-8": { "band": "6-8", "dimension": "D2", "description": "Evaluate alternative approaches or solutions to current economic issues in terms of benefits and costs for different groups and society as a whole." },
+        "D2.Eco.3.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain the roles of buyers and sellers in product, labor, and financial markets." },
+        "D2.Eco.14.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain barriers to trade and how those barriers influence trade among nations." },
+        "D2.Eco.1.9-12": { "band": "9-12", "dimension": "D2", "description": "Analyze how incentives influence choices that may result in policies with a range of costs and benefits for different groups." },
+        "D2.Eco.4.9-12": { "band": "9-12", "dimension": "D2", "description": "Evaluate the extent to which competition among sellers and among buyers exists in specific markets." },
+        "D2.Eco.10.9-12": { "band": "9-12", "dimension": "D2", "description": "Use current data to explain the influence of changes in spending, production, and the money supply on various economic conditions." },
+        "D2.Eco.12.9-12": { "band": "9-12", "dimension": "D2", "description": "Evaluate the selection of monetary and fiscal policies in a variety of economic conditions." },
+        "D2.Eco.14.9-12": { "band": "9-12", "dimension": "D2", "description": "Analyze the role of comparative advantage in international trade of goods and services." },
+        "D2.Eco.15.9-12": { "band": "9-12", "dimension": "D2", "description": "Explain how current globalization trends and policies affect economic growth, labor markets, rights of citizens, the environment, and resource and income distribution." },
+
+        "D2.Geo.1.6-8": { "band": "6-8", "dimension": "D2", "description": "Construct maps to represent and explain the spatial patterns of cultural and environmental characteristics." },
+        "D2.Geo.2.6-8": { "band": "6-8", "dimension": "D2", "description": "Use maps, satellite images, photographs, and other representations to explain relationships between the locations of places and regions, and changes in their environmental characteristics." },
+        "D2.Geo.4.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain how cultural patterns and economic decisions influence environments and the daily lives of people in both nearby and distant places." },
+        "D2.Geo.6.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain how the physical and human characteristics of places and regions are connected to human identities and cultures." },
+        "D2.Geo.7.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain how changes in transportation and communication technology influence the spatial connections among human settlements and affect the diffusion of ideas and cultural practices." },
+        "D2.Geo.11.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain how the relationship between the environmental characteristics of places and production of goods influences the spatial patterns of world trade." },
+        "D2.Geo.1.9-12": { "band": "9-12", "dimension": "D2", "description": "Use geospatial and related technologies to create maps to display and explain the spatial patterns of cultural and environmental characteristics." },
+        "D2.Geo.2.9-12": { "band": "9-12", "dimension": "D2", "description": "Use maps, satellite images, photographs, and other representations to explain relationships between the locations of places and regions and their political, cultural, and economic dynamics." },
+        "D2.Geo.5.9-12": { "band": "9-12", "dimension": "D2", "description": "Evaluate how political and economic decisions throughout time have influenced cultural and environmental characteristics of various places and regions." },
+        "D2.Geo.7.9-12": { "band": "9-12", "dimension": "D2", "description": "Analyze the reciprocal nature of how historical events and the spatial diffusion of ideas, technologies, and cultural practices have influenced migration patterns and population distribution." },
+        "D2.Geo.11.9-12": { "band": "9-12", "dimension": "D2", "description": "Evaluate how economic globalization and the expanding use of scarce resources contribute to conflict and cooperation within and among countries." },
+        "D2.Geo.12.9-12": { "band": "9-12", "dimension": "D2", "description": "Evaluate the consequences of human-made and natural catastrophes on global trade, politics, and human migration." },
+
+        "D2.His.1.6-8": { "band": "6-8", "dimension": "D2", "description": "Analyze connections among events and developments in broader historical contexts." },
+        "D2.His.2.6-8": { "band": "6-8", "dimension": "D2", "description": "Classify series of historical events and developments as examples of change and/or continuity." },
+        "D2.His.4.6-8": { "band": "6-8", "dimension": "D2", "description": "Analyze multiple factors that influenced the perspectives of people during different historical eras." },
+        "D2.His.14.6-8": { "band": "6-8", "dimension": "D2", "description": "Explain multiple causes and effects of events and developments in the past." },
+        "D2.His.16.6-8": { "band": "6-8", "dimension": "D2", "description": "Organize applicable evidence into a coherent argument about the past." },
+        "D2.His.1.9-12": { "band": "9-12", "dimension": "D2", "description": "Evaluate how historical events and developments were shaped by unique circumstances of time and place as well as broader historical contexts." },
+        "D2.His.2.9-12": { "band": "9-12", "dimension": "D2", "description": "Analyze change and continuity in historical eras." },
+        "D2.His.4.9-12": { "band": "9-12", "dimension": "D2", "description": "Analyze complex and interacting factors that influenced the perspectives of people during different historical eras." },
+        "D2.His.14.9-12": { "band": "9-12", "dimension": "D2", "description": "Analyze multiple and complex causes and effects of events in the past." },
+        "D2.His.16.9-12": { "band": "9-12", "dimension": "D2", "description": "Integrate evidence from multiple relevant historical sources and interpretations into a reasoned argument about the past." },
+        "D2.His.17.9-12": { "band": "9-12", "dimension": "D2", "description": "Critique the central arguments in secondary works of history on related topics in multiple media in terms of their historical accuracy." },
+
+        "D3.1.6-8": { "band": "6-8", "dimension": "D3", "description": "Gather relevant information from multiple sources while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection." },
+        "D3.2.6-8": { "band": "6-8", "dimension": "D3", "description": "Evaluate the credibility of a source by determining its relevance and intended use." },
+        "D3.3.6-8": { "band": "6-8", "dimension": "D3", "description": "Identify evidence that draws information from multiple sources to support claims, noting evidentiary limitations." },
+        "D3.4.6-8": { "band": "6-8", "dimension": "D3", "description": "Develop claims and counterclaims while pointing out the strengths and limitations of both." },
+        "D3.1.9-12": { "band": "9-12", "dimension": "D3", "description": "Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources." },
+        "D3.2.9-12": { "band": "9-12", "dimension": "D3", "description": "Evaluate the credibility of a source by examining how experts value the source." },
+        "D3.3.9-12": { "band": "9-12", "dimension": "D3", "description": "Identify evidence that draws information directly and substantively from multiple sources to detect inconsistencies in evidence in order to revise or strengthen claims." },
+        "D3.4.9-12": { "band": "9-12", "dimension": "D3", "description": "Refine claims and counterclaims attending to precision, significance, and knowledge conveyed through the claim while pointing out the strengths and limitations of both." },
+
+        "D4.1.6-8": { "band": "6-8", "dimension": "D4", "description": "Construct arguments using claims and evidence from multiple sources, while acknowledging the strengths and limitations of the arguments." },
+        "D4.2.6-8": { "band": "6-8", "dimension": "D4", "description": "Construct explanations using reasoning, correct sequence, examples, and details with relevant information and data." },
+        "D4.6.6-8": { "band": "6-8", "dimension": "D4", "description": "Draw on multiple disciplinary lenses to analyze how a specific problem can manifest itself at local, regional, and global levels over time." },
+        "D4.7.6-8": { "band": "6-8", "dimension": "D4", "description": "Assess their individual and collective capacities to take action to address local, regional, and global problems." },
+        "D4.1.9-12": { "band": "9-12", "dimension": "D4", "description": "Construct arguments using precise and knowledgeable claims, with evidence from multiple sources, while acknowledging counterclaims and evidentiary weaknesses." },
+        "D4.2.9-12": { "band": "9-12", "dimension": "D4", "description": "Construct explanations using sound reasoning, correct sequence, examples, and details with significant and pertinent information and data." },
+        "D4.6.9-12": { "band": "9-12", "dimension": "D4", "description": "Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems." },
+        "D4.7.9-12": { "band": "9-12", "dimension": "D4", "description": "Assess options for individual and collective action to address local, regional, and global problems." },
+        "D4.8.9-12": { "band": "9-12", "dimension": "D4", "description": "Apply a range of deliberative and democratic strategies and procedures to make decisions and take action in their classrooms, schools, and out-of-school civic contexts." }
+      }
+    },
+    "ncss_themes": {
+      "name": "NCSS 10 National Curriculum Themes for Social Studies",
+      "category": "overarching",
+      "url": "https://www.socialstudies.org/national-curriculum-standards-social-studies-executive-summary",
+      "license": "Open Educational Framework",
+      "codes": {
+        "NCSS.1": { "title": "Culture", "description": "Study of culture and cultural diversity across human societies." },
+        "NCSS.2": { "title": "Time, Continuity, and Change", "description": "Historical roots, change over time, and historical perspective." },
+        "NCSS.3": { "title": "People, Places, and Environments", "description": "Spatial perspectives, geography, and human-environment relationships." },
+        "NCSS.4": { "title": "Individual Development and Identity", "description": "Personal identity shaped by culture, groups, and institutional influences." },
+        "NCSS.5": { "title": "Individuals, Groups, and Institutions", "description": "Role of social, political, and economic institutions in human life." },
+        "NCSS.6": { "title": "Power, Authority, and Governance", "description": "Structures of power, constitutional democracy, and civic rights." },
+        "NCSS.7": { "title": "Production, Distribution, and Consumption", "description": "Scarcity, markets, economic systems, and trade." },
+        "NCSS.8": { "title": "Science, Technology, and Society", "description": "Relationships among technological innovation, social change, and ethics." },
+        "NCSS.9": { "title": "Global Connections", "description": "Global interdependence, diplomacy, conflict, and cooperation." },
+        "NCSS.10": { "title": "Civic Ideals and Practices", "description": "Ideals, principles, and practices of active citizenship in a democratic republic." }
+      }
+    },
+    "ccss_rh": {
+      "name": "Common Core Literacy in History/Social Studies (RH & WHST)",
+      "category": "overarching",
+      "url": "https://www.thecorestandards.org/ELA-Literacy/RH/introduction/",
+      "license": "Open Educational Framework",
+      "codes": {
+        "RH.6-8.1": { "band": "6-8", "description": "Cite specific textual evidence to support analysis of primary and secondary sources." },
+        "RH.6-8.2": { "band": "6-8", "description": "Determine the central ideas or information of a primary or secondary source; provide an accurate summary." },
+        "RH.6-8.4": { "band": "6-8", "description": "Determine the meaning of words and phrases as they are used in a text, including vocabulary specific to social studies." },
+        "RH.6-8.6": { "band": "6-8", "description": "Identify aspects of a text that reveal an author's point of view or purpose." },
+        "RH.6-8.7": { "band": "6-8", "description": "Integrate visual information (charts, graphs, photographs, maps) with other information in print and digital texts." },
+        "RH.6-8.8": { "band": "6-8", "description": "Distinguish among fact, opinion, and reasoned judgment in a text." },
+        "RH.6-8.9": { "band": "6-8", "description": "Analyze the relationship between a primary and secondary source on the same topic." },
+        "RH.9-10.1": { "band": "9-10", "description": "Cite specific textual evidence to support analysis of primary and secondary sources, attending to date and origin." },
+        "RH.9-10.2": { "band": "9-10", "description": "Determine the central ideas or information of a primary or secondary source; provide an accurate summary of how key events develop." },
+        "RH.9-10.3": { "band": "9-10", "description": "Analyze in detail a series of events described in a text; determine whether earlier events caused later ones or simply preceded them." },
+        "RH.9-10.6": { "band": "9-10", "description": "Compare the point of view of two or more authors for how they treat the same or similar topics." },
+        "RH.9-10.7": { "band": "9-10", "description": "Integrate quantitative or technical analysis (charts, research data) with qualitative analysis in print or digital text." },
+        "RH.9-10.9": { "band": "9-10", "description": "Compare and contrast treatments of the same topic in several primary and secondary sources." },
+        "RH.11-12.1": { "band": "11-12", "description": "Cite specific textual evidence to support analysis of primary and secondary sources, connecting insights gained from specific details to an understanding of the text as a whole." },
+        "RH.11-12.2": { "band": "11-12", "description": "Determine the central ideas or information of a primary or secondary source; provide an accurate summary that makes clear the relationships among the key details and ideas." },
+        "RH.11-12.6": { "band": "11-12", "description": "Evaluate authors' differing points of view on the same historical event or issue by assessing claims, reasoning, and evidence." },
+        "RH.11-12.7": { "band": "11-12", "description": "Integrate and evaluate multiple sources of information presented in diverse formats and media in order to address a question or solve a problem." },
+        "RH.11-12.8": { "band": "11-12", "description": "Evaluate an author's premises, claims, and evidence by corroborating or challenging them with other information." },
+        "RH.11-12.9": { "band": "11-12", "description": "Integrate information from diverse sources, both primary and secondary, into a coherent understanding of an idea or event, noting discrepancies." },
+        "WHST.6-8.1": { "band": "6-8", "description": "Write arguments focused on discipline-specific content." },
+        "WHST.6-8.7": { "band": "6-8", "description": "Conduct short research projects to answer a question, drawing on several sources and generating additional focused questions." },
+        "WHST.9-10.1": { "band": "9-10", "description": "Write arguments focused on discipline-specific content with precise claims and counterclaims." },
+        "WHST.11-12.1": { "band": "11-12", "description": "Write arguments focused on discipline-specific content establishing significance of claims, counterclaims, and logical evidence." },
+        "WHST.11-12.9": { "band": "11-12", "description": "Draw evidence from informational texts to support analysis, reflection, and research." }
+      }
+    },
+    "ead": {
+      "name": "Educating for American Democracy (EAD) Roadmap",
+      "category": "overarching",
+      "url": "https://www.educatingforamericandemocracy.org/the-roadmap/",
+      "license": "CC BY 4.0",
+      "codes": {
+        "EAD.T1": { "type": "theme", "title": "Civic Participation", "description": "Exploring how individuals and groups participate in self-government and civic life." },
+        "EAD.T2": { "type": "theme", "title": "Our Changing Landscapes", "description": "How geography, ecology, and spatial boundaries shape American communities." },
+        "EAD.T3": { "type": "theme", "title": "We the People", "description": "Who constitutes the political community and how membership and rights expand." },
+        "EAD.T4": { "type": "theme", "title": "A New Government and Constitution", "description": "Founding ideas, constitutional design, federalism, and ongoing interpretation." },
+        "EAD.T5": { "type": "theme", "title": "Institutional and Social Transformation", "description": "How institutions, reform movements, and economic shifts reshape constitutional democracy." },
+        "EAD.T6": { "type": "theme", "title": "A People in the World", "description": "The United States in global geopolitics, trade, conflict, and human rights." },
+        "EAD.T7": { "type": "theme", "title": "Contemporary Debates and Possibilities", "description": "Deliberating modern constitutional, media, and civic challenges." },
+        "EAD.DC1": { "type": "design_challenge", "title": "Motivating Agency, Sustaining the Republic", "description": "Cultivating informed civic agency alongside institutional stewardship." },
+        "EAD.DC2": { "type": "design_challenge", "title": "America's Plural Yet Shared Story", "description": "Holding together diverse narratives and shared constitutional commitments." },
+        "EAD.DC3": { "type": "design_challenge", "title": "Simultaneously Celebrating and Critiquing", "description": "Practicing reflective patriotism grounded in honest historical inquiry." },
+        "EAD.DC4": { "type": "design_challenge", "title": "Civic Honesty & Reflective Patriotism", "description": "Confronting hard histories while upholding democratic ideals." },
+        "EAD.DC5": { "type": "design_challenge", "title": "Balancing the Concrete and the Abstract", "description": "Connecting lived local civic experiences to constitutional abstractions." }
+      }
+    },
+    "nchs": {
+      "name": "National Standards for History (NCHS / UCLA Public History Initiative)",
+      "category": "discipline",
+      "url": "https://phi.history.ucla.edu/nchs/history-standards/",
+      "license": "Open Educational Framework",
+      "codes": {
+        "NCHS.US.1": { "track": "US", "era": "Era 1 (Beginnings to 1620)", "description": "Three Worlds Meet: Indigenous Americas, West Africa, and Europe." },
+        "NCHS.US.2": { "track": "US", "era": "Era 2 (1585-1763)", "description": "Colonization and Settlement in North America." },
+        "NCHS.US.3": { "track": "US", "era": "Era 3 (1754-1820s)", "description": "Revolution and the New Nation." },
+        "NCHS.US.4": { "track": "US", "era": "Era 4 (1801-1861)", "description": "Expansion and Reform." },
+        "NCHS.US.5": { "track": "US", "era": "Era 5 (1850-1877)", "description": "Civil War and Reconstruction." },
+        "NCHS.US.6": { "track": "US", "era": "Era 6 (1870-1900)", "description": "The Development of the Industrial United States." },
+        "NCHS.US.7": { "track": "US", "era": "Era 7 (1890-1930)", "description": "The Emergence of Modern America (Progressivism, WWI, 1920s)." },
+        "NCHS.US.8": { "track": "US", "era": "Era 8 (1929-1945)", "description": "The Great Depression and World War II." },
+        "NCHS.US.9": { "track": "US", "era": "Era 9 (1945-early 1970s)", "description": "Postwar United States: Cold War, Civil Rights, and Great Society." },
+        "NCHS.US.10": { "track": "US", "era": "Era 10 (1968-Present)", "description": "Contemporary United States." },
+
+        "NCHS.WH.1": { "track": "World", "era": "Era 1 (Beginnings to 4000 BCE)", "description": "The Beginnings of Human Society." },
+        "NCHS.WH.2": { "track": "World", "era": "Era 2 (4000-1000 BCE)", "description": "Early Civilizations and the Emergence of Pastoral Peoples." },
+        "NCHS.WH.3": { "track": "World", "era": "Era 3 (1000 BCE-300 CE)", "description": "Classical Traditions, Major Religions, and Giant Empires." },
+        "NCHS.WH.4": { "track": "World", "era": "Era 4 (300-1000 CE)", "description": "Expanding Zones of Exchange and Encounter." },
+        "NCHS.WH.5": { "track": "World", "era": "Era 5 (1000-1500 CE)", "description": "Intensified Hemispheric Interactions." },
+        "NCHS.WH.6": { "track": "World", "era": "Era 6 (1450-1770)", "description": "The Emergence of the First Global Age." },
+        "NCHS.WH.7": { "track": "World", "era": "Era 7 (1750-1914)", "description": "An Age of Revolutions and Industrialization." },
+        "NCHS.WH.8": { "track": "World", "era": "Era 8 (1900-1945)", "description": "A Half-Century of Crisis and Achievement." },
+        "NCHS.WH.9": { "track": "World", "era": "Era 9 (1945-Present)", "description": "The 20th Century Since 1945 and Global Interdependence." },
+
+        "NCHS.HT.1": { "track": "Historical Thinking", "description": "Chronological Thinking: distinguish past, present, and future; interpret timelines and continuity/change." },
+        "NCHS.HT.2": { "track": "Historical Thinking", "description": "Historical Comprehension: reconstruct literal meaning and historical context of primary narratives." },
+        "NCHS.HT.3": { "track": "Historical Thinking", "description": "Historical Analysis and Interpretation: compare perspectives, causation, and competing historiography." },
+        "NCHS.HT.4": { "track": "Historical Thinking", "description": "Historical Research Capabilities: formulate historical questions and interrogate archival evidence." },
+        "NCHS.HT.5": { "track": "Historical Thinking", "description": "Historical Issues-Analysis and Decision-Making: evaluate ethical dilemmas and consequences of past choices." }
+      }
+    },
+    "ngs": {
+      "name": "Geography for Life, 2nd Edition (National Geography Standards 1-18)",
+      "category": "discipline",
+      "url": "https://www.nationalgeographic.org/standards/national-geography-standards/",
+      "license": "Open Educational Framework",
+      "codes": {
+        "NGS.1": { "element": "The World in Spatial Terms", "description": "How to use maps and other geographic representations, geospatial technologies, and spatial thinking." },
+        "NGS.2": { "element": "The World in Spatial Terms", "description": "How to use mental maps to organize information about people, places, and environments." },
+        "NGS.3": { "element": "The World in Spatial Terms", "description": "How to analyze the spatial organization of people, places, and environments on Earth's surface." },
+        "NGS.4": { "element": "Places and Regions", "description": "The physical and human characteristics of places." },
+        "NGS.5": { "element": "Places and Regions", "description": "That people create regions to interpret Earth's complexity." },
+        "NGS.6": { "element": "Places and Regions", "description": "How culture and experience influence people's perceptions of places and regions." },
+        "NGS.7": { "element": "Physical Systems", "description": "The physical processes that shape the patterns of Earth's surface." },
+        "NGS.8": { "element": "Physical Systems", "description": "The characteristics and spatial distribution of ecosystems and biomes on Earth's surface." },
+        "NGS.9": { "element": "Human Systems", "description": "The characteristics, distribution, and migration of human populations on Earth's surface." },
+        "NGS.10": { "element": "Human Systems", "description": "The characteristics, distribution, and complexity of Earth's cultural mosaics." },
+        "NGS.11": { "element": "Human Systems", "description": "The patterns and networks of economic interdependence on Earth's surface." },
+        "NGS.12": { "element": "Human Systems", "description": "The processes, patterns, and functions of human settlement." },
+        "NGS.13": { "element": "Human Systems", "description": "How the forces of cooperation and conflict among people influence the division and control of Earth's surface." },
+        "NGS.14": { "element": "Environment and Society", "description": "How human actions modify the physical environment." },
+        "NGS.15": { "element": "Environment and Society", "description": "How physical systems affect human systems." },
+        "NGS.16": { "element": "Environment and Society", "description": "The changes that occur in the meaning, use, distribution, and importance of resources." },
+        "NGS.17": { "element": "The Uses of Geography", "description": "How to apply geography to interpret the past." },
+        "NGS.18": { "element": "The Uses of Geography", "description": "How to apply geography to interpret the present and plan for the future." }
+      }
+    },
+    "nscg": {
+      "name": "National Standards for Civics and Government (Center for Civic Education)",
+      "category": "discipline",
+      "url": "https://www.civiced.org/standards",
+      "license": "Open Educational Framework",
+      "codes": {
+        "NSCG.I": { "strand": "I", "description": "What are Civic Life, Politics, and Government?" },
+        "NSCG.I.A": { "strand": "I", "description": "Defining civic life, politics, government, and necessity of rule of law." },
+        "NSCG.I.B": { "strand": "I", "description": "Limited vs. unlimited government and constitutionalism." },
+        "NSCG.II": { "strand": "II", "description": "What are the Foundations of the American Political System?" },
+        "NSCG.II.A": { "strand": "II", "description": "Natural rights, classical republicanism, and constitutional heritage." },
+        "NSCG.II.D": { "strand": "II", "description": "Fundamental values and principles of American constitutional democracy." },
+        "NSCG.III": { "strand": "III", "description": "How Does the Government Established by the Constitution Embody the Purposes, Values, and Principles of American Democracy?" },
+        "NSCG.III.A": { "strand": "III", "description": "Separation of powers, checks and balances, and federalism." },
+        "NSCG.III.B": { "strand": "III", "description": "Organization and major responsibilities of national, state, and local governments." },
+        "NSCG.III.D": { "strand": "III", "description": "Place of law, independent judiciary, and judicial review in the constitutional system." },
+        "NSCG.IV": { "strand": "IV", "description": "What is the Relationship of the United States to Other Nations and to World Affairs?" },
+        "NSCG.IV.A": { "strand": "IV", "description": "Nation-states, diplomacy, international law, and comparative political systems." },
+        "NSCG.IV.B": { "strand": "IV", "description": "U.S. foreign policy, international organizations, and global human rights." },
+        "NSCG.V": { "strand": "V", "description": "What are the Roles of the Citizen in American Democracy?" },
+        "NSCG.V.B": { "strand": "V", "description": "Personal, political, and economic rights of citizens." },
+        "NSCG.V.C": { "strand": "V", "description": "Civic responsibilities, informed media consumption, and public participation." }
+      }
+    },
+    "ncee": {
+      "name": "Voluntary National Content Standards in Economics (1-20) & Personal Financial Education",
+      "category": "discipline",
+      "url": "https://www.councilforeconed.org/policy-advocacy/k-12-standards/",
+      "license": "Open Educational Framework",
+      "codes": {
+        "NCEE.1": { "title": "Scarcity", "description": "Productive resources are limited; people cannot have all goods and services they want and must make choices." },
+        "NCEE.2": { "title": "Decision Making", "description": "Effective decision making requires comparing marginal costs and marginal benefits." },
+        "NCEE.3": { "title": "Allocation", "description": "Different methods can be used to allocate goods and services across economic systems." },
+        "NCEE.4": { "title": "Incentives", "description": "People usually respond predictably to positive and negative incentives." },
+        "NCEE.5": { "title": "Trade", "description": "Voluntary exchange occurs when all participating parties expect to gain." },
+        "NCEE.6": { "title": "Specialization", "description": "Specialization and comparative advantage increase output and interdependence." },
+        "NCEE.7": { "title": "Markets and Prices", "description": "A market exists when buyers and sellers interact; market prices send signals and provide incentives." },
+        "NCEE.8": { "title": "Role of Prices", "description": "Prices adjust to balance supply and demand and allocate scarce goods." },
+        "NCEE.9": { "title": "Competition and Market Structure", "description": "Competition among sellers lowers costs and prices and encourages innovation." },
+        "NCEE.10": { "title": "Institutions", "description": "Institutions such as banks, property rights, and courts evolve to help people accomplish economic goals." },
+        "NCEE.11": { "title": "Money and Inflation", "description": "Money lowers transaction costs; inflation erodes purchasing power." },
+        "NCEE.12": { "title": "Interest Rates", "description": "Interest rates adjust to balance saving and borrowing in financial markets." },
+        "NCEE.13": { "title": "Income", "description": "Income is determined by the market value of the productive resources people sell." },
+        "NCEE.14": { "title": "Entrepreneurship", "description": "Entrepreneurs take calculated risks to innovate and organize production." },
+        "NCEE.15": { "title": "Economic Growth", "description": "Investment in physical and human capital, and technology, raises productivity and living standards." },
+        "NCEE.16": { "title": "Role of Government and Market Failure", "description": "Government corrects market failures such as externalities and provides public goods." },
+        "NCEE.17": { "title": "Government Failure", "description": "Costs of government policies sometimes exceed their benefits due to special-interest incentives." },
+        "NCEE.18": { "title": "Economic Fluctuations", "description": "Fluctuations in overall spending and output produce business cycles (recessions and expansions)." },
+        "NCEE.19": { "title": "Unemployment and Inflation", "description": "Unemployment imposes costs on individuals and society; unexpected inflation redistributes purchasing power." },
+        "NCEE.20": { "title": "Fiscal and Monetary Policy", "description": "Federal government budgetary policy and Federal Reserve monetary policy influence aggregate demand and stability." },
+        "NCEE.PFE.1": { "title": "Earning Income", "description": "Personal Financial Education: careers, human capital, wages, and taxes." },
+        "NCEE.PFE.2": { "title": "Spending", "description": "Personal Financial Education: budgeting, opportunity cost, and informed consumer choices." },
+        "NCEE.PFE.3": { "title": "Saving", "description": "Personal Financial Education: emergency funds, compound interest, and financial institutions." },
+        "NCEE.PFE.4": { "title": "Investing", "description": "Personal Financial Education: risk-return trade-offs, diversification, and long-term wealth building." },
+        "NCEE.PFE.5": { "title": "Managing Credit", "description": "Personal Financial Education: APR, credit scores, loans, and responsible borrowing." },
+        "NCEE.PFE.6": { "title": "Managing Risk", "description": "Personal Financial Education: insurance, deductibles, and identity-theft protection." }
+      }
+    },
+    "apa_psych": {
+      "name": "APA National Standards for High School Psychology Curricula (2022)",
+      "category": "behavioral",
+      "url": "https://www.apa.org/education-career/k12/national-standards",
+      "license": "Open Educational Framework",
+      "codes": {
+        "APA.SI.1": { "pillar": "Scientific Inquiry", "description": "Research methods, experimental design, random assignment, and ethical guidelines in psychology." },
+        "APA.BIO.1": { "pillar": "Biological", "description": "Structure and function of the nervous system, neurons, neurotransmitters, and brain regions." },
+        "APA.BIO.2": { "pillar": "Biological", "description": "Sensation, perception, and consciousness." },
+        "APA.COG.1": { "pillar": "Cognition", "description": "Memory encoding, storage, retrieval, forgetting, and cognitive biases." },
+        "APA.COG.2": { "pillar": "Cognition", "description": "Thinking, problem-solving, heuristics, and intelligence." },
+        "APA.DEV.1": { "pillar": "Development & Learning", "description": "Classical conditioning, operant conditioning, and observational learning." },
+        "APA.DEV.2": { "pillar": "Development & Learning", "description": "Lifespan cognitive, moral, and social development." },
+        "APA.SOC.1": { "pillar": "Social & Personality", "description": "Social influence, conformity, obedience, attribution, and group dynamics." },
+        "APA.SOC.2": { "pillar": "Social & Personality", "description": "Personality theories, motivation, and emotion." },
+        "APA.MH.1": { "pillar": "Mental & Physical Health", "description": "Psychological disorders, stress, coping, and evidence-based therapies." }
+      }
+    },
+    "asa_soc": {
+      "name": "ASA National Standards for High School Sociology (2015)",
+      "category": "behavioral",
+      "url": "https://www.asanet.org/teaching-learning/high-school-sociology/national-standards/",
+      "license": "Open Educational Framework",
+      "codes": {
+        "ASA.1.1": { "domain": "The Sociological Perspective", "description": "Apply the sociological imagination (C. Wright Mills) connecting personal biography to public issues." },
+        "ASA.1.2": { "domain": "The Sociological Perspective", "description": "Compare major theoretical perspectives: functionalism, conflict theory, and symbolic interactionism." },
+        "ASA.1.3": { "domain": "The Sociological Perspective", "description": "Evaluate sociological research methods, sampling, and ethics." },
+        "ASA.2.1": { "domain": "Social Structure: Culture, Institutions & Society", "description": "Analyze components of culture: norms, values, symbols, subcultures, and cultural diffusion." },
+        "ASA.2.2": { "domain": "Social Structure: Culture, Institutions & Society", "description": "Analyze how social institutions (family, education, religion, economy, government) shape society." },
+        "ASA.3.1": { "domain": "Social Relationships: Self, Groups & Socialization", "description": "Describe the process of socialization and the social construction of self and status roles." },
+        "ASA.3.2": { "domain": "Social Relationships: Self, Groups & Socialization", "description": "Analyze primary/secondary groups, bureaucracies, and social networks." },
+        "ASA.4.1": { "domain": "Stratification & Inequality", "description": "Identify common patterns of social inequality across class, race, ethnicity, gender, and age." },
+        "ASA.4.2": { "domain": "Stratification & Inequality", "description": "Analyze social mobility, structural inequality, and collective social movements." }
+      }
+    },
+    "lfj": {
+      "name": "Learning for Justice Social Justice Standards",
+      "category": "equity",
+      "url": "https://www.learningforjustice.org/frameworks/social-justice-standards",
+      "license": "Open Educational Framework",
+      "codes": {
+        "LFJ.ID.1": { "domain": "Identity", "description": "Develop positive social identities based on membership in multiple groups in society." },
+        "LFJ.ID.4": { "domain": "Identity", "description": "Express pride, confidence, and healthy self-esteem without denying the value and dignity of others." },
+        "LFJ.DI.6": { "domain": "Diversity", "description": "Express comfort with people who are both similar to and different from oneself and engage respectfully." },
+        "LFJ.DI.8": { "domain": "Diversity", "description": "Express curiosity about the history and lived experiences of others and exchange ideas openly." },
+        "LFJ.DI.10": { "domain": "Diversity", "description": "Examine diversity in social, cultural, political, and historical contexts." },
+        "LFJ.JU.12": { "domain": "Justice", "description": "Recognize unfairness on the individual level and injustice at the institutional or systemic level." },
+        "LFJ.JU.13": { "domain": "Justice", "description": "Analyze the harmful impact of bias and injustice on the world, historically and today." },
+        "LFJ.JU.15": { "domain": "Justice", "description": "Identify figures, groups, events, and strategies relevant to the history of social justice." },
+        "LFJ.AC.17": { "domain": "Action", "description": "Recognize own responsibility to stand up to exclusion, prejudice, and injustice." },
+        "LFJ.AC.20": { "domain": "Action", "description": "Plan and carry out collective action against bias and injustice in the world." }
+      }
+    },
+    "ap_ced": {
+      "name": "College Board AP Social Studies Course & Exam Descriptions (CED)",
+      "category": "ap",
+      "url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "codes": {
+        "APHG.1.A": { "course": "ap-human-geography", "unit": "Unit 1", "description": "Identify types of maps, map projections, and spatial concepts (scale, diffusion, regionalization)." },
+        "APHG.2.A": { "course": "ap-human-geography", "unit": "Unit 2", "description": "Explain population distribution, Demographic Transition Model, and migration push/pull factors." },
+        "APHG.3.A": { "course": "ap-human-geography", "unit": "Unit 3", "description": "Analyze cultural landscapes, relocation/expansion diffusion, and linguistic/religious patterns." },
+        "APHG.4.A": { "course": "ap-human-geography", "unit": "Unit 4", "description": "Explain political geography: territoriality, sovereignty, boundaries, devolution, and supranationalism." },
+        "APHG.5.A": { "course": "ap-human-geography", "unit": "Unit 5", "description": "Explain agricultural practices, von Thünen model, and global food supply chains." },
+        "APHG.6.A": { "course": "ap-human-geography", "unit": "Unit 6", "description": "Analyze urban models, primate cities, rank-size rule, and sustainable urban planning." },
+        "APHG.7.A": { "course": "ap-human-geography", "unit": "Unit 7", "description": "Explain industrialization, Rostow/Wallerstein models, and measures of economic development." },
+
+        "APWH.1.A": { "course": "ap-world-history", "unit": "Unit 1", "description": "The Global Tapestry (1200-1450): state-building in Song China, Dar al-Islam, South Asia, Americas, and Africa." },
+        "APWH.2.A": { "course": "ap-world-history", "unit": "Unit 2", "description": "Networks of Exchange (1200-1450): Silk Roads, Mongol Empire, Indian Ocean, and Trans-Saharan trade." },
+        "APWH.3.A": { "course": "ap-world-history", "unit": "Unit 3", "description": "Land-Based Empires (1450-1750): expansion, administration, and belief systems of Gunpowder Empires." },
+        "APWH.4.A": { "course": "ap-world-history", "unit": "Unit 4", "description": "Transoceanic Interconnections (1450-1750): maritime empires, Columbian Exchange, and coerced labor." },
+        "APWH.5.A": { "course": "ap-world-history", "unit": "Unit 5", "description": "Revolutions (1750-1900): Enlightenment, Atlantic Revolutions, and Industrial Revolution." },
+        "APWH.6.A": { "course": "ap-world-history", "unit": "Unit 6", "description": "Consequences of Industrialization (1750-1900): imperialism, indigenous resistance, and global migration." },
+        "APWH.7.A": { "course": "ap-world-history", "unit": "Unit 7", "description": "Global Conflict (1900-Present): WWI, interwar crises, WWII, and mass atrocities." },
+        "APWH.8.A": { "course": "ap-world-history", "unit": "Unit 8", "description": "Cold War and Decolonization (1900-Present): ideological rivalry and newly independent states." },
+        "APWH.9.A": { "course": "ap-world-history", "unit": "Unit 9", "description": "Globalization (1900-Present): technology, global institutions, and environmental/cultural debates." },
+
+        "APEH.1.A": { "course": "ap-european-history", "unit": "Unit 1", "description": "Renaissance and Exploration (c. 1450-1648): humanism, printing press, and new monarchies." },
+        "APEH.2.A": { "course": "ap-european-history", "unit": "Unit 2", "description": "Age of Reformation (c. 1450-1648): Protestant & Catholic Reformations and Wars of Religion." },
+        "APEH.3.A": { "course": "ap-european-history", "unit": "Unit 3", "description": "Absolutism and Constitutionalism (c. 1648-1815): Louis XIV, English Bill of Rights, Dutch Republic." },
+        "APEH.4.A": { "course": "ap-european-history", "unit": "Unit 4", "description": "Scientific, Philosophical, and Political Developments (c. 1648-1815): Scientific Revolution and Enlightenment." },
+        "APEH.5.A": { "course": "ap-european-history", "unit": "Unit 5", "description": "Conflict, Crisis, and Reaction in the Late 18th Century: French Revolution and Napoleonic Era." },
+        "APEH.6.A": { "course": "ap-european-history", "unit": "Unit 6", "description": "Industrialization and Its Effects (c. 1815-1914): social transformations and political ideologies." },
+        "APEH.7.A": { "course": "ap-european-history", "unit": "Unit 7", "description": "19th-Century Perspectives and Political Developments: nationalism, unification, and New Imperialism." },
+        "APEH.8.A": { "course": "ap-european-history", "unit": "Unit 8", "description": "20th-Century Global Conflicts (c. 1914-1945): World Wars, Russian Revolution, and totalitarianism." },
+        "APEH.9.A": { "course": "ap-european-history", "unit": "Unit 9", "description": "Cold War and Contemporary Europe (c. 1914-Present): European integration and post-1989 Europe." },
+
+        "APUSH.1.A": { "course": "ap-us-history", "unit": "Period 1-2", "description": "Pre-Columbian societies, European colonization, and Atlantic exchange (1491-1754)." },
+        "APUSH.3.A": { "course": "ap-us-history", "unit": "Period 3", "description": "Seven Years' War, American Revolution, Constitution, and Early Republic (1754-1800)." },
+        "APUSH.4.A": { "course": "ap-us-history", "unit": "Period 4", "description": "Market Revolution, Jacksonian Democracy, and antebellum reform (1800-1848)." },
+        "APUSH.5.A": { "course": "ap-us-history", "unit": "Period 5", "description": "Sectional crisis, Civil War, emancipation, and Reconstruction (1844-1877)." },
+        "APUSH.6.A": { "course": "ap-us-history", "unit": "Period 6", "description": "Gilded Age industrialization, immigration, labor, and Populism (1865-1898)." },
+        "APUSH.7.A": { "course": "ap-us-history", "unit": "Period 7", "description": "Progressivism, U.S. imperialism, Great Depression, New Deal, and World Wars (1890-1945)." },
+        "APUSH.8.A": { "course": "ap-us-history", "unit": "Period 8", "description": "Cold War containment, Civil Rights Movement, and Great Society (1945-1980)." },
+        "APUSH.9.A": { "course": "ap-us-history", "unit": "Period 9", "description": "Conservative resurgence, globalization, and 21st-century America (1980-Present)." },
+
+        "APGOV.1.A": { "course": "ap-us-gov", "unit": "Unit 1", "description": "Foundations of American Democracy: Federalist No. 10 & 51, Brutus No. 1, federalism, and separation of powers." },
+        "APGOV.2.A": { "course": "ap-us-gov", "unit": "Unit 2", "description": "Interactions Among Branches of Government: Congress, Presidency, Judiciary (Federalist 70 & 78), and bureaucracy." },
+        "APGOV.3.A": { "course": "ap-us-gov", "unit": "Unit 3", "description": "Civil Liberties and Civil Rights: Bill of Rights, 14th Amendment selective incorporation, and landmark SCOTUS cases." },
+        "APGOV.4.A": { "course": "ap-us-gov", "unit": "Unit 4", "description": "American Political Ideologies and Beliefs: political socialization, polling, and economic policy." },
+        "APGOV.5.A": { "course": "ap-us-gov", "unit": "Unit 5", "description": "Political Participation: voting models, linkage institutions, campaigns, and media." },
+
+        "APCGOV.1.A": { "course": "ap-comp-gov", "unit": "Unit 1", "description": "Political Systems, Regimes, and Governments: empirical vs. normative data, legitimacy, and democratization." },
+        "APCGOV.2.A": { "course": "ap-comp-gov", "unit": "Unit 2", "description": "Political Institutions: parliamentary, presidential, and semi-presidential systems across UK, Mexico, Nigeria, Russia, China, Iran." },
+        "APCGOV.3.A": { "course": "ap-comp-gov", "unit": "Unit 3", "description": "Political Culture and Participation: civil society, cleavages, and political ideologies." },
+        "APCGOV.4.A": { "course": "ap-comp-gov", "unit": "Unit 4", "description": "Party and Electoral Systems and Citizen Organizations: proportional representation vs. SMD plurality." },
+        "APCGOV.5.A": { "course": "ap-comp-gov", "unit": "Unit 5", "description": "Political and Economic Changes and Development: globalization, rentier states, and structural adjustment." },
+
+        "APMACRO.1.A": { "course": "ap-macroeconomics", "unit": "Unit 1", "description": "Basic Economic Concepts: scarcity, PPC, comparative advantage, and supply/demand." },
+        "APMACRO.2.A": { "course": "ap-macroeconomics", "unit": "Unit 2", "description": "Economic Indicators and the Business Cycle: GDP, unemployment, CPI, and inflation." },
+        "APMACRO.3.A": { "course": "ap-macroeconomics", "unit": "Unit 3", "description": "National Income and Price Determination: AD-AS model, spending multiplier, and fiscal policy." },
+        "APMACRO.4.A": { "course": "ap-macroeconomics", "unit": "Unit 4", "description": "Financial Sector: money creation, Federal Reserve tools, ample reserves, and loanable funds." },
+        "APMACRO.5.A": { "course": "ap-macroeconomics", "unit": "Unit 5", "description": "Long-Run Consequences of Stabilization Policies: Phillips curve, crowding out, and economic growth." },
+        "APMACRO.6.A": { "course": "ap-macroeconomics", "unit": "Unit 6", "description": "Open Economy—International Trade and Finance: balance of payments and foreign exchange markets." },
+
+        "APMICRO.1.A": { "course": "ap-microeconomics", "unit": "Unit 1", "description": "Basic Economic Concepts: scarcity, opportunity cost, PPC, and marginal analysis." },
+        "APMICRO.2.A": { "course": "ap-microeconomics", "unit": "Unit 2", "description": "Supply and Demand: elasticity, consumer/producer surplus, taxes, and price controls." },
+        "APMICRO.3.A": { "course": "ap-microeconomics", "unit": "Unit 3", "description": "Production, Cost, and the Perfect Competition Model: diminishing returns, ATC/MC, and long-run equilibrium." },
+        "APMICRO.4.A": { "course": "ap-microeconomics", "unit": "Unit 4", "description": "Imperfect Competition: monopoly, monopolistic competition, and oligopoly game theory." },
+        "APMICRO.5.A": { "course": "ap-microeconomics", "unit": "Unit 5", "description": "Factor Markets: marginal revenue product of labor, monopsony, and factor demand." },
+        "APMICRO.6.A": { "course": "ap-microeconomics", "unit": "Unit 6", "description": "Market Failure and the Role of Government: externalities, public goods, and income inequality." },
+
+        "APPSYCH.1.A": { "course": "ap-psychology", "unit": "Unit 1", "description": "Biological Bases of Behavior: heredity, nervous system, neuron firing, and sleep." },
+        "APPSYCH.2.A": { "course": "ap-psychology", "unit": "Unit 2", "description": "Cognition: perception, memory processes, encoding/retrieval, thinking, and intelligence." },
+        "APPSYCH.3.A": { "course": "ap-psychology", "unit": "Unit 3", "description": "Development and Learning: classical & operant conditioning, social learning, and developmental stages." },
+        "APPSYCH.4.A": { "course": "ap-psychology", "unit": "Unit 4", "description": "Social Psychology and Personality: attribution, conformity, obedience, motivation, and emotion." },
+        "APPSYCH.5.A": { "course": "ap-psychology", "unit": "Unit 5", "description": "Mental and Physical Health: research ethics, psychological disorders, and treatment approaches." },
+
+        "APAAS.1.A": { "course": "ap-african-american-studies", "unit": "Unit 1", "description": "Origins of the African Diaspora: ancient kingdoms (Kush, Aksum, Ghana, Mali, Songhai) and global connections." },
+        "APAAS.2.A": { "course": "ap-african-american-studies", "unit": "Unit 2", "description": "Freedom, Enslavement, and Resistance: transatlantic slave trade, maroon communities, and abolitionism." },
+        "APAAS.3.A": { "course": "ap-african-american-studies", "unit": "Unit 3", "description": "The Practice of Freedom: Reconstruction, HBCUs, Great Migration, and Harlem Renaissance." },
+        "APAAS.4.A": { "course": "ap-african-american-studies", "unit": "Unit 4", "description": "Movements and Debates: Civil Rights, Black Power, intersectionality, and contemporary diaspora culture." }
+      }
+    }
+  },
+  "overlay_standards": {
+    "VCS": {
+      "name": "Vermont Commons School (VCS) Social Studies Scope & Sequence",
+      "region": "South Burlington, VT",
+      "codes": {
+        "VCS.G6.GEO": { "grade": "6", "mapsTo": ["D2.Geo.1.6-8", "NGS.1", "NGS.14"], "description": "VCS Grade 6 Geography Concepts, Spatial Bias & Lake Champlain Watershed." },
+        "VCS.G6.CIV": { "grade": "6", "mapsTo": ["D2.Civ.3.6-8", "NSCG.III.A", "EAD.T1"], "description": "VCS Grade 6 Civics Foundations, Vermont Town Meeting & Stakeholder Inquiry." },
+        "VCS.G8.WH1": { "grade": "8", "mapsTo": ["D2.His.1.6-8", "NCHS.WH.4", "NCHS.WH.5"], "description": "VCS Grade 8 World History to 1500s: River Valleys, Silk Road & Global Exchange." },
+        "VCS.G9.WH2": { "grade": "9", "mapsTo": ["D2.His.2.9-12", "NCHS.WH.6", "NCHS.WH.7"], "description": "VCS Grade 9 World History 1500s-1800s: The Human Web & Revolutions." },
+        "VCS.G12.US": { "grade": "12", "mapsTo": ["D2.His.14.9-12", "NCHS.US.3", "NCHS.US.5"], "description": "VCS Grade 12 Early U.S. History & Constitutional Foundations." },
+        "VCS.G12.COW": { "grade": "12", "mapsTo": ["D2.His.4.9-12", "D3.1.9-12", "NCHS.HT.5"], "description": "VCS Grade 12 Costs of War Elective: Just War Theory, Propaganda, Moral Injury & Peacebuilding." },
+        "VCS.PZ.INQ": { "grade": "6-12", "mapsTo": ["D1.1.6-8", "D3.1.9-12", "NCHS.HT.3"], "description": "VCS Cross-Grade Harvard Project Zero Visible Thinking & Chicago Citation Mastery." }
+      }
+    },
+    "VT": {
+      "name": "Vermont Agency of Education History & Social Sciences (C3 Aligned)",
+      "region": "Vermont",
+      "codes": {
+        "VT.HSS.6-8.GEO": { "grade": "6-8", "mapsTo": ["D2.Geo.2.6-8", "NGS.4", "NGS.14"], "description": "Vermont Middle Grades Geography & Human-Environment Systems." },
+        "VT.HSS.6-8.CIV": { "grade": "6-8", "mapsTo": ["D2.Civ.2.6-8", "NSCG.V.C"], "description": "Vermont Middle Grades Civics, Town Meeting Democracy & Rights." },
+        "VT.HSS.6-8.HIS": { "grade": "6-8", "mapsTo": ["D2.His.1.6-8", "NCHS.WH.4", "NCHS.US.3"], "description": "Vermont Middle Grades Historical Inquiry & Primary Evidence." },
+        "VT.HSS.9-12.HIS": { "grade": "9-12", "mapsTo": ["D2.His.16.9-12", "NCHS.WH.7", "NCHS.US.9"], "description": "Vermont High School Global & U.S. Historical Argumentation." },
+        "VT.HSS.9-12.CIV": { "grade": "9-12", "mapsTo": ["D2.Civ.4.9-12", "NSCG.III.A"], "description": "Vermont High School Constitutional Governance & Civic Agency." },
+        "VT.HSS.9-12.ECO": { "grade": "9-12", "mapsTo": ["D2.Eco.1.9-12", "NCEE.1", "NCEE.20"], "description": "Vermont High School Economics & Financial Literacy." }
+      }
+    },
+    "NY": {
+      "name": "New York State K-12 Social Studies Framework (Crosswalk Ready)",
+      "region": "New York",
+      "codes": {
+        "NY.SS.6-8.GEO": { "grade": "6-8", "mapsTo": ["D2.Geo.1.6-8", "NGS.1"], "description": "NYS Middle Grades Geography & Eastern/Western Hemisphere." },
+        "NY.SS.9-10.GLOBAL": { "grade": "9-10", "mapsTo": ["D2.His.2.9-12", "NCHS.WH.6", "NCHS.WH.7"], "description": "NYS Global History and Geography I & II." },
+        "NY.SS.11-12.USGOV": { "grade": "11-12", "mapsTo": ["D2.His.14.9-12", "D2.Civ.4.9-12", "NCHS.US.8", "NSCG.III.A"], "description": "NYS U.S. History, Participation in Government & Economics." }
+      }
+    },
+    "CA": {
+      "name": "California History-Social Science Framework (Crosswalk Ready)",
+      "region": "California",
+      "codes": {
+        "CA.HSS.6-8": { "grade": "6-8", "mapsTo": ["D2.His.1.6-8", "NCHS.WH.2", "NCHS.US.3"], "description": "CA Ancient Civilizations, Medieval World & Early U.S. History." },
+        "CA.HSS.10-12": { "grade": "10-12", "mapsTo": ["D2.His.16.9-12", "D2.Civ.4.9-12", "NCEE.20"], "description": "CA Modern World, Modern U.S., Principles of American Democracy & Economics." }
+      }
+    },
+    "TX_TEKS": {
+      "name": "Texas Essential Knowledge and Skills — Social Studies (Crosswalk Ready)",
+      "region": "Texas",
+      "codes": {
+        "TX.TEKS.SS.6-8": { "grade": "6-8", "mapsTo": ["D2.Geo.4.6-8", "NCHS.US.3", "NGS.4"], "description": "Texas Contemporary World Cultures & Early U.S. History through Reconstruction." },
+        "TX.TEKS.SS.9-12": { "grade": "9-12", "mapsTo": ["D2.His.14.9-12", "NCHS.US.7", "NSCG.III.A", "NCEE.7"], "description": "Texas World Geography, World History, U.S. History Since 1877, Government & Economics." }
+      }
+    },
+    "IB_MYP/DP": {
+      "name": "International Baccalaureate Individuals & Societies (MYP / DP Crosswalk Ready)",
+      "region": "International",
+      "codes": {
+        "IB.MYP.IS": { "grade": "6-10", "mapsTo": ["D1.2.6-8", "D3.1.9-12", "NCSS.9"], "description": "IB MYP Individuals & Societies: Investigating, Communicating & Thinking Critically." },
+        "IB.DP.HIST": { "grade": "11-12", "mapsTo": ["D2.His.16.9-12", "D3.3.9-12", "NCHS.HT.3"], "description": "IB DP History: OPCVL Source Analysis, Historiography & Global Authoritarian/Cold War Studies." }
+      }
+    }
+  }
+}

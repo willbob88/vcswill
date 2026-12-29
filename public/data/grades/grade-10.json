@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "2.0.0",
+  "grade": "10",
+  "title": "Grade 10 — Modern World History (1750–Present) & Global Geopolitics",
+  "generatedAt": "2026-12-29",
+  "count": 9,
+  "vcsCount": 0,
+  "items": [
+    {
+      "id": "nat-g10-wh-001",
+      "legacy_id": null,
+      "legacy_domain_id": "world_early",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "History",
+      "subdomain": "Modern World History (1750–Present)",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12",
+          "D3.3.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1",
+          "RH.9-10.9"
+        ],
+        "nchs": [
+          "NCHS.US.5",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "OpenStax World History, Volume 2: from 1400",
+      "source_url": "https://openstax.org/details/books/world-history-volume-2",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Haitian Revolution & Universal Human Rights (1791–1804)",
+      "prompt": "How did the Haitian Revolution challenge the boundaries of the Enlightenment and the French Revolution?",
+      "stimulus": {
+        "title": "Letter of Toussaint Louverture to the French Directory (1797)",
+        "author": "Toussaint Louverture",
+        "date": "November 1797",
+        "excerpt": "Could men who have once enjoyed the benefits of liberty look on calmly while it is taken from them? They bore their chains when they knew no condition of life better than that of slavery. But today when they have left it, if they had a thousand lives, they would sacrifice them all rather than be subjected again to slavery."
+      },
+      "choices": [
+        "Enslaved and free Black revolutionaries insisted that universal natural rights applied without racial exception, establishing the world's first independent Black republic.",
+        "Haitian leaders sought to preserve colonial plantation slavery under Spanish monarchs.",
+        "The revolution rejected all written constitutions and ended Caribbean sugar trade permanently.",
+        "French royalists led the uprising to restore feudal privileges in Paris."
+      ],
+      "answerIndex": 0,
+      "rationale": "Haiti's 1804 independence forced Atlantic empires to confront the contradiction between Enlightenment declarations of liberty and racialized chattel slavery.",
+      "explain": "Haiti's 1804 independence forced Atlantic empires to confront the contradiction between Enlightenment declarations of liberty and racialized chattel slavery."
+    },
+    {
+      "id": "nat-g10-wh-002",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "History",
+      "subdomain": "Modern World History (1750–Present)",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.2",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.6,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OpenStax World History, Volume 2: from 1400",
+      "source_url": "https://openstax.org/details/books/world-history-volume-2",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "Why did Great Britain industrialize earlier than most other societies in the late 18th century?",
+      "choices": [
+        "Accessible coal deposits, navigable rivers/canals, capital from global trade, legal protection of property, and agricultural productivity gains converged.",
+        "Britain banned all overseas trade and relied solely on state-owned collective farms.",
+        "Britain possessed larger oil reserves and nuclear power stations than continental Europe.",
+        "Parliament outlawed steam engines until every guild artisan approved factory charters."
+      ],
+      "answerIndex": 0,
+      "rationale": "Geographic advantages (coal near iron and waterways) combined with commercial capital, colonial raw materials, and institutional incentives to spark mechanized factory production.",
+      "explain": "Geographic advantages (coal near iron and waterways) combined with commercial capital, colonial raw materials, and institutional incentives to spark mechanized factory production."
+    },
+    {
+      "id": "nat-g10-wh-003",
+      "legacy_id": null,
+      "legacy_domain_id": "world_early",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "History",
+      "subdomain": "Modern World History (1750–Present)",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12",
+          "D3.3.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1",
+          "RH.9-10.9"
+        ],
+        "nchs": [
+          "NCHS.WH.4",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project — World History Project",
+      "source_url": "https://www.oerproject.com/World-History",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did Japan's Meiji Restoration (1868) differ from Qing China's response to 19th-century Western imperialism?",
+      "choices": [
+        "Meiji reformers rapidly abolished feudal domains, built state-backed railroads and modern factories, and adopted Western legal/military institutions to preserve sovereignty.",
+        "Japan partitioned itself into European spheres of influence while refusing to build a modern navy.",
+        "Meiji leaders banned all foreign science and closed every Japanese port until 1950.",
+        "Japan merged politically with the British Empire under the Treaty of Kanagawa."
+      ],
+      "answerIndex": 0,
+      "rationale": "State-sponsored defensive modernization enabled Meiji Japan to industrialize rapidly, revise unequal treaties, and emerge as an independent industrial power.",
+      "explain": "State-sponsored defensive modernization enabled Meiji Japan to industrialize rapidly, revise unequal treaties, and emerge as an independent industrial power."
+    },
+    {
+      "id": "nat-g10-wh-004",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "History",
+      "subdomain": "Modern World History (1750–Present)",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.7",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OpenStax World History, Volume 2: from 1400",
+      "source_url": "https://openstax.org/details/books/world-history-volume-2",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "Which combination of structural forces turned the 1914 assassination of Archduke Franz Ferdinand into a global total war (World War I)?",
+      "choices": [
+        "Entangling alliance commitments, industrial militarism, imperial rivalries, and competing ethnic nationalisms (MAIN).",
+        "A sudden collapse of the United Nations Security Council in Geneva.",
+        "Nuclear deterrence treaties signed between the United States and the Soviet Union.",
+        "The immediate independence of all African and Asian colonies in August 1914."
+      ],
+      "answerIndex": 0,
+      "rationale": "Rigid mobilization schedules and rival alliances escalated a regional Balkan crisis into a multi-continent war mobilizing colonial troops worldwide.",
+      "explain": "Rigid mobilization schedules and rival alliances escalated a regional Balkan crisis into a multi-continent war mobilizing colonial troops worldwide."
+    },
+    {
+      "id": "nat-g10-wh-005",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "History",
+      "subdomain": "Modern World History (1750–Present)",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 5,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.9",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 17.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project — World History Project",
+      "source_url": "https://www.oerproject.com/World-History",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did post-1945 decolonization movements in India (1947) and Ghana (1957) compare with Algeria (1962) and Vietnam (1954/1975)?",
+      "choices": [
+        "India and Ghana achieved independence largely through mass nonviolent civil disobedience and negotiation, whereas Algeria and Vietnam endured protracted armed liberation wars.",
+        "All four colonies peacefully federated into a single European parliamentary union.",
+        "European empires voluntarily surrendered every colony in 1945 with zero nationalist organizing.",
+        "None of the independence movements used newspapers, labor unions, or international diplomacy."
+      ],
+      "answerIndex": 0,
+      "rationale": "Decolonization pathways varied depending on settler presence, Cold War geopolitical stakes, and imperial willingness to negotiate.",
+      "explain": "Decolonization pathways varied depending on settler presence, Cold War geopolitical stakes, and imperial willingness to negotiate."
+    },
+    {
+      "id": "nat-g10-geo-001",
+      "legacy_id": null,
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "Geography",
+      "subdomain": "Global Geopolitics",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.8,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "U.S. Geological Survey (USGS) Educational Resources",
+      "source_url": "https://www.usgs.gov/educational-resources",
+      "license": "USGov-Public-Domain",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "Why do maritime chokepoints such as the Strait of Malacca, Suez Canal, and Strait of Hormuz carry outsized geopolitical importance today?",
+      "choices": [
+        "Disruptions in narrow shipping lanes can sharply raise global energy, food, and container freight costs across interconnected supply chains.",
+        "Chokepoints are the only places on Earth where freshwater rivers meet agricultural plains.",
+        "International maritime law bans commercial cargo vessels from passing through straits.",
+        "Modern air freight has replaced over 95% of intercontinental bulk shipping."
+      ],
+      "answerIndex": 0,
+      "rationale": "Over 80% of global merchandise trade moves by sea, making narrow maritime corridors vital to global economic security and diplomacy.",
+      "explain": "Over 80% of global merchandise trade moves by sea, making narrow maritime corridors vital to global economic security and diplomacy."
+    },
+    {
+      "id": "nat-g10-civ-001",
+      "legacy_id": null,
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Global Geopolitics & Human Rights",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.9,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Yale Law School Avalon Project (Public Domain Primary Sources)",
+      "source_url": "https://avalon.law.yale.edu/",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "What core shift in international law did the 1948 Universal Declaration of Human Rights (UDHR) represent following World War II and the Holocaust?",
+      "choices": [
+        "It articulated universal rights belonging to every human being regardless of nationality, establishing a global benchmark beyond pure state sovereignty.",
+        "It abolished all national constitutions and replaced them with a single world police force.",
+        "It restricted human-rights protections exclusively to citizens of permanent Security Council members.",
+        "It restored the 1884 Berlin Conference colonial boundaries across Africa."
+      ],
+      "answerIndex": 0,
+      "rationale": "Adopted by the UN General Assembly in 1948, the UDHR inspired dozens of national constitutions, human-rights treaties, and civil-society advocacy movements.",
+      "explain": "Adopted by the UN General Assembly in 1948, the UDHR inspired dozens of national constitutions, human-rights treaties, and civil-society advocacy movements."
+    },
+    {
+      "id": "nat-g10-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "History",
+      "subdomain": "Modern World History (1750–Present)",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.7",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "OpenStax World History, Volume 2: from 1400",
+      "source_url": "https://openstax.org/details/books/world-history-volume-2",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Grade 10 Modern World History & Geopolitics Deck",
+      "term": "Berlin Conference (1884–1885)",
+      "definition": "Diplomatic summit where European powers set rules for partitioning Africa without African representation, drawing borders that cut across ethnic and linguistic communities.",
+      "cards": [
+        {
+          "id": "nat-g10-fc-1",
+          "term": "Berlin Conference (1884–1885)",
+          "def": "European powers negotiated colonial spheres in Africa without African delegates, creating lasting border tensions."
+        },
+        {
+          "id": "nat-g10-fc-2",
+          "term": "Meiji Restoration (1868)",
+          "def": "State-led Japanese modernization that ended the Tokugawa Shogunate and built an industrial economy."
+        },
+        {
+          "id": "nat-g10-fc-3",
+          "term": "Non-Aligned Movement",
+          "def": "Coalition of newly independent Asian, African, and Latin American nations refusing formal Cold War alignment with the U.S. or USSR."
+        },
+        {
+          "id": "nat-g10-fc-4",
+          "term": "Maritime Chokepoint",
+          "def": "Strategic narrow waterway (e.g., Suez Canal, Strait of Malacca) vital to global shipping and energy security."
+        },
+        {
+          "id": "nat-g10-fc-5",
+          "term": "Universal Declaration of Human Rights (1948)",
+          "def": "Landmark UN document affirming fundamental civil, political, economic, and social rights for all people."
+        }
+      ]
+    },
+    {
+      "id": "oer-whp-industrial-coal",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "History",
+      "subdomain": "Modern World History (1750–Present)",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.7",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project — World History Project",
+      "source_url": "https://www.oerproject.com/World-History",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did fossil-fuel steam power fundamentally change the geography of industrial production compared to earlier water-powered mills?",
+      "choices": [
+        "Coal-fired steam engines freed factories from fast-flowing rural rivers, concentrating mills inside dense urban rail hubs and powering global steamship trade.",
+        "Steam engines required factories to relocate onto high alpine glaciers.",
+        "Coal power immediately ended urbanization by moving textile looms back into isolated farm cottages.",
+        "Steamships operated solely on inland canals and could not cross oceans."
+      ],
+      "answerIndex": 0,
+      "rationale": "Switching from water wheels to coal-powered steam engines transformed global transport, urban density, and energy consumption.",
+      "explain": "Switching from water wheels to coal-powered steam engines transformed global transport, urban density, and energy consumption."
+    }
+  ]
+}

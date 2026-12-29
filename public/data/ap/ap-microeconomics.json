@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "2.0.0",
+  "course_id": "ap-microeconomics",
+  "title": "AP Microeconomics",
+  "shortName": "AP Micro",
+  "icon": "⚖️",
+  "domain": "Economics",
+  "legacy_domain_id": "econ_inquiry",
+  "cedUrl": "https://apcentral.collegeboard.org/courses/ap-microeconomics",
+  "units": [
+    "Unit 1: Basic Economic Concepts",
+    "Unit 2: Supply & Demand",
+    "Unit 3: Production, Cost & Perfect Competition",
+    "Unit 4: Imperfect Competition",
+    "Unit 5: Factor Markets",
+    "Unit 6: Market Failure & Role of Government"
+  ],
+  "generatedAt": "2026-12-29",
+  "count": 3,
+  "items": [
+    {
+      "id": "apmicro-mcq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Economics",
+      "subdomain": "Microeconomics & Markets",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APMICRO.4.A"
+        ],
+        "c3": [
+          "D2.Eco.4.9-12",
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.7"
+        ],
+        "ncee": [
+          "NCEE.9"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 12,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "OpenStax Principles of Economics 3e",
+      "source_url": "https://openstax.org/details/books/principles-economics-3e",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-microeconomics",
+      "unit": "Unit 4: Imperfect Competition",
+      "title": "Profit Maximization for a Single-Price Monopoly",
+      "prompt": "What is the firm's profit-maximizing output, total economic profit, and allocative efficiency status?",
+      "stimulus": {
+        "title": "Firm Revenue and Cost Schedule",
+        "author": "OpenStax Principles of Microeconomics 3e (CC BY 4.0)",
+        "date": "2024",
+        "excerpt": "A single-price monopolist faces a downward-sloping demand curve where Marginal Revenue (MR) lies strictly below Price (P) for all units beyond the first. At Q = 50 units, P = $40, MR = $22, MC = $22, and ATC = $30."
+      },
+      "choices": [
+        "Q = 50 units, positive economic profit of $500 [(40 - 30) × 50], and allocatively inefficient because P ($40) > MC ($22).",
+        "Q = 50 units, zero economic profit, and allocatively efficient because MR = MC.",
+        "The firm should shut down immediately because ATC exceeds Marginal Revenue.",
+        "Q = 50 units, economic loss of $400, and productively efficient because P = ATC."
+      ],
+      "answerIndex": 0,
+      "rationale": "A monopolist sets MR = MC (Q = 50), charges P = $40 off the demand curve, earns (P - ATC) × Q = $500 profit, and creates deadweight loss because P > MC.",
+      "explain": "A monopolist sets MR = MC (Q = 50), charges P = $40 off the demand curve, earns (P - ATC) × Q = $500 profit, and creates deadweight loss because P > MC."
+    },
+    {
+      "id": "apmicro-saq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Economics",
+      "subdomain": "Microeconomics & Markets",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 5,
+      "standards_alignments": {
+        "ap_ced": [
+          "APMICRO.6.A"
+        ],
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ccss_rh": [
+          "WHST.11-12.1",
+          "RH.11-12.7"
+        ],
+        "ncee": [
+          "NCEE.16"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 17.5,
+      "plain_language_glossary": [],
+      "format": "saq",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-microeconomics",
+      "unit": "Unit 6: Market Failure & Externalities",
+      "title": "AP Micro FRQ — Negative Production Externalities & Pigouvian Taxes",
+      "prompt": "A competitive chemical industry releases untreated runoff into a watershed, creating a negative production externality. (A) Compare the Marginal Social Cost (MSC) to Marginal Private Cost (MPC) and state whether the unregulated market overproduces or underproduces relative to the socially optimal quantity. (B) Explain how a per-unit Pigouvian excise tax equal to the marginal external cost restores allocative efficiency. (C) Identify the deadweight loss area eliminated by internalizing the externality.",
+      "time_limit_minutes": 25,
+      "rubric": [
+        {
+          "id": "part-a",
+          "category": "Part (A) Claim & Evidence",
+          "points": 1,
+          "criteria": "Accurately answers Part A with specific disciplinary evidence (ACE: Answer, Cite, Explain)."
+        },
+        {
+          "id": "part-b",
+          "category": "Part (B) Analysis / Causation",
+          "points": 1,
+          "criteria": "Accurately answers Part B with a clear analytical connection to the concept or stimulus."
+        },
+        {
+          "id": "part-c",
+          "category": "Part (C) Synthesis / Comparison",
+          "points": 1,
+          "criteria": "Accurately answers Part C with distinct, non-redundant reasoning or counter-perspective."
+        }
+      ],
+      "sample_thesis": "Because MSC exceeds MPC by the marginal external damage, the unregulated market overproduces beyond Q_opt; a per-unit tax equal to external damage shifts supply up to MSC, eliminating the deadweight-loss triangle pointing toward Q_opt."
+    },
+    {
+      "id": "apmicro-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Economics",
+      "subdomain": "Microeconomics & Markets",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "ap_ced": [
+          "APMICRO.2.A",
+          "APMICRO.3.A",
+          "APMICRO.4.A",
+          "APMICRO.5.A",
+          "APMICRO.6.A"
+        ],
+        "c3": [
+          "D2.Eco.4.9-12",
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.2",
+          "RH.11-12.7"
+        ],
+        "ncee": [
+          "NCEE.7",
+          "NCEE.16"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 17.3,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-microeconomics",
+      "unit": "Units 1–6 CED Key Concepts",
+      "title": "AP Microeconomics CED Models Deck",
+      "term": "Shutdown Rule (Short Run)",
+      "definition": "A competitive firm shuts down in the short run if market Price falls below minimum Average Variable Cost (P < AVC), since operating would lose more than fixed costs.",
+      "cards": [
+        {
+          "id": "apmicro-c1",
+          "term": "Price Elasticity of Demand (Ed)",
+          "def": "|%ΔQ / %ΔP|; if Ed > 1 (elastic), lowering price raises total revenue; if Ed < 1 (inelastic), raising price raises total revenue."
+        },
+        {
+          "id": "apmicro-c2",
+          "term": "Allocative vs. Productive Efficiency",
+          "def": "Allocative: P = MC (maximizes total surplus). Productive: producing at minimum ATC."
+        },
+        {
+          "id": "apmicro-c3",
+          "term": "Nash Equilibrium",
+          "def": "In game theory, a strategy profile where no player can gain by unilaterally changing their own strategy."
+        },
+        {
+          "id": "apmicro-c4",
+          "term": "Marginal Revenue Product (MRP)",
+          "def": "Additional revenue from hiring one more unit of a resource (MP × MR); firms hire until MRP = MRC."
+        },
+        {
+          "id": "apmicro-c5",
+          "term": "Public Good Characteristics",
+          "def": "Non-rivalrous (one person's use doesn't reduce another's) and non-excludable (creating the free-rider problem)."
+        }
+      ]
+    }
+  ]
+}

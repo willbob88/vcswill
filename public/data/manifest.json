@@ -1,8 +1,30 @@
 {
-  "schema_version": "1.0.0",
-  "generated_at": "2026-12-28",
-  "total_published": 122,
+  "schemaVersion": "2.0.0",
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-29",
+  "total_published": 426,
   "total_archived": 0,
+  "grades": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+  ],
+  "ap_courses": [
+    "ap-human-geography",
+    "ap-world-history",
+    "ap-european-history",
+    "ap-us-history",
+    "ap-us-gov",
+    "ap-comp-gov",
+    "ap-macroeconomics",
+    "ap-microeconomics",
+    "ap-psychology",
+    "ap-african-american-studies"
+  ],
   "domains": [
     "geo",
     "civics",
@@ -11,6 +33,13 @@
     "us_conflict",
     "econ_inquiry"
   ],
+  "core_domains": [
+    "History",
+    "Geography",
+    "Civics & Government",
+    "Economics",
+    "Inquiry & Skills"
+  ],
   "modes": [
     "quick_check",
     "study_deck",
@@ -18,6 +47,185 @@
     "question_forge",
     "thinking_routine",
     "geo_challenge"
+  ],
+  "universal_shards": [
+    {
+      "key": "grade-6",
+      "kind": "grade",
+      "grade": "6",
+      "path": "public/data/grades/grade-6.json",
+      "count": 96,
+      "gzip_bytes": 39462,
+      "sha256": "b4c592afb4f833e2"
+    },
+    {
+      "key": "grade-7",
+      "kind": "grade",
+      "grade": "7",
+      "path": "public/data/grades/grade-7.json",
+      "count": 11,
+      "gzip_bytes": 5998,
+      "sha256": "cf947c07888e883e"
+    },
+    {
+      "key": "grade-8",
+      "kind": "grade",
+      "grade": "8",
+      "path": "public/data/grades/grade-8.json",
+      "count": 87,
+      "gzip_bytes": 34974,
+      "sha256": "54ea4ecd3e0d3ae4"
+    },
+    {
+      "key": "grade-9",
+      "kind": "grade",
+      "grade": "9",
+      "path": "public/data/grades/grade-9.json",
+      "count": 86,
+      "gzip_bytes": 33730,
+      "sha256": "8903fcb3df43072a"
+    },
+    {
+      "key": "grade-10",
+      "kind": "grade",
+      "grade": "10",
+      "path": "public/data/grades/grade-10.json",
+      "count": 9,
+      "gzip_bytes": 4741,
+      "sha256": "ef35a6464fcac051"
+    },
+    {
+      "key": "grade-11",
+      "kind": "grade",
+      "grade": "11",
+      "path": "public/data/grades/grade-11.json",
+      "count": 10,
+      "gzip_bytes": 6658,
+      "sha256": "672f82243c0ac813"
+    },
+    {
+      "key": "grade-12",
+      "kind": "grade",
+      "grade": "12",
+      "path": "public/data/grades/grade-12.json",
+      "count": 95,
+      "gzip_bytes": 37121,
+      "sha256": "6bf96034587ae7f2"
+    },
+    {
+      "key": "ap-human-geography",
+      "kind": "ap",
+      "course_id": "ap-human-geography",
+      "path": "public/data/ap/ap-human-geography.json",
+      "count": 4,
+      "gzip_bytes": 3622,
+      "sha256": "a7ff8eba907954fa"
+    },
+    {
+      "key": "ap-world-history",
+      "kind": "ap",
+      "course_id": "ap-world-history",
+      "path": "public/data/ap/ap-world-history.json",
+      "count": 4,
+      "gzip_bytes": 4623,
+      "sha256": "36db5e61fb283995"
+    },
+    {
+      "key": "ap-european-history",
+      "kind": "ap",
+      "course_id": "ap-european-history",
+      "path": "public/data/ap/ap-european-history.json",
+      "count": 3,
+      "gzip_bytes": 2868,
+      "sha256": "25386b30e6cf8674"
+    },
+    {
+      "key": "ap-us-history",
+      "kind": "ap",
+      "course_id": "ap-us-history",
+      "path": "public/data/ap/ap-us-history.json",
+      "count": 3,
+      "gzip_bytes": 3934,
+      "sha256": "31a9cd1c36a9015c"
+    },
+    {
+      "key": "ap-us-gov",
+      "kind": "ap",
+      "course_id": "ap-us-gov",
+      "path": "public/data/ap/ap-us-gov.json",
+      "count": 3,
+      "gzip_bytes": 3046,
+      "sha256": "0cb28698ccc7dc29"
+    },
+    {
+      "key": "ap-comp-gov",
+      "kind": "ap",
+      "course_id": "ap-comp-gov",
+      "path": "public/data/ap/ap-comp-gov.json",
+      "count": 3,
+      "gzip_bytes": 2746,
+      "sha256": "a66f5beb13a5308c"
+    },
+    {
+      "key": "ap-macroeconomics",
+      "kind": "ap",
+      "course_id": "ap-macroeconomics",
+      "path": "public/data/ap/ap-macroeconomics.json",
+      "count": 3,
+      "gzip_bytes": 2674,
+      "sha256": "9ccfad81f153f072"
+    },
+    {
+      "key": "ap-microeconomics",
+      "kind": "ap",
+      "course_id": "ap-microeconomics",
+      "path": "public/data/ap/ap-microeconomics.json",
+      "count": 3,
+      "gzip_bytes": 2689,
+      "sha256": "ae2c6b922e2b3bbb"
+    },
+    {
+      "key": "ap-psychology",
+      "kind": "ap",
+      "course_id": "ap-psychology",
+      "path": "public/data/ap/ap-psychology.json",
+      "count": 3,
+      "gzip_bytes": 2785,
+      "sha256": "5ca80450eccc45a8"
+    },
+    {
+      "key": "ap-african-american-studies",
+      "kind": "ap",
+      "course_id": "ap-african-american-studies",
+      "path": "public/data/ap/ap-african-american-studies.json",
+      "count": 3,
+      "gzip_bytes": 3964,
+      "sha256": "64460f4bffa8cba2"
+    },
+    {
+      "key": "project-zero",
+      "kind": "skills",
+      "path": "public/data/skills/project-zero.json",
+      "count": 83,
+      "gzip_bytes": 46186,
+      "sha256": "b8e3f92c63e93e03"
+    },
+    {
+      "key": "standards-registry",
+      "kind": "standards",
+      "path": "public/data/standards/standards-registry.json",
+      "count": 12,
+      "gzip_bytes": 14895,
+      "sha256": "791d18fcb7e24165"
+    },
+    {
+      "key": "legacyIdMap",
+      "kind": "legacy_map",
+      "path": "public/data/legacyIdMap.json",
+      "count": 436,
+      "gzip_bytes": 12136,
+      "sha256": "967ed509ac297569"
+    }
   ],
   "shards": [
     {

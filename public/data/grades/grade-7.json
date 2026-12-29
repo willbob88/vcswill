@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "2.0.0",
+  "grade": "7",
+  "title": "Grade 7 — Medieval & Early Modern World (500–1500), Regional Geography & Intro Economics",
+  "generatedAt": "2026-12-29",
+  "count": 11,
+  "vcsCount": 0,
+  "items": [
+    {
+      "id": "nat-g7-his-001",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "History",
+      "subdomain": "Medieval & Early Modern World (500–1500)",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.6-8",
+          "D2.His.14.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.6-8.1"
+        ],
+        "nchs": [
+          "NCHS.WH.3",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 12.2,
+      "plain_language_glossary": [
+        {
+          "term": "Caliphate",
+          "definition": "An Islamic state led by a political and religious successor (caliph)."
+        },
+        {
+          "term": "Cosmopolitan",
+          "definition": "Welcoming people, languages, and ideas from many different regions."
+        }
+      ],
+      "format": "mcq",
+      "source_name": "OpenStax World History, Volume 1: to 1500",
+      "source_url": "https://openstax.org/details/books/world-history-volume-1",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "What role did the House of Wisdom (Bayt al-Hikma) in Abbasid Baghdad play during the Islamic Golden Age?",
+      "choices": [
+        "Scholars translated Greek, Persian, and Indian scientific texts into Arabic and advanced algebra, optics, astronomy, and medicine.",
+        "It served as a walled fortress banning all foreign merchants and manuscripts from entering Baghdad.",
+        "It functioned exclusively as a European monastery copying Latin charters during the Hundred Years' War.",
+        "It closed down overland Silk Road caravans to protect local spice prices."
+      ],
+      "answerIndex": 0,
+      "rationale": "Under the Abbasid Caliphate, Baghdad's House of Wisdom became a cosmopolitan research center that preserved classical learning and pioneered algebra (al-Khwarizmi) and optics (Ibn al-Haytham).",
+      "explain": "Under the Abbasid Caliphate, Baghdad's House of Wisdom became a cosmopolitan research center that preserved classical learning and pioneered algebra (al-Khwarizmi) and optics (Ibn al-Haytham)."
+    },
+    {
+      "id": "nat-g7-his-002",
+      "legacy_id": null,
+      "legacy_domain_id": "world_early",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "History",
+      "subdomain": "Medieval & Early Modern World (500–1500)",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.6-8",
+          "D2.His.14.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.6-8.1"
+        ],
+        "nchs": [
+          "NCHS.WH.3",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 13.6,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OpenStax World History, Volume 1: to 1500",
+      "source_url": "https://openstax.org/details/books/world-history-volume-1",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "Which technological innovations during China's Tang and Song dynasties most transformed global navigation and literacy?",
+      "choices": [
+        "The magnetic compass, woodblock/movable-type printing, paper money, and gunpowder.",
+        "Steam locomotives, electric telegraphs, and Bessemer steel furnaces.",
+        "Ironclad warships, diesel engines, and transatlantic fiber cables.",
+        "Bronze chariots, stone pyramids, and papyrus river barges."
+      ],
+      "answerIndex": 0,
+      "rationale": "Tang and Song China led Afro-Eurasia in commercial and technological innovation—the magnetic compass revolutionized sea voyages, while printing lowered the cost of books.",
+      "explain": "Tang and Song China led Afro-Eurasia in commercial and technological innovation—the magnetic compass revolutionized sea voyages, while printing lowered the cost of books."
+    },
+    {
+      "id": "nat-g7-his-003",
+      "legacy_id": null,
+      "legacy_domain_id": "world_early",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "History",
+      "subdomain": "Medieval & Early Modern World (500–1500)",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.6-8",
+          "D2.His.14.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.6-8.1"
+        ],
+        "nchs": [
+          "NCHS.WH.3",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-see-think-wonder",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 11.8,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "OER Project — World History Project",
+      "source_url": "https://www.oerproject.com/World-History",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Ibn Battuta in Mali (1352–1353)",
+      "prompt": "How does Ibn Battuta's eyewitness observation help historians understand the Mali Empire's success in Trans-Saharan trade?",
+      "stimulus": {
+        "title": "The Travels of Ibn Battuta (Rihla), Account of the Mali Empire",
+        "author": "Ibn Battuta (Moroccan jurist and traveler, c. 1355)",
+        "date": "1352–1353 CE",
+        "excerpt": "The inhabitants of Mali possess admirable qualities. They are seldom unjust, and have a greater abhorrence of injustice than any other people. There is complete security in their country. Neither traveler nor inhabitant in it has anything to fear from robbers or men of violence."
+      },
+      "choices": [
+        "Strong law enforcement and safe roads encouraged gold-and-salt merchants and Islamic scholars to travel across West Africa.",
+        "Mali's rulers isolated Timbuktu from all North African visitors to hide their gold mines.",
+        "Ibn Battuta concluded that Mali lacked courts, taxes, or organized governance.",
+        "Trans-Saharan trade ended immediately after Mansa Musa's pilgrimage to Mecca."
+      ],
+      "answerIndex": 0,
+      "rationale": "Political stability and reliable legal protection lowered risk for camel caravans, enabling Timbuktu, Gao, and Djenné to thrive as commercial and scholarly hubs.",
+      "explain": "Political stability and reliable legal protection lowered risk for camel caravans, enabling Timbuktu, Gao, and Djenné to thrive as commercial and scholarly hubs."
+    },
+    {
+      "id": "nat-g7-his-004",
+      "legacy_id": null,
+      "legacy_domain_id": "world_early",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "History",
+      "subdomain": "Medieval & Early Modern World (500–1500)",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.6-8",
+          "D2.His.14.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.6-8.1"
+        ],
+        "nchs": [
+          "NCHS.WH.3",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 14.3,
+      "plain_language_glossary": [
+        {
+          "term": "Feudalism",
+          "definition": "A medieval social and political system in which land was exchanged for loyalty, labor, and military service."
+        }
+      ],
+      "format": "mcq",
+      "source_name": "OpenStax World History, Volume 1: to 1500",
+      "source_url": "https://openstax.org/details/books/world-history-volume-1",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How were medieval European feudalism and Japanese shogunate feudalism similar?",
+      "choices": [
+        "Both relied on hereditary warrior elites (knights and samurai) bound by codes of loyalty to lords in exchange for land or stipends during periods of weak central rule.",
+        "Both were governed by elected parliamentary republics that outlawed aristocratic titles.",
+        "Both required every peasant to migrate annually across oceanic spice routes.",
+        "Both banned agricultural taxation and funded armies exclusively with paper stock markets."
+      ],
+      "answerIndex": 0,
+      "rationale": "In both decentralized systems, military elites (knights under chivalry; samurai under bushido) pledged loyalty to regional lords (nobles / daimyo) in return for protection and economic support.",
+      "explain": "In both decentralized systems, military elites (knights under chivalry; samurai under bushido) pledged loyalty to regional lords (nobles / daimyo) in return for protection and economic support."
+    },
+    {
+      "id": "nat-g7-his-005",
+      "legacy_id": null,
+      "legacy_domain_id": "world_early",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "History",
+      "subdomain": "Medieval & Early Modern World (500–1500)",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.6-8",
+          "D2.His.14.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.6-8.1"
+        ],
+        "nchs": [
+          "NCHS.WH.3",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 12.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OpenStax World History, Volume 1: to 1500",
+      "source_url": "https://openstax.org/details/books/world-history-volume-1",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did the Inca Empire govern millions of people across the steep Andes Mountains without a phonetic alphabet or wheeled carts?",
+      "choices": [
+        "By building an extensive stone road network (Qhapaq Ñan), relay runners (chasquis), terrace farms, and knotted-string quipu accounting records.",
+        "By relying exclusively on oceangoing steamships patrolling the Amazon River.",
+        "By replacing all mountain agriculture with nomadic reindeer herding.",
+        "By decentralizing into hundreds of unrelated city-states with no labor tribute."
+      ],
+      "answerIndex": 0,
+      "rationale": "Inca administrators integrated diverse highland and coastal ecosystems through engineered roads, mit'a labor service, state storehouses, and quipu data records.",
+      "explain": "Inca administrators integrated diverse highland and coastal ecosystems through engineered roads, mit'a labor service, state storehouses, and quipu data records."
+    },
+    {
+      "id": "nat-g7-geo-001",
+      "legacy_id": null,
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "Geography",
+      "subdomain": "Regional Geography & Trade",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.6-8",
+          "D2.Geo.2.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.6-8.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 11.4,
+      "plain_language_glossary": [
+        {
+          "term": "Monsoon",
+          "definition": "Seasonal winds that reverse direction and bring predictable wet and dry seasons across the Indian Ocean."
+        }
+      ],
+      "format": "mcq",
+      "source_name": "OER Project — World History Project",
+      "source_url": "https://www.oerproject.com/World-History",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "Why did predictable seasonal monsoon winds make the Indian Ocean basin the most vibrant maritime trade network before 1500?",
+      "choices": [
+        "Sailors timed round-trip voyages between East Africa, Arabia, India, and Southeast Asia using winds that blew northeast in summer and southwest in winter.",
+        "Monsoon winds permanently froze Indian Ocean ports, allowing merchants to drag sleds over ice.",
+        "Monsoons pushed ships only in a single direction, making return trips impossible.",
+        "Monsoon storms forced all trade off the ocean and onto the Arctic tundra."
+      ],
+      "answerIndex": 0,
+      "rationale": "Mastery of seasonal monsoon wind reversals enabled dhows and junks to carry bulk goods—spices, cotton textiles, porcelain, and ivory—reliably across the Indian Ocean.",
+      "explain": "Mastery of seasonal monsoon wind reversals enabled dhows and junks to carry bulk goods—spices, cotton textiles, porcelain, and ivory—reliably across the Indian Ocean."
+    },
+    {
+      "id": "nat-g7-eco-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "Economics",
+      "subdomain": "Intro Economics",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.6-8",
+          "D2.Eco.14.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.6-8.7"
+        ],
+        "ncee": [
+          "NCEE.1"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 8.7,
+      "plain_language_glossary": [
+        {
+          "term": "Opportunity cost",
+          "definition": "The value of the next-best alternative you give up whenever you make a choice."
+        }
+      ],
+      "format": "mcq",
+      "source_name": "OpenStax Principles of Economics 3e",
+      "source_url": "https://openstax.org/details/books/principles-economics-3e",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "A student has $20 and chooses to buy a soccer ball instead of a paperback novel. What is the student's opportunity cost?",
+      "choices": [
+        "The value of the paperback novel—the next-best alternative given up by making that choice.",
+        "The total manufacturing cost of every soccer ball sold at the store.",
+        "The $20 cash plus the cost of the novel combined ($40).",
+        "Zero, because the student still owns a useful item after the purchase."
+      ],
+      "answerIndex": 0,
+      "rationale": "In economics, opportunity cost is always the highest-valued alternative forgone whenever scarce money or time is allocated.",
+      "explain": "In economics, opportunity cost is always the highest-valued alternative forgone whenever scarce money or time is allocated."
+    },
+    {
+      "id": "nat-g7-eco-002",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "Economics",
+      "subdomain": "Intro Economics",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.6-8",
+          "D2.Eco.14.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.6-8.7"
+        ],
+        "ncee": [
+          "NCEE.20"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 12.5,
+      "plain_language_glossary": [
+        {
+          "term": "Scarcity",
+          "definition": "The basic economic fact that resources are limited while human wants are unlimited, forcing choices."
+        }
+      ],
+      "format": "mcq",
+      "source_name": "OpenStax Principles of Economics 3e",
+      "source_url": "https://openstax.org/details/books/principles-economics-3e",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "Why did medieval West African merchants trade gold for Saharan rock salt at nearly equal weight in some inland markets?",
+      "choices": [
+        "Salt was scarce in tropical forest zones yet essential for human survival and food preservation, giving it high market value where gold was abundant.",
+        "Gold had no decorative or monetary value anywhere in North Africa or Europe.",
+        "Salt mines were owned exclusively by European monarchs who enforced fixed prices in Timbuktu.",
+        "Medieval merchants were unable to tell the difference between gold ore and crystalline salt."
+      ],
+      "answerIndex": 0,
+      "rationale": "Relative scarcity and regional specialization created mutual gains from voluntary trade across ecological zones—a foundational principle of NCEE Standards 1 and 5.",
+      "explain": "Relative scarcity and regional specialization created mutual gains from voluntary trade across ecological zones—a foundational principle of NCEE Standards 1 and 5."
+    },
+    {
+      "id": "nat-g7-civ-001",
+      "legacy_id": null,
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Roots",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.6-8",
+          "D2.Civ.1.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.6-8.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 13.4,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Yale Law School Avalon Project (Public Domain Primary Sources)",
+      "source_url": "https://avalon.law.yale.edu/",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "Which foundational civic principle introduced in England's Magna Carta (1215) still shapes constitutional governments today?",
+      "choices": [
+        "Even the monarch is subject to the rule of law and cannot levy certain taxes or imprison free people without legal process.",
+        "Every adult resident across Europe gained immediate equal suffrage in 1215.",
+        "Kings held absolute divine-right authority to overturn any court ruling unilaterally.",
+        "Parliaments abolished private property and transferred all manors to the church."
+      ],
+      "answerIndex": 0,
+      "rationale": "Although initially protecting baronial privileges, Magna Carta established the enduring precedent that rulers must obey the law and respect due process.",
+      "explain": "Although initially protecting baronial privileges, Magna Carta established the enduring precedent that rulers must obey the law and respect due process."
+    },
+    {
+      "id": "nat-g7-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "world_early",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "History",
+      "subdomain": "Medieval & Early Modern World (500–1500)",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.6-8",
+          "D2.His.14.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.6-8.1"
+        ],
+        "nchs": [
+          "NCHS.WH.3",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [
+        {
+          "term": "Silk Road",
+          "definition": "An ancient network of overland and maritime trade routes linking East Asia, South Asia, the Middle East, and Europe."
+        }
+      ],
+      "format": "flashcard",
+      "source_name": "OpenStax World History, Volume 1: to 1500",
+      "source_url": "https://openstax.org/details/books/world-history-volume-1",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Grade 7 Medieval World, Regional Geography & Intro Economics Deck",
+      "term": "Pax Mongolica",
+      "definition": "The 13th–14th century 'Mongol Peace' that unified much of Eurasia, revitalizing Silk Road trade, postal relays (yam), and cultural exchange.",
+      "cards": [
+        {
+          "id": "nat-g7-fc-1",
+          "term": "Pax Mongolica",
+          "def": "Period of stabilized Eurasian trade and communication under unified Mongol rule."
+        },
+        {
+          "id": "nat-g7-fc-2",
+          "term": "Dar al-Islam",
+          "def": "Literally 'House of Islam'—lands connected by shared Islamic law, scholarship, and trade from Spain to India."
+        },
+        {
+          "id": "nat-g7-fc-3",
+          "term": "Quipu",
+          "def": "Inca knotted-cord system used to record census numbers, tribute, and imperial inventories."
+        },
+        {
+          "id": "nat-g7-fc-4",
+          "term": "Scarcity",
+          "def": "Limited productive resources combined with unlimited human wants, requiring economic choices."
+        },
+        {
+          "id": "nat-g7-fc-5",
+          "term": "Opportunity Cost",
+          "def": "The value of the next-best alternative forgone when making a decision."
+        },
+        {
+          "id": "nat-g7-fc-6",
+          "term": "Magna Carta (1215)",
+          "def": "English charter limiting royal power and planting early seeds of rule of law and due process."
+        }
+      ]
+    },
+    {
+      "id": "si-cc0-silk-road-camel-tang",
+      "legacy_id": null,
+      "legacy_domain_id": "world_early",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "History",
+      "subdomain": "Medieval & Early Modern World (500–1500)",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.6-8",
+          "D2.His.14.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.6-8.1"
+        ],
+        "nchs": [
+          "NCHS.WH.3",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 13.8,
+      "plain_language_glossary": [
+        {
+          "term": "Corroboration",
+          "definition": "Comparing two or more independent sources to see where their evidence agrees or conflicts."
+        },
+        {
+          "term": "Silk Road",
+          "definition": "An ancient network of overland and maritime trade routes linking East Asia, South Asia, the Middle East, and Europe."
+        }
+      ],
+      "format": "stimulus_mcq",
+      "source_name": "Smithsonian Open Access (National Museum of Asian Art)",
+      "source_url": "https://www.si.edu/openaccess",
+      "license": "CC0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Smithsonian Open Access — Tang Dynasty Glazed Bactrian Camel Figurine",
+      "prompt": "What historical conclusion can be corroborated from Tang Dynasty glazed camel sculptures carrying Central Asian musicians?",
+      "stimulus": {
+        "title": "Sancai Glazed Ceramic Camel with Musicians (Tang Dynasty, c. 700 CE)",
+        "author": "National Museum of Asian Art, Smithsonian Institution (CC0)",
+        "date": "c. 700 CE",
+        "excerpt": "Excavated Tang burial figures frequently depict Central Asian caravan traders riding two-humped Bactrian camels loaded with silk bolts, musical instruments, and western vessels."
+      },
+      "choices": [
+        "Tang China's capital Chang'an was a cosmopolitan Silk Road crossroads embracing foreign merchants, fashions, and artistic exchange.",
+        "Tang emperors prohibited foreign traders from entering northern China.",
+        "Silk Road caravans traveled exclusively by river barge rather than pack animals.",
+        "Buddhism and music were banned along overland Central Asian routes."
+      ],
+      "answerIndex": 0,
+      "rationale": "Material artifacts preserved in the Smithsonian Open Access collection vividly illustrate Tang China's cultural openness and Central Asian commercial ties.",
+      "explain": "Material artifacts preserved in the Smithsonian Open Access collection vividly illustrate Tang China's cultural openness and Central Asian commercial ties."
+    }
+  ]
+}

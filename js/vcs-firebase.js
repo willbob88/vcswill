@@ -29,8 +29,11 @@ const LOCAL_QWALL_KEY = "vcs_v2_local_qwall";
 const LOCAL_SUBS_KEY = "vcs_v2_local_submissions";
 const LOCAL_CONFIG_KEY = "vcs_v2_local_liveconfig";
 const LOCAL_GATE_KEY = "vcs_v2_local_accessgate";
+const OFFLINE_QUEUE_KEY = "vcs_offline_write_queue_v1";
+const OFFLINE_IDB_NAME = "vcswill_offline_sync_v1";
 
-export const VALID_GRADES = ["6", "8", "9", "12"];
+export const VALID_GRADES = ["6", "7", "8", "9", "10", "11", "12", "AP"];
+export const VALID_COHORTS = ["VCS", "PUBLIC"];
 
 export const EMOJI_ITEMS = [
   { em: "🐢", label: "Turtle" },
@@ -61,6 +64,7 @@ const BLOCKED_WORDS = [
 let fb = { ready: false, attempted: false, online: false, app: null, db: null, auth: null, fsMod: null, authMod: null };
 let saveTimer = null;
 let lastSyncSnapshot = { xp: 0, coins: 0, ts: Date.now() };
+let lastOfflineFlushTs = null;
 let liveConfigCache = {
   focusLock: false,
   activeTeacherSealHash: "",
@@ -87,7 +91,7 @@ function writeLocal(key, val) {
 
 export async function sha256Hex(text) {
   const bytes = new TextEncoder().encode(String(text || ""));
-  if (window.crypto && window.crypto.subtle) {
+  if (typeof window !== "undefined" && window.crypto && window.crypto.subtle) {
     const buf = await window.crypto.subtle.digest("SHA-256", bytes);
     return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
   }
@@ -101,8 +105,18 @@ export async function sha256Hex(text) {
 }
 
 export function normalizeGrade(raw) {
-  const s = String(raw || "6").trim();
+  const s = String(raw || "6").trim().toUpperCase();
+  if (s === "AP") return "AP";
   return VALID_GRADES.includes(s) ? s : "6";
+}
+
+export function normalizeCohort(raw) {
+  const s = String(raw || "VCS").trim().toUpperCase();
+  return VALID_COHORTS.includes(s) ? s : "PUBLIC";
+}
+
+export function getPartitionedStudentDocPath(cohort, grade, studentId) {
+  return ["cohorts", normalizeCohort(cohort), "grades", normalizeGrade(grade), "students", String(studentId)];
 }
 
 export function buildCompositeId(grade, normNickname) {
@@ -136,33 +150,50 @@ export function validateNickname(raw) {
   return { ok: true, displayName: clean, normId: lower };
 }
 
-export async function initFirebase() {
-  if (fb.attempted) return fb.ready;
-  fb.attempted = true;
-  try {
-    const [appMod, fsMod, authMod] = await Promise.all([
-      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
-      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"),
-      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")
-    ]);
-    fb.app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
-    fb.db = fsMod.initializeFirestore(fb.app, {
-      localCache: fsMod.persistentLocalCache({ tabManager: fsMod.persistentMultipleTabManager() })
-    });
-    fb.auth = authMod.getAuth(fb.app);
-    fb.fsMod = fsMod;
-    fb.authMod = authMod;
-    if (!fb.auth.currentUser) {
-      await authMod.signInAnonymously(fb.auth).catch(() => {});
-    }
-    fb.ready = true;
-    fb.online = true;
-    return true;
-  } catch {
-    fb.ready = false;
-    fb.online = false;
-    return false;
+export async function initFirebase({ forceRetry = false } = {}) {
+  if (fb.ready) return true;
+  if (forceRetry) {
+    fb.attempted = false;
+    fb.initPromise = null;
   }
+  if (fb.initPromise) return fb.initPromise;
+  if (fb.attempted) return false;
+  fb.attempted = true;
+  fb.initPromise = (async () => {
+    try {
+      const [appMod, fsMod, authMod] = await Promise.race([
+        Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")
+        ]),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("firebase_import_timeout")), 3000))
+      ]);
+      fb.app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
+      fb.db = fsMod.initializeFirestore(fb.app, {
+        localCache: fsMod.persistentLocalCache({ tabManager: fsMod.persistentMultipleTabManager() })
+      });
+      fb.auth = authMod.getAuth(fb.app);
+      fb.fsMod = fsMod;
+      fb.authMod = authMod;
+      if (!fb.auth.currentUser) {
+        await Promise.race([
+          authMod.signInAnonymously(fb.auth),
+          new Promise((resolve) => setTimeout(resolve, 2500))
+        ]).catch(() => {});
+      }
+      fb.ready = true;
+      fb.online = true;
+      return true;
+    } catch {
+      fb.ready = false;
+      fb.online = false;
+      return false;
+    } finally {
+      fb.initPromise = null;
+    }
+  })();
+  return fb.initPromise;
 }
 
 export function getFirebaseStatus() {
@@ -246,8 +277,9 @@ export async function updateAccessGateConfig(patch) {
   }
 }
 
-/* VCS-Only Device Gatekeeper (validated against Firestore liveConfig/accessGate) */
-export function isDeviceUnlocked() {
+/* VCS-Only Device Gatekeeper (PUBLIC cohort bypasses school passcode gate) */
+export function isDeviceUnlocked(cohort = "VCS") {
+  if (normalizeCohort(cohort) === "PUBLIC") return true;
   if (!accessGateCache.codeHash) return true;
   const saved = readLocal(DEVICE_VERIFIED_KEY, null);
   if (!saved || typeof saved !== "object") return false;
@@ -290,11 +322,13 @@ export function getLastExplorer() {
   return readLocal(LAST_EXPLORER_KEY, null);
 }
 
-export function createGuestProfile(grade) {
+export function createGuestProfile(grade, cohort = "PUBLIC", schoolOverlay = null) {
   const g = normalizeGrade(grade);
+  const co = normalizeCohort(cohort);
+  const overlay = schoolOverlay || (co === "VCS" ? "VCS" : "NATIONAL");
   const nick = "Guest" + Math.floor(1000 + Math.random() * 8999);
   const cid = buildCompositeId(g, nick.toLowerCase());
-  const p = createDefaultProfile(cid, nick, "guest".repeat(12).slice(0, 64), "guest-local", g);
+  const p = createDefaultProfile(cid, nick, "guest".repeat(12).slice(0, 64), "guest-local", g, co, overlay);
   p.isGuest = true;
   return p;
 }
@@ -333,31 +367,38 @@ function clearPinFailures() {
   writeSessionLockout({ fails: 0, until: 0 });
 }
 
-/* Helper to look up a student doc by composite key (grade_nickname) with legacy fallback */
-async function fetchStudentDoc(grade, normNick) {
-  const compId = buildCompositeId(grade, normNick);
+/* Look up a student doc in partitioned cohorts/{cohort}/grades/{grade}/students/{id} with legacy students/{id} fallback */
+async function fetchStudentDoc(grade, normNick, cohort = "VCS") {
+  const g = normalizeGrade(grade);
+  const co = normalizeCohort(cohort);
+  const compId = buildCompositeId(g, normNick);
   const ok = await initFirebase();
   if (ok) {
     try {
+      const partRef = fb.fsMod.doc(fb.db, ...getPartitionedStudentDocPath(co, g, compId));
+      const partSnap = await fb.fsMod.getDoc(partRef);
+      if (partSnap.exists()) return { exists: true, source: "cloud", docId: compId, cohort: co, isLegacy: false, data: partSnap.data() };
       const compRef = fb.fsMod.doc(fb.db, "students", compId);
       const compSnap = await fb.fsMod.getDoc(compRef);
-      if (compSnap.exists()) return { exists: true, source: "cloud", docId: compId, isLegacy: false, data: compSnap.data() };
+      if (compSnap.exists()) return { exists: true, source: "cloud", docId: compId, cohort: co, isLegacy: false, data: compSnap.data() };
       const legRef = fb.fsMod.doc(fb.db, "students", normNick);
       const legSnap = await fb.fsMod.getDoc(legRef);
-      if (legSnap.exists()) return { exists: true, source: "cloud", docId: normNick, isLegacy: true, data: legSnap.data() };
+      if (legSnap.exists()) return { exists: true, source: "cloud", docId: normNick, cohort: "VCS", isLegacy: true, data: legSnap.data() };
     } catch { /* fallback local */ }
   }
   const vault = readLocal(LOCAL_VAULT_KEY, {});
-  if (vault[compId]) return { exists: true, source: "local", docId: compId, isLegacy: false, data: vault[compId] };
-  if (vault[normNick]) return { exists: true, source: "local", docId: normNick, isLegacy: true, data: vault[normNick] };
-  return { exists: false, source: ok ? "cloud" : "local", docId: compId, isLegacy: false, data: null };
+  const coKey = `${co}:${compId}`;
+  if (vault[coKey]) return { exists: true, source: "local", docId: compId, cohort: co, isLegacy: false, data: vault[coKey] };
+  if (vault[compId]) return { exists: true, source: "local", docId: compId, cohort: co, isLegacy: false, data: vault[compId] };
+  if (vault[normNick]) return { exists: true, source: "local", docId: normNick, cohort: "VCS", isLegacy: true, data: vault[normNick] };
+  return { exists: false, source: ok ? "cloud" : "local", docId: compId, cohort: co, isLegacy: false, data: null };
 }
 
 /* Detect whether a teacher has flagged this student for a PIN reset */
-export async function checkPinResetRequired(grade, nickname) {
+export async function checkPinResetRequired(grade, nickname, cohort = "VCS") {
   const check = validateNickname(nickname);
   if (!check.ok) return { required: false };
-  const found = await fetchStudentDoc(grade, check.normId);
+  const found = await fetchStudentDoc(grade, check.normId, cohort);
   if (found.exists && found.data?.pinResetRequired === true) {
     return {
       required: true,
@@ -371,11 +412,12 @@ export async function checkPinResetRequired(grade, nickname) {
 }
 
 /* Complete a Teacher-authorized PIN reset without touching any student XP/Coins/Creatures */
-export async function completeStudentPinReset({ grade, nickname, newPinArray }) {
+export async function completeStudentPinReset({ grade, nickname, newPinArray, cohort = "VCS" }) {
   const check = validateNickname(nickname);
   if (!check.ok) return check;
   const g = normalizeGrade(grade);
-  const found = await fetchStudentDoc(g, check.normId);
+  const co = normalizeCohort(cohort);
+  const found = await fetchStudentDoc(g, check.normId, co);
   if (!found.exists || found.data?.pinResetRequired !== true) {
     return { ok: false, error: "PIN reset is not enabled for this account. Ask your teacher to click Reset PIN first." };
   }
@@ -386,6 +428,7 @@ export async function completeStudentPinReset({ grade, nickname, newPinArray }) 
   const updated = sanitizeProfile({
     ...found.data,
     studentId: found.docId,
+    cohort: co,
     pinHash: newHash,
     pinResetRequired: false,
     ownerUid: uid
@@ -393,20 +436,23 @@ export async function completeStudentPinReset({ grade, nickname, newPinArray }) 
 
   if (ok) {
     try {
+      const partRef = fb.fsMod.doc(fb.db, ...getPartitionedStudentDocPath(co, g, found.docId));
+      await fb.fsMod.updateDoc(partRef, { pinHash: newHash, pinResetRequired: false, ownerUid: uid }).catch(() => {});
       const ref = fb.fsMod.doc(fb.db, "students", found.docId);
-      await fb.fsMod.updateDoc(ref, { pinHash: newHash, pinResetRequired: false, ownerUid: uid });
+      await fb.fsMod.updateDoc(ref, { pinHash: newHash, pinResetRequired: false, ownerUid: uid }).catch(() => {});
     } catch { /* keep local fallback */ }
   }
   const vault = readLocal(LOCAL_VAULT_KEY, {});
   vault[found.docId] = updated;
+  vault[`${co}:${found.docId}`] = updated;
   writeLocal(LOCAL_VAULT_KEY, vault);
   clearPinFailures();
-  writeLocal(LAST_EXPLORER_KEY, { studentId: found.docId, displayName: updated.displayName, grade: g });
+  writeLocal(LAST_EXPLORER_KEY, { studentId: found.docId, displayName: updated.displayName, grade: g, cohort: co });
   lastSyncSnapshot = { xp: updated.xp || 0, coins: updated.coins || 0, ts: Date.now() };
   return { ok: true, profile: updated };
 }
 
-export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "returning" }) {
+export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "returning", cohort = "VCS", schoolOverlay = null }) {
   const lock = getPinLockoutState();
   if (lock.locked) {
     return { ok: false, locked: true, secs: lock.secs, error: `Too many tries—take a breath and try again in ${lock.secs}s.` };
@@ -416,10 +462,12 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "
   if (!check.ok) return check;
 
   const g = normalizeGrade(grade);
+  const co = normalizeCohort(cohort);
+  const overlay = schoolOverlay || (co === "VCS" ? "VCS" : "NATIONAL");
   const compId = buildCompositeId(g, check.normId);
 
-  /* Optional Roster-Only Mode check for new registrations */
-  if (mode === "new" && accessGateCache.rosterOnlyMode && Array.isArray(accessGateCache.allowedRoster) && accessGateCache.allowedRoster.length > 0) {
+  /* Optional Roster-Only Mode check applies ONLY to VCS cohort registrations */
+  if (co === "VCS" && mode === "new" && accessGateCache.rosterOnlyMode && Array.isArray(accessGateCache.allowedRoster) && accessGateCache.allowedRoster.length > 0) {
     const allowed = accessGateCache.allowedRoster.map((n) => String(n).trim().toLowerCase());
     if (!allowed.includes(compId) && !allowed.includes(check.normId)) {
       return { ok: false, error: `Roster-Only Mode is active. Ask your teacher to add "${compId}" to the approved class roster.` };
@@ -430,36 +478,40 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "
   const uid = fb.auth?.currentUser?.uid || "local-" + compId;
   const pinHash = await hashPin(g, check.normId, pinArray);
   const legacyHash = await hashLegacyPin(check.normId, pinArray);
-  const found = await fetchStudentDoc(g, check.normId);
+  const found = await fetchStudentDoc(g, check.normId, co);
 
   if (mode === "new") {
-    /* Strict composite key collision check in this Grade */
     if (found.exists && !found.isLegacy) {
       return {
         ok: false,
         duplicate: true,
-        error: `That name is already claimed in Grade ${g}—try adding your last initial (like ${check.displayName}M)!`
+        error: `That name is already claimed in ${g === "AP" ? "AP Track" : `Grade ${g}`}—try adding your last initial (like ${check.displayName}M)!`
       };
     }
-    const profile = createDefaultProfile(compId, check.displayName, pinHash, uid, g);
+    const profile = createDefaultProfile(compId, check.displayName, pinHash, uid, g, co, overlay);
     if (ok) {
       try {
-        const ref = fb.fsMod.doc(fb.db, "students", compId);
-        await fb.fsMod.setDoc(ref, profile);
+        const partRef = fb.fsMod.doc(fb.db, ...getPartitionedStudentDocPath(co, g, compId));
+        await fb.fsMod.setDoc(partRef, profile);
+        if (co === "VCS") {
+          const legRef = fb.fsMod.doc(fb.db, "students", compId);
+          await fb.fsMod.setDoc(legRef, profile).catch(() => {});
+        }
       } catch { /* fallback local */ }
     }
     const vault = readLocal(LOCAL_VAULT_KEY, {});
     vault[compId] = profile;
+    vault[`${co}:${compId}`] = profile;
     writeLocal(LOCAL_VAULT_KEY, vault);
     clearPinFailures();
-    writeLocal(LAST_EXPLORER_KEY, { studentId: compId, displayName: check.displayName, grade: g });
+    writeLocal(LAST_EXPLORER_KEY, { studentId: compId, displayName: check.displayName, grade: g, cohort: co });
     lastSyncSnapshot = { xp: profile.xp, coins: profile.coins, ts: Date.now() };
     return { ok: true, isNew: true, mode: ok ? "cloud" : "local", profile };
   }
 
   /* Returning Student Flow */
   if (!found.exists) {
-    return { ok: false, error: `We couldn't find "${check.displayName}" in Grade ${g}. Check your Grade & spelling, or switch to New Scholar!` };
+    return { ok: false, error: `We couldn't find "${check.displayName}" in ${g === "AP" ? "AP Track" : `Grade ${g}`} (${co}). Check your Grade, Cohort & spelling, or switch to New Scholar!` };
   }
 
   const data = found.data;
@@ -487,17 +539,22 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "
   }
 
   clearPinFailures();
-  const clean = sanitizeProfile({ ...data, studentId: found.docId, ownerUid: uid });
+  const clean = sanitizeProfile({ ...data, studentId: found.docId, cohort: data.cohort || co, schoolOverlay: data.schoolOverlay || overlay, ownerUid: uid });
   if (ok) {
     try {
-      const ref = fb.fsMod.doc(fb.db, "students", found.docId);
-      await fb.fsMod.setDoc(ref, { ownerUid: uid, lastActiveDate: clean.lastActiveDate, streak: clean.streak }, { merge: true });
+      const partRef = fb.fsMod.doc(fb.db, ...getPartitionedStudentDocPath(clean.cohort, clean.grade, found.docId));
+      await fb.fsMod.setDoc(partRef, { ownerUid: uid, lastActiveDate: clean.lastActiveDate, streak: clean.streak }, { merge: true }).catch(() => {});
+      if (clean.cohort === "VCS") {
+        const ref = fb.fsMod.doc(fb.db, "students", found.docId);
+        await fb.fsMod.setDoc(ref, { ownerUid: uid, lastActiveDate: clean.lastActiveDate, streak: clean.streak }, { merge: true }).catch(() => {});
+      }
     } catch { /* ignore */ }
   }
   const vault = readLocal(LOCAL_VAULT_KEY, {});
   vault[found.docId] = clean;
+  vault[`${clean.cohort}:${found.docId}`] = clean;
   writeLocal(LOCAL_VAULT_KEY, vault);
-  writeLocal(LAST_EXPLORER_KEY, { studentId: found.docId, displayName: clean.displayName, grade: g });
+  writeLocal(LAST_EXPLORER_KEY, { studentId: found.docId, displayName: clean.displayName, grade: clean.grade, cohort: clean.cohort });
   lastSyncSnapshot = { xp: clean.xp || 0, coins: clean.coins || 0, ts: Date.now() };
   return { ok: true, isNew: false, mode: found.source, profile: clean };
 }
@@ -682,10 +739,17 @@ function sanitizeProfile(raw) {
     };
   });
 
+  const cohort = normalizeCohort(migrated.cohort || "VCS");
+  const schoolOverlay = migrated.schoolOverlay === "VCS" || migrated.schoolOverlay === "NATIONAL"
+    ? migrated.schoolOverlay
+    : (cohort === "VCS" ? "VCS" : "NATIONAL");
+
   const merged = {
     ...base,
     ...migrated,
-    schemaVersion: "ss-v3",
+    schemaVersion: "ss-v4",
+    cohort,
+    schoolOverlay,
     grade: g,
     activeCreatureId: SS_DOMAIN_IDS.includes(migrated.activeCreatureId) ? migrated.activeCreatureId : "geo",
     pinResetRequired: Boolean(migrated.pinResetRequired),
@@ -695,6 +759,22 @@ function sanitizeProfile(raw) {
     streak: Math.max(1, Math.round(Number(migrated.streak) || 1)),
     accuracyHistory: { ...base.accuracyHistory, ...(migrated.accuracyHistory || {}) },
     domainStats: cleanDomainStats,
+    coreDomainStats: {
+      ...base.coreDomainStats,
+      ...(migrated.coreDomainStats && typeof migrated.coreDomainStats === "object" ? migrated.coreDomainStats : {})
+    },
+    gradeMastery: (migrated.gradeMastery && typeof migrated.gradeMastery === "object") ? migrated.gradeMastery : {},
+    apProgress: {
+      mcqRight: 0,
+      mcqTotal: 0,
+      frqsCompleted: 0,
+      coursesStudied: [],
+      fsrsCards: {},
+      apexSkins: [],
+      equippedApexSkin: null,
+      ...(migrated.apProgress && typeof migrated.apProgress === "object" ? migrated.apProgress : {})
+    },
+    standardsMastery: (migrated.standardsMastery && typeof migrated.standardsMastery === "object") ? migrated.standardsMastery : {},
     creatures: cleanCreatures,
     halos: Array.isArray(migrated.halos) ? migrated.halos : [],
     accolades: {
@@ -738,19 +818,24 @@ function sanitizeProfile(raw) {
 }
 
 /* Restore active student session cleanly on page refresh */
-export async function restoreStudentSession(studentId, pinHash) {
+export async function restoreStudentSession(studentId, pinHash, cohort = "VCS", grade = null) {
   if (!studentId || !pinHash) return null;
+  const co = normalizeCohort(cohort);
+  const inferredGrade = normalizeGrade(grade || String(studentId).split("_")[0] || "6");
   const vault = readLocal(LOCAL_VAULT_KEY, {});
-  const localMatch = vault[studentId] && vault[studentId].pinHash === pinHash ? vault[studentId] : null;
+  const localMatch = (vault[`${co}:${studentId}`]?.pinHash === pinHash ? vault[`${co}:${studentId}`] : null)
+    || (vault[studentId]?.pinHash === pinHash ? vault[studentId] : null);
   const ok = await initFirebase();
   if (ok) {
     try {
-      const ref = fb.fsMod.doc(fb.db, "students", studentId);
-      const snap = await fb.fsMod.getDoc(ref);
+      const partRef = fb.fsMod.doc(fb.db, ...getPartitionedStudentDocPath(co, inferredGrade, studentId));
+      const partSnap = await fb.fsMod.getDoc(partRef);
+      const snap = partSnap.exists() ? partSnap : await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "students", studentId));
       if (snap.exists() && snap.data().pinHash === pinHash && snap.data().pinResetRequired !== true) {
         const data = sanitizeProfile(snap.data());
         lastSyncSnapshot = { xp: data.xp || 0, coins: data.coins || 0, ts: Date.now() };
         vault[studentId] = data;
+        vault[`${data.cohort}:${studentId}`] = data;
         writeLocal(LOCAL_VAULT_KEY, vault);
         return data;
       }
@@ -764,18 +849,32 @@ export async function restoreStudentSession(studentId, pinHash) {
   return null;
 }
 
-function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade) {
+function createDefaultCoreDomainStats() {
+  return {
+    "History": { right: 0, wrong: 0, xp: 0, highestBloom: 1 },
+    "Geography": { right: 0, wrong: 0, xp: 0, highestBloom: 1 },
+    "Civics & Government": { right: 0, wrong: 0, xp: 0, highestBloom: 1 },
+    "Economics": { right: 0, wrong: 0, xp: 0, highestBloom: 1 },
+    "Inquiry & Skills": { right: 0, wrong: 0, xp: 0, highestBloom: 1 }
+  };
+}
+
+function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade, cohort = "VCS", schoolOverlay = null) {
   const g = normalizeGrade(grade);
-  const defaultTheme = (g === "9" || g === "12") ? "obsidian-vanguard" : "vibrant-arcane";
+  const co = normalizeCohort(cohort);
+  const overlay = schoolOverlay || (co === "VCS" ? "VCS" : "NATIONAL");
+  const defaultTheme = (g === "9" || g === "10" || g === "11" || g === "12" || g === "AP") ? "obsidian-vanguard" : "vibrant-arcane";
   const today = new Date().toISOString().slice(0, 10);
   const creatures = {};
   SS_DOMAIN_IDS.forEach((id) => {
     creatures[id] = createDefaultCreatureSlot(id);
   });
 
-  /* Keep top-level keys <= 34 (well within firestore.rules <= 42 limit) */
+  /* Keep top-level keys <= 39 (strictly within firestore.rules <= 42 limit) */
   return {
-    schemaVersion: "ss-v3",
+    schemaVersion: "ss-v4",
+    cohort: co,
+    schoolOverlay: overlay,
     studentId: compId,
     displayName,
     pinHash,
@@ -792,12 +891,26 @@ function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade) {
     activeMinutes: 0,
     accuracyHistory: { right: 0, wrong: 0 },
     domainStats: createDefaultDomainStats(),
+    coreDomainStats: createDefaultCoreDomainStats(),
+    gradeMastery: {},
+    apProgress: {
+      mcqRight: 0,
+      mcqTotal: 0,
+      frqsCompleted: 0,
+      coursesStudied: [],
+      fsrsCards: {},
+      apexSkins: [],
+      equippedApexSkin: null
+    },
+    standardsMastery: {},
     creatures,
     halos: [],
     accolades: {
       ribbons: [],
       medals: {},
       trophies: [],
+      subfieldMeters: {},
+      unlockedRelics: [],
       relicProgress: 0,
       founderRelic: null
     },
@@ -831,10 +944,118 @@ function stripTransientKeys(profile) {
   return clean;
 }
 
+/* --------------------------------------------------------------------------
+   OFFLINE XP/MASTERY WRITE QUEUE (localStorage + IndexedDB Mirror)
+   Buffers progress during school Wi-Fi drops and flushes automatically online.
+   -------------------------------------------------------------------------- */
+function mirrorQueueToIdb(queue) {
+  if (typeof indexedDB === "undefined") return;
+  try {
+    const req = indexedDB.open(OFFLINE_IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains("queue")) {
+        req.result.createObjectStore("queue", { keyPath: "id" });
+      }
+    };
+    req.onsuccess = () => {
+      try {
+        const db = req.result;
+        const tx = db.transaction("queue", "readwrite");
+        tx.objectStore("queue").put({ id: "pending", items: queue, updatedAt: Date.now() });
+      } catch { /* ignore */ }
+    };
+  } catch { /* ignore */ }
+}
+
+export function readOfflineWriteQueue() {
+  const q = readLocal(OFFLINE_QUEUE_KEY, []);
+  return Array.isArray(q) ? q : [];
+}
+
+export function enqueueOfflineWrite(payload, reason = "offline_buffer") {
+  if (!payload || !payload.studentId) return [];
+  const queue = readOfflineWriteQueue();
+  const cohort = normalizeCohort(payload.cohort || "VCS");
+  const grade = normalizeGrade(payload.grade || "6");
+  const entryKey = `${cohort}:${grade}:${payload.studentId}`;
+  const filtered = queue.filter((item) => item.key !== entryKey);
+  filtered.push({
+    key: entryKey,
+    cohort,
+    grade,
+    studentId: payload.studentId,
+    reason,
+    queuedAt: new Date().toISOString(),
+    payload
+  });
+  const trimmed = filtered.slice(-30);
+  writeLocal(OFFLINE_QUEUE_KEY, trimmed);
+  mirrorQueueToIdb(trimmed);
+  return trimmed;
+}
+
+export function getOfflineQueueStatus() {
+  const queue = readOfflineWriteQueue();
+  const isOnline = typeof navigator !== "undefined" ? navigator.onLine !== false : true;
+  return {
+    pendingCount: queue.length,
+    online: isOnline && fb.online,
+    browserOnline: isOnline,
+    lastSyncedAt: lastOfflineFlushTs
+  };
+}
+
+export async function flushOfflineWriteQueue() {
+  const queue = readOfflineWriteQueue();
+  if (!queue.length) return { flushed: 0, remaining: 0 };
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return { flushed: 0, remaining: queue.length };
+  }
+  const ok = await initFirebase({ forceRetry: true });
+  if (!ok) return { flushed: 0, remaining: queue.length };
+
+  const remaining = [];
+  let flushed = 0;
+  for (const item of queue) {
+    try {
+      const partRef = fb.fsMod.doc(fb.db, ...getPartitionedStudentDocPath(item.cohort, item.grade, item.studentId));
+      await Promise.race([
+        fb.fsMod.setDoc(partRef, item.payload, { merge: true }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 2500))
+      ]);
+      if (item.cohort === "VCS") {
+        const legRef = fb.fsMod.doc(fb.db, "students", item.studentId);
+        await Promise.race([
+          fb.fsMod.setDoc(legRef, item.payload, { merge: true }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 2500))
+        ]).catch(() => {});
+      }
+      flushed += 1;
+    } catch {
+      remaining.push(item);
+    }
+  }
+  writeLocal(OFFLINE_QUEUE_KEY, remaining);
+  mirrorQueueToIdb(remaining);
+  if (flushed > 0) {
+    lastOfflineFlushTs = new Date().toISOString();
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("vcs:offline-queue-synced", { detail: { flushed, remaining: remaining.length } }));
+    }
+  }
+  return { flushed, remaining: remaining.length };
+}
+
+function withNetworkTimeout(promise, ms = 2500) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error("network_timeout")), ms))
+  ]);
+}
+
 /**
- * Flush a single batched document write to Firestore.
- * Triggered ONLY on: (a) activity completion, (b) shop purchase/evolution,
- * (c) clean session exit or 5-minute debounce timer.
+ * Flush a single batched document write to Firestore (cohort + grade partitioned).
+ * Automatically queues into localStorage/IndexedDB Offline Write Queue if offline or slow.
  */
 export async function flushStudentProgress(profile, reason = "activity_complete") {
   if (!profile || !profile.studentId || profile.isGuest) return { ok: false, skipped: true };
@@ -842,22 +1063,41 @@ export async function flushStudentProgress(profile, reason = "activity_complete"
   saveTimer = null;
   pendingDirtyProfile = null;
 
+  const cohort = normalizeCohort(profile.cohort || "VCS");
+  const grade = normalizeGrade(profile.grade || "6");
   const vault = readLocal(LOCAL_VAULT_KEY, {});
   profile.updatedAt = new Date().toISOString();
   const payload = stripTransientKeys(profile);
   vault[profile.studentId] = payload;
+  vault[`${cohort}:${profile.studentId}`] = payload;
   writeLocal(LOCAL_VAULT_KEY, vault);
   lastSyncSnapshot = { xp: payload.xp || 0, coins: payload.coins || 0, ts: Date.now() };
 
-  const ok = await initFirebase();
-  if (!ok) return { ok: true, mode: "local", reason };
+  const browserOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+  let ok = false;
+  if (!browserOffline) {
+    try {
+      ok = Boolean(await withNetworkTimeout(initFirebase(), 2500));
+    } catch {
+      ok = false;
+    }
+  }
+  if (!ok) {
+    enqueueOfflineWrite(payload, reason);
+    return { ok: true, mode: "offline_queued", queued: true, reason };
+  }
   try {
-    const ref = fb.fsMod.doc(fb.db, "students", payload.studentId);
-    await fb.fsMod.setDoc(ref, payload, { merge: true });
-    return { ok: true, mode: "cloud", reason };
+    const partRef = fb.fsMod.doc(fb.db, ...getPartitionedStudentDocPath(cohort, grade, payload.studentId));
+    await withNetworkTimeout(fb.fsMod.setDoc(partRef, payload, { merge: true }), 2500);
+    if (cohort === "VCS") {
+      const legRef = fb.fsMod.doc(fb.db, "students", payload.studentId);
+      await withNetworkTimeout(fb.fsMod.setDoc(legRef, payload, { merge: true }), 2500).catch(() => {});
+    }
+    lastOfflineFlushTs = new Date().toISOString();
+    return { ok: true, mode: "cloud", queued: false, reason };
   } catch {
-    /* Offline or rules delta-guarded; localStorage remains authoritative until next clean flush */
-    return { ok: false, mode: "local", reason };
+    enqueueOfflineWrite(payload, reason);
+    return { ok: false, mode: "offline_queued", queued: true, reason };
   }
 }
 
@@ -867,6 +1107,7 @@ export async function flushStudentProgress(profile, reason = "activity_complete"
  */
 export function bufferStudentProgress(profile) {
   if (!profile || !profile.studentId) return;
+  const cohort = normalizeCohort(profile.cohort || "VCS");
   const vault = readLocal(LOCAL_VAULT_KEY, {});
   const now = Date.now();
   const elapsedSec = Math.max(1, (now - lastSyncSnapshot.ts) / 1000);
@@ -881,7 +1122,9 @@ export function bufferStudentProgress(profile) {
     if (profile.anomalies.length > 20) profile.anomalies.shift();
   }
   profile.updatedAt = new Date().toISOString();
-  vault[profile.studentId] = stripTransientKeys(profile);
+  const clean = stripTransientKeys(profile);
+  vault[profile.studentId] = clean;
+  vault[`${cohort}:${profile.studentId}`] = clean;
   writeLocal(LOCAL_VAULT_KEY, vault);
 
   if (profile.isGuest) return;
@@ -892,12 +1135,15 @@ export function bufferStudentProgress(profile) {
   }, BATCH_DEBOUNCE_MS);
 }
 
-/* Flush buffered progress on clean session exit / tab hide */
+/* Flush buffered progress on clean session exit / tab hide & drain offline queue on reconnect */
 if (typeof window !== "undefined") {
   const onExitFlush = () => {
     if (pendingDirtyProfile) flushStudentProgress(pendingDirtyProfile, "session_exit");
   };
   window.addEventListener("pagehide", onExitFlush);
+  window.addEventListener("online", () => {
+    flushOfflineWriteQueue().catch(() => {});
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") onExitFlush();
   });

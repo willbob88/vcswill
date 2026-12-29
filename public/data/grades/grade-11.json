@@ -1,0 +1,683 @@
+{
+  "schemaVersion": "2.0.0",
+  "grade": "11",
+  "title": "Grade 11 — U.S. History II (1877–Present) & Constitutional Debates",
+  "generatedAt": "2026-12-29",
+  "count": 10,
+  "vcsCount": 1,
+  "items": [
+    {
+      "id": "deck-g12-theory",
+      "legacy_id": "deck-g12-theory",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "11",
+        "12"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "Historical Thinking & C3 Inquiry",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "c3": [
+          "D1.1.9-12",
+          "D3.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.11-12.6"
+        ],
+        "nchs": [
+          "NCHS.HT.3",
+          "NCHS.HT.4"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "Vermont Commons School Study Decks (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "title": "Synthesis, Historiography & Political Theory",
+      "term": "Dialectics",
+      "definition": "Analytical method examining how tension between opposing ideas or forces (thesis vs. antithesis) drives historical synthesis.",
+      "cards": [
+        {
+          "id": "deck-g12-theory-c1",
+          "term": "Dialectics",
+          "def": "Analytical method examining how tension between opposing ideas or forces (thesis vs. antithesis) drives historical synthesis."
+        },
+        {
+          "id": "deck-g12-theory-c2",
+          "term": "Realpolitik",
+          "def": "Pragmatic foreign policy driven by strategic national interest and power calculations rather than moral ideals."
+        },
+        {
+          "id": "deck-g12-theory-c3",
+          "term": "Nationalism",
+          "def": "Political ideology asserting that a shared cultural, linguistic, or civic 'nation' should govern its own sovereign state."
+        },
+        {
+          "id": "deck-g12-theory-c4",
+          "term": "Imperialism",
+          "def": "Extending a state's political, economic, or military control over other territories and peoples for resources or power."
+        },
+        {
+          "id": "deck-g12-theory-c5",
+          "term": "Decolonization",
+          "def": "The 20th-century political and cultural dismantling of European colonial empires across Asia, Africa, and the Caribbean."
+        },
+        {
+          "id": "deck-g12-theory-c6",
+          "term": "Moral Injury",
+          "def": "Deep psychological and ethical distress suffered when individuals witness or participate in acts violating their moral code in war."
+        },
+        {
+          "id": "deck-g12-theory-c7",
+          "term": "Structural Violence",
+          "def": "Harm built into social, legal, or economic institutions that prevents groups from meeting basic needs or rights."
+        },
+        {
+          "id": "deck-g12-theory-c8",
+          "term": "Comparative Synthesis",
+          "def": "Weaving evidence across multiple regions, eras, or historians to construct an original, nuanced historical argument."
+        },
+        {
+          "id": "deck-g12-theory-c9",
+          "term": "Chicago Format III (Shortened Footnotes)",
+          "def": "After a full first footnote, repeat citations use a crisp shortened form: Author Last Name, Short Title, Page."
+        },
+        {
+          "id": "deck-g12-theory-c10",
+          "term": "Annotated Bibliography",
+          "def": "A formal bibliography where each citation includes a concise paragraph evaluating the source's thesis, reliability, and usefulness."
+        },
+        {
+          "id": "deck-g12-theory-c11",
+          "term": "Media Framing",
+          "def": "How headlines, visuals, and word choices spotlight certain causes or morals while pushing others out of public view."
+        },
+        {
+          "id": "deck-g12-theory-c12",
+          "term": "Feedback Loop",
+          "def": "A systems dynamic where an output circles back to amplify (reinforcing) or dampen (balancing) the original trend."
+        },
+        {
+          "id": "deck-g12-theory-c13",
+          "term": "Unintended Consequences",
+          "def": "Unforeseen secondary outcomes caused by complex incentives when a law or policy intervenes in a system."
+        },
+        {
+          "id": "deck-g12-theory-c14",
+          "term": "Sovereignty",
+          "def": "Supreme, independent legal authority of a state or Indigenous nation to govern its territory and people."
+        }
+      ]
+    },
+    {
+      "id": "nat-g11-us-001",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "11"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History II (1877–Present)",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.US.6",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 14.3,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OpenStax U.S. History",
+      "source_url": "https://openstax.org/details/books/us-history",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did the Interstate Commerce Act (1887) and Sherman Antitrust Act (1890) mark a turning point in Gilded Age economic policy?",
+      "choices": [
+        "They represented the federal government's first major statutory steps toward regulating railroad monopolies and anticompetitive corporate trusts.",
+        "They abolished all federal income and corporate taxes across the United States.",
+        "They nationalized all American farms and transferred steel mills to municipal governments.",
+        "They outlawed labor unions while banning interstate railroad construction."
+      ],
+      "answerIndex": 0,
+      "rationale": "Although initially weakly enforced, these landmark statutes established the legal precedent for federal regulation of interstate commerce and monopolistic trusts.",
+      "explain": "Although initially weakly enforced, these landmark statutes established the legal precedent for federal regulation of interstate commerce and monopolistic trusts."
+    },
+    {
+      "id": "nat-g11-us-002",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "11"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History II (1877–Present)",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.US.7",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.7,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OpenStax U.S. History",
+      "source_url": "https://openstax.org/details/books/us-history",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did Progressive Era reforms such as the 17th Amendment, initiative, referendum, and recall aim to reshape American politics?",
+      "choices": [
+        "By expanding direct voter power and curbing the influence of urban political machines and corporate lobbies.",
+        "By restricting federal elections exclusively to property-owning state senators.",
+        "By repealing the Bill of Rights during peacetime municipal elections.",
+        "By eliminating secret ballots so employers could verify how workers voted."
+      ],
+      "answerIndex": 0,
+      "rationale": "Progressives championed direct election of U.S. Senators (17th Amendment) and ballot measures alongside women's suffrage (19th Amendment) to make government more accountable.",
+      "explain": "Progressives championed direct election of U.S. Senators (17th Amendment) and ballot measures alongside women's suffrage (19th Amendment) to make government more accountable."
+    },
+    {
+      "id": "nat-g11-us-003",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "11"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History II (1877–Present)",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.US.8",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.5,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "National Archives and Records Administration (Founding Documents)",
+      "source_url": "https://www.archives.gov/founding-docs",
+      "license": "USGov-Public-Domain",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Franklin D. Roosevelt — First Inaugural Address (1933) & The New Deal",
+      "prompt": "How did New Deal programs such as the CCC, WPA, FDIC, and Social Security permanently alter the role of the federal government?",
+      "stimulus": {
+        "title": "First Inaugural Address (March 4, 1933)",
+        "author": "President Franklin D. Roosevelt",
+        "date": "1933",
+        "excerpt": "Our greatest primary task is to put people to work. This is no unsolvable problem if we face it wisely and courageously. It can be accomplished in part by direct recruiting by the Government itself, treating the task as we would treat the emergency of a war."
+      },
+      "choices": [
+        "They established an enduring federal social safety net and active macroeconomic responsibility for banking stability and employment.",
+        "They ended all federal regulatory agencies and returned the U.S. to strict laissez-faire policy.",
+        "They abolished state governments and replaced Congress with emergency cabinet boards.",
+        "They ended the Great Depression within thirty days by banning international exports."
+      ],
+      "answerIndex": 0,
+      "rationale": "While full economic recovery arrived with WWII mobilization, the New Deal forged lasting institutions (FDIC, SEC, Social Security) that reshaped citizens' expectations of government.",
+      "explain": "While full economic recovery arrived with WWII mobilization, the New Deal forged lasting institutions (FDIC, SEC, Social Security) that reshaped citizens' expectations of government."
+    },
+    {
+      "id": "nat-g11-us-004",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "11"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History II (1877–Present)",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 5,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12",
+          "D3.3.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1",
+          "RH.11-12.9"
+        ],
+        "nchs": [
+          "NCHS.US.9",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.7,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "National Archives and Records Administration (Founding Documents)",
+      "source_url": "https://www.archives.gov/founding-docs",
+      "license": "USGov-Public-Domain",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Dr. Martin Luther King Jr. — Letter from Birmingham Jail & Civil Rights Strategy",
+      "prompt": "Why was the Voting Rights Act of 1965 necessary nearly a century after ratification of the 15th Amendment (1870)?",
+      "stimulus": {
+        "title": "Voting Rights Act of 1965 — Historical Context (National Archives)",
+        "author": "U.S. Congress / Civil Rights Movement",
+        "date": "August 6, 1965",
+        "excerpt": "Section 2: No voting qualification or prerequisite to voting, or standard, practice, or procedure shall be imposed or applied by any State or political subdivision to deny or abridge the right of any citizen of the United States to vote on account of race or color."
+      },
+      "choices": [
+        "Southern states had used literacy tests, poll taxes, and intimidation to disenfranchise Black voters; the 1965 Act provided direct federal enforcement and outlawed discriminatory barriers.",
+        "The 15th Amendment applied only to northern territories and excluded southern states.",
+        "Women had lost voting rights in 1960 and needed a new federal statute.",
+        "The Supreme Court had ruled in 1954 that states could not hold federal elections."
+      ],
+      "answerIndex": 0,
+      "rationale": "Grassroots organizing from Selma to Montgomery and across the South secured federal oversight (including preclearance) that rapidly expanded Black voter registration.",
+      "explain": "Grassroots organizing from Selma to Montgomery and across the South secured federal oversight (including preclearance) that rapidly expanded Black voter registration."
+    },
+    {
+      "id": "nat-g11-civ-001",
+      "legacy_id": null,
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "11"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Debates",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 5,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.8,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Library of Congress Digital Collections",
+      "source_url": "https://www.loc.gov/collections/",
+      "license": "USGov-Public-Domain",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "In Tinker v. Des Moines Independent Community School District (1969), what constitutional standard did the U.S. Supreme Court set for student symbolic speech?",
+      "choices": [
+        "Students do not shed First Amendment rights at the schoolhouse gate unless their expression materially and substantially disrupts school operations.",
+        "Public school administrators may ban any political viewpoint solely to avoid controversial discussion.",
+        "The First Amendment applies only to college campuses and never to K–12 students.",
+        "Symbolic protest such as wearing armbands is never protected speech under the Constitution."
+      ],
+      "answerIndex": 0,
+      "rationale": "Protecting Mary Beth and John Tinker's black anti-Vietnam War armbands, the Court balanced students' expressive liberty against schools' duty to prevent substantial disruption.",
+      "explain": "Protecting Mary Beth and John Tinker's black anti-Vietnam War armbands, the Court balanced students' expressive liberty against schools' duty to prevent substantial disruption."
+    },
+    {
+      "id": "nat-g11-us-005",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "11"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History II (1877–Present)",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.US.9",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 8.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OpenStax U.S. History",
+      "source_url": "https://openstax.org/details/books/us-history",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did the U.S. policy of Containment (articulated by George Kennan and the Truman Doctrine, 1947) guide Cold War foreign policy?",
+      "choices": [
+        "It sought to prevent the geographic spread of Soviet communism through economic aid (Marshall Plan), alliances (NATO), and regional interventions rather than direct nuclear war.",
+        "It committed the United States to strict isolationism and withdrawal from Europe after 1945.",
+        "It merged the American and Soviet economies under a shared gold standard.",
+        "It dissolved the U.S. Navy in favor of unilateral disarmament in 1947."
+      ],
+      "answerIndex": 0,
+      "rationale": "Containment shaped U.S. diplomacy for four decades—from Berlin and Korea to Cuba and Vietnam—sparking ongoing debates over executive war powers and human costs.",
+      "explain": "Containment shaped U.S. diplomacy for four decades—from Berlin and Korea to Cuba and Vietnam—sparking ongoing debates over executive war powers and human costs."
+    },
+    {
+      "id": "nat-g11-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "11"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History II (1877–Present)",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 9,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "OpenStax U.S. History",
+      "source_url": "https://openstax.org/details/books/us-history",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Grade 11 U.S. History II & Constitutional Debates Deck",
+      "term": "Selective Incorporation",
+      "definition": "Supreme Court doctrine applying key protections of the Bill of Rights to state and local governments through the 14th Amendment's Due Process Clause.",
+      "cards": [
+        {
+          "id": "nat-g11-fc-1",
+          "term": "Gilded Age (1870s–1900)",
+          "def": "Era of rapid railroad/industrial growth, corporate trusts, massive immigration, and stark wealth inequality."
+        },
+        {
+          "id": "nat-g11-fc-2",
+          "term": "New Deal (1933–1939)",
+          "def": "FDR's Relief, Recovery, and Reform programs expanding federal banking regulation and social insurance."
+        },
+        {
+          "id": "nat-g11-fc-3",
+          "term": "Brown v. Board of Education (1954)",
+          "def": "Unanimous Supreme Court ruling overturning 'separate but equal' (Plessy) in public schools under the 14th Amendment."
+        },
+        {
+          "id": "nat-g11-fc-4",
+          "term": "War Powers Resolution (1973)",
+          "def": "Congressional statute enacted after Vietnam requiring presidential consultation and 60-day limits on unauthorized troop deployments."
+        },
+        {
+          "id": "nat-g11-fc-5",
+          "term": "Tinker v. Des Moines (1969)",
+          "def": "Landmark First Amendment ruling protecting non-disruptive student symbolic speech in public schools."
+        }
+      ]
+    },
+    {
+      "id": "loc-chronam-suffrage-1913",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "11"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History II (1877–Present)",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 14.5,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Library of Congress — Chronicling America Historic Newspapers",
+      "source_url": "https://chroniclingamerica.loc.gov/",
+      "license": "USGov-Public-Domain",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Chronicling America — 1913 Woman Suffrage Procession",
+      "prompt": "Why did suffragist organizers Alice Paul and Lucy Burns stage the 1913 parade in Washington, D.C., on the day before the presidential inauguration?",
+      "stimulus": {
+        "title": "The Washington Herald (Chronicling America, Library of Congress)",
+        "author": "Historic American Newspapers Digitization Program",
+        "date": "March 4, 1913",
+        "excerpt": "More than five thousand women marched down Pennsylvania Avenue demanding a constitutional amendment securing equal voting rights on the eve of Woodrow Wilson's inauguration."
+      },
+      "choices": [
+        "To capture national press coverage from thousands of visiting journalists and pressure Congress to pass a federal suffrage amendment.",
+        "To urge states to repeal existing women's voting rights in western territories like Wyoming.",
+        "To keep the suffrage campaign completely hidden from newspaper reporters.",
+        "To endorse literacy tests limiting municipal elections across New England."
+      ],
+      "answerIndex": 0,
+      "rationale": "Strategic timing maximized visibility in national newspapers archived in Chronicling America, revitalizing the federal amendment drive that culminated in the 19th Amendment (1920).",
+      "explain": "Strategic timing maximized visibility in national newspapers archived in Chronicling America, revitalizing the federal amendment drive that culminated in the 19th Amendment (1920)."
+    },
+    {
+      "id": "si-cc0-greensboro-counter-1960",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "11",
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History II (1877–Present)",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.US.9",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "ap_ced": [
+          "APUSH.8.A"
+        ]
+      },
+      "pz_routine_id": "pz-see-think-wonder",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 12.8,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Smithsonian Open Access (NMAH)",
+      "source_url": "https://www.si.edu/openaccess",
+      "license": "CC0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Smithsonian Open Access — Greensboro Woolworth's Lunch Counter (1960)",
+      "prompt": "How did the 1960 Greensboro sit-in spark a broader turning point in the Civil Rights Movement?",
+      "stimulus": {
+        "title": "Greensboro Lunch Counter Artifact (National Museum of American History)",
+        "author": "Smithsonian Institution Open Access (CC0)",
+        "date": "February 1, 1960",
+        "excerpt": "Four North Carolina A&T freshmen—Ezell Blair Jr., David Richmond, Franklin McCain, and Joseph McNeil—sat at the segregated 'whites-only' Woolworth's counter in Greensboro and refused to leave after being denied service."
+      },
+      "choices": [
+        "It inspired youth-led nonviolent sit-ins across more than 50 Southern cities and led directly to the founding of SNCC (Student Nonviolent Coordinating Committee).",
+        "It persuaded Southern legislatures to end all poll taxes within two weeks without further activism.",
+        "It shifted civil-rights activism entirely away from public accommodations toward foreign trade.",
+        "It led federal courts to uphold segregated interstate bus terminals."
+      ],
+      "answerIndex": 0,
+      "rationale": "Preserved at the Smithsonian, the Greensboro counter symbolizes disciplined youth direct action that desegregated lunch counters and catalyzed SNCC's grassroots voter campaigns.",
+      "explain": "Preserved at the Smithsonian, the Greensboro counter symbolizes disciplined youth direct action that desegregated lunch counters and catalyzed SNCC's grassroots voter campaigns."
+    }
+  ]
+}

@@ -1,0 +1,5580 @@
+{
+  "schemaVersion": "2.0.0",
+  "grade": "9",
+  "title": "Grade 9 — World History I (1200–1750) & Human Geography",
+  "generatedAt": "2026-12-29",
+  "count": 86,
+  "vcsCount": 82,
+  "items": [
+    {
+      "id": "qc-geo-6",
+      "legacy_id": "qc-geo-6",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Human Geography & Demographics",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.9"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "C3 Framework",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "In migration geography, which of the following is an example of a 'push factor'?",
+      "choices": [
+        "Prolonged drought, famine, or armed conflict forcing families to leave their home region.",
+        "Higher wages and affordable farmland in a destination city.",
+        "Religious freedom guaranteed by a neighboring country's constitution.",
+        "Family networks already settled in a welcoming port town."
+      ],
+      "answerIndex": 0,
+      "rationale": "Push factors compel people to leave their origin (conflict, drought, persecution), whereas pull factors attract migrants to a destination (jobs, safety, family ties).",
+      "explain": "Push factors compel people to leave their origin (conflict, drought, persecution), whereas pull factors attract migrants to a destination (jobs, safety, family ties)."
+    },
+    {
+      "id": "qc-geo-7",
+      "legacy_id": "qc-geo-7",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Physical Geography & Human-Environment Interaction",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "C3 Framework",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why have many of the world's largest megacities historically developed along river deltas and natural harbors?",
+      "choices": [
+        "Freshwater, fertile alluvial soil, and low-cost water transport supported dense trade and food supplies.",
+        "Deltas are completely immune to seasonal flooding and storm surges.",
+        "Inland mountains are legally off-limits to permanent towns.",
+        "Harbors generate electricity automatically without infrastructure."
+      ],
+      "answerIndex": 0,
+      "rationale": "Access to navigable waterways and productive agricultural hinterlands lowered transport costs and anchored commercial hubs—though coastal deltas also face climate risks today.",
+      "explain": "Access to navigable waterways and productive agricultural hinterlands lowered transport costs and anchored commercial hubs—though coastal deltas also face climate risks today."
+    },
+    {
+      "id": "qc-wm-1",
+      "legacy_id": "qc-wm-1",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Human Geography & Demographics",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.9"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project",
+      "source_url": "https://www.oerproject.com/",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why do historians describe the 1500s as the birth of a truly 'global Human Web'?",
+      "choices": [
+        "Sustained oceanic voyages permanently linked Afro-Eurasia and the Americas in continuous ecological, silver, and cultural exchange.",
+        "All regional empires dissolved into a single peaceful world federation in 1501.",
+        "Overland caravan trade in Asia vanished overnight after 1492.",
+        "Printing presses were invented simultaneously in every continent in 1550."
+      ],
+      "answerIndex": 0,
+      "rationale": "For the first time since the end of the Ice Age, the Eastern and Western Hemispheres were permanently linked by regular maritime commerce and migration.",
+      "explain": "For the first time since the end of the Ice Age, the Eastern and Western Hemispheres were permanently linked by regular maritime commerce and migration."
+    },
+    {
+      "id": "qc-wm-2",
+      "legacy_id": "qc-wm-2",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.1",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project",
+      "source_url": "https://www.oerproject.com/",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Which statement best captures the demographic and ecological impact of the Columbian Exchange after 1492?",
+      "choices": [
+        "Afro-Eurasian diseases devastated Indigenous populations in the Americas, while American crops like potatoes and maize fueled population growth across Afro-Eurasia.",
+        "Only luxury spices moved between hemispheres, leaving diets and populations unchanged.",
+        "Horses and wheat were native to the Andes and exported to Europe for the first time.",
+        "Old World and New World ecosystems remained isolated until the 1900s."
+      ],
+      "answerIndex": 0,
+      "rationale": "The Columbian Exchange permanently reshaped global ecology, diets, and demographics—bringing catastrophic epidemic losses to Indigenous Americas alongside massive crop transfers.",
+      "explain": "The Columbian Exchange permanently reshaped global ecology, diets, and demographics—bringing catastrophic epidemic losses to Indigenous Americas alongside massive crop transfers."
+    },
+    {
+      "id": "qc-wm-3",
+      "legacy_id": "qc-wm-3",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "African American & Diaspora Studies",
+      "era": "Ancient & Classical Era (to 500 CE)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.1",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 15,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project",
+      "source_url": "https://www.oerproject.com/",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Which three land-based Islamic empires are traditionally grouped as the 'Gunpowder Empires' of the early modern era?",
+      "choices": [
+        "The Ottoman, Safavid, and Mughal Empires",
+        "The Mali, Songhai, and Aksum Empires",
+        "The Inca, Aztec, and Maya Empires",
+        "The Han, Tang, and Song Dynasties"
+      ],
+      "answerIndex": 0,
+      "rationale": "The Ottoman (Anatolia/Mediterranean), Safavid (Persia), and Mughal (South Asia) empires combined artillery, centralized bureaucracies, and monumental art.",
+      "explain": "The Ottoman (Anatolia/Mediterranean), Safavid (Persia), and Mughal (South Asia) empires combined artillery, centralized bureaucracies, and monumental art."
+    },
+    {
+      "id": "qc-wm-4",
+      "legacy_id": "qc-wm-4",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.5",
+          "NCHS.HT.2"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.3,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Library of Congress / OER Project",
+      "source_url": "https://www.loc.gov/collections/",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did the Transatlantic Slave Trade differ from many earlier forms of unfree labor in world history?",
+      "choices": [
+        "It was an industrial-scale, race-based chattel system that forcibly trafficked over 12.5 million Africans across the Atlantic into hereditary plantation bondage.",
+        "It was a brief five-year trade limited strictly to Mediterranean islands.",
+        "Enslaved people in Caribbean sugar colonies were automatically freed after three years.",
+        "It had no lasting economic impact on European ports or African societies."
+      ],
+      "answerIndex": 0,
+      "rationale": "Chattel slavery treated human beings as inheritable property, generating immense Atlantic wealth while inflicting generational devastation across West and Central Africa and the Americas.",
+      "explain": "Chattel slavery treated human beings as inheritable property, generating immense Atlantic wealth while inflicting generational devastation across West and Central Africa and the Americas."
+    },
+    {
+      "id": "qc-wm-5",
+      "legacy_id": "qc-wm-5",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.3",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Library of Congress",
+      "source_url": "https://www.loc.gov/collections/",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "What core political argument did Enlightenment thinker John Locke advance in his 'Two Treatises of Government' (1689)?",
+      "choices": [
+        "People possess natural rights (life, liberty, property) and may replace a government that violates the social contract.",
+        "Absolute monarchs rule by divine mandate and must never be questioned by citizens.",
+        "Colonies exist solely to export raw silver to royal treasuries.",
+        "Science and reason should be replaced by hereditary guild customs."
+      ],
+      "answerIndex": 0,
+      "rationale": "Locke's social contract theory directly inspired the American Declaration of Independence, the French Declaration of the Rights of Man, and Latin American independence charters.",
+      "explain": "Locke's social contract theory directly inspired the American Declaration of Independence, the French Declaration of the Rights of Man, and Latin American independence charters."
+    },
+    {
+      "id": "qc-wm-6",
+      "legacy_id": "qc-wm-6",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Physical Geography & Human-Environment Interaction",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-step-inside",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.9,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project",
+      "source_url": "https://www.oerproject.com/",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why was the Haitian Revolution (1791–1804) a watershed moment in the Atlantic Revolutions?",
+      "choices": [
+        "It was the only successful revolution led by enslaved people that permanently abolished slavery and established an independent Black republic.",
+        "It restored the French Bourbon monarchy across all Caribbean islands.",
+        "It was a bloodless parliamentary reform passed in London.",
+        "It merged Saint-Domingue into the Spanish viceroyalty of Peru."
+      ],
+      "answerIndex": 0,
+      "rationale": "Led by figures such as Toussaint Louverture and Jean-Jacques Dessalines, Haiti exposed the contradictions between Enlightenment liberty and colonial slavery.",
+      "explain": "Led by figures such as Toussaint Louverture and Jean-Jacques Dessalines, Haiti exposed the contradictions between Enlightenment liberty and colonial slavery."
+    },
+    {
+      "id": "qc-wm-7",
+      "legacy_id": "qc-wm-7",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.2",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.6,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project",
+      "source_url": "https://www.oerproject.com/",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why did Tokugawa Japan restrict foreign trade primarily to Dutch and Chinese ships at Nagasaki's Dejima port?",
+      "choices": [
+        "To maintain internal political stability and curb European missionary and colonial influence while still monitoring foreign science and trade.",
+        "Because Japan had no harbors capable of docking wooden ships.",
+        "Because the Tokugawa shogunate had been conquered by Portugal in 1603.",
+        "To force all samurai to migrate to Europe."
+      ],
+      "answerIndex": 0,
+      "rationale": "Tokugawa policy was selective control ('maritime restrictions'), not total ignorance—Dutch scholars at Dejima still introduced European medicine and astronomy ('Rangaku').",
+      "explain": "Tokugawa policy was selective control ('maritime restrictions'), not total ignorance—Dutch scholars at Dejima still introduced European medicine and astronomy ('Rangaku')."
+    },
+    {
+      "id": "qc-wm-8",
+      "legacy_id": "qc-wm-8",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.3",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project",
+      "source_url": "https://www.oerproject.com/",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Which combination of geographic and economic advantages helped Britain industrialize first in the late 1700s?",
+      "choices": [
+        "Accessible coal deposits, navigable rivers/ports, capital from global trade, and mechanized textile inventions.",
+        "A total lack of overseas colonies and complete isolation from Atlantic commerce.",
+        "Tropical plantation agriculture powered exclusively by wind turbines.",
+        "A ban on all private patents and factory steam engines."
+      ],
+      "answerIndex": 0,
+      "rationale": "Britain's coal near industrial towns, capital accumulation, maritime access, and steam-powered textile machinery launched the Industrial Revolution.",
+      "explain": "Britain's coal near industrial towns, capital accumulation, maritime access, and steam-powered textile machinery launched the Industrial Revolution."
+    },
+    {
+      "id": "qc-ei-2",
+      "legacy_id": "qc-ei-2",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.6",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.7,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project",
+      "source_url": "https://www.oerproject.com/",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did early modern mercantilism differ from Adam Smith's vision of market capitalism?",
+      "choices": [
+        "Mercantilism treated global wealth as fixed and relied on state monopolies and tariffs; Smith argued open trade and specialization expand total wealth.",
+        "Mercantilism abolished all tariffs and taxes on imported goods.",
+        "Adam Smith argued that kings should personally own every farm and factory.",
+        "Both systems banned the use of currency and banking."
+      ],
+      "answerIndex": 0,
+      "rationale": "Mercantilist states hoarded bullion and restricted colonial trade, whereas Smith's 'Wealth of Nations' (1776) championed competition and division of labor.",
+      "explain": "Mercantilist states hoarded bullion and restricted colonial trade, whereas Smith's 'Wealth of Nations' (1776) championed competition and division of labor."
+    },
+    {
+      "id": "qc-ei-4",
+      "legacy_id": "qc-ei-4",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project",
+      "source_url": "https://www.oerproject.com/",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "What does cultural anthropology warn against when studying societies different from our own?",
+      "choices": [
+        "Ethnocentrism—judging another culture strictly by the standards and assumptions of one's own culture.",
+        "Learning local languages before interviewing community elders.",
+        "Examining artifacts, oral traditions, and written records together.",
+        "Comparing how different societies solve universal needs like shelter and governance."
+      ],
+      "answerIndex": 0,
+      "rationale": "Cultural relativism encourages understanding practices in their own social context before making moral or analytical judgments.",
+      "explain": "Cultural relativism encourages understanding practices in their own social context before making moral or analytical judgments."
+    },
+    {
+      "id": "qc-civ-g9-1",
+      "legacy_id": "qc-civ-g9-1",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.D"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "C3 Framework",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "In Federalist No. 10, why did James Madison argue that a large republic controls 'factions' better than a small direct democracy?",
+      "choices": [
+        "A larger republic spans more competing interests, making it harder for one majority faction to dominate.",
+        "A larger republic eliminates political parties by requiring unanimous votes in every state assembly.",
+        "A larger republic lets the Supreme Court appoint representatives whenever local disputes turn partisan.",
+        "A larger republic replaces elected legislatures with a permanent council of hereditary landholders."
+      ],
+      "answerIndex": 0,
+      "rationale": "Madison argued that 'extending the sphere' multiplies competing factions so no single narrow interest can easily capture government power.",
+      "explain": "Madison argued that 'extending the sphere' multiplies competing factions so no single narrow interest can easily capture government power."
+    },
+    {
+      "id": "psd-wm-1",
+      "legacy_id": "psd-wm-1",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Civic Action & Media Literacy",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.7,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Library of Congress / OER Project",
+      "source_url": "https://www.loc.gov/collections/",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "title": "Rights of Man (1789) vs. Olympe de Gouges (1791)",
+      "prompt": "What does comparing Source A and Source B reveal about the limits of Enlightenment revolutions?",
+      "stimulus": {
+        "title": "Source A — Declaration of the Rights of Man and of the Citizen (1789)",
+        "author": "French National Assembly, Article 1",
+        "date": "",
+        "excerpt": "Men are born and remain free and equal in rights. Social distinctions may be founded only upon the general good.",
+        "source_b": {
+          "title": "Source B — Olympe de Gouges, Declaration of the Rights of Woman (1791)",
+          "author": "French playwright and abolitionist, Paris",
+          "date": "",
+          "excerpt": "Woman is born free and remains equal to man in rights... Tell me, what gives you sovereign empire to oppress my sex? Your strength? Your talents?"
+        }
+      },
+      "choices": [
+        "Revolutionary charters proclaimed universal rights, yet activists like de Gouges exposed how women and colonized peoples were excluded from full citizenship.",
+        "The 1789 National Assembly immediately granted women equal voting and office-holding rights.",
+        "Olympe de Gouges opposed all ideas of equality and defended feudal privileges.",
+        "Both documents were written to support King Louis XVI's absolute rule."
+      ],
+      "answerIndex": 0,
+      "rationale": "Close reading shows how marginalized thinkers used Enlightenment language itself to challenge exclusions inside the Atlantic Revolutions.",
+      "explain": "Close reading shows how marginalized thinkers used Enlightenment language itself to challenge exclusions inside the Atlantic Revolutions."
+    },
+    {
+      "id": "psd-wm-2",
+      "legacy_id": "psd-wm-2",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Economics",
+      "subdomain": "Macroeconomics & Global Trade",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ncee": [
+          "NCEE.20"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.ECO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 9.6,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "OER Project / Public Domain",
+      "source_url": "https://www.oerproject.com/",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "title": "Spanish Silver & Forced Labor at Potosí (c. 1600)",
+      "prompt": "Connecting Source A and Source B, what global dynamic linked Andean miners to East Asian commerce?",
+      "stimulus": {
+        "title": "Source A — Antonio Vázquez de Espinosa, Spanish Friar (1628)",
+        "author": "Eyewitness description of the Potosí silver mountain in the Andes",
+        "date": "",
+        "excerpt": "These Indians are sent out every year under a captain whom they choose... They go up and down ladders made of rawhide carrying fifty pounds of ore in total darkness save for a candle tied to their thumb.",
+        "source_b": {
+          "title": "Source B — Ming Dynasty Tax Reform Note (1570s)",
+          "author": "Single Whip Law summary (Historical Record)",
+          "date": "",
+          "excerpt": "By requiring imperial taxes across China to be paid in silver bullion, the Ming state created enormous global demand that drew shiploads of American silver across the Pacific."
+        }
+      },
+      "choices": [
+        "Global demand for silver—driven heavily by Ming China's tax system—fueled brutal colonial extraction in the Andes, tying local suffering to a worldwide market.",
+        "Andean miners voluntarily exported silver strictly to buy European snow.",
+        "Ming China prohibited the use of silver coins in the 1570s.",
+        "Potosí mines were worked exclusively by Spanish noblemen."
+      ],
+      "answerIndex": 0,
+      "rationale": "Global history connects distant places: fiscal policy in Beijing and forced mita labor in Bolivia were links in the same early modern silver web.",
+      "explain": "Global history connects distant places: fiscal policy in Beijing and forced mita labor in Bolivia were links in the same early modern silver web."
+    },
+    {
+      "id": "psd-wm-3",
+      "legacy_id": "psd-wm-3",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12",
+          "D3.3.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1",
+          "RH.9-10.9"
+        ],
+        "nchs": [
+          "NCHS.WH.7",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.4,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "British Parliamentary Papers (Public Domain)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "title": "Industrial Factories: Mill Owner vs. Child Worker Testimony (1832)",
+      "prompt": "Why must a historian carefully evaluate the bias and purpose of both Source A and Source B?",
+      "stimulus": {
+        "title": "Source A — Elizabeth Bentley, Former Textile Mill Worker (1832)",
+        "author": "Testimony before the Sadler Committee of the British Parliament",
+        "date": "",
+        "excerpt": "I worked from five in the morning till nine at night when they were thronged... We were strapped if we were too late, and the dust made my lungs ache.",
+        "source_b": {
+          "title": "Source B — Andrew Ure, 'The Philosophy of Manufactures' (1835)",
+          "author": "Pro-factory chemist and defender of industrial mill owners",
+          "date": "",
+          "excerpt": "I have visited many factories and never saw a single instance of corporal chastisement inflicted on a child; the work is light, cheerful, and nimble."
+        }
+      },
+      "choices": [
+        "Bentley testified to support labor reform from lived hardship, while Ure wrote to defend factory owners—so historians corroborate both with medical and factory inspection records.",
+        "Source B is automatically more accurate because Ure was a published author.",
+        "Source A proves Britain had zero textile factories in 1832.",
+        "Both authors agreed that 16-hour shifts were healthy for children."
+      ],
+      "answerIndex": 0,
+      "rationale": "Every source has a vantage point; corroborating conflicting testimonies against independent evidence (like mortality and inspection logs) yields stronger historical truth.",
+      "explain": "Every source has a vantage point; corroborating conflicting testimonies against independent evidence (like mortality and inspection logs) yields stronger historical truth."
+    },
+    {
+      "id": "psd-ei-3",
+      "legacy_id": "psd-ei-3",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "Historical Thinking & C3 Inquiry",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D1.1.9-12",
+          "D3.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.6"
+        ],
+        "nchs": [
+          "NCHS.HT.3",
+          "NCHS.HT.4"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-see-think-wonder",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 9.3,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Civic Online Reasoning",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "title": "Detecting a Misleading Chart on Social Media",
+      "prompt": "How does checking the original dataset (Source B) expose the manipulation in Source A?",
+      "stimulus": {
+        "title": "Source A — Viral Social Media Bar Graph",
+        "author": "Posted by an anonymous meme account — Y-axis starts at 94% and ends at 98%",
+        "date": "",
+        "excerpt": "Headline: 'CATASTROPHIC COLLAPSE!' The bar for Year 2 looks five times shorter than Year 1, even though the actual number changed from 97.5% to 95.1%.",
+        "source_b": {
+          "title": "Source B — Original Bureau of Labor Statistics Table",
+          "author": "Official public dataset with full 0%–100% scale",
+          "date": "",
+          "excerpt": "Full 10-year data shows the metric fluctuated normally between 94.8% and 97.9% every year."
+        }
+      },
+      "choices": [
+        "Source A used a truncated Y-axis (starting at 94% instead of 0%) and cherry-picked two years to exaggerate a minor normal fluctuation.",
+        "Source B proves bar graphs can never represent percentages.",
+        "Anonymous social media charts are always verified by government statisticians.",
+        "A 2.4% shift is mathematically identical to a 90% collapse."
+      ],
+      "answerIndex": 0,
+      "rationale": "Media literacy includes visual data literacy: always inspect axes, time spans, and original underlying datasets.",
+      "explain": "Media literacy includes visual data literacy: always inspect axes, time spans, and original underlying datasets."
+    },
+    {
+      "id": "deck-world-modern",
+      "legacy_id": "deck-world-modern",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.5",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 17.9,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "OER Project",
+      "source_url": "https://www.oerproject.com/",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "title": "Global Networks 1500s–1800s Deck",
+      "term": "Columbian Exchange",
+      "definition": "Post-1492 biological and ecological transfer of crops, livestock, people, and pathogens between the Americas and Afro-Eurasia.",
+      "cards": [
+        {
+          "id": "dwm-1",
+          "term": "Columbian Exchange",
+          "def": "Post-1492 biological and ecological transfer of crops, livestock, people, and pathogens between the Americas and Afro-Eurasia."
+        },
+        {
+          "id": "dwm-2",
+          "term": "Gunpowder Empires",
+          "def": "Early modern states (Ottoman, Safavid, Mughal) that consolidated territory using artillery and centralized administration."
+        },
+        {
+          "id": "dwm-3",
+          "term": "Middle Passage",
+          "def": "The brutal forced transatlantic voyage endured by millions of enslaved Africans trafficked to the Americas."
+        },
+        {
+          "id": "dwm-4",
+          "term": "Social Contract",
+          "def": "Enlightenment theory (Locke, Rousseau) that legitimate government rests on an agreement to protect natural rights."
+        },
+        {
+          "id": "dwm-5",
+          "term": "Haitian Revolution (1791–1804)",
+          "def": "Historic uprising of enslaved people in Saint-Domingue that abolished slavery and founded the independent republic of Haiti."
+        },
+        {
+          "id": "dwm-6",
+          "term": "Industrialization",
+          "def": "Shift from handcraft production to fossil-fuel, steam-powered factory manufacturing, transforming labor and cities."
+        },
+        {
+          "id": "dwm-7",
+          "term": "Manila Galleons",
+          "def": "Spanish treasure ships carrying Andean silver across the Pacific from Acapulco to Manila to trade for Chinese silk and porcelain."
+        },
+        {
+          "id": "dwm-8",
+          "term": "Scientific Revolution",
+          "def": "16th–17th century shift toward empirical observation, experimentation, and mathematical laws of nature."
+        }
+      ]
+    },
+    {
+      "id": "exp-g9-his-001",
+      "legacy_id": "exp-g9-his-001",
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "CCOT & Atlantic World",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.10",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.4,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project / World History",
+      "source_url": "https://www.oerproject.com/",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Which statement captures a major Continuity and Change Over Time (CCOT) pattern in the 1500s–1700s Atlantic World?",
+      "choices": [
+        "Maritime trade expanded global silver and sugar networks while entrenching chattel slavery.",
+        "European kingdoms abandoned ocean sailing in favor of isolated regional farming.",
+        "American societies remained completely cut off from Afro-Eurasian crops and diseases.",
+        "Global trade networks eliminated all forms of coerced labor across the colonies."
+      ],
+      "answerIndex": 0,
+      "rationale": "Pair an expanding network with how labor systems changed alongside it.",
+      "explain": "Pair an expanding network with how labor systems changed alongside it."
+    },
+    {
+      "id": "exp-g9-his-002",
+      "legacy_id": "exp-g9-his-002",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "Indian Ocean & Mughal Empire",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.3",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project / World History",
+      "source_url": "https://www.oerproject.com/",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why did Mughal South Asia draw intense competition from European joint-stock companies in the 1600s?",
+      "choices": [
+        "It produced high-demand cotton textiles and spices traded across global markets.",
+        "European monarchs wanted to export heavy wool coats exclusively to tropical ports.",
+        "The Mughal Empire had surrendered every coastal port to inland steppe rivals.",
+        "Joint-stock charters barred merchants from purchasing any cloth or spices."
+      ],
+      "answerIndex": 0,
+      "rationale": "Think about global manufacturing dominance before the Industrial Revolution.",
+      "explain": "Think about global manufacturing dominance before the Industrial Revolution."
+    },
+    {
+      "id": "exp-g9-med-001",
+      "legacy_id": "exp-g9-med-001",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "SIFT & Media Literacy",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D1.1.9-12",
+          "D3.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.6"
+        ],
+        "nchs": [
+          "NCHS.HT.3",
+          "NCHS.HT.4"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 9.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Digital Inquiry Group / Civic Online Reasoning",
+      "source_url": "https://inquirygroup.org/",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "In the SIFT fact-checking protocol, what is the exact purpose of the first step ('Stop')?",
+      "choices": [
+        "Pause before reacting or sharing so emotion does not replace verification.",
+        "Share the post quickly to gather opinions from classmates in the comments.",
+        "Read every paragraph closely inside the website before checking who owns it.",
+        "Screenshot only the headline and discard any links to original reporting."
+      ],
+      "answerIndex": 0,
+      "rationale": "Break automatic scrolling before you start investigating.",
+      "explain": "Break automatic scrolling before you start investigating."
+    },
+    {
+      "id": "exp-g9-med-002",
+      "legacy_id": "exp-g9-med-002",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "SIFT & Media Literacy",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D1.1.9-12",
+          "D3.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.6"
+        ],
+        "nchs": [
+          "NCHS.HT.3",
+          "NCHS.HT.4"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 7.6,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Civic Online Reasoning",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How does 'lateral reading' differ from reading an unfamiliar website vertically top-to-bottom?",
+      "choices": [
+        "You open new tabs to see what independent sources say about the site's credibility.",
+        "You read only the site's own 'About Us' page to verify its neutrality.",
+        "You judge trustworthiness strictly by whether the URL ends in '.org'.",
+        "You skip checking authors whenever the webpage features clean graphic design."
+      ],
+      "answerIndex": 0,
+      "rationale": "Leave the page briefly to verify the page.",
+      "explain": "Leave the page briefly to verify the page."
+    },
+    {
+      "id": "exp-g9-his-003",
+      "legacy_id": "exp-g9-his-003",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "Visual Analysis (OPTIC)",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-see-think-wonder",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Library of Congress",
+      "source_url": "https://www.loc.gov/collections/",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "When analyzing a historical engraving or cartoon with OPTIC, what does 'I' (Interrelationships) examine?",
+      "choices": [
+        "How visual elements interact—such as size, posture, and who looks dominant or boxed-in.",
+        "Only the exact dictionary definition of words printed inside the image's title.",
+        "Whether the original printing press used colored ink or monochrome black ink.",
+        "The personal biography of the modern museum curator archiving the artwork."
+      ],
+      "answerIndex": 0,
+      "rationale": "Examine the relationships *between* symbols inside the frame.",
+      "explain": "Examine the relationships *between* symbols inside the frame."
+    },
+    {
+      "id": "exp-g9-his-004",
+      "legacy_id": "exp-g9-his-004",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "Silver Trade & Early Globalization",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.6",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 8.9,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project / World History",
+      "source_url": "https://www.oerproject.com/",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did silver mined in Potosí (Andes) link the Americas, Europe, and Ming China in the late 1500s?",
+      "choices": [
+        "Manila galleons and Atlantic fleets carried silver to buy Chinese silk and porcelain.",
+        "Andean silver circulated strictly within coastal towns along the Pacific Ocean.",
+        "Ming China outlawed all foreign silver imports throughout the sixteenth century.",
+        "European states dumped silver coins because they preferred bartering grain."
+      ],
+      "answerIndex": 0,
+      "rationale": "Follow the global demand for silver taxes in Ming China.",
+      "explain": "Follow the global demand for silver taxes in Ming China."
+    },
+    {
+      "id": "exp-g9-his-005",
+      "legacy_id": "exp-g9-his-005",
+      "legacy_domain_id": "world_early",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "Enlightenment & Atlantic Revolutions",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.5",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-step-inside",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Brown University Choices Program",
+      "source_url": "https://watson.brown.edu/costsofwar/",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "What made the Haitian Revolution (1791–1804) uniquely transformative among the Atlantic Revolutions?",
+      "choices": [
+        "Enslaved people overthrew colonial rule and slavery to create an independent republic.",
+        "Plantation owners preserved slavery by signing a peaceful trade deal with France.",
+        "European monarchs restored direct feudal estates throughout Saint-Domingue.",
+        "British naval treaties prevented Haiti from declaring independence until 1900."
+      ],
+      "answerIndex": 0,
+      "rationale": "Compare who claimed Enlightenment rights in Haiti versus the U.S. or France.",
+      "explain": "Compare who claimed Enlightenment rights in Haiti versus the U.S. or France."
+    },
+    {
+      "id": "exp-g9-thk-001",
+      "legacy_id": "exp-g9-thk-001",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "Inquiry & Multiple Perspectives",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Harvard Project Zero",
+      "source_url": "https://pz.harvard.edu/thinking-routines",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "What is the main goal of Harvard Project Zero's 'Circle of Viewpoints' routine during historical inquiry?",
+      "choices": [
+        "To examine how different stakeholders experience the same event based on their position.",
+        "To force every student in the seminar to agree on one single consensus opinion.",
+        "To memorize key dates in chronological order without analyzing human motives.",
+        "To rank historical empires strictly by total square miles of territory held."
+      ],
+      "answerIndex": 0,
+      "rationale": "Step inside distinct roles before judging an event.",
+      "explain": "Step inside distinct roles before judging an event."
+    },
+    {
+      "id": "exp-g9-civ-001",
+      "legacy_id": "exp-g9-civ-001",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Debate & Logical Fallacies",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Skills Hub",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Which statement demonstrates a 'straw man' fallacy during a classroom debate?",
+      "choices": [
+        "Distorting an opponent's narrow proposal into an extreme claim that is easy to mock.",
+        "Quoting a peer-reviewed economic study to challenge a policy's projected cost.",
+        "Asking a clarifying question about what data supports a speaker's claim.",
+        "Conceding a minor point before presenting stronger counter-evidence."
+      ],
+      "answerIndex": 0,
+      "rationale": "Think about replacing the real argument with a weaker dummy target.",
+      "explain": "Think about replacing the real argument with a weaker dummy target."
+    },
+    {
+      "id": "oer-g9-ws-equiano",
+      "legacy_id": "oer-g9-ws-equiano",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "Historical Thinking & C3 Inquiry",
+      "era": "Ancient & Classical Era (to 500 CE)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D1.1.9-12",
+          "D3.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.6"
+        ],
+        "nchs": [
+          "NCHS.HT.3",
+          "NCHS.HT.4"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-step-inside",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.5,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Wikisource",
+      "source_url": "https://en.wikisource.org/wiki/The_Interesting_Narrative_of_the_Life_of_Olaudah_Equiano",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "title": "The Interesting Narrative of the Life of Olaudah Equiano (1789)",
+      "prompt": "When sourcing Olaudah Equiano's 1789 Narrative, why is identifying his intended audience essential for historical analysis?",
+      "stimulus": {
+        "title": "The Interesting Narrative of the Life of Olaudah Equiano (1789)",
+        "author": "Wikisource — The Interesting Narrative of Olaudah Equiano (1789, Public Domain)",
+        "date": "",
+        "excerpt": "Published in London in 1789, Olaudah Equiano's autobiography documented the brutality of the Middle Passage and became a powerful force in the British movement to abolish the slave trade."
+      },
+      "choices": [
+        "He wrote directly to persuade British readers and Parliament to end the transatlantic slave trade.",
+        "He wrote strictly as a private ship's ledger never meant to be read by the public.",
+        "He composed the narrative as a fictional medieval poem about ancient Roman trade routes.",
+        "He wrote exclusively to defend royal monopolies over Caribbean sugar plantations."
+      ],
+      "answerIndex": 0,
+      "rationale": "Sourcing a text means asking who wrote it and why: Equiano crafted his firsthand testimony to build moral and political pressure in Britain for abolition.",
+      "explain": "Sourcing a text means asking who wrote it and why: Equiano crafted his firsthand testimony to build moral and political pressure in Britain for abolition."
+    },
+    {
+      "id": "oer-g9-avalon-rights",
+      "legacy_id": "oer-g9-avalon-rights",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Civic Action & Media Literacy",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 5,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-step-inside",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.8,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Avalon_Project",
+      "source_url": "https://avalon.law.yale.edu/18th_century/rightsof.asp",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "title": "Declaration of the Rights of Man and of the Citizen (1789)",
+      "prompt": "How did revolutionary thinkers like Olympe de Gouges and Haitian revolutionaries evaluate the 1789 Declaration of the Rights of Man?",
+      "stimulus": {
+        "title": "Declaration of the Rights of Man and of the Citizen (1789)",
+        "author": "Yale Law School Avalon Project — Declaration of the Rights of Man (1789, Public Domain)",
+        "date": "",
+        "excerpt": "Article 1: Men are born and remain free and equal in rights. Social distinctions may be founded only upon the general good."
+      },
+      "choices": [
+        "They challenged its contradiction: claiming 'universal' natural rights while excluding women and enslaved people.",
+        "They praised it for immediately granting full voting rights to women and abolishing colonial slavery in 1789.",
+        "They argued that feudal nobility should be restored with hereditary tax exemptions across France.",
+        "They rejected written constitutions entirely in favor of unchecked absolute monarchy."
+      ],
+      "answerIndex": 0,
+      "rationale": "Both Olympe de Gouges (1791) and leaders in Saint-Domingue/Haiti exposed the gap between Enlightenment rhetoric of universal rights and the reality of legal exclusion.",
+      "explain": "Both Olympe de Gouges (1791) and leaders in Saint-Domingue/Haiti exposed the gap between Enlightenment rhetoric of universal rights and the reality of legal exclusion."
+    },
+    {
+      "id": "oer-g9-si-monsoon",
+      "legacy_id": "oer-g9-si-monsoon",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.6,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Smithsonian_Open_Access",
+      "source_url": "https://www.si.edu/openaccess",
+      "license": "CC0",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "title": "Seasonal Monsoon Winds & Maritime Trade",
+      "prompt": "How did predictable monsoon wind reversals shape coastal port cities like Kilwa, Calicut, and Malacca?",
+      "stimulus": {
+        "title": "Seasonal Monsoon Winds & Maritime Trade",
+        "author": "Smithsonian Open Access — Maritime & Asian Collections (CC0)",
+        "date": "",
+        "excerpt": "Predictable seasonal monsoon winds reverse direction twice each year across the Indian Ocean, allowing sailing vessels to cross reliably between East Africa, Arabia, India, and Southeast Asia."
+      },
+      "choices": [
+        "Merchants waited months for winds to shift, fostering cosmopolitan diasporic communities and cultural exchange.",
+        "Ships could only sail in one direction forever and were dismantled upon reaching port.",
+        "Coastal cities banned foreign sailors from staying ashore during the rainy season.",
+        "Monsoon winds prevented any spices, textiles, or porcelain from crossing the Indian Ocean."
+      ],
+      "answerIndex": 0,
+      "rationale": "Waiting for seasonal wind reversals created vibrant multicultural merchant quarters where languages, religions, and maritime technologies blended.",
+      "explain": "Waiting for seasonal wind reversals created vibrant multicultural merchant quarters where languages, religions, and maritime technologies blended."
+    },
+    {
+      "id": "e9-c1",
+      "legacy_id": "e9-c1",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 9.4,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "An AI assistant writes a crisp quote attributed to Locke's *Second Treatise*, page 88. Before citing it, what must SIFT's 'T' (Trace) step do?",
+      "choices": [
+        "Check the genuine published text directly—AI models routinely invent plausible-looking quotes and page numbers.",
+        "Ask the same chatbot if it is certain, and trust the citation if it replies confidently.",
+        "Cite the AI tool's real-looking book title anyway since digital assistants check library catalogs automatically.",
+        "Keep the quote without quotation marks so any small wording errors go unnoticed."
+      ],
+      "answerIndex": 0,
+      "rationale": "Tracing back to the actual primary text catches fabricated AI quotes and protects scholarly integrity.",
+      "explain": "Tracing back to the actual primary text catches fabricated AI quotes and protects scholarly integrity."
+    },
+    {
+      "id": "e9-c2",
+      "legacy_id": "e9-c2",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "A 17th-century royalist pamphleteer argues: 'Either subjects obey an absolute monarch unquestioningly, or society collapses into bloody anarchy.' Which fallacy is this?",
+      "choices": [
+        "False Dilemma—ignoring constitutional limits, parliaments, and federated checks between those two extremes.",
+        "Slippery Slope—showing step-by-step historical proof of how taxes triggered civil riots.",
+        "Red Herring—changing the topic from royal authority to foreign spice tariffs abruptly.",
+        "Post Hoc—blaming printed pamphlets for starting a fire in London's royal dockyards."
+      ],
+      "answerIndex": 0,
+      "rationale": "Forcing an extreme binary ('absolute monarchy or total anarchy') erases viable constitutional systems.",
+      "explain": "Forcing an extreme binary ('absolute monarchy or total anarchy') erases viable constitutional systems."
+    },
+    {
+      "id": "e9-c3",
+      "legacy_id": "e9-c3",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Civic Action & Media Literacy",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 15.8,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "What tension did Olympe de Gouges (1791) and Mary Wollstonecraft (1792) expose inside Enlightenment natural-rights declarations?",
+      "choices": [
+        "Documents proclaiming 'universal' rights systematically excluded women from legal property, education, and citizenship.",
+        "Enlightenment writers opposed printed books and argued literacy belonged exclusively to hereditary kings.",
+        "Eighteenth-century women demanded absolute monarchy rather than constitutional rights or fair schooling.",
+        "Natural-rights philosophy already guaranteed equal voting ballots to every adult in 1789 France."
+      ],
+      "answerIndex": 0,
+      "rationale": "Applying a Gender Lens reveals how 'universal' civic language carried hidden exclusions challenged from day one.",
+      "explain": "Applying a Gender Lens reveals how 'universal' civic language carried hidden exclusions challenged from day one.",
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "secondary_domains": [
+        "world_modern"
+      ]
+    },
+    {
+      "id": "e9-c4",
+      "legacy_id": "e9-c4",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Asked why a proposed law cuts transit funding for rural towns, a speaker replies, 'Why aren't we celebrating our state's maple syrup exports?' Which fallacy is this?",
+      "choices": [
+        "Red Herring—introducing an unrelated upbeat topic to divert attention from the tough question.",
+        "Steel-Manning—fairly summarizing rural commuters' strongest transit concern before answering it.",
+        "Hasty Generalization—citing statistics from one small Vermont village to judge the entire country.",
+        "Post Hoc—arguing that maple syrup exports directly caused rural bus routes to shrink."
+      ],
+      "answerIndex": 0,
+      "rationale": "A Red Herring throws an irrelevant distraction onto the trail so listeners forget the unanswered question.",
+      "explain": "A Red Herring throws an irrelevant distraction onto the trail so listeners forget the unanswered question.",
+      "subfield_tags": [
+        "law_jurisprudence"
+      ],
+      "secondary_domains": [
+        "geo"
+      ]
+    },
+    {
+      "id": "e9-c5",
+      "legacy_id": "e9-c5",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.8,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did both the Ottoman millet system and Mughal Emperor Akbar's *sulh-i-kul* policy address governing multi-religious empires?",
+      "choices": [
+        "Both granted regulated autonomy or tolerance to diverse religious communities to strengthen imperial stability.",
+        "Both forced immediate uniform conversion of every subject within one year of conquest.",
+        "Both abolished central taxation entirely and let merchant guilds appoint provincial governors.",
+        "Both copied the 1787 U.S. Constitution's separation of powers word-for-word in 1575."
+      ],
+      "answerIndex": 0,
+      "rationale": "Managing religious diversity pragmatically lowered rebellion friction and sustained vast multi-ethnic empires.",
+      "explain": "Managing religious diversity pragmatically lowered rebellion friction and sustained vast multi-ethnic empires.",
+      "subfield_tags": [
+        "law_jurisprudence",
+        "global_issues_leadership"
+      ]
+    },
+    {
+      "id": "e9-c6",
+      "legacy_id": "e9-c6",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "In a debate speech, when does citing a moving personal story strengthen Logos + Pathos ethically rather than committing Appeal to Emotion?",
+      "choices": [
+        "When the story illustrates a documented trend backed by representative data and fair counter-evidence.",
+        "When the speaker invents an extreme fictional tale to stop listeners from checking actual statistics.",
+        "Whenever the story makes the audience cry loudly enough to skip cross-examination questions.",
+        "Personal stories are always fallacious and never belong in persuasive civic speeches."
+      ],
+      "answerIndex": 0,
+      "rationale": "Ethical rhetoric anchors human empathy in verified representative proof rather than using emotion to hide missing data.",
+      "explain": "Ethical rhetoric anchors human empathy in verified representative proof rather than using emotion to hide missing data."
+    },
+    {
+      "id": "e9-c7",
+      "legacy_id": "e9-c7",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "'If the town requires compost bins at restaurants, within two years officials will outlaw backyard barbecues!' Why is this a Slippery Slope?",
+      "choices": [
+        "It leaps from a modest waste rule to an extreme ban with zero causal proof linking the intermediate steps.",
+        "It backs every predicted stage of regulatory expansion with three historical Vermont case studies.",
+        "It attacks restaurant owners' personal character rather than debating municipal waste costs.",
+        "It cites a tiny sample of two backyard cookouts to generalize about statewide air quality."
+      ],
+      "answerIndex": 0,
+      "rationale": "A Slippery Slope asserts inevitable catastrophe while omitting any credible mechanism connecting Step A to Disaster Z.",
+      "explain": "A Slippery Slope asserts inevitable catastrophe while omitting any credible mechanism connecting Step A to Disaster Z.",
+      "secondary_domains": [
+        "geo"
+      ]
+    },
+    {
+      "id": "e9-c8",
+      "legacy_id": "e9-c8",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 16.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why was the 1791–1804 Haitian Revolution a radical turning point in Atlantic civic history?",
+      "choices": [
+        "Formerly enslaved people overthrew plantation slavery and founded the first independent Black republic, testing Enlightenment ideals.",
+        "French royalists peacefully handed Saint-Domingue independence in 1789 without any plantation conflict.",
+        "Haitian leaders rejected written constitutions and refused to engage Atlantic diplomatic networks.",
+        "Neighboring empires immediately rewarded Haiti with zero-interest trade loans and open recognition."
+      ],
+      "answerIndex": 0,
+      "rationale": "Haiti pushed 'universal human rights' past European hypocrisy, inspiring liberation movements while facing imperial retaliation.",
+      "explain": "Haiti pushed 'universal human rights' past European hypocrisy, inspiring liberation movements while facing imperial retaliation.",
+      "subfield_tags": [
+        "law_jurisprudence",
+        "peace_conflict_studies",
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "world_modern",
+        "us_conflict"
+      ]
+    },
+    {
+      "id": "e9-e2",
+      "legacy_id": "e9-e2",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.2",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-step-inside",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did joint-stock companies like the Dutch VOC transform risk in 17th-century long-distance trade?",
+      "choices": [
+        "Selling shares pooled vast capital while limiting individual investors' loss if a voyage sank.",
+        "Joint-stock charters guaranteed every single spice ship arrived safely without storms or pirates.",
+        "They distributed equal company ownership shares to enslaved plantation workers across Banda.",
+        "They banned European governments from granting armed naval monopolies in Asia."
+      ],
+      "answerIndex": 0,
+      "rationale": "Pooling capital and spreading risk funded huge armed fleets—fueling both commercial scale and colonial coercion.",
+      "explain": "Pooling capital and spreading risk funded huge armed fleets—fueling both commercial scale and colonial coercion."
+    },
+    {
+      "id": "e9-h7",
+      "legacy_id": "e9-h7",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "Historical Thinking & C3 Inquiry",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D1.1.9-12",
+          "D3.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.6"
+        ],
+        "nchs": [
+          "NCHS.HT.3",
+          "NCHS.HT.4"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.9,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why does Backward Planning build a 1-day Buffer Day before a major Global Studies research paper deadline?",
+      "choices": [
+        "To absorb Planning Fallacy underestimates—like slow Chicago citation audits or unexpected tech snags—without sacrificing revision.",
+        "So students can skip writing a rough draft and compose the entire paper during the final evening.",
+        "Because Google Docs requires twenty-four hours to process inserted footnotes before printing.",
+        "To let students delete their counterargument paragraph if time runs low on Thursday."
+      ],
+      "answerIndex": 0,
+      "rationale": "Humans systematically underestimate how long citing and revising take; a buffer day protects quality.",
+      "explain": "Humans systematically underestimate how long citing and revising take; a buffer day protects quality.",
+      "subfield_tags": [
+        "cultural_media_history",
+        "global_issues_leadership"
+      ]
+    },
+    {
+      "id": "e9-h5",
+      "legacy_id": "e9-h5",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.9,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "In an essay arguing Enlightenment ideas spread unevenly, how should you open your counterargument paragraph?",
+      "choices": [
+        "Acknowledge compellingly how salon print networks and coffeehouses did expand middle-class literacy before weighing persistent exclusions.",
+        "Mock historians who study Enlightenment coffeehouses for wasting time on trivial European beverages.",
+        "Skip mentioning literacy or print networks entirely so your essay sounds completely one-sided.",
+        "Declare that Enlightenment ideas had zero measurable influence on any constitution anywhere."
+      ],
+      "answerIndex": 0,
+      "rationale": "Fairly steel-manning the best counter-evidence before weighing its limits makes your argument far stronger.",
+      "explain": "Fairly steel-manning the best counter-evidence before weighing its limits makes your argument far stronger.",
+      "secondary_domains": [
+        "world_modern"
+      ]
+    },
+    {
+      "id": "e9-g1",
+      "legacy_id": "e9-g1",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Human Geography & Demographics",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.9"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did American crops like potatoes, maize, and cassava reshape Afro-Eurasian geography and demographics after 1500?",
+      "choices": [
+        "High-calorie crops thrived in poor or dry soils, fueling major population growth across Europe, Africa, and China.",
+        "New World crops refused to grow outside the Andes and had negligible effect on global diets.",
+        "Potatoes caused immediate global population decline by replacing nutritious wheat fields overnight.",
+        "The Columbian Exchange moved crops strictly from Europe to the Americas with zero return flow."
+      ],
+      "answerIndex": 0,
+      "rationale": "American staples unlocked previously marginal farmland, reshaping global population curves while ecosystems collided.",
+      "explain": "American staples unlocked previously marginal farmland, reshaping global population curves while ecosystems collided.",
+      "subfield_tags": [
+        "demography_urban",
+        "environmental_history",
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "world_modern"
+      ]
+    },
+    {
+      "id": "e9-g2",
+      "legacy_id": "e9-g2",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Regional & Political Geography",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.8,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why do global geographers avoid describing the pre-1492 Americas as 'untouched wilderness' or 'discovered empty lands'?",
+      "choices": [
+        "Tens of millions of Indigenous people actively managed forests, terraces, cities, and trade networks across both continents.",
+        "North and South America contained no forests, rivers, or wild animals before European settlers arrived.",
+        "European cartographers drew accurate satellite maps of the Amazon basin in 1450.",
+        "Indigenous nations never built roads, irrigation canals, or permanent agricultural towns."
+      ],
+      "answerIndex": 0,
+      "rationale": "Calling densely populated, actively managed landscapes 'empty' is Eurocentric erasure that contradicts archaeology.",
+      "explain": "Calling densely populated, actively managed landscapes 'empty' is Eurocentric erasure that contradicts archaeology.",
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-g3",
+      "legacy_id": "e9-g3",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Regional & Political Geography",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did Atlantic ocean currents and trade winds shape the triangular maritime routes of 1500–1800?",
+      "choices": [
+        "Clockwise wind gyres carried ships south along West Africa, west to the Caribbean, and northeast back to Europe.",
+        "Atlantic sailing ships relied on coal engines that ignored wind direction completely from 1500 onward.",
+        "Prevailing winds blew straight from New York to Lisbon in every season without detouring.",
+        "Ocean currents forced all ships to sail around Antarctica before reaching Caribbean sugar ports."
+      ],
+      "answerIndex": 0,
+      "rationale": "Physical wind belts channeled sailing routes, making coastal hubs like Goree, Havana, and Lisbon strategic nodes.",
+      "explain": "Physical wind belts channeled sailing routes, making coastal hubs like Goree, Havana, and Lisbon strategic nodes.",
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "secondary_domains": [
+        "world_modern",
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-g4",
+      "legacy_id": "e9-g4",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Regional & Political Geography",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why did Manila (founded as a Spanish port in 1571) become the geographic linchpin of the first truly global trade circuit?",
+      "choices": [
+        "It connected Pacific silver galleons from Acapulco directly with Chinese silk and porcelain junks.",
+        "It sat along the Mediterranean Strait of Gibraltar controlling Ottoman naval lanes.",
+        "Its inland deserts produced the world's largest silver mines during the sixteenth century.",
+        "It served strictly as a local fishing village isolated from Asian and American shipping."
+      ],
+      "answerIndex": 0,
+      "rationale": "Manila bridged the Americas and East Asia across the Pacific, closing the first worldwide commercial loop.",
+      "explain": "Manila bridged the Americas and East Asia across the Pacific, closing the first worldwide commercial loop.",
+      "subfield_tags": [
+        "cultural_media_history",
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "world_modern",
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-g5",
+      "legacy_id": "e9-g5",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Physical Geography & Human-Environment Interaction",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 15.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "What environmental Change vs. Continuity occurred in colonial Caribbean islands between 1500 and 1750?",
+      "choices": [
+        "Massive deforestation for sugar plantations transformed island ecosystems, while tropical climate still shaped seasonal crop cycles.",
+        "Caribbean islands experienced zero ecological change because sugar grew naturally inside untouched rainforests.",
+        "Hurricanes disappeared permanently after plantation owners cleared coastal mangrove swamps.",
+        "Colonial planters shifted away from export cash crops to restore diverse native woodlands by 1700."
+      ],
+      "answerIndex": 0,
+      "rationale": "Strong CCOT tracks intense ecological transformation (monoculture deforestation) alongside enduring climate constraints.",
+      "explain": "Strong CCOT tracks intense ecological transformation (monoculture deforestation) alongside enduring climate constraints.",
+      "subfield_tags": [
+        "environmental_history"
+      ]
+    },
+    {
+      "id": "e9-g6",
+      "legacy_id": "e9-g6",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Physical Geography & Human-Environment Interaction",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.7,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did 17th-century Little Ice Age cooling interact with political crises across Eurasia (Ming China, Ottoman Empire, Europe)?",
+      "choices": [
+        "Shorter growing seasons cut grain harvests, amplifying famine, tax unrest, and state instability.",
+        "Global cooling froze the entire Equator solid and stopped all Indian Ocean sailing permanently.",
+        "Climate shifts had zero measurable impact on agrarian taxes or peasant revolts before 1900.",
+        "Colder winters automatically doubled rice and wheat harvests across every northern province."
+      ],
+      "answerIndex": 0,
+      "rationale": "Environmental shocks acted as stress multipliers—turning existing fiscal and political strains into crises.",
+      "explain": "Environmental shocks acted as stress multipliers—turning existing fiscal and political strains into crises.",
+      "subfield_tags": [
+        "environmental_history",
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "world_modern"
+      ]
+    },
+    {
+      "id": "e9-g7",
+      "legacy_id": "e9-g7",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Human Geography & Demographics",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.9"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.4,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why is equating Tokugawa Japan's island maritime policy with landlocked Mughal India's frontier policy a weak comparative analogy?",
+      "choices": [
+        "Japan's compact archipelago let the shogunate funnel foreign ships to Nagasaki, whereas vast continental borders faced constant overland migration.",
+        "Mughal India had zero seaports along the Arabian Sea or Bay of Bengal between 1526 and 1707.",
+        "Tokugawa Japan forbade all domestic coastal shipping between Osaka and Edo for two centuries.",
+        "Geographic terrain never influences how states regulate borders, tariffs, or foreign visitors."
+      ],
+      "answerIndex": 0,
+      "rationale": "Sound geographic comparison respects how island vs. continental boundaries shape state control options.",
+      "explain": "Sound geographic comparison respects how island vs. continental boundaries shape state control options.",
+      "subfield_tags": [
+        "global_issues_leadership"
+      ]
+    },
+    {
+      "id": "e9-g8",
+      "legacy_id": "e9-g8",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Physical Geography & Human-Environment Interaction",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did both the Qing and Russian empires expand economically across northern Eurasia between 1600 and 1800?",
+      "choices": [
+        "By extending overland administrative posts, tribute fur/grain networks, and river frontiers deep into interior Asia.",
+        "By abandoning continental territory completely to focus solely on Caribbean sugar islands.",
+        "By building transcontinental railroads across Siberia before the year 1700.",
+        "By dissolving central armies and letting independent steppe khanates collect imperial taxes."
+      ],
+      "answerIndex": 0,
+      "rationale": "While Western Europeans built maritime empires, Qing and Russian states consolidated massive contiguous land empires.",
+      "explain": "While Western Europeans built maritime empires, Qing and Russian states consolidated massive contiguous land empires."
+    },
+    {
+      "id": "e9-e5",
+      "legacy_id": "e9-e5",
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.6",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.8,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did the 1600–1800 Atlantic sugar plantation system link Europe, West Africa, and the Americas economically?",
+      "choices": [
+        "European capital, kidnapped enslaved African labor, and American land formed an integrated coercive commodity system.",
+        "Caribbean plantations relied purely on voluntary seasonal European migrant farmers paid high hourly wages.",
+        "Sugar crops remained minor local snacks with negligible impact on European shipping or finance.",
+        "West African kingdoms exported finished refined cane sugar directly to Caribbean islands."
+      ],
+      "answerIndex": 0,
+      "rationale": "The plantation complex fused racialized chattel slavery with emerging Atlantic finance, shipping, and consumer markets.",
+      "explain": "The plantation complex fused racialized chattel slavery with emerging Atlantic finance, shipping, and consumer markets.",
+      "secondary_domains": [
+        "world_modern"
+      ]
+    },
+    {
+      "id": "sf-pubhist-1",
+      "legacy_id": "sf-pubhist-1",
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "9",
+        "12"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
+      "era": "Ancient & Classical Era (to 500 CE)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 15.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "National Archives / Public History OER",
+      "source_url": "https://www.archives.gov/",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How does public history (such as museums, oral archives, and memorials) differ from a purely academic monograph?",
+      "choices": [
+        "Public historians collaborate directly with communities to interpret contested pasts in accessible civic spaces.",
+        "Public historians avoid using primary sources so exhibits stay shorter for visitors.",
+        "Museums are legally prohibited from updating exhibit labels when new archival evidence appears.",
+        "Public history only covers ancient civilizations before 500 CE."
+      ],
+      "answerIndex": 0,
+      "rationale": "Public history bridges archival scholarship and civic dialogue—shaping how communities remember conflict, justice, and identity.",
+      "explain": "Public history bridges archival scholarship and civic dialogue—shaping how communities remember conflict, justice, and identity.",
+      "subfield_tags": [
+        "public_history",
+        "peace_conflict_studies"
+      ],
+      "secondary_domains": [
+        "civics"
+      ]
+    },
+    {
+      "id": "e9-e1",
+      "legacy_id": "e9-e1",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Economics",
+      "subdomain": "Microeconomics & Markets",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ncee": [
+          "NCEE.7"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.ECO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.4,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why did massive quantities of silver mined at Potosi (Bolivia) and Zacatecas (Mexico) end up flowing across the Pacific to Ming China?",
+      "choices": [
+        "Ming China's silver tax reforms and unmatched silk/porcelain exports created immense Asian demand for silver.",
+        "Spanish kings ordered galleons to dump surplus silver into Manila harbors to lighten ships.",
+        "Ming China possessed no silk, tea, or porcelain workshops capable of exporting overseas goods.",
+        "European consumers refused to accept silver coins for domestic taxes between 1550 and 1750."
+      ],
+      "answerIndex": 0,
+      "rationale": "Asian economic gravity—not European dominance alone—pulled American silver into a truly global currency circuit.",
+      "explain": "Asian economic gravity—not European dominance alone—pulled American silver into a truly global currency circuit.",
+      "subfield_tags": [
+        "cultural_media_history",
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-e3",
+      "legacy_id": "e9-e3",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.6",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Mercantilist theorists argued global wealth was a fixed pie—so one nation's gain always meant a rival's loss. What economic premise did Adam Smith challenge in 1776?",
+      "choices": [
+        "That voluntary specialization and productive labor can expand total wealth rather than zero-sum bullion hoarding.",
+        "That gold and silver coins were physically too heavy to carry across Atlantic trading ships.",
+        "That nations should eliminate all courts, contracts, and public roads to maximize royal monopolies.",
+        "That colonial monopolies never affected consumer prices inside European port cities."
+      ],
+      "answerIndex": 0,
+      "rationale": "Challenging the zero-sum hidden premise shifted economics from bullion hoarding toward productivity and exchange.",
+      "explain": "Challenging the zero-sum hidden premise shifted economics from bullion hoarding toward productivity and exchange.",
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-e4",
+      "legacy_id": "e9-e4",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Economics",
+      "subdomain": "Microeconomics & Markets",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ncee": [
+          "NCEE.6"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.ECO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.3,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "An author writes: 'While tariffs boosted one steel mill, they raised costs for twenty factories.' Quoting only '...tariffs boosted one steel mill...' commits which error?",
+      "choices": [
+        "Contextomy / quote-mining—trimming a source with ellipses to invert the author's actual conclusion.",
+        "Steel-manning—fairly presenting the strongest economic case for industrial tariff policy.",
+        "Lateral reading—checking independent manufacturing statistics in a second browser tab.",
+        "Paraphrasing—putting the economist's data cleanly into fresh original sentence structure."
+      ],
+      "answerIndex": 0,
+      "rationale": "Selective ellipsis trimming that flips a writer's real point violates scholarly honesty and misleads readers.",
+      "explain": "Selective ellipsis trimming that flips a writer's real point violates scholarly honesty and misleads readers.",
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-e6",
+      "legacy_id": "e9-e6",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Economics",
+      "subdomain": "Macroeconomics & Global Trade",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ncee": [
+          "NCEE.19"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.ECO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.7,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Between 1550 and 1600, both Spanish silver imports and European wool prices rose sharply. Why must historians check economic mechanism—not just correlation?",
+      "choices": [
+        "Confirming money-supply inflation plus population growth proves causation instead of relying on mere coincidence.",
+        "Whenever two historical graphs slope upward during the same century, one automatically caused the other.",
+        "Economic historians ignore price ledgers completely because inflation cannot be measured before 1900.",
+        "Wool prices fell to historic lows across Europe throughout the entire sixteenth century."
+      ],
+      "answerIndex": 0,
+      "rationale": "Pairing correlation with concrete causal mechanisms (more silver chasing scarce goods + population rebound) proves causation.",
+      "explain": "Pairing correlation with concrete causal mechanisms (more silver chasing scarce goods + population rebound) proves causation.",
+      "subfield_tags": [
+        "demography_urban"
+      ],
+      "secondary_domains": [
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-e7",
+      "legacy_id": "e9-e7",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.6",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "A debate team quotes two thriving colonial Boston shipyards to claim 'every 1760 New England household enjoyed booming prosperity.' What flaw is present?",
+      "choices": [
+        "Hasty Generalization—generalizing from two wealthy maritime businesses while omitting indebted farmers and enslaved laborers.",
+        "Ad Hominem—attacking Boston shipyard owners instead of reading their shipping ledgers.",
+        "Slippery Slope—predicting shipyard wages will inevitably cause colonial revolutions.",
+        "Red Herring—bringing up Boston fishing boats during a debate about Asian silver."
+      ],
+      "answerIndex": 0,
+      "rationale": "Two elite firms are a biased, tiny sample that masks rural debt, tenant poverty, and unfree labor.",
+      "explain": "Two elite firms are a biased, tiny sample that masks rural debt, tenant poverty, and unfree labor.",
+      "secondary_domains": [
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-e8",
+      "legacy_id": "e9-e8",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.5",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.4,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why did European trading companies eagerly seek Indian calicoes and Chinese porcelain between 1500 and 1750?",
+      "choices": [
+        "South and East Asian workshops led the world in textile dyeing, kiln mastery, and manufacturing scale.",
+        "Asian workshops gave goods away for free because rulers placed zero value on silver currency.",
+        "Europe lacked sheep wool, linen flax, or clay deposits anywhere north of the Alps.",
+        "Indian textile weavers already operated coal-powered steam looms by the year 1520."
+      ],
+      "answerIndex": 0,
+      "rationale": "Recognizing Asian manufacturing leadership corrects Eurocentric myths about early modern global trade.",
+      "explain": "Recognizing Asian manufacturing leadership corrects Eurocentric myths about early modern global trade.",
+      "subfield_tags": [
+        "archaeology",
+        "cultural_media_history",
+        "environmental_history"
+      ],
+      "secondary_domains": [
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-h1",
+      "legacy_id": "e9-h1",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.5",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.7,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Which thesis on the Printing Press & Reformation (1517–1600) best demonstrates 'Although X, Y because Z' nuance?",
+      "choices": [
+        "Although printing spread reform pamphlets rapidly, political rivalries among German princes proved equally decisive in sheltering Protestantism.",
+        "The printing press had many good and bad effects across Europe throughout the sixteenth century.",
+        "Martin Luther posted his Ninety-Five Theses in Wittenberg in 1517, and printers copied them quickly.",
+        "Either the printing press caused the entire Reformation alone, or books played zero role at all."
+      ],
+      "answerIndex": 0,
+      "rationale": "Weighing printing technology ('Although X') alongside princely protection ('Y because Z') produces a sharp, arguable thesis.",
+      "explain": "Weighing printing technology ('Although X') alongside princely protection ('Y because Z') produces a sharp, arguable thesis.",
+      "subfield_tags": [
+        "cultural_media_history"
+      ]
+    },
+    {
+      "id": "e9-h2",
+      "legacy_id": "e9-h2",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Economics",
+      "subdomain": "Macroeconomics & Global Trade",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ncee": [
+          "NCEE.20"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.ECO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "After citing a 1581 Ming silver tax edict, which sentence hits Rung 3 (Significance) of the 3-Step Commentary Ladder?",
+      "choices": [
+        "Ultimately, this domestic Chinese fiscal reform anchored global trade, disproving Eurocentric claims that Europe alone drove globalization.",
+        "The Single Whip Law consolidated multiple household labor and grain taxes into silver payments.",
+        "This quotation comes directly from chapter four of our Global Studies primary source reader.",
+        "Next, we will read a different document written by a Spanish silver inspector in Lima."
+      ],
+      "answerIndex": 0,
+      "rationale": "Rung 3 connects decoded evidence and mechanism directly upward to your essay's overarching thesis.",
+      "explain": "Rung 3 connects decoded evidence and mechanism directly upward to your essay's overarching thesis.",
+      "subfield_tags": [
+        "law_jurisprudence",
+        "historiography_oral",
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "civics",
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-h3",
+      "legacy_id": "e9-h3",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.5",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.9,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Why do historians today criticize calling Tokugawa Japan (1639–1853) 'completely closed to the outside world'?",
+      "choices": [
+        "Japan maintained regulated diplomatic and trade links with Korea, China, Ryukyu, Ainu, and Dutch merchants at Nagasaki.",
+        "Tokugawa shoguns actually welcomed unrestricted Portuguese military bases across every Japanese harbor.",
+        "Japan colonized South America directly during the seventeenth century using massive treasure fleets.",
+        "Historical trade logs from Nagasaki were completely lost, leaving zero evidence either way."
+      ],
+      "answerIndex": 0,
+      "rationale": "Regulated selective trade—not total isolation—captures the real CCOT nuance of Tokugawa foreign policy.",
+      "explain": "Regulated selective trade—not total isolation—captures the real CCOT nuance of Tokugawa foreign policy.",
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-h4",
+      "legacy_id": "e9-h4",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.10",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 9.6,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Which sentence follows exact American Chicago Style punctuation with a woven quote and footnote?",
+      "choices": [
+        "Bartolomé de las Casas protested that forced labor left towns \"utterly desolate.\"¹",
+        "Bartolomé de las Casas protested that forced labor left towns \"utterly desolate\"¹.",
+        "Bartolomé de las Casas protested that forced labor left towns \"utterly desolate.¹\"",
+        "Bartolomé de las Casas protested that forced labor left towns \"utterly desolate\". (1)"
+      ],
+      "answerIndex": 0,
+      "rationale": "Period goes inside the closing quotation mark, and the Chicago superscript footnote sits right outside both.",
+      "explain": "Period goes inside the closing quotation mark, and the Chicago superscript footnote sits right outside both."
+    },
+    {
+      "id": "e9-h6",
+      "legacy_id": "e9-h6",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.3",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.9,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "How did earlier Islamic, Indian, and Chinese scholarship feed directly into Europe's 16th–17th century Scientific Revolution?",
+      "choices": [
+        "Algebra, optics, astronomical tables, and papermaking transmitted via Iberia and trade routes underpinned later breakthroughs.",
+        "European astronomers ignored all prior mathematics and invented decimals and telescopes from scratch.",
+        "Scientific societies banned translated Arabic and Sanskrit treatises from university libraries after 1500.",
+        "Printed books never circulated across national borders in Europe until the nineteenth century."
+      ],
+      "answerIndex": 0,
+      "rationale": "Global knowledge diffusion—not isolated invention—powered early modern scientific breakthroughs.",
+      "explain": "Global knowledge diffusion—not isolated invention—powered early modern scientific breakthroughs.",
+      "subfield_tags": [
+        "global_issues_leadership"
+      ],
+      "secondary_domains": [
+        "us_conflict",
+        "econ_inquiry"
+      ]
+    },
+    {
+      "id": "e9-h8",
+      "legacy_id": "e9-h8",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Ancient & Classical Era (to 500 CE)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2",
+          "NCSS.5"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "asa_soc": [
+          "ASA.3.1"
+        ],
+        "nchs": [
+          "NCHS.WH.3",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "VCS Social Studies Archive",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT",
+        "NATIONAL"
+      ],
+      "prompt": "Which sentence best bridges Ottoman devshirme bureaucracy and Qing banner administration into genuine comparative synthesis?",
+      "choices": [
+        "Both Ottoman devshirme and Qing Manchu-Han balancing curbed rival elites to steady diverse rule.",
+        "The Ottoman Empire governed from Istanbul while the Qing Dynasty ruled from Beijing after 1644.",
+        "Both early modern empires lasted several centuries and employed thousands of clerks and tax collectors.",
+        "Next, this essay will summarize how Qing civil service exams operated across northern Chinese provinces."
+      ],
+      "answerIndex": 0,
+      "rationale": "Naming each distinct mechanism and connecting both to a shared imperial strategy creates authentic synthesis.",
+      "explain": "Naming each distinct mechanism and connecting both to a shared imperial strategy creates authentic synthesis."
+    },
+    {
+      "id": "deck-g9-global",
+      "legacy_id": "deck-g9-global",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.5",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 15.5,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "Vermont Commons School Study Decks (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "title": "Global Studies I (1450s–1800s / EMPIRES)",
+      "term": "Columbian Exchange",
+      "definition": "The post-1492 global transfer of crops, livestock, silver, peoples, and Old World diseases between the Americas and Afro-Eurasia.",
+      "cards": [
+        {
+          "id": "deck-g9-global-c1",
+          "term": "Columbian Exchange",
+          "def": "The post-1492 global transfer of crops, livestock, silver, peoples, and Old World diseases between the Americas and Afro-Eurasia."
+        },
+        {
+          "id": "deck-g9-global-c2",
+          "term": "Mercantilism",
+          "def": "Economic policy aiming to build national gold/silver bullion by exporting more than importing and controlling colonial trade."
+        },
+        {
+          "id": "deck-g9-global-c3",
+          "term": "Maritime Empires",
+          "def": "Sea-based empires (Portugal, Spain, Netherlands, Britain, France) using armed caravels and trading posts to link oceans."
+        },
+        {
+          "id": "deck-g9-global-c4",
+          "term": "Gunpowder Empires",
+          "def": "Large land-based Islamic empires (Ottoman, Safavid, Mughal) uniting artillery power, bureaucracy, and monumental architecture."
+        },
+        {
+          "id": "deck-g9-global-c5",
+          "term": "Absolutism",
+          "def": "Political system where a monarch claims centralized authority over laws, taxes, and armies with minimal institutional checks."
+        },
+        {
+          "id": "deck-g9-global-c6",
+          "term": "Enlightenment",
+          "def": "17th–18th-century intellectual movement applying reason, empiricism, and natural-rights philosophy to government and society."
+        },
+        {
+          "id": "deck-g9-global-c7",
+          "term": "Social Contract",
+          "def": "Enlightenment theory (Hobbes, Locke, Rousseau) that legitimate government rests on the consent of the governed."
+        },
+        {
+          "id": "deck-g9-global-c8",
+          "term": "Indigenous Cartography",
+          "def": "Mapping traditions rooted in Indigenous spatial knowledge, relational landmarks, and territorial sovereignty."
+        },
+        {
+          "id": "deck-g9-global-c9",
+          "term": "Atlantic Revolutions",
+          "def": "Interconnected upheavals (American, French, Haitian, Latin American) challenging imperial monarchy and colonial hierarchy."
+        },
+        {
+          "id": "deck-g9-global-c10",
+          "term": "Potosí–Ming Silver Trade",
+          "def": "Global monetary flow where Andean silver mined by coerced labor financed Spanish trade and Ming Chinese tax payments."
+        },
+        {
+          "id": "deck-g9-global-c11",
+          "term": "Joint-Stock Company",
+          "def": "State-chartered trading corporation (e.g., Dutch VOC, British EIC) pooling private investors' capital to share maritime risk."
+        },
+        {
+          "id": "deck-g9-global-c12",
+          "term": "Coerced Labor Systems",
+          "def": "Forced work regimes including chattel slavery, Spanish encomienda/mita, and indentured servitude powering colonial profits."
+        },
+        {
+          "id": "deck-g9-global-c13",
+          "term": "Scientific Revolution",
+          "def": "Shift toward systematic experimentation, mathematical modeling, and peer observation challenging inherited dogma."
+        },
+        {
+          "id": "deck-g9-global-c14",
+          "term": "Haitian Revolution (1791–1804)",
+          "def": "The only fully successful revolt by enslaved people in history, founding the independent republic of Haiti."
+        }
+      ]
+    },
+    {
+      "id": "deck-g9-rhetoric",
+      "legacy_id": "deck-g9-rhetoric",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "Vermont Commons School Study Decks (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "title": "Debate, Rhetoric & Critical Lenses",
+      "term": "Ethos",
+      "definition": "Rhetorical appeal establishing the speaker's credibility, expertise, fairness, and trustworthiness.",
+      "cards": [
+        {
+          "id": "deck-g9-rhetoric-c1",
+          "term": "Ethos",
+          "def": "Rhetorical appeal establishing the speaker's credibility, expertise, fairness, and trustworthiness."
+        },
+        {
+          "id": "deck-g9-rhetoric-c2",
+          "term": "Pathos",
+          "def": "Rhetorical appeal targeting the audience's emotions, empathy, urgency, or shared moral values."
+        },
+        {
+          "id": "deck-g9-rhetoric-c3",
+          "term": "Logos",
+          "def": "Rhetorical appeal grounded in structured logic, verified statistics, primary evidence, and clear causation."
+        },
+        {
+          "id": "deck-g9-rhetoric-c4",
+          "term": "Counterclaim",
+          "def": "A fair, steel-manned statement of the strongest opposing argument or alternative interpretation."
+        },
+        {
+          "id": "deck-g9-rhetoric-c5",
+          "term": "Rebuttal",
+          "def": "Evidence-backed reasoning that directly answers a counterclaim and explains why your thesis still holds stronger weight."
+        },
+        {
+          "id": "deck-g9-rhetoric-c6",
+          "term": "Structural Power",
+          "def": "How laws, institutions, economic rules, and social norms systematically distribute advantages and barriers across groups."
+        },
+        {
+          "id": "deck-g9-rhetoric-c7",
+          "term": "Historiography",
+          "def": "The study of how historians' interpretations of an event have changed over time—and why scholars disagree."
+        },
+        {
+          "id": "deck-g9-rhetoric-c8",
+          "term": "Eurocentrism",
+          "def": "Framing world history as if Europe were the sole engine of progress while minimizing Asian, African, and Indigenous agency."
+        },
+        {
+          "id": "deck-g9-rhetoric-c9",
+          "term": "Hegemony",
+          "def": "Dominance maintained not just by force, but by shaping cultural norms and 'common sense' so people accept the hierarchy."
+        },
+        {
+          "id": "deck-g9-rhetoric-c10",
+          "term": "Primary Source Provenance",
+          "def": "The documented origin, custody, authorship, and archival history proving a source's authenticity and context."
+        },
+        {
+          "id": "deck-g9-rhetoric-c11",
+          "term": "Archival Silence",
+          "def": "Gaps in the historical record where marginalized voices were never recorded, preserved, or prioritized by archives."
+        },
+        {
+          "id": "deck-g9-rhetoric-c12",
+          "term": "SIFT Method",
+          "def": "Digital verification routine: Stop, Investigate the source, Find better coverage, and Trace claims back to the original."
+        },
+        {
+          "id": "deck-g9-rhetoric-c13",
+          "term": "Bridge & Synthesis Paragraph",
+          "def": "Analytical transition connecting two sources or themes to reveal a larger overarching historical pattern."
+        }
+      ]
+    },
+    {
+      "id": "g9-r-economic-lens-q1",
+      "legacy_id": "g9-r-economic-lens",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Economics",
+      "subdomain": "Critical Lens",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ncee": [
+          "NCEE.1"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.ECO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.4,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "When applying an Economic & Class Lens to 17th-century Dutch East India Company charters, which question uncovers the deepest structural insight?",
+      "choices": [
+        "Who held shareholder monopolies versus who bore coercive plantation labor and maritime risk?",
+        "Which bright colors did Amsterdam painters choose for portraits of wealthy shipping directors?",
+        "How many wooden barrels of nutmeg fit inside the hull of an average spice merchant ship?",
+        "What exact calendar month did Dutch diplomats sign their first coastal harbor treaty?"
+      ],
+      "answerIndex": 0,
+      "rationale": "An economic lens investigates ownership, coerced labor, and asymmetric profit rather than surface trivia.",
+      "explain": "An economic lens investigates ownership, coerced labor, and asymmetric profit rather than surface trivia."
+    },
+    {
+      "id": "g9-r-gender-lens-q2",
+      "legacy_id": "g9-r-gender-lens",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Critical Lens",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.D"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.3,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "Which observation correctly applies a Gender Lens to 16th-century Ottoman or West African royal courts?",
+      "choices": [
+        "Analyzing how queen mothers and court women wielded diplomacy and patronage despite formal barriers.",
+        "Counting solely how many times female pronouns appear in a single translated textbook page.",
+        "Assuming women held zero political influence anywhere in the world prior to the twentieth century.",
+        "Ignoring expectations placed on noblemen and soldiers because gender analysis only studies women."
+      ],
+      "answerIndex": 0,
+      "rationale": "Nuanced gender analysis traces both formal restrictions and concrete political agency across eras and cultures.",
+      "explain": "Nuanced gender analysis traces both formal restrictions and concrete political agency across eras and cultures."
+    },
+    {
+      "id": "g9-r-race-lens-q1",
+      "legacy_id": "g9-r-race-lens",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Critical Lens",
+      "era": "Ancient & Classical Era (to 500 CE)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.6,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "How did 17th-century colonial slave codes (like the Barbados Slave Code of 1661) demonstrate the institutional focus of a Race & Power Lens?",
+      "choices": [
+        "They legally codified racial categories to lock in hereditary labor and protect planter control.",
+        "They reflected purely accidental personal habits with no connection to colonial sugar profits.",
+        "They granted identical courtroom rights to indentured European servants and enslaved Africans.",
+        "They proved racial hierarchies existed identically in every ancient society before 1600."
+      ],
+      "answerIndex": 0,
+      "rationale": "Tracing colonial laws shows how racial hierarchies were legally engineered to sustain economic power.",
+      "explain": "Tracing colonial laws shows how racial hierarchies were legally engineered to sustain economic power."
+    },
+    {
+      "id": "g9-r-rhetoric-q3",
+      "legacy_id": "g9-r-rhetoric",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Rhetorical Analysis",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.V.B"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-step-inside",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.6,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "When does an emotional appeal cross the line from legitimate Pathos into the 'Appeal to Emotion' logical fallacy?",
+      "choices": [
+        "When fear or outrage completely replaces verifiable evidence to pressure an audience into agreement.",
+        "Whenever a speaker tells a documented true story about a person harmed by a public policy.",
+        "Whenever a historical speech uses vivid metaphors, repetition, or short rhetorical questions.",
+        "Only when the speaker delivers the speech outdoors instead of inside a formal legislature."
+      ],
+      "answerIndex": 0,
+      "rationale": "Human impact grounded in proof is valid pathos; weaponizing fear to dodge evidence is a logical fallacy.",
+      "explain": "Human impact grounded in proof is valid pathos; weaponizing fear to dodge evidence is a logical fallacy."
+    },
+    {
+      "id": "g9-r-eurocentrism-q3",
+      "legacy_id": "g9-r-eurocentrism",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Global Perspective",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "Why did global historians challenge the old myth that Europe's post-1500 rise happened solely through 'unique European genius'?",
+      "choices": [
+        "It commits cherry-picking by omitting borrowed Afro-Eurasian tech (compass, printing, gunpowder) and colonial silver.",
+        "European scientists and navigators did not build ocean-going vessels or print books before 1750.",
+        "Historians now refuse to use any European archives, shipping manifests, or diplomatic treaties.",
+        "Economic output in Qing China and Mughal India was tiny compared to medieval Portugal in 1550."
+      ],
+      "answerIndex": 0,
+      "rationale": "Reintegrating Afro-Eurasian technological borrowings and American silver corrects cherry-picked Eurocentric narratives.",
+      "explain": "Reintegrating Afro-Eurasian technological borrowings and American silver corrects cherry-picked Eurocentric narratives."
+    },
+    {
+      "id": "g9-r-sift-ai-q3",
+      "legacy_id": "g9-r-sift-ai",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Digital Literacy",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.8,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "Why does 'Stop' come FIRST in the SIFT verification method?",
+      "choices": [
+        "Strong emotional reactions and confirmation bias bypass careful judgment unless you intentionally pause first.",
+        "Web browsers block opening a second search tab until you wait at least sixty seconds.",
+        "Stopping lets you decide whether you personally like the author's tone before checking facts.",
+        "Viral clips lose their misleading statistics automatically if you refresh the feed twice."
+      ],
+      "answerIndex": 0,
+      "rationale": "Pausing interrupts confirmation bias and emotional hijacking so your critical habits actually turn on.",
+      "explain": "Pausing interrupts confirmation bias and emotional hijacking so your critical habits actually turn on."
+    },
+    {
+      "id": "g9-w-summary-vs-analysis-q3",
+      "legacy_id": "g9-w-summary-vs-analysis",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "Analysis Craft",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12",
+          "D3.3.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1",
+          "RH.9-10.9"
+        ],
+        "nchs": [
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.3,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "In a high-school History or ELA body paragraph, what is the ideal balance between brief context/summary and your own analysis?",
+      "choices": [
+        "At least 70% analytical commentary unpacking mechanisms and significance, with concise context clauses.",
+        "Roughly 75% detailed chronological summary so the reader never needs to read the original source.",
+        "Zero historical context of any kind, using only abstract philosophical claims without dates or quotes.",
+        "Half long block quotes and half paraphrased sentences repeating what each quote already stated."
+      ],
+      "answerIndex": 0,
+      "rationale": "Keeping summary brief frees at least 70% of each paragraph to prove HOW and WHY your evidence supports your thesis.",
+      "explain": "Keeping summary brief frees at least 70% of each paragraph to prove HOW and WHY your evidence supports your thesis."
+    },
+    {
+      "id": "g9-w-commentary-q3",
+      "legacy_id": "g9-w-commentary",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Economics",
+      "subdomain": "Evidence & Analysis",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ncee": [
+          "NCEE.1"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.ECO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "Why should a body paragraph NEVER end immediately after a direct quotation?",
+      "choices": [
+        "Leaving a quote unanalyzed forces readers to guess its mechanism and connection to your thesis.",
+        "Chicago Style forbids placing a superscript footnote on the final line of any paragraph.",
+        "Ending on a quote automatically turns your body paragraph into a counterargument concession.",
+        "Readers only trust evidence that appears in the first sentence of a five-paragraph essay."
+      ],
+      "answerIndex": 0,
+      "rationale": "Your commentary must always decode the quote and climb to Rung 3 Significance before moving on.",
+      "explain": "Your commentary must always decode the quote and climb to Rung 3 Significance before moving on."
+    },
+    {
+      "id": "g9-w-5para-comp-arg-q2",
+      "legacy_id": "g9-w-5para-comp-arg",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "5-Paragraph Essays",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "In a 5-paragraph Argumentative Essay, what happens if Body Paragraph 3 ignores the strongest counterargument and only attacks a weak fringe claim?",
+      "choices": [
+        "It commits a Straw Man error, making informed readers doubt your fairness and grasp of the debate.",
+        "It makes your thesis twice as persuasive because readers prefer seeing zero valid counter-evidence.",
+        "It transforms an argumentative essay cleanly into an objective informative summary.",
+        "It automatically strengthens your Logos by keeping opposing statistics out of the essay."
+      ],
+      "answerIndex": 0,
+      "rationale": "Engaging the strongest real counterargument—not a Straw Man—proves credibility and makes your rebuttal decisive.",
+      "explain": "Engaging the strongest real counterargument—not a Straw Man—proves credibility and makes your rebuttal decisive."
+    },
+    {
+      "id": "g9-w-thesis-craft-q3",
+      "legacy_id": "g9-w-thesis-craft",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Thesis Workshop",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.2,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "How does opening a thesis with an 'Although [counter-factor]' clause protect you against cherry-picking and oversimplification?",
+      "choices": [
+        "It proves you weighed complicating evidence honestly before defending why your central claim outweighs it.",
+        "It lets you argue both sides equally so you never commit to one clear historical stance.",
+        "It removes the need to cite concrete economic data or footnotes inside your body paragraphs.",
+        "It guarantees that skeptical historians will drop every rival counterargument without checking your sources."
+      ],
+      "answerIndex": 0,
+      "rationale": "An 'Although' qualification shows intellectual honesty while still committing to a bold, defensible claim.",
+      "explain": "An 'Although' qualification shows intellectual honesty while still committing to a bold, defensible claim."
+    },
+    {
+      "id": "g9-w-bridge-synthesis-q2",
+      "legacy_id": "g9-w-bridge-synthesis",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Comparative Craft",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 9.9,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "How can you test whether your final Synthesis sentence genuinely synthesizes Cases A and B rather than merely summarizing Case B?",
+      "choices": [
+        "Check whether that larger insight requires evidence from BOTH cases together to be visible.",
+        "Count whether the sentence contains at least twenty-five words and two semicolons.",
+        "Verify that the sentence avoids mentioning any economic, civic, or geographic patterns.",
+        "Check that it repeats your opening hook word-for-word from Paragraph 1."
+      ],
+      "answerIndex": 0,
+      "rationale": "If your closing insight only emerges when A and B are viewed side-by-side, you have achieved authentic synthesis.",
+      "explain": "If your closing insight only emerges when A and B are viewed side-by-side, you have achieved authentic synthesis."
+    },
+    {
+      "id": "g9-w-counterargs-q3",
+      "legacy_id": "g9-w-counterargs",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Argument Craft",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.4,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "Why does making a narrow, honest concession inside a counterargument paragraph actually STRENGTHEN your own argument?",
+      "choices": [
+        "It builds Ethos by proving you examined tough evidence honestly before showing why your proof outweighs it.",
+        "It confuses the reader enough that they forget to verify your primary source footnotes.",
+        "It replaces the need to provide concrete evidence anywhere else in your essay.",
+        "It allows you to avoid answering the essay prompt by agreeing with both opposing sides."
+      ],
+      "answerIndex": 0,
+      "rationale": "Conceding a valid grain of truth builds scholarly ethos and highlights the greater weight of your rebuttal.",
+      "explain": "Conceding a valid grain of truth builds scholarly ethos and highlights the greater weight of your rebuttal."
+    },
+    {
+      "id": "g9-t-fallacies-2-q3",
+      "legacy_id": "g9-t-fallacies-2",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Economics",
+      "subdomain": "Logical Fallacies",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ncee": [
+          "NCEE.1"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.ECO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12.7,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "When is a warning about future consequences a VALID causal forecast rather than a 'Slippery Slope' fallacy?",
+      "choices": [
+        "When the speaker backs each intermediate step in the chain with concrete historical or empirical evidence.",
+        "Whenever the predicted disaster sounds dramatic enough to make the audience vote immediately.",
+        "Only when the speaker predicts events at least fifty years in the future without citing examples.",
+        "Every warning about future policy consequences is automatically a Slippery Slope fallacy."
+      ],
+      "answerIndex": 0,
+      "rationale": "Documented step-by-step causal evidence makes a forecast valid; leaping to catastrophe without middle proof is a Slippery Slope.",
+      "explain": "Documented step-by-step causal evidence makes a forecast valid; leaping to catastrophe without middle proof is a Slippery Slope."
+    },
+    {
+      "id": "g9-t-debate-crossex-q3",
+      "legacy_id": "g9-t-debate-crossex",
+      "legacy_domain_id": "civics",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Civics & Government",
+      "subdomain": "Debate Questions",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nscg": [
+          "NSCG.III.A"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.CIV"
+          ],
+          "VT": [
+            "VT.HSS.9-12.CIV"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 9.9,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "What is the biggest tactical mistake students make right after asking a strong cross-examination question?",
+      "choices": [
+        "Ignoring the opponent's actual answer because they are busy reading their next scripted question.",
+        "Writing down an exact concession the opponent just admitted so they can use it in rebuttal.",
+        "Keeping their follow-up question focused on a single unclear term or hidden assumption.",
+        "Speaking calmly and letting the opponent finish their sentence before asking a follow-up."
+      ],
+      "answerIndex": 0,
+      "rationale": "Listening actively lets you catch concessions and ask decisive follow-ups that win the round.",
+      "explain": "Listening actively lets you catch concessions and ask decisive follow-ups that win the round."
+    },
+    {
+      "id": "g9-t-backward-pomodoro-q2",
+      "legacy_id": "g9-t-backward-pomodoro",
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "Exec Functioning",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 2,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G9.WH2"
+          ],
+          "VT": [
+            "VT.HSS.9-12.HIS"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 8.8,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "During a 25-minute Pomodoro Focus Block, an unrelated chore reminder pops into your head. What should you do?",
+      "choices": [
+        "Jot it onto a 'Parking Lot' note in three seconds and stay locked on your sprint goal.",
+        "Open a new browser tab immediately to resolve the reminder before returning to your essay.",
+        "Stop the Pomodoro timer and restart a fresh twenty-five-minute countdown from zero.",
+        "Try forcing yourself to memorize the reminder silently while juggling both tasks at once."
+      ],
+      "answerIndex": 0,
+      "rationale": "A Parking Lot note offloads stray reminders safely in seconds without triggering costly tab-switching.",
+      "explain": "A Parking Lot note offloads stray reminders safely in seconds without triggering costly tab-switching."
+    },
+    {
+      "id": "g9-t-cec-tug-q1",
+      "legacy_id": "g9-t-cec-tug",
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Economics",
+      "subdomain": "Thinking Routines",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ncee": [
+          "NCEE.1"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.PZ.INQ"
+          ],
+          "VT": [
+            "VT.HSS.9-12.ECO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-tug-of-war",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 10.9,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "In the Tug-of-War routine, why do you map the STRONGEST evidence tugs on BOTH ends of the rope instead of only your preferred side?",
+      "choices": [
+        "Weighing the heaviest opposing evidence defeats confirmation bias and shows which counterclaim your essay must answer.",
+        "Placing equal numbers of stickers on both sides proves every historical debate has no defensible answer.",
+        "Opposing tugs are only collected so you can mock them using Ad Hominem jokes in your conclusion.",
+        "Tug-of-War ropes replace the need to write a debatable thesis statement at the end of Paragraph 1."
+      ],
+      "answerIndex": 0,
+      "rationale": "Mapping the heaviest opposing tugs fights confirmation bias and identifies the exact counterargument worth addressing.",
+      "explain": "Mapping the heaviest opposing tugs fights confirmation bias and identifies the exact counterargument worth addressing."
+    },
+    {
+      "id": "g9-t-ccot-q3",
+      "legacy_id": "g9-t-ccot",
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Historical Thinking",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.11"
+        ],
+        "overlay_standards": {
+          "VCS": [
+            "VCS.G6.GEO"
+          ],
+          "VT": [
+            "VT.HSS.6-8.GEO"
+          ]
+        }
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 11.3,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_url": "https://www.socialstudies.org/standards/c3",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "VCS",
+        "VT"
+      ],
+      "prompt": "What makes an advanced Grade 9 CCOT paragraph stronger than simply listing 'two things changed and one thing stayed the same'?",
+      "choices": [
+        "Explaining the specific economic, geographic, or political forces driving BOTH the change and the continuity.",
+        "Listing at least fifteen chronological dates in strict order from 1450 through 1800.",
+        "Arguing that continuities matter far less than sudden military battles or royal decrees.",
+        "Avoiding any comparison between the opening baseline year and the closing year."
+      ],
+      "answerIndex": 0,
+      "rationale": "Explaining causal drivers behind both transformation and persistence elevates CCOT from listing into analysis.",
+      "explain": "Explaining causal drivers behind both transformation and persistence elevates CCOT from listing into analysis."
+    },
+    {
+      "id": "nat-g9-wh-001",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History I (1200–1750)",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.US.1",
+          "NCHS.HT.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 14.7,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OpenStax World History, Volume 2: from 1400",
+      "source_url": "https://openstax.org/details/books/world-history-volume-2",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did the global flow of silver mined at Potosí (Bolivia) and Zacatecas (Mexico) reshape Afro-Eurasian economies between 1550 and 1750?",
+      "choices": [
+        "Spanish galleons carried American silver across the Atlantic and Pacific (via Manila) to Ming China, fueling a truly global commercial economy while triggering inflation in Spain.",
+        "Silver from the Americas remained strictly inside South America and never reached Asian ports.",
+        "Ming China banned silver taxes and switched entirely to bartering wool textiles.",
+        "American silver eliminated European interest in transoceanic maritime empires."
+      ],
+      "answerIndex": 0,
+      "rationale": "Ming China's 'Single Whip' tax reform demanded silver payments, linking Potosí miners, Acapulco-Manila galleons, and Asian silk/porcelain workshops in one global trade circuit.",
+      "explain": "Ming China's 'Single Whip' tax reform demanded silver payments, linking Potosí miners, Acapulco-Manila galleons, and Asian silk/porcelain workshops in one global trade circuit."
+    },
+    {
+      "id": "nat-g9-wh-002",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "History",
+      "subdomain": "World History I (1200–1750)",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.1"
+        ],
+        "nchs": [
+          "NCHS.WH.5",
+          "NCHS.HT.2"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 15,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project — World History Project",
+      "source_url": "https://www.oerproject.com/World-History",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did the Ottoman devshirme system and the Mughal zamindar system differ as strategies for consolidating imperial power (1450–1750)?",
+      "choices": [
+        "The Ottomans recruited and trained Christian youths into loyal imperial soldiers (Janissaries) and bureaucrats, while the Mughals relied on local landed aristocrats (zamindars) to collect rural taxes.",
+        "Both empires abolished standing armies and relied solely on elected village councils.",
+        "The Mughals forced all subjects to convert to Christianity, while the Ottomans banned taxation.",
+        "Neither empire adopted gunpowder artillery or centralized administrative records."
+      ],
+      "answerIndex": 0,
+      "rationale": "Both land-based 'Gunpowder Empires' developed distinct bureaucratic systems to tax diverse populations and maintain military supremacy.",
+      "explain": "Both land-based 'Gunpowder Empires' developed distinct bureaucratic systems to tax diverse populations and maintain military supremacy."
+    },
+    {
+      "id": "nat-g9-geo-001",
+      "legacy_id": null,
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Human Geography",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 3,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.9"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 12,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "U.S. Geological Survey (USGS) Educational Resources",
+      "source_url": "https://www.usgs.gov/educational-resources",
+      "license": "USGov-Public-Domain",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "In the Demographic Transition Model (DTM), why does a country experience rapid natural population growth during Stage 2?",
+      "choices": [
+        "Improved sanitation, vaccines, and food supply cause death rates to plummet while birth rates initially remain high.",
+        "Birth rates drop to zero while death rates spike sharply due to industrial factory work.",
+        "Both birth rates and death rates are identically low, creating zero population growth.",
+        "Mandatory emigration forces half the population to move abroad every decade."
+      ],
+      "answerIndex": 0,
+      "rationale": "Stage 2's wide gap between falling mortality (medical/sanitation gains) and still-high fertility creates rapid demographic expansion.",
+      "explain": "Stage 2's wide gap between falling mortality (medical/sanitation gains) and still-high fertility creates rapid demographic expansion."
+    },
+    {
+      "id": "nat-g9-geo-002",
+      "legacy_id": null,
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "9"
+      ],
+      "domain": "Geography",
+      "subdomain": "Human Geography",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ngs": [
+          "NGS.9"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 16.1,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OER Project — World History Project",
+      "source_url": "https://www.oerproject.com/World-History",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "The introduction of New World crops like potatoes, maize, and cassava to Europe, Asia, and Africa during the Columbian Exchange is an example of which spatial process?",
+      "choices": [
+        "Relocation and contagious diffusion that increased caloric yields and accelerated Afro-Eurasian population growth.",
+        "Environmental determinism preventing crops from growing outside their continent of origin.",
+        "Centrifugal devolution fracturing maritime empires into isolated subsistence villages.",
+        "Urban gentrification eliminating all rural agriculture in 16th-century Eurasia."
+      ],
+      "answerIndex": 0,
+      "rationale": "Calorie-dense American crops thrived in marginal soils across Ireland, China, and West Africa, transforming diets and demographic patterns worldwide.",
+      "explain": "Calorie-dense American crops thrived in marginal soils across Ireland, China, and West Africa, transforming diets and demographic patterns worldwide."
+    }
+  ]
+}

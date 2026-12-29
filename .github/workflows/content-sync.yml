@@ -1,0 +1,51 @@
+name: Weekly Grades 6-12 & AP OER Content Sync Pipeline
+
+on:
+  schedule:
+    - cron: "0 10 * * 1" # Weekly every Monday at 10:00 UTC
+  workflow_dispatch:
+    inputs:
+      offline_mode:
+        description: "Run using verified offline fallback snapshots only"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  oer-content-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Keyless OER Connectors, Classifier & Atomic Staging Sync
+        env:
+          VCS_PIPELINE_OFFLINE: ${{ github.event.inputs.offline_mode == 'true' && '1' || '0' }}
+        run: node pipeline/run-sync.js
+
+      - name: Run 15-Check Quality Gate & Manifest Verification
+        run: node pipeline/validator.js
+
+      - name: Verify Zero Legacy VCS Data Loss
+        run: node scripts/validate-data.mjs
+
+      - name: Open Draft Pull Request for Human Review
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/weekly-oer-content-sync
+          draft: true
+          commit-message: "chore(pipeline): weekly Grades 6-12 & AP OER content sync"
+          title: "Weekly Grades 6–12 & AP Open-Source Content Sync (Draft)"
+          body: |
+            Automated weekly run of `/pipeline/run-sync.js` and `/pipeline/validator.js`:
+            - Isolated keyless connectors: Library of Congress & Chronicling America, Smithsonian Open Access (CC0), OpenStax & OER Project (CC BY 4.0), Public AP Central CED/rubrics.
+            - Deterministically classified across Grades 6–12 & AP, 5 Core Domains, Bloom's 1–6, Flesch-Kincaid lexile tiers, and verified multi-framework standards.
+            - Passed all 15 quality checks with 0 errors and regenerated `/public/data/manifest.json` SHA-256 hashes via atomic swap.

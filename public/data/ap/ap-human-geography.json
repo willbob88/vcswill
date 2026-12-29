@@ -1,0 +1,338 @@
+{
+  "schemaVersion": "2.0.0",
+  "course_id": "ap-human-geography",
+  "title": "AP Human Geography",
+  "shortName": "AP Human Geo",
+  "icon": "🗺️",
+  "domain": "Geography",
+  "legacy_domain_id": "geo",
+  "cedUrl": "https://apcentral.collegeboard.org/courses/ap-human-geography",
+  "units": [
+    "Unit 1: Thinking Geographically",
+    "Unit 2: Population & Migration",
+    "Unit 3: Cultural Patterns",
+    "Unit 4: Political Patterns",
+    "Unit 5: Agriculture",
+    "Unit 6: Cities & Urban Land-Use",
+    "Unit 7: Industrial & Economic Development"
+  ],
+  "generatedAt": "2026-12-29",
+  "count": 4,
+  "items": [
+    {
+      "id": "aphg-mcq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Geography",
+      "subdomain": "Human Geography & Demographics",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APHG.2.A"
+        ],
+        "c3": [
+          "D2.Geo.7.9-12",
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.7"
+        ],
+        "ngs": [
+          "NGS.9"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ]
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 11.2,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "World Bank Open Data",
+      "source_url": "https://data.worldbank.org/",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-human-geography",
+      "unit": "Unit 2: Population & Migration",
+      "title": "Demographic Transition Indicators Table",
+      "prompt": "Based on the Demographic Transition Model (DTM), which policy challenge is Country Y most likely to confront over the next two decades?",
+      "stimulus": {
+        "title": "World Bank Demographic Indicators (Selected Country Profiles)",
+        "author": "World Bank Open Data (CC BY 4.0)",
+        "date": "2024",
+        "excerpt": "Compare Country X (CBR 36/1,000, CDR 9/1,000, TFR 4.7, 68% rural) with Country Y (CBR 8/1,000, CDR 11/1,000, TFR 1.3, 82% urban).",
+        "data_table": {
+          "caption": "Demographic Transition Comparison",
+          "headers": [
+            "Indicator",
+            "Country X",
+            "Country Y"
+          ],
+          "rows": [
+            [
+              "Crude Birth Rate (per 1,000)",
+              "36",
+              "8"
+            ],
+            [
+              "Crude Death Rate (per 1,000)",
+              "9",
+              "11"
+            ],
+            [
+              "Total Fertility Rate (TFR)",
+              "4.7",
+              "1.3"
+            ],
+            [
+              "Urban Population (%)",
+              "32%",
+              "82%"
+            ]
+          ]
+        }
+      },
+      "choices": [
+        "A shrinking working-age labor force and rising pension/healthcare dependency ratios due to an aging population (Stage 5).",
+        "Explosive youth population growth requiring rapid expansion of rural primary schools (Stage 2).",
+        "High famine mortality keeping natural increase near zero despite high fertility (Stage 1).",
+        "Massive rural-to-agricultural migration reversing urban settlement."
+      ],
+      "answerIndex": 0,
+      "rationale": "Country Y's TFR (1.3) is far below the 2.1 replacement rate and CDR exceeds CBR, placing it in Stage 5 with natural population decline and rising elderly dependency.",
+      "explain": "Country Y's TFR (1.3) is far below the 2.1 replacement rate and CDR exceeds CBR, placing it in Stage 5 with natural population decline and rising elderly dependency."
+    },
+    {
+      "id": "aphg-mcq-002",
+      "legacy_id": null,
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Geography",
+      "subdomain": "Cartography & Spatial Analysis",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APHG.4.A"
+        ],
+        "c3": [
+          "D2.Geo.5.9-12",
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1",
+          "RH.11-12.7"
+        ],
+        "ngs": [
+          "NGS.13",
+          "NGS.12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Yale Law School Avalon Project",
+      "source_url": "https://avalon.law.yale.edu/",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-human-geography",
+      "unit": "Unit 4: Political Patterns",
+      "title": "Superimposed Boundaries & Devolution",
+      "prompt": "In political geography, borders drawn by external imperial powers over existing cultural landscapes are classified as what type of boundary?",
+      "stimulus": {
+        "title": "Berlin Conference General Act (1885) — Territorial Partition Context",
+        "author": "Avalon Project / Public Domain Historical Archive",
+        "date": "1885",
+        "excerpt": "European diplomats demarcated geometric colonial frontiers across sub-Saharan Africa using latitude, longitude, and treaty rivers without consulting indigenous ethnic polities or linguistic boundaries."
+      },
+      "choices": [
+        "Superimposed boundaries, which frequently act as centrifugal forces triggering post-colonial ethnic tension or devolution.",
+        "Antecedent boundaries established prior to significant human settlement in the region.",
+        "Relic boundaries that remain legally enforced as heavily militarized customs frontiers.",
+        "Subsequent boundaries organically negotiated by local linguistic communities."
+      ],
+      "answerIndex": 0,
+      "rationale": "Superimposed boundaries ignore preexisting ethnic and cultural geography, dividing nations across multiple states or forcing rival groups into one state.",
+      "explain": "Superimposed boundaries ignore preexisting ethnic and cultural geography, dividing nations across multiple states or forcing rival groups into one state."
+    },
+    {
+      "id": "aphg-saq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Geography",
+      "subdomain": "Human Geography & Demographics",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 5,
+      "standards_alignments": {
+        "ap_ced": [
+          "APHG.6.A"
+        ],
+        "c3": [
+          "D2.Geo.5.9-12",
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ccss_rh": [
+          "WHST.11-12.1",
+          "RH.11-12.7"
+        ],
+        "ngs": [
+          "NGS.12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 16.2,
+      "plain_language_glossary": [],
+      "format": "saq",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-human-geography",
+      "unit": "Unit 6: Cities & Urban Land-Use",
+      "title": "AP Human Geography FRQ — Urban Sustainability & Gentrification",
+      "prompt": "Rapid transit-oriented development is reshaping older post-industrial neighborhoods in North American cities. (A) Define gentrification in an urban geography context. (B) Explain ONE positive economic or environmental outcome of mixed-use infill redevelopment. (C) Explain ONE negative social consequence of gentrification for long-term lower-income residents.",
+      "time_limit_minutes": 25,
+      "rubric": [
+        {
+          "id": "part-a",
+          "category": "Part (A) Claim & Evidence",
+          "points": 1,
+          "criteria": "Accurately answers Part A with specific disciplinary evidence (ACE: Answer, Cite, Explain)."
+        },
+        {
+          "id": "part-b",
+          "category": "Part (B) Analysis / Causation",
+          "points": 1,
+          "criteria": "Accurately answers Part B with a clear analytical connection to the concept or stimulus."
+        },
+        {
+          "id": "part-c",
+          "category": "Part (C) Synthesis / Comparison",
+          "points": 1,
+          "criteria": "Accurately answers Part C with distinct, non-redundant reasoning or counter-perspective."
+        }
+      ],
+      "sample_thesis": "Mixed-use infill development reduces automobile dependency and expands municipal tax revenue, yet rising rents and property taxes can displace longtime lower-income households unless paired with inclusionary zoning."
+    },
+    {
+      "id": "aphg-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "Geography",
+      "subdomain": "Regional & Political Geography",
+      "era": "Contemporary & Cross-Era Foundations",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "ap_ced": [
+          "APHG.1.A",
+          "APHG.4.A",
+          "APHG.5.A",
+          "APHG.6.A",
+          "APHG.7.A"
+        ],
+        "c3": [
+          "D2.Geo.2.9-12",
+          "D2.Geo.1.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.2",
+          "RH.11-12.7"
+        ],
+        "ngs": [
+          "NGS.3",
+          "NGS.4"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-human-geography",
+      "unit": "Unit 1–7 CED Core Concepts",
+      "title": "AP Human Geography CED Key Concepts Deck",
+      "term": "Time-Space Compression",
+      "definition": "The reduction in the relative distance between places brought about by faster transportation and digital communication technologies (David Harvey).",
+      "cards": [
+        {
+          "id": "aphg-c1",
+          "term": "Time-Space Compression",
+          "def": "Faster transport and telecommunications shrinking perceived geographic distance and accelerating globalization."
+        },
+        {
+          "id": "aphg-c2",
+          "term": "Centripetal vs. Centrifugal Force",
+          "def": "Centripetal forces unify a state (shared language, infrastructure); centrifugal forces divide or destabilize it (separatism, uneven development)."
+        },
+        {
+          "id": "aphg-c3",
+          "term": "Von Thünen Model",
+          "def": "Concentric agricultural land-use model balancing land rent and perishability/transport cost relative to a central market."
+        },
+        {
+          "id": "aphg-c4",
+          "term": "Devolution",
+          "def": "Transfer or fragmentation of political power from a central state government to subnational regional governments."
+        },
+        {
+          "id": "aphg-c5",
+          "term": "Primate City vs. Rank-Size Rule",
+          "def": "A primate city is >2x larger than the second city; rank-size predicts the nth city has 1/n the population of the largest city."
+        },
+        {
+          "id": "aphg-c6",
+          "term": "Wallerstein World-Systems Theory",
+          "def": "Divides the global economy into Core (high-value services/tech), Semi-Periphery, and Periphery (raw material extraction)."
+        }
+      ]
+    }
+  ]
+}

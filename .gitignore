@@ -8,3 +8,8 @@ desktop.ini
 .idea/
 *.swp
 *~
+
+# Pipeline local snapshots & optional local node_modules
+.pipeline-snapshot/
+node_modules/
+

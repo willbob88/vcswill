@@ -168,12 +168,18 @@ const jsFiles = [
   "data/skills-g6.js", "data/skills-g8.js", "data/skills-g9.js", "data/skills-g12.js",
   "js/vcs-state.js", "js/vcs-shell.js", "js/juice.js", "js/curriculum-registry.js",
   "js/creature-renderer.js", "js/loading-overlay.js", "js/blooms-pyramid.js", "js/vcs-firebase.js", "js/creature-combat.js",
+  "js/ss-content-engine.js", "js/ss-rewards.js", "js/ss-boss-arena.js", "js/ss-ap-arena.js", "js/ss-skills-hub.js",
   "js/creature-sanctuary.js", "js/v2-teacher-admin.js",
   "js/v2/rotation-engine.js", "js/v2/engagement-joy.js", "js/v2/question-wall.js",
   "js/v2/growth-snapshot.js", "js/v2/accessibility-bar.js", "js/v2/resume-banner.js",
   "js/v2/teacher-tools.js", "js/v2/classroom-screen.js", "pets/pet-game.js",
   "scripts/oer-sourcer.mjs", "scripts/curriculum-explorer.mjs", "scripts/health-check.mjs",
-  "scripts/migrate-legacy-curriculum.mjs"
+  "scripts/migrate-legacy-curriculum.mjs", "scripts/migrate-vcs-to-universal.js",
+  "scripts/seed-national-grades.js", "scripts/seed-ap-courses.js",
+  "pipeline/classifier.js", "pipeline/validator.js", "pipeline/run-sync.js",
+  "pipeline/connectors/http-client.js", "pipeline/connectors/loc-connector.js",
+  "pipeline/connectors/smithsonian-connector.js", "pipeline/connectors/openstax-oer-index.js",
+  "pipeline/connectors/ap-central-public.js"
 ];
 
 for (const rel of jsFiles) {

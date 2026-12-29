@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "2.0.0",
+  "course_id": "ap-us-history",
+  "title": "AP U.S. History",
+  "shortName": "APUSH",
+  "icon": "🗽",
+  "domain": "History",
+  "legacy_domain_id": "us_conflict",
+  "cedUrl": "https://apcentral.collegeboard.org/courses/ap-united-states-history",
+  "units": [
+    "Period 1–2 (1491–1754)",
+    "Period 3 (1754–1800)",
+    "Period 4 (1800–1848)",
+    "Period 5 (1844–1877)",
+    "Period 6 (1865–1898)",
+    "Period 7 (1890–1945)",
+    "Period 8 (1945–1980)",
+    "Period 9 (1980–Present)"
+  ],
+  "generatedAt": "2026-12-29",
+  "count": 3,
+  "items": [
+    {
+      "id": "apush-mcq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "African American & Diaspora Studies",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APUSH.5.A"
+        ],
+        "c3": [
+          "D2.His.4.9-12",
+          "D2.His.1.9-12",
+          "D2.His.14.9-12",
+          "D3.3.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.6",
+          "RH.11-12.1",
+          "RH.11-12.9"
+        ],
+        "nchs": [
+          "NCHS.US.5",
+          "NCHS.HT.2"
+        ],
+        "lfj": [
+          "LFJ.JU.15",
+          "LFJ.JU.13"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-step-inside",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 12.5,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Library of Congress — Frederick Douglass Papers",
+      "source_url": "https://www.loc.gov/collections/frederick-douglass-papers/",
+      "license": "USGov-Public-Domain",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-us-history",
+      "unit": "Period 5 (1844–1877)",
+      "title": "Frederick Douglass — What to the Slave Is the Fourth of July? (1852)",
+      "prompt": "Which antebellum reform argument is Douglass advancing in this 1852 address?",
+      "stimulus": {
+        "title": "Speech at Corinthian Hall, Rochester, New York",
+        "author": "Frederick Douglass",
+        "date": "July 5, 1852",
+        "excerpt": "What, to the American slave, is your 4th of July? I answer; a day that reveals to him, more than all other days in the year, the gross injustice and cruelty to which he is the constant victim... Yet I do not despair of this country; the Constitution is a glorious liberty document when read according to its plain meaning."
+      },
+      "choices": [
+        "He indicts the hypocrisy of chattel slavery in a democratic republic while appealing to founding liberty ideals as a moral tool for immediate abolition.",
+        "He endorses gradual compensated colonization of Black Americans outside the Western Hemisphere.",
+        "He argues that the Compromise of 1850 permanently settled the sectional dispute over slavery.",
+        "He urges northern abolitionists to abandon constitutional arguments entirely in favor of secession."
+      ],
+      "answerIndex": 0,
+      "rationale": "Breaking with William Lloyd Garrison's view of the Constitution as purely pro-slavery, Douglass wielded founding principles to expose national hypocrisy and demand emancipation.",
+      "explain": "Breaking with William Lloyd Garrison's view of the Constitution as purely pro-slavery, Douglass wielded founding principles to expose national hypocrisy and demand emancipation."
+    },
+    {
+      "id": "apush-dbq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 6,
+      "standards_alignments": {
+        "ap_ced": [
+          "APUSH.7.A"
+        ],
+        "c3": [
+          "D2.His.16.9-12",
+          "D3.3.9-12",
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.9",
+          "WHST.11-12.1",
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.US.7",
+          "NCHS.US.10",
+          "NCHS.HT.2"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "dbq",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-us-history",
+      "unit": "Period 7 (1890–1945)",
+      "title": "APUSH DBQ Workshop — Progressive Era & Federal Regulation (1890–1920)",
+      "prompt": "Evaluate the extent to which Progressive Era reformers succeeded in fostering political and economic change in the United States from 1890 to 1920.",
+      "time_limit_minutes": 60,
+      "rubric": [
+        {
+          "id": "thesis",
+          "category": "Thesis / Claim",
+          "points": 1,
+          "criteria": "Responds to the prompt with a historically defensible thesis/claim that establishes a clear line of reasoning."
+        },
+        {
+          "id": "context",
+          "category": "Contextualization",
+          "points": 1,
+          "criteria": "Describes a broader historical context (events, developments, or processes immediately before, during, or continuing after) relevant to the prompt."
+        },
+        {
+          "id": "ev-docs-1",
+          "category": "Evidence from Documents (Basic)",
+          "points": 1,
+          "criteria": "Uses the content of at least 3 documents to address the topic of the prompt."
+        },
+        {
+          "id": "ev-docs-2",
+          "category": "Evidence from Documents (Argument)",
+          "points": 1,
+          "criteria": "Supports an argument in response to the prompt using at least 4 documents accurately."
+        },
+        {
+          "id": "ev-outside",
+          "category": "Evidence Beyond the Documents",
+          "points": 1,
+          "criteria": "Uses at least 1 additional piece of specific historical evidence beyond those found in the documents to support or qualify an argument."
+        },
+        {
+          "id": "sourcing",
+          "category": "Sourcing (HIPP Analysis)",
+          "points": 1,
+          "criteria": "Explains how or why the document's Historical situation, Intended audience, Point of view, or Purpose (HIPP) is relevant to an argument for at least 2 documents."
+        },
+        {
+          "id": "complexity",
+          "category": "Complexity",
+          "points": 1,
+          "criteria": "Demonstrates a complex understanding of the historical development (e.g., nuance across regions/groups, corroboration/qualification, or continuity and change)."
+        }
+      ],
+      "documents": [
+        {
+          "doc_id": "Doc 1",
+          "source": "Upton Sinclair, The Jungle (1906)",
+          "date": "1906",
+          "excerpt": "There would be meat stored in great piles in rooms; and the water from leaky roofs would drip over it, and thousands of rats would race about on it.",
+          "hipp_hint": "Purpose: Sinclair aimed to expose exploitation of immigrant packinghouse workers, yet public outcry drove the Meat Inspection and Pure Food and Drug Acts."
+        },
+        {
+          "doc_id": "Doc 2",
+          "source": "Ida B. Wells-Barnett, Southern Horrors (1892)",
+          "date": "1892",
+          "excerpt": "The Afro-American papers are the only ones which will print the truth regarding lynch law and the systematic denial of constitutional due process.",
+          "hipp_hint": "Point of view: Investigative journalist demonstrating a major blind spot of mainstream white Progressive politics regarding racial justice."
+        },
+        {
+          "doc_id": "Doc 3",
+          "source": "President Theodore Roosevelt, New Nationalism Speech (1910)",
+          "date": "1910",
+          "excerpt": "We grudge no man a fortune in civil life if it is honorably obtained, but the public welfare must outweigh unchecked corporate privilege.",
+          "hipp_hint": "Historical situation: Federal trust-busting and debate over regulatory oversight of industrial capitalism."
+        },
+        {
+          "doc_id": "Doc 4",
+          "source": "19th Amendment to the U.S. Constitution (1920)",
+          "date": "1920",
+          "excerpt": "The right of citizens of the United States to vote shall not be denied or abridged by the United States or by any State on account of sex.",
+          "hipp_hint": "Historical context: Culmination of decades of grassroots suffragist organizing by NAWSA and the National Woman's Party."
+        }
+      ],
+      "sample_thesis": "Between 1890 and 1920, Progressive reformers substantially expanded federal consumer/antitrust oversight and democratic mechanisms like women's suffrage and direct Senate elections, though their success was sharply limited by the persistence of Jim Crow segregation and racial violence."
+    },
+    {
+      "id": "apush-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "us_conflict",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "ap_ced": [
+          "APUSH.3.A",
+          "APUSH.4.A",
+          "APUSH.5.A",
+          "APUSH.7.A",
+          "APUSH.8.A"
+        ],
+        "c3": [
+          "D2.His.2.9-12",
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.2",
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.US.4",
+          "NCHS.US.10",
+          "NCHS.HT.2"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 11.8,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-us-history",
+      "unit": "Periods 1–9 CED Key Concepts",
+      "title": "APUSH Periods 1–9 CED Deck",
+      "term": "Market Revolution (1800–1848)",
+      "definition": "Transformation of the U.S. economy via canals (Erie Canal), railroads, telegraph, and textile mills shifting production from household subsistence to wage labor and national markets.",
+      "cards": [
+        {
+          "id": "apush-c1",
+          "term": "Salutary Neglect",
+          "def": "Unofficial British policy of lax enforcement of navigation laws in North America prior to 1763, fostering colonial self-rule."
+        },
+        {
+          "id": "apush-c2",
+          "term": "Market Revolution",
+          "def": "Early-19th-century transport and factory boom linking regional farms, northern mills, and southern cotton plantations."
+        },
+        {
+          "id": "apush-c3",
+          "term": "Sharecropping",
+          "def": "Post-Civil War agricultural labor system trapping many freedpeople and poor whites in cycles of debt."
+        },
+        {
+          "id": "apush-c4",
+          "term": "Wagner Act / NLRA (1935)",
+          "def": "New Deal law guaranteeing private-sector workers the right to organize unions and bargain collectively."
+        },
+        {
+          "id": "apush-c5",
+          "term": "Great Society (1964–1968)",
+          "def": "LBJ's domestic agenda establishing Medicare, Medicaid, Head Start, and the Civil Rights & Voting Rights Acts."
+        }
+      ]
+    }
+  ]
+}

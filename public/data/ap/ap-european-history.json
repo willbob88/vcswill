@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "2.0.0",
+  "course_id": "ap-european-history",
+  "title": "AP European History",
+  "shortName": "AP Euro",
+  "icon": "🏰",
+  "domain": "History",
+  "legacy_domain_id": "world_modern",
+  "cedUrl": "https://apcentral.collegeboard.org/courses/ap-european-history",
+  "units": [
+    "Unit 1: Renaissance & Exploration",
+    "Unit 2: Age of Reformation",
+    "Unit 3: Absolutism & Constitutionalism",
+    "Unit 4: Scientific & Enlightenment",
+    "Unit 5: French Revolution & Napoleon",
+    "Unit 6: Industrialization",
+    "Unit 7: 19th-C. Perspectives",
+    "Unit 8: 20th-C. Global Conflicts",
+    "Unit 9: Cold War & Contemporary Europe"
+  ],
+  "generatedAt": "2026-12-29",
+  "count": 3,
+  "items": [
+    {
+      "id": "apeh-mcq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APEH.3.A"
+        ],
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.WH.6",
+          "NCHS.US.10",
+          "NCHS.HT.2"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 16.5,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Yale Law School Avalon Project",
+      "source_url": "https://avalon.law.yale.edu/17th_century/england.asp",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-european-history",
+      "unit": "Unit 3: Absolutism & Constitutionalism",
+      "title": "English Bill of Rights (1689) — Parliamentary Sovereignty",
+      "prompt": "How did the 1689 English Bill of Rights contrast with the contemporary French monarchy of Louis XIV?",
+      "stimulus": {
+        "title": "An Act Declaring the Rights and Liberties of the Subject (English Bill of Rights)",
+        "author": "Parliament of England",
+        "date": "December 16, 1689",
+        "excerpt": "That the pretended power of suspending of laws or the execution of laws by regal authority without consent of Parliament is illegal; That levying money for or to the use of the Crown by pretence of prerogative, without grant of Parliament, is illegal."
+      },
+      "choices": [
+        "England institutionalized constitutional limits securing parliamentary control over taxation and lawmaking, whereas Louis XIV centralized royal absolutism and sidelined the Estates-General.",
+        "England abolished Parliament and transferred all legislative power to William and Mary.",
+        "France established universal male suffrage in 1689 while England remained an absolute monarchy.",
+        "Both Britain and France eliminated royal taxation to finance overseas mercantile companies."
+      ],
+      "answerIndex": 0,
+      "rationale": "The Glorious Revolution cemented parliamentary constitutionalism in England in stark contrast to Louis XIV's Versailles-centered divine-right absolutism.",
+      "explain": "The Glorious Revolution cemented parliamentary constitutionalism in England in stark contrast to Louis XIV's Versailles-centered divine-right absolutism."
+    },
+    {
+      "id": "apeh-leq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 6,
+      "standards_alignments": {
+        "ap_ced": [
+          "APEH.5.A"
+        ],
+        "c3": [
+          "D2.His.2.9-12",
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ccss_rh": [
+          "WHST.11-12.1",
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.WH.7",
+          "NCHS.US.3",
+          "NCHS.HT.2"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 17.2,
+      "plain_language_glossary": [],
+      "format": "leq",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-european-history",
+      "unit": "Unit 5: French Revolution & Napoleon",
+      "title": "AP Euro LEQ — Continuity and Change in the French Revolution (1789–1815)",
+      "prompt": "Evaluate the extent to which the French Revolution and Napoleonic Era (1789–1815) transformed political and social structures across Europe.",
+      "time_limit_minutes": 40,
+      "rubric": [
+        {
+          "id": "thesis",
+          "category": "Thesis / Claim",
+          "points": 1,
+          "criteria": "Responds to the prompt with a historically defensible thesis/claim establishing a clear line of reasoning."
+        },
+        {
+          "id": "context",
+          "category": "Contextualization",
+          "points": 1,
+          "criteria": "Describes a broader historical context relevant to the prompt."
+        },
+        {
+          "id": "ev-1",
+          "category": "Evidence (Specific Examples)",
+          "points": 1,
+          "criteria": "Provides specific historical examples relevant to the topic of the prompt."
+        },
+        {
+          "id": "ev-2",
+          "category": "Evidence (Supports Argument)",
+          "points": 1,
+          "criteria": "Supports an argument in response to the prompt using specific and relevant historical examples."
+        },
+        {
+          "id": "reasoning",
+          "category": "Historical Reasoning",
+          "points": 1,
+          "criteria": "Uses historical reasoning (comparison, causation, or continuity and change over time) to frame or structure an argument."
+        },
+        {
+          "id": "complexity",
+          "category": "Complexity",
+          "points": 1,
+          "criteria": "Demonstrates a complex understanding through multiple variables, insightful cross-era/regional connections, or qualifying counterarguments."
+        }
+      ],
+      "sample_thesis": "Although the Congress of Vienna restored conservative monarchies in 1815, the French Revolution and Napoleonic Code permanently dismantled feudal privileges across Western Europe and ignited enduring liberal and nationalist movements."
+    },
+    {
+      "id": "apeh-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "ap_ced": [
+          "APEH.1.A",
+          "APEH.2.A",
+          "APEH.7.A",
+          "APEH.9.A"
+        ],
+        "c3": [
+          "D2.His.2.9-12",
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.2",
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.WH.7",
+          "NCHS.WH.9",
+          "NCHS.HT.2"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 16.8,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-european-history",
+      "unit": "Units 1–9 CED Key Concepts",
+      "title": "AP European History CED Deck",
+      "term": "Peace of Westphalia (1648)",
+      "definition": "Treaties ending the Thirty Years' War that weakened Habsburg dominance, recognized Calvinism, and established modern state sovereignty.",
+      "cards": [
+        {
+          "id": "apeh-c1",
+          "term": "Civic Humanism",
+          "def": "Renaissance movement applying classical Greek and Roman texts to active public service and republican virtue."
+        },
+        {
+          "id": "apeh-c2",
+          "term": "Peace of Westphalia (1648)",
+          "def": "Ended the Thirty Years' War and codified sovereign territorial states in European diplomacy."
+        },
+        {
+          "id": "apeh-c3",
+          "term": "Concert of Europe (1815)",
+          "def": "Conservative diplomatic system forged at the Congress of Vienna to maintain balance of power and suppress revolution."
+        },
+        {
+          "id": "apeh-c4",
+          "term": "Realpolitik",
+          "def": "Pragmatic, power-focused statecraft practiced by Otto von Bismarck and Camillo di Cavour to unify Germany and Italy."
+        },
+        {
+          "id": "apeh-c5",
+          "term": "Maastricht Treaty (1992)",
+          "def": "Created the modern European Union (EU) and laid the framework for the shared Euro currency."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "vcswill-social-studies-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Vermont Creature School (vcswill.com) — Publicly Grounded Grades 6–12 & AP Social Studies Mastery RPG Platform",
+  "scripts": {
+    "build": "node scripts/build-check.js",
+    "migrate": "node scripts/migrate-vcs-to-universal.js",
+    "seed:national": "node scripts/seed-national-grades.js",
+    "seed:ap": "node scripts/seed-ap-courses.js",
+    "sync:content": "node pipeline/run-sync.js",
+    "validate": "node pipeline/validator.js && node scripts/validate-data.mjs",
+    "test:geo": "node --experimental-strip-types tests/geo-single-location.test.ts",
+    "test:smoke": "node tests/smoke-overhaul.mjs",
+    "test": "npm run validate && npm run test:geo && npm run test:smoke"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

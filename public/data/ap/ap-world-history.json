@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "2.0.0",
+  "course_id": "ap-world-history",
+  "title": "AP World History: Modern",
+  "shortName": "AP World",
+  "icon": "🌐",
+  "domain": "History",
+  "legacy_domain_id": "world_modern",
+  "cedUrl": "https://apcentral.collegeboard.org/courses/ap-world-history",
+  "units": [
+    "Unit 1: Global Tapestry",
+    "Unit 2: Networks of Exchange",
+    "Unit 3: Land-Based Empires",
+    "Unit 4: Transoceanic Interconnections",
+    "Unit 5: Revolutions",
+    "Unit 6: Consequences of Industrialization",
+    "Unit 7: Global Conflict",
+    "Unit 8: Cold War & Decolonization",
+    "Unit 9: Globalization"
+  ],
+  "generatedAt": "2026-12-29",
+  "count": 4,
+  "items": [
+    {
+      "id": "apwh-mcq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "African American & Diaspora Studies",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APWH.2.A"
+        ],
+        "c3": [
+          "D2.His.1.9-12",
+          "D2.His.14.9-12",
+          "D3.3.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.1",
+          "RH.11-12.9"
+        ],
+        "nchs": [
+          "NCHS.WH.5",
+          "NCHS.US.5",
+          "NCHS.HT.2"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 13.5,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "OER Project — World History Project",
+      "source_url": "https://www.oerproject.com/World-History",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-world-history",
+      "unit": "Unit 2: Networks of Exchange",
+      "title": "Mongol Commercial Integration (Francesco Balducci Pegolotti, c. 1340)",
+      "prompt": "Which historical development best explains the safe overland travel conditions described by Pegolotti in 1340?",
+      "stimulus": {
+        "title": "La Pratica della Mercatura (The Practice of Commerce)",
+        "author": "Francesco Balducci Pegolotti (Florentine merchant)",
+        "date": "c. 1340",
+        "excerpt": "The road you travel from Tana to Cathay is perfectly safe, whether by day or by night, according to what the merchants who have used it report... Whatever silver the merchants may carry with them as far as Cathay the lord of Cathay will take from them and put into his treasury, giving them paper money called balishi in exchange."
+      },
+      "choices": [
+        "The unified imperial policing, postal relay stations (yam), and merchant protections established across Eurasia under Pax Mongolica.",
+        "The abolition of all customs tariffs by the Treaty of Westphalia in Central Asia.",
+        "The dominance of Portuguese caravels along the overland Taklamakan Desert.",
+        "The collapse of Chinese paper currency during the early Tang Dynasty."
+      ],
+      "answerIndex": 0,
+      "rationale": "Under Mongol rule across the Eurasian steppe, standardized security, relay stations, and state-backed paper currency dramatically lowered overland transaction costs.",
+      "explain": "Under Mongol rule across the Eurasian steppe, standardized security, relay stations, and state-backed paper currency dramatically lowered overland transaction costs."
+    },
+    {
+      "id": "apwh-mcq-002",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "European History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "ap_ced": [
+          "APWH.5.A"
+        ],
+        "c3": [
+          "D2.His.4.9-12",
+          "D2.His.1.9-12",
+          "D2.His.14.9-12",
+          "D3.3.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.6",
+          "RH.11-12.1",
+          "RH.11-12.9"
+        ],
+        "nchs": [
+          "NCHS.WH.7",
+          "NCHS.US.3",
+          "NCHS.HT.2"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 15.4,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "OpenStax World History, Volume 2",
+      "source_url": "https://openstax.org/details/books/world-history-volume-2",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-world-history",
+      "unit": "Unit 5: Revolutions",
+      "title": "Simón Bolívar — Jamaica Letter (1815)",
+      "prompt": "What social tension within Latin American independence movements is most clearly reflected in Bolívar's Jamaica Letter?",
+      "stimulus": {
+        "title": "Letter from Jamaica (Carta de Jamaica)",
+        "author": "Simón Bolívar",
+        "date": "September 6, 1815",
+        "excerpt": "We are neither Indian nor European, but a species midway between the legitimate proprietors of this country and the Spanish usurpers. In short, though Americans by birth we derive our rights from Europe, and we have to assert these rights against the natives, and at the same time defend ourselves against the invaders."
+      },
+      "choices": [
+        "Creole elites sought political independence from Spain's mercantilist restrictions while remaining anxious about preserving social hierarchy over Indigenous and enslaved majorities.",
+        "Peninsulares led peasant armies demanding immediate redistribution of all landed estates.",
+        "Bolívar argued that Spanish viceroys should retain permanent control over South American trade.",
+        "Indigenous coalitions had already established a unified industrial republic across the Andes."
+      ],
+      "answerIndex": 0,
+      "rationale": "Bolívar articulates the ambivalent position of American-born elites (creoles), inspired by Enlightenment liberalism yet wary of social revolution from below.",
+      "explain": "Bolívar articulates the ambivalent position of American-born elites (creoles), inspired by Enlightenment liberalism yet wary of social revolution from below."
+    },
+    {
+      "id": "apwh-dbq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "World History",
+      "era": "Early Modern Global Era (1450–1750)",
+      "blooms_level": 6,
+      "standards_alignments": {
+        "ap_ced": [
+          "APWH.4.A"
+        ],
+        "c3": [
+          "D2.His.16.9-12",
+          "D3.3.9-12",
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.9",
+          "WHST.11-12.1",
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.WH.6",
+          "NCHS.WH.5",
+          "NCHS.HT.2"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 16.7,
+      "plain_language_glossary": [],
+      "format": "dbq",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-world-history",
+      "unit": "Unit 4: Transoceanic Interconnections",
+      "title": "AP World DBQ Workshop — Global Silver Trade (1550–1750)",
+      "prompt": "Evaluate the extent to which the global flow of silver reshaped social and economic structures across Afro-Eurasia and the Americas in the period 1550–1750.",
+      "time_limit_minutes": 60,
+      "rubric": [
+        {
+          "id": "thesis",
+          "category": "Thesis / Claim",
+          "points": 1,
+          "criteria": "Responds to the prompt with a historically defensible thesis/claim that establishes a clear line of reasoning."
+        },
+        {
+          "id": "context",
+          "category": "Contextualization",
+          "points": 1,
+          "criteria": "Describes a broader historical context (events, developments, or processes immediately before, during, or continuing after) relevant to the prompt."
+        },
+        {
+          "id": "ev-docs-1",
+          "category": "Evidence from Documents (Basic)",
+          "points": 1,
+          "criteria": "Uses the content of at least 3 documents to address the topic of the prompt."
+        },
+        {
+          "id": "ev-docs-2",
+          "category": "Evidence from Documents (Argument)",
+          "points": 1,
+          "criteria": "Supports an argument in response to the prompt using at least 4 documents accurately."
+        },
+        {
+          "id": "ev-outside",
+          "category": "Evidence Beyond the Documents",
+          "points": 1,
+          "criteria": "Uses at least 1 additional piece of specific historical evidence beyond those found in the documents to support or qualify an argument."
+        },
+        {
+          "id": "sourcing",
+          "category": "Sourcing (HIPP Analysis)",
+          "points": 1,
+          "criteria": "Explains how or why the document's Historical situation, Intended audience, Point of view, or Purpose (HIPP) is relevant to an argument for at least 2 documents."
+        },
+        {
+          "id": "complexity",
+          "category": "Complexity",
+          "points": 1,
+          "criteria": "Demonstrates a complex understanding of the historical development (e.g., nuance across regions/groups, corroboration/qualification, or continuity and change)."
+        }
+      ],
+      "documents": [
+        {
+          "doc_id": "Doc 1",
+          "source": "Ming Dynasty Official Ye Chunji (1570s)",
+          "date": "1570s",
+          "excerpt": "The frugal man with only one piece of silver buys grain and cloth; now even small village taxes must be paid in silver, forcing peasants to sell grain cheaply right after harvest.",
+          "hipp_hint": "Intended audience: imperial magistrates overseeing local rural stability under Single Whip tax reform."
+        },
+        {
+          "doc_id": "Doc 2",
+          "source": "Antonio Vázquez de Espinosa, Spanish Friar at Potosí",
+          "date": "c. 1620",
+          "excerpt": "Under the mita draft, over 13,000 Indigenous laborers descend weekly into the dark shafts of Cerro Rico carrying ore sacks up steep ladders for meager wages.",
+          "hipp_hint": "Point of view: Spanish cleric witnessing coerced labor abuses inside the colonial silver economy."
+        },
+        {
+          "doc_id": "Doc 3",
+          "source": "Tomás de Mercado, Spanish Economist, Seville",
+          "date": "1571",
+          "excerpt": "High prices ruined Spain as American silver poured straight out of Seville to Asian ports via Manila in exchange for silk, porcelain, and spices.",
+          "hipp_hint": "Historical situation: Spanish price revolution and trade deficit with Ming China."
+        },
+        {
+          "doc_id": "Doc 4",
+          "source": "Tokugawa Shogunate Edict on Foreign Trade",
+          "date": "1635",
+          "excerpt": "Japanese ships are strictly forbidden to sail abroad; silver exports shall be regulated exclusively through authorized ports to preserve domestic stability.",
+          "hipp_hint": "Purpose: state consolidation and monetary control over Japan's booming Iwami Ginzan silver mines."
+        }
+      ],
+      "sample_thesis": "Between 1550 and 1750, global silver flows forged the first truly unified world market—enriching maritime merchants and funding Ming/Spanish treasuries—yet they also intensified coerced Indigenous mita labor in the Andes and strained peasant livelihoods and Iberian inflation."
+    },
+    {
+      "id": "apwh-fc-001",
+      "legacy_id": null,
+      "legacy_domain_id": "world_modern",
+      "grade_levels": [
+        "AP"
+      ],
+      "domain": "History",
+      "subdomain": "U.S. History",
+      "era": "Contemporary Era (1991–Present)",
+      "blooms_level": 1,
+      "standards_alignments": {
+        "ap_ced": [
+          "APWH.1.A",
+          "APWH.2.A",
+          "APWH.4.A",
+          "APWH.8.A"
+        ],
+        "c3": [
+          "D2.His.2.9-12",
+          "D2.His.1.9-12",
+          "D2.His.14.9-12"
+        ],
+        "ccss_rh": [
+          "RH.11-12.2",
+          "RH.11-12.1"
+        ],
+        "nchs": [
+          "NCHS.WH.6",
+          "NCHS.US.10",
+          "NCHS.HT.2"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ead": [
+          "EAD.T5"
+        ]
+      },
+      "pz_routine_id": "pz-connect-extend-challenge",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 18,
+      "plain_language_glossary": [],
+      "format": "flashcard",
+      "source_name": "College Board AP Central (Publicly Released CED & FRQ Rubrics)",
+      "source_url": "https://apcentral.collegeboard.org/courses",
+      "license": "Public AP Central Released Material",
+      "overlay_tags": [
+        "AP",
+        "NATIONAL"
+      ],
+      "course_id": "ap-world-history",
+      "unit": "Units 1–9 CED Key Concepts",
+      "title": "AP World History: Modern CED Deck",
+      "term": "Single Whip Tax Policy",
+      "definition": "16th-century Ming Dynasty reform consolidating local taxes into silver payments, driving global demand for American and Japanese silver.",
+      "cards": [
+        {
+          "id": "apwh-c1",
+          "term": "Champa Rice",
+          "def": "Fast-ripening, drought-resistant Vietnamese rice introduced to Song China, enabling double-cropping and rapid population growth."
+        },
+        {
+          "id": "apwh-c2",
+          "term": "Caravanserai",
+          "def": "Roadside inns spaced a day's camel journey apart along the Silk Roads and Trans-Saharan routes facilitating trade and cultural exchange."
+        },
+        {
+          "id": "apwh-c3",
+          "term": "Mit'a System (Colonial Peru)",
+          "def": "Inca rotational public-labor draft co-opted by Spain to force Indigenous communities to mine silver at Potosí."
+        },
+        {
+          "id": "apwh-c4",
+          "term": "Self-Strengthening Movement",
+          "def": "Late-19th-century Qing effort to modernize military and industry while retaining Confucian institutions."
+        },
+        {
+          "id": "apwh-c5",
+          "term": "Bandung Conference (1955)",
+          "def": "Afro-Asian summit in Indonesia opposing colonialism and launching the Non-Aligned Movement during the Cold War."
+        }
+      ]
+    }
+  ]
+}
