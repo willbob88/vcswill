@@ -496,36 +496,28 @@ export function mountApMasteryArena({
     const apProg = profile.apProgress || { mcqRight: 0, mcqTotal: 0, frqsCompleted: 0, coursesStudied: [], apexSkins: [], equippedApexSkin: null };
 
     hostEl.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;margin-bottom:0.95rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.55rem;margin-bottom:0.75rem;">
         <div>
-          <span class="ss-kicker">Dedicated AP Mastery Arena · 10 College Board CED Courses</span>
-          <h2 class="ss-title" style="margin:0;">🎓 AP Social Studies Mastery Studio</h2>
+          <span class="ss-kicker">AP Mastery Studio · 10 College Board CED Courses</span>
+          <h2 class="ss-title" style="margin:0;">🎓 ${esc(courseMeta.title)}</h2>
         </div>
-        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-          <span class="ss-pill ss-pill--teal">Courses Studied: ${(apProg.coursesStudied || []).length} / 10</span>
-          <span class="ss-pill ss-pill--gold">FRQs Logged: ${apProg.frqsCompleted || 0}</span>
-          <span class="ss-pill ss-pill--violet">AP Apex Halos: ${(apProg.apexSkins || []).length} / ${AP_APEX_SKINS.length}</span>
-        </div>
+        <span class="ss-pill ss-pill--teal">${(apProg.coursesStudied || []).length}/10 Courses · ${apProg.frqsCompleted || 0} FRQs · ${(apProg.apexSkins || []).length}/3 Apex</span>
       </div>
 
-      <section class="ss-card" style="margin-bottom:1rem;padding:0.85rem;">
-        <div style="font-size:0.75rem;color:var(--ss-muted);margin-bottom:0.45rem;">Select an AP Course (Lazy-Loaded via IndexedDB Manifest Shards):</div>
-        <div class="ss-chip-row" style="margin-bottom:0;">
-          ${AP_COURSE_CATALOG.map((c) => `
-            <button type="button" class="ss-chip ${c.id === localState.courseId ? "is-active" : ""}" data-ap-course="${c.id}">
-              ${c.icon} ${esc(c.shortName)}
-            </button>
-          `).join("")}
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.85rem;padding:0.65rem 0.85rem;border-radius:13px;background:rgba(15,29,48,0.85);border:1px solid rgba(148,163,184,0.18);">
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <label for="ap-course-select" style="font-size:0.78rem;color:var(--ss-muted);font-weight:700;">Course:</label>
+          <select id="ap-course-select" class="ss-select" style="width:auto;min-height:36px;padding:0.32rem 0.75rem;font-size:0.84rem;font-weight:700;" aria-label="Select AP Course">
+            ${AP_COURSE_CATALOG.map((c) => `
+              <option value="${c.id}" ${c.id === localState.courseId ? "selected" : ""}>${c.icon} ${esc(c.title)}</option>
+            `).join("")}
+          </select>
         </div>
-      </section>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
         <div class="ss-chip-row" style="margin:0;">
-          <button type="button" class="ss-chip ${localState.mode === "stimulus" ? "is-active" : ""}" data-ap-mode="stimulus">📜 Stimulus-Based MCQs</button>
-          <button type="button" class="ss-chip ${localState.mode === "workshop" ? "is-active" : ""}" data-ap-mode="workshop">✍️ FRQ / SAQ / DBQ / LEQ Workshop</button>
-          <button type="button" class="ss-chip ${localState.mode === "flashcards" ? "is-active" : ""}" data-ap-mode="flashcards">🧠 AP Flashcards &amp; CED FSRS</button>
+          <button type="button" class="ss-chip ${localState.mode === "stimulus" ? "is-active" : ""}" data-ap-mode="stimulus">📜 MCQs</button>
+          <button type="button" class="ss-chip ${localState.mode === "workshop" ? "is-active" : ""}" data-ap-mode="workshop">✍️ FRQ / DBQ Workshop</button>
+          <button type="button" class="ss-chip ${localState.mode === "flashcards" ? "is-active" : ""}" data-ap-mode="flashcards">🧠 CED Flashcards</button>
         </div>
-        <span style="font-size:0.78rem;color:var(--ss-muted);">${courseMeta.icon} <strong>${esc(courseMeta.title)}</strong></span>
       </div>
 
       ${localState.loading
@@ -536,29 +528,33 @@ export function mountApMasteryArena({
             ? renderWorkshopMode()
             : renderFlashcardsMode()}
 
-      <section class="ss-card" style="margin-top:1rem;">
-        <span class="ss-kicker">AP Apex Milestone Unlocks (Exclusive Halos — Fair 6–12 XP Balance Preserved)</span>
-        <div class="ss-grid-3" style="margin-top:0.55rem;">
+      <details class="ss-mastery-strip" style="margin-top:0.9rem;">
+        <summary>
+          <span>🎓 AP Apex Halos (${(apProg.apexSkins || []).length} / 3 Unlocked) · Courses Studied: ${(apProg.coursesStudied || []).length}/10 · FRQs: ${apProg.frqsCompleted || 0}</span>
+          <span class="ss-strip-chevron">View Halos ▾</span>
+        </summary>
+        <div class="ss-grid-3" style="margin-top:0.45rem;">
           ${AP_APEX_SKINS.map((sk) => {
             const unlocked = (apProg.apexSkins || []).includes(sk.id);
             const equipped = apProg.equippedApexSkin === sk.id;
             return `
-              <div style="padding:0.7rem 0.8rem;border-radius:12px;background:rgba(15,23,42,0.75);border:1px solid ${equipped ? sk.color : unlocked ? "rgba(45,212,191,0.5)" : "var(--ss-border)"};opacity:${unlocked ? "1" : "0.65"};">
+              <div style="padding:0.65rem 0.75rem;border-radius:11px;background:rgba(15,23,42,0.75);border:1px solid ${equipped ? sk.color : unlocked ? "rgba(45,212,191,0.5)" : "var(--ss-border)"};opacity:${unlocked ? "1" : "0.68"};">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
-                  <strong style="font-size:0.84rem;">${sk.icon} ${esc(sk.name)}</strong>
+                  <strong style="font-size:0.82rem;">${sk.icon} ${esc(sk.name)}</strong>
                   ${unlocked
                     ? `<button type="button" class="ss-btn ${equipped ? "ss-btn--gold" : "ss-btn--teal"} ss-btn--sm" data-equip-apex="${sk.id}">${equipped ? "✓ Active" : "Equip"}</button>`
                     : `<span class="ss-badge">🔒 Locked</span>`}
                 </div>
-                <div style="font-size:0.73rem;color:var(--ss-muted);margin-top:0.3rem;">${esc(sk.unlockReq)}</div>
+                <div style="font-size:0.72rem;color:var(--ss-muted);margin-top:0.25rem;">${esc(sk.unlockReq)}</div>
               </div>
             `;
           }).join("")}
         </div>
-      </section>
+      </details>
     `;
 
     /* Wire course & mode switchers */
+    hostEl.querySelector("#ap-course-select")?.addEventListener("change", (e) => selectCourse(e.target.value));
     hostEl.querySelectorAll("[data-ap-course]").forEach((btn) => {
       btn.addEventListener("click", () => selectCourse(btn.dataset.apCourse));
     });

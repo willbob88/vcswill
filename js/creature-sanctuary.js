@@ -80,8 +80,8 @@ import {
 } from "./ss-rewards.js?v=25";
 
 import { mountGeoZoneArena } from "./ss-geo-arena.js?v=25";
-import { mountBossArena } from "./ss-boss-arena.js?v=25";
-import { mountApMasteryArena, AP_COURSE_CATALOG } from "./ss-ap-arena.js?v=24";
+import { mountBossArena } from "./ss-boss-arena.js?v=26";
+import { mountApMasteryArena, AP_COURSE_CATALOG } from "./ss-ap-arena.js?v=26";
 import { mountSkillsHubPanel } from "./ss-skills-hub.js?v=24";
 import {
   loadContentManifest,
@@ -212,8 +212,8 @@ const state = {
   apCourseId: "ap-us-history",
   skillsAttachedSource: null,
   /* EXP Zone */
-  expDomain: "geo",
-  expGrade: "All",
+  expDomain: "civics",
+  expGrade: "6",
   expMode: "quickcheck",
   expBloomFilter: null,
   expIsBounty: false,
@@ -240,6 +240,7 @@ const state = {
   pzSubmitted: false,
   /* Creature Sanctum & Gate-Key Bestiary */
   sanctumSub: "lineages", /* lineages | bestiary */
+  sanctumDetailTab: "evolution", /* evolution | style | relics */
   sanctumCreatureId: "geo",
   sanctumPreviewStage: null,
   sanctumPreviewBranch: null,
@@ -248,9 +249,10 @@ const state = {
   bestiaryPreviewId: null,
   /* Trophy Room & Shop */
   trophyShopSub: "skills",
-  shopCategory: "all",
+  shopCategory: "headgear",
   shopPreviewItem: null,
-  /* Teacher Drawer */
+  /* Topbar Tools Popover & Teacher Drawer */
+  toolsMenuOpen: false,
   teacherOpen: false,
   teacherUnlocked: false,
   teacherStudents: []
@@ -539,10 +541,11 @@ function computeFocusMood() {
     return "FOCUS_READING";
   }
   if (
+    state.tab === "hub" ||
     state.tab === "geo" ||
     state.tab === "sanctum" ||
-    (state.tab === "exp" && ["quickcheck", "deck"].includes(state.expMode)) ||
-    (state.tab === "trophy-shop" && state.trophyShopSub === "shop")
+    state.tab === "trophy-shop" ||
+    (state.tab === "exp" && ["quickcheck", "deck"].includes(state.expMode))
   ) {
     return "EXPLORE";
   }
@@ -882,28 +885,23 @@ function renderEntryGate(root) {
    ========================================================================== */
 function renderPathwayToMasteryBanner(p) {
   const pw = getPathwayToMastery(p);
-  const gradeLabel = pw.grade === "AP" ? "AP Mastery Track" : `Grade ${pw.grade}`;
-  const overlayLabel = (p.schoolOverlay || "VCS") === "VCS" ? "Vermont Commons School Overlay" : "National Standard View";
+  const gradeLabel = pw.grade === "AP" ? "AP Track" : `Grade ${pw.grade}`;
+  const overlayLabel = (p.schoolOverlay || "VCS") === "VCS" ? "VCS" : "National";
   return `
-    <section class="ss-card ss-card--gold" id="ss-pathway-bar" style="margin-bottom:1rem;padding:0.9rem 1.05rem;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
-        <div>
-          <span class="ss-kicker">Unified Pathway to Mastery · ${esc(gradeLabel)} · ${esc(overlayLabel)}</span>
-          <h3 style="margin:0.1rem 0 0;font-size:1rem;">Overall Pathway Mastery: <span style="color:#fde047;">${pw.overallPct}%</span></h3>
+    <details class="ss-mastery-strip" id="ss-pathway-bar">
+      <summary>
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;flex:1;min-width:220px;">
+          <span>📊 ${esc(gradeLabel)} Mastery: <strong style="color:#fde047;">${pw.overallPct}%</strong></span>
+          <div class="ss-bar-track" style="height:7px;max-width:150px;flex:1;min-width:75px;">
+            <div class="ss-bar-fill" style="width:${pw.overallPct}%;background:linear-gradient(90deg,#2dd4bf,#38bdf8,#facc15);"></div>
+          </div>
+          <span style="font-size:0.75rem;color:var(--ss-muted);font-weight:600;">Bloom L${pw.highestBloomTier}/6 · Stage ${pw.maxCreatureStage}/5 · Boss ${pw.bossReadinessPct}%</span>
         </div>
-        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-          <span class="ss-badge ss-badge--c3">5 Domains: ${pw.domainMasteryPct}%</span>
-          <span class="ss-badge ss-badge--bloom">Bloom Tier: L${pw.highestBloomTier}/6</span>
-          <span class="ss-badge ss-badge--prov">Creature Stage: ${pw.maxCreatureStage}/5${pw.apApexCount ? ` · 🎓 ${pw.apApexCount} AP Apex` : ""}</span>
-          <span class="ss-badge" style="border-color:#fb7185;color:#fda4af;" title="Earned from ${esc(gradeLabel)} work to prevent lower-grade XP farming">⚔️ Boss Readiness: ${pw.bossReadinessPct}%</span>
-        </div>
-      </div>
-      <div class="ss-bar-track" style="height:10px;margin-bottom:0.65rem;">
-        <div class="ss-bar-fill" style="width:${pw.overallPct}%;background:linear-gradient(90deg,#2dd4bf,#38bdf8,#facc15);"></div>
-      </div>
+        <span class="ss-strip-chevron">Details (${esc(overlayLabel)}) ▾</span>
+      </summary>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0.45rem;">
         ${pw.domainBreakdown.map((d) => `
-          <div style="padding:0.4rem 0.55rem;border-radius:9px;background:rgba(15,23,42,0.72);border:1px solid var(--ss-border);font-size:0.73rem;">
+          <div style="padding:0.4rem 0.55rem;border-radius:9px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.16);font-size:0.73rem;">
             <div style="display:flex;justify-content:space-between;margin-bottom:0.2rem;">
               <strong>${esc(d.name)}</strong>
               <span style="color:#5eead4;">${d.pct}%</span>
@@ -912,7 +910,7 @@ function renderPathwayToMasteryBanner(p) {
           </div>
         `).join("")}
       </div>
-    </section>
+    </details>
   `;
 }
 
@@ -936,18 +934,19 @@ function renderCommandHub() {
         stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
         eclipse: Boolean(cSlot.eclipseMode), magicCircle: cMeta.magicCircle,
         equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
-        halos: p.halos, displayName: dispName, width: 240, height: 240, lod: "hero"
+        halos: p.halos, displayName: dispName, width: 205, height: 205, lod: "hero"
       })
     : "";
   const spiritSvg = engine && activeSpirit
     ? engine.renderCreatureSvg(activeSpirit.id, {
         stage: 3, eclipse: spiritEclipse, magicCircle: activeSpirit.magicCircle,
-        displayName: activeSpirit.name, width: 88, height: 88, lod: "card"
+        displayName: activeSpirit.name, width: 72, height: 72, lod: "card"
       })
     : "";
   const spiritTierMeta = GATE_KEY_TIERS.find((t) => t.id === activeSpirit?.keyTier) || GATE_KEY_TIERS[0];
 
   const dailyQuests = getDailyQuestList(p);
+  const completedDaily = dailyQuests.filter((q) => q.done).length;
   const bounties = getNeedsWorkBounties(p);
   const topBounty = bounties[0] || null;
   const frameCls = getFrameClass(p.activeFrame);
@@ -955,123 +954,110 @@ function renderCommandHub() {
 
   return `
     ${p.accolades?.founderRelic?.awarded ? `
-      <div class="ss-card ss-card--gold" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;padding:0.75rem 1rem;">
-        <span>🏛️ <strong>Founder's Relic Active:</strong> Legacy progress archived safely · +${p.accolades.founderRelic.bonusCoins} Coins honored!</span>
+      <div class="ss-card ss-card--gold" style="margin-bottom:0.85rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;padding:0.65rem 0.95rem;">
+        <span style="font-size:0.84rem;">🏛️ <strong>Founder's Relic:</strong> Legacy VCS progress preserved (+${p.accolades.founderRelic.bonusCoins} Coins)</span>
         ${(p.accolades.founderRelic.bonusChestPending || 0) > 0
-          ? `<button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-claim-founder-chest">🎁 Claim Remaining +${p.accolades.founderRelic.bonusChestPending} Coins</button>`
-          : `<span class="ss-badge ss-badge--prov">Legacy Archive Preserved</span>`}
+          ? `<button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-claim-founder-chest">🎁 Claim +${p.accolades.founderRelic.bonusChestPending} Coins</button>`
+          : `<span class="ss-badge ss-badge--prov">Preserved</span>`}
       </div>
     ` : ""}
 
     ${renderPathwayToMasteryBanner(p)}
 
     <div class="ss-grid-hub">
-      <section class="ss-card ${frameCls}">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.5rem;">
-          <span class="ss-kicker">${rank.icon} ${esc(rank.title)} · Tap Creature to Interact</span>
-          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
-            ${cSlot.eclipseMode ? `<span class="ss-badge" style="border-color:#c084fc;color:#e9d5ff;">🌙 Eclipse Resonance</span>` : ""}
-            ${activeApex ? `<span class="ss-badge ss-badge--prov" style="border-color:${activeApex.color};color:${activeApex.color};">${activeApex.icon} ${esc(activeApex.name)}</span>` : ""}
-            <span class="ss-badge ss-badge--c3">Stage ${cSlot.stage} / 5</span>
+      <section class="ss-card ss-card--gold ${frameCls}">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.5rem;">
+          <span class="ss-kicker" style="margin:0;">${rank.icon} ${esc(rank.title)}</span>
+          <div style="display:flex;align-items:center;gap:0.4rem;">
+            ${cSlot.eclipseMode ? `<span class="ss-badge" style="border-color:#c084fc;color:#e9d5ff;">🌙 Eclipse</span>` : ""}
+            ${activeApex ? `<span class="ss-badge ss-badge--prov" style="border-color:${activeApex.color};color:${activeApex.color};">${activeApex.icon} AP Apex</span>` : ""}
+            <select id="hub-switch-creature" class="ss-select" style="width:auto;min-height:30px;padding:0.18rem 0.55rem;font-size:0.75rem;font-weight:700;" aria-label="Switch Active Companion">
+              ${SS_CREATURES.map((cr) => `
+                <option value="${cr.id}" ${cr.id === cId ? "selected" : ""}>${getDomainById(cr.id).icon} ${esc(p.creatures[cr.id]?.customName || getCreatureDisplayName(cr.id, p.creatures[cr.id]))} (St.${p.creatures[cr.id]?.stage || 1})</option>
+              `).join("")}
+            </select>
           </div>
         </div>
-        <div class="ss-creature-stage ss-hero-glass" data-parallax-stage title="${esc(cMeta.tooltipLore)}">
+
+        <div class="ss-creature-stage ss-hero-glass" data-parallax-stage title="${esc(cMeta.tooltipLore)}" style="padding:0.85rem 0.9rem;">
           <div class="vcs-parallax-hero vcs-vt-hero">${svg}</div>
-          <h2 class="ss-title" style="margin:0.35rem 0 0.1rem;text-align:center;">${esc(dispName)}</h2>
-          <div style="font-size:0.8rem;color:var(--ss-muted);margin-bottom:0.25rem;text-align:center;">${esc(getDomainById(cId).name)} · <span style="color:#67e8f9;">${esc(cMeta.element)}</span></div>
-          <div style="font-size:0.72rem;color:#c4b5fd;margin-bottom:0.65rem;text-align:center;">${esc(cMeta.magicClass)}</div>
-          <div style="width:100%;max-width:350px;">
-            <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:0.25rem;">
-              <span>Domain EXP: <strong>${cSlot.xp}</strong></span>
+          <h2 class="ss-title" style="margin:0.2rem 0 0.1rem;text-align:center;font-size:1.3rem;">${esc(dispName)}</h2>
+          <div style="font-size:0.78rem;color:var(--ss-muted);margin-bottom:0.55rem;text-align:center;">
+            Stage ${cSlot.stage}/5 · ${esc(getDomainById(cId).shortName)} · <span style="color:#67e8f9;">${esc(cMeta.element)}</span>
+          </div>
+          <div style="width:100%;max-width:340px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:0.22rem;color:var(--ss-muted);">
+              <span>Domain EXP: <strong style="color:var(--ss-text);">${cSlot.xp}</strong></span>
               <span>${cSlot.stage >= 5 ? "Mythic Max Stage!" : `${xpRemaining} EXP to Stage ${cSlot.stage + 1}`}</span>
             </div>
-            <div class="ss-bar-track"><div class="ss-bar-fill" style="width:${evo.progressPct}%"></div></div>
+            <div class="ss-bar-track" style="height:8px;"><div class="ss-bar-fill" style="width:${evo.progressPct}%"></div></div>
           </div>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-top:0.8rem;">
-            <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-warmup-btn">⚡ 60-Second Quick Warmup</button>
-            ${evo.canChooseBranch ? `<button type="button" class="ss-btn ss-btn--teal ss-btn--sm" data-nav-go="sanctum">🌟 Choose Stage 4 Branch!</button>` : `<button type="button" class="ss-btn ss-btn--sm" data-nav-go="sanctum">🐉 Evolution Roadmap</button>`}
-            <button type="button" class="ss-btn ss-btn--sm" data-open-bestiary="true" style="border-color:rgba(192,132,252,0.55);color:#e9d5ff;">🗝️ Gate-Key Bestiary (${spiritEval.unlockedIds.length}/12)</button>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;justify-content:center;margin-top:0.75rem;">
+            <button type="button" class="ss-btn ss-btn--gold" id="hub-warmup-btn">⚡ Start 60-Second Study Quest</button>
+            <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-nav-go="sanctum">${evo.canChooseBranch ? "🌟 Choose Branch" : "🐉 Evolve"}</button>
+            <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-open-bestiary="true">🗝️ Bestiary (${spiritEval.unlockedIds.length}/12)</button>
           </div>
         </div>
 
         ${activeSpirit ? `
-          <div style="margin-top:0.8rem;padding:0.65rem 0.8rem;border-radius:13px;background:linear-gradient(135deg, rgba(49,46,129,0.45), rgba(15,23,42,0.85));border:1px solid ${spiritTierMeta.color};display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <div style="margin-top:0.7rem;padding:0.5rem 0.7rem;border-radius:12px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
             ${spiritSvg}
-            <div style="flex:1;min-width:170px;">
-              <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
-                <span class="ss-kicker" style="color:${spiritTierMeta.color};margin:0;">🗝️ Summoned Gate-Key Familiar</span>
-                ${spiritEclipse ? `<span class="ss-badge" style="border-color:#c084fc;color:#e9d5ff;font-size:0.66rem;">🌙 Eclipse</span>` : ""}
-              </div>
-              <strong style="font-size:0.95rem;display:block;margin:0.1rem 0;">${activeSpirit.icon} ${esc(activeSpirit.name)} <span style="font-size:0.74rem;color:var(--ss-muted);font-weight:500;">· ${esc(activeSpirit.title)}</span></strong>
-              <div style="font-size:0.76rem;color:#fde047;">Passive: ${esc(activeSpirit.bonus.label)}</div>
+            <div style="flex:1;min-width:155px;">
+              <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:${spiritTierMeta.color};">🗝️ Summoned Gate-Key Familiar${spiritEclipse ? " · 🌙 Eclipse" : ""}</div>
+              <strong style="font-size:0.9rem;display:block;">${activeSpirit.icon} ${esc(activeSpirit.name)}</strong>
+              <div style="font-size:0.73rem;color:#fde047;">${esc(activeSpirit.bonus.label)}</div>
             </div>
-            <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" data-open-bestiary="true">Switch Key &rarr;</button>
+            <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-open-bestiary="true">Switch &rarr;</button>
           </div>
         ` : ""}
-
-        <div style="margin-top:0.85rem;">
-          <div style="font-size:0.75rem;color:var(--ss-muted);margin-bottom:0.4rem;">Quick-Switch Active Social Studies Companion:</div>
-          <div class="ss-chip-row" style="margin-bottom:0;">
-            ${SS_CREATURES.map((cr) => `
-              <button type="button" class="ss-chip ${cr.id === cId ? "is-active" : ""}" data-switch-creature="${cr.id}" title="${esc(cr.tooltipLore)}">
-                ${getDomainById(cr.id).icon} ${esc(p.creatures[cr.id]?.customName || getCreatureDisplayName(cr.id, p.creatures[cr.id]))}
-              </button>
-            `).join("")}
-          </div>
-        </div>
       </section>
 
-      <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div style="display:flex;flex-direction:column;gap:0.85rem;">
         <section class="ss-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
-            <span class="ss-kicker">Daily 3-Quest Tracker</span>
-            <span class="ss-badge ss-badge--prov">Complete All 3: +60 Coins</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+            <span class="ss-kicker" style="margin:0;">Today's 3 Quests (${completedDaily}/3)</span>
+            <span style="font-size:0.73rem;color:#fde047;font-weight:700;">All 3: +60 Coins</span>
           </div>
-          <div style="display:flex;flex-direction:column;gap:0.55rem;">
+          <div style="display:flex;flex-direction:column;gap:0.45rem;">
             ${dailyQuests.map((q) => `
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;padding:0.6rem 0.75rem;border-radius:11px;background:rgba(15,23,42,0.75);border:1px solid ${q.done ? "#4ade80" : "var(--ss-border)"};">
-                <div>
-                  <strong style="font-size:0.86rem;">${q.done ? "✅" : "○"} ${esc(q.title)}</strong>
-                  <div style="font-size:0.76rem;color:var(--ss-muted);">${esc(q.desc)} · <span style="color:#fde047;">${esc(q.reward)}</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;padding:0.55rem 0.7rem;border-radius:10px;background:rgba(15,23,42,0.68);border:1px solid ${q.done ? "rgba(74,222,128,0.45)" : "rgba(148,163,184,0.14)"};">
+                <div style="min-width:0;">
+                  <strong style="font-size:0.84rem;">${q.done ? "✅" : "○"} ${esc(q.title)}</strong>
+                  <div style="font-size:0.74rem;color:var(--ss-muted);">${esc(q.desc)} · <span style="color:#fde047;">${esc(q.reward)}</span></div>
                 </div>
-                ${!q.done ? `<button type="button" class="ss-btn ss-btn--teal ss-btn--sm" data-dq-launch="${q.actionTab}:${q.actionMode}">Go</button>` : ""}
+                ${!q.done ? `<button type="button" class="ss-btn ss-btn--sm" data-dq-launch="${q.actionTab}:${q.actionMode}">Start &rarr;</button>` : ""}
               </div>
             `).join("")}
           </div>
         </section>
 
         ${topBounty ? `
-          <section class="ss-card ss-card--gold">
-            <span class="ss-kicker">🎯 Featured Bounty Quest (+${topBounty.bonusCoins} Bonus Coins)</span>
-            <h3 style="margin:0.15rem 0 0.25rem;font-size:1.02rem;">${topBounty.icon} ${esc(topBounty.domainName)}</h3>
-            <p style="margin:0 0 0.7rem;font-size:0.82rem;color:var(--ss-muted);">${esc(topBounty.reason)}</p>
-            <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" data-bounty-launch="${topBounty.domainId}:${topBounty.targetMode}">
-              🚀 Launch 3-Minute Bounty Repair (+50 Coins)
-            </button>
+          <section class="ss-card" style="padding:0.85rem 1rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+              <div style="flex:1;min-width:180px;">
+                <span class="ss-kicker" style="margin:0;">🎯 Recommended Focus (+${topBounty.bonusCoins} Coins)</span>
+                <h3 style="margin:0.15rem 0 0.15rem;font-size:0.96rem;">${topBounty.icon} ${esc(topBounty.domainName)}</h3>
+                <p style="margin:0;font-size:0.77rem;color:var(--ss-muted);">${esc(topBounty.reason)}</p>
+              </div>
+              <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" data-bounty-launch="${topBounty.domainId}:${topBounty.targetMode}">Repair Quest &rarr;</button>
+            </div>
           </section>
         ` : ""}
 
-        <section class="ss-card" style="background:linear-gradient(135deg, rgba(126,34,206,0.26), rgba(30,64,175,0.22));border-color:rgba(192,132,252,0.48);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div>
-              <span class="ss-kicker">10 College Board CED Courses</span>
-              <h3 style="margin:0.1rem 0 0.2rem;font-size:1.02rem;">🎓 Enter the AP Mastery Arena</h3>
-              <p style="margin:0;font-size:0.79rem;color:var(--ss-muted);">Stimulus MCQs, timed SAQ/DBQ/LEQ Rubric Workshops, FSRS CED Decks &amp; AP Apex Halos.</p>
-            </div>
-            <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" data-nav-go="ap">Launch AP &rarr;</button>
-          </div>
-        </section>
-
-        <section class="ss-card" style="background:linear-gradient(135deg, rgba(15,118,110,0.28), rgba(14,165,233,0.18));border-color:rgba(45,212,191,0.45);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div>
-              <span class="ss-kicker">Direct Spatial Portal</span>
-              <h3 style="margin:0.1rem 0 0.2rem;font-size:1.05rem;">🧭 Enter the GEO Zone</h3>
-              <p style="margin:0;font-size:0.8rem;color:var(--ss-muted);">Earn Geography EXP for ${esc(p.creatures?.geo?.customName || getCreatureDisplayName("geo", p.creatures?.geo))} &amp; unlock Biome Skins!</p>
-            </div>
-            <button type="button" class="ss-btn ss-btn--teal" data-nav-go="geo">Launch Map &rarr;</button>
-          </div>
-        </section>
+        <div class="ss-quick-strip">
+          <button type="button" class="ss-quick-tile" data-nav-go="geo">
+            <strong style="font-size:0.86rem;">🌍 World Map</strong>
+            <span style="font-size:0.72rem;color:var(--ss-muted);">3D Globe &amp; Atlas</span>
+          </button>
+          <button type="button" class="ss-quick-tile" data-nav-go="ap">
+            <strong style="font-size:0.86rem;">🎓 AP Studio</strong>
+            <span style="font-size:0.72rem;color:var(--ss-muted);">10 AP Courses &amp; FRQs</span>
+          </button>
+          <button type="button" class="ss-quick-tile" data-nav-go="bosses">
+            <strong style="font-size:0.86rem;">⚔️ Boss Arena</strong>
+            <span style="font-size:0.72rem;color:var(--ss-muted);">21 Faculty Guardians</span>
+          </button>
+        </div>
       </div>
     </div>
   `;
@@ -1136,11 +1122,8 @@ function renderBloomsPyramidWidget() {
           `;
         }).join("")}
       </div>
-      <div style="margin-top:0.65rem;padding-top:0.6rem;border-top:1px solid var(--ss-border);">
-        <div style="font-size:0.74rem;color:var(--ss-muted);margin-bottom:0.35rem;">L${selMeta.level} ${esc(selMeta.name)} Action Verbs (click to switch mode):</div>
-        <div class="ss-chip-row" style="margin-bottom:0;">
-          ${selMeta.verbs.map((v) => `<button type="button" class="ss-chip" data-bloom-verb="${selMeta.level}">${esc(v)}</button>`).join("")}
-        </div>
+      <div style="margin-top:0.55rem;padding-top:0.5rem;border-top:1px solid rgba(148,163,184,0.15);font-size:0.72rem;color:var(--ss-muted);">
+        <strong style="color:${selMeta.color};">L${selMeta.level} Verbs:</strong> ${selMeta.verbs.map((v) => esc(v)).join(" · ")}
       </div>
     </aside>
   `;
@@ -1451,27 +1434,25 @@ function renderExpZone() {
   const isGeoPortal = state.expDomain === "geo";
   const activityHtml = isGeoPortal ? renderGeoSmartPortalCard() : renderExpActivityPanel();
   const bloomHtml = renderBloomsPyramidWidget();
-  const overlayTag = (state.profile?.schoolOverlay || "VCS") === "VCS" ? "🌲 VCS Overlay" : "🌐 National Standard";
+  const studentGrade = state.profile?.grade === "AP" ? "12" : (state.profile?.grade || "6");
+  const isMixAll = state.expGrade === "All";
   return `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
       <div>
-        <span class="ss-kicker">EXP Zone · Grades 6–12 Study, Sourcing &amp; Inquiry Engine · ${overlayTag}</span>
-        <h2 class="ss-title" style="margin:0;">Social Studies Domains &amp; Thinking Routines</h2>
+        <span class="ss-kicker">Practice Studio · ${isMixAll ? "All Grades Mix (+25% EXP)" : `Grade ${esc(state.expGrade || studentGrade)}`}</span>
+        <h2 class="ss-title" style="margin:0;">Social Studies Practice</h2>
       </div>
-      <div class="ss-chip-row" style="margin:0;">
-        ${["6", "7", "8", "9", "10", "11", "12", "All"].map((g) => `
-          <button type="button" class="ss-chip ${state.expGrade === g ? "is-active" : ""}" data-exp-grade="${g}">
-            ${g === "All" ? "🔥 All Grades (+25% EXP)" : `Gr. ${g}`}
-          </button>
-        `).join("")}
-        <button type="button" class="ss-chip" data-nav-go="ap">🎓 AP Arena →</button>
+      <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="ss-chip ${isMixAll ? "is-active" : ""}" data-exp-grade="${isMixAll ? studentGrade : "All"}" title="Mix questions from Grades 6-12 for +25% Bonus EXP">
+          ${isMixAll ? `✓ Mixing All Grades (+25% EXP)` : `🔥 Challenge All Grades (+25% EXP)`}
+        </button>
       </div>
     </div>
 
-    <div class="ss-chip-row">
+    <div class="ss-chip-row" style="margin-bottom:0.55rem;">
       ${SS_DOMAINS.map((d) => `
         <button type="button" class="ss-chip ${state.expDomain === d.id ? "is-active" : ""}" data-exp-domain="${d.id}">
-          ${d.icon} ${esc(d.shortName)}${d.id === "geo" ? " → GEO Zone" : ""}
+          ${d.icon} ${esc(d.shortName)}${d.id === "geo" ? " → Map" : ""}
         </button>
       `).join("")}
     </div>
@@ -1482,12 +1463,12 @@ function renderExpZone() {
         ${bloomHtml}
       </div>
     ` : `
-      <div class="ss-chip-row">
-        <button type="button" class="ss-chip ${state.expMode === "quickcheck" ? "is-active" : ""}" data-exp-mode="quickcheck">⚡ Quick Checks</button>
-        <button type="button" class="ss-chip ${state.expMode === "deck" ? "is-active" : ""}" data-exp-mode="deck">🗂️ Study Decks</button>
-        <button type="button" class="ss-chip ${state.expMode === "primary" ? "is-active" : ""}" data-exp-mode="primary">🔎 Primary Source Detective</button>
+      <div class="ss-chip-row" style="margin-bottom:0.75rem;">
+        <button type="button" class="ss-chip ${state.expMode === "quickcheck" ? "is-active" : ""}" data-exp-mode="quickcheck">⚡ Quick Check</button>
+        <button type="button" class="ss-chip ${state.expMode === "deck" ? "is-active" : ""}" data-exp-mode="deck">🗂️ Flashcards</button>
+        <button type="button" class="ss-chip ${state.expMode === "primary" ? "is-active" : ""}" data-exp-mode="primary">🔎 Primary Source</button>
         <button type="button" class="ss-chip ${state.expMode === "qforge" ? "is-active" : ""}" data-exp-mode="qforge">⚒️ Question Forge</button>
-        <button type="button" class="ss-chip ${state.expMode === "routine" ? "is-active" : ""}" data-exp-mode="routine">💡 Project Zero Routines</button>
+        <button type="button" class="ss-chip ${state.expMode === "routine" ? "is-active" : ""}" data-exp-mode="routine">💡 Project Zero</button>
       </div>
 
       <div class="ss-geo-layout">
@@ -1628,11 +1609,12 @@ function renderCreatureSanctum() {
   const ownedGear = catalog.filter((it) => it.category !== "perk" && (p.ownedCosmetics || []).includes(it.id));
   const eclipseActive = Boolean(cSlot.eclipseMode);
   const pvEclipse = state.sanctumPreviewEclipse || eclipseActive;
+  const detailTab = state.sanctumDetailTab || "evolution";
 
   return `
     ${sanctumHeader}
 
-    <div class="ss-grid-3" style="margin-bottom:1.1rem;">
+    <div class="ss-lineage-strip" role="tablist" aria-label="Core Evolving Lineages">
       ${SS_CREATURES.map((cr) => {
         const slot = p.creatures[cr.id];
         const isSel = cr.id === cId;
@@ -1642,34 +1624,28 @@ function renderCreatureSanctum() {
           ? engine.renderCreatureSvg(cr.id, {
               stage: slot.stage, branch: branchForMini, biomeSkin: slot.biomeSkin,
               eclipse: Boolean(slot.eclipseMode), magicCircle: cr.magicCircle,
-              equipped: slot.equipped, equippedRelic: getSubfieldRelic(slot.equippedRelic),
-              width: 92, height: 92, lod: "card"
+              width: 48, height: 48, lod: "badge", mini: true
             })
           : "";
         return `
-          <div class="ss-card" data-sanctum-select="${cr.id}" title="${esc(cr.tooltipLore)}"
-            style="cursor:pointer;border-color:${isSel ? "#fde047" : "var(--ss-border)"};display:flex;align-items:center;gap:0.75rem;padding:0.8rem;">
+          <button type="button" class="ss-lineage-pill ${isSel ? "is-selected" : ""}" data-sanctum-select="${cr.id}" title="${esc(cr.tooltipLore)}">
             ${miniSvg}
             <div style="flex:1;min-width:0;">
-              <div style="font-size:0.72rem;color:var(--ss-teal);font-weight:700;">${getDomainById(cr.id).icon} ${esc(getDomainById(cr.id).shortName)} · ${esc(cr.element)}</div>
-              <strong style="font-size:0.95rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(getCompanionLabel(cr.id, slot))}</strong>
-              <div style="font-size:0.74rem;color:var(--ss-muted);">Stage ${slot.stage} · ${slot.xp} EXP${slot.eclipseMode ? " · 🌙" : ""}</div>
-              ${isActive ? `<span class="ss-badge ss-badge--prov" style="margin-top:0.25rem;">★ Active Companion</span>` : ""}
+              <strong style="font-size:0.78rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(getCompanionLabel(cr.id, slot))}</strong>
+              <div style="font-size:0.68rem;color:var(--ss-muted);">St.${slot.stage}${isActive ? " · ★" : ""}${slot.eclipseMode ? " · 🌙" : ""}</div>
             </div>
-          </div>
+          </button>
         `;
       }).join("")}
     </div>
 
-    <section class="ss-card ss-card--gold" style="margin-bottom:1.1rem;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.8rem;">
+    <section class="ss-card ss-card--gold" style="margin-bottom:0.9rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.55rem;margin-bottom:0.7rem;">
         <div>
-          <span class="ss-kicker">5-Stage Evolution Roadmap · ${esc(cMeta.magicClass)}</span>
-          <h3 style="margin:0.1rem 0 0;">${esc(dispName)} (Stage ${cSlot.stage} / 5 · ${cSlot.xp} EXP)</h3>
+          <span class="ss-kicker" style="margin:0;">${getDomainById(cId).icon} ${esc(getDomainById(cId).shortName)} · ${esc(cMeta.magicClass)}</span>
+          <h3 style="margin:0.1rem 0 0;font-size:1.08rem;">${esc(dispName)} <span style="font-size:0.8rem;color:var(--ss-muted);font-weight:500;">(Stage ${cSlot.stage}/5 · ${cSlot.xp} EXP)</span></h3>
         </div>
-        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
-          <input type="text" id="sanctum-rename-input" class="ss-input" maxlength="16" style="width:160px;padding:0.38rem 0.6rem;font-size:0.8rem;" placeholder="Nickname..." value="${esc(cSlot.customName || "")}">
-          <button type="button" class="ss-btn ss-btn--sm" id="sanctum-rename-btn">Save Name</button>
+        <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
           ${p.activeCreatureId !== cId ? `<button type="button" class="ss-btn ss-btn--teal ss-btn--sm" id="sanctum-set-active">★ Set Active</button>` : `<span class="ss-pill ss-pill--gold">★ Active</span>`}
         </div>
       </div>
@@ -1688,162 +1664,176 @@ function renderCreatureSanctum() {
               stage: pvStage, branch: pvBranchObj, biomeSkin: cSlot.biomeSkin,
               eclipse: pvEclipse, magicCircle: cMeta.magicCircle,
               equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
-              halos: p.halos, displayName: pvFormName, width: 215, height: 215, lod: "hero"
+              halos: p.halos, displayName: pvFormName, width: 205, height: 205, lod: "hero"
             })
           : "";
         return `
-          <div class="ss-creature-stage ss-hero-glass" style="margin-bottom:0.95rem;padding:0.85rem 1rem;">
-            <div style="display:flex;align-items:center;justify-content:center;gap:1.25rem;flex-wrap:wrap;width:100%;">
+          <div class="ss-creature-stage ss-hero-glass" style="margin-bottom:0.85rem;padding:0.75rem 0.95rem;">
+            <div style="display:flex;align-items:center;justify-content:center;gap:1.15rem;flex-wrap:wrap;width:100%;">
               ${heroCanvas}
-              <div style="flex:1;min-width:220px;max-width:460px;text-align:left;">
-                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.25rem;">
+              <div style="flex:1;min-width:220px;max-width:480px;text-align:left;">
+                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.2rem;">
                   <span class="ss-badge ss-badge--c3">${esc(cMeta.element)}</span>
                   <span class="ss-badge ss-badge--prov">✨ ${esc(cMeta.signatureMagic)}</span>
                   ${pvEclipse ? `<span class="ss-badge" style="border-color:#c084fc;color:#e9d5ff;">🌙 ${esc(cMeta.eclipseTitle)}</span>` : ""}
                 </div>
-                <h4 style="margin:0.15rem 0 0.25rem;font-size:1.12rem;color:#fde047;">${esc(pvFormName)} <span style="font-size:0.78rem;color:var(--ss-muted);">(Stage ${pvStage}${pvStage >= 4 ? pvBranchKey : ""})</span></h4>
-                <p style="margin:0 0 0.65rem;font-size:0.8rem;color:var(--ss-muted);line-height:1.45;">${esc(cMeta.tooltipLore)}</p>
-                <div class="ss-chip-row" style="margin-bottom:0.55rem;">
-                  <button type="button" class="ss-chip ${!state.sanctumPreviewStage ? "is-active" : ""}" data-sanctum-preview="current">My Stage (${cSlot.stage})</button>
-                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 1 ? "is-active" : ""}" data-sanctum-preview="1:A">Stage 1</button>
-                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 3 ? "is-active" : ""}" data-sanctum-preview="3:A">Stage 3</button>
-                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 5 && state.sanctumPreviewBranch === "A" ? "is-active" : ""}" data-sanctum-preview="5:A">Stage 5A</button>
-                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 5 && state.sanctumPreviewBranch === "B" ? "is-active" : ""}" data-sanctum-preview="5:B">Stage 5B</button>
-                  <button type="button" class="ss-chip ${state.sanctumPreviewEclipse ? "is-active" : ""}" data-sanctum-preview-eclipse="true">🌙 Preview Eclipse</button>
+                <h4 style="margin:0.15rem 0 0.25rem;font-size:1.1rem;color:#fde047;">${esc(pvFormName)} <span style="font-size:0.78rem;color:var(--ss-muted);">(Stage ${pvStage}${pvStage >= 4 ? pvBranchKey : ""})</span></h4>
+                <p style="margin:0 0 0.6rem;font-size:0.8rem;color:var(--ss-muted);line-height:1.45;">${esc(cMeta.tooltipLore)}</p>
+                <div class="ss-chip-row" style="margin-bottom:0.5rem;">
+                  <button type="button" class="ss-chip ${!state.sanctumPreviewStage ? "is-active" : ""}" data-sanctum-preview="current">Current (St.${cSlot.stage})</button>
+                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 1 ? "is-active" : ""}" data-sanctum-preview="1:A">St.1</button>
+                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 3 ? "is-active" : ""}" data-sanctum-preview="3:A">St.3</button>
+                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 5 && state.sanctumPreviewBranch === "A" ? "is-active" : ""}" data-sanctum-preview="5:A">St.5A</button>
+                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 5 && state.sanctumPreviewBranch === "B" ? "is-active" : ""}" data-sanctum-preview="5:B">St.5B</button>
+                  <button type="button" class="ss-chip ${state.sanctumPreviewEclipse ? "is-active" : ""}" data-sanctum-preview-eclipse="true">🌙 Eclipse</button>
                 </div>
-                <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
-                  <button type="button" class="ss-btn ss-btn--sm" id="sanctum-toggle-eclipse" ${cSlot.stage < 3 ? "disabled" : ""} style="${eclipseActive ? "background:linear-gradient(135deg,#6d28d9,#a855f7);color:#ffffff;border-color:#e9d5ff;" : ""}" title="Eclipse Resonance unlocks permanently at Stage 3 (280 EXP)">
-                    ${eclipseActive ? "🌙 Eclipse Form Equipped (Switch to Standard)" : cSlot.stage >= 3 ? "🌙 Equip Eclipse Resonance Form" : "🔒 Eclipse Resonance Unlocks at Stage 3 (280 EXP)"}
-                  </button>
-                </div>
+                <button type="button" class="ss-btn ss-btn--sm" id="sanctum-toggle-eclipse" ${cSlot.stage < 3 ? "disabled" : ""} style="${eclipseActive ? "background:linear-gradient(135deg,#6d28d9,#a855f7);color:#ffffff;border-color:#e9d5ff;" : ""}" title="Eclipse Resonance unlocks permanently at Stage 3 (280 EXP)">
+                  ${eclipseActive ? "🌙 Eclipse Form Equipped (Switch to Standard)" : cSlot.stage >= 3 ? "🌙 Equip Eclipse Resonance Form" : "🔒 Eclipse Form Unlocks at Stage 3 (280 EXP)"}
+                </button>
               </div>
             </div>
           </div>
         `;
       })()}
 
-      <div class="ss-roadmap">
-        ${cMeta.stages.map((st) => {
-          const unlocked = cSlot.stage >= st.stage;
-          const isCur = cSlot.stage === st.stage;
-          const stSvg = engine
-            ? engine.renderCreatureSvg(cId, {
-                stage: st.stage, silhouette: !unlocked, biomeSkin: cSlot.biomeSkin,
-                eclipse: unlocked && pvEclipse, magicCircle: cMeta.magicCircle,
-                branch: st.stage >= 4 ? (branchObj || cMeta.branches.A) : null, width: 96, height: 96, lod: "card"
-              })
-            : "";
-          const stLabel = st.stage === 4 && branchObj
-            ? branchObj.name
-            : st.stage === 5 && branchObj
-              ? branchObj.mythicName
-              : st.name;
-          return `
-            <div class="ss-roadmap-step ${unlocked ? "is-unlocked" : ""} ${isCur ? "is-current" : ""}" data-sanctum-preview="${st.stage}:${cSlot.branch || "A"}" style="cursor:pointer;">
-              <div style="font-weight:800;color:${unlocked ? "#fde047" : "var(--ss-muted)"};margin-bottom:0.25rem;">Stage ${st.stage}</div>
-              ${stSvg}
-              <strong style="display:block;margin:0.2rem 0 0.15rem;">${esc(stLabel)}</strong>
-              <div style="font-size:0.7rem;color:var(--ss-muted);line-height:1.35;">${esc(st.reqText)}</div>
-            </div>
-          `;
-        }).join("")}
+      <div class="ss-chip-row" style="margin-bottom:0.8rem;">
+        <button type="button" class="ss-chip ${detailTab === "evolution" ? "is-active" : ""}" data-sanctum-detail="evolution">📈 Evolution &amp; Branches</button>
+        <button type="button" class="ss-chip ${detailTab === "style" ? "is-active" : ""}" data-sanctum-detail="style">🎨 Nickname, Biomes &amp; Gear</button>
+        <button type="button" class="ss-chip ${detailTab === "relics" ? "is-active" : ""}" data-sanctum-detail="relics">🏺 Subfield Relics (10)</button>
       </div>
 
-      <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--ss-border);">
-        <span class="ss-kicker">Stage 4/5 Branching Specialization Preview (7 Forms x Normal/Eclipse = 14 Variants)</span>
-        <div class="ss-grid-2" style="margin-top:0.45rem;">
-          ${["A", "B"].map((bk) => {
-            const br = cMeta.branches[bk];
-            const chosen = cSlot.branch === bk;
-            const brS4Svg = engine
+      ${detailTab === "evolution" ? `
+        <div class="ss-roadmap">
+          ${cMeta.stages.map((st) => {
+            const unlocked = cSlot.stage >= st.stage;
+            const isCur = cSlot.stage === st.stage;
+            const stSvg = engine
               ? engine.renderCreatureSvg(cId, {
-                  stage: 4, branch: br, biomeSkin: cSlot.biomeSkin,
-                  eclipse: pvEclipse, magicCircle: cMeta.magicCircle,
-                  width: 96, height: 96, lod: "card"
+                  stage: st.stage, silhouette: !unlocked, biomeSkin: cSlot.biomeSkin,
+                  eclipse: unlocked && pvEclipse, magicCircle: cMeta.magicCircle,
+                  branch: st.stage >= 4 ? (branchObj || cMeta.branches.A) : null, width: 88, height: 88, lod: "card"
                 })
               : "";
-            const brS5Svg = engine
-              ? engine.renderCreatureSvg(cId, {
-                  stage: 5, branch: br, biomeSkin: cSlot.biomeSkin,
-                  eclipse: pvEclipse, magicCircle: cMeta.magicCircle,
-                  width: 104, height: 104, lod: "card"
-                })
-              : "";
+            const stLabel = st.stage === 4 && branchObj
+              ? branchObj.name
+              : st.stage === 5 && branchObj
+                ? branchObj.mythicName
+                : st.name;
             return `
-              <div class="ss-card" style="padding:0.8rem;border-color:${chosen ? br.color : "var(--ss-border)"};">
-                <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-bottom:0.45rem;">
-                  <div style="text-align:center;cursor:pointer;" data-sanctum-preview="4:${bk}">
-                    ${brS4Svg}
-                    <div style="font-size:0.66rem;color:var(--ss-muted);">Stage 4${bk}</div>
-                  </div>
-                  <span style="color:var(--ss-muted);font-weight:800;">&rarr;</span>
-                  <div style="text-align:center;cursor:pointer;" data-sanctum-preview="5:${bk}">
-                    ${brS5Svg}
-                    <div style="font-size:0.66rem;color:#fde047;font-weight:700;">Stage 5${bk}</div>
-                  </div>
-                </div>
-                <strong style="color:${br.color};">Branch ${bk}: ${esc(br.name)}</strong>
-                <div style="font-size:0.78rem;color:var(--ss-muted);margin:0.2rem 0 0.55rem;">Focus: ${esc(br.focus)} · Stage 5: ${esc(br.mythicName)}</div>
-                <button type="button" class="ss-btn ${chosen ? "ss-btn--gold" : "ss-btn--sm"}" data-choose-branch="${bk}" ${cSlot.stage < 4 ? "disabled" : ""}>
-                  ${chosen ? "✓ Specialization Active" : cSlot.stage >= 4 ? `Choose Branch ${bk}` : "Unlocks at Stage 4 (540 EXP)"}
-                </button>
+              <div class="ss-roadmap-step ${unlocked ? "is-unlocked" : ""} ${isCur ? "is-current" : ""}" data-sanctum-preview="${st.stage}:${cSlot.branch || "A"}" style="cursor:pointer;">
+                <div style="font-weight:800;color:${unlocked ? "#fde047" : "var(--ss-muted)"};margin-bottom:0.2rem;font-size:0.78rem;">Stage ${st.stage}</div>
+                ${stSvg}
+                <strong style="display:block;margin:0.15rem 0 0.1rem;font-size:0.82rem;">${esc(stLabel)}</strong>
+                <div style="font-size:0.68rem;color:var(--ss-muted);line-height:1.3;">${esc(st.reqText)}</div>
               </div>
             `;
           }).join("")}
         </div>
-      </div>
 
-      ${cId === "geo" ? `
-        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--ss-border);">
-          <span class="ss-kicker">GEO Zone Biome Skins (${esc(cSlot.customName || getCreatureDisplayName("geo", cSlot))} Exclusive)</span>
-          <div class="ss-chip-row" style="margin-top:0.45rem;margin-bottom:0;">
-            ${GEO_BIOME_SKINS.map((b) => {
-              const has = (cSlot.unlockedBiomes || ["default"]).includes(b.id);
-              const eq = (cSlot.biomeSkin || "default") === b.id;
+        <div style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid rgba(148,163,184,0.16);">
+          <span class="ss-kicker">Stage 4/5 Branching Paths (Click Either Form to Preview)</span>
+          <div class="ss-grid-2" style="margin-top:0.4rem;">
+            ${["A", "B"].map((bk) => {
+              const br = cMeta.branches[bk];
+              const chosen = cSlot.branch === bk;
+              const brS4Svg = engine
+                ? engine.renderCreatureSvg(cId, {
+                    stage: 4, branch: br, biomeSkin: cSlot.biomeSkin,
+                    eclipse: pvEclipse, magicCircle: cMeta.magicCircle,
+                    width: 84, height: 84, lod: "card"
+                  })
+                : "";
+              const brS5Svg = engine
+                ? engine.renderCreatureSvg(cId, {
+                    stage: 5, branch: br, biomeSkin: cSlot.biomeSkin,
+                    eclipse: pvEclipse, magicCircle: cMeta.magicCircle,
+                    width: 92, height: 92, lod: "card"
+                  })
+                : "";
               return `
-                <button type="button" class="ss-chip ${eq ? "is-active" : ""}" data-equip-biome="${b.id}" ${has ? "" : "disabled"} title="${esc(b.unlockHint)}">
-                  ${has ? "🗺️" : "🔒"} ${esc(b.name)}
-                </button>
+                <div class="ss-card" style="padding:0.75rem;border-color:${chosen ? br.color : "rgba(148,163,184,0.16)"};">
+                  <div style="display:flex;align-items:center;justify-content:center;gap:0.45rem;margin-bottom:0.4rem;">
+                    <div style="text-align:center;cursor:pointer;" data-sanctum-preview="4:${bk}">
+                      ${brS4Svg}
+                      <div style="font-size:0.65rem;color:var(--ss-muted);">Stage 4${bk}</div>
+                    </div>
+                    <span style="color:var(--ss-muted);font-weight:800;">&rarr;</span>
+                    <div style="text-align:center;cursor:pointer;" data-sanctum-preview="5:${bk}">
+                      ${brS5Svg}
+                      <div style="font-size:0.65rem;color:#fde047;font-weight:700;">Stage 5${bk}</div>
+                    </div>
+                  </div>
+                  <strong style="color:${br.color};font-size:0.9rem;">Branch ${bk}: ${esc(br.name)}</strong>
+                  <div style="font-size:0.75rem;color:var(--ss-muted);margin:0.15rem 0 0.5rem;">${esc(br.focus)} · Stage 5: ${esc(br.mythicName)}</div>
+                  <button type="button" class="ss-btn ${chosen ? "ss-btn--gold" : "ss-btn--sm"}" data-choose-branch="${bk}" ${cSlot.stage < 4 ? "disabled" : ""}>
+                    ${chosen ? "✓ Specialization Active" : cSlot.stage >= 4 ? `Choose Branch ${bk}` : "Unlocks at Stage 4 (540 EXP)"}
+                  </button>
+                </div>
               `;
             }).join("")}
           </div>
         </div>
-      ` : ""}
+      ` : detailTab === "style" ? `
+        <div style="display:grid;gap:0.85rem;">
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+            <label for="sanctum-rename-input" style="font-size:0.8rem;color:var(--ss-muted);font-weight:700;">Custom Nickname:</label>
+            <input type="text" id="sanctum-rename-input" class="ss-input" maxlength="16" style="width:185px;padding:0.38rem 0.65rem;font-size:0.82rem;" placeholder="e.g. Axiom-Draco" value="${esc(cSlot.customName || "")}">
+            <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" id="sanctum-rename-btn">Save Name</button>
+          </div>
 
-      <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--ss-border);">
-        <span class="ss-kicker">10 Specialized Subfield Relics (Equip on Any Creature for +5% Subfield EXP &amp; Live Charm)</span>
-        <div class="ss-grid-2" style="margin-top:0.5rem;">
-          ${SUBFIELD_RELICS.map((r) => {
-            const pct = Math.min(100, Number(p.accolades?.subfieldMeters?.[r.id]) || 0);
-            const unlocked = (p.accolades?.unlockedRelics || []).includes(r.id) || pct >= 100;
-            const eq = cSlot.equippedRelic === r.id;
-            return `
-              <div style="padding:0.6rem 0.75rem;border-radius:11px;background:rgba(15,23,42,0.75);border:1px solid ${eq ? r.color : unlocked ? "rgba(45,212,191,0.45)" : "var(--ss-border)"};">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
-                  <strong style="font-size:0.82rem;">${r.icon} ${esc(r.relicName)}</strong>
-                  ${unlocked
-                    ? `<button type="button" class="ss-btn ${eq ? "ss-btn--gold" : "ss-btn--teal"} ss-btn--sm" data-equip-relic="${r.id}">${eq ? "✓ Equipped" : "Equip"}</button>`
-                    : `<span style="font-size:0.72rem;color:var(--ss-muted);">${pct}%</span>`}
-                </div>
-                <div style="font-size:0.72rem;color:var(--ss-muted);margin:0.15rem 0 0.35rem;">${esc(r.subfieldName)}</div>
-                <div class="ss-bar-track" style="height:6px;"><div class="ss-bar-fill" style="width:${pct}%;background:${r.color};"></div></div>
+          ${cId === "geo" ? `
+            <div style="padding-top:0.75rem;border-top:1px solid rgba(148,163,184,0.16);">
+              <span class="ss-kicker">GEO Zone Biome Skins</span>
+              <div class="ss-chip-row" style="margin-top:0.4rem;margin-bottom:0;">
+                ${GEO_BIOME_SKINS.map((b) => {
+                  const has = (cSlot.unlockedBiomes || ["default"]).includes(b.id);
+                  const eq = (cSlot.biomeSkin || "default") === b.id;
+                  return `
+                    <button type="button" class="ss-chip ${eq ? "is-active" : ""}" data-equip-biome="${b.id}" ${has ? "" : "disabled"} title="${esc(b.unlockHint)}">
+                      ${has ? "🗺️" : "🔒"} ${esc(b.name)}
+                    </button>
+                  `;
+                }).join("")}
               </div>
-            `;
-          }).join("")}
-        </div>
-      </div>
+            </div>
+          ` : ""}
 
-      <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--ss-border);">
-        <span class="ss-kicker">Equipped Regalia &amp; Auras (Owned Items)</span>
-        ${ownedGear.length ? `
-          <div class="ss-chip-row" style="margin-top:0.45rem;margin-bottom:0;">
-            ${ownedGear.map((it) => {
-              const isEq = it.slot === "frame" ? p.activeFrame === it.id : cSlot.equipped?.[it.slot] === it.id;
-              return `<button type="button" class="ss-chip ${isEq ? "is-active" : ""}" data-toggle-equip="${it.id}">${it.icon} ${esc(it.name)} ${isEq ? "✓" : ""}</button>`;
+          <div style="padding-top:0.75rem;border-top:1px solid rgba(148,163,184,0.16);">
+            <span class="ss-kicker">Owned Regalia, Auras &amp; Frames</span>
+            ${ownedGear.length ? `
+              <div class="ss-chip-row" style="margin-top:0.4rem;margin-bottom:0;">
+                ${ownedGear.map((it) => {
+                  const isEq = it.slot === "frame" ? p.activeFrame === it.id : cSlot.equipped?.[it.slot] === it.id;
+                  return `<button type="button" class="ss-chip ${isEq ? "is-active" : ""}" data-toggle-equip="${it.id}">${it.icon} ${esc(it.name)} ${isEq ? "✓" : ""}</button>`;
+                }).join("")}
+              </div>
+            ` : `<p style="margin:0.3rem 0 0;font-size:0.82rem;color:var(--ss-muted);">Unlock Headgear, Auras, and Profile Frames in <strong>🏆 Rewards &amp; Shop</strong>.</p>`}
+          </div>
+        </div>
+      ` : `
+        <div>
+          <span class="ss-kicker">10 Specialized Subfield Relics (+5% Matching Subfield EXP &amp; Orbiting Charm)</span>
+          <div class="ss-grid-2" style="margin-top:0.45rem;">
+            ${SUBFIELD_RELICS.map((r) => {
+              const pct = Math.min(100, Number(p.accolades?.subfieldMeters?.[r.id]) || 0);
+              const unlocked = (p.accolades?.unlockedRelics || []).includes(r.id) || pct >= 100;
+              const eq = cSlot.equippedRelic === r.id;
+              return `
+                <div style="padding:0.55rem 0.7rem;border-radius:11px;background:rgba(15,23,42,0.72);border:1px solid ${eq ? r.color : unlocked ? "rgba(45,212,191,0.45)" : "rgba(148,163,184,0.15)"};">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+                    <strong style="font-size:0.8rem;">${r.icon} ${esc(r.relicName)}</strong>
+                    ${unlocked
+                      ? `<button type="button" class="ss-btn ${eq ? "ss-btn--gold" : "ss-btn--teal"} ss-btn--sm" data-equip-relic="${r.id}">${eq ? "✓ Equipped" : "Equip"}</button>`
+                      : `<span style="font-size:0.72rem;color:var(--ss-muted);">${pct}%</span>`}
+                  </div>
+                  <div style="font-size:0.71rem;color:var(--ss-muted);margin:0.15rem 0 0.3rem;">${esc(r.subfieldName)}</div>
+                  <div class="ss-bar-track" style="height:5px;"><div class="ss-bar-fill" style="width:${pct}%;background:${r.color};"></div></div>
+                </div>
+              `;
             }).join("")}
           </div>
-        ` : `<p style="margin:0.35rem 0 0;font-size:0.82rem;color:var(--ss-muted);">Visit the <strong>Trophy Room &amp; Shop</strong> to unlock Headgear, Auras, and Profile Frames!</p>`}
-      </div>
+        </div>
+      `}
     </section>
   `;
 }
@@ -2259,61 +2249,103 @@ function render() {
   root.innerHTML = `
     <header class="ss-topbar">
       <div class="ss-brand">
-        <span style="font-size:1.5rem;" aria-hidden="true">🐢</span>
+        <span style="font-size:1.35rem;" aria-hidden="true">🐢</span>
         <div>
-          <h1 class="ss-brand-title">Vermont Creature School</h1>
-          <span class="ss-brand-sub">${isVcsOverlay ? "VCS Overlay" : "National Standard"} · ${esc(p.displayName)} (${p.grade === "AP" ? "AP Track" : `Gr. ${esc(p.grade)}`})</span>
+          <h1 class="ss-brand-title" aria-label="Vermont Creature School"><span class="ss-brand-full">Vermont Creature School</span><span class="ss-brand-short" aria-hidden="true">VCS</span></h1>
+          <span class="ss-brand-sub">${isVcsOverlay ? "VCS" : "National"} · ${esc(p.displayName)}</span>
         </div>
       </div>
-      <div class="ss-hud-bar">
+      <div class="ss-hud-bar" style="flex-wrap:nowrap;">
         <select id="ss-grade-switcher" class="ss-select ss-grade-switcher" aria-label="Switch Grade or AP Track" title="Switch Grade / AP Track">
-          ${VALID_GRADES.map((g) => `<option value="${g}" ${String(p.grade) === g ? "selected" : ""}>${g === "AP" ? "🎓 AP Track" : `Gr. ${g}`}</option>`).join("")}
+          ${VALID_GRADES.map((g) => `<option value="${g}" ${String(p.grade) === g ? "selected" : ""}>${g === "AP" ? "🎓 AP" : `Gr. ${g}`}</option>`).join("")}
         </select>
-        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-overlay-toggle" title="Switch between National Standard & Vermont Commons School Overlay">
-          ${isVcsOverlay ? "🌲 VCS" : "🌐 National"}
-        </button>
-        <span class="ss-pill ss-pill--teal">LVL ${level} · ${p.xp} EXP</span>
-        <span class="ss-pill ss-pill--gold">🪙 ${p.coins}</span>
-        <span class="ss-pill ss-pill--violet">💎 ${(p.halos || []).length}</span>
-        <span class="ss-pill ss-pill--rose ${streakCls}">🔥 ${p.streak}d</span>
-        <button type="button" class="ss-sync-pill ${syncStatus.pendingCount > 0 ? "is-queued" : ""}" id="ss-sync-pill" title="Cloud Sync & Offline Queue Status">
-          ${syncStatus.pendingCount > 0 ? `📡 ${syncStatus.pendingCount} Queued` : (syncStatus.online ? "☁️ Synced" : "📴 Offline Ready")}
-        </button>
-        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-calm-btn" aria-pressed="${calmOn}" title="Toggle Calm FX (Eco / Classroom Reduced Motion)">${calmOn ? "🌿 Calm ON" : "✨ FX"}</button>
-        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-theme-btn" title="Switch HUD Theme">${isObsidian ? "🌌 Obsidian" : "🧭 Cartographer"}</button>
-        <span class="ss-vol-wrap">
-          <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-sound-btn" style="padding:0.2rem 0.45rem;min-height:28px;" title="Toggle Procedural Audio (Muted by default)">${soundOn ? "🔊" : "🔇"}</button>
-          <input type="range" id="ss-vol-slider" class="ss-vol-slider" min="0" max="100" value="${volPct}" aria-label="Sound Volume">
-        </span>
-        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-teacher-btn" title="Teacher Analytics & GPU Diagnostics (Ctrl+Shift+T)">📊 Teacher</button>
-        <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-logout-btn">Sign Out</button>
+
+        <div class="ss-hud-cluster" title="Level, Experience, Coins, Halo Gems &amp; Daily Streak">
+          <span id="ss-hud-xp" style="color:#5eead4;">LVL ${level} · ${p.xp} XP</span>
+          <span class="ss-hud-sep"></span>
+          <span id="ss-hud-coins" style="color:#fde047;">🪙 ${p.coins}</span>
+          <span class="ss-hud-sep ss-hud-hide-sm"></span>
+          <span id="ss-hud-halos" class="ss-hud-hide-sm" style="color:#d8b4fe;">💎 ${(p.halos || []).length}</span>
+          <span class="ss-hud-sep ss-hud-hide-sm"></span>
+          <span class="ss-hud-hide-sm ${streakCls}" style="color:#fda4af;">🔥 ${p.streak}d</span>
+        </div>
+
+        <div class="ss-tools-wrap">
+          <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-tools-toggle" aria-expanded="${Boolean(state.toolsMenuOpen)}" aria-controls="ss-tools-popover" title="Settings, Audio, Overlay &amp; Teacher Tools">
+            ⚙️ <span class="ss-hud-hide-sm">Menu</span>${syncStatus.pendingCount > 0 ? " 📡" : ""}
+          </button>
+          <div id="ss-tools-popover" class="ss-tools-popover" ${state.toolsMenuOpen ? "" : "hidden"}>
+            <div class="ss-tools-row">
+              <span>Curriculum View</span>
+              <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-overlay-toggle">${isVcsOverlay ? "🌲 VCS Overlay" : "🌐 National"}</button>
+            </div>
+            <div class="ss-tools-row">
+              <span>Visual Motion</span>
+              <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-calm-btn" aria-pressed="${calmOn}">${calmOn ? "🌿 Calm ON" : "✨ Full FX"}</button>
+            </div>
+            <div class="ss-tools-row">
+              <span>Color Theme</span>
+              <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-theme-btn">${isObsidian ? "🌌 Obsidian" : "🧭 Cartographer"}</button>
+            </div>
+            <div class="ss-tools-row">
+              <span>Audio</span>
+              <span class="ss-vol-wrap">
+                <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-sound-btn" style="padding:0.2rem 0.45rem;min-height:28px;">${soundOn ? "🔊" : "🔇"}</button>
+                <input type="range" id="ss-vol-slider" class="ss-vol-slider" min="0" max="100" value="${volPct}" aria-label="Sound Volume">
+              </span>
+            </div>
+            <div class="ss-tools-row">
+              <span>Cloud Sync</span>
+              <button type="button" class="ss-sync-pill ${syncStatus.pendingCount > 0 ? "is-queued" : ""}" id="ss-sync-pill">
+                ${syncStatus.pendingCount > 0 ? `📡 ${syncStatus.pendingCount} Queued` : (syncStatus.online ? "☁️ Synced" : "📴 Offline Ready")}
+              </button>
+            </div>
+            <div class="ss-tools-divider"></div>
+            <div style="display:flex;gap:0.45rem;">
+              <button type="button" class="ss-btn ss-btn--sm" id="ss-teacher-btn" style="flex:1;" title="Teacher Analytics (Ctrl+Shift+T)">📊 Teacher</button>
+              <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-logout-btn" style="flex:1;">Sign Out</button>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
     <nav class="ss-nav" aria-label="Primary Navigation">
-      <button type="button" class="ss-nav-btn ${state.tab === "hub" ? "is-active" : ""}" data-nav-go="hub">🏠 Command Hub</button>
-      <button type="button" class="ss-nav-btn ${state.tab === "exp" ? "is-active" : ""}" data-nav-go="exp">📚 EXP Zone</button>
-      <button type="button" class="ss-nav-btn ${state.tab === "ap" ? "is-active" : ""}" data-nav-go="ap">🎓 AP Arena</button>
-      <button type="button" class="ss-nav-btn ${state.tab === "geo" ? "is-active" : ""}" data-nav-go="geo">🧭 GEO Zone</button>
-      <button type="button" class="ss-nav-btn ${state.tab === "sanctum" ? "is-active" : ""}" data-nav-go="sanctum">🐉 Creature Sanctum</button>
-      <button type="button" class="ss-nav-btn ${state.tab === "bosses" ? "is-active" : ""}" data-nav-go="bosses">⚔️ Boss Arena</button>
-      <button type="button" class="ss-nav-btn ${state.tab === "trophy-shop" ? "is-active" : ""}" data-nav-go="trophy-shop">🏆 Skills, Trophy &amp; Shop</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "hub" ? "is-active" : ""}" data-nav-go="hub">🏠 Home</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "exp" ? "is-active" : ""}" data-nav-go="exp">📚 Practice</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "geo" ? "is-active" : ""}" data-nav-go="geo">🌍 World Map</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "ap" ? "is-active" : ""}" data-nav-go="ap">🎓 AP Studio</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "sanctum" ? "is-active" : ""}" data-nav-go="sanctum">🐉 Creatures</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "bosses" ? "is-active" : ""}" data-nav-go="bosses">⚔️ Bosses</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "trophy-shop" ? "is-active" : ""}" data-nav-go="trophy-shop">🏆 Rewards &amp; Shop</button>
     </nav>
 
     <main class="ss-main">${bodyHtml}</main>
     <footer class="ss-footer" aria-label="Vermont Creature School Footer">
-      <span>Vermont Creature School · Grades 6–12 &amp; AP Social Studies Platform (<strong>vcswill.com</strong>)</span>
+      <span>Vermont Creature School · Grades 6–12 &amp; AP Social Studies (<strong>vcswill.com</strong>)</span>
       <span style="display:flex;gap:1rem;flex-wrap:wrap;">
-        <a href="classroom.html">Class Screen Projector</a>
-        <span>Zero-PII Login (${esc(p.cohort || "VCS")} Cohort) · Public Domain &amp; Open Access OER</span>
+        <a href="classroom.html">Class Projector</a>
+        <span>Zero-PII (${esc(p.cohort || "VCS")}) · Public Domain &amp; Open Access OER</span>
       </span>
     </footer>
     ${renderTeacherDrawer()}
   `;
 
+  /* Topbar Menu Popover Toggle */
+  root.querySelector("#ss-tools-toggle")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    state.toolsMenuOpen = !state.toolsMenuOpen;
+    const pop = root.querySelector("#ss-tools-popover");
+    const btn = root.querySelector("#ss-tools-toggle");
+    if (pop) pop.hidden = !state.toolsMenuOpen;
+    if (btn) btn.setAttribute("aria-expanded", String(state.toolsMenuOpen));
+  });
+  root.querySelector("#ss-tools-popover")?.addEventListener("click", (ev) => ev.stopPropagation());
+
   /* Top-level Nav & Controls */
   root.querySelectorAll("[data-nav-go]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      state.toolsMenuOpen = false;
       synthAudio.playClick();
       state.expIsBounty = false;
       if (btn.dataset.navGo === "sanctum") {
@@ -2512,6 +2544,15 @@ function render() {
     state.expIsBounty = false;
     startQuickCheckRound();
     navigateTab("exp");
+  });
+
+  root.querySelector("#hub-switch-creature")?.addEventListener("change", (e) => {
+    const nextId = e.target.value;
+    if (state.profile.creatures?.[nextId]) {
+      state.profile.activeCreatureId = nextId;
+      bufferStudentProgress(state.profile);
+      render();
+    }
   });
 
   root.querySelectorAll("[data-switch-creature]").forEach((btn) => {
@@ -2859,12 +2900,14 @@ function render() {
   });
   root.querySelector("#pz-reset-btn")?.addEventListener("click", () => { state.pzSubmitted = false; state.pzInputs = {}; render(); });
 
-  /* Helper to live-refresh HUD pills without tearing down mounted sub-arenas */
+  /* Helper to live-refresh HUD stats capsule without tearing down mounted sub-arenas */
   const syncHudPills = () => {
-    const pills = document.querySelectorAll(".ss-hud-bar .ss-pill");
-    if (pills[0]) pills[0].textContent = `LVL ${1 + Math.floor((state.profile.xp || 0) / 200)} · ${state.profile.xp} EXP`;
-    if (pills[1]) pills[1].textContent = `🪙 ${state.profile.coins}`;
-    if (pills[2]) pills[2].textContent = `💎 ${(state.profile.halos || []).length}`;
+    const xpEl = document.getElementById("ss-hud-xp");
+    const coinEl = document.getElementById("ss-hud-coins");
+    const haloEl = document.getElementById("ss-hud-halos");
+    if (xpEl) xpEl.textContent = `LVL ${1 + Math.floor((state.profile.xp || 0) / 200)} · ${state.profile.xp} XP`;
+    if (coinEl) coinEl.textContent = `🪙 ${state.profile.coins}`;
+    if (haloEl) haloEl.textContent = `💎 ${(state.profile.halos || []).length}`;
   };
 
   /* AP Mastery Arena Mount */
@@ -2972,6 +3015,13 @@ function render() {
   root.querySelectorAll("[data-sanctum-sub]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.sanctumSub = btn.dataset.sanctumSub === "bestiary" ? "bestiary" : "lineages";
+      synthAudio.playClick();
+      render();
+    });
+  });
+  root.querySelectorAll("[data-sanctum-detail]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.sanctumDetailTab = btn.dataset.sanctumDetail || "evolution";
       synthAudio.playClick();
       render();
     });
@@ -3362,12 +3412,31 @@ async function boot() {
     }
   });
 
+  /* Close Topbar Menu popover smoothly on outside click or Escape */
+  document.addEventListener("click", () => {
+    if (!state.toolsMenuOpen) return;
+    state.toolsMenuOpen = false;
+    const pop = document.getElementById("ss-tools-popover");
+    const btn = document.getElementById("ss-tools-toggle");
+    if (pop) pop.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.toolsMenuOpen) {
+      state.toolsMenuOpen = false;
+      const pop = document.getElementById("ss-tools-popover");
+      const btn = document.getElementById("ss-tools-toggle");
+      if (pop) pop.hidden = true;
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+  });
+
   /* Bidirectional sync between Aa Accessibility Tools Reduced Motion and Header FX toggle */
   window.addEventListener("vcs:reduced-motion-changed", (ev) => {
     const enabled = Boolean(ev?.detail?.enabled);
     const btn = document.getElementById("ss-calm-btn");
     if (btn) {
-      btn.textContent = enabled ? "🌿 Calm ON" : "✨ FX";
+      btn.textContent = enabled ? "🌿 Calm ON" : "✨ Full FX";
       btn.setAttribute("aria-pressed", String(enabled));
     }
   });
