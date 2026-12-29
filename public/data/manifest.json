@@ -2,7 +2,7 @@
   "schemaVersion": "2.0.0",
   "schema_version": "2.0.0",
   "generated_at": "2026-12-29",
-  "total_published": 426,
+  "total_published": 431,
   "total_archived": 0,
   "grades": [
     "6",
@@ -63,9 +63,9 @@
       "kind": "grade",
       "grade": "7",
       "path": "public/data/grades/grade-7.json",
-      "count": 11,
-      "gzip_bytes": 5998,
-      "sha256": "cf947c07888e883e"
+      "count": 12,
+      "gzip_bytes": 6481,
+      "sha256": "788c4cfa655af925"
     },
     {
       "key": "grade-8",
@@ -90,18 +90,18 @@
       "kind": "grade",
       "grade": "10",
       "path": "public/data/grades/grade-10.json",
-      "count": 9,
-      "gzip_bytes": 4741,
-      "sha256": "ef35a6464fcac051"
+      "count": 11,
+      "gzip_bytes": 5898,
+      "sha256": "529a0a78c80e55c3"
     },
     {
       "key": "grade-11",
       "kind": "grade",
       "grade": "11",
       "path": "public/data/grades/grade-11.json",
-      "count": 10,
-      "gzip_bytes": 6658,
-      "sha256": "672f82243c0ac813"
+      "count": 12,
+      "gzip_bytes": 7587,
+      "sha256": "933303d798e75d1d"
     },
     {
       "key": "grade-12",

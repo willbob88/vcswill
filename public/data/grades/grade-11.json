@@ -3,7 +3,7 @@
   "grade": "11",
   "title": "Grade 11 — U.S. History II (1877–Present) & Constitutional Debates",
   "generatedAt": "2026-12-29",
-  "count": 10,
+  "count": 12,
   "vcsCount": 1,
   "items": [
     {
@@ -678,6 +678,111 @@
       "answerIndex": 0,
       "rationale": "Preserved at the Smithsonian, the Greensboro counter symbolizes disciplined youth direct action that desegregated lunch counters and catalyzed SNCC's grassroots voter campaigns.",
       "explain": "Preserved at the Smithsonian, the Greensboro counter symbolizes disciplined youth direct action that desegregated lunch counters and catalyzed SNCC's grassroots voter campaigns."
+    },
+    {
+      "id": "nat-g11-geo-001",
+      "legacy_id": null,
+      "legacy_domain_id": "geo",
+      "grade_levels": [
+        "11"
+      ],
+      "domain": "Geography",
+      "subdomain": "Historical Population Geography",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Geo.1.9-12",
+          "D2.Geo.2.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.3"
+        ],
+        "ccss_rh": [
+          "RH.11-12.7"
+        ],
+        "ngs": [
+          "NGS.9"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.3,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OpenStax U.S. History",
+      "source_url": "https://openstax.org/details/books/us-history",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "Which combination of push and pull factors drove the Great Migration (1916–1970) of roughly six million African Americans from the rural South to Northern, Midwestern, and Western cities?",
+      "choices": [
+        "Escaping Jim Crow disenfranchisement, racial violence, and sharecropping poverty while pursuing industrial wartime jobs and greater civic freedoms in urban centers.",
+        "Mandatory federal relocation orders requiring all Southern farmers to resettle in Alaska.",
+        "Complete elimination of urban housing discrimination and factory competition in Northern cities after 1916.",
+        "A sudden collapse of northern railroad networks that forced migrants to travel solely by ocean steamer."
+      ],
+      "answerIndex": 0,
+      "rationale": "The Great Migration reshaped U.S. demographic geography, congressional representation, urban culture (including the Harlem Renaissance), and civil rights coalitions (NGS.9).",
+      "explain": "The Great Migration reshaped U.S. demographic geography, congressional representation, urban culture (including the Harlem Renaissance), and civil rights coalitions (NGS.9)."
+    },
+    {
+      "id": "nat-g11-eco-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "11"
+      ],
+      "domain": "Economics",
+      "subdomain": "Macroeconomics & New Deal Institutions",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.11-12.7"
+        ],
+        "ncee": [
+          "NCEE.PFE.2",
+          "NCEE.1"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 14.4,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "Federal Reserve Bank of St. Louis — Econ Lowdown / FRED",
+      "source_url": "https://www.stlouisfed.org/education",
+      "license": "Open Educational Resource",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did the creation of the Federal Deposit Insurance Corporation (FDIC) in 1933 address a root mechanism of Great Depression banking panics?",
+      "choices": [
+        "By insuring individual retail bank deposits up to a statutory limit, reducing depositors' incentive to trigger destructive bank runs during downturns.",
+        "By forbidding Americans from opening checking or savings accounts at private commercial banks.",
+        "By guaranteeing positive annual returns on all speculative stock-market margin purchases.",
+        "By replacing the Federal Reserve with state-level barter exchanges."
+      ],
+      "answerIndex": 0,
+      "rationale": "Deposit insurance stabilized public confidence in commercial banks, helping prevent cascading liquidations and sharp contractions in the money supply (NCEE Standard 20).",
+      "explain": "Deposit insurance stabilized public confidence in commercial banks, helping prevent cascading liquidations and sharp contractions in the money supply (NCEE Standard 20)."
     }
   ]
 }

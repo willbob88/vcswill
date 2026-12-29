@@ -3,7 +3,7 @@
   "grade": "7",
   "title": "Grade 7 — Medieval & Early Modern World (500–1500), Regional Geography & Intro Economics",
   "generatedAt": "2026-12-29",
-  "count": 11,
+  "count": 12,
   "vcsCount": 0,
   "items": [
     {
@@ -630,6 +630,64 @@
       "answerIndex": 0,
       "rationale": "Material artifacts preserved in the Smithsonian Open Access collection vividly illustrate Tang China's cultural openness and Central Asian commercial ties.",
       "explain": "Material artifacts preserved in the Smithsonian Open Access collection vividly illustrate Tang China's cultural openness and Central Asian commercial ties."
+    },
+    {
+      "id": "nat-g7-inq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "7"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "Historical Sourcing & Corroboration",
+      "era": "Post-Classical & Medieval Era (500–1500)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D1.1.6-8",
+          "D3.1.6-8"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.6-8.6"
+        ],
+        "nchs": [
+          "NCHS.HT.3",
+          "NCHS.HT.4"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "middle",
+      "flesch_kincaid_grade": 14.4,
+      "plain_language_glossary": [
+        {
+          "term": "Primary source",
+          "definition": "Firsthand evidence created during the time period being studied, like a letter, speech, map, or photograph."
+        },
+        {
+          "term": "Corroboration",
+          "definition": "Comparing two or more independent sources to see where their evidence agrees or conflicts."
+        }
+      ],
+      "format": "mcq",
+      "source_name": "OER Project — World History Project",
+      "source_url": "https://www.oerproject.com/World-History",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "When comparing Ibn Battuta's 14th-century travelogue of Mali with archaeological ruins from Timbuktu and Gao, why do historians corroborate both types of evidence?",
+      "choices": [
+        "Written accounts reveal perspectives and social customs, while physical artifacts independently test claims about trade, architecture, and daily life.",
+        "Archaeological artifacts are always more accurate, so written chronicles should be discarded entirely.",
+        "Travelogues never contain personal bias or exaggerations about unfamiliar societies.",
+        "Corroboration guarantees that two sources from different centuries will always say identical things."
+      ],
+      "answerIndex": 0,
+      "rationale": "Cross-checking written primary sources against material culture strengthens historical arguments and reveals author perspective (C3 D3.3.6-8).",
+      "explain": "Cross-checking written primary sources against material culture strengthens historical arguments and reveals author perspective (C3 D3.3.6-8)."
     }
   ]
 }

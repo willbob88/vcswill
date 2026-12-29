@@ -385,6 +385,26 @@ const NATIONAL_ITEMS_BY_GRADE = {
       ...AVALON_PD
     },
     {
+      id: "nat-g7-inq-001",
+      grade_levels: ["7"],
+      domain: "Inquiry & Skills",
+      subdomain: "Historical Sourcing & Corroboration",
+      era: "Post-Classical & Medieval Era (500–1500)",
+      blooms_level: 4,
+      format: "mcq",
+      prompt: "When comparing Ibn Battuta's 14th-century travelogue of Mali with archaeological ruins from Timbuktu and Gao, why do historians corroborate both types of evidence?",
+      choices: [
+        "Written accounts reveal perspectives and social customs, while physical artifacts independently test claims about trade, architecture, and daily life.",
+        "Archaeological artifacts are always more accurate, so written chronicles should be discarded entirely.",
+        "Travelogues never contain personal bias or exaggerations about unfamiliar societies.",
+        "Corroboration guarantees that two sources from different centuries will always say identical things."
+      ],
+      answerIndex: 0,
+      rationale: "Cross-checking written primary sources against material culture strengthens historical arguments and reveals author perspective (C3 D3.3.6-8).",
+      pz_routine_id: "pz-claim-support-question",
+      ...OER_WHP
+    },
+    {
       id: "nat-g7-fc-001",
       grade_levels: ["7"],
       domain: "History",
@@ -736,6 +756,52 @@ const NATIONAL_ITEMS_BY_GRADE = {
       ...AVALON_PD
     },
     {
+      id: "nat-g10-eco-001",
+      grade_levels: ["10"],
+      domain: "Economics",
+      subdomain: "Global Trade & Industrialization",
+      era: "Age of Revolutions & Industrialization (1750–1900)",
+      blooms_level: 4,
+      format: "mcq",
+      prompt: "How did 19th-century steamships, railways, and the Suez Canal transform global economic specialization?",
+      choices: [
+        "Sharp drops in transport costs integrated global commodity markets, shifting many colonial economies toward raw-material exports while industrial centers expanded manufacturing.",
+        "Higher ocean shipping costs ended long-distance trade between Asia, Africa, and Europe.",
+        "Steam transport eliminated tariffs and equalized wages across all industrial and colonized regions.",
+        "Railroads carried only passengers and were prohibited from hauling agricultural or mineral freight."
+      ],
+      answerIndex: 0,
+      rationale: "Industrial transport infrastructure compressed space and time, accelerating global interdependence alongside asymmetric trade terms between industrial powers and colonies (NCEE Standard 6).",
+      ...OPENSTAX_WH2
+    },
+    {
+      id: "nat-g10-inq-001",
+      grade_levels: ["10"],
+      domain: "Inquiry & Skills",
+      subdomain: "Sourcing & Propaganda Analysis",
+      era: "Modern Global Conflicts & Rights (1900–1991)",
+      blooms_level: 5,
+      format: "stimulus_mcq",
+      title: "Evaluating Wartime Primary Sources & Point of View",
+      stimulus: {
+        title: "Woodrow Wilson's Fourteen Points Address (January 8, 1918)",
+        author: "President Woodrow Wilson",
+        date: "1918",
+        excerpt: "Open covenants of peace, openly arrived at, after which there shall be no private international understandings of any kind... A free, open-minded, and absolutely impartial adjustment of all colonial claims, based upon a strict observance of the principle that in determining all such questions of sovereignty the interests of the populations concerned must have equal weight."
+      },
+      prompt: "When sourcing Wilson's Fourteen Points for an inquiry on post-World War I decolonization, what critical limitation must a historian corroborate with external evidence?",
+      choices: [
+        "While Wilson's rhetoric inspired anticolonial activists in Asia and Africa, the 1919 Paris Peace Conference applied self-determination chiefly in Europe while creating League of Nations mandates over former Ottoman and German territories.",
+        "Wilson's speech immediately granted full sovereignty to every colony in Africa and South Asia in 1918.",
+        "The Fourteen Points rejected the creation of any international organization such as the League of Nations.",
+        "Primary speeches from heads of state require no contextualization because they always reflect final treaty outcomes."
+      ],
+      answerIndex: 0,
+      rationale: "Comparing diplomatic rhetoric against treaty implementation (the Mandate System) illustrates why historians corroborate stated ideals with actual historical outcomes (C3 D3.3.9-12).",
+      pz_routine_id: "pz-circle-of-viewpoints",
+      ...AVALON_PD
+    },
+    {
       id: "nat-g10-fc-001",
       grade_levels: ["10"],
       domain: "History",
@@ -887,6 +953,44 @@ const NATIONAL_ITEMS_BY_GRADE = {
       answerIndex: 0,
       rationale: "Containment shaped U.S. diplomacy for four decades—from Berlin and Korea to Cuba and Vietnam—sparking ongoing debates over executive war powers and human costs.",
       ...OPENSTAX_US
+    },
+    {
+      id: "nat-g11-geo-001",
+      grade_levels: ["11"],
+      domain: "Geography",
+      subdomain: "Historical Population Geography",
+      era: "Modern Global Conflicts & Rights (1900–1991)",
+      blooms_level: 4,
+      format: "mcq",
+      prompt: "Which combination of push and pull factors drove the Great Migration (1916–1970) of roughly six million African Americans from the rural South to Northern, Midwestern, and Western cities?",
+      choices: [
+        "Escaping Jim Crow disenfranchisement, racial violence, and sharecropping poverty while pursuing industrial wartime jobs and greater civic freedoms in urban centers.",
+        "Mandatory federal relocation orders requiring all Southern farmers to resettle in Alaska.",
+        "Complete elimination of urban housing discrimination and factory competition in Northern cities after 1916.",
+        "A sudden collapse of northern railroad networks that forced migrants to travel solely by ocean steamer."
+      ],
+      answerIndex: 0,
+      rationale: "The Great Migration reshaped U.S. demographic geography, congressional representation, urban culture (including the Harlem Renaissance), and civil rights coalitions (NGS.9).",
+      ...OPENSTAX_US
+    },
+    {
+      id: "nat-g11-eco-001",
+      grade_levels: ["11"],
+      domain: "Economics",
+      subdomain: "Macroeconomics & New Deal Institutions",
+      era: "Modern Global Conflicts & Rights (1900–1991)",
+      blooms_level: 4,
+      format: "mcq",
+      prompt: "How did the creation of the Federal Deposit Insurance Corporation (FDIC) in 1933 address a root mechanism of Great Depression banking panics?",
+      choices: [
+        "By insuring individual retail bank deposits up to a statutory limit, reducing depositors' incentive to trigger destructive bank runs during downturns.",
+        "By forbidding Americans from opening checking or savings accounts at private commercial banks.",
+        "By guaranteeing positive annual returns on all speculative stock-market margin purchases.",
+        "By replacing the Federal Reserve with state-level barter exchanges."
+      ],
+      answerIndex: 0,
+      rationale: "Deposit insurance stabilized public confidence in commercial banks, helping prevent cascading liquidations and sharp contractions in the money supply (NCEE Standard 20).",
+      ...FRED_PD
     },
     {
       id: "nat-g11-fc-001",

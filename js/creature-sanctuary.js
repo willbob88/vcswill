@@ -555,15 +555,25 @@ function runSafeViewTransition(domUpdateFn) {
     }
     const transition = document.startViewTransition(() => { domUpdateFn(); });
     activeViewTransition = transition;
+    /* Silence expected Chrome AbortError rejections when skipTransition() interrupts an in-flight transition */
+    transition.ready?.catch?.(() => {});
+    transition.updateCallbackDone?.catch?.(() => {});
     /* Failsafe Back-Button Guard: never stall longer than 450ms */
     const guardTimer = setTimeout(() => {
       try { transition.skipTransition(); } catch { /* already finished */ }
       if (activeViewTransition === transition) activeViewTransition = null;
     }, 450);
-    transition.finished?.finally?.(() => {
-      clearTimeout(guardTimer);
-      if (activeViewTransition === transition) activeViewTransition = null;
-    }).catch?.(() => clearTimeout(guardTimer));
+    transition.finished
+      ?.then?.(
+        () => {
+          clearTimeout(guardTimer);
+          if (activeViewTransition === transition) activeViewTransition = null;
+        },
+        () => {
+          clearTimeout(guardTimer);
+          if (activeViewTransition === transition) activeViewTransition = null;
+        }
+      );
   } catch {
     domUpdateFn();
   }

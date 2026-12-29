@@ -3,7 +3,7 @@
   "grade": "10",
   "title": "Grade 10 — Modern World History (1750–Present) & Global Geopolitics",
   "generatedAt": "2026-12-29",
-  "count": 9,
+  "count": 11,
   "vcsCount": 0,
   "items": [
     {
@@ -508,6 +508,114 @@
       "answerIndex": 0,
       "rationale": "Switching from water wheels to coal-powered steam engines transformed global transport, urban density, and energy consumption.",
       "explain": "Switching from water wheels to coal-powered steam engines transformed global transport, urban density, and energy consumption."
+    },
+    {
+      "id": "nat-g10-eco-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "Economics",
+      "subdomain": "Global Trade & Industrialization",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
+      "blooms_level": 4,
+      "standards_alignments": {
+        "c3": [
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.7"
+        ],
+        "ccss_rh": [
+          "RH.9-10.7"
+        ],
+        "ncee": [
+          "NCEE.6"
+        ]
+      },
+      "pz_routine_id": "pz-claim-support-question",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 15.5,
+      "plain_language_glossary": [],
+      "format": "mcq",
+      "source_name": "OpenStax World History, Volume 2: from 1400",
+      "source_url": "https://openstax.org/details/books/world-history-volume-2",
+      "license": "CC BY 4.0",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "prompt": "How did 19th-century steamships, railways, and the Suez Canal transform global economic specialization?",
+      "choices": [
+        "Sharp drops in transport costs integrated global commodity markets, shifting many colonial economies toward raw-material exports while industrial centers expanded manufacturing.",
+        "Higher ocean shipping costs ended long-distance trade between Asia, Africa, and Europe.",
+        "Steam transport eliminated tariffs and equalized wages across all industrial and colonized regions.",
+        "Railroads carried only passengers and were prohibited from hauling agricultural or mineral freight."
+      ],
+      "answerIndex": 0,
+      "rationale": "Industrial transport infrastructure compressed space and time, accelerating global interdependence alongside asymmetric trade terms between industrial powers and colonies (NCEE Standard 6).",
+      "explain": "Industrial transport infrastructure compressed space and time, accelerating global interdependence alongside asymmetric trade terms between industrial powers and colonies (NCEE Standard 6)."
+    },
+    {
+      "id": "nat-g10-inq-001",
+      "legacy_id": null,
+      "legacy_domain_id": "econ_inquiry",
+      "grade_levels": [
+        "10"
+      ],
+      "domain": "Inquiry & Skills",
+      "subdomain": "Sourcing & Propaganda Analysis",
+      "era": "Modern Global Conflicts & Rights (1900–1991)",
+      "blooms_level": 5,
+      "standards_alignments": {
+        "c3": [
+          "D1.1.9-12",
+          "D3.1.9-12"
+        ],
+        "ncss_themes": [
+          "NCSS.2"
+        ],
+        "ccss_rh": [
+          "RH.9-10.6"
+        ],
+        "nchs": [
+          "NCHS.HT.3",
+          "NCHS.HT.4"
+        ],
+        "lfj": [
+          "LFJ.JU.13",
+          "LFJ.JU.15"
+        ]
+      },
+      "pz_routine_id": "pz-circle-of-viewpoints",
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 15.1,
+      "plain_language_glossary": [],
+      "format": "stimulus_mcq",
+      "source_name": "Yale Law School Avalon Project (Public Domain Primary Sources)",
+      "source_url": "https://avalon.law.yale.edu/",
+      "license": "Public Domain",
+      "overlay_tags": [
+        "NATIONAL"
+      ],
+      "title": "Evaluating Wartime Primary Sources & Point of View",
+      "prompt": "When sourcing Wilson's Fourteen Points for an inquiry on post-World War I decolonization, what critical limitation must a historian corroborate with external evidence?",
+      "stimulus": {
+        "title": "Woodrow Wilson's Fourteen Points Address (January 8, 1918)",
+        "author": "President Woodrow Wilson",
+        "date": "1918",
+        "excerpt": "Open covenants of peace, openly arrived at, after which there shall be no private international understandings of any kind... A free, open-minded, and absolutely impartial adjustment of all colonial claims, based upon a strict observance of the principle that in determining all such questions of sovereignty the interests of the populations concerned must have equal weight."
+      },
+      "choices": [
+        "While Wilson's rhetoric inspired anticolonial activists in Asia and Africa, the 1919 Paris Peace Conference applied self-determination chiefly in Europe while creating League of Nations mandates over former Ottoman and German territories.",
+        "Wilson's speech immediately granted full sovereignty to every colony in Africa and South Asia in 1918.",
+        "The Fourteen Points rejected the creation of any international organization such as the League of Nations.",
+        "Primary speeches from heads of state require no contextualization because they always reflect final treaty outcomes."
+      ],
+      "answerIndex": 0,
+      "rationale": "Comparing diplomatic rhetoric against treaty implementation (the Mandate System) illustrates why historians corroborate stated ideals with actual historical outcomes (C3 D3.3.9-12).",
+      "explain": "Comparing diplomatic rhetoric against treaty implementation (the Mandate System) illustrates why historians corroborate stated ideals with actual historical outcomes (C3 D3.3.9-12)."
     }
   ]
 }
