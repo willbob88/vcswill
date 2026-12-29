@@ -413,6 +413,23 @@ body[data-boss-phase="3"] {
   border: 1px solid rgba(45, 212, 191, 0.22);
 }
 
+.vcs-creature-canvas-host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 16px;
+  user-select: none;
+}
+
+.vcs-creature-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .vcs-creature-alive {
   cursor: pointer;
   animation: ss-float 3.4s ease-in-out infinite;
@@ -420,9 +437,14 @@ body[data-boss-phase="3"] {
   filter: drop-shadow(0 8px 18px rgba(45, 212, 191, 0.24));
 }
 
+/* Canvas creatures animate their own organic bob/hair physics at 60fps */
+.vcs-creature-canvas-host.vcs-creature-alive {
+  animation: none;
+}
+
 .vcs-creature-alive:hover {
-  transform: scale(1.06);
-  filter: drop-shadow(0 12px 26px rgba(250, 204, 21, 0.36));
+  transform: scale(1.045);
+  filter: drop-shadow(0 12px 26px rgba(250, 204, 21, 0.34));
 }
 
 .vcs-creature-svg.is-reacting { animation: ss-bounce 0.48s ease !important; }
@@ -964,7 +986,8 @@ html.vcs-reduced-motion .ss-bar-fill::after {
   .ss-nav-btn { padding: 0.38rem 0.7rem; font-size: 0.8rem; min-height: 36px; }
   .ss-main { padding-top: 0.65rem; padding-bottom: 1.25rem; }
   .ss-creature-stage { padding: 0.55rem; }
-  .ss-creature-stage svg { max-width: 172px; max-height: 172px; }
+  .ss-creature-stage svg,
+  .ss-creature-stage .vcs-creature-canvas-host { max-width: 196px; max-height: 196px; }
   .ss-card { padding: 0.85rem 1rem; }
 }
 

@@ -1210,6 +1210,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     const geoSlot = profile.creatures?.geo;
     const geoName = geoSlot?.customName || getCreatureDisplayName("geo", geoSlot);
 
+    window.VCS_CREATURE_CANVAS_REGISTRY?.destroyAllIn(hostEl);
     hostEl.innerHTML = `
       ${datalist}
       <div class="ss-geo-layout">
@@ -1235,6 +1236,7 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
       </div>
     `;
 
+    window.VCS_CREATURE_CANVAS_REGISTRY?.mountAll(hostEl);
     wireEvents();
   }
 

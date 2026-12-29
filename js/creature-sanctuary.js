@@ -68,8 +68,8 @@ import {
   recordActivityCompletion
 } from "./ss-rewards.js?v=17";
 
-import { mountGeoZoneArena } from "./ss-geo-arena.js?v=19";
-import { mountBossArena } from "./ss-boss-arena.js?v=19";
+import { mountGeoZoneArena } from "./ss-geo-arena.js?v=21";
+import { mountBossArena } from "./ss-boss-arena.js?v=21";
 import { loadContentManifest, drawFreshItems, drawQuizArchiveItems, markItemServed } from "./ss-content-engine.js?v=17";
 
 const SESSION_KEY = "vcs_ss_v3_session";
@@ -211,6 +211,8 @@ const state = {
   pzSubmitted: false,
   /* Creature Sanctum */
   sanctumCreatureId: "geo",
+  sanctumPreviewStage: null,
+  sanctumPreviewBranch: null,
   /* Trophy Room & Shop */
   trophyShopSub: "trophy",
   shopCategory: "all",
@@ -443,6 +445,7 @@ function navigateTab(nextTab, { pushHistory = true, skipTransition = false } = {
   const valid = VALID_TABS.includes(nextTab) ? nextTab : "hub";
   clearPrimaryLockTimer();
   fxStage.onRouteExit();
+  window.VCS_CREATURE_CANVAS_REGISTRY?.destroyAllIn(document.getElementById("vcs-app-root"));
   state.tab = valid;
   if (valid === "exp" && state.expMode === "quickcheck" && !state.qcPool.length) {
     startQuickCheckRound();
@@ -472,6 +475,7 @@ function celebrateReward(res) {
   const cy = typeof window !== "undefined" ? window.innerHeight * 0.45 : 360;
   if (res.evolved) {
     fxStage.triggerEvolutionBurst(cx, cy);
+    window.VCS_CREATURE_CANVAS_REGISTRY?.triggerAllEvolve(document.getElementById("vcs-app-root"));
     synthAudio.playFanfare();
   } else if (res.mysteryRelic || res.earnedHalo || (res.newlyUnlockedRelics && res.newlyUnlockedRelics.length)) {
     fxStage.triggerShockwave(cx, cy, "#c084fc", 260);
@@ -1254,6 +1258,43 @@ function renderCreatureSanctum() {
         </div>
       </div>
 
+      ${(() => {
+        const pvStage = state.sanctumPreviewStage || cSlot.stage;
+        const pvBranchKey = state.sanctumPreviewBranch || cSlot.branch || "A";
+        const pvBranchObj = pvStage >= 4 ? (cMeta.branches[pvBranchKey] || cMeta.branches.A) : null;
+        const pvFormName = pvStage === 5 && pvBranchObj
+          ? pvBranchObj.mythicName
+          : pvStage === 4 && pvBranchObj
+            ? pvBranchObj.name
+            : (cMeta.stages.find((s) => s.stage === pvStage)?.name || dispName);
+        const heroCanvas = engine
+          ? engine.renderCreatureSvg(cId, {
+              stage: pvStage, branch: pvBranchObj, biomeSkin: cSlot.biomeSkin,
+              equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
+              halos: p.halos, displayName: pvFormName, width: 210, height: 210, lod: "hero"
+            })
+          : "";
+        return `
+          <div class="ss-creature-stage ss-hero-glass" style="margin-bottom:0.95rem;padding:0.85rem 1rem;">
+            <div style="display:flex;align-items:center;justify-content:center;gap:1.25rem;flex-wrap:wrap;width:100%;">
+              ${heroCanvas}
+              <div style="flex:1;min-width:220px;max-width:440px;text-align:left;">
+                <span class="ss-kicker">Live Sanctum Showcase · Tap Creature to Pet</span>
+                <h4 style="margin:0.1rem 0 0.25rem;font-size:1.12rem;color:#fde047;">${esc(pvFormName)} <span style="font-size:0.78rem;color:var(--ss-muted);">(Stage ${pvStage}${pvStage >= 4 ? pvBranchKey : ""})</span></h4>
+                <p style="margin:0 0 0.65rem;font-size:0.8rem;color:var(--ss-muted);line-height:1.45;">${esc(cMeta.tooltipLore)}</p>
+                <div class="ss-chip-row" style="margin-bottom:0;">
+                  <button type="button" class="ss-chip ${!state.sanctumPreviewStage ? "is-active" : ""}" data-sanctum-preview="current">My Stage (${cSlot.stage})</button>
+                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 1 ? "is-active" : ""}" data-sanctum-preview="1:A">Stage 1</button>
+                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 3 ? "is-active" : ""}" data-sanctum-preview="3:A">Stage 3</button>
+                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 5 && state.sanctumPreviewBranch === "A" ? "is-active" : ""}" data-sanctum-preview="5:A">Stage 5A</button>
+                  <button type="button" class="ss-chip ${state.sanctumPreviewStage === 5 && state.sanctumPreviewBranch === "B" ? "is-active" : ""}" data-sanctum-preview="5:B">Stage 5B</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      })()}
+
       <div class="ss-roadmap">
         ${cMeta.stages.map((st) => {
           const unlocked = cSlot.stage >= st.stage;
@@ -1261,7 +1302,7 @@ function renderCreatureSanctum() {
           const stSvg = engine
             ? engine.renderCreatureSvg(cId, {
                 stage: st.stage, silhouette: !unlocked, biomeSkin: cSlot.biomeSkin,
-                branch: st.stage >= 4 ? branchObj : null, width: 92, height: 92, lod: "card"
+                branch: st.stage >= 4 ? (branchObj || cMeta.branches.A) : null, width: 96, height: 96, lod: "card"
               })
             : "";
           const stLabel = st.stage === 4 && branchObj
@@ -1270,7 +1311,7 @@ function renderCreatureSanctum() {
               ? branchObj.mythicName
               : st.name;
           return `
-            <div class="ss-roadmap-step ${unlocked ? "is-unlocked" : ""} ${isCur ? "is-current" : ""}">
+            <div class="ss-roadmap-step ${unlocked ? "is-unlocked" : ""} ${isCur ? "is-current" : ""}" data-sanctum-preview="${st.stage}:${cSlot.branch || "A"}" style="cursor:pointer;">
               <div style="font-weight:800;color:${unlocked ? "#fde047" : "var(--ss-muted)"};margin-bottom:0.25rem;">Stage ${st.stage}</div>
               ${stSvg}
               <strong style="display:block;margin:0.2rem 0 0.15rem;">${esc(stLabel)}</strong>
@@ -1289,24 +1330,24 @@ function renderCreatureSanctum() {
             const brS4Svg = engine
               ? engine.renderCreatureSvg(cId, {
                   stage: 4, branch: br, biomeSkin: cSlot.biomeSkin,
-                  width: 84, height: 84, lod: "card"
+                  width: 96, height: 96, lod: "card"
                 })
               : "";
             const brS5Svg = engine
               ? engine.renderCreatureSvg(cId, {
                   stage: 5, branch: br, biomeSkin: cSlot.biomeSkin,
-                  width: 84, height: 84, lod: "card"
+                  width: 104, height: 104, lod: "card"
                 })
               : "";
             return `
               <div class="ss-card" style="padding:0.8rem;border-color:${chosen ? br.color : "var(--ss-border)"};">
                 <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-bottom:0.45rem;">
-                  <div style="text-align:center;">
+                  <div style="text-align:center;cursor:pointer;" data-sanctum-preview="4:${bk}">
                     ${brS4Svg}
                     <div style="font-size:0.66rem;color:var(--ss-muted);">Stage 4${bk}</div>
                   </div>
                   <span style="color:var(--ss-muted);font-weight:800;">&rarr;</span>
-                  <div style="text-align:center;">
+                  <div style="text-align:center;cursor:pointer;" data-sanctum-preview="5:${bk}">
                     ${brS5Svg}
                     <div style="font-size:0.66rem;color:#fde047;font-weight:700;">Stage 5${bk}</div>
                   </div>
@@ -1727,6 +1768,7 @@ async function ensureBossDataLoaded() {
 function render() {
   const root = document.getElementById("vcs-app-root");
   if (!root) return;
+  window.VCS_CREATURE_CANVAS_REGISTRY?.destroyAllIn(root);
 
   if (!state.profile) {
     fxStage.setMood("CINEMA");
@@ -2316,7 +2358,27 @@ function render() {
 
   /* Creature Sanctum Handlers */
   root.querySelectorAll("[data-sanctum-select]").forEach((card) => {
-    card.addEventListener("click", () => { state.sanctumCreatureId = card.dataset.sanctumSelect; render(); });
+    card.addEventListener("click", () => {
+      state.sanctumCreatureId = card.dataset.sanctumSelect;
+      state.sanctumPreviewStage = null;
+      state.sanctumPreviewBranch = null;
+      render();
+    });
+  });
+  root.querySelectorAll("[data-sanctum-preview]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.sanctumPreview;
+      if (val === "current") {
+        state.sanctumPreviewStage = null;
+        state.sanctumPreviewBranch = null;
+      } else {
+        const [stStr, brStr] = val.split(":");
+        state.sanctumPreviewStage = Math.max(1, Math.min(5, Number(stStr) || 1));
+        state.sanctumPreviewBranch = brStr === "B" ? "B" : "A";
+      }
+      synthAudio.playClick();
+      render();
+    });
   });
   root.querySelector("#sanctum-rename-btn")?.addEventListener("click", async () => {
     const raw = (root.querySelector("#sanctum-rename-input")?.value || "").trim().replace(/\s+/g, " ");

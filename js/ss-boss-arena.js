@@ -581,7 +581,9 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
   }
 
   function render() {
+    window.VCS_CREATURE_CANVAS_REGISTRY?.destroyAllIn(hostEl);
     hostEl.innerHTML = activeBoss ? renderBattle() : renderRoster();
+    window.VCS_CREATURE_CANVAS_REGISTRY?.mountAll(hostEl);
 
     hostEl.querySelectorAll("[data-challenge-boss]").forEach((btn) => {
       btn.addEventListener("click", () => {
