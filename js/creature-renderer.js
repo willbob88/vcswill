@@ -916,22 +916,67 @@
                equippedRelic, halos, silhouette, mini, lod ("hero"|"card"|"badge"),
                mirrored (boolean for Boss opponents), width, height
      ======================================================================== */
+  function escapeAttrJson(obj) {
+    return JSON.stringify(obj)
+      .replace(/&/g, "&amp;")
+      .replace(/'/g, "&#39;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   function renderCreatureSvg(creatureId, opts) {
     var o = opts || {};
     var lineageId = creatureId || "geo";
     var stage = Math.max(1, Math.min(5, Number(o.stage) || 1));
     var branchLetter = (o.branch && typeof o.branch === "object" ? o.branch.id : o.branch) || "A";
     var formId = o.formId || resolveFormId(lineageId, stage, branchLetter);
-    var sock = CREATURE_SOCKETS[formId] || CREATURE_SOCKETS.geo_s1;
-    var pal = getPalette(lineageId, o.biomeSkin || "default");
     var silhouette = Boolean(o.silhouette);
     var mini = Boolean(o.mini);
     var width = Number(o.width) || (mini ? 48 : 200);
     var height = Number(o.height) || (mini ? 48 : 200);
-    var lod = o.lod || (mini || width <= 79 ? "badge" : width < 180 ? "card" : "hero");
-    var sw = lod === "badge" ? 9.5 : lod === "card" ? 6.5 : 5.2;
+    var lod = o.lod || (mini || width <= 79 ? "badge" : width < 175 ? "card" : "hero");
     var halos = Array.isArray(o.halos) ? o.halos : [];
     var mirrored = Boolean(o.mirrored);
+    var safeAriaName = String(o.displayName || "your companion").replace(/"/g, "");
+
+    /* HiDPI Canvas2D VCSCreatureEngine primary renderer */
+    if (global.VCSCreatureEngine) {
+      var canvasCfg = {
+        lineageId: lineageId,
+        stage: stage,
+        branch: o.branch && typeof o.branch === "object"
+          ? { id: branchLetter, color: o.branch.color || null }
+          : branchLetter,
+        biomeSkin: o.biomeSkin || "default",
+        equipped: o.equipped || null,
+        equippedRelic: o.equippedRelic
+          ? (typeof o.equippedRelic === "object" ? { id: o.equippedRelic.id, color: o.equippedRelic.color } : o.equippedRelic)
+          : null,
+        halos: halos.slice(0, 6).map(function (h) { return { color: (h && h.color) || "#FDE047" }; }),
+        silhouette: silhouette,
+        mirrored: mirrored,
+        interactive: !silhouette && lod !== "badge",
+        width: width,
+        height: height,
+        lod: lod
+      };
+      var interactiveAttrCanvas = (!silhouette && lod !== "badge")
+        ? ' data-vcs-creature-interactive="true" data-creature-id="' + lineageId + '" data-form-id="' + formId + '" data-lod="' + lod + '" role="button" tabindex="0" aria-label="Tap ' + safeAriaName + ' to interact"'
+        : ' data-creature-id="' + lineageId + '" data-form-id="' + formId + '" data-lod="' + lod + '" aria-hidden="true"';
+
+      return (
+        '<div class="vcs-creature-svg vcs-creature-canvas-host ' + (silhouette ? "is-silhouette" : "vcs-creature-alive") + (lod === "badge" ? " is-mini" : "") + '"' +
+          interactiveAttrCanvas +
+          ' data-vcs-creature-canvas=\'' + escapeAttrJson(canvasCfg) + '\'' +
+          ' style="width:' + width + 'px;height:' + height + 'px;">' +
+          '<canvas class="vcs-creature-canvas" width="' + width + '" height="' + height + '"></canvas>' +
+        '</div>'
+      );
+    }
+
+    var sock = CREATURE_SOCKETS[formId] || CREATURE_SOCKETS.geo_s1;
+    var pal = getPalette(lineageId, o.biomeSkin || "default");
+    var sw = lod === "badge" ? 9.5 : lod === "card" ? 6.5 : 5.2;
 
     var inst = "i" + (++instanceCounter);
     var ids = {
@@ -988,7 +1033,6 @@
       renderSingleAnimeEye("eye_R", sock.eye_R, pal, stage, lod, silhouette, flaming, ids.iris);
 
     var mirrorTransform = mirrored ? ' transform="translate(400 0) scale(-1 1)"' : "";
-    var safeAriaName = String(o.displayName || "your companion").replace(/"/g, "");
     var interactiveAttr = (!silhouette && lod !== "badge")
       ? ' data-vcs-creature-interactive="true" data-creature-id="' + lineageId + '" data-form-id="' + formId + '" data-lod="' + lod + '" role="button" tabindex="0" aria-label="Tap ' + safeAriaName + ' to interact"'
       : ' data-form-id="' + formId + '" data-lod="' + lod + '" aria-hidden="true"';
@@ -1071,6 +1115,9 @@
   /* Pause offscreen creature animations via IntersectionObserver (Chromebook 60fps guard) */
   var activeCreatureObserver = null;
   function observeCreatureAnimations(rootEl) {
+    if (global.VCS_CREATURE_CANVAS_REGISTRY && typeof global.VCS_CREATURE_CANVAS_REGISTRY.mountAll === "function") {
+      global.VCS_CREATURE_CANVAS_REGISTRY.mountAll(rootEl);
+    }
     if (typeof IntersectionObserver === "undefined" || !rootEl) return;
     if (activeCreatureObserver) {
       try { activeCreatureObserver.disconnect(); } catch (_) {}
@@ -1173,6 +1220,8 @@
     getStageFromXp: getStageFromXp,
     renderFlyingTurtleSvg: renderFlyingTurtleSvg,
     renderCreatureSvg: renderCreatureSvg,
+    mountCreatures: function (rootEl) { return global.VCS_CREATURE_CANVAS_REGISTRY ? global.VCS_CREATURE_CANVAS_REGISTRY.mountAll(rootEl) : 0; },
+    destroyCreatures: function (rootEl) { if (global.VCS_CREATURE_CANVAS_REGISTRY) global.VCS_CREATURE_CANVAS_REGISTRY.destroyAllIn(rootEl); },
     triggerCreatureReaction: triggerCreatureReaction,
     observeCreatureAnimations: observeCreatureAnimations,
     setStaticFogLevel: setStaticFogLevel,
