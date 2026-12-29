@@ -46,6 +46,7 @@ export const QUALITY_TIERS = {
 const TIER_ORDER = ["Ultra", "High", "Balanced", "Eco"];
 const LS_QUALITY_KEY = "vcs_gfx_quality_mode";
 const LS_CALM_KEY = "vcs_gfx_calm_fx";
+const LS_A11Y_KEY = "vcs_a11y_v1";
 const LS_POWER_KEY = "vcs_gfx_max_gpu_cinema";
 
 export function clampDeltaSeconds(rawDtSeconds) {
@@ -76,7 +77,7 @@ export class QualityGovernor {
     this.onTierChange = typeof opts.onTierChange === "function" ? opts.onTierChange : () => {};
     this.onStepDownNotice = typeof opts.onStepDownNotice === "function" ? opts.onStepDownNotice : () => {};
     this.manualMode = this._readStorage(LS_QUALITY_KEY, "Auto");
-    this.calmFx = this._readStorage(LS_CALM_KEY, "false") === "true";
+    this.calmFx = this._readSharedReducedMotion();
     this.maxGpuCinema = this._readStorage(LS_POWER_KEY, "false") === "true";
     this.activeTierId = this._resolveInitialTier();
     this.emaFrameMs = 16.67;
@@ -86,6 +87,7 @@ export class QualityGovernor {
     this.isHidden = typeof document !== "undefined" ? Boolean(document.hidden) : false;
     this.isIdle = false;
     this._applyCalmClass();
+    this._bindReducedMotionSync();
   }
 
   _readStorage(key, fallback) {
@@ -103,6 +105,44 @@ export class QualityGovernor {
     } catch { /* ignore private browsing quota */ }
   }
 
+  _readSharedReducedMotion() {
+    try {
+      const a11yRaw = this._readStorage(LS_A11Y_KEY, null);
+      if (a11yRaw) {
+        const parsed = JSON.parse(a11yRaw);
+        if (typeof parsed?.reducedMotion === "boolean") {
+          this._writeStorage(LS_CALM_KEY, parsed.reducedMotion);
+          return parsed.reducedMotion;
+        }
+      }
+    } catch { /* ignore */ }
+    return this._readStorage(LS_CALM_KEY, "false") === "true";
+  }
+
+  _writeSharedReducedMotion(enabled) {
+    const flag = Boolean(enabled);
+    this._writeStorage(LS_CALM_KEY, flag);
+    try {
+      if (typeof localStorage !== "undefined") {
+        const raw = localStorage.getItem(LS_A11Y_KEY);
+        const prefs = raw ? JSON.parse(raw) : { dyslexia: false, highContrast: false, reducedMotion: false };
+        prefs.reducedMotion = flag;
+        localStorage.setItem(LS_A11Y_KEY, JSON.stringify(prefs));
+      }
+    } catch { /* ignore */ }
+  }
+
+  _bindReducedMotionSync() {
+    if (typeof window === "undefined") return;
+    window.addEventListener("vcs:reduced-motion-changed", (ev) => {
+      if (ev?.detail?.source === "governor") return;
+      const next = Boolean(ev?.detail?.enabled);
+      if (next !== this.calmFx) {
+        this.setCalmFx(next, { emit: false });
+      }
+    });
+  }
+
   _resolveInitialTier() {
     if (this.calmFx) return "Eco";
     if (this.manualMode && QUALITY_TIERS[this.manualMode]) return this.manualMode;
@@ -112,6 +152,10 @@ export class QualityGovernor {
   _applyCalmClass() {
     if (typeof document !== "undefined" && document.documentElement) {
       document.documentElement.classList.toggle("vcs-calm-fx", this.calmFx);
+      document.documentElement.classList.toggle("vcs-reduced-motion", this.calmFx);
+      if (document.body) {
+        document.body.classList.toggle("is-calm-mode", this.calmFx);
+      }
     }
   }
 
@@ -139,14 +183,21 @@ export class QualityGovernor {
     }
   }
 
-  setCalmFx(enabled) {
+  setCalmFx(enabled, { emit = true } = {}) {
     this.calmFx = Boolean(enabled);
-    this._writeStorage(LS_CALM_KEY, this.calmFx);
+    this._writeSharedReducedMotion(this.calmFx);
     this._applyCalmClass();
     const next = this._resolveInitialTier();
     if (next !== this.activeTierId) {
       this.activeTierId = next;
       this.onTierChange(this.getTierConfig());
+    }
+    if (emit && typeof window !== "undefined") {
+      try {
+        window.dispatchEvent(new CustomEvent("vcs:reduced-motion-changed", {
+          detail: { enabled: this.calmFx, source: "governor" }
+        }));
+      } catch { /* ignore */ }
     }
   }
 

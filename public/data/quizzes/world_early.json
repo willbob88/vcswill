@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "primary_domain": "world_early",
-  "count": 30,
+  "count": 35,
   "items": [
     {
       "id": "qc-we-1",
@@ -908,6 +908,161 @@
       ],
       "answerIndex": 0,
       "explain": "Comparative religion highlights both distinct theological beliefs and shared human ethical commitments.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "exp-g8-his-007",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "comparative_religion"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "C3 / OER Expansion",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "What shared historical role did monasteries, madrasas, and Buddhist sanghas often play across Afro-Eurasia?",
+      "choices": [
+        "They served as hubs for preserving texts, educating scholars, and aiding travelers.",
+        "They prohibited all written manuscripts and discouraged cross-cultural learning.",
+        "They functioned strictly as royal naval shipyards along oceanic trade routes.",
+        "They operated only inside capital cities and avoided rural farming communities."
+      ],
+      "answerIndex": 0,
+      "explain": "Look beyond doctrine to see their practical civic and educational roles.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h2",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "How many years separate the founding of Rome's Republic (509 BCE) from the building of the Great Pyramid (2560 BCE)?",
+      "choices": [
+        "2,051 years—subtract the smaller BCE year from the larger BCE year.",
+        "3,069 years—add both BCE dates together because they precede the Common Era.",
+        "2,051 years, with Rome's Republic occurring two millennia earlier than the Great Pyramid.",
+        "509 years, because ancient BCE timelines reset every thousand years automatically."
+      ],
+      "answerIndex": 0,
+      "explain": "When both dates are BCE, subtract to find the span (2560 − 509 = 2,051 years), with the larger BCE number earlier.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h6",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "geo"
+      ],
+      "subfield_tags": [
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why did early farming communities arise independently along the Nile, Tigris-Euphrates, Indus, and Yellow rivers?",
+      "choices": [
+        "Seasonal river silt renewed fertile soils while freshwater supported irrigation and boat transport.",
+        "River valleys had zero floods, droughts, or insects anywhere in the ancient world.",
+        "Every ancient river flowed directly into the same inland Mediterranean sea basin.",
+        "Early hunters could only craft stone tools near sandy river beaches."
+      ],
+      "answerIndex": 0,
+      "explain": "Alluvial silt, irrigation water, and water transport made major river valleys natural cradles of early agriculture.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h8",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "archaeology"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "In a RACE response about why ancient Mesopotamians invented cuneiform writing, which element is missing if a student writes only a topic sentence and a quote?",
+      "choices": [
+        "The 'E' (Explain)—unpacking in your own words how the quote proves accounting needs sparked writing.",
+        "The 'R' (Restate)—since quotes always count as restating the question automatically.",
+        "A Bibliography page, because every short paragraph requires five separate reference books.",
+        "Personal opinions stating whether clay tablets looked cooler than Egyptian papyrus scrolls."
+      ],
+      "answerIndex": 0,
+      "explain": "Without 'E' (Explain), your citation floats unanalyzed—always explain HOW your proof answers the prompt.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e8-h1",
+      "primary_domain": "world_early",
+      "secondary_domains": [
+        "econ_inquiry"
+      ],
+      "subfield_tags": [
+        "archaeology",
+        "demography_urban",
+        "cultural_media_history"
+      ],
+      "grade_bands": [
+        8
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "Why should a historian read a conqueror's victory stele alongside a conquered city's tax records or letters?",
+      "choices": [
+        "Corroborating competing vantage points corrects royal propaganda and exposes lived civilian realities.",
+        "Conquerors' stone inscriptions are always 100% fictional and never list real dates or kings.",
+        "Combining two sources eliminates the need to check who wrote each document or why.",
+        "Tax records were written exclusively by foreign travelers who never entered conquered cities."
+      ],
+      "answerIndex": 0,
+      "explain": "Pairing official propaganda with everyday administrative records catches spin and fills out the human picture.",
       "needs_teacher_review": false,
       "quality_flags": []
     }

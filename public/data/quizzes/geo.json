@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "primary_domain": "geo",
-  "count": 45,
+  "count": 46,
   "items": [
     {
       "id": "qc-geo-1",
@@ -1363,6 +1363,39 @@
       ],
       "answerIndex": 0,
       "explain": "Waiting for seasonal wind reversals created vibrant multicultural merchant quarters where languages, religions, and maritime technologies blended.",
+      "needs_teacher_review": false,
+      "quality_flags": []
+    },
+    {
+      "id": "e6-h7",
+      "primary_domain": "geo",
+      "secondary_domains": [
+        "us_conflict"
+      ],
+      "subfield_tags": [
+        "historiography_oral",
+        "cultural_media_history",
+        "environmental_history"
+      ],
+      "grade_bands": [
+        6
+      ],
+      "bloom_level": 2,
+      "c3_dimension": "D2",
+      "provenance": {
+        "source_name": "VCS Social Studies Archive",
+        "license": "Open Educational Resource",
+        "canonical_url": "https://vcswill.com/"
+      },
+      "prompt": "A biography of Abenaki basketmaker Jeanne Brink explains how ash-splint weaving preserves language, ecology, and community memory. What is the Main Idea?",
+      "choices": [
+        "Traditional Abenaki basketry sustains ecological knowledge, cultural memory, and community identity across generations.",
+        "Black ash trees grow in damp Vermont wetlands near slow-moving woodland streams.",
+        "Traditional Native American art forms and natural woodworking skills in New England.",
+        "Jeanne Brink taught many basketmaking workshops at Vermont museums and schools."
+      ],
+      "answerIndex": 0,
+      "explain": "The main idea unifies all key details into one complete claim rather than naming a single fact or topic.",
       "needs_teacher_review": false,
       "quality_flags": []
     }

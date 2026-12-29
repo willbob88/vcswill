@@ -12,7 +12,7 @@
    ========================================================================== */
 
 import { SHADER_LIST, SHARED_VERT_GLSL } from "./shaders.js";
-import { QualityGovernor, clampDeltaSeconds } from "./qualityGovernor.js";
+import { QualityGovernor, clampDeltaSeconds } from "./qualityGovernor.js?v=19";
 import { bakeProceduralTexturesSync } from "./textureWorker.js";
 
 const PIXI_CDN_URL = "https://cdn.jsdelivr.net/npm/pixi.js@8/dist/pixi.min.mjs";

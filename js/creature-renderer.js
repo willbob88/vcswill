@@ -398,162 +398,424 @@
     var isB = branchLetter === "B";
     var hx = (sock.eye_L.x + sock.eye_R.x) * 0.5 - 4;
     var hy = (sock.eye_L.y + sock.eye_R.y) * 0.5 - 4;
-    var headRx = stage === 1 ? 62 : stage === 2 ? 52 : stage === 3 ? 44 : stage === 4 ? 38 : 34;
-    var headRy = stage === 1 ? 54 : stage === 2 ? 45 : stage === 3 ? 38 : stage === 4 ? 33 : 30;
-    var rimW = lod === "badge" ? 0 : 3.2;
-
+    var headRx = stage === 1 ? 56 : stage === 2 ? 48 : stage === 3 ? 42 : stage === 4 ? 36 : 33;
+    var headRy = stage === 1 ? 48 : stage === 2 ? 41 : stage === 3 ? 36 : stage === 4 ? 31 : 28;
+    var rimW = lod === "badge" ? 0 : 3.0;
     var out = "";
 
-    /* --- LAYER 1: FAR WING / TAIL / CELESTIAL RIBBONS (Behind Body) --- */
-    out += '<g class="vcs-wing-flap">';
-    if (stage === 1) {
-      /* Tiny cute butterfly-dragon / chick wing buds */
-      out += '<path d="M168 232 C126 190, 96 204, 114 236 C132 248, 152 248, 168 242 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
-    } else if (stage === 2) {
-      /* Agile swept juvenile wings / scarf-fins */
-      out += '<path d="M174 214 C112 146, 62 162, 82 214 C106 206, 126 218, 116 238 C144 232, 162 230, 178 228 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
-      out += '<path d="M236 206 C284 156, 326 172, 306 210 C286 204, 268 212, 246 216 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
-    } else if (stage === 3) {
-      /* Heroic sweeping anime dragon / griffin / sail wings */
-      out += '<path d="M176 196 C104 96, 32 108, 44 176 C76 164, 98 180, 82 212 C118 202, 148 206, 178 214 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
-      out += '<path d="M240 190 C306 112, 366 132, 344 188 C316 180, 294 190, 254 202 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.85"/>';
-    } else if (stage === 4) {
-      if (!isB) {
-        /* Branch A (Heavy Armored / Crystal / Radiant Scroll Wings) */
-        out += '<path d="M174 186 C90 66, 16 84, 30 164 C66 146, 94 166, 72 208 C116 196, 146 204, 180 212 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
-        out += '<path d="M242 178 C318 82, 384 106, 358 176 C324 164, 296 180, 256 196 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.86"/>';
-      } else {
-        /* Branch B (Elongated Ribbon-Sail / Pennant / Ethereal Feathered Wings) */
-        out += '<path d="M174 186 C86 82, 20 128, 36 206 C76 178, 108 196, 96 238 C134 218, 158 214, 182 214 Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
-        out += '<path d="M242 178 C326 96, 386 148, 356 212 C322 190, 292 200, 256 202 Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.86"/>';
-      }
-    } else {
-      /* Stage 5 Mythic Sovereign: Colossal Layered Celestial Wings + Billowing Ribbons */
-      var wFill5 = isB ? accentFill : wingFill;
-      out += '<path d="M172 176 C76 34, 8 64, 22 158 C62 138, 92 162, 64 214 C112 198, 146 206, 182 214 Z" fill="' + wFill5 + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
-      out += '<path d="M244 168 C332 54, 392 94, 368 178 C332 160, 300 178, 258 194 Z" fill="' + wFill5 + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
-      if (!silhouette && lod === "hero") {
-        out += '<path d="M52 264 C116 296, 286 296, 354 252 C326 286, 266 314, 198 310 C130 306, 78 292, 52 264 Z" fill="' + pal.rim + '" opacity="0.34"/>';
-      }
-    }
-    out += '</g>';
-
-    /* --- LAYER 2: S-CURVED FLOWING TAIL (3/4 Depth) --- */
-    out += '<g class="vcs-tail-sway">';
-    if (lineageId === "world_early") {
-      /* Kitsune / Kirin lush multi-tails */
-      var tailCount = stage === 1 ? 1 : stage === 2 ? 2 : stage === 3 ? 3 : stage === 4 ? (isB ? 2 : 5) : (isB ? 3 : 7);
-      for (var ti = 0; ti < tailCount; ti++) {
-        var ang = -36 + (ti * (72 / Math.max(1, tailCount - 1 || 1)));
-        out += '<path d="M158 268 C88 264, 48 192, 86 138 C108 176, 128 212, 166 244 Z" fill="' + (ti % 2 === 0 ? accentFill : wingFill) + '" stroke="' + ink + '" stroke-width="' + (sw * 0.85).toFixed(1) + '" transform="rotate(' + ang.toFixed(0) + ' 164 258)"/>';
-      }
-    } else {
-      /* Serpentine S-curve dragon / griffin / stag / lynx tail */
-      out += '<path d="M156 266 C92 276, 56 232, 76 184 C92 152, 122 156, 114 184 C102 214, 124 242, 168 248 Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
-      if (!silhouette) {
-        out += '<path d="M74 182 C84 156, 108 156, 108 178 C96 172, 84 178, 74 182 Z" fill="' + accentFill + '"/>';
-      }
-    }
-    out += '</g>';
-
-    /* --- LAYER 3: 3/4 TORSO, SHELL / MANE / BREASTPLATE & LIMBS --- */
-    var bodyTopY = stage === 1 ? 228 : stage === 2 ? 202 : stage === 3 ? 176 : stage === 4 ? 160 : 144;
-    var bodyBotY = stage === 1 ? 316 : stage === 2 ? 320 : stage === 3 ? 322 : stage === 4 ? 324 : 318;
-    var bodyPath = "M154 " + (bodyTopY + 26) +
-      " C142 " + (bodyTopY + 72) + ", 158 " + bodyBotY + ", 206 " + bodyBotY +
-      " C258 " + bodyBotY + ", 274 " + (bodyTopY + 68) + ", 256 " + (bodyTopY + 18) +
-      " C244 " + (bodyTopY - 8) + ", 174 " + (bodyTopY - 6) + ", 154 " + (bodyTopY + 26) + " Z";
-
-    /* Pass 1: Base Gradient Body */
-    out += '<path d="' + bodyPath + '" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
-
-    /* Pass 2: Hard 2-Tone Cel-Shadow on Lower-Right Underside */
-    if (!silhouette) {
-      out += '<path d="M168 ' + (bodyBotY - 26) + ' C198 ' + (bodyBotY - 6) + ', 244 ' + (bodyBotY - 12) + ', 258 ' + (bodyTopY + 34) + ' C266 ' + (bodyBotY - 20) + ', 246 ' + bodyBotY + ', 204 ' + bodyBotY + ' C182 ' + bodyBotY + ', 166 ' + (bodyBotY - 10) + ', 168 ' + (bodyBotY - 26) + ' Z" fill="' + pal.shadow + '" opacity="0.52"/>';
-      /* Pass 3: High-Contrast Rim Light Arc on Upper-Left */
-      if (rimW > 0) {
-        out += '<path d="M160 ' + (bodyTopY + 46) + ' C156 ' + (bodyTopY + 16) + ', 178 ' + (bodyTopY + 2) + ', 214 ' + (bodyTopY + 4) + '" fill="none" stroke="' + pal.rim + '" stroke-width="' + rimW + '" stroke-linecap="round" opacity="0.82"/>';
-      }
-      /* Pass 4: Soft Inner Belly Tone */
-      out += '<path d="M188 ' + (bodyTopY + 28) + ' C182 ' + (bodyBotY - 28) + ', 206 ' + (bodyBotY - 14) + ', 234 ' + (bodyBotY - 24) + ' C248 ' + (bodyBotY - 44) + ', 244 ' + (bodyTopY + 24) + ', 226 ' + (bodyTopY + 18) + ' C210 ' + (bodyTopY + 16) + ', 196 ' + (bodyTopY + 20) + ', 188 ' + (bodyTopY + 28) + ' Z" fill="' + creamFill + '" opacity="0.92"/>';
-    }
-
-    /* Lineage-Specific Signature Back/Chest Regalia */
+    /* ======================================================================
+       1. GEO LINEAGE — SKY-TURTLE DRAGON (Pebble-Terra -> Cartographer Leviathan)
+       Domed hexagonal tortoise shell + sky-wings + smooth turtle-dragon head
+       (ZERO bunny/fox ears!) + webbed flippers & compass-star shell scutes
+       ====================================================================== */
     if (lineageId === "geo") {
-      /* Domed Compass-Star Dragon-Turtle Shell */
-      out += '<path d="M138 ' + (bodyTopY + 48) + ' C132 ' + (bodyTopY - 10) + ', 224 ' + (bodyTopY - 22) + ', 242 ' + (bodyTopY + 34) + ' C216 ' + (bodyTopY + 60) + ', 162 ' + (bodyTopY + 64) + ', 138 ' + (bodyTopY + 48) + ' Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      var shCx = stage === 1 ? 168 : stage === 2 ? 166 : stage === 3 ? 164 : 162;
+      var shCy = stage === 1 ? 268 : stage === 2 ? 250 : stage === 3 ? 232 : stage === 4 ? 218 : 204;
+      var shRx = stage === 1 ? 66 : stage === 2 ? 78 : stage === 3 ? 88 : stage === 4 ? 96 : 102;
+      var shRy = stage === 1 ? 48 : stage === 2 ? 54 : stage === 3 ? 60 : stage === 4 ? 64 : 66;
+
+      /* Progressive Sky-Turtle Wings sprouting from shell rim */
+      out += '<g class="vcs-wing-flap">';
+      if (stage === 1) {
+        /* Pebble-Terra: cute stubby sky-turtle flipper-wings */
+        out += '<path d="M148 232 C110 198, 86 212, 102 238 C118 250, 136 250, 152 246 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M206 232 C238 202, 260 214, 248 236 C236 246, 220 248, 206 244 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+      } else if (stage === 2) {
+        /* Atoll-Wyrmling: swept glider sky-fins */
+        out += '<path d="M150 216 C92 146, 48 164, 68 214 C94 206, 114 218, 106 236 C130 232, 146 232, 158 230 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M222 214 C272 162, 314 178, 294 214 C274 208, 256 216, 236 222 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+      } else if (stage === 3) {
+        /* Compass-Drake: full winged sky-turtle pinions */
+        out += '<path d="M148 198 C74 102, 20 116, 36 184 C68 170, 94 186, 78 218 C110 206, 136 210, 160 218 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M228 194 C298 114, 360 132, 338 188 C308 178, 286 190, 248 204 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.86"/>';
+      } else if (stage === 4) {
+        var w4 = isB ? accentFill : wingFill;
+        if (!isB) {
+          /* S4A Tectonic Atlas-Wyrm: craggy alpine mountain-plate dragon wings */
+          out += '<path d="M146 186 C64 72, 10 92, 24 174 C60 156, 86 176, 66 216 C106 202, 138 208, 164 214 Z" fill="' + w4 + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+          out += '<path d="M230 180 C312 86, 378 108, 354 178 C318 166, 290 182, 250 198 Z" fill="' + w4 + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+        } else {
+          /* S4B Tradewind Glider: sleek billowing catamaran sky-sail wings */
+          out += '<path d="M146 188 C68 92, 14 140, 32 214 C74 184, 106 200, 96 240 C132 218, 152 214, 168 214 Z" fill="' + w4 + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+          out += '<path d="M232 182 C322 104, 384 152, 352 216 C318 194, 286 202, 248 204 Z" fill="' + w4 + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+        }
+      } else {
+        /* S5 Cartographer Leviathan / Silk-Wind Navigator: colossal ringed celestial sky-turtle wings */
+        var w5 = isB ? accentFill : wingFill;
+        out += '<path d="M144 174 C52 38, 6 70, 18 166 C56 144, 88 170, 62 220 C106 204, 138 210, 168 216 Z" fill="' + w5 + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M236 168 C332 52, 392 94, 366 182 C328 162, 296 180, 254 196 Z" fill="' + w5 + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.9"/>';
+        out += '<ellipse cx="182" cy="196" rx="146" ry="38" fill="none" stroke="' + pal.accent + '" stroke-width="3.2" stroke-dasharray="18 8" transform="rotate(-12 182 196)" opacity="0.82"/>';
+      }
+      out += '</g>';
+
+      /* Turtle-Dragon Tail (short stubby tail at S1 -> long sinuous dragon tail at S3-S5) */
+      out += '<g class="vcs-tail-sway">';
+      if (stage <= 2) {
+        out += '<path d="M108 ' + (shCy + 14) + ' C76 ' + (shCy + 24) + ', 64 ' + (shCy + 4) + ', 88 ' + (shCy - 2) + ' C102 ' + (shCy + 2) + ', 112 ' + (shCy + 6) + ', 118 ' + (shCy + 14) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      } else {
+        out += '<path d="M106 ' + (shCy + 18) + ' C56 ' + (shCy + 34) + ', 36 ' + (shCy - 16) + ', 64 ' + (shCy - 46) + ' C80 ' + (shCy - 56) + ', 92 ' + (shCy - 38) + ', 80 ' + (shCy - 18) + ' C72 ' + (shCy + 4) + ', 92 ' + (shCy + 10) + ', 120 ' + (shCy + 10) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      }
+      out += '</g>';
+
+      /* Turtle Belly Plastron & Sturdy Webbed Flipper-Legs */
+      var plY = shCy + shRy * 0.56;
+      out += '<ellipse cx="' + (shCx + 10) + '" cy="' + plY + '" rx="' + (shRx * 0.92).toFixed(0) + '" ry="' + (shRy * 0.42).toFixed(0) + '" fill="' + creamFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      /* Four sturdy turtle feet/flippers */
+      out += '<path d="M' + (shCx - shRx * 0.62) + ' ' + (plY + 4) + ' C' + (shCx - shRx * 0.85) + ' ' + (plY + 34) + ', ' + (shCx - shRx * 0.38) + ' ' + (plY + 40) + ', ' + (shCx - shRx * 0.24) + ' ' + (plY + 12) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '<path d="M' + (shCx + shRx * 0.38) + ' ' + (plY + 6) + ' C' + (shCx + shRx * 0.32) + ' ' + (plY + 38) + ', ' + (shCx + shRx * 0.84) + ' ' + (plY + 40) + ', ' + (shCx + shRx * 0.86) + ' ' + (plY + 12) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+
+      /* Prominent Domed Tortoise Shell (Signature Species Silhouette!) */
+      var shLeft = shCx - shRx, shRight = shCx + shRx;
+      var shTop = shCy - shRy, shBot = shCy + shRy * 0.52;
+      out += '<path d="M' + shLeft + ' ' + shBot + ' C' + (shLeft - 6) + ' ' + (shTop - 10) + ', ' + (shRight + 4) + ' ' + (shTop - 12) + ', ' + shRight + ' ' + shBot + ' C' + (shCx + shRx * 0.4) + ' ' + (shBot + 16) + ', ' + (shCx - shRx * 0.4) + ' ' + (shBot + 16) + ', ' + shLeft + ' ' + shBot + ' Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      /* Shell Rim Band */
+      out += '<path d="M' + (shLeft - 4) + ' ' + shBot + ' Q' + shCx + ' ' + (shBot + 18) + ' ' + (shRight + 4) + ' ' + shBot + '" fill="none" stroke="' + accentFill + '" stroke-width="' + (sw + 2.2).toFixed(1) + '" stroke-linecap="round"/>';
+      /* Tectonic mountain peaks on shell for S4A/S5A */
+      if (stage >= 4 && !isB) {
+        out += '<polygon points="' + (shCx - 28) + ',' + (shTop + 6) + ' ' + (shCx - 12) + ',' + (shTop - 22) + ' ' + (shCx + 6) + ',' + (shTop + 4) + '" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + (sw * 0.75).toFixed(1) + '"/>';
+        out += '<polygon points="' + (shCx - 4) + ',' + (shTop + 4) + ' ' + (shCx + 16) + ',' + (shTop - 16) + ' ' + (shCx + 32) + ',' + (shTop + 10) + '" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + (sw * 0.75).toFixed(1) + '"/>';
+      }
       if (!silhouette) {
-        out += '<polygon points="188,' + (bodyTopY + 6) + ' 195,' + (bodyTopY + 24) + ' 212,' + (bodyTopY + 30) + ' 195,' + (bodyTopY + 36) + ' 188,' + (bodyTopY + 52) + ' 181,' + (bodyTopY + 36) + ' 164,' + (bodyTopY + 30) + ' 181,' + (bodyTopY + 24) + '" fill="' + accentFill + '"/>';
+        /* Hexagonal scute lines & Compass Rose emblem on shell */
+        out += '<polygon points="' + shCx + ',' + (shCy - 24) + ' ' + (shCx + 8) + ',' + (shCy - 6) + ' ' + (shCx + 26) + ',' + (shCy + 2) + ' ' + (shCx + 8) + ',' + (shCy + 10) + ' ' + shCx + ',' + (shCy + 28) + ' ' + (shCx - 8) + ',' + (shCy + 10) + ' ' + (shCx - 26) + ',' + (shCy + 2) + ' ' + (shCx - 8) + ',' + (shCy - 6) + '" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="2"/>';
+        if (rimW > 0) {
+          out += '<path d="M' + (shLeft + 14) + ' ' + (shCy - 8) + ' C' + (shLeft + 26) + ' ' + (shTop + 6) + ', ' + (shCx + 18) + ' ' + (shTop + 2) + ', ' + (shCx + 42) + ' ' + (shTop + 16) + '" fill="none" stroke="' + pal.rim + '" stroke-width="' + rimW + '" stroke-linecap="round" opacity="0.8"/>';
+        }
       }
       if (stage >= 3) {
-        /* Brass Longitude Ring encircling shell */
-        out += '<ellipse cx="192" cy="' + (bodyTopY + 28) + '" rx="66" ry="20" fill="none" stroke="' + pal.accent + '" stroke-width="' + (sw * 0.7).toFixed(1) + '" transform="rotate(-14 192 ' + (bodyTopY + 28) + ')"/>';
+        out += '<ellipse cx="' + shCx + '" cy="' + (shCy + 2) + '" rx="' + (shRx + 14) + '" ry="22" fill="none" stroke="' + pal.accent + '" stroke-width="' + (sw * 0.72).toFixed(1) + '" transform="rotate(-14 ' + shCx + ' ' + (shCy + 2) + ')"/>';
       }
-    } else if (lineageId === "civics") {
-      /* Golden Scale-Button Crest / Armored Griffin Breastplate */
-      out += '<path d="M188 ' + (bodyTopY + 18) + ' C206 ' + (bodyTopY + 36) + ', 228 ' + (bodyTopY + 36) + ', 246 ' + (bodyTopY + 18) + ' L234 ' + (bodyTopY + 54) + ' L217 ' + (bodyTopY + 66) + ' L200 ' + (bodyTopY + 54) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + (sw * 0.7).toFixed(1) + '"/>';
-    } else if (lineageId === "us_conflict") {
-      /* Glowing Golden Watch-Lantern hanging between antlers (S3+) or firefly lantern (S1-S2) */
-      var lx = hx + 2, ly = hy - headRy - (stage >= 3 ? 28 : 16);
-      out += '<path d="M' + (lx - 11) + ' ' + ly + ' Q' + lx + ' ' + (ly - 10) + ' ' + (lx + 11) + ' ' + ly + ' L' + (lx + 9) + ' ' + (ly + 18) + ' Q' + lx + ' ' + (ly + 24) + ' ' + (lx - 9) + ' ' + (ly + 18) + ' Z" fill="' + pal.accent + '" stroke="' + ink + '" stroke-width="' + (sw * 0.65).toFixed(1) + '"/>';
-    } else if (lineageId === "econ_inquiry") {
-      /* Refracting Crystal Heart Prism on Chest */
-      out += '<polygon points="218,' + (bodyTopY + 18) + ' 232,' + (bodyTopY + 38) + ' 218,' + (bodyTopY + 58) + ' 204,' + (bodyTopY + 38) + '" fill="' + accentFill + '" stroke="' + pal.rim + '" stroke-width="2.5"/>';
+
+      /* Curved Turtle-Dragon Neck connecting shell to head */
+      out += '<path d="M' + (shRight - 22) + ' ' + (shCy + 10) + ' C' + (shRight + 10) + ' ' + (shCy - 10) + ', ' + (hx - 24) + ' ' + (hy + headRy + 12) + ', ' + (hx - 16) + ' ' + (hy + 12) + ' L' + (hx + 16) + ' ' + (hy + 18) + ' C' + (hx + 14) + ' ' + (hy + headRy + 26) + ', ' + (shRight + 12) + ' ' + (shBot + 6) + ', ' + (shRight - 14) + ' ' + (shBot + 2) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+
+      /* Sleek Sweptback Aquatic Dragon Crest Fins ONLY at Stage 3+ (NO vertical ears at S1-S2!) */
+      if (stage >= 3) {
+        var fLen = stage === 3 ? 34 : stage === 4 ? 46 : 56;
+        out += '<g class="vcs-ear-twitch">';
+        out += '<path d="M' + (hx - headRx * 0.5) + ' ' + (hy - headRy * 0.55) + ' C' + (hx - headRx - fLen * 0.6) + ' ' + (hy - headRy * 0.9) + ', ' + (hx - headRx - fLen) + ' ' + (hy - headRy * 0.35) + ', ' + (hx - headRx - fLen * 0.4) + ' ' + (hy - headRy * 0.15) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + (sw * 0.85).toFixed(1) + '"/>';
+        out += '<path d="M' + (hx - headRx * 0.25) + ' ' + (hy - headRy * 0.85) + ' C' + (hx - headRx - fLen * 0.2) + ' ' + (hy - headRy - fLen * 0.45) + ', ' + (hx - headRx - fLen * 0.6) + ' ' + (hy - headRy - fLen * 0.2) + ', ' + (hx - headRx * 0.65) + ' ' + (hy - headRy * 0.45) + ' Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + (sw * 0.85).toFixed(1) + '"/>';
+        out += '</g>';
+      }
+
+      /* Rounded Turtle-Dragon Head with Cute Reptilian Snout */
+      var tHead = "M" + (hx - headRx * 0.92) + " " + (hy + 2) +
+        " C" + (hx - headRx * 0.92) + " " + (hy - headRy * 1.08) + ", " + (hx + headRx * 0.78) + " " + (hy - headRy * 1.06) + ", " + (hx + headRx * 1.04) + " " + (hy - 4) +
+        " C" + (hx + headRx * 1.28) + " " + (hy + 6) + ", " + (hx + headRx * 1.18) + " " + (hy + headRy * 0.78) + ", " + (hx + headRx * 0.45) + " " + (hy + headRy * 0.92) +
+        " C" + (hx - headRx * 0.55) + " " + (hy + headRy * 0.96) + ", " + (hx - headRx * 0.92) + " " + (hy + headRy * 0.52) + ", " + (hx - headRx * 0.92) + " " + (hy + 2) + " Z";
+      out += '<path d="' + tHead + '" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      if (!silhouette) {
+        out += '<path d="M' + (hx - headRx * 0.35) + ' ' + (hy + headRy * 0.34) + ' C' + (hx + 10) + ' ' + (hy + headRy * 0.24) + ', ' + (hx + headRx * 1.04) + ' ' + (hy + headRy * 0.28) + ', ' + (hx + headRx * 0.98) + ' ' + (hy + headRy * 0.58) + ' C' + (hx + headRx * 0.5) + ' ' + (hy + headRy * 0.92) + ', ' + (hx - headRx * 0.2) + ' ' + (hy + headRy * 0.88) + ', ' + (hx - headRx * 0.35) + ' ' + (hy + headRy * 0.34) + ' Z" fill="' + creamFill + '" opacity="0.9"/>';
+        if (rimW > 0) {
+          out += '<path d="M' + (hx - headRx * 0.7) + ' ' + (hy - headRy * 0.25) + ' C' + (hx - headRx * 0.45) + ' ' + (hy - headRy * 0.88) + ', ' + (hx + headRx * 0.3) + ' ' + (hy - headRy * 0.9) + ', ' + (hx + headRx * 0.65) + ' ' + (hy - headRy * 0.62) + '" fill="none" stroke="' + pal.rim + '" stroke-width="' + rimW + '" stroke-linecap="round" opacity="0.86"/>';
+        }
+        /* Cute turtle smile + nostril */
+        out += '<circle cx="' + (hx + headRx * 0.86) + '" cy="' + (hy + 6) + '" r="2.2" fill="' + ink + '"/>';
+        out += '<path d="M' + (hx + 6) + ' ' + (hy + 22) + ' Q' + (hx + 22) + ' ' + (hy + 28) + ' ' + (hx + headRx * 0.95) + ' ' + (hy + 17) + '" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/>';
+        if (stage >= 2) {
+          out += '<polygon points="' + (hx + 4) + ',' + (hy - headRy * 0.65) + ' ' + (hx + 11) + ',' + (hy - headRy * 0.42) + ' ' + (hx + 4) + ',' + (hy - headRy * 0.22) + ' ' + (hx - 3) + ',' + (hy - headRy * 0.42) + '" fill="' + pal.accent + '" stroke="#FFFFFF" stroke-width="1.5"/>';
+        }
+      }
+      return out;
     }
 
-    /* Overlapping Front & Rear Paws / Talons */
-    out += '<path d="M174 ' + (bodyBotY - 12) + ' C164 ' + (bodyBotY + 12) + ', 192 ' + (bodyBotY + 14) + ', 198 ' + (bodyBotY - 4) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
-    out += '<path d="M226 ' + (bodyBotY - 12) + ' C220 ' + (bodyBotY + 12) + ', 250 ' + (bodyBotY + 14) + ', 254 ' + (bodyBotY - 6) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+    /* ======================================================================
+       2. CIVICS LINEAGE — OWL-GRIFFIN & PHOENIX (Pip-Chime -> Constitutional Phoenix)
+       Heart-shaped owl facial disc + hooked golden raptor beak + scalloped
+       feathered bird wings + wide owl feather ear-tufts + raptor talons
+       ====================================================================== */
+    if (lineageId === "civics") {
+      var bTop = stage === 1 ? 226 : stage === 2 ? 198 : stage === 3 ? 174 : stage === 4 ? 158 : 142;
+      var bBot = stage === 1 ? 318 : stage === 2 ? 320 : stage === 3 ? 322 : 320;
 
-    /* --- LAYER 4: HEAD, EARS / HORNS / ANTLERS (3/4 Offset Snout) --- */
-    /* Ears / Horns / Antlers (Behind Head) */
-    out += '<g class="vcs-ear-twitch">';
+      /* Layered Feathered Avian / Phoenix Wings */
+      out += '<g class="vcs-wing-flap">';
+      if (stage === 1) {
+        /* Pip-Chime: round fluffy baby owl-chick wings tucked at sides */
+        out += '<path d="M156 244 C118 228, 102 264, 128 292 C142 292, 152 284, 162 276 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M244 246 C278 232, 290 264, 266 290 C254 290, 246 282, 238 274 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.9"/>';
+      } else if (stage === 2) {
+        /* Clause-Talon: spread fledgling feathered owl wings with primary notches */
+        out += '<path d="M168 214 C96 156, 52 178, 66 226 C88 216, 104 224, 92 246 C116 238, 134 242, 166 240 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M236 210 C296 160, 336 184, 316 226 C296 218, 280 226, 288 244 C268 236, 252 238, 238 236 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.9"/>';
+      } else if (stage === 3) {
+        /* Tribune-Gryph: sweeping layered griffin-owl pinions */
+        out += '<path d="M170 194 C86 98, 22 122, 34 190 C62 176, 82 186, 66 218 C92 204, 114 212, 104 236 C134 220, 152 218, 174 220 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M238 190 C316 106, 376 134, 356 196 C328 182, 308 194, 320 220 C294 208, 272 212, 242 214 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+      } else {
+        /* S4/S5: Branch A Blazing Phoenix Plumes vs Branch B Armored Griffin Eagle Pinions */
+        var cw = !isB ? accentFill : wingFill;
+        var spanTop = stage === 5 ? 36 : 70;
+        out += '<path d="M170 178 C78 ' + spanTop + ', 8 ' + (spanTop + 44) + ', 22 172 C56 154, 80 168, 60 210 C92 194, 118 206, 102 238 C136 220, 156 218, 178 218 Z" fill="' + cw + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M240 172 C328 ' + (spanTop + 12) + ', 392 ' + (spanTop + 56) + ', 368 186 C334 166, 308 182, 322 218 C294 202, 268 208, 244 210 Z" fill="' + cw + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.9"/>';
+      }
+      out += '</g>';
+
+      /* Avian Tail Feathers (fan tail for owl/griffin -> long flaming ribbon plumes for Phoenix!) */
+      out += '<g class="vcs-tail-sway">';
+      if (stage >= 4 && !isB) {
+        out += '<path d="M178 290 C128 338, 86 354, 58 326 C96 322, 134 306, 166 276 Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+        out += '<path d="M196 300 C160 356, 118 378, 94 358 C126 344, 156 326, 184 288 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+        out += '<path d="M214 304 C202 362, 178 386, 158 376 C176 352, 194 328, 206 296 Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      } else {
+        out += '<path d="M172 288 L138 334 L172 322 L192 344 L214 318 Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      }
+      out += '</g>';
+
+      /* Plump Owl / Noble Griffin-Phoenix Torso */
+      out += '<path d="M158 ' + (bTop + 26) + ' C144 ' + (bTop + 72) + ', 162 ' + bBot + ', 204 ' + bBot + ' C248 ' + bBot + ', 266 ' + (bTop + 68) + ', 250 ' + (bTop + 20) + ' C238 ' + (bTop - 4) + ', 174 ' + (bTop - 4) + ', 158 ' + (bTop + 26) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      if (!silhouette) {
+        /* Scalloped owl belly feathers / golden civic shield breastplate */
+        out += '<path d="M180 ' + (bTop + 24) + ' C174 ' + (bBot - 22) + ', 234 ' + (bBot - 22) + ', 232 ' + (bTop + 24) + ' C220 ' + (bTop + 16) + ', 192 ' + (bTop + 16) + ', 180 ' + (bTop + 24) + ' Z" fill="' + creamFill + '" opacity="0.94"/>';
+        out += '<path d="M190 ' + (bTop + 42) + ' Q206 ' + (bTop + 52) + ' 222 ' + (bTop + 42) + ' M188 ' + (bTop + 62) + ' Q206 ' + (bTop + 72) + ' 224 ' + (bTop + 62) + '" fill="none" stroke="' + pal.base + '" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>';
+        if (stage >= 3) {
+          out += '<path d="M188 ' + (bTop + 14) + ' C206 ' + (bTop + 30) + ', 226 ' + (bTop + 30) + ', 240 ' + (bTop + 14) + ' L230 ' + (bTop + 48) + ' L214 ' + (bTop + 60) + ' L198 ' + (bTop + 48) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="2.2"/>';
+        }
+      }
+
+      /* Golden Raptor Talons */
+      out += '<path d="M178 ' + (bBot - 6) + ' L168 ' + (bBot + 18) + ' M184 ' + (bBot - 4) + ' L182 ' + (bBot + 20) + ' M190 ' + (bBot - 6) + ' L196 ' + (bBot + 16) + '" stroke="' + pal.accent + '" stroke-width="5.2" stroke-linecap="round"/>';
+      out += '<path d="M222 ' + (bBot - 6) + ' L214 ' + (bBot + 18) + ' M228 ' + (bBot - 4) + ' L228 ' + (bBot + 20) + ' M234 ' + (bBot - 6) + ' L242 ' + (bBot + 16) + '" stroke="' + pal.accent + '" stroke-width="5.2" stroke-linecap="round"/>';
+
+      /* Swept Wide Owl Feather Ear-Tufts + Phoenix Crown Plume (distinctly avian, NOT bunny ears!) */
+      var tuftW = stage === 1 ? 30 : stage === 2 ? 42 : stage === 3 ? 52 : 62;
+      out += '<g class="vcs-ear-twitch">';
+      out += '<path d="M' + (hx - headRx * 0.45) + ' ' + (hy - headRy * 0.72) + ' C' + (hx - headRx - tuftW * 0.75) + ' ' + (hy - headRy * 1.1) + ', ' + (hx - headRx - tuftW * 0.55) + ' ' + (hy - headRy * 0.35) + ', ' + (hx - headRx * 0.78) + ' ' + (hy - headRy * 0.25) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      out += '<path d="M' + (hx + headRx * 0.42) + ' ' + (hy - headRy * 0.72) + ' C' + (hx + headRx + tuftW * 0.72) + ' ' + (hy - headRy * 1.08) + ', ' + (hx + headRx + tuftW * 0.52) + ' ' + (hy - headRy * 0.35) + ', ' + (hx + headRx * 0.78) + ' ' + (hy - headRy * 0.25) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      if (stage >= 3) {
+        out += '<path d="M' + (hx - 10) + ' ' + (hy - headRy + 4) + ' L' + (hx + 4) + ' ' + (hy - headRy - (stage >= 4 ? 38 : 24)) + ' L' + (hx + 16) + ' ' + (hy - headRy + 4) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + (sw * 0.85).toFixed(1) + '" stroke-linejoin="round"/>';
+      }
+      out += '</g>';
+
+      /* Round Owl / Fierce Griffin Head + Heart-Shaped Facial Disc + Hooked Beak (visible even in silhouette!) */
+      out += '<ellipse cx="' + hx + '" cy="' + hy + '" rx="' + headRx + '" ry="' + headRy + '" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      if (!silhouette) {
+        /* Signature heart-shaped owl facial disc */
+        out += '<path d="M' + (hx - headRx * 0.78) + ' ' + (hy - 4) + ' C' + (hx - headRx * 0.52) + ' ' + (hy - headRy * 0.74) + ', ' + (hx - 2) + ' ' + (hy - headRy * 0.48) + ', ' + (hx + 6) + ' ' + (hy - headRy * 0.16) + ' C' + (hx + 14) + ' ' + (hy - headRy * 0.48) + ', ' + (hx + headRx * 0.62) + ' ' + (hy - headRy * 0.74) + ', ' + (hx + headRx * 0.86) + ' ' + (hy - 4) + ' C' + (hx + headRx * 0.76) + ' ' + (hy + headRy * 0.76) + ', ' + (hx + 14) + ' ' + (hy + headRy * 0.86) + ', ' + (hx + 6) + ' ' + (hy + headRy * 0.88) + ' C' + (hx - 14) + ' ' + (hy + headRy * 0.86) + ', ' + (hx - headRx * 0.76) + ' ' + (hy + headRy * 0.76) + ', ' + (hx - headRx * 0.78) + ' ' + (hy - 4) + ' Z" fill="' + creamFill + '" opacity="0.92"/>';
+      }
+      /* Hooked Golden Raptor Beak (projects outward slightly so silhouette reads instantly as an owl/griffin!) */
+      out += '<path d="M' + (hx + 4) + ' ' + (hy + 10) + ' C' + (hx + 18) + ' ' + (hy + 4) + ', ' + (hx + 28) + ' ' + (hy + 14) + ', ' + (hx + 20) + ' ' + (hy + 28) + ' C' + (hx + 12) + ' ' + (hy + 26) + ', ' + (hx + 6) + ' ' + (hy + 20) + ', ' + (hx + 4) + ' ' + (hy + 10) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="2.6" stroke-linejoin="round"/>';
+      return out;
+    }
+
+    /* ======================================================================
+       3. WORLD_EARLY LINEAGE — FENNEC / 9-TAIL KITSUNE & STEPPE THUNDER-KIRIN
+       ====================================================================== */
+    if (lineageId === "world_early") {
+      var wTop = stage === 1 ? 232 : stage === 2 ? 204 : stage === 3 ? 178 : stage === 4 ? 162 : 146;
+      var wBot = 320;
+      /* Expanding Multi-Tail Celestial Fan (1 -> 2 -> 3 -> 5/7) */
+      out += '<g class="vcs-tail-sway">';
+      var tCount = stage === 1 ? 1 : stage === 2 ? 2 : stage === 3 ? 3 : stage === 4 ? (isB ? 2 : 5) : (isB ? 3 : 7);
+      for (var ti = 0; ti < tCount; ti++) {
+        var ang = tCount === 1 ? -14 : (-48 + (ti * (96 / (tCount - 1))));
+        out += '<path d="M162 270 C82 268, 42 186, 84 126 C110 168, 128 212, 168 244 Z" fill="' + (ti % 2 === 0 ? accentFill : wingFill) + '" stroke="' + ink + '" stroke-width="' + (sw * 0.85).toFixed(1) + '" transform="rotate(' + ang.toFixed(0) + ' 166 262)"/>';
+      }
+      out += '</g>';
+
+      /* Kirin Lightning-Antlers / Astrolabe Halo for S3+ */
+      if (stage >= 3 && isB) {
+        out += '<path d="M' + (hx - 20) + ' ' + (hy - headRy) + ' L' + (hx - 48) + ' ' + (hy - headRy - 38) + ' L' + (hx - 26) + ' ' + (hy - headRy - 48) + ' L' + (hx - 44) + ' ' + (hy - headRy - 74) + '" fill="none" stroke="#2DD4BF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>';
+        out += '<path d="M' + (hx + 16) + ' ' + (hy - headRy) + ' L' + (hx + 46) + ' ' + (hy - headRy - 34) + ' L' + (hx + 28) + ' ' + (hy - headRy - 46) + ' L' + (hx + 48) + ' ' + (hy - headRy - 70) + '" fill="none" stroke="#2DD4BF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      }
+
+      /* Lithe Vulpine Torso & Fluffy Chest Ruff */
+      out += '<path d="M158 ' + (wTop + 26) + ' C146 ' + (wTop + 72) + ', 160 ' + wBot + ', 204 ' + wBot + ' C252 ' + wBot + ', 266 ' + (wTop + 66) + ', 250 ' + (wTop + 20) + ' C236 ' + (wTop - 2) + ', 176 ' + (wTop - 2) + ', 158 ' + (wTop + 26) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '<path d="M174 ' + (wTop + 18) + ' L192 ' + (wTop + 56) + ' L210 ' + (wTop + 44) + ' L226 ' + (wTop + 62) + ' L246 ' + (wTop + 20) + ' Z" fill="' + creamFill + '" stroke="' + ink + '" stroke-width="' + (sw * 0.7).toFixed(1) + '" stroke-linejoin="round"/>';
+      /* Slender Fox Paws */
+      out += '<path d="M178 ' + (wBot - 10) + ' L170 ' + (wBot + 16) + ' L194 ' + (wBot + 16) + ' L196 ' + (wBot - 6) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '<path d="M222 ' + (wBot - 10) + ' L218 ' + (wBot + 16) + ' L244 ' + (wBot + 16) + ' L244 ' + (wBot - 6) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+
+      /* Signature Tall Triangular Fennec / Kitsune Ears */
+      var fEar = stage === 1 ? 74 : stage === 2 ? 68 : 60;
+      out += '<g class="vcs-ear-twitch">';
+      out += '<path d="M' + (hx - 28) + ' ' + (hy - headRy + 18) + ' C' + (hx - 68) + ' ' + (hy - headRy - 26) + ', ' + (hx - 74) + ' ' + (hy - headRy - fEar) + ', ' + (hx - 40) + ' ' + (hy - headRy - fEar + 12) + ' C' + (hx - 18) + ' ' + (hy - headRy - 18) + ', ' + (hx - 8) + ' ' + (hy - headRy + 8) + ', ' + (hx - 6) + ' ' + (hy - headRy + 14) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '<path d="M' + (hx + 16) + ' ' + (hy - headRy + 16) + ' C' + (hx + 44) + ' ' + (hy - headRy - 22) + ', ' + (hx + 66) + ' ' + (hy - headRy - fEar + 12) + ', ' + (hx + 44) + ' ' + (hy - headRy - fEar + 22) + ' C' + (hx + 28) + ' ' + (hy - headRy - 10) + ', ' + (hx + 14) + ' ' + (hy - headRy + 8) + ', ' + (hx + 8) + ' ' + (hy - headRy + 12) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      if (!silhouette) {
+        out += '<path d="M' + (hx - 30) + ' ' + (hy - headRy + 6) + ' L' + (hx - 48) + ' ' + (hy - headRy - fEar + 28) + ' L' + (hx - 16) + ' ' + (hy - headRy + 4) + ' Z" fill="' + accentFill + '" opacity="0.88"/>';
+        out += '<path d="M' + (hx + 22) + ' ' + (hy - headRy + 6) + ' L' + (hx + 44) + ' ' + (hy - headRy - fEar + 34) + ' L' + (hx + 14) + ' ' + (hy - headRy + 4) + ' Z" fill="' + accentFill + '" opacity="0.88"/>';
+      }
+      out += '</g>';
+
+      /* Pointed Fox Head with Cheek Fur Tufts & Tapered Snout */
+      out += '<path d="M' + (hx - headRx) + ' ' + (hy + 2) + ' C' + (hx - headRx * 0.9) + ' ' + (hy - headRy * 1.1) + ', ' + (hx + headRx * 0.85) + ' ' + (hy - headRy * 1.05) + ', ' + (hx + headRx * 0.95) + ' ' + (hy - 2) + ' L' + (hx + headRx * 1.24) + ' ' + (hy + 14) + ' C' + (hx + headRx * 0.92) + ' ' + (hy + headRy * 0.88) + ', ' + (hx + 8) + ' ' + (hy + headRy * 0.95) + ', ' + (hx - headRx * 0.65) + ' ' + (hy + headRy * 0.82) + ' L' + (hx - headRx * 1.08) + ' ' + (hy + 22) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      if (!silhouette) {
+        out += '<path d="M' + (hx - headRx * 0.42) + ' ' + (hy + headRy * 0.34) + ' Q' + (hx + headRx * 0.45) + ' ' + (hy + headRy * 0.24) + ' ' + (hx + headRx * 1.12) + ' ' + (hy + 14) + ' C' + (hx + headRx * 0.72) + ' ' + (hy + headRy * 0.86) + ', ' + (hx - headRx * 0.25) + ' ' + (hy + headRy * 0.86) + ', ' + (hx - headRx * 0.42) + ' ' + (hy + headRy * 0.34) + ' Z" fill="' + creamFill + '" opacity="0.9"/>';
+        out += '<polygon points="' + (hx + headRx * 1.08) + ',' + (hy + 10) + ' ' + (hx + headRx * 1.22) + ',' + (hy + 14) + ' ' + (hx + headRx * 1.04) + ',' + (hy + 19) + '" fill="' + ink + '"/>';
+        out += '<path d="M' + (hx + 8) + ' ' + (hy + 22) + ' Q' + (hx + 18) + ' ' + (hy + 28) + ' ' + (hx + 28) + ' ' + (hy + 21) + '" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/>';
+      }
+      return out;
+    }
+
+    /* ======================================================================
+       4. WORLD_MODERN LINEAGE — INK-WINGED WYVERN & PRISMATIC AETHER-DRAGON
+       ====================================================================== */
+    if (lineageId === "world_modern") {
+      /* Dramatic Ribbed Galleon-Sail / Bat-Dragon Wyvern Wings */
+      out += '<g class="vcs-wing-flap">';
+      if (stage === 1) {
+        out += '<path d="M168 236 C116 176, 80 184, 96 226 C114 218, 128 228, 122 246 C142 240, 156 242, 170 244 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M234 226 C272 178, 302 192, 286 226 C270 220, 256 228, 240 234 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+      } else if (stage === 2) {
+        out += '<path d="M172 212 C96 122, 42 140, 58 206 C86 190, 108 204, 94 236 C126 220, 148 224, 176 228 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M238 204 C304 128, 354 150, 330 206 C302 194, 282 204, 250 216 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+      } else {
+        var wyFill = isB && stage >= 4 ? accentFill : wingFill;
+        var wyTop = stage === 3 ? 92 : stage === 4 ? 58 : 30;
+        out += '<path d="M172 188 C86 ' + wyTop + ', 10 ' + (wyTop + 26) + ', 22 174 C58 148, 88 164, 68 214 C104 192, 134 202, 178 214 Z" fill="' + wyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M242 180 C324 ' + (wyTop + 14) + ', 392 ' + (wyTop + 44) + ', 366 184 C330 162, 300 176, 254 198 Z" fill="' + wyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.9"/>';
+        if (!silhouette) {
+          out += '<path d="M168 188 L48 ' + (wyTop + 56) + ' M168 192 L74 194 M244 182 L352 ' + (wyTop + 64) + '" stroke="' + pal.accent + '" stroke-width="2.6" stroke-linecap="round" opacity="0.78"/>';
+        }
+      }
+      out += '</g>';
+
+      /* Sinuous Serpentine Dragon Body + Quill-Nibbed Tail */
+      out += '<g class="vcs-tail-sway">';
+      out += '<path d="M160 278 C86 294, 42 246, 62 186 C76 146, 114 148, 108 182 C98 220, 122 252, 174 260 Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      /* Quill-nib tail spear */
+      out += '<polygon points="62,186 42,148 78,166 72,192" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="2.4"/>';
+      out += '</g>';
+
+      var mTop = stage === 1 ? 230 : stage === 2 ? 202 : stage === 3 ? 174 : stage === 4 ? 156 : 138;
+      /* Slender S-curved wyvern neck & scaled chest */
+      out += '<path d="M160 ' + (mTop + 34) + ' C144 ' + (mTop + 82) + ', 166 322, 210 322 C258 322, 270 ' + (mTop + 72) + ', 246 ' + (mTop + 26) + ' C236 ' + (mTop + 4) + ', 232 ' + (hy + 18) + ', 220 ' + (hy + 12) + ' L192 ' + (hy + 14) + ' C192 ' + (mTop + 8) + ', 172 ' + (mTop + 14) + ', 160 ' + (mTop + 34) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      if (!silhouette) {
+        out += '<path d="M190 ' + (mTop + 34) + ' C186 298, 228 308, 238 286 C244 262, 234 ' + (mTop + 32) + ', 218 ' + (mTop + 24) + ' Z" fill="' + creamFill + '" opacity="0.88"/>';
+      }
+      /* Wyvern clawed feet */
+      out += '<path d="M178 312 L166 332 L196 332 L200 314 Z M224 312 L218 332 L248 332 L246 314 Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + (sw * 0.85).toFixed(1) + '"/>';
+
+      /* Sweptback Dragon Horns */
+      var dHorn = stage === 1 ? 26 : stage === 2 ? 42 : stage === 3 ? 56 : 72;
+      out += '<g class="vcs-ear-twitch">';
+      out += '<path d="M' + (hx - 20) + ' ' + (hy - headRy + 10) + ' C' + (hx - 48) + ' ' + (hy - headRy - 22) + ', ' + (hx - 62 - dHorn * 0.3) + ' ' + (hy - headRy - dHorn * 0.7) + ', ' + (hx - 36 - dHorn * 0.4) + ' ' + (hy - headRy - dHorn * 0.5) + ' C' + (hx - 22) + ' ' + (hy - headRy - 12) + ', ' + (hx - 8) + ' ' + (hy - headRy + 8) + ', ' + (hx - 6) + ' ' + (hy - headRy + 12) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '<path d="M' + (hx + 10) + ' ' + (hy - headRy + 8) + ' C' + (hx + 24) + ' ' + (hy - headRy - 18) + ', ' + (hx + 16 - dHorn * 0.2) + ' ' + (hy - headRy - dHorn * 0.65) + ', ' + (hx - 6) + ' ' + (hy - headRy - dHorn * 0.45) + ' C' + (hx + 4) + ' ' + (hy - headRy - 10) + ', ' + (hx + 4) + ' ' + (hy - headRy + 6) + ', ' + (hx + 4) + ' ' + (hy - headRy + 10) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '</g>';
+
+      /* Angular Wyvern-Dragon Head with Swept Cheek Spines */
+      out += '<path d="M' + (hx - headRx * 0.95) + ' ' + (hy + 2) + ' C' + (hx - headRx * 0.85) + ' ' + (hy - headRy * 1.1) + ', ' + (hx + headRx * 0.85) + ' ' + (hy - headRy) + ', ' + (hx + headRx * 1.24) + ' ' + (hy + 4) + ' L' + (hx + headRx * 1.1) + ' ' + (hy + headRy * 0.72) + ' L' + (hx + 14) + ' ' + (hy + headRy * 0.92) + ' L' + (hx - headRx * 0.72) + ' ' + (hy + headRy * 0.78) + ' L' + (hx - headRx * 1.12) + ' ' + (hy + 24) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      if (!silhouette) {
+        out += '<path d="M' + (hx + 4) + ' ' + (hy + 20) + ' L' + (hx + headRx * 1.05) + ' ' + (hy + 18) + '" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/>';
+        out += '<polygon points="' + (hx + 6) + ',' + (hy - headRy * 0.62) + ' ' + (hx + 14) + ',' + (hy - headRy * 0.4) + ' ' + (hx + 6) + ',' + (hy - headRy * 0.2) + ' ' + (hx - 2) + ',' + (hy - headRy * 0.4) + '" fill="' + pal.accent + '" stroke="#FFFFFF" stroke-width="1.5"/>';
+      }
+      return out;
+    }
+
+    /* ======================================================================
+       5. US_CONFLICT LINEAGE — FOREST-SPIRIT FAWN & ANTLERED LANTERN-STAG
+       Slender deer legs + hooves + branching golden antlers + hanging lantern
+       ====================================================================== */
     if (lineageId === "us_conflict") {
-      var aSpan = stage === 1 ? 20 : stage === 2 ? 36 : stage === 3 ? 52 : 68;
-      out += '<path d="M' + (hx - 18) + ' ' + (hy - headRy + 12) + ' C' + (hx - 28 - aSpan * 0.5) + ' ' + (hy - headRy - 20) + ', ' + (hx - 24 - aSpan * 0.6) + ' ' + (hy - headRy - aSpan * 0.7) + ', ' + (hx - 10 - aSpan * 0.3) + ' ' + (hy - headRy - aSpan) + '" fill="none" stroke="' + (isB && stage >= 4 ? "#4ADE80" : pal.accent) + '" stroke-width="' + (sw + 1.5).toFixed(1) + '" stroke-linecap="round"/>';
-      out += '<path d="M' + (hx + 16) + ' ' + (hy - headRy + 10) + ' C' + (hx + 28 + aSpan * 0.5) + ' ' + (hy - headRy - 20) + ', ' + (hx + 26 + aSpan * 0.6) + ' ' + (hy - headRy - aSpan * 0.7) + ', ' + (hx + 14 + aSpan * 0.3) + ' ' + (hy - headRy - aSpan) + '" fill="none" stroke="' + (isB && stage >= 4 ? "#4ADE80" : pal.accent) + '" stroke-width="' + (sw + 1.5).toFixed(1) + '" stroke-linecap="round"/>';
-    } else if (lineageId === "world_early" || lineageId === "econ_inquiry") {
-      /* Oversized Expressive Anime Fennec / Lynx Ears */
-      var earH = stage === 1 ? 66 : 54;
-      out += '<path d="M' + (hx - 28) + ' ' + (hy - headRy + 16) + ' C' + (hx - 56) + ' ' + (hy - headRy - 28) + ', ' + (hx - 62) + ' ' + (hy - headRy - earH) + ', ' + (hx - 38) + ' ' + (hy - headRy - earH + 8) + ' C' + (hx - 18) + ' ' + (hy - headRy - 18) + ', ' + (hx - 8) + ' ' + (hy - headRy + 4) + ', ' + (hx - 4) + ' ' + (hy - headRy + 12) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
-      out += '<path d="M' + (hx + 18) + ' ' + (hy - headRy + 14) + ' C' + (hx + 34) + ' ' + (hy - headRy - 22) + ', ' + (hx + 52) + ' ' + (hy - headRy - earH + 10) + ', ' + (hx + 38) + ' ' + (hy - headRy - earH + 18) + ' C' + (hx + 26) + ' ' + (hy - headRy - 10) + ', ' + (hx + 14) + ' ' + (hy - headRy + 4) + ', ' + (hx + 8) + ' ' + (hy - headRy + 10) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
-    } else {
-      /* Swept Curved Dragon Horns / Owl Ear-Plumes */
-      var hLen = stage === 1 ? 22 : stage === 2 ? 36 : stage === 3 ? 48 : 62;
-      out += '<path d="M' + (hx - 22) + ' ' + (hy - headRy + 12) + ' C' + (hx - 42) + ' ' + (hy - headRy - 14) + ', ' + (hx - 48) + ' ' + (hy - headRy - hLen) + ', ' + (hx - 24) + ' ' + (hy - headRy - hLen + 6) + ' C' + (hx - 14) + ' ' + (hy - headRy - 10) + ', ' + (hx - 6) + ' ' + (hy - headRy + 6) + ', ' + (hx - 6) + ' ' + (hy - headRy + 12) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
-      out += '<path d="M' + (hx + 16) + ' ' + (hy - headRy + 10) + ' C' + (hx + 30) + ' ' + (hy - headRy - 14) + ', ' + (hx + 40) + ' ' + (hy - headRy - hLen + 8) + ', ' + (hx + 22) + ' ' + (hy - headRy - hLen + 14) + ' C' + (hx + 14) + ' ' + (hy - headRy - 6) + ', ' + (hx + 8) + ' ' + (hy - headRy + 6) + ', ' + (hx + 8) + ' ' + (hy - headRy + 10) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      var uTop = stage === 1 ? 236 : stage === 2 ? 206 : stage === 3 ? 182 : stage === 4 ? 166 : 150;
+      /* Ethereal Spirit Cape / Dove-Feather Wings ONLY on Stage 4B/5B or S5 */
+      if (stage >= 4 && (isB || stage === 5)) {
+        out += '<g class="vcs-wing-flap">';
+        out += '<path d="M168 186 C86 106, 26 138, 44 202 C76 184, 102 198, 92 228 C126 214, 148 214, 174 214 Z" fill="' + (isB ? "#4ADE80" : wingFill) + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+        out += '<path d="M236 182 C314 114, 370 148, 348 206 C318 190, 294 200, 250 206 Z" fill="' + (isB ? "#4ADE80" : wingFill) + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.86"/>';
+        out += '</g>';
+      }
+
+      /* Short Tufted Fawn/Stag Tail */
+      out += '<path class="vcs-tail-sway" d="M150 ' + (uTop + 56) + ' C118 ' + (uTop + 44) + ', 108 ' + (uTop + 18) + ', 128 ' + (uTop + 14) + ' C142 ' + (uTop + 20) + ', 148 ' + (uTop + 34) + ', 156 ' + (uTop + 46) + ' Z" fill="' + creamFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+
+      /* Graceful Deer Body & Slender Hooved Legs */
+      out += '<path d="M150 ' + (uTop + 36) + ' C142 ' + (uTop + 74) + ', 162 ' + (uTop + 98) + ', 204 ' + (uTop + 96) + ' C248 ' + (uTop + 94) + ', 264 ' + (uTop + 68) + ', 250 ' + (uTop + 28) + ' C238 ' + (uTop + 4) + ', 232 ' + (hy + 22) + ', 218 ' + (hy + 16) + ' L192 ' + (hy + 18) + ' C190 ' + (uTop + 12) + ', 162 ' + (uTop + 14) + ', 150 ' + (uTop + 36) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      /* Four slender legs with crisp cloven hooves */
+      var legBot = 336;
+      out += '<path d="M168 ' + (uTop + 82) + ' L162 ' + legBot + ' L178 ' + legBot + ' L184 ' + (uTop + 86) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '<path d="M226 ' + (uTop + 82) + ' L232 ' + legBot + ' L248 ' + legBot + ' L242 ' + (uTop + 84) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '<rect x="160" y="' + (legBot - 10) + '" width="19" height="11" rx="3" fill="' + ink + '"/>';
+      out += '<rect x="231" y="' + (legBot - 10) + '" width="19" height="11" rx="3" fill="' + ink + '"/>';
+      if (!silhouette && stage <= 2) {
+        /* Fawn dappled white spots */
+        out += '<circle cx="174" cy="' + (uTop + 48) + '" r="5" fill="' + creamFill + '" opacity="0.85"/><circle cx="192" cy="' + (uTop + 56) + '" r="4.5" fill="' + creamFill + '" opacity="0.85"/><circle cx="164" cy="' + (uTop + 62) + '" r="3.8" fill="' + creamFill + '" opacity="0.8"/>';
+      }
+
+      /* Branching Golden Spirit Antlers (Dramatic S1 -> S5 Growth!) + Hanging Watch-Lantern */
+      var antColor = isB && stage >= 4 ? "#4ADE80" : pal.accent;
+      var aSpan = stage === 1 ? 20 : stage === 2 ? 40 : stage === 3 ? 62 : stage === 4 ? 78 : 92;
+      out += '<g class="vcs-ear-twitch">';
+      /* Horizontal Leaf-Shaped Deer Ears */
+      out += '<path d="M' + (hx - headRx * 0.65) + ' ' + (hy - headRy * 0.35) + ' C' + (hx - headRx - 36) + ' ' + (hy - headRy * 0.55) + ', ' + (hx - headRx - 40) + ' ' + (hy - headRy * 0.05) + ', ' + (hx - headRx * 0.78) + ' ' + (hy + 4) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      out += '<path d="M' + (hx + headRx * 0.58) + ' ' + (hy - headRy * 0.35) + ' C' + (hx + headRx + 32) + ' ' + (hy - headRy * 0.55) + ', ' + (hx + headRx + 36) + ' ' + (hy - headRy * 0.05) + ', ' + (hx + headRx * 0.74) + ' ' + (hy + 4) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      /* Left & Right Multi-Tine Branching Antlers */
+      out += '<path d="M' + (hx - 16) + ' ' + (hy - headRy + 8) + ' C' + (hx - 24 - aSpan * 0.55) + ' ' + (hy - headRy - 18) + ', ' + (hx - 28 - aSpan * 0.7) + ' ' + (hy - headRy - aSpan * 0.65) + ', ' + (hx - 14 - aSpan * 0.4) + ' ' + (hy - headRy - aSpan) + '" fill="none" stroke="' + antColor + '" stroke-width="' + (sw + 2).toFixed(1) + '" stroke-linecap="round"/>';
+      out += '<path d="M' + (hx + 14) + ' ' + (hy - headRy + 6) + ' C' + (hx + 24 + aSpan * 0.55) + ' ' + (hy - headRy - 18) + ', ' + (hx + 28 + aSpan * 0.7) + ' ' + (hy - headRy - aSpan * 0.65) + ', ' + (hx + 14 + aSpan * 0.4) + ' ' + (hy - headRy - aSpan) + '" fill="none" stroke="' + antColor + '" stroke-width="' + (sw + 2).toFixed(1) + '" stroke-linecap="round"/>';
+      if (stage >= 2) {
+        out += '<path d="M' + (hx - 26 - aSpan * 0.35) + ' ' + (hy - headRy - aSpan * 0.35) + ' L' + (hx - 12 - aSpan * 0.25) + ' ' + (hy - headRy - aSpan * 0.75) + ' M' + (hx + 26 + aSpan * 0.35) + ' ' + (hy - headRy - aSpan * 0.35) + ' L' + (hx + 12 + aSpan * 0.25) + ' ' + (hy - headRy - aSpan * 0.75) + '" stroke="' + antColor + '" stroke-width="' + (sw + 1).toFixed(1) + '" stroke-linecap="round"/>';
+      }
+      if (stage >= 3) {
+        out += '<path d="M' + (hx - 24 - aSpan * 0.55) + ' ' + (hy - headRy - aSpan * 0.55) + ' L' + (hx - 40 - aSpan * 0.65) + ' ' + (hy - headRy - aSpan * 0.85) + ' M' + (hx + 24 + aSpan * 0.55) + ' ' + (hy - headRy - aSpan * 0.55) + ' L' + (hx + 40 + aSpan * 0.65) + ' ' + (hy - headRy - aSpan * 0.85) + '" stroke="' + antColor + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
+      }
+      /* Hanging Golden Watch-Lantern cradled between antlers */
+      var lx = hx + 2, ly = hy - headRy - (stage >= 3 ? 34 : 18);
+      out += '<path d="M' + (lx - 11) + ' ' + ly + ' Q' + lx + ' ' + (ly - 10) + ' ' + (lx + 11) + ' ' + ly + ' L' + (lx + 9) + ' ' + (ly + 18) + ' Q' + lx + ' ' + (ly + 25) + ' ' + (lx - 9) + ' ' + (ly + 18) + ' Z" fill="' + pal.accent + '" stroke="' + ink + '" stroke-width="2.4"/>';
+      out += '</g>';
+
+      /* Gentle Tapered Deer Head */
+      out += '<path d="M' + (hx - headRx * 0.88) + ' ' + (hy + 2) + ' C' + (hx - headRx * 0.86) + ' ' + (hy - headRy * 1.05) + ', ' + (hx + headRx * 0.78) + ' ' + (hy - headRy * 1.02) + ', ' + (hx + headRx * 0.96) + ' ' + (hy - 4) + ' C' + (hx + headRx * 1.18) + ' ' + (hy + 12) + ', ' + (hx + headRx * 1.06) + ' ' + (hy + headRy * 0.86) + ', ' + (hx + 16) + ' ' + (hy + headRy * 0.94) + ' C' + (hx - headRx * 0.52) + ' ' + (hy + headRy * 0.94) + ', ' + (hx - headRx * 0.88) + ' ' + (hy + headRy * 0.45) + ', ' + (hx - headRx * 0.88) + ' ' + (hy + 2) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+      if (!silhouette) {
+        out += '<ellipse cx="' + (hx + headRx * 0.94) + '" cy="' + (hy + 14) + '" rx="7" ry="5" fill="' + ink + '"/>';
+        out += '<path d="M' + (hx + 10) + ' ' + (hy + 24) + ' Q' + (hx + 20) + ' ' + (hy + 30) + ' ' + (hx + 30) + ' ' + (hy + 22) + '" fill="none" stroke="' + ink + '" stroke-width="2.5" stroke-linecap="round"/>';
+      }
+      return out;
     }
+
+    /* ======================================================================
+       6. ECON_INQUIRY LINEAGE — CRYSTAL-LYNX, GILDED LION & ARCHIVIST SPHINX
+       ====================================================================== */
+    var eTop = stage === 1 ? 230 : stage === 2 ? 202 : stage === 3 ? 176 : stage === 4 ? 160 : 144;
+    var eBot = 320;
+    /* Sphinx Feathered Wings (Stage 3+ or Stage 4B/5B) / Alchemical Solar Halo (Stage 4A/5A) */
+    if (stage >= 3) {
+      out += '<g class="vcs-wing-flap">';
+      if (!isB && stage >= 4) {
+        /* Branch A Gilded Chimera-Lion / Market Alchemist: rotating golden alchemical rings + radiant mane spikes */
+        out += '<circle cx="204" cy="182" r="' + (stage === 5 ? 118 : 98) + '" fill="none" stroke="' + pal.accent + '" stroke-width="4" stroke-dasharray="16 8" opacity="0.86"/>';
+        out += '<polygon points="204,68 228,128 292,120 250,174 294,228 228,218 204,274 180,218 114,228 158,174 116,120 180,128" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + (sw * 0.8).toFixed(1) + '" opacity="0.9"/>';
+      } else {
+        /* Stage 3 / Branch B Scroll-Sphinx / Archivist Sphinx: grand feathered sphinx wings */
+        var swSpan = stage === 5 ? 34 : stage === 4 ? 68 : 104;
+        out += '<path d="M172 186 C86 ' + swSpan + ', 16 ' + (swSpan + 36) + ', 30 180 C66 164, 92 178, 76 218 C114 202, 144 208, 178 214 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+        out += '<path d="M240 180 C324 ' + (swSpan + 10) + ', 386 ' + (swSpan + 48) + ', 360 186 C326 170, 298 184, 254 200 Z" fill="' + wingFill + '" stroke="' + ink + '" stroke-width="' + sw + '" opacity="0.88"/>';
+      }
+      out += '</g>';
+    }
+
+    /* Curled Crystal-Tipped Feline Tail */
+    out += '<g class="vcs-tail-sway">';
+    out += '<path d="M156 274 C92 282, 58 238, 78 190 C92 160, 120 166, 112 192 C102 220, 124 246, 168 252 Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+    out += '<polygon points="78,190 66,162 94,166 96,192" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="2.4"/>';
     out += '</g>';
 
-    /* Sculpted 3/4 Anime Head with Offset Cheek & Snout Ridge */
-    var headPath = "M" + (hx - headRx) + " " + (hy + 2) +
-      " C" + (hx - headRx) + " " + (hy - headRy * 1.15) + ", " + (hx + headRx * 0.92) + " " + (hy - headRy * 1.12) + ", " + (hx + headRx * 1.04) + " " + (hy - 4) +
-      " C" + (hx + headRx * 1.14) + " " + (hy + 12) + ", " + (hx + headRx * 0.88) + " " + (hy + headRy * 0.92) + ", " + (hx + 10) + " " + (hy + headRy * 0.98) +
-      " C" + (hx - headRx * 0.72) + " " + (hy + headRy * 0.98) + ", " + (hx - headRx) + " " + (hy + headRy * 0.52) + ", " + (hx - headRx) + " " + (hy + 2) + " Z";
+    /* Sleek Feline/Sphinx Torso & Crystal Chest Prism */
+    out += '<path d="M156 ' + (eTop + 26) + ' C144 ' + (eTop + 72) + ', 160 ' + eBot + ', 206 ' + eBot + ' C254 ' + eBot + ', 270 ' + (eTop + 68) + ', 252 ' + (eTop + 20) + ' C240 ' + (eTop - 4) + ', 176 ' + (eTop - 4) + ', 156 ' + (eTop + 26) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+    out += '<polygon points="214,' + (eTop + 16) + ' 230,' + (eTop + 40) + ' 214,' + (eTop + 64) + ' 198,' + (eTop + 40) + '" fill="' + accentFill + '" stroke="' + pal.rim + '" stroke-width="2.4"/>';
+    /* Feline Paws */
+    out += '<path d="M174 ' + (eBot - 10) + ' C164 ' + (eBot + 14) + ', 194 ' + (eBot + 16) + ', 200 ' + (eBot - 4) + ' Z M224 ' + (eBot - 10) + ' C218 ' + (eBot + 14) + ', 248 ' + (eBot + 16) + ', 254 ' + (eBot - 4) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
 
-    out += '<path d="' + headPath + '" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
-
-    if (!silhouette) {
-      /* Pass 2: Hard 2-Tone Cel-Shadow under Jaw */
-      out += '<path d="M' + (hx - headRx * 0.72) + ' ' + (hy + headRy * 0.56) + ' C' + (hx - 10) + ' ' + (hy + headRy * 0.86) + ', ' + (hx + headRx * 0.7) + ' ' + (hy + headRy * 0.78) + ', ' + (hx + headRx * 0.96) + ' ' + (hy + 12) + ' C' + (hx + headRx * 0.82) + ' ' + (hy + headRy * 0.94) + ', ' + (hx + 8) + ' ' + (hy + headRy * 0.98) + ', ' + (hx - headRx * 0.72) + ' ' + (hy + headRy * 0.56) + ' Z" fill="' + pal.shadow + '" opacity="0.46"/>';
-      /* Pass 3: High-Contrast Rim Light Arc along Upper-Left Brow */
-      if (rimW > 0) {
-        out += '<path d="M' + (hx - headRx * 0.82) + ' ' + (hy - headRy * 0.25) + ' C' + (hx - headRx * 0.58) + ' ' + (hy - headRy * 0.92) + ', ' + (hx + headRx * 0.2) + ' ' + (hy - headRy * 0.94) + ', ' + (hx + headRx * 0.56) + ' ' + (hy - headRy * 0.68) + '" fill="none" stroke="' + pal.rim + '" stroke-width="' + rimW + '" stroke-linecap="round" opacity="0.88"/>';
-      }
-      /* Pass 4: Soft Inner Face Muzzle / Cheek Accent */
-      out += '<path d="M' + (hx - headRx * 0.45) + ' ' + (hy + headRy * 0.28) + ' C' + (hx - 4) + ' ' + (hy + headRy * 0.16) + ', ' + (hx + headRx * 0.76) + ' ' + (hy + headRy * 0.18) + ', ' + (hx + headRx * 0.88) + ' ' + (hy + headRy * 0.44) + ' C' + (hx + headRx * 0.62) + ' ' + (hy + headRy * 0.86) + ', ' + (hx - headRx * 0.3) + ' ' + (hy + headRy * 0.86) + ', ' + (hx - headRx * 0.45) + ' ' + (hy + headRy * 0.28) + ' Z" fill="' + creamFill + '" opacity="0.86"/>';
-      /* Cute Snout / Beak & Determined Anime Smirk */
-      if (lineageId === "civics") {
-        out += '<path d="M' + (hx + 6) + ' ' + (hy + 12) + ' Q' + (hx + 16) + ' ' + (hy + 8) + ' ' + (hx + 22) + ' ' + (hy + 16) + ' L' + (hx + 13) + ' ' + (hy + 26) + ' Z" fill="' + pal.accent + '" stroke="' + ink + '" stroke-width="2.4"/>';
-      } else {
-        out += '<path d="M' + (hx + 2) + ' ' + (hy + 22) + ' Q' + (hx + 12) + ' ' + (hy + 29) + ' ' + (hx + 22) + ' ' + (hy + 21) + '" fill="none" stroke="' + ink + '" stroke-width="2.8" stroke-linecap="round"/>';
-      }
-      /* Forehead Jewel Gem (Stage 2+) */
-      if (stage >= 2) {
-        out += '<polygon points="' + (hx + 6) + ',' + (hy - headRy * 0.62) + ' ' + (hx + 13) + ',' + (hy - headRy * 0.42) + ' ' + (hx + 6) + ',' + (hy - headRy * 0.22) + ' ' + (hx - 1) + ',' + (hy - headRy * 0.42) + '" fill="' + pal.accent + '" stroke="#FFFFFF" stroke-width="1.6"/>';
-      }
+    /* Sphinx Nemes Headdress (S4B/S5B) OR Pointed Crystal-Tufted Lynx Ears */
+    if (stage >= 4 && isB) {
+      out += '<path d="M' + (hx - headRx - 22) + ' ' + (hy + 26) + ' L' + (hx - headRx + 4) + ' ' + (hy - headRy - 10) + ' L' + (hx + headRx - 4) + ' ' + (hy - headRy - 10) + ' L' + (hx + headRx + 24) + ' ' + (hy + 26) + ' L' + (hx + headRx * 0.72) + ' ' + (hy + headRy + 16) + ' L' + (hx - headRx * 0.72) + ' ' + (hy + headRy + 16) + ' Z" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+    } else {
+      var lEar = stage === 1 ? 52 : 46;
+      out += '<g class="vcs-ear-twitch">';
+      out += '<polygon points="' + (hx - 34) + ',' + (hy - headRy + 14) + ' ' + (hx - 54) + ',' + (hy - headRy - lEar) + ' ' + (hx - 8) + ',' + (hy - headRy + 8) + '" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      out += '<polygon points="' + (hx + 22) + ',' + (hy - headRy + 12) + ' ' + (hx + 46) + ',' + (hy - headRy - lEar + 6) + ' ' + (hx + 4) + ',' + (hy - headRy + 8) + '" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      /* Floating crystal ear-tip diamonds */
+      out += '<polygon points="' + (hx - 54) + ',' + (hy - headRy - lEar - 16) + ' ' + (hx - 47) + ',' + (hy - headRy - lEar - 4) + ' ' + (hx - 54) + ',' + (hy - headRy - lEar + 6) + ' ' + (hx - 61) + ',' + (hy - headRy - lEar - 4) + '" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="2"/>';
+      out += '<polygon points="' + (hx + 46) + ',' + (hy - headRy - lEar - 10) + ' ' + (hx + 53) + ',' + (hy - headRy - lEar + 2) + ' ' + (hx + 46) + ',' + (hy - headRy - lEar + 12) + ' ' + (hx + 39) + ',' + (hy - headRy - lEar + 2) + '" fill="' + accentFill + '" stroke="' + ink + '" stroke-width="2"/>';
+      out += '</g>';
     }
 
+    /* Sculpted Feline/Lynx Head */
+    out += '<path d="M' + (hx - headRx * 0.96) + ' ' + (hy + 2) + ' C' + (hx - headRx * 0.94) + ' ' + (hy - headRy * 1.1) + ', ' + (hx + headRx * 0.92) + ' ' + (hy - headRy * 1.08) + ', ' + (hx + headRx * 1.02) + ' ' + (hy - 2) + ' C' + (hx + headRx * 1.06) + ' ' + (hy + headRy * 0.78) + ', ' + (hx + 14) + ' ' + (hy + headRy * 0.96) + ', ' + (hx - 4) + ' ' + (hy + headRy * 0.96) + ' C' + (hx - headRx * 0.76) + ' ' + (hy + headRy * 0.92) + ', ' + (hx - headRx * 0.96) + ' ' + (hy + headRy * 0.48) + ', ' + (hx - headRx * 0.96) + ' ' + (hy + 2) + ' Z" fill="' + bodyFill + '" stroke="' + ink + '" stroke-width="' + sw + '"/>';
+    if (!silhouette) {
+      out += '<path d="M' + (hx - headRx * 0.4) + ' ' + (hy + headRy * 0.3) + ' C' + (hx) + ' ' + (hy + headRy * 0.18) + ', ' + (hx + headRx * 0.72) + ' ' + (hy + headRy * 0.2) + ', ' + (hx + headRx * 0.82) + ' ' + (hy + headRy * 0.46) + ' C' + (hx + headRx * 0.56) + ' ' + (hy + headRy * 0.86) + ', ' + (hx - headRx * 0.25) + ' ' + (hy + headRy * 0.86) + ', ' + (hx - headRx * 0.4) + ' ' + (hy + headRy * 0.3) + ' Z" fill="' + creamFill + '" opacity="0.88"/>';
+      out += '<polygon points="' + (hx + 6) + ',' + (hy + 14) + ' ' + (hx + 16) + ',' + (hy + 14) + ' ' + (hx + 11) + ',' + (hy + 20) + '" fill="' + pal.accent + '"/>';
+      out += '<path d="M' + (hx + 2) + ' ' + (hy + 24) + ' Q' + (hx + 11) + ' ' + (hy + 29) + ' ' + (hx + 22) + ' ' + (hy + 23) + '" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/>';
+    }
     return out;
   }
 

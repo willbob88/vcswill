@@ -3,8 +3,8 @@
    ========================================================================== */
 .v2-a11y-wrap {
   position: fixed;
-  right: 12px;
-  bottom: 12px;
+  right: 14px;
+  bottom: 3.85rem;
   z-index: 1240;
 }
 
