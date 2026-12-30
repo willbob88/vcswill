@@ -33,7 +33,7 @@ import {
   flushOfflineWriteQueue,
   sanitizeProfile,
   listAllStudentsForTeacher
-} from "./vcs-firebase.js?v=29";
+} from "./vcs-firebase.js?v=30";
 
 import { GlobalFXStage } from "./graphics/globalFXStage.js?v=29";
 import { attachPointerPhysics } from "./graphics/pointerFX.js?v=17";
@@ -2585,8 +2585,8 @@ function renderTeacherDrawer() {
 async function openClassicGeoOverlay() {
   try {
     await loadStylesheet("geo-zone.css?v=2");
-    await Promise.all([loadClassicScript("js/vcs-state.js?v=7"), loadClassicScript("data-geo.js?v=2")]);
-    await loadClassicScript("geo-zone.js?v=5");
+    await Promise.all([loadClassicScript("js/vcs-state.js?v=28"), loadClassicScript("data-geo.js?v=2")]);
+    await loadClassicScript("geo-zone.js?v=28");
     if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.open === "function") {
       window.VCS_GEO_ZONE.open();
     }
@@ -2883,7 +2883,7 @@ function render() {
   root.querySelectorAll("#teacher-open-full").forEach((btn) => {
     btn.addEventListener("click", async () => {
       try {
-        const mod = await import("./v2-teacher-admin.js?v=5");
+        const mod = await import("./v2-teacher-admin.js?v=30");
         if (mod && typeof mod.openTeacherAdminModal === "function") {
           state.teacherOpen = false;
           render();
