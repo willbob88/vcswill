@@ -4,13 +4,12 @@
    - Firebase Anonymous Auth + salted Nickname/3-Emoji PIN hash binding
    - Firebase Teacher Auth (Email/Password or Google) for Teacher UID rules
    - Single-Document Aggregation:
+       * cohorts/VCS/grades/{grade}/students/{studentId}
        * students/{studentId}
        * classRaids/{campaignId}
-       * questionWall/{roomId}
        * submissions/{submissionId}
        * liveConfig/global
    - Offline-first: gracefully runs in localStorage mode if offline/blocked
-   - Anomaly Flagging + Export/Import "Save Crystal" backup codes
    ========================================================================== */
 export const FIREBASE_CONFIG = {
   apiKey: "AIzaSyALyWrdNJsNA9ocCwEuZbncgb4Eb-BDQAQ",
@@ -25,7 +24,6 @@ const PIN_SALT = "vcs_creature_school_v2_salt";
 const DEVICE_VERIFIED_KEY = "vcs_device_verified";
 const LOCAL_VAULT_KEY = "vcs_v2_local_students";
 const LOCAL_RAID_KEY = "vcs_v2_local_raid";
-const LOCAL_QWALL_KEY = "vcs_v2_local_qwall";
 const LOCAL_SUBS_KEY = "vcs_v2_local_submissions";
 const LOCAL_CONFIG_KEY = "vcs_v2_local_liveconfig";
 const LOCAL_GATE_KEY = "vcs_v2_local_accessgate";
@@ -1342,38 +1340,6 @@ if (typeof window !== "undefined") {
   });
 }
 
-/* Backwards-compatible aliases */
-export async function saveStudentImmediate(profile) {
-  return flushStudentProgress(profile, "immediate");
-}
-
-export function saveStudentDebounced(profile) {
-  return bufferStudentProgress(profile);
-}
-
-/* Emergency Fail-Safe: Export / Import "Save Crystal" */
-export function exportSaveCrystal(profile) {
-  const payload = JSON.stringify(profile);
-  const b64 = btoa(unescape(encodeURIComponent(payload)));
-  return "VCS-CRYSTAL-V2:" + b64;
-}
-
-export function importSaveCrystal(crystalStr) {
-  try {
-    const clean = String(crystalStr || "").trim();
-    if (!clean.startsWith("VCS-CRYSTAL-V2:")) throw new Error("Invalid Save Crystal prefix.");
-    const json = decodeURIComponent(escape(atob(clean.slice("VCS-CRYSTAL-V2:".length))));
-    const parsed = sanitizeProfile(JSON.parse(json));
-    if (!parsed.studentId || !parsed.pinHash) throw new Error("Corrupted Save Crystal.");
-    const vault = readLocal(LOCAL_VAULT_KEY, {});
-    vault[parsed.studentId] = parsed;
-    writeLocal(LOCAL_VAULT_KEY, vault);
-    return { ok: true, profile: parsed };
-  } catch (err) {
-    return { ok: false, error: err.message };
-  }
-}
-
 /* --------------------------------------------------------------------------
    3. SINGLE-DOCUMENT CO-OP CLASS RAID SYNC
    -------------------------------------------------------------------------- */
@@ -1432,126 +1398,10 @@ export async function dealClassRaidDamage(damage, campaignId) {
 }
 
 /* --------------------------------------------------------------------------
-   4. LIVE QUESTION WALL (Single-Doc Aggregation)
+   4. TEACHER SUBMISSION SEALING (Used by Teacher Admin Suite)
    -------------------------------------------------------------------------- */
-export async function subscribeQuestionWall(roomId, onChange) {
-  const rid = roomId || "vcs-main-room";
-  const localWall = readLocal(LOCAL_QWALL_KEY, { items: [] });
-  if (typeof onChange === "function") onChange(localWall.items || []);
-
-  const ok = await initFirebase();
-  if (!ok) return () => {};
-  try {
-    const ref = fb.fsMod.doc(fb.db, "questionWall", rid);
-    return fb.fsMod.onSnapshot(ref, (snap) => {
-      if (snap.exists()) {
-        const items = snap.data().items || [];
-        writeLocal(LOCAL_QWALL_KEY, { items });
-        if (typeof onChange === "function") onChange(items);
-      }
-    }, () => {});
-  } catch {
-    return () => {};
-  }
-}
-
-export async function postToQuestionWall({ text, author, grade, roomId }) {
-  const rid = roomId || "vcs-main-room";
-  const wall = readLocal(LOCAL_QWALL_KEY, { items: [] });
-  const item = {
-    id: "qw-" + Date.now(),
-    text: String(text || "").trim().slice(0, 220),
-    author: author || "Explorer",
-    grade: String(grade || "6"),
-    upvotes: 1,
-    ts: new Date().toISOString()
-  };
-  wall.items = [item, ...(wall.items || [])].slice(0, 60);
-  writeLocal(LOCAL_QWALL_KEY, wall);
-
-  const ok = await initFirebase();
-  if (ok) {
-    try {
-      const ref = fb.fsMod.doc(fb.db, "questionWall", rid);
-      await fb.fsMod.setDoc(ref, { items: wall.items }, { merge: true });
-    } catch { /* local fallback */ }
-  }
-  return wall.items;
-}
-
-export async function upvoteQuestionWallItem(itemId, roomId) {
-  const rid = roomId || "vcs-main-room";
-  const wall = readLocal(LOCAL_QWALL_KEY, { items: [] });
-  wall.items = (wall.items || []).map((it) => it.id === itemId ? { ...it, upvotes: (it.upvotes || 0) + 1 } : it);
-  writeLocal(LOCAL_QWALL_KEY, wall);
-  const ok = await initFirebase();
-  if (ok) {
-    try {
-      const ref = fb.fsMod.doc(fb.db, "questionWall", rid);
-      await fb.fsMod.setDoc(ref, { items: wall.items }, { merge: true });
-    } catch { /* ignore */ }
-  }
-  return wall.items;
-}
-
-/* --------------------------------------------------------------------------
-   5. TIER 5-6 SUBMISSIONS, PEER-REVIEW GUILD GATE & STUMP THE CLASS
-   -------------------------------------------------------------------------- */
-export async function submitCapstoneOrBounty(entry) {
-  const subs = readLocal(LOCAL_SUBS_KEY, []);
-  const record = {
-    id: "sub-" + Date.now(),
-    type: entry.type || "capstone", /* "capstone" | "bounty" */
-    studentId: entry.studentId,
-    displayName: entry.displayName,
-    ownerUid: fb.auth?.currentUser?.uid || "local",
-    grade: entry.grade || "6",
-    nodeId: entry.nodeId || "general",
-    title: entry.title || "Capstone Inquiry",
-    content: entry.content || "",
-    selfRubric: entry.selfRubric || [true, true, true],
-    peerReviews: [],
-    teacherSealed: false,
-    ts: new Date().toISOString()
-  };
-  subs.unshift(record);
-  writeLocal(LOCAL_SUBS_KEY, subs.slice(0, 100));
-
-  const ok = await initFirebase();
-  if (ok) {
-    try {
-      const ref = fb.fsMod.doc(fb.db, "submissions", record.id);
-      await fb.fsMod.setDoc(ref, record);
-    } catch { /* local fallback */ }
-  }
-  return record;
-}
-
 export function getLocalSubmissions() {
   return readLocal(LOCAL_SUBS_KEY, []);
-}
-
-export async function addPeerReview(submissionId, reviewerName, checks) {
-  const subs = readLocal(LOCAL_SUBS_KEY, []);
-  let updated = null;
-  const next = subs.map((s) => {
-    if (s.id !== submissionId) return s;
-    const revs = Array.isArray(s.peerReviews) ? s.peerReviews : [];
-    if (revs.length < 5) {
-      revs.push({ reviewer: reviewerName, checks, ts: new Date().toISOString() });
-    }
-    updated = { ...s, peerReviews: revs };
-    return updated;
-  });
-  writeLocal(LOCAL_SUBS_KEY, next);
-  const ok = await initFirebase();
-  if (ok && updated) {
-    try {
-      const ref = fb.fsMod.doc(fb.db, "submissions", submissionId);
-      await fb.fsMod.updateDoc(ref, { peerReviews: updated.peerReviews });
-    } catch { /* ignore */ }
-  }
-  return updated;
 }
 
 export async function sealSubmissionAsTeacher(submissionId) {
@@ -1663,8 +1513,4 @@ export async function flagStudentPinResetAsTeacher(studentId) {
     }
   }
   return { ok: true, studentId: id, mode: "local" };
-}
-
-export async function resetStudentPinAsTeacher(studentId) {
-  return flagStudentPinResetAsTeacher(studentId);
 }

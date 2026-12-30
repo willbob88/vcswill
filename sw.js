@@ -1,11 +1,11 @@
 /* ==========================================================================
-   VCS OFFLINE / SPOTTY WI-FI SERVICE WORKER (sw.js — v3 Cache-Busting Fix)
+   VCS OFFLINE / SPOTTY WI-FI SERVICE WORKER (sw.js — v30 Cache-Busting)
    - Uses NETWORK-FIRST for HTML pages & navigation requests so returning
-     browsers NEVER get stuck on cached legacy V1 pages after a deploy!
+     browsers NEVER get stuck on cached legacy pages after a deploy!
    - Uses Stale-While-Revalidate for JS/CSS/JSON static assets.
-   - Bumps CACHE_NAME to "vcswill-creature-v3" to purge all old V1/V2 caches.
+   - Bumps CACHE_NAME to "vcswill-social-studies-v30" to purge old caches.
    ========================================================================== */
-const CACHE_NAME = "vcswill-social-studies-v29";
+const CACHE_NAME = "vcswill-social-studies-v30";
 const CORE_ASSETS = [
   "/",
   "/index.html",

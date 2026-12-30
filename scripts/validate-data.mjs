@@ -161,20 +161,18 @@ if (!fs.existsSync(oerPath)) {
 
 /* 4. Syntax check all classic, V2 ES modules & automation JS files */
 const jsFiles = [
-  "script.js", "skills-data.js", "skills-hub-v2.js", "data-ss-decks.js",
-  "data-pz-routines.js", "data-geo.js", "geo-zone.js", "data-bosses.js",
-  "boss-arena.js", "pet-arena.js", "stats-awards.js",
-  "fx-engine.js", "data/farm-pets.js",
+  "data-ss-decks.js", "data-pz-routines.js", "data-geo.js", "geo-zone.js", "data-bosses.js",
   "data/skills-g6.js", "data/skills-g8.js", "data/skills-g9.js", "data/skills-g12.js",
-  "js/vcs-state.js", "js/vcs-shell.js", "js/juice.js", "js/curriculum-registry.js",
-  "js/creature-renderer.js", "js/loading-overlay.js", "js/blooms-pyramid.js", "js/vcs-firebase.js", "js/creature-combat.js",
-  "js/ss-content-engine.js", "js/ss-rewards.js", "js/ss-boss-arena.js", "js/ss-ap-arena.js", "js/ss-skills-hub.js",
+  "js/vcs-state.js", "js/curriculum-registry.js",
+  "js/creature-renderer.js", "js/loading-overlay.js", "js/vcs-firebase.js",
+  "js/ss-curriculum.js", "js/ss-content-engine.js", "js/ss-creatures.js",
+  "js/ss-rewards.js", "js/ss-geo-arena.js", "js/ss-boss-arena.js",
+  "js/ss-ap-arena.js", "js/ss-skills-hub.js",
   "js/creature-sanctuary.js", "js/v2-teacher-admin.js",
   "js/v2/rotation-engine.js", "js/v2/engagement-joy.js", "js/v2/question-wall.js",
-  "js/v2/growth-snapshot.js", "js/v2/accessibility-bar.js", "js/v2/resume-banner.js",
-  "js/v2/teacher-tools.js", "js/v2/classroom-screen.js", "pets/pet-game.js",
-  "scripts/oer-sourcer.mjs", "scripts/curriculum-explorer.mjs", "scripts/health-check.mjs",
-  "scripts/migrate-legacy-curriculum.mjs", "scripts/migrate-vcs-to-universal.js",
+  "js/v2/accessibility-bar.js", "js/v2/classroom-screen.js",
+  "scripts/build-check.js", "scripts/oer-sourcer.mjs", "scripts/curriculum-explorer.mjs",
+  "scripts/health-check.mjs", "scripts/migrate-vcs-to-universal.js",
   "scripts/seed-national-grades.js", "scripts/seed-ap-courses.js",
   "pipeline/classifier.js", "pipeline/validator.js", "pipeline/run-sync.js",
   "pipeline/connectors/http-client.js", "pipeline/connectors/loc-connector.js",
@@ -182,16 +180,21 @@ const jsFiles = [
   "pipeline/connectors/ap-central-public.js"
 ];
 
+let checkedJsCount = 0;
 for (const rel of jsFiles) {
   const full = path.join(ROOT, rel);
-  if (!fs.existsSync(full)) continue;
+  if (!fs.existsSync(full)) {
+    fail(`Missing JS module listed in validate-data.mjs: ${rel}`);
+    continue;
+  }
   try {
     execFileSync(process.execPath, ["--check", full], { stdio: "pipe" });
+    checkedJsCount += 1;
   } catch (err) {
     fail(`JS syntax error in ${rel}: ${err.stderr?.toString() || err.message}`);
   }
 }
-pass(`Syntax-checked ${jsFiles.length} JS modules`);
+pass(`Syntax-checked ${checkedJsCount} live JS modules`);
 
 /* 4. Verify curriculum-expansion.js integrity */
 try {

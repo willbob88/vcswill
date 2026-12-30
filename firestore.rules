@@ -68,7 +68,7 @@ service cloud.firestore {
     }
 
     // -------------------------------------------------------------------------
-    // 1A. COHORT + GRADE PARTITIONED STUDENTS (Scalable VCS vs PUBLIC + Grades 6-12/AP)
+    // 1A. COHORT + GRADE PARTITIONED STUDENTS (Vermont Commons School · Grades 6-12/AP)
     //     Path: cohorts/{cohort}/grades/{grade}/students/{studentId}
     // -------------------------------------------------------------------------
     match /cohorts/{cohort}/grades/{grade}/students/{studentId} {
@@ -177,25 +177,7 @@ service cloud.firestore {
     }
 
     // -------------------------------------------------------------------------
-    // 3. LIVE QUESTION WALL (Single-Document Aggregation per Room)
-    // -------------------------------------------------------------------------
-    match /questionWall/{roomId} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn()
-        && request.resource.data.items is list
-        && request.resource.data.items.size() <= 80;
-      allow update: if isTeacher() || (
-        isSignedIn()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['items'])
-        && request.resource.data.items is list
-        && request.resource.data.items.size() >= resource.data.items.size()
-        && request.resource.data.items.size() <= 80
-      );
-      allow delete: if isTeacher();
-    }
-
-    // -------------------------------------------------------------------------
-    // 4. TIER 5-6 CAPSTONE SUBMISSIONS & STUMP-THE-CLASS BOUNTIES
+    // 3. TIER 5-6 CAPSTONE SUBMISSIONS & STUMP-THE-CLASS BOUNTIES
     // -------------------------------------------------------------------------
     match /submissions/{submissionId} {
       allow read: if isSignedIn();

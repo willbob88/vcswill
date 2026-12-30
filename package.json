@@ -2,7 +2,7 @@
   "name": "vcswill-social-studies-platform",
   "version": "2.0.0",
   "private": true,
-  "description": "Vermont Creature School (vcswill.com) — Publicly Grounded Grades 6–12 & AP Social Studies Mastery RPG Platform",
+  "description": "Vermont Creature School (vcswill.com) — Vermont Commons School Grades 6–12 & AP Social Studies Mastery RPG Platform",
   "scripts": {
     "build": "node scripts/build-check.js",
     "migrate": "node scripts/migrate-vcs-to-universal.js",
