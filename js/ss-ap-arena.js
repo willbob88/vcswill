@@ -12,7 +12,7 @@
    Progression unlocks exclusive "AP Apex" creature skins/halos & Trophy Ribbons.
    ========================================================================== */
 import { loadApCourseShard } from "./ss-content-engine.js?v=24";
-import { AP_APEX_SKINS } from "./ss-rewards.js?v=24";
+import { AP_APEX_SKINS } from "./ss-rewards.js?v=27";
 
 export const AP_COURSE_CATALOG = [
   { id: "ap-human-geography", title: "AP Human Geography", shortName: "AP Human Geo", icon: "🗺️", domain: "Geography", legacyDomain: "geo" },

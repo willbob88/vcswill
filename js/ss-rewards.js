@@ -12,7 +12,7 @@
      - Red-Team Patch #6: Positive "Needs Work" Bounty Quests (+50 Bonus Coins)
      - Daily 3-Quest Tracker
    ========================================================================== */
-import { SS_DOMAINS, getBloomMultiplier } from "./ss-curriculum.js";
+import { SS_DOMAINS, getBloomMultiplier } from "./ss-curriculum.js?v=17";
 import { evaluateCreatureEvolution, getCreatureDisplayName, evaluateUnlockedSpirits, getActiveSpirit, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js?v=25";
 
 export const AP_APEX_SKINS = [

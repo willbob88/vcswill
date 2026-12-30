@@ -39,7 +39,7 @@ import { attachPointerPhysics } from "./graphics/pointerFX.js?v=17";
 import { synthAudio } from "./audio/synthEngine.js?v=17";
 import { loadGeoDataset, getGeoHealthStatus } from "./geo/geoLoader.js?v=17";
 import { getFogOfWarStats, getWeakSpotQueue } from "./geo/geoFsrs.js?v=17";
-import { startLoadingOverlay, setLoadingProgress, finishLoadingOverlay } from "./loading-overlay.js?v=4";
+import { startLoadingOverlay, setLoadingProgress, finishLoadingOverlay, hideLoadingOverlay } from "./loading-overlay.js?v=4";
 
 import {
   SS_DOMAINS,
@@ -77,12 +77,12 @@ import {
   getDomainMedal,
   getPathwayToMastery,
   recordActivityCompletion
-} from "./ss-rewards.js?v=25";
+} from "./ss-rewards.js?v=27";
 
-import { mountGeoZoneArena } from "./ss-geo-arena.js?v=25";
-import { mountBossArena } from "./ss-boss-arena.js?v=26";
-import { mountApMasteryArena, AP_COURSE_CATALOG } from "./ss-ap-arena.js?v=26";
-import { mountSkillsHubPanel } from "./ss-skills-hub.js?v=24";
+import { mountGeoZoneArena } from "./ss-geo-arena.js?v=27";
+import { mountBossArena } from "./ss-boss-arena.js?v=27";
+import { mountApMasteryArena, AP_COURSE_CATALOG } from "./ss-ap-arena.js?v=27";
+import { mountSkillsHubPanel } from "./ss-skills-hub.js?v=27";
 import {
   loadContentManifest,
   loadGradeShard,
@@ -3340,6 +3340,19 @@ async function boot() {
     const hashTab = (window.location.hash || "").replace("#", "");
     const target = ev.state?.tab || (VALID_TABS.includes(hashTab) ? hashTab : "hub");
     navigateTab(target, { pushHistory: false });
+  });
+
+  /* Browser Back/Forward Cache (bfcache) Freeze Recovery */
+  window.addEventListener("pageshow", (ev) => {
+    if (!ev.persisted) return;
+    hideLoadingOverlay();
+    if (activeViewTransition) {
+      try { activeViewTransition.skipTransition?.(); } catch { /* ignore */ }
+      activeViewTransition = null;
+    }
+    state.toolsMenuOpen = false;
+    window.VCS_CREATURE_ENGINE?.startAmbientCanvas("vcs-ambient-canvas");
+    render();
   });
 
   /* Offline Queue Auto-Sync Toast & Pill Refresh */

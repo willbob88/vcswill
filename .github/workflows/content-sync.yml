@@ -37,15 +37,34 @@ jobs:
       - name: Verify Zero Legacy VCS Data Loss
         run: node scripts/validate-data.mjs
 
-      - name: Open Draft Pull Request for Human Review
-        uses: peter-evans/create-pull-request@v6
-        with:
-          branch: chore/weekly-oer-content-sync
-          draft: true
-          commit-message: "chore(pipeline): weekly Grades 6-12 & AP OER content sync"
-          title: "Weekly Grades 6–12 & AP Open-Source Content Sync (Draft)"
-          body: |
-            Automated weekly run of `/pipeline/run-sync.js` and `/pipeline/validator.js`:
-            - Isolated keyless connectors: Library of Congress & Chronicling America, Smithsonian Open Access (CC0), OpenStax & OER Project (CC BY 4.0), Public AP Central CED/rubrics.
-            - Deterministically classified across Grades 6–12 & AP, 5 Core Domains, Bloom's 1–6, Flesch-Kincaid lexile tiers, and verified multi-framework standards.
-            - Passed all 15 quality checks with 0 errors and regenerated `/public/data/manifest.json` SHA-256 hashes via atomic swap.
+      - name: Commit Staged Sync Branch & Open Draft PR (Safe Fallback)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain public/data)" ]; then
+            echo "No net-new OER items this week; all 15 checks passed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          TODAY=$(date -u +%Y-%m-%d)
+          BRANCH="chore/weekly-oer-content-sync-$TODAY-${GITHUB_RUN_NUMBER}"
+          git config user.name "vcswill-oer-bot"
+          git config user.email "bot@vcswill.com"
+          git checkout -b "$BRANCH"
+          git add public/data
+          git commit -m "chore(pipeline): weekly Grades 6-12 & AP OER content sync ($TODAY)"
+          git push -u origin "$BRANCH"
+
+          PR_BODY="Automated weekly run of /pipeline/run-sync.js and /pipeline/validator.js:
+          - Isolated keyless connectors: Library of Congress & Chronicling America, Smithsonian Open Access (CC0), OpenStax & OER Project (CC BY 4.0), Public AP Central CED/rubrics.
+          - Deterministically classified across Grades 6–12 & AP, 5 Core Domains, Bloom's 1–6, Flesch-Kincaid lexile tiers, and verified multi-framework standards.
+          - Passed all 15 quality checks with 0 errors and regenerated /public/data/manifest.json SHA-256 hashes via atomic swap."
+
+          if gh pr create --draft --base main --head "$BRANCH" \
+            --title "Weekly Grades 6–12 & AP Open-Source Content Sync ($TODAY)" \
+            --body "$PR_BODY"; then
+            echo "Draft PR created for branch \`$BRANCH\`." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### OER Content Sync Ready for Review" >> "$GITHUB_STEP_SUMMARY"
+            echo "Branch \`$BRANCH\` passed all 15 checks and was pushed, but GitHub Actions PR creation is disabled in repo settings." >> "$GITHUB_STEP_SUMMARY"
+            echo "Open the draft PR in 1 click: https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1" >> "$GITHUB_STEP_SUMMARY"
+          fi

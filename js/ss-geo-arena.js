@@ -14,7 +14,7 @@
      - Dual-GPU Context Protection (Low-Yield Overlay Mode on GlobalFXStage)
      - Live Terrapin-Atlas Dock, Fog-of-War Atlas, Biome Skins, FSRS tuples
    ========================================================================== */
-import { loadGeoDataset } from "./geo/geoLoader.js";
+import { loadGeoDataset } from "./geo/geoLoader.js?v=17";
 import {
   BG_LAND_D,
   ANTARCTICA_D,
@@ -42,7 +42,7 @@ import {
   getWeakSpotQueue,
   getFogOfWarStats,
   getTargetDiminishingFactor
-} from "./geo/geoFsrs.js";
+} from "./geo/geoFsrs.js?v=17";
 import {
   getCreatureMeta,
   evaluateCreatureEvolution,

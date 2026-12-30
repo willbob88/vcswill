@@ -8,7 +8,7 @@
    - Multi-phase synthesis: Recall -> Primary Source -> GEO/Inquiry Strike
    - Nickname-only high-score leaderboard
    ========================================================================== */
-import { QUICK_CHECKS, PRIMARY_SOURCE_CASES, GEO_CHALLENGES } from "./ss-curriculum.js";
+import { QUICK_CHECKS, PRIMARY_SOURCE_CASES, GEO_CHALLENGES } from "./ss-curriculum.js?v=17";
 import { getCreatureMeta, getCreatureDisplayName, getSubfieldRelic, getActiveSpirit } from "./ss-creatures.js?v=25";
 
 function esc(s) {

@@ -65,20 +65,34 @@ for (const file of allTs) {
   }
 }
 
-/* 3. Verify relative ES module imports in js/ resolve to real files on disk */
+/* 3. Verify relative ES module imports in js/ resolve to real files AND keep ?v= versions synced */
 const jsModuleFiles = walk(path.join(ROOT, "js"), [".js", ".mjs"]);
 const importRe = /(?:import\s+(?:[\s\S]*?\s+from\s+)?|import\s*\()\s*["'](\.[^"']+)["']/g;
+const moduleQueryMap = new Map();
 for (const file of jsModuleFiles) {
   const src = fs.readFileSync(file, "utf8");
   let match;
   while ((match = importRe.exec(src)) !== null) {
-    const rawSpec = match[1].split("?")[0].split("#")[0];
+    const [rawSpec, rawQuery = ""] = match[1].split("#")[0].split("?");
     const resolved = path.resolve(path.dirname(file), rawSpec);
     if (!fs.existsSync(resolved)) {
       errors.push(`Unresolved ES import "${match[1]}" in ${path.relative(ROOT, file)}`);
     } else {
       importLinksChecked += 1;
+      const relTarget = path.relative(ROOT, resolved);
+      if (!moduleQueryMap.has(relTarget)) moduleQueryMap.set(relTarget, new Map());
+      const qMap = moduleQueryMap.get(relTarget);
+      if (!qMap.has(rawQuery)) qMap.set(rawQuery, []);
+      qMap.get(rawQuery).push(path.relative(ROOT, file));
     }
+  }
+}
+for (const [target, qMap] of moduleQueryMap.entries()) {
+  if (qMap.size > 1) {
+    const summary = Array.from(qMap.entries())
+      .map(([q, callers]) => `"${q ? "?" + q : "(no query)"}" in [${callers.join(", ")}]`)
+      .join(" vs ");
+    errors.push(`Mismatched ESM cache-busting query versions for ${target}: ${summary}`);
   }
 }
 
