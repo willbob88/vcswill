@@ -11,7 +11,7 @@
    - WCAG 2.3.1 flash limiter (<= 2 flashes/sec, opacity <= 0.35)
    ========================================================================== */
 
-import { SHADER_LIST, SHARED_VERT_GLSL } from "./shaders.js";
+import { SHADER_LIST, SHARED_VERT_GLSL } from "./shaders.js?v=29";
 import { QualityGovernor, clampDeltaSeconds } from "./qualityGovernor.js?v=19";
 import { bakeProceduralTexturesSync } from "./textureWorker.js";
 
@@ -601,6 +601,10 @@ export class GlobalFXStage {
     if (typeof requestAnimationFrame === "undefined") return;
     const tick = (nowTs) => {
       this.rafId = requestAnimationFrame(tick);
+      if (typeof document !== "undefined" && document.hidden) {
+        this.lastFrameTs = 0;
+        return;
+      }
       if (!this.lastFrameTs) { this.lastFrameTs = nowTs; return; }
       const rawDtMs = nowTs - this.lastFrameTs;
       this.lastFrameTs = nowTs;
@@ -680,9 +684,11 @@ export class GlobalFXStage {
     ctx.clearRect(0, 0, this.cssWidth, this.cssHeight);
 
     const tier = this.governor.getTierConfig();
-    /* Subtle aurora ribbon pass when enabled and in CINEMA/EXPLORE mood (paused in Dual-GPU Low-Yield mode) */
+
+    /* BATCH PASS 1 (normal / source-over): Aurora ribbon + soft ambient particles */
+    ctx.save();
+    ctx.globalCompositeOperation = "source-over";
     if (tier.shadersEnabled.aurora && this.mood !== "FOCUS_READING" && !this.governor.calmFx && !this.lowYieldMode) {
-      ctx.save();
       ctx.globalAlpha = this.mood === "CINEMA" ? 0.14 : 0.08;
       const g = ctx.createLinearGradient(0, 0, this.cssWidth, this.cssHeight * 0.4);
       g.addColorStop(0, "#2dd4bf");
@@ -697,27 +703,37 @@ export class GlobalFXStage {
         else ctx.lineTo(x, y);
       }
       ctx.stroke();
-      ctx.restore();
     }
 
-    /* Pooled particles */
     for (let i = 0; i < this.poolSize; i++) {
       const p = this.particles[i];
-      if (!p.active) continue;
+      if (!p.active || p.kind !== "ambient") continue;
       const ratio = 1 - p.life / p.maxLife;
-      ctx.globalAlpha = p.kind === "ambient" ? Math.min(0.45, ratio * 0.55) : Math.min(0.95, ratio);
+      ctx.globalAlpha = Math.min(0.45, ratio * 0.55);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    /* BATCH PASS 2 (additive / lighter): Sparks, EXP orbs, shockwaves, beams & sonars */
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < this.poolSize; i++) {
+      const p = this.particles[i];
+      if (!p.active || p.kind === "ambient") continue;
+      const ratio = 1 - p.life / p.maxLife;
+      ctx.globalAlpha = Math.min(0.95, ratio);
       ctx.fillStyle = p.color;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size * (p.kind === "orb" ? 1.15 : 1), 0, Math.PI * 2);
       ctx.fill();
     }
 
-    /* Chromatic Shockwave Rings */
     for (const sw of this.shockwaves) {
       const r = sw.progress * sw.maxRadius;
-      const alpha = (1 - sw.progress) * 0.72;
-      ctx.save();
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = (1 - sw.progress) * 0.72;
       ctx.strokeStyle = sw.color;
       ctx.lineWidth = 4 * (1 - sw.progress * 0.5);
       ctx.beginPath();
@@ -730,17 +746,14 @@ export class GlobalFXStage {
         ctx.arc(sw.x, sw.y, r + 5, 0, Math.PI * 2);
         ctx.stroke();
       }
-      ctx.restore();
     }
 
-    /* Energy Beams (Boss Arena) */
+    ctx.lineCap = "round";
     for (const b of this.beams) {
       const alpha = 1 - b.progress;
-      ctx.save();
       ctx.globalAlpha = Math.min(0.95, alpha * 1.2);
       ctx.strokeStyle = b.color;
       ctx.lineWidth = 10 * alpha + 2;
-      ctx.lineCap = "round";
       ctx.beginPath();
       ctx.moveTo(b.fx, b.fy);
       ctx.lineTo(b.fx + (b.tx - b.fx) * Math.min(1, b.progress * 1.6), b.fy + (b.ty - b.fy) * Math.min(1, b.progress * 1.6));
@@ -748,21 +761,18 @@ export class GlobalFXStage {
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 3 * alpha + 1;
       ctx.stroke();
-      ctx.restore();
     }
 
-    /* GEO Pin Concentric Sonars */
     for (const sn of this.sonars) {
       const r = sn.progress * 74;
-      ctx.save();
       ctx.globalAlpha = (1 - sn.progress) * 0.8;
       ctx.strokeStyle = sn.color;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(sn.x, sn.y, r, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.restore();
     }
+    ctx.restore();
     ctx.globalAlpha = 1;
   }
 

@@ -33,13 +33,13 @@ import {
   flushOfflineWriteQueue,
   sanitizeProfile,
   listAllStudentsForTeacher
-} from "./vcs-firebase.js?v=28";
+} from "./vcs-firebase.js?v=29";
 
-import { GlobalFXStage } from "./graphics/globalFXStage.js?v=28";
+import { GlobalFXStage } from "./graphics/globalFXStage.js?v=29";
 import { attachPointerPhysics } from "./graphics/pointerFX.js?v=17";
 import { synthAudio } from "./audio/synthEngine.js?v=17";
 import { loadGeoDataset, getGeoHealthStatus } from "./geo/geoLoader.js?v=17";
-import { getFogOfWarStats, getGeoContinentProgress, getWeakSpotQueue } from "./geo/geoFsrs.js?v=28";
+import { getFogOfWarStats, getGeoContinentProgress, getWeakSpotQueue } from "./geo/geoFsrs.js?v=29";
 import { startLoadingOverlay, setLoadingProgress, finishLoadingOverlay, hideLoadingOverlay } from "./loading-overlay.js?v=4";
 
 import {
@@ -56,18 +56,25 @@ import {
 
 import {
   SS_CREATURES,
+  STAGE_LABELS,
   GATE_KEY_TIERS,
   MAGICAL_SPIRIT_BESTIARY,
   GEO_BIOME_SKINS,
   SUBFIELD_RELICS,
+  EDGE_BORDER_TIERS,
+  SANCTUARY_PEDESTALS,
+  PRESTIGE_AURAS,
+  OVERHEAD_TITLES,
+  CREATURE_MOODS,
   getSubfieldRelic,
   getCreatureMeta,
   getSpiritMeta,
   evaluateUnlockedSpirits,
   getActiveSpirit,
   evaluateCreatureEvolution,
-  getCreatureDisplayName
-} from "./ss-creatures.js?v=28";
+  getCreatureDisplayName,
+  resolveCreaturePrestige
+} from "./ss-creatures.js?v=29";
 
 import {
   AP_APEX_SKINS,
@@ -78,10 +85,10 @@ import {
   getDomainMedal,
   getPathwayToMastery,
   recordActivityCompletion
-} from "./ss-rewards.js?v=28";
+} from "./ss-rewards.js?v=29";
 
-import { mountGeoZoneArena } from "./ss-geo-arena.js?v=28";
-import { mountBossArena } from "./ss-boss-arena.js?v=28";
+import { mountGeoZoneArena } from "./ss-geo-arena.js?v=29";
+import { mountBossArena } from "./ss-boss-arena.js?v=29";
 import { mountApMasteryArena, AP_COURSE_CATALOG } from "./ss-ap-arena.js?v=28";
 import { mountSkillsHubPanel } from "./ss-skills-hub.js?v=28";
 import {
@@ -202,6 +209,8 @@ const state = {
   profile: null,
   tab: "hub",
   hubPanel: "missions", /* missions | creatures | loadout | bragging */
+  creatureMood: "curious", /* curious | energized | proud | playful */
+  showShowcaseModal: false,
   /* VCS Scholar Entry Gate */
   authMode: getLastExplorer() ? "returning" : "new",
   authGrade: getLastExplorer()?.grade || "6",
@@ -657,6 +666,7 @@ function celebrateReward(res) {
   if (res.diminishingNote) showToast(res.diminishingNote, true);
   else showToast(parts.join(" · "));
   if (state.profile) {
+    state.creatureMood = "proud";
     saveSessionLocal(state.profile);
     bufferStudentProgress(state.profile);
   }
@@ -908,18 +918,29 @@ function renderCommandHub() {
   const fog = getFogOfWarStats(p, 198);
   const contProg = getGeoContinentProgress(p, null);
   const pathway = getPathwayToMastery(p);
+  const prestige = resolveCreaturePrestige(p, cId, fog.count, contProg.completedContinents.length);
+  const moodObj = CREATURE_MOODS[state.creatureMood] || CREATURE_MOODS.curious;
+  const curStageMeta = STAGE_LABELS.find((s) => s.stage === (cSlot.stage || 1)) || STAGE_LABELS[0];
 
-  const svg = engine
-    ? engine.renderCreatureSvg(cId, {
-        stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
-        eclipse: Boolean(cSlot.eclipseMode), magicCircle: cMeta.magicCircle,
-        equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
-        halos: p.halos, displayName: dispName, width: 224, height: 224, lod: "hero"
-      })
-    : "";
+  const heroOpts = {
+    stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
+    eclipse: Boolean(cSlot.eclipseMode), magicCircle: cMeta.magicCircle,
+    equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
+    halos: prestige.orbitingGems,
+    edgeBorderTier: prestige.edgeBorderTier,
+    pedestalTier: prestige.pedestalTier,
+    prestigeAura: prestige.prestigeAura,
+    ascendedShiny: prestige.ascendedShiny,
+    asymMarkings: prestige.asymMarkings,
+    flamingEyes: prestige.flamingEyes,
+    mood: state.creatureMood,
+    displayName: dispName, width: 224, height: 224, lod: "hero"
+  };
+  const svg = engine ? engine.renderCreatureSvg(cId, heroOpts) : "";
 
   const nextStageNum = Math.min(5, (cSlot.stage || 1) + 1);
   const nextStageMeta = cMeta.stages.find((s) => s.stage === nextStageNum) || cMeta.stages[cMeta.stages.length - 1];
+  const nextStageShape = (STAGE_LABELS.find((s) => s.stage === nextStageNum) || STAGE_LABELS[0]).shapeLanguage;
   const nextStageLabel = nextStageNum === 4
     ? (branchObj ? branchObj.name : cMeta.branches.A.name)
     : nextStageNum === 5
@@ -967,6 +988,8 @@ function renderCommandHub() {
   const shieldDefeated = defeatedBosses.includes("william-shield");
   const earnedRibbons = RIBBON_CATALOG.filter((r) => (p.accolades?.ribbons || []).includes(r.id));
   const earnedTrophies = TROPHY_CATALOG.filter((t) => (p.accolades?.trophies || []).includes(t.id));
+  const activeBorderObj = EDGE_BORDER_TIERS.find((b) => b.id === prestige.edgeBorderTier) || EDGE_BORDER_TIERS[0];
+  const activePedestalObj = SANCTUARY_PEDESTALS.find((pd) => pd.id === prestige.pedestalTier) || SANCTUARY_PEDESTALS[0];
 
   /* Centralized Right-Column RPG Panel Renderer */
   let rightPanelHtml = "";
@@ -976,7 +999,7 @@ function renderCommandHub() {
       <section class="ss-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
           <div>
-            <span class="ss-kicker" style="margin:0;">6 Social Studies Domain Companions</span>
+            <span class="ss-kicker" style="margin:0;">6 Social Studies Domain Companions · ${esc(cMeta.domainColorTheme || "")}</span>
             <h3 style="margin:0.1rem 0 0;font-size:0.98rem;">Switch Active Creature &amp; Evolution Route</h3>
           </div>
           <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-nav-go="sanctum">Full Sanctum &rarr;</button>
@@ -1003,18 +1026,23 @@ function renderCommandHub() {
 
         <div style="padding-top:0.65rem;border-top:1px solid rgba(148,163,184,0.16);">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.45rem;">
-            <span class="ss-kicker" style="margin:0;">${esc(dispName)} · 5-Stage Evolution Tree</span>
+            <div>
+              <span class="ss-kicker" style="margin:0;">${esc(dispName)} · Circle &rarr; Square &rarr; Heroic Triangle</span>
+              ${Array.isArray(cMeta.visualHooks) ? `<div style="font-size:0.68rem;color:var(--ss-muted);">Signature Hooks: ${cMeta.visualHooks.map((h) => esc(h)).join(" · ")}</div>` : ""}
+            </div>
             <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-evolve-burst">✨ Evolution Resonance Burst</button>
           </div>
           <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0.3rem;margin-bottom:0.65rem;">
             ${cMeta.stages.map((st) => {
               const unlocked = cSlot.stage >= st.stage;
               const isCur = cSlot.stage === st.stage;
+              const sl = STAGE_LABELS.find((x) => x.stage === st.stage);
+              const shapeShort = sl ? sl.shapeLanguage.split("·")[0].trim() : "";
               return `
-                <div style="padding:0.4rem 0.3rem;border-radius:10px;text-align:center;background:rgba(15,23,42,0.72);border:1px solid ${isCur ? "#fde047" : unlocked ? "rgba(45,212,191,0.45)" : "rgba(148,163,184,0.16)"};opacity:${unlocked ? "1" : "0.6"};">
+                <div style="padding:0.4rem 0.28rem;border-radius:10px;text-align:center;background:rgba(15,23,42,0.72);border:1px solid ${isCur ? "#fde047" : unlocked ? "rgba(45,212,191,0.45)" : "rgba(148,163,184,0.16)"};opacity:${unlocked ? "1" : "0.6"};">
                   <div style="font-size:0.65rem;font-weight:800;color:${isCur ? "#fde047" : unlocked ? "#5eead4" : "var(--ss-muted)"};">St.${st.stage}</div>
                   <div style="font-size:0.68rem;font-weight:700;margin-top:0.15rem;line-height:1.2;">${esc(st.name)}</div>
-                  <div style="font-size:0.6rem;color:var(--ss-muted);margin-top:0.12rem;">${st.xpReq} XP</div>
+                  <div style="font-size:0.58rem;color:#93c5fd;margin-top:0.1rem;">${esc(shapeShort)}</div>
                 </div>
               `;
             }).join("")}
@@ -1068,6 +1096,51 @@ function renderCommandHub() {
           </div>
         </div>
 
+        <div class="ss-prestige-group" id="hub-prestige-studio">
+          <span class="ss-kicker" style="margin-bottom:0.35rem;display:block;">💎 Prestige Visual Layers (1 Pedestal · 1 Border · 1 Aura · 1 Title)</span>
+
+          <div style="font-size:0.7rem;color:var(--ss-muted);margin-bottom:0.22rem;">Glowing Edge Border (Standards Mastery):</div>
+          <div class="ss-chip-row" style="margin-bottom:0.42rem;">
+            ${EDGE_BORDER_TIERS.map((bd) => {
+              const unlocked = prestige.unlocked.edgeBorders.includes(bd.id);
+              const active = prestige.edgeBorderTier === bd.id;
+              return `<button type="button" class="ss-chip ${active ? "is-active" : ""}" data-hub-prestige-border="${bd.id}" ${unlocked ? "" : "disabled"} title="${esc(bd.reqText)}" style="${active ? `border-color:${bd.color};` : ""}">${unlocked ? "◆" : "🔒"} ${esc(bd.name)}</button>`;
+            }).join("")}
+          </div>
+
+          <div style="font-size:0.7rem;color:var(--ss-muted);margin-bottom:0.22rem;">Sanctuary Pedestal (GeoZone Illuminated Countries):</div>
+          <div class="ss-chip-row" style="margin-bottom:0.42rem;">
+            ${SANCTUARY_PEDESTALS.map((pd) => {
+              const unlocked = prestige.unlocked.pedestals.includes(pd.id);
+              const active = prestige.pedestalTier === pd.id;
+              return `<button type="button" class="ss-chip ${active ? "is-active" : ""}" data-hub-prestige-pedestal="${pd.id}" ${unlocked ? "" : "disabled"} title="${esc(pd.reqText)}">${unlocked ? pd.icon : "🔒"} ${esc(pd.name)}</button>`;
+            }).join("")}
+          </div>
+
+          <div style="font-size:0.7rem;color:var(--ss-muted);margin-bottom:0.22rem;">Multi-Tier Prestige Aura:</div>
+          <div class="ss-chip-row" style="margin-bottom:0.42rem;">
+            ${PRESTIGE_AURAS.map((au) => {
+              const unlocked = prestige.unlocked.auras.includes(au.id);
+              const active = prestige.prestigeAura === au.id;
+              return `<button type="button" class="ss-chip ${active ? "is-active" : ""}" data-hub-prestige-aura="${au.id}" ${unlocked ? "" : "disabled"} title="${esc(au.reqText)}">${unlocked ? au.icon : "🔒"} ${esc(au.name)}</button>`;
+            }).join("")}
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.38rem;align-items:center;">
+            <button type="button" class="ss-chip ${prestige.ascendedShiny ? "is-active" : ""}" id="hub-toggle-shiny" ${prestige.unlocked.shinyUnlocked ? "" : "disabled"} title="Unlocks at Stage 3, Bloom L5+, 500 XP, or Faculty Boss Victory">
+              ${prestige.unlocked.shinyUnlocked ? "🌟" : "🔒"} Ascended Shiny ${prestige.ascendedShiny ? "ON" : "OFF"}
+            </button>
+            <button type="button" class="ss-chip ${prestige.asymMarkings ? "is-active" : ""}" id="hub-toggle-asym" ${prestige.unlocked.asymUnlocked ? "" : "disabled"} title="Unlocks at Bloom L4+, 10 GeoZone Lit, Stage 3, or Boss Victory">
+              ${prestige.unlocked.asymUnlocked ? "⚡" : "🔒"} Asymmetrical Markings ${prestige.asymMarkings ? "ON" : "OFF"}
+            </button>
+            <select id="hub-prestige-title" class="ss-select" style="width:auto;min-height:32px;padding:0.2rem 0.55rem;font-size:0.72rem;font-weight:700;" aria-label="Select Overhead Prestige Title">
+              ${OVERHEAD_TITLES.filter((t) => prestige.unlocked.titles.includes(t.id)).map((t) => `
+                <option value="${t.id}" ${t.id === prestige.overheadTitleId ? "selected" : ""}>🏷️ ${esc(t.displayName)}</option>
+              `).join("")}
+            </select>
+          </div>
+        </div>
+
         <div style="padding-top:0.65rem;border-top:1px solid rgba(148,163,184,0.16);margin-bottom:0.7rem;">
           <span class="ss-kicker" style="margin-bottom:0.35rem;display:block;">👑 Wardrobe &amp; Visual Accessories (Click to Equip Live)</span>
           ${ownedGear.length ? `
@@ -1104,11 +1177,14 @@ function renderCommandHub() {
             <span class="ss-kicker" style="margin:0;">Vermont Commons School Scholar Showcase</span>
             <h3 style="margin:0.1rem 0 0;font-size:0.98rem;">${rank.icon} ${esc(p.displayName)} · ${esc(rank.title)}</h3>
           </div>
-          <span class="ss-pill ss-pill--gold">💎 ${(p.halos || []).length} Halo Gems</span>
+          <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+            <span class="ss-pill ss-pill--gold">💎 ${(p.halos || []).length} Halo Gems</span>
+            <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-open-showcase">📸 Showcase / Flex Card</button>
+          </div>
         </div>
 
         <div style="margin-bottom:0.75rem;">
-          <span class="ss-kicker" style="margin-bottom:0.35rem;display:block;">⚔️ VCS Social Studies Faculty Boss Victory Crests</span>
+          <span class="ss-kicker" style="margin-bottom:0.35rem;display:block;">⚔️ VCS Social Studies Faculty Boss Victory Crests &amp; Orbiting Gems</span>
           <div class="ss-hub-crest-grid">
             <div class="ss-hub-crest-card ${elenaDefeated ? "is-unlocked" : ""}">
               <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1116,7 +1192,7 @@ function renderCommandHub() {
                 <span class="ss-badge ${elenaDefeated ? "ss-badge--c3" : ""}" style="font-size:0.65rem;">${elenaDefeated ? "✓ Earned" : "Locked"}</span>
               </div>
               <div style="font-size:0.7rem;color:var(--ss-muted);margin:0.2rem 0 0.4rem;">Archivist of Global Inquiry · Starlight-Phoenix</div>
-              ${!elenaDefeated ? `<button type="button" class="ss-btn ss-btn--sm ss-btn--teal" data-nav-go="bosses">Challenge Boss &rarr;</button>` : `<span style="font-size:0.7rem;color:#4ade80;font-weight:700;">Starlight Inquiry Halo Unlocked</span>`}
+              ${!elenaDefeated ? `<button type="button" class="ss-btn ss-btn--sm ss-btn--teal" data-nav-go="bosses">Challenge Boss &rarr;</button>` : `<span style="font-size:0.7rem;color:#38bdf8;font-weight:700;">💎 Starlight Halo Gem Orbiting Live!</span>`}
             </div>
             <div class="ss-hub-crest-card ${shieldDefeated ? "is-unlocked" : ""}">
               <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1124,7 +1200,7 @@ function renderCommandHub() {
                 <span class="ss-badge ${shieldDefeated ? "ss-badge--c3" : ""}" style="font-size:0.65rem;">${shieldDefeated ? "✓ Earned" : "Locked"}</span>
               </div>
               <div style="font-size:0.7rem;color:var(--ss-muted);margin:0.2rem 0 0.4rem;">Arena Master &amp; Strategist · Shadow-Dragon</div>
-              ${!shieldDefeated ? `<button type="button" class="ss-btn ss-btn--sm ss-btn--gold" data-nav-go="bosses">Challenge Boss &rarr;</button>` : `<span style="font-size:0.7rem;color:#4ade80;font-weight:700;">Twin-Flame Arena Halo Unlocked</span>`}
+              ${!shieldDefeated ? `<button type="button" class="ss-btn ss-btn--sm ss-btn--gold" data-nav-go="bosses">Challenge Boss &rarr;</button>` : `<span style="font-size:0.7rem;color:#fb923c;font-weight:700;">🔥 Wildfire Halo Gem Orbiting Live!</span>`}
             </div>
           </div>
         </div>
@@ -1132,7 +1208,7 @@ function renderCommandHub() {
         <div style="margin-bottom:0.75rem;padding:0.55rem 0.65rem;border-radius:11px;background:rgba(15,23,42,0.72);border:1px solid var(--ss-border);">
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;margin-bottom:0.35rem;">
             <strong>🌍 GeoZone Continents Illuminated</strong>
-            <span style="color:#5eead4;font-weight:800;">${fog.count}/198 (${fog.pct}%) · ${contProg.completedContinents.length}/5 Continents</span>
+            <span style="color:#5eead4;font-weight:800;">${fog.count}/198 (${fog.pct}%) · ${activePedestalObj.icon} ${esc(activePedestalObj.name)}</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0.3rem;font-size:0.66rem;">
             ${contProg.continents.map((ct) => `
@@ -1236,6 +1312,37 @@ function renderCommandHub() {
     `;
   }
 
+  const showcaseModalHtml = state.showShowcaseModal ? `
+    <div class="ss-showcase-overlay" id="hub-showcase-modal" role="dialog" aria-modal="true" aria-label="VCS Scholar Showcase Card">
+      <div class="ss-showcase-card ${frameCls}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <span class="ss-kicker" style="margin:0;">Vermont Commons School · Official Scholar Flex Card</span>
+          <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="hub-close-showcase">✕ Close</button>
+        </div>
+        ${prestige.overheadTitle?.label ? `<div><span class="ss-prestige-title-pill" style="color:${prestige.overheadTitle.color};">✨ ${esc(prestige.overheadTitle.label)}</span></div>` : ""}
+        <h2 class="ss-title" style="margin:0.15rem 0 0.1rem;font-size:1.45rem;">${rank.icon} ${esc(p.displayName)} · ${esc(gradeLabel)}</h2>
+        <div style="font-size:0.78rem;color:var(--ss-muted);margin-bottom:0.5rem;">${esc(dispName)} (Stage ${cSlot.stage}/5 · ${esc(cMeta.domainLabel)})</div>
+        <div style="display:flex;justify-content:center;margin:0.35rem 0;">${engine ? engine.renderCreatureSvg(cId, { ...heroOpts, width: 210, height: 210 }) : ""}</div>
+        <div style="display:flex;justify-content:center;gap:0.4rem;flex-wrap:wrap;margin:0.45rem 0 0.75rem;">
+          <span class="ss-pill ss-pill--gold">⭐ ${p.xp} EXP</span>
+          <span class="ss-pill ss-pill--teal">${activePedestalObj.icon} ${esc(activePedestalObj.name)}</span>
+          <span class="ss-pill" style="border-color:${activeBorderObj.color};color:${activeBorderObj.accent};">◆ ${esc(activeBorderObj.name)}</span>
+          ${prestige.ascendedShiny ? `<span class="ss-pill ss-pill--gold">🌟 Ascended Shiny</span>` : ""}
+          <span class="ss-pill">🔺 Bloom L${pathway.highestBloomTier}</span>
+        </div>
+        <div class="ss-hub-crest-grid" style="text-align:left;margin-bottom:0.65rem;">
+          <div class="ss-hub-crest-card ${elenaDefeated ? "is-unlocked" : ""}">
+            <strong style="font-size:0.78rem;color:${elenaDefeated ? "#38bdf8" : "var(--ss-muted)"};">✨ Elena Young Crest: ${elenaDefeated ? "EARNED" : "Locked"}</strong>
+          </div>
+          <div class="ss-hub-crest-card ${shieldDefeated ? "is-unlocked" : ""}">
+            <strong style="font-size:0.78rem;color:${shieldDefeated ? "#fb923c" : "var(--ss-muted)"};">🔥 William Shield Crest: ${shieldDefeated ? "EARNED" : "Locked"}</strong>
+          </div>
+        </div>
+        <div style="font-size:0.74rem;color:#5eead4;">🌍 GeoZone Illuminated: <strong>${fog.count}/198 (${fog.pct}%)</strong> · Continents Complete: <strong>${contProg.completedContinents.length}/5</strong> · 🎗️ ${earnedRibbons.length} Ribbons · 🏆 ${earnedTrophies.length} Trophies</div>
+      </div>
+    </div>
+  ` : "";
+
   return `
     ${p.accolades?.founderRelic?.awarded ? `
       <div class="ss-card ss-card--gold" style="margin-bottom:0.8rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;padding:0.6rem 0.9rem;">
@@ -1254,6 +1361,7 @@ function renderCommandHub() {
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.5rem;">
           <span class="ss-kicker" style="margin:0;">${rank.icon} ${esc(rank.title)} · Active Sanctuary</span>
           <div style="display:flex;align-items:center;gap:0.35rem;">
+            ${prestige.ascendedShiny ? `<span class="ss-badge" style="border-color:#fde047;color:#fef08a;">🌟 Shiny</span>` : ""}
             ${cSlot.eclipseMode ? `<span class="ss-badge" style="border-color:#c084fc;color:#e9d5ff;">🌙 Eclipse</span>` : ""}
             ${activeApex ? `<span class="ss-badge ss-badge--prov" style="border-color:${activeApex.color};color:${activeApex.color};">${activeApex.icon} AP Apex</span>` : ""}
             <select id="hub-switch-creature" class="ss-select" style="width:auto;min-height:30px;padding:0.18rem 0.55rem;font-size:0.75rem;font-weight:700;" aria-label="Switch Active Companion">
@@ -1265,10 +1373,17 @@ function renderCommandHub() {
         </div>
 
         <div class="ss-creature-stage ss-hero-glass" data-parallax-stage title="${esc(cMeta.tooltipLore)}" style="padding:0.85rem 0.9rem;">
-          <div class="vcs-parallax-hero vcs-vt-hero">${svg}</div>
-          <h2 class="ss-title" style="margin:0.15rem 0 0.08rem;text-align:center;font-size:1.35rem;">${esc(dispName)}</h2>
-          <div style="font-size:0.76rem;color:var(--ss-muted);margin-bottom:0.55rem;text-align:center;">
-            Stage ${cSlot.stage}/5 · ${esc(cMeta.domainLabel || dom.shortName)} · <span style="color:#67e8f9;">${esc(cMeta.standardsCode || cMeta.element)}</span>
+          ${prestige.overheadTitle?.label ? `<div class="ss-prestige-title-pill" id="hub-overhead-title" style="color:${prestige.overheadTitle.color};">✨ ${esc(prestige.overheadTitle.label)}</div>` : ""}
+          <div class="vcs-parallax-hero vcs-vt-hero" id="hub-hero-creature-wrap">${svg}</div>
+          <h2 class="ss-title" style="margin:0.12rem 0 0.08rem;text-align:center;font-size:1.35rem;">${esc(dispName)}</h2>
+          <div style="font-size:0.74rem;color:var(--ss-muted);margin-bottom:0.25rem;text-align:center;">
+            Stage ${cSlot.stage}/5 (${esc(curStageMeta.shapeLanguage)}) · <span style="color:#67e8f9;">${esc(cMeta.domainColorTheme || cMeta.domainLabel)}</span>
+          </div>
+
+          <div class="ss-care-strip">
+            <span class="ss-mood-pill ${state.creatureMood === "proud" ? "is-proud" : ""}" id="hub-mood-badge" title="${esc(moodObj.note)}">${moodObj.icon} ${esc(moodObj.label)}</span>
+            <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="hub-pet-btn">💛 Pet / Cheer</button>
+            <span class="ss-badge ss-badge--prov" style="font-size:0.66rem;">${activePedestalObj.icon} ${esc(activePedestalObj.name)}</span>
           </div>
 
           <div style="width:100%;max-width:390px;">
@@ -1283,7 +1398,7 @@ function renderCommandHub() {
             <div class="ss-hub-evo-next">
               <div style="flex-shrink:0;">${nextStageSvg}</div>
               <div style="flex:1;min-width:0;text-align:left;">
-                <div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#5eead4;">Next Evolution Preview · Stage ${nextStageNum}</div>
+                <div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#5eead4;">Next Evolution · Stage ${nextStageNum} (${esc(nextStageShape.split("·")[0].trim())})</div>
                 <strong style="font-size:0.85rem;display:block;">${esc(nextStageLabel)}</strong>
                 <div style="font-size:0.71rem;color:var(--ss-muted);">${esc(nextStageMeta.reqText)}</div>
               </div>
@@ -1323,6 +1438,7 @@ function renderCommandHub() {
         ${rightPanelHtml}
       </div>
     </div>
+    ${showcaseModalHtml}
   `;
 }
 
@@ -2938,10 +3054,104 @@ function render() {
     });
   });
 
+  root.querySelector("#hub-pet-btn")?.addEventListener("click", () => {
+    state.creatureMood = "playful";
+    const heroHost = root.querySelector("#hub-hero-creature-wrap .vcs-creature-canvas-host");
+    if (heroHost) heroHost.click();
+    const stageRect = root.querySelector(".ss-creature-stage")?.getBoundingClientRect();
+    const cx = stageRect ? stageRect.left + stageRect.width * 0.5 : window.innerWidth * 0.35;
+    const cy = stageRect ? stageRect.top + stageRect.height * 0.42 : window.innerHeight * 0.42;
+    synthAudio.playClick();
+    fxStage.triggerExpOrbs({ x: cx, y: cy }, { x: cx, y: Math.max(40, cy - 90) }, 6, "#fde047");
+    const badge = root.querySelector("#hub-mood-badge");
+    if (badge) {
+      badge.textContent = `${CREATURE_MOODS.playful.icon} ${CREATURE_MOODS.playful.label}`;
+      badge.classList.add("is-proud");
+    }
+    const cId = state.profile.activeCreatureId || "geo";
+    const cSlot = state.profile.creatures?.[cId];
+    showToast(`💛 ${getCompanionLabel(cId, cSlot)} bounced happily! Bond warmth boosted!`);
+  });
+
+  const savePrestigePref = (key, val, toastMsg) => {
+    state.profile.accolades = state.profile.accolades || {};
+    state.profile.accolades.prestige = {
+      ...(state.profile.accolades.prestige || {}),
+      [key]: val
+    };
+    state.creatureMood = "energized";
+    synthAudio.playClick();
+    saveSessionLocal(state.profile);
+    bufferStudentProgress(state.profile);
+    if (toastMsg) showToast(toastMsg);
+    render();
+    flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
+  };
+
+  root.querySelectorAll("[data-hub-prestige-border]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.hubPrestigeBorder;
+      const meta = EDGE_BORDER_TIERS.find((x) => x.id === id);
+      savePrestigePref("edgeBorderTier", id, `◆ Edge Border set to ${meta?.name || id}!`);
+    });
+  });
+
+  root.querySelectorAll("[data-hub-prestige-pedestal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.hubPrestigePedestal;
+      const meta = SANCTUARY_PEDESTALS.find((x) => x.id === id);
+      savePrestigePref("pedestalTier", id, `${meta?.icon || "🏛️"} Sanctuary Pedestal set to ${meta?.name || id}!`);
+    });
+  });
+
+  root.querySelectorAll("[data-hub-prestige-aura]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.hubPrestigeAura;
+      const meta = PRESTIGE_AURAS.find((x) => x.id === id);
+      savePrestigePref("prestigeAura", id, `${meta?.icon || "✨"} Prestige Aura set to ${meta?.name || id}!`);
+    });
+  });
+
+  root.querySelector("#hub-toggle-shiny")?.addEventListener("click", () => {
+    const cur = Boolean(state.profile.accolades?.prestige?.ascendedShiny);
+    savePrestigePref("ascendedShiny", !cur, !cur ? "🌟 Ascended (Shiny) Palette Activated!" : "Classic Domain Palette Restored");
+  });
+
+  root.querySelector("#hub-toggle-asym")?.addEventListener("click", () => {
+    const cur = state.profile.accolades?.prestige?.asymMarkings;
+    const nextVal = cur === undefined ? false : !cur;
+    savePrestigePref("asymMarkings", nextVal, nextVal ? "⚡ Asymmetrical Rarity Markings Enabled!" : "Asymmetrical Markings Hidden");
+  });
+
+  root.querySelector("#hub-prestige-title")?.addEventListener("change", (e) => {
+    const id = e.target.value;
+    const meta = OVERHEAD_TITLES.find((t) => t.id === id);
+    savePrestigePref("overheadTitleId", id, meta?.label ? `🏷️ Overhead Title: ${meta.label}` : "Overhead Title Hidden");
+  });
+
+  root.querySelector("#hub-open-showcase")?.addEventListener("click", () => {
+    state.showShowcaseModal = true;
+    synthAudio.playClick();
+    render();
+  });
+
+  root.querySelector("#hub-close-showcase")?.addEventListener("click", () => {
+    state.showShowcaseModal = false;
+    render();
+  });
+
+  root.querySelector("#hub-showcase-modal")?.addEventListener("click", (e) => {
+    if (e.target && e.target.id === "hub-showcase-modal") {
+      state.showShowcaseModal = false;
+      render();
+    }
+  });
+
   root.querySelector("#hub-switch-creature")?.addEventListener("change", (e) => {
     const nextId = e.target.value;
     if (state.profile.creatures?.[nextId]) {
       state.profile.activeCreatureId = nextId;
+      state.creatureMood = "energized";
       saveSessionLocal(state.profile);
       bufferStudentProgress(state.profile);
       render();

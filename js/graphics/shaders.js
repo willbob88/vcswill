@@ -275,6 +275,57 @@ void main() {
   float alpha = clamp(mist * vignette * uDensity * 0.22, 0.0, 0.25);
   fragColor = vec4(uTint.rgb * alpha, alpha);
 }`
+  },
+
+  prestigeEdgeBorderShader: {
+    id: "prestigeEdgeBorderShader",
+    uniforms: ["uTime", "uTier", "uIntensity", "uColorA", "uColorB"],
+    wgsl: `
+struct RimUniforms {
+  uTime: f32,
+  uTier: f32,
+  uIntensity: f32,
+  _pad: f32,
+  uColorA: vec4<f32>,
+  uColorB: vec4<f32>,
+};
+@group(0) @binding(0) var<uniform> u: RimUniforms;
+@fragment
+fn fs_main(@location(0) uv: vec2<f32>) -> @location(0) vec4<f32> {
+  let centered = uv - vec2<f32>(0.5, 0.5);
+  let r = length(centered);
+  let angle = atan2(centered.y, centered.x);
+  let rimBand = exp(-pow((r - 0.42) / 0.048, 2.0));
+  let pulse = 0.78 + 0.22 * sin(u.uTime * 2.6 + angle * 3.0);
+  let prism = 0.5 + 0.5 * cos(angle * 2.0 + u.uTime * 1.4 + vec3<f32>(0.0, 2.094, 4.188));
+  let tierMix = clamp(u.uTier - 3.0, 0.0, 1.0);
+  let baseCol = mix(u.uColorA.rgb, u.uColorB.rgb, 0.5 + 0.5 * sin(angle * 2.0 - u.uTime * 1.8));
+  let col = mix(baseCol, prism, tierMix);
+  let alpha = clamp(rimBand * pulse * u.uIntensity, 0.0, 0.92);
+  return vec4<f32>(col * alpha, alpha);
+}`,
+    glsl: `#version 300 es
+precision highp float;
+in vec2 vUV;
+out vec4 fragColor;
+uniform float uTime;
+uniform float uTier;
+uniform float uIntensity;
+uniform vec4 uColorA;
+uniform vec4 uColorB;
+void main() {
+  vec2 centered = vUV - vec2(0.5);
+  float r = length(centered);
+  float angle = atan(centered.y, centered.x);
+  float rimBand = exp(-pow((r - 0.42) / 0.048, 2.0));
+  float pulse = 0.78 + 0.22 * sin(uTime * 2.6 + angle * 3.0);
+  vec3 prism = 0.5 + 0.5 * cos(angle * 2.0 + uTime * 1.4 + vec3(0.0, 2.094, 4.188));
+  float tierMix = clamp(uTier - 3.0, 0.0, 1.0);
+  vec3 baseCol = mix(uColorA.rgb, uColorB.rgb, 0.5 + 0.5 * sin(angle * 2.0 - uTime * 1.8));
+  vec3 col = mix(baseCol, prism, tierMix);
+  float alpha = clamp(rimBand * pulse * uIntensity, 0.0, 0.92);
+  fragColor = vec4(col * alpha, alpha);
+}`
   }
 };
 

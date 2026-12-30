@@ -139,144 +139,144 @@
       ringColor: "#67E8F9"
     },
     civics: {
-      ink: "#1F163D",
-      bodyTop: "#818CF8",
-      bodyMid: "#4F46A8",
-      bodyBot: "#2A1F5E",
-      belly: "#FFFDF5",
-      bellyShade: "#EFE6D0",
-      shellTop: "#6366F1",
-      shellMid: "#4338CA",
-      shellBot: "#1E1B4B",
-      accent: "#FFD24C",
-      accentBright: "#FFF8C5",
+      ink: "#0F1C40",
+      bodyTop: "#60A5FA",
+      bodyMid: "#2563EB",
+      bodyBot: "#1E3A8A",
+      belly: "#FFFDF2",
+      bellyShade: "#FEF3C7",
+      shellTop: "#3B82F6",
+      shellMid: "#1D4ED8",
+      shellBot: "#172554",
+      accent: "#FACC15",
+      accentBright: "#FEF9C3",
       accentDeep: "#B45309",
-      rim: "#E0E7FF",
-      glow: "#818CF8",
-      hairRoot: "#4338CA",
-      hairMid: "#F5B82E",
-      hairTip: "#FFF6B8",
+      rim: "#DBEAFE",
+      glow: "#60A5FA",
+      hairRoot: "#1D4ED8",
+      hairMid: "#FACC15",
+      hairTip: "#FEF9C3",
       hairBloom: "#FDE047",
-      wingTop: "#A5B4FC",
-      wingMid: "#4F46A8",
-      wingBot: "#FFD24C",
+      wingTop: "#93C5FD",
+      wingMid: "#2563EB",
+      wingBot: "#FACC15",
       irisTop: "#78350F",
       irisMid: "#F59E0B",
       irisGlow: "#FEF3C7",
       blush: "rgba(255, 130, 160, 0.46)",
-      ringColor: "#FFD24C"
+      ringColor: "#FACC15"
     },
     world_early: {
-      ink: "#281534",
-      bodyTop: "#FCA96B",
-      bodyMid: "#DE6B35",
-      bodyBot: "#4A276B",
-      belly: "#FFF9E8",
-      bellyShade: "#FCE5B6",
-      shellTop: "#3B62B8",
-      shellMid: "#233C7A",
-      shellBot: "#151F47",
-      accent: "#FACC15",
+      ink: "#380E18",
+      bodyTop: "#F87171",
+      bodyMid: "#DC2626",
+      bodyBot: "#7F1D1D",
+      belly: "#FEF9E7",
+      bellyShade: "#FDE68A",
+      shellTop: "#EF4444",
+      shellMid: "#B91C1C",
+      shellBot: "#641220",
+      accent: "#F5B700",
       accentBright: "#FEF9C3",
-      accentDeep: "#B45309",
+      accentDeep: "#92400E",
       rim: "#FDE68A",
-      glow: "#F59E0B",
-      hairRoot: "#EA7338",
-      hairMid: "#FBC45B",
-      hairTip: "#FFFCE0",
+      glow: "#F87171",
+      hairRoot: "#B91C1C",
+      hairMid: "#F59E0B",
+      hairTip: "#FEF9E7",
       hairBloom: "#FDE68A",
       wingTop: "#FEF3C7",
-      wingMid: "#F59E0B",
-      wingBot: "#2DD4BF",
-      irisTop: "#3B1768",
-      irisMid: "#2DD4BF",
+      wingMid: "#EF4444",
+      wingBot: "#F59E0B",
+      irisTop: "#4C1D95",
+      irisMid: "#F59E0B",
       irisGlow: "#FEF08A",
       blush: "rgba(251, 113, 133, 0.48)",
-      ringColor: "#FBBF24"
+      ringColor: "#F59E0B"
     },
     world_modern: {
-      ink: "#121F3B",
-      bodyTop: "#7DD3FC",
-      bodyMid: "#2563A6",
-      bodyBot: "#102344",
-      belly: "#EDF9FF",
-      bellyShade: "#C6E9FF",
-      shellTop: "#38BDF8",
-      shellMid: "#1D4ED8",
-      shellBot: "#0F172A",
-      accent: "#FB923C",
-      accentBright: "#FFEDD5",
-      accentDeep: "#C2410C",
-      rim: "#CFFAFE",
-      glow: "#38BDF8",
-      hairRoot: "#1D4ED8",
-      hairMid: "#38E1FF",
-      hairTip: "#FBCFE8",
-      hairBloom: "#67E8F9",
-      wingTop: "#E0F2FE",
-      wingMid: "#38BDF8",
-      wingBot: "#F472B6",
-      irisTop: "#1E3A8A",
-      irisMid: "#38BDF8",
-      irisGlow: "#A7F3D0",
-      blush: "rgba(244, 132, 180, 0.42)",
-      ringColor: "#38BDF8"
+      ink: "#320D18",
+      bodyTop: "#FB7185",
+      bodyMid: "#BE123C",
+      bodyBot: "#701A31",
+      belly: "#FEF9E7",
+      bellyShade: "#FDE68A",
+      shellTop: "#E11D48",
+      shellMid: "#9F1239",
+      shellBot: "#4C0519",
+      accent: "#F59E0B",
+      accentBright: "#FEF3C7",
+      accentDeep: "#B45309",
+      rim: "#FDE68A",
+      glow: "#FB7185",
+      hairRoot: "#9F1239",
+      hairMid: "#FBBF24",
+      hairTip: "#FEF9E7",
+      hairBloom: "#FDE68A",
+      wingTop: "#FEF9E7",
+      wingMid: "#F43F5E",
+      wingBot: "#F59E0B",
+      irisTop: "#7C2D12",
+      irisMid: "#F59E0B",
+      irisGlow: "#FEF08A",
+      blush: "rgba(244, 132, 180, 0.44)",
+      ringColor: "#FBBF24"
     },
     us_conflict: {
-      ink: "#1B282A",
-      bodyTop: "#94A8B8",
-      bodyMid: "#5B727E",
-      bodyBot: "#23443C",
-      belly: "#FBF8EB",
-      bellyShade: "#E6E0C8",
-      shellTop: "#34D399",
-      shellMid: "#059669",
-      shellBot: "#14532D",
+      ink: "#301016",
+      bodyTop: "#EF4444",
+      bodyMid: "#B91C1C",
+      bodyBot: "#6E141B",
+      belly: "#FEF9E7",
+      bellyShade: "#F3E5AB",
+      shellTop: "#DC2626",
+      shellMid: "#991B1B",
+      shellBot: "#5C1119",
       accent: "#FBBF24",
       accentBright: "#FEF9C3",
       accentDeep: "#92400E",
       rim: "#FEF08A",
-      glow: "#4ADE80",
-      hairRoot: "#0D7A5F",
-      hairMid: "#4ADE80",
-      hairTip: "#FEF08A",
-      hairBloom: "#86EFAC",
-      wingTop: "#F0FDF4",
-      wingMid: "#86EFAC",
-      wingBot: "#FBBF24",
+      glow: "#F87171",
+      hairRoot: "#991B1B",
+      hairMid: "#FBBF24",
+      hairTip: "#FEF9E7",
+      hairBloom: "#FDE68A",
+      wingTop: "#FEF9E7",
+      wingMid: "#FBBF24",
+      wingBot: "#DC2626",
       irisTop: "#713F12",
       irisMid: "#F59E0B",
       irisGlow: "#FEF9C3",
-      blush: "rgba(251, 146, 152, 0.45)",
-      ringColor: "#6EE7B7"
+      blush: "rgba(251, 146, 152, 0.46)",
+      ringColor: "#FBBF24"
     },
     econ_inquiry: {
-      ink: "#22143B",
-      bodyTop: "#B779F8",
-      bodyMid: "#6D3CB8",
-      bodyBot: "#321662",
-      belly: "#FAF5FF",
-      bellyShade: "#E9D5FF",
-      shellTop: "#A855F7",
-      shellMid: "#6B21A8",
-      shellBot: "#2E1065",
-      accent: "#FACC15",
-      accentBright: "#FEF9C3",
-      accentDeep: "#B45309",
-      rim: "#F5D0FE",
-      glow: "#E879F9",
-      hairRoot: "#6B21A8",
-      hairMid: "#E879F9",
-      hairTip: "#FEF08A",
-      hairBloom: "#FDE047",
-      wingTop: "#ECFEFF",
-      wingMid: "#A855F7",
-      wingBot: "#67E8F9",
-      irisTop: "#3B0764",
-      irisMid: "#E879F9",
-      irisGlow: "#A5F3FC",
-      blush: "rgba(244, 114, 182, 0.46)",
-      ringColor: "#E879F9"
+      ink: "#331908",
+      bodyTop: "#FBBF24",
+      bodyMid: "#D97706",
+      bodyBot: "#9A3412",
+      belly: "#FFFBEB",
+      bellyShade: "#FDE68A",
+      shellTop: "#EA580C",
+      shellMid: "#B45309",
+      shellBot: "#7C2D12",
+      accent: "#A78BFA",
+      accentBright: "#EDE9FE",
+      accentDeep: "#6D28D9",
+      rim: "#FEF08A",
+      glow: "#F59E0B",
+      hairRoot: "#B45309",
+      hairMid: "#C084FC",
+      hairTip: "#F1F5F9",
+      hairBloom: "#DDD6FE",
+      wingTop: "#FFFBEB",
+      wingMid: "#F59E0B",
+      wingBot: "#A78BFA",
+      irisTop: "#4C1D95",
+      irisMid: "#A78BFA",
+      irisGlow: "#F8FAFC",
+      blush: "rgba(251, 146, 100, 0.46)",
+      ringColor: "#F59E0B"
     },
     /* --- 12 GATE-KEY MAGICAL SPIRIT PALETTES --- */
     sky_feline: {
@@ -639,6 +639,41 @@
   };
 
   var ECLIPSE_PALETTE_CACHE = {};
+  var SHINY_PALETTE_CACHE = {};
+
+  function applyAscendedShinyPalette(basePal, cacheKey) {
+    if (SHINY_PALETTE_CACHE[cacheKey]) return SHINY_PALETTE_CACHE[cacheKey];
+    var sp = {
+      ink: "#161233",
+      bodyTop: "#FFF7ED",
+      bodyMid: basePal.accent || "#FACC15",
+      bodyBot: basePal.bodyMid || "#0D9488",
+      belly: "#FFFFFF",
+      bellyShade: "#FEF9C3",
+      shellTop: "#A5F3FC",
+      shellMid: basePal.glow || "#38BDF8",
+      shellBot: basePal.bodyBot || "#1E3A8A",
+      accent: "#FDE047",
+      accentBright: "#FFFFFF",
+      accentDeep: "#D97706",
+      rim: "#FFFBEB",
+      glow: "#FDE047",
+      hairRoot: basePal.glow || "#38BDF8",
+      hairMid: "#FDE047",
+      hairTip: "#FFFFFF",
+      hairBloom: "#A5F3FC",
+      wingTop: "#FFFFFF",
+      wingMid: "#FDE047",
+      wingBot: "#67E8F9",
+      irisTop: "#1E1B4B",
+      irisMid: "#38BDF8",
+      irisGlow: "#FEF9C3",
+      blush: "rgba(251, 146, 180, 0.52)",
+      ringColor: "#FDE047"
+    };
+    SHINY_PALETTE_CACHE[cacheKey] = sp;
+    return sp;
+  }
 
   function applyEclipsePalette(basePal, cacheKey) {
     if (ECLIPSE_PALETTE_CACHE[cacheKey]) return ECLIPSE_PALETTE_CACHE[cacheKey];
@@ -674,7 +709,7 @@
     return ep;
   }
 
-  function resolvePalette(lineageId, biomeSkin, eclipse) {
+  function resolvePalette(lineageId, biomeSkin, eclipse, ascendedShiny) {
     var base;
     if (lineageId === "geo") {
       if (biomeSkin === "alpine" || biomeSkin === "alpine_frost") base = PALETTES.geo_alpine;
@@ -684,7 +719,9 @@
     } else {
       base = PALETTES[lineageId] || PALETTES.geo;
     }
-    if (eclipse) return applyEclipsePalette(base, (lineageId || "geo") + "_" + (biomeSkin || "default"));
+    var key = (lineageId || "geo") + "_" + (biomeSkin || "default");
+    if (eclipse) return applyEclipsePalette(base, key);
+    if (ascendedShiny) return applyAscendedShinyPalette(base, key);
     return base;
   }
 
@@ -1055,23 +1092,36 @@
 
     ctx.scale(1, openFactor);
 
-    /* Mythic Flame-Eye Wisp (Stage 5, Eclipse Resonance, or Flaming Eyes Shop Aura) */
-    if (flaming || (state && state.eclipse)) {
+    /* Mythic Flame-Eye Wisp (Stage 5, Eclipse Resonance, Bloom L5-6/PZ Flaming Eyes, or Shop Aura) */
+    var isFlamingEye = Boolean(flaming || (state && (state.eclipse || state.flamingEyes)));
+    if (isFlamingEye) {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      var fw = Math.sin(state.t * 6.5 + (isRight ? 1.2 : 0)) * 4;
-      var fGrad = ctx.createLinearGradient(0, 0, -rx * 2.4, -ry * 1.4);
-      fGrad.addColorStop(0, pal.accentBright);
-      fGrad.addColorStop(0.45, pal.hairMid);
+      var fw = Math.sin(state.t * 6.5 + (isRight ? 1.2 : 0)) * 4.5;
+      var reach = state && state.flamingEyes ? 2.85 : 2.3;
+      var fGrad = ctx.createLinearGradient(0, 0, -rx * reach, -ry * 1.55);
+      fGrad.addColorStop(0, "#FFFFFF");
+      fGrad.addColorStop(0.28, pal.accentBright);
+      fGrad.addColorStop(0.62, pal.hairMid);
       fGrad.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = fGrad;
-      ctx.globalAlpha = 0.72;
+      ctx.globalAlpha = state && state.flamingEyes ? 0.84 : 0.72;
       ctx.beginPath();
       ctx.moveTo(-rx * 0.3, -ry * 0.5);
-      ctx.quadraticCurveTo(-rx * 1.5, -ry * 1.2 + fw, -rx * 2.3, -ry * 0.65 + fw * 0.6);
-      ctx.quadraticCurveTo(-rx * 1.3, -ry * 0.1, -rx * 0.2, ry * 0.15);
+      ctx.quadraticCurveTo(-rx * 1.65, -ry * 1.32 + fw, -rx * reach, -ry * 0.72 + fw * 0.65);
+      ctx.quadraticCurveTo(-rx * 1.35, -ry * 0.08, -rx * 0.2, ry * 0.15);
       ctx.closePath();
       ctx.fill();
+      if (state && state.flamingEyes) {
+        ctx.fillStyle = "#FEF9C3";
+        ctx.globalAlpha = 0.78;
+        ctx.beginPath();
+        ctx.moveTo(-rx * 0.35, -ry * 0.35);
+        ctx.quadraticCurveTo(-rx * 1.2, -ry * 0.88 - fw * 0.5, -rx * 1.85, -ry * 0.42 + fw * 0.35);
+        ctx.quadraticCurveTo(-rx * 1.0, -ry * 0.12, -rx * 0.28, 0);
+        ctx.closePath();
+        ctx.fill();
+      }
       ctx.restore();
     }
 
@@ -1229,7 +1279,7 @@
   /* ========================================================================
      6. ATMOSPHERIC SANCTUARY BACKDROP, VOLUMETRIC GOD-RAYS & GROUND RING
      ======================================================================== */
-  function drawSanctuaryBackdrop(ctx, pal, stage, t, lod, silhouette, calm) {
+  function drawSanctuaryBackdrop(ctx, pal, stage, t, lod, silhouette, calm, pedestalTier) {
     /* Subtle ethereal glow behind creature */
     var auraAlpha = silhouette ? 0.12 : (0.18 + stage * 0.045);
     var bgGrad = ctx.createRadialGradient(200, 210, 18, 200, 215, 186);
@@ -1268,11 +1318,95 @@
       ctx.restore();
     }
 
-    /* Grounded Contact Shadow + Glowing Sanctuary Ring Directly Beneath Feet */
+    /* Grounded Contact Shadow + Upgrading GeoZone Sanctuary Pedestal Directly Beneath Feet */
     var gx = 200;
-    var gy = 346;
-    var grx = 68 + stage * 10;
-    var gry = 15 + stage * 1.6;
+    var gy = 348;
+    var grx = 74 + stage * 9;
+    var gry = 16 + stage * 1.6;
+    var ped = pedestalTier || "slate";
+
+    /* Pass 1 (normal / source-over): Physical Pedestal Architecture */
+    if (!silhouette && lod !== "badge") {
+      ctx.save();
+      if (ped === "marble") {
+        var mSide = ctx.createLinearGradient(gx - grx, gy, gx + grx, gy + 18);
+        mSide.addColorStop(0, "#94A3B8");
+        mSide.addColorStop(0.5, "#F8FAFC");
+        mSide.addColorStop(1, "#CBD5E1");
+        ctx.fillStyle = mSide;
+        ctx.beginPath();
+        ctx.ellipse(gx, gy + 12, grx * 0.96, gry * 0.95, 0, 0, Math.PI);
+        ctx.lineTo(gx - grx * 0.96, gy);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#F1F5F9";
+        ctx.strokeStyle = "#FACC15";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(gx, gy, grx * 0.96, gry * 0.95, 0, 0, TWO_PI);
+        ctx.fill();
+        ctx.stroke();
+      } else if (ped === "astral_orrery") {
+        ctx.fillStyle = "rgba(12, 24, 52, 0.88)";
+        ctx.strokeStyle = "#38BDF8";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(gx, gy + 4, grx * 1.06, gry * 1.06, 0, 0, TWO_PI);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = "#FACC15";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(gx, gy + 2, grx * 0.72, gry * 0.72, 0, 0, TWO_PI);
+        ctx.stroke();
+        for (var oi = 0; oi < 3; oi++) {
+          var oa = t * (calm ? 0.35 : 0.9) + oi * 2.094;
+          var ox = gx + Math.cos(oa) * grx * 0.92;
+          var oy = gy + 2 + Math.sin(oa) * gry * 0.92;
+          ctx.fillStyle = oi === 0 ? "#FDE047" : "#67E8F9";
+          ctx.beginPath();
+          ctx.arc(ox, oy, 3.4, 0, TWO_PI);
+          ctx.fill();
+        }
+      } else if (ped === "world_map_altar") {
+        var wGrad = ctx.createRadialGradient(gx, gy, 10, gx, gy, grx * 1.15);
+        wGrad.addColorStop(0, "rgba(13, 148, 136, 0.82)");
+        wGrad.addColorStop(0.65, "rgba(15, 23, 42, 0.92)");
+        wGrad.addColorStop(1, "rgba(6, 78, 59, 0.7)");
+        ctx.fillStyle = wGrad;
+        ctx.strokeStyle = "#2DD4BF";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(gx, gy + 3, grx * 1.12, gry * 1.14, 0, 0, TWO_PI);
+        ctx.fill();
+        ctx.stroke();
+        /* Miniature glowing continents & meridian grid on the World Map Altar */
+        ctx.strokeStyle = "rgba(94, 234, 212, 0.38)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(gx - grx * 1.0, gy + 3);
+        ctx.lineTo(gx + grx * 1.0, gy + 3);
+        ctx.moveTo(gx, gy - gry * 0.95);
+        ctx.lineTo(gx, gy + gry * 1.0);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(74, 222, 128, 0.72)";
+        ctx.beginPath();
+        ctx.ellipse(gx - 38, gy + 1, 16, 5, -0.18, 0, TWO_PI);
+        ctx.ellipse(gx + 10, gy - 2, 22, 6, 0.08, 0, TWO_PI);
+        ctx.ellipse(gx + 44, gy + 5, 13, 4.5, 0.2, 0, TWO_PI);
+        ctx.fill();
+      } else {
+        /* Vermont Slate Plinth */
+        ctx.fillStyle = "rgba(30, 41, 59, 0.76)";
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.42)";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(gx, gy + 4, grx * 0.94, gry * 0.92, 0, 0, TWO_PI);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
 
     /* Grounded soft contact shadow */
     var shG = ctx.createRadialGradient(gx, gy, 8, gx, gy, grx);
@@ -1284,27 +1418,260 @@
     ctx.ellipse(gx, gy, grx, gry, 0, 0, TWO_PI);
     ctx.fill();
 
-    /* Luminous Sanctuary Pedestal Ring */
+    /* Pass 2 (lighter): Luminous Sanctuary Pedestal Rim Ring */
     if (!silhouette) {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      var pulse = 0.62 + 0.22 * Math.sin(t * 1.9);
-      ctx.strokeStyle = pal.ringColor;
-      ctx.globalAlpha = 0.48 * pulse;
-      ctx.lineWidth = 2.4;
+      var pulse = 0.64 + 0.22 * Math.sin(t * 1.9);
+      ctx.strokeStyle = ped === "world_map_altar" ? "#2DD4BF" : ped === "astral_orrery" ? "#38BDF8" : ped === "marble" ? "#FDE047" : pal.ringColor;
+      ctx.globalAlpha = 0.52 * pulse;
+      ctx.lineWidth = ped === "world_map_altar" ? 2.8 : 2.2;
       ctx.beginPath();
-      ctx.ellipse(gx, gy, grx * 1.04, gry * 1.12, 0, 0, TWO_PI);
+      ctx.ellipse(gx, gy + 2, grx * 1.06, gry * 1.14, 0, 0, TWO_PI);
       ctx.stroke();
 
       ctx.strokeStyle = pal.accentBright;
-      ctx.globalAlpha = 0.34 * pulse;
+      ctx.globalAlpha = 0.36 * pulse;
       ctx.lineWidth = 1.5;
       ctx.setLineDash([12, 10]);
-      ctx.lineDashOffset = -t * 18;
+      ctx.lineDashOffset = -t * (calm ? 6 : 18);
       ctx.beginPath();
-      ctx.ellipse(gx, gy, grx * 1.2, gry * 1.26, 0, 0, TWO_PI);
+      ctx.ellipse(gx, gy + 2, grx * 1.22, gry * 1.28, 0, 0, TWO_PI);
       ctx.stroke();
       ctx.setLineDash([]);
+      ctx.restore();
+    }
+  }
+
+  /* ========================================================================
+     6A-2. MAX-PRESTIGE VISUAL LAYERS (LAYER BUDGET:
+       1 Pedestal · 1 Edge-Border Tier · 1 Prestige Aura · <=3 Orbiting Boss Gems)
+     Grouped by blend mode; never obscures creature face or silhouette!
+     ======================================================================== */
+  function drawPrestigeAura(ctx, auraId, stage, pal, t, lod, silhouette, calm) {
+    if (silhouette || lod === "badge") return;
+    var resolved = auraId;
+    if (!resolved || resolved === "auto") {
+      if (stage >= 5) resolved = "constellation_trails";
+      else if (stage >= 4) resolved = "lightning_arcs";
+      else if (stage >= 3) resolved = "aurora_ribbons";
+      else if (stage >= 2) resolved = "celestial_rings";
+      else return;
+    }
+
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    var spd = calm ? 0.35 : 1.0;
+
+    if (resolved === "celestial_rings") {
+      ctx.strokeStyle = pal.rim;
+      ctx.lineWidth = 2.0;
+      ctx.globalAlpha = 0.42;
+      ctx.save();
+      ctx.translate(200, 206);
+      ctx.rotate(t * 0.25 * spd);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 142, 46, 0.28, 0, TWO_PI);
+      ctx.stroke();
+      ctx.strokeStyle = pal.accentBright;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 134, 42, -0.34, 0, TWO_PI);
+      ctx.stroke();
+      ctx.restore();
+    } else if (resolved === "aurora_ribbons") {
+      for (var r = 0; r < 2; r++) {
+        var g = ctx.createLinearGradient(44, 90 + r * 45, 356, 260);
+        g.addColorStop(0, r === 0 ? "#2DD4BF" : "#38BDF8");
+        g.addColorStop(0.5, r === 0 ? "#38BDF8" : "#C084FC");
+        g.addColorStop(1, pal.accentBright);
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 14 - r * 4;
+        ctx.lineCap = "round";
+        ctx.globalAlpha = 0.18;
+        ctx.beginPath();
+        for (var x = 44; x <= 356; x += 26) {
+          var y = 132 + r * 54 + Math.sin(x * 0.025 + t * 1.1 * spd + r * 1.8) * 24;
+          if (x === 44) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    } else if (resolved === "lightning_arcs") {
+      ctx.strokeStyle = "#FDE047";
+      ctx.lineWidth = 2.0;
+      ctx.globalAlpha = calm ? 0.28 : (0.42 + 0.25 * Math.sin(t * 7.0));
+      for (var arc = 0; arc < 4; arc++) {
+        var a0 = (arc * Math.PI * 0.5) + t * 0.55 * spd;
+        var a1 = a0 + 0.55;
+        ctx.beginPath();
+        for (var s = 0; s <= 4; s++) {
+          var f = s / 4;
+          var ang = lerp(a0, a1, f);
+          var jitter = (s === 0 || s === 4) ? 0 : Math.sin(t * 14 + arc * 5 + s * 3.1) * 11;
+          var px = 200 + Math.cos(ang) * (138 + jitter);
+          var py = 200 + Math.sin(ang) * (128 + jitter);
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+    } else if (resolved === "constellation_trails") {
+      var pts = [];
+      for (var k = 0; k < 7; k++) {
+        var ca = (k / 7) * TWO_PI + t * 0.22 * spd;
+        pts.push({
+          x: 200 + Math.cos(ca) * (136 + Math.sin(k * 2.1) * 14),
+          y: 198 + Math.sin(ca) * (124 + Math.cos(k * 1.7) * 12)
+        });
+      }
+      ctx.strokeStyle = "#C084FC";
+      ctx.lineWidth = 1.25;
+      ctx.globalAlpha = 0.42;
+      ctx.beginPath();
+      for (var c = 0; c < pts.length; c++) {
+        var nxt = pts[(c + 1) % pts.length];
+        ctx.moveTo(pts[c].x, pts[c].y);
+        ctx.lineTo(nxt.x, nxt.y);
+      }
+      ctx.stroke();
+      for (var m = 0; m < pts.length; m++) {
+        ctx.fillStyle = m % 2 === 0 ? "#FEF08A" : "#A5F3FC";
+        ctx.globalAlpha = 0.85;
+        drawFourPointStar(ctx, pts[m].x, pts[m].y, 6.2, 2.1, t * 0.8 + m);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawPrestigeEdgeBorder(ctx, tierId, pal, t, lod, silhouette, calm) {
+    if (silhouette || !tierId || tierId === "none" || lod === "badge") return;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    var pulse = 0.78 + 0.22 * Math.sin(t * (calm ? 0.9 : 2.5));
+    var strokeA = "#EA580C";
+    var strokeB = "#FDBA74";
+    var lineW = 3.2;
+
+    if (tierId === "bronze") {
+      strokeA = "#EA580C"; strokeB = "#FDBA74"; lineW = 3.0;
+    } else if (tierId === "silver") {
+      strokeA = "#38BDF8"; strokeB = "#E0F2FE"; lineW = 3.4;
+    } else if (tierId === "gold") {
+      strokeA = "#FACC15"; strokeB = "#FEF9C3"; lineW = 3.8;
+    } else if (tierId === "prismatic") {
+      var h1 = Math.round((t * (calm ? 14 : 52)) % 360);
+      var h2 = (h1 + 120) % 360;
+      strokeA = "hsl(" + h1 + ", 92%, 68%)";
+      strokeB = "hsl(" + h2 + ", 92%, 72%)";
+      lineW = 4.2;
+    }
+
+    var grad = ctx.createLinearGradient(58, 52, 342, 348);
+    grad.addColorStop(0, strokeA);
+    grad.addColorStop(0.5, strokeB);
+    grad.addColorStop(1, strokeA);
+
+    /* Crisp Figure-Ground Silhouette Rim Frame (hugs perimeter without obscuring face) */
+    ctx.strokeStyle = grad;
+    ctx.globalAlpha = 0.62 * pulse;
+    ctx.lineWidth = lineW;
+    ctx.beginPath();
+    ctx.ellipse(200, 198, 150, 156, 0, 0, TWO_PI);
+    ctx.stroke();
+
+    ctx.strokeStyle = strokeB;
+    ctx.globalAlpha = 0.28 * pulse;
+    ctx.lineWidth = lineW + 4.5;
+    ctx.beginPath();
+    ctx.ellipse(200, 198, 152, 158, 0, 0, TWO_PI);
+    ctx.stroke();
+
+    /* Tier 3–4 Subtle Sparkle Motes Along Edge Border */
+    if ((tierId === "gold" || tierId === "prismatic") && !calm) {
+      var moteCount = tierId === "prismatic" ? 6 : 4;
+      for (var i = 0; i < moteCount; i++) {
+        var ma = (i / moteCount) * TWO_PI + t * 0.48;
+        var mx = 200 + Math.cos(ma) * 150;
+        var my = 198 + Math.sin(ma) * 156;
+        ctx.fillStyle = tierId === "prismatic" ? ("hsl(" + ((Math.round(t * 60) + i * 60) % 360) + ", 95%, 78%)") : "#FEF9C3";
+        ctx.globalAlpha = 0.85;
+        drawFourPointStar(ctx, mx, my, 7.5, 2.2, t * 1.4 + i);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawAsymmetricalMarkings(ctx, anchors, pal, t, lod, silhouette) {
+    if (silhouette || lod === "badge" || !anchors || !anchors.eyeR) return;
+    var er = anchors.eyeR;
+    var sc = er.s || 1;
+    ctx.save();
+    /* Asymmetrical Gilded Comet Brow Crest above Right Eye (breaks visual symmetry for elite prestige) */
+    ctx.translate(er.x + 14 * sc, er.y - 22 * sc);
+    ctx.rotate(-0.22);
+    ctx.fillStyle = "#FDE047";
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.6;
+    drawFourPointStar(ctx, 0, 0, 8.5 * sc, 2.8 * sc, 0);
+    ctx.stroke();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = pal.rim;
+    ctx.globalAlpha = 0.72 + 0.2 * Math.sin(t * 3.2);
+    ctx.beginPath();
+    ctx.moveTo(7 * sc, -2 * sc);
+    ctx.quadraticCurveTo(18 * sc, -9 * sc, 27 * sc, -5 * sc);
+    ctx.quadraticCurveTo(16 * sc, -2 * sc, 7 * sc, 2 * sc);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawOrbitingBossGems(ctx, halos, t, layer, lod, silhouette) {
+    if (silhouette || lod === "badge" || !Array.isArray(halos) || !halos.length) return;
+    var maxH = Math.min(3, halos.length);
+    for (var h = 0; h < maxH; h++) {
+      var angle = t * 0.78 + (h / maxH) * TWO_PI;
+      var zDepth = Math.sin(angle); /* < 0 behind creature, >= 0 in front */
+      if (layer === "back" && zDepth >= 0) continue;
+      if (layer === "front" && zDepth < 0) continue;
+
+      var hx = 200 + Math.cos(angle) * 144;
+      var hy = 178 + Math.sin(angle) * 44 + Math.cos(angle * 2) * 8;
+      var scale = 0.74 + (zDepth + 1) * 0.22;
+      var col = (halos[h] && halos[h].color) || "#FDE047";
+      var acc = (halos[h] && halos[h].accent) || "#FFFFFF";
+
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.scale(scale, scale);
+
+      /* Twinkling Additive Glow Flare */
+      ctx.globalCompositeOperation = "lighter";
+      var gg = ctx.createRadialGradient(0, 0, 1, 0, 0, 22);
+      gg.addColorStop(0, col);
+      gg.addColorStop(0.45, acc);
+      gg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = gg;
+      ctx.globalAlpha = layer === "front" ? 0.56 : 0.34;
+      ctx.beginPath();
+      ctx.arc(0, 0, 22, 0, TWO_PI);
+      ctx.fill();
+
+      /* Faceted Boss Victory Halo Gem */
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = layer === "front" ? 0.98 : 0.72;
+      ctx.fillStyle = col;
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 1.8;
+      drawDiamond(ctx, 0, 0, 8.5, 13);
+      ctx.fill();
+      ctx.stroke();
+
+      /* Crisp Twinkle Star */
+      ctx.globalCompositeOperation = "lighter";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.globalAlpha = 0.65 + 0.35 * Math.sin(t * 4.5 + h * 1.9);
+      drawFourPointStar(ctx, 0, -5, 6.5, 1.8, t * 1.1);
       ctx.restore();
     }
   }
@@ -1758,23 +2125,7 @@
       ctx.restore();
     }
 
-    /* Orbiting Halo Gems (Hero LOD) */
-    if (lod === "hero" && Array.isArray(halos) && halos.length) {
-      var maxH = Math.min(6, halos.length);
-      for (var h = 0; h < maxH; h++) {
-        var ha = t * 0.55 + (h / maxH) * TWO_PI;
-        var hx = 200 + Math.cos(ha) * 124;
-        var hy = 58 + Math.sin(ha) * 18;
-        ctx.save();
-        ctx.fillStyle = (halos[h] && halos[h].color) || "#FDE047";
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = 1.6;
-        drawDiamond(ctx, hx, hy, 7, 10);
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
+    /* 3D Elliptical Orbiting Boss Victory Halo Gems are drawn in split back/front passes by drawOrbitingBossGems() */
   }
 
   /* ========================================================================
@@ -4433,6 +4784,13 @@
       equipped: c.equipped || null,
       equippedRelic: c.equippedRelic || null,
       halos: Array.isArray(c.halos) ? c.halos : [],
+      edgeBorderTier: c.edgeBorderTier || "none",
+      pedestalTier: c.pedestalTier || "slate",
+      prestigeAura: c.prestigeAura || "auto",
+      ascendedShiny: Boolean(c.ascendedShiny),
+      asymMarkings: Boolean(c.asymMarkings),
+      flamingEyes: Boolean(c.flamingEyes),
+      mood: c.mood || "curious",
       silhouette: Boolean(c.silhouette),
       mirrored: Boolean(c.mirrored),
       interactive: c.interactive !== false,
@@ -4440,7 +4798,7 @@
       height: height,
       lod: lod
     };
-    this._pal = resolvePalette(this._config.lineageId, this._config.biomeSkin, this._config.eclipse);
+    this._pal = resolvePalette(this._config.lineageId, this._config.biomeSkin, this._config.eclipse, this._config.ascendedShiny);
     if (this._canvas) this._resize();
   };
 
@@ -4652,6 +5010,8 @@
       lookX: this._lookX,
       lookY: this._lookY,
       eclipse: cfg.eclipse,
+      flamingEyes: cfg.flamingEyes,
+      mood: cfg.mood,
       equipped: cfg.equipped
     };
 
@@ -4661,11 +5021,34 @@
       ctx.scale(-1, 1);
     }
 
-    /* Layer 0: Atmospheric Sanctuary Backdrop, God-Rays, Contact Shadow & Pedestal Ring */
-    drawSanctuaryBackdrop(ctx, pal, cfg.stage, this._t, cfg.lod, cfg.silhouette, calm);
+    /* Layer 0: Atmospheric Sanctuary Backdrop, God-Rays, Contact Shadow & GeoZone Upgrading Pedestal */
+    drawSanctuaryBackdrop(ctx, pal, cfg.stage, this._t, cfg.lod, cfg.silhouette, calm, cfg.pedestalTier);
 
-    /* Layer 0B: Animated Arcane Magic Circle Sigil (Compass, Zodiac, Kitsune, Alchemy, Worldtree, Grimoire) */
+    /* Layer 0A: Multi-Tier Prestige Aura (Celestial Rings / Aurora / Lightning / Constellations) */
+    drawPrestigeAura(ctx, cfg.prestigeAura, cfg.stage, pal, this._t, cfg.lod, cfg.silhouette, calm);
+
+    /* Layer 0B: Animated Arcane Magic Circle Sigil */
     drawMagicCircleSigil(ctx, circleType, pal, cfg.stage, this._t, cfg.eclipse, cfg.silhouette, cfg.lod, isSpirit);
+
+    /* Layer 0C: Back-Hemisphere 3D Orbiting Boss Victory Halo Gems (Elena Young & William Shield) */
+    drawOrbitingBossGems(ctx, cfg.halos, this._t, "back", cfg.lod, cfg.silhouette);
+
+    /* Layer 0D: Tiered Glowing Edge Border (Bronze Ember / Silver Frost / Gold Solar / Prismatic) */
+    drawPrestigeEdgeBorder(ctx, cfg.edgeBorderTier, pal, this._t, cfg.lod, cfg.silhouette, calm);
+
+    /* Positive-Reinforcement Baby Schema Care Bounce (Happy Pet Tap or Post-Mission Proud Reaction) */
+    ctx.save();
+    if (!calm && !cfg.silhouette && cfg.lod !== "badge") {
+      var hopPhase = this._happyTimer > 0 ? Math.sin(this._happyTimer * 14) : (cfg.mood === "proud" ? Math.sin(this._t * 3.6) * 0.25 : 0);
+      if (Math.abs(hopPhase) > 0.01) {
+        var hopY = -Math.max(0, hopPhase) * (this._happyTimer > 0 ? 12 : 5);
+        var sx = 1 - hopPhase * 0.035;
+        var sy = 1 + hopPhase * 0.04;
+        ctx.translate(200, 336 + hopY);
+        ctx.scale(sx, sy);
+        ctx.translate(-200, -336);
+      }
+    }
 
     /* Layer 1: Back Hagoromo Scarf & Shop Back-Accessories */
     drawHagoromoScarf(ctx, "back", cfg.stage, this._t, pal, cfg.silhouette);
@@ -4675,9 +5058,18 @@
     /* Layer 2 & 3: Species Anatomy, Multi-Segment Flowing Hair & Jewel Anime Eyes */
     var anchors = drawer(ctx, cfg.stage, cfg.branch, pal, this._t, renderState, cfg.silhouette);
 
-    /* Layer 4: Front Hagoromo Scarf, Shop Front-Accessories, Subfield Relics & Halo Gems */
+    /* Layer 3B: Unlockable Asymmetrical Rarity Markings (breaks symmetry for high-prestige earners) */
+    if (cfg.asymMarkings) {
+      drawAsymmetricalMarkings(ctx, anchors, pal, this._t, cfg.lod, cfg.silhouette);
+    }
+
+    /* Layer 4: Front Hagoromo Scarf, Shop Front-Accessories & Subfield Relics */
     drawHagoromoScarf(ctx, "front", cfg.stage, this._t, pal, cfg.silhouette);
     drawShopFrontAccessories(ctx, cfg.equipped, cfg.equippedRelic, cfg.halos, this._t, pal, anchors, cfg.lod, cfg.silhouette);
+    ctx.restore();
+
+    /* Layer 4B: Front-Hemisphere 3D Orbiting Boss Victory Halo Gems with Twinkling Light Flares */
+    drawOrbitingBossGems(ctx, cfg.halos, this._t, "front", cfg.lod, cfg.silhouette);
 
     /* Layer 5: Pooled Ambient & Interactive Burst Particles */
     this._drawParticles(ctx, calm);

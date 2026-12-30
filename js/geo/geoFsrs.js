@@ -366,6 +366,31 @@ export function getGeoContinentProgress(profile, dataset = null) {
 }
 
 /**
+ * Compute unlocked Sanctuary Pedestal tier driven by GeoZone country & continent illumination.
+ * Tiers: Slate (0+) -> Marble (5+) -> Astral Orrery (15+) -> Illuminated World Map Altar (35+ or 1 continent).
+ */
+export function getGeoSanctuaryPedestalTier(profile, dataset = null) {
+  const cont = getGeoContinentProgress(profile, dataset);
+  const lit = cont.totalIlluminated;
+  const doneCont = cont.completedContinents.length;
+  const tiers = [
+    { id: "slate", tier: 1, name: "Vermont Slate Plinth", icon: "🪨", min: 0 },
+    { id: "marble", tier: 2, name: "Carved Marble Dais", icon: "🏛️", min: 5 },
+    { id: "astral_orrery", tier: 3, name: "Astral Orrery Ring", icon: "🪐", min: 15 },
+    { id: "world_map_altar", tier: 4, name: "Illuminated World Map Altar", icon: "🌍", min: 35 }
+  ];
+  let current = tiers[0];
+  if (lit >= 35 || doneCont >= 1) current = tiers[3];
+  else if (lit >= 15) current = tiers[2];
+  else if (lit >= 5) current = tiers[1];
+  const next = tiers.find((t) => t.tier === current.tier + 1) || null;
+  const progressPct = next
+    ? Math.max(0, Math.min(100, Math.round(((lit - current.min) / Math.max(1, next.min - current.min)) * 100)))
+    : 100;
+  return { current, next, progressPct, litCount: lit, completedContinents: doneCont };
+}
+
+/**
  * Per-unique-target 24h anti-farming diminishing returns multiplier.
  */
 export function getTargetDiminishingFactor(profile, targetId, nowMs = Date.now()) {

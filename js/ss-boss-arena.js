@@ -9,7 +9,7 @@
    - Nickname-only high-score leaderboard
    ========================================================================== */
 import { QUICK_CHECKS, PRIMARY_SOURCE_CASES, GEO_CHALLENGES } from "./ss-curriculum.js?v=28";
-import { getCreatureMeta, getCreatureDisplayName, getSubfieldRelic, getActiveSpirit } from "./ss-creatures.js?v=28";
+import { getCreatureMeta, getCreatureDisplayName, getSubfieldRelic, getActiveSpirit } from "./ss-creatures.js?v=29";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -293,12 +293,17 @@ function renderBossSpriteSvg(boss, { width = 136, height = 136, compact = false 
       <circle cx="121.5" cy="82.5" r="1.8" fill="#ffffff"/>
     </g>`;
 
+  const angularAura = (b.isSocialStudiesFaculty || (b.tier || 1) >= 3)
+    ? `<polygon points="110,8 144,32 198,28 186,82 214,112 186,144 198,196 144,188 110,214 76,188 22,196 34,144 6,112 34,82 22,28 76,32" fill="none" stroke="${p.aura}" stroke-width="2" opacity="0.58"/>
+       <polygon points="110,18 184,58 184,162 110,202 36,162 36,58" fill="none" stroke="${p.secondary}" stroke-width="1.5" stroke-dasharray="12 6" opacity="0.46"/>`
+    : `<circle cx="110" cy="112" r="82" fill="none" stroke="${p.aura}" stroke-width="1.6" stroke-dasharray="10 7" opacity="0.5"/>`;
+
   return `
-    <svg class="vcs-creature-svg vcs-creature-alive vcs-boss-svg" viewBox="0 0 220 220" width="${width}" height="${height}" role="img" aria-label="${esc(b.name || "Guardian")} — ${esc(b.beastName || "Disciplinary Guardian")}" style="flex-shrink:0;">
+    <svg class="vcs-creature-svg vcs-creature-alive vcs-boss-svg${b.isSocialStudiesFaculty ? " is-faculty-tower" : ""}" viewBox="0 0 220 220" width="${width}" height="${height}" role="img" aria-label="${esc(b.name || "Guardian")} — ${esc(b.beastName || "Disciplinary Guardian")}" style="flex-shrink:0;">
       <defs>
         <radialGradient id="${uid}_aura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="${p.aura}" stop-opacity="0.34"/>
-          <stop offset="70%" stop-color="${p.primary}" stop-opacity="0.1"/>
+          <stop offset="0%" stop-color="${p.aura}" stop-opacity="0.38"/>
+          <stop offset="70%" stop-color="${p.primary}" stop-opacity="0.12"/>
           <stop offset="100%" stop-color="${p.dark}" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="${uid}_b" x1="0" y1="0" x2="1" y2="1">
@@ -311,9 +316,9 @@ function renderBossSpriteSvg(boss, { width = 136, height = 136, compact = false 
           <stop offset="100%" stop-color="${p.primary}"/>
         </linearGradient>
       </defs>
-      <circle cx="110" cy="112" r="96" fill="url(#${uid}_aura)"/>
-      <circle cx="110" cy="112" r="82" fill="none" stroke="${p.aura}" stroke-width="1.6" stroke-dasharray="10 7" opacity="0.5"/>
-      <ellipse cx="110" cy="192" rx="54" ry="11" fill="rgba(2,6,23,0.48)"/>
+      <circle cx="110" cy="112" r="98" fill="url(#${uid}_aura)"/>
+      ${angularAura}
+      <ellipse cx="110" cy="192" rx="58" ry="12" fill="rgba(2,6,23,0.52)"/>
       ${backWings}
       ${tail}
       ${body}
@@ -402,10 +407,11 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
           stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
           eclipse: Boolean(cSlot.eclipseMode), magicCircle: cMeta.magicCircle,
           equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
-          halos: profile.halos, displayName: shortName, width: 136, height: 136, lod: "card"
+          halos: profile.halos, displayName: shortName, width: 124, height: 124, lod: "card"
         })
       : "";
-    const bossSvg = renderBossSpriteSvg(b, { width: 136, height: 136 });
+    const bossSize = b.isSocialStudiesFaculty ? 196 : (b.tier >= 3 ? 176 : 158);
+    const bossSvg = renderBossSpriteSvg(b, { width: bossSize, height: bossSize });
 
     if (st.bossHp <= 0 || st.playerHp <= 0 || st.idx >= st.questions.length) {
       const answeredTotal = Math.max(1, st.answeredCount || st.idx);
@@ -435,7 +441,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
         <div class="ss-card ss-card--gold" style="text-align:center;max-width:680px;margin:0 auto;">
           <span class="ss-kicker">${won ? "VCS Faculty Guardian Cleared!" : "Retreat & Regroup"}</span>
           <h2 class="ss-title">${won ? `🏆 Victory over ${esc(b.name)}!` : `⚔️ ${esc(b.name)} Held the Line`}</h2>
-          ${won && b.victoryCrestName ? `<div style="margin:0.35rem 0 0.6rem;"><span class="ss-pill ss-pill--gold">🏅 Unlocked Crest: ${esc(b.victoryCrestName)}</span></div>` : ""}
+          ${won && b.victoryCrestName ? `<div style="margin:0.35rem 0 0.6rem;display:flex;justify-content:center;gap:0.45rem;flex-wrap:wrap;"><span class="ss-pill ss-pill--gold">🏅 Unlocked Crest: ${esc(b.victoryCrestName)}</span>${b.victoryHaloName ? `<span class="ss-pill ss-pill--teal">💎 Orbiting Gem: ${esc(b.victoryHaloName)}</span>` : ""}</div>` : ""}
           <div style="display:flex;justify-content:center;align-items:center;gap:1.25rem;margin:0.5rem 0;">
             ${creatureSvg}
             <span style="font-weight:800;color:var(--ss-muted);">VS</span>
@@ -459,6 +465,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     const bPct = Math.max(0, Math.round((st.bossHp / st.bossMaxHp) * 100));
     const bossShieldPhase = st.idx >= 3 && st.idx <= 4;
     const wardCount = profile.perks?.bossShield || 0;
+    const bossCardClass = `ss-card ss-boss-tower-card${b.isSocialStudiesFaculty ? " is-faculty" : ""}${b.id === "elena-young" ? " is-elena" : ""}`;
 
     return `
       <div class="ss-card ss-card--gold">
@@ -471,12 +478,13 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
           <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="boss-flee">&larr; Exit Battle</button>
         </div>
 
-        <div class="ss-grid-2" style="margin-bottom:1rem;">
-          <div class="ss-card" style="padding:0.85rem;">
+        <div class="ss-boss-versus-grid">
+          <div class="ss-card" style="padding:0.85rem;display:flex;flex-direction:column;justify-content:space-between;">
             <div style="display:flex;align-items:center;gap:0.75rem;">
               ${creatureSvg}
               <div style="flex:1;">
-                <strong>${esc(cName)}</strong> <span style="font-size:0.75rem;color:var(--ss-muted);">Stage ${cSlot.stage}${cSlot.eclipseMode ? " · 🌙 Eclipse" : ""}</span>
+                <span class="ss-kicker">Your VCS Companion</span>
+                <div><strong>${esc(cName)}</strong> <span style="font-size:0.75rem;color:var(--ss-muted);">Stage ${cSlot.stage}${cSlot.eclipseMode ? " · 🌙 Eclipse" : ""}</span></div>
                 <div style="font-size:0.78rem;margin:0.3rem 0 0.2rem;">HP ${st.playerHp} / ${st.playerMaxHp}</div>
                 <div class="ss-bar-track"><div class="ss-bar-fill" style="width:${pPct}%;background:linear-gradient(90deg,#4ade80,#2dd4bf);"></div></div>
                 ${activeSpirit ? `<div style="margin-top:0.35rem;font-size:0.72rem;color:#c4b5fd;">🗝️ Partner: <strong>${esc(activeSpirit.name)}</strong> (${esc(activeSpirit.bonus.label)})</div>` : ""}
@@ -494,16 +502,17 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
             </div>
           </div>
 
-          <div class="ss-card" style="padding:0.85rem;border-color:${b.isSocialStudiesFaculty ? (b.pal?.aura || "#facc15") : "rgba(148,163,184,0.16)"};">
-            <div style="display:flex;align-items:center;gap:0.75rem;">
-              ${bossSvg}
+          <div class="${bossCardClass}" style="padding:0.85rem;border-color:${b.isSocialStudiesFaculty ? (b.pal?.aura || "#facc15") : "rgba(148,163,184,0.28)"};">
+            <div style="display:flex;align-items:center;gap:0.85rem;">
               <div style="flex:1;min-width:0;">
-                <span class="ss-kicker">${b.isSocialStudiesFaculty ? "VCS Social Studies Faculty Master" : `VCS Disciplinary Guardian · Tier ${b.tier}`}</span>
-                <h3 style="margin:0.1rem 0 0.15rem;">${esc(b.name)}</h3>
-                <div style="font-size:0.78rem;color:var(--ss-muted);margin-bottom:0.4rem;">${esc(b.title)} · ${esc(b.beastName || "Guardian Beast")}</div>
-                <div style="font-size:0.78rem;margin-bottom:0.2rem;">Boss HP ${st.bossHp} / ${st.bossMaxHp}</div>
+                <span class="ss-kicker" style="color:${b.pal?.secondary || "#fde047"};">${b.isSocialStudiesFaculty ? "⚡ Towering VCS Social Studies Faculty Master" : `VCS Disciplinary Guardian · Tier ${b.tier}`}</span>
+                <h3 style="margin:0.12rem 0 0.15rem;font-size:1.22rem;">${esc(b.name)}</h3>
+                <div style="font-size:0.78rem;color:var(--ss-muted);margin-bottom:0.42rem;">${esc(b.title)} · <strong>${esc(b.beastName || "Guardian Beast")}</strong></div>
+                <div style="font-size:0.78rem;margin-bottom:0.22rem;">Boss HP ${st.bossHp} / ${st.bossMaxHp}</div>
                 <div class="ss-bar-track"><div class="ss-bar-fill" style="width:${bPct}%;background:linear-gradient(90deg,${b.pal?.primary || "#fb7185"},${b.pal?.secondary || "#f97316"});"></div></div>
+                ${b.victoryHaloName ? `<div style="margin-top:0.35rem;font-size:0.7rem;color:#fde047;">💎 Victory Reward: <strong>${esc(b.victoryHaloName)}</strong></div>` : ""}
               </div>
+              ${bossSvg}
             </div>
             <p style="margin:0.55rem 0 0;font-size:0.8rem;color:#fde047;font-style:italic;">${esc(st.log)}</p>
           </div>

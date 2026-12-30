@@ -21,7 +21,7 @@ import {
   flagStudentPinResetAsTeacher,
   getLocalSubmissions,
   sealSubmissionAsTeacher
-} from "./vcs-firebase.js?v=28";
+} from "./vcs-firebase.js?v=29";
 
 function esc(s) {
   return String(s == null ? "" : s)

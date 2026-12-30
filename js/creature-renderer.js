@@ -96,34 +96,34 @@
       flameA: "#F472B6", flameB: "#67E8F9"
     },
     civics: {
-      ink: "#1C1536", base: "#4C3F91", baseLight: "#818CF8", shadow: "#2A1F5D",
-      rim: "#DDD6FE", accent: "#FFCF4D", accentDark: "#B45309", cream: "#F8F3E6",
+      ink: "#0F1C40", base: "#2563EB", baseLight: "#60A5FA", shadow: "#1E3A8A",
+      rim: "#DBEAFE", accent: "#FACC15", accentDark: "#B45309", cream: "#FEFCE8",
       glow: "#60A5FA", irisTop: "#78350F", irisMid: "#F59E0B", irisBot: "#FEF08A",
-      flameA: "#FFCF4D", flameB: "#38BDF8"
+      flameA: "#FACC15", flameB: "#60A5FA"
     },
     world_early: {
-      ink: "#22122B", base: "#26468A", baseLight: "#60A5FA", shadow: "#16214D",
-      rim: "#FDE68A", accent: "#F5B700", accentDark: "#7C3AED", cream: "#FEF3C7",
-      glow: "#F5B700", irisTop: "#4C1D95", irisMid: "#2DD4BF", irisBot: "#FEF08A",
-      flameA: "#F5B700", flameB: "#2DD4BF"
+      ink: "#380E18", base: "#DC2626", baseLight: "#F87171", shadow: "#7F1D1D",
+      rim: "#FDE68A", accent: "#F5B700", accentDark: "#92400E", cream: "#FEF3C7",
+      glow: "#F87171", irisTop: "#4C1D95", irisMid: "#F59E0B", irisBot: "#FEF08A",
+      flameA: "#F5B700", flameB: "#F87171"
     },
     world_modern: {
-      ink: "#141933", base: "#1E3A5F", baseLight: "#38BDF8", shadow: "#101E38",
-      rim: "#BAE6FD", accent: "#F97316", accentDark: "#9A3412", cream: "#E0F2FE",
-      glow: "#38BDF8", irisTop: "#1E3A8A", irisMid: "#38BDF8", irisBot: "#6EE7B7",
-      flameA: "#38BDF8", flameB: "#F97316"
+      ink: "#320D18", base: "#BE123C", baseLight: "#FB7185", shadow: "#701A31",
+      rim: "#FDE68A", accent: "#F59E0B", accentDark: "#B45309", cream: "#FEF3C7",
+      glow: "#FB7185", irisTop: "#7C2D12", irisMid: "#F59E0B", irisBot: "#FEF08A",
+      flameA: "#F59E0B", flameB: "#FB7185"
     },
     us_conflict: {
-      ink: "#1C1B2E", base: "#64748B", baseLight: "#CBD5E1", shadow: "#1E3F35",
-      rim: "#FEF08A", accent: "#FBBF24", accentDark: "#92400E", cream: "#FEF3C7",
-      glow: "#FBBF24", irisTop: "#78350F", irisMid: "#FBBF24", irisBot: "#FEF9C3",
-      flameA: "#FEF08A", flameB: "#4ADE80"
+      ink: "#301016", base: "#B91C1C", baseLight: "#EF4444", shadow: "#6E141B",
+      rim: "#FEF08A", accent: "#FBBF24", accentDark: "#92400E", cream: "#FEF9E7",
+      glow: "#F87171", irisTop: "#78350F", irisMid: "#FBBF24", irisBot: "#FEF9C3",
+      flameA: "#FEF08A", flameB: "#EF4444"
     },
     econ_inquiry: {
-      ink: "#1F1635", base: "#4A2B7A", baseLight: "#A855F7", shadow: "#2A154C",
-      rim: "#F5D0FE", accent: "#E879F9", accentDark: "#B45309", cream: "#FEF9C3",
-      glow: "#E879F9", irisTop: "#3B0764", irisMid: "#E879F9", irisBot: "#67E8F9",
-      flameA: "#FACC15", flameB: "#E879F9"
+      ink: "#331908", base: "#D97706", baseLight: "#FBBF24", shadow: "#9A3412",
+      rim: "#FEF08A", accent: "#A78BFA", accentDark: "#6D28D9", cream: "#FFFBEB",
+      glow: "#F59E0B", irisTop: "#4C1D95", irisMid: "#A78BFA", irisBot: "#F8FAFC",
+      flameA: "#F59E0B", flameB: "#A78BFA"
     }
   };
 
@@ -954,7 +954,21 @@
         equippedRelic: o.equippedRelic
           ? (typeof o.equippedRelic === "object" ? { id: o.equippedRelic.id, color: o.equippedRelic.color } : o.equippedRelic)
           : null,
-        halos: halos.slice(0, 6).map(function (h) { return { color: (h && h.color) || "#FDE047" }; }),
+        halos: halos.slice(0, 6).map(function (h) {
+          return {
+            id: (h && h.id) || null,
+            bossId: (h && h.bossId) || null,
+            color: (h && h.color) || "#FDE047",
+            accent: (h && h.accent) || "#FFFFFF"
+          };
+        }),
+        edgeBorderTier: o.edgeBorderTier || "none",
+        pedestalTier: o.pedestalTier || "slate",
+        prestigeAura: o.prestigeAura || "auto",
+        ascendedShiny: Boolean(o.ascendedShiny),
+        asymMarkings: Boolean(o.asymMarkings),
+        flamingEyes: Boolean(o.flamingEyes),
+        mood: o.mood || "curious",
         silhouette: silhouette,
         mirrored: mirrored,
         interactive: !silhouette && lod !== "badge",

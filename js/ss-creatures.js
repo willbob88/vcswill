@@ -12,11 +12,11 @@
    ========================================================================== */
 
 export const STAGE_LABELS = [
-  { stage: 1, title: "Initiate", xpReq: 0, ratio: "1 : 1.0", visualNote: "Chibi magical familiar, sparkling jewel anime eyes, gentle Aera float" },
-  { stage: 2, title: "Apprentice", xpReq: 100, ratio: "1 : 1.45", visualNote: "Agile awakened beast, emerging wings, runic crests & flowing ribbons" },
-  { stage: 3, title: "Scholar", xpReq: 280, ratio: "1 : 2.1", visualNote: "Heroic magical guardian, full wing span, rotating Magic Circle & Eclipse Resonance unlock" },
-  { stage: 4, title: "Branch Specialist (A / B)", xpReq: 540, ratio: "1 : 2.7", visualNote: "Dramatic divergent silhouette split, sweeping astral armor/plumes & radiant seal" },
-  { stage: 5, title: "Mythic Sovereign (A / B)", xpReq: 900, ratio: "1 : 3.4", visualNote: "Colossal levitating sovereign dragon/spirit + blazing celestial eyes & grand magic ring" }
+  { stage: 1, title: "Initiate", shapeLanguage: "Circle · Baby Schema", xpReq: 0, ratio: "1 : 1.0", visualNote: "Baby Schema proportions — round friendly body, large head, oversized low-set expressive eyes & short limbs" },
+  { stage: 2, title: "Apprentice", shapeLanguage: "Square · Neotenous Balance", xpReq: 100, ratio: "1 : 1.45", visualNote: "Grounded, capable silhouette with sturdy stance, emerging wings/crests & warm neotenous eyes" },
+  { stage: 3, title: "Scholar", shapeLanguage: "Heroic Triangle · Awakened", xpReq: 280, ratio: "1 : 2.1", visualNote: "Heroic crests, wings & horns signaling mastery while preserving empathetic eyes & crisp rim light" },
+  { stage: 4, title: "Branch Specialist (A / B)", shapeLanguage: "Apex Triangle · Divergent", xpReq: 540, ratio: "1 : 2.7", visualNote: "Dramatic asymmetric specialization, sweeping astral plumes/armor & radiant domain seal" },
+  { stage: 5, title: "Mythic Sovereign (A / B)", shapeLanguage: "Colossal Mythic Silhouette", xpReq: 900, ratio: "1 : 3.4", visualNote: "Towering levitating sovereign + intensified flaming eyes, cosmic crest & grand magic ring" }
 ];
 
 export const GATE_KEY_TIERS = [
@@ -26,7 +26,7 @@ export const GATE_KEY_TIERS = [
 ];
 
 export const GEO_BIOME_SKINS = [
-  { id: "default", alias: "default", name: "Emerald Cartographer", unlockHint: "Starter Biome", colors: ["#1FA89A", "#115E6B", "#F7C948"] },
+  { id: "default", alias: "default", name: "Emerald Cartographer", unlockHint: "Starter Biome", colors: ["#10B981", "#0D9488", "#F7C948"] },
   { id: "alpine", alias: "alpine_frost", name: "Alpine Frost", unlockHint: "Complete a GEO Zone Alpine/Vermont challenge", colors: ["#38BDF8", "#0369A1", "#C4B5FD"] },
   { id: "silk_road", alias: "silk_sandstone", name: "Silk Sandstone", unlockHint: "Complete a GEO Zone Silk Road or Timbuktu challenge", colors: ["#EA580C", "#1E3A8A", "#FACC15"] },
   { id: "maritime", alias: "maritime_coral", name: "Maritime Coral", unlockHint: "Complete a GEO Zone Maritime or Indian Ocean challenge", colors: ["#1D4ED8", "#EC4899", "#99F6E4"] }
@@ -51,6 +51,10 @@ export function getSubfieldRelic(subfieldId) {
 
 /* ==========================================================================
    6 CORE EVOLVING DISCIPLINARY LINEAGES (42 NORMAL + 42 ECLIPSE = 84 FORMS)
+   Domain Color Coding:
+     - Geography: Emerald & Teal        - Civics: Royal Cobalt & Gold
+     - History: Crimson & Parchment     - Economics: Amber & Copper
+     - Inquiry / Civic Action: Violet & Silver (Branch B / Inquiry Sigils)
    ========================================================================== */
 export const SS_CREATURES = [
   {
@@ -58,16 +62,19 @@ export const SS_CREATURES = [
     prefix: "geo",
     domainId: "geo",
     domainLabel: "Geography & Spatial Systems",
+    domainColorTheme: "Emerald & Teal",
+    companionAnchor: "Hatchling Cartography Dragon",
+    visualHooks: ["Emerald compass shell", "Luminous teal rim-light", "Trade-wind wings"],
     standardsCode: "C3.D2.Geo · NGS.1–18 · VT-AOE.GEO",
     starterName: "Compass-Shell",
     archetype: "Geography & Spatial Systems Dragon Lineage (GeoZone Wired)",
     magicClass: "Elemental Cartography Dragon",
-    element: "Aether-Tide",
+    element: "Emerald-Teal Aether",
     magicCircle: "compass",
     signatureMagic: "Meridian Trade-Winds & Tectonic Compass Seal",
     eclipseTitle: "Eclipse Abyssal Atlas Dragon",
-    tooltipLore: "Master of Geography & Spatial Systems, this winged cartography dragon evolves from Compass-Shell into Meridian-Wyrm, Atlas-Draco, and the colossal World-Tide Atlas Dragon or Astral Meridian Wyvern.",
-    palette: { ink: "#0F2630", primary: "#1FA89A", shadow: "#115E6B", rim: "#A6FFEE", accent: "#F7C948", cream: "#EAFBF0" },
+    tooltipLore: "Master of Geography & Spatial Systems in Emerald & Teal, evolving from round Baby-Schema Compass-Shell into sturdy Meridian-Wyrm, heroic Atlas-Draco, and the colossal World-Tide Atlas Dragon or Astral Meridian Wyvern.",
+    palette: { ink: "#0B2928", primary: "#10B981", shadow: "#0D7A72", rim: "#A6FFEE", accent: "#2DD4BF", cream: "#EAFBF0" },
     geoPerks: [
       { stage: 2, name: "Compass Pulse", desc: "Free target-zone pulse hint once per GeoZone round." },
       { stage: 3, name: "Trade Wind", desc: "+10% Archival Gold coin bonus on GeoZone streaks." }
@@ -81,7 +88,7 @@ export const SS_CREATURES = [
       { stage: 5, formId: "geo_s5a", name: "Mythic Sovereign", reqText: "900 Geography XP + Stage 4 Branch + 3 GeoZone Rounds" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "geo_s4a", s5FormId: "geo_s5a", name: "Tectonic Atlas-Wyrm", focus: "Physical Geography & Spatial Systems", color: "#38BDF8", mythicName: "World-Tide Atlas Dragon" },
+      A: { id: "A", s4FormId: "geo_s4a", s5FormId: "geo_s5a", name: "Tectonic Atlas-Wyrm", focus: "Physical Geography & Spatial Systems", color: "#2DD4BF", mythicName: "World-Tide Atlas Dragon" },
       B: { id: "B", s4FormId: "geo_s4b", s5FormId: "geo_s5b", name: "Meridian Trade-Glider", focus: "Human Geography & Global Networks", color: "#F7C948", mythicName: "Astral Meridian Wyvern" }
     }
   },
@@ -90,16 +97,19 @@ export const SS_CREATURES = [
     prefix: "civ",
     domainId: "civics",
     domainLabel: "Civics & Governance",
+    domainColorTheme: "Royal Cobalt & Gold",
+    companionAnchor: "Owlet & Sovereign Griffin",
+    visualHooks: ["Royal cobalt plumage", "Golden scales crest", "Sunburst wings"],
     standardsCode: "C3.D2.Civ · NSCG.I–V · VT-AOE.CIV",
     starterName: "Charter-Pip",
-    archetype: "Civics & Governance Celestial Phoenix Lineage",
-    magicClass: "Constitutional Spirit & Solar Phoenix",
-    element: "Solar-Justice",
+    archetype: "Civics & Governance Celestial Griffin Lineage",
+    magicClass: "Constitutional Owlet & Solar Griffin",
+    element: "Cobalt-Gold Justice",
     magicCircle: "zodiac",
     signatureMagic: "Quorum Scales Sigil & Charter Rebirth Flame",
-    eclipseTitle: "Eclipse Sovereign Quorum Phoenix",
-    tooltipLore: "Guardian of Civics & Governance bearing the Golden Scales constellation, ascending from Charter-Pip and Quorum-Talon into Sovereign-Gryph and the Sovereign Charter Phoenix or Celestial Quorum Griffin.",
-    palette: { ink: "#1C1536", primary: "#4C3F91", shadow: "#2E2463", rim: "#DDD6FE", accent: "#FFCF4D", cream: "#F8F3E6" },
+    eclipseTitle: "Eclipse Sovereign Quorum Griffin",
+    tooltipLore: "Guardian of Civics & Governance in Royal Cobalt & Gold, ascending from plump owlet Charter-Pip and balanced Quorum-Talon into heroic Sovereign-Gryph and the Sovereign Charter Phoenix or Celestial Quorum Griffin.",
+    palette: { ink: "#0E1D42", primary: "#2563EB", shadow: "#1D4ED8", rim: "#DBEAFE", accent: "#FACC15", cream: "#FEFCE8" },
     bossPerk: { name: "Constitutional Veto", desc: "Blocks the Boss's next attack and restores +20 HP." },
     stages: [
       { stage: 1, formId: "civ_s1", name: "Charter-Pip", reqText: "Starter Companion (Unlocked)" },
@@ -109,8 +119,8 @@ export const SS_CREATURES = [
       { stage: 5, formId: "civ_s5a", name: "Mythic Sovereign", reqText: "900 Civics XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "civ_s4a", s5FormId: "civ_s5a", name: "Solar Charter-Phoenix", focus: "Constitutional Law & Institutions", color: "#FFCF4D", mythicName: "Sovereign Charter Phoenix" },
-      B: { id: "B", s4FormId: "civ_s4b", s5FormId: "civ_s5b", name: "Astral Quorum-Warden", focus: "Civic Participation & Democratic Rights", color: "#38BDF8", mythicName: "Celestial Quorum Griffin" }
+      A: { id: "A", s4FormId: "civ_s4a", s5FormId: "civ_s5a", name: "Solar Charter-Phoenix", focus: "Constitutional Law & Institutions", color: "#FACC15", mythicName: "Sovereign Charter Phoenix" },
+      B: { id: "B", s4FormId: "civ_s4b", s5FormId: "civ_s5b", name: "Astral Quorum-Warden", focus: "Civic Participation & Democratic Rights", color: "#60A5FA", mythicName: "Celestial Quorum Griffin" }
     }
   },
   {
@@ -118,16 +128,19 @@ export const SS_CREATURES = [
     prefix: "we",
     domainId: "world_early",
     domainLabel: "World History & Ancient Civilizations",
+    domainColorTheme: "Crimson & Parchment",
+    companionAnchor: "Fox Kit & Chronicle Kitsune",
+    visualHooks: ["Crimson fox-kit ears", "Parchment scroll ruff", "Starlight tail embers"],
     standardsCode: "C3.D2.His · NCHS.WH.1–5 · VT-AOE.HIS",
     starterName: "Chronicle-Kit",
-    archetype: "World History & Ancient Civilizations Spirit-Fox Lineage",
-    magicClass: "Nine-Tailed Chronicle Kitsune & Kirin",
-    element: "Starlight-Flame",
+    archetype: "World History & Ancient Civilizations Fox-Kit Lineage",
+    magicClass: "Chronicle Fox-Kit & Nine-Tail Kitsune",
+    element: "Crimson-Parchment Flame",
     magicCircle: "kitsune",
     signatureMagic: "Nine-Orb Chronicle Flame & Silk-Road Mirage",
     eclipseTitle: "Eclipse Moonlit Chronicle-Fox",
-    tooltipLore: "Keeper of World History & Ancient Civilizations wreathed in astral embers, evolving from Chronicle-Kit and Silk-Vulpis into Epoch-Kitsune and the Astral Chronicle Kitsune or Celestial Epoch Kirin.",
-    palette: { ink: "#22122B", primary: "#26468A", shadow: "#172554", rim: "#FDE68A", accent: "#F5B700", cream: "#FEF3C7" },
+    tooltipLore: "Keeper of World History & Ancient Civilizations in Crimson & Parchment, evolving from affectionate fox-kit Chronicle-Kit and agile Silk-Vulpis into heroic Epoch-Kitsune and the Astral Chronicle Kitsune or Celestial Epoch Kirin.",
+    palette: { ink: "#3B111B", primary: "#DC2626", shadow: "#991B1B", rim: "#FDE68A", accent: "#F5B700", cream: "#FEF3C7" },
     bossPerk: { name: "Astrolabe Sight", desc: "Eliminates 2 wrong distractors on the current Boss question." },
     stages: [
       { stage: 1, formId: "we_s1", name: "Chronicle-Kit", reqText: "Starter Companion (Unlocked)" },
@@ -138,7 +151,7 @@ export const SS_CREATURES = [
     ],
     branches: {
       A: { id: "A", s4FormId: "we_s4a", s5FormId: "we_s5a", name: "Starlight Chronicle-Fox", focus: "Classical Eras & Silk Road Exchange", color: "#F5B700", mythicName: "Astral Chronicle Kitsune" },
-      B: { id: "B", s4FormId: "we_s4b", s5FormId: "we_s5b", name: "Steppe Epoch-Kirin", focus: "Empires & Cross-Cultural Networks", color: "#2DD4BF", mythicName: "Celestial Epoch Kirin" }
+      B: { id: "B", s4FormId: "we_s4b", s5FormId: "we_s5b", name: "Steppe Epoch-Kirin", focus: "Empires & Cross-Cultural Networks", color: "#F87171", mythicName: "Celestial Epoch Kirin" }
     }
   },
   {
@@ -146,16 +159,19 @@ export const SS_CREATURES = [
     prefix: "wm",
     domainId: "world_modern",
     domainLabel: "Modern Global History & Geopolitics",
+    domainColorTheme: "Crimson & Parchment",
+    companionAnchor: "Archive Pup-Drake & Sky-Wyvern",
+    visualHooks: ["Garnet codex horns", "Parchment wing scrolls", "Gilded brass gear-seal"],
     standardsCode: "C3.D2.His · NCHS.WH.6–9 · VT-AOE.HIS",
     starterName: "Codex-Spark",
-    archetype: "Modern Global History & Archive Wyvern Lineage",
-    magicClass: "Chrono-Codex Dragon & Sky-Wyvern",
-    element: "Chrono-Alloy",
+    archetype: "Modern Global History & Archive Drake Lineage",
+    magicClass: "Chrono-Codex Drake & Sky-Wyvern",
+    element: "Garnet-Parchment Brass",
     magicCircle: "alchemy",
     signatureMagic: "Codex Transmutation & Enlightenment Surge",
     eclipseTitle: "Eclipse Obsidian Codex-Dragon",
-    tooltipLore: "Forged where Enlightenment archives meet modern global networks, ascending from Codex-Spark and Conduit-Drake into Archive-Wyvern and the Chronos Codex Dragon or Grand Archival Sky-Sovereign.",
-    palette: { ink: "#141933", primary: "#1E3A5F", shadow: "#0F1E36", rim: "#BAE6FD", accent: "#F97316", cream: "#E0F2FE" },
+    tooltipLore: "Forged where Enlightenment archives meet modern global networks in Crimson & Parchment, ascending from eager Codex-Spark and steadfast Conduit-Drake into Archive-Wyvern and the Chronos Codex Dragon or Grand Archival Sky-Sovereign.",
+    palette: { ink: "#35101C", primary: "#BE123C", shadow: "#881337", rim: "#FDE68A", accent: "#F59E0B", cream: "#FEF3C7" },
     bossPerk: { name: "Enlightenment Surge", desc: "Doubles damage on your next correct strike against the Boss." },
     stages: [
       { stage: 1, formId: "wm_s1", name: "Codex-Spark", reqText: "Starter Companion (Unlocked)" },
@@ -165,8 +181,8 @@ export const SS_CREATURES = [
       { stage: 5, formId: "wm_s5a", name: "Mythic Sovereign", reqText: "900 Global History XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "wm_s4a", s5FormId: "wm_s5a", name: "Aether Codex-Automaton", focus: "Scientific & Constitutional Revolutions", color: "#38BDF8", mythicName: "Chronos Codex Dragon" },
-      B: { id: "B", s4FormId: "wm_s4b", s5FormId: "wm_s5b", name: "Meridian Archive-Legion", focus: "Global Convergence & Geopolitics", color: "#F97316", mythicName: "Grand Archival Sky-Sovereign" }
+      A: { id: "A", s4FormId: "wm_s4a", s5FormId: "wm_s5a", name: "Aether Codex-Automaton", focus: "Scientific & Constitutional Revolutions", color: "#F59E0B", mythicName: "Chronos Codex Dragon" },
+      B: { id: "B", s4FormId: "wm_s4b", s5FormId: "wm_s5b", name: "Meridian Archive-Legion", focus: "Global Convergence & Geopolitics", color: "#FB7185", mythicName: "Grand Archival Sky-Sovereign" }
     }
   },
   {
@@ -174,16 +190,19 @@ export const SS_CREATURES = [
     prefix: "us",
     domainId: "us_conflict",
     domainLabel: "U.S. History & Primary Inquiry",
+    domainColorTheme: "Crimson & Parchment",
+    companionAnchor: "Fawn & Sentinel Stag",
+    visualHooks: ["Gentle fawn ears & antlers", "Parchment chest fleece", "Golden witness lantern"],
     standardsCode: "C3.D2.His · NCHS.US.1–10 · VT-AOE.HIS",
     starterName: "Epoch-Fawn",
     archetype: "U.S. History & Primary Inquiry Archive-Stag Lineage",
-    magicClass: "Primary Archive Spirit & Sentinel Stag",
-    element: "Sylvan-Amber",
+    magicClass: "Primary Archive Fawn & Sentinel Stag",
+    element: "Heritage Crimson-Parchment",
     magicCircle: "worldtree",
     signatureMagic: "Five-Orb Archive Shield & Lantern of Corroboration",
     eclipseTitle: "Eclipse Twilight Archive Sentinel",
-    tooltipLore: "Guardian of U.S. History & Primary Inquiry carrying the archival lantern of evidence, awakening from Epoch-Fawn and Witness-Bough into Chronicle-Stag and the Five-Orb Archive Sentinel or Radiant Civic Guardian.",
-    palette: { ink: "#1C1B2E", primary: "#475569", shadow: "#1E3F35", rim: "#FEF08A", accent: "#FBBF24", cream: "#FEF3C7" },
+    tooltipLore: "Guardian of U.S. History & Primary Inquiry in Heritage Crimson & Parchment, awakening from wide-eyed Epoch-Fawn and sturdy Witness-Bough into noble Chronicle-Stag and the Five-Orb Archive Sentinel or Radiant Civic Guardian.",
+    palette: { ink: "#331218", primary: "#B91C1C", shadow: "#7F1D1D", rim: "#FEF08A", accent: "#FBBF24", cream: "#FEF9E7" },
     bossPerk: { name: "Lantern of Witness", desc: "Heals +30 HP and fortifies your creature against Static fog." },
     stages: [
       { stage: 1, formId: "us_s1", name: "Epoch-Fawn", reqText: "Starter Companion (Unlocked)" },
@@ -194,7 +213,7 @@ export const SS_CREATURES = [
     ],
     branches: {
       A: { id: "A", s4FormId: "us_s4a", s5FormId: "us_s5a", name: "Primary Archive-Elder", focus: "Primary Sourcing & Historical Causation", color: "#FBBF24", mythicName: "Five-Orb Archive Sentinel" },
-      B: { id: "B", s4FormId: "us_s4b", s5FormId: "us_s5b", name: "Constitutional Seraph", focus: "Rights, Amendments & Democratic Debate", color: "#4ADE80", mythicName: "Radiant Civic Guardian" }
+      B: { id: "B", s4FormId: "us_s4b", s5FormId: "us_s5b", name: "Constitutional Seraph", focus: "Rights, Amendments & Democratic Debate", color: "#F87171", mythicName: "Radiant Civic Guardian" }
     }
   },
   {
@@ -202,16 +221,19 @@ export const SS_CREATURES = [
     prefix: "eq",
     domainId: "econ_inquiry",
     domainLabel: "Economics, Trade & C3 Civic Inquiry",
+    domainColorTheme: "Amber & Copper · Violet Inquiry",
+    companionAnchor: "Lynx Cub & Inquiry Sphinx",
+    visualHooks: ["Tufted copper lynx ears", "Gilded amber ledger seal", "Violet-silver inquiry halo"],
     standardsCode: "C3.D1/D2.Eco/D4 · NCEE.1–20 · VT-AOE.ECO",
     starterName: "Barter-Kit",
-    archetype: "Economics, Trade & C3 Inquiry Grimoire-Sphinx Lineage",
-    magicClass: "Winged Ledger-Feline & C3 Grimoire Sphinx",
-    element: "Prism-Arcane",
+    archetype: "Economics, Trade & C3 Inquiry Lynx-Sphinx Lineage",
+    magicClass: "Amber Ledger-Cub & Violet Inquiry Sphinx",
+    element: "Amber-Copper & Violet-Silver",
     magicCircle: "grimoire",
     signatureMagic: "Market Equilibrium Shift & C3 Inquiry Lens",
     eclipseTitle: "Eclipse Astral Bullion Sovereign",
-    tooltipLore: "Champion of Economics, Trade & C3 Civic Inquiry evolving from Barter-Kit and Ledger-Lynx into Bullion-Panther and the Regulus Bullion Sovereign or Obsidian Inquiry Archivist.",
-    palette: { ink: "#1F1635", primary: "#4A2B7A", shadow: "#2E1065", rim: "#F5D0FE", accent: "#E879F9", cream: "#FEF9C3" },
+    tooltipLore: "Champion of Economics, Trade & C3 Civic Inquiry dressed in Amber & Copper with Violet-Silver inquiry runes, evolving from playful cub Barter-Kit and sharp Ledger-Lynx into heroic Bullion-Panther and the Regulus Bullion Sovereign or Violet Inquiry Archivist.",
+    palette: { ink: "#331A09", primary: "#D97706", shadow: "#9A3412", rim: "#FEF08A", accent: "#A78BFA", cream: "#FFFBEB" },
     bossPerk: { name: "Lateral Lens", desc: "Eliminates 2 wrong distractors AND deals +35 critical analysis damage." },
     stages: [
       { stage: 1, formId: "eq_s1", name: "Barter-Kit", reqText: "Starter Companion (Unlocked)" },
@@ -221,8 +243,8 @@ export const SS_CREATURES = [
       { stage: 5, formId: "eq_s5a", name: "Mythic Sovereign", reqText: "900 Economics & Inquiry XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "eq_s4a", s5FormId: "eq_s5a", name: "Gilded Bullion-Alchemist", focus: "Economics, Markets & Fiscal Policy", color: "#FACC15", mythicName: "Regulus Bullion Sovereign" },
-      B: { id: "B", s4FormId: "eq_s4b", s5FormId: "eq_s5b", name: "C3 Grimoire-Sphinx", focus: "C3 Inquiry, Executive Functioning & Media Literacy", color: "#67E8F9", mythicName: "Obsidian Inquiry Archivist" }
+      A: { id: "A", s4FormId: "eq_s4a", s5FormId: "eq_s5a", name: "Gilded Bullion-Alchemist", focus: "Economics, Markets & Fiscal Policy", color: "#F59E0B", mythicName: "Regulus Bullion Sovereign" },
+      B: { id: "B", s4FormId: "eq_s4b", s5FormId: "eq_s5b", name: "C3 Grimoire-Sphinx", focus: "C3 Inquiry, Civic Action & Media Literacy (Violet & Silver)", color: "#A78BFA", mythicName: "Violet Inquiry Archivist" }
     }
   }
 ];
@@ -498,3 +520,165 @@ export function getCreatureDisplayName(domainId, creatureState) {
   const stObj = meta.stages.find((s) => s.stage === stage);
   return stObj ? stObj.name : meta.starterName;
 }
+
+/* ==========================================================================
+   MAX-PRESTIGE LAYER CATALOGS (STRICT LAYER BUDGET:
+     1 Pedestal · 1 Edge-Border Tier · 1 Aura · <=3 Orbiting Relics · 1 Title)
+   ========================================================================== */
+export const EDGE_BORDER_TIERS = [
+  { id: "none", tier: 0, name: "Clean Silhouette", color: "#94A3B8", accent: "#E2E8F0", reqText: "Default rim light", minXp: 0 },
+  { id: "bronze", tier: 1, name: "Bronze Ember", color: "#EA580C", accent: "#FDBA74", reqText: "Earn 100+ Standards XP", minXp: 100 },
+  { id: "silver", tier: 2, name: "Silver Frost", color: "#38BDF8", accent: "#E0F2FE", reqText: "Earn 350+ Standards XP", minXp: 350 },
+  { id: "gold", tier: 3, name: "Gold Solar", color: "#FACC15", accent: "#FEF9C3", reqText: "Earn 800+ Standards XP or Reach Stage 3", minXp: 800 },
+  { id: "prismatic", tier: 4, name: "Prismatic Holographic", color: "#C084FC", accent: "#2DD4BF", reqText: "1,400+ XP, Bloom L5–6, or Faculty Boss Victory", minXp: 1400 }
+];
+
+export const SANCTUARY_PEDESTALS = [
+  { id: "slate", tier: 1, name: "Vermont Slate Plinth", icon: "🪨", color: "#64748B", minCountries: 0, reqText: "Starter Sanctuary Pedestal" },
+  { id: "marble", tier: 2, name: "Carved Marble Dais", icon: "🏛️", color: "#E2E8F0", minCountries: 5, reqText: "Illuminate 5+ countries in GeoZone" },
+  { id: "astral_orrery", tier: 3, name: "Astral Orrery Ring", icon: "🪐", color: "#38BDF8", minCountries: 15, reqText: "Illuminate 15+ countries in GeoZone" },
+  { id: "world_map_altar", tier: 4, name: "Illuminated World Map Altar", icon: "🌍", color: "#2DD4BF", minCountries: 35, reqText: "Illuminate 35+ countries or 1 full continent in GeoZone" }
+];
+
+export const PRESTIGE_AURAS = [
+  { id: "auto", name: "Auto (Stage-Scaled)", icon: "✨", color: "#2DD4BF", reqText: "Automatically matches creature evolution stage" },
+  { id: "celestial_rings", name: "Celestial Rings", icon: "💫", color: "#60A5FA", reqText: "Reach Stage 2+ or 100+ XP" },
+  { id: "aurora_ribbons", name: "Aurora Ribbons", icon: "🌌", color: "#2DD4BF", reqText: "Reach Stage 3+ or 280+ XP" },
+  { id: "lightning_arcs", name: "Lightning Arcs", icon: "⚡", color: "#FACC15", reqText: "Defeat a VCS Boss or Reach Stage 4+" },
+  { id: "constellation_trails", name: "Constellation Trails", icon: "🌠", color: "#C084FC", reqText: "Reach Stage 5, Bloom L5–6, or 2+ Boss Victories" }
+];
+
+export const OVERHEAD_TITLES = [
+  { id: "none", label: "", displayName: "No Title", color: "#94A3B8", reqText: "Hide overhead title" },
+  { id: "vcs_scholar", label: "VCS Scholar", displayName: "VCS Scholar", color: "#38BDF8", reqText: "Unlocked at enrollment" },
+  { id: "geo_cartographer", label: "GeoZone Cartographer", displayName: "GeoZone Cartographer", color: "#2DD4BF", reqText: "Illuminate 5+ countries in GeoZone" },
+  { id: "source_detective", label: "Primary Source Detective", displayName: "Primary Source Detective", color: "#FBBF24", reqText: "Complete 1+ Primary Source or Project Zero routine" },
+  { id: "bloom_summit", label: "Bloom's Summit Thinker", displayName: "Bloom's Summit Thinker", color: "#C084FC", reqText: "Reach Bloom's Level 5–6 in any domain" },
+  { id: "elena_victor", label: "Starlight Inquiry Victor", displayName: "Starlight Inquiry Victor (Elena Young)", color: "#38BDF8", reqText: "Defeat Faculty Master Elena Young" },
+  { id: "william_victor", label: "Twin-Flame Strategist", displayName: "Twin-Flame Strategist (William Shield)", color: "#FB923C", reqText: "Defeat Faculty Master William Shield" },
+  { id: "ap_apex", label: "AP Apex Sovereign", displayName: "AP Apex Sovereign", color: "#FACC15", reqText: "Complete an AP Mastery Arena session" }
+];
+
+export const CREATURE_MOODS = {
+  curious: { id: "curious", label: "Curious", icon: "👀", note: "Eager to explore your next standards mission!" },
+  energized: { id: "energized", label: "Energized", icon: "⚡", note: "Charged up and ready for a GeoZone or Quiz sprint!" },
+  proud: { id: "proud", label: "Proud & Powered-Up", icon: "🌟", note: "Glowing after your latest scholarly triumph!" },
+  playful: { id: "playful", label: "Delighted", icon: "💛", note: "Loves the attention — bond warmth boosted!" }
+};
+
+export function computeUnlockedPrestige(profile, geoCount = 0, completedContinents = 0) {
+  const xp = Math.max(0, Number(profile?.xp) || 0);
+  const stages = Object.values(profile?.creatures || {}).map((c) => Number(c?.stage) || 1);
+  const maxStage = stages.length ? Math.max(...stages) : 1;
+  const stats = Object.values(profile?.domainStats || {});
+  const maxBloom = stats.reduce((m, s) => Math.max(m, Number(s?.highestBloom) || 1), 1);
+  const pzDone = stats.reduce((sum, s) => sum + (Number(s?.routinesDone) || 0), 0);
+  const psDone = stats.reduce((sum, s) => sum + (Number(s?.primarySourcesDone) || 0), 0);
+  const defeated = Array.isArray(profile?.bossProgress?.defeated) ? profile.bossProgress.defeated : [];
+  const hasElena = defeated.includes("elena-young");
+  const hasWilliam = defeated.includes("william-shield");
+  const hasAp = ((profile?.apProgress?.mcqTotal || 0) + (profile?.apProgress?.frqsCompleted || 0)) >= 1;
+  const lit = Math.max(
+    Number(geoCount) || 0,
+    (profile?.studyProgress?.geoZoneMastery?.illuminatedCountries || []).length,
+    (profile?.studyProgress?.geoMastered || []).length
+  );
+
+  const edgeBorders = ["none"];
+  if (xp >= 100 || maxStage >= 2) edgeBorders.push("bronze");
+  if (xp >= 350 || maxStage >= 3) edgeBorders.push("silver");
+  if (xp >= 800 || maxStage >= 4 || defeated.length >= 1) edgeBorders.push("gold");
+  if (xp >= 1400 || maxBloom >= 5 || hasElena || hasWilliam || hasAp) edgeBorders.push("prismatic");
+
+  const pedestals = ["slate"];
+  if (lit >= 5) pedestals.push("marble");
+  if (lit >= 15) pedestals.push("astral_orrery");
+  if (lit >= 35 || completedContinents >= 1) pedestals.push("world_map_altar");
+
+  const auras = ["auto"];
+  if (xp >= 100 || maxStage >= 2) auras.push("celestial_rings");
+  if (xp >= 280 || maxStage >= 3) auras.push("aurora_ribbons");
+  if (defeated.length >= 1 || maxStage >= 4) auras.push("lightning_arcs");
+  if (maxStage >= 5 || maxBloom >= 5 || defeated.length >= 2 || hasAp) auras.push("constellation_trails");
+
+  const titles = ["none", "vcs_scholar"];
+  if (lit >= 5) titles.push("geo_cartographer");
+  if (psDone >= 1 || pzDone >= 1) titles.push("source_detective");
+  if (maxBloom >= 5) titles.push("bloom_summit");
+  if (hasElena) titles.push("elena_victor");
+  if (hasWilliam) titles.push("william_victor");
+  if (hasAp) titles.push("ap_apex");
+
+  const shinyUnlocked = maxBloom >= 5 || pzDone >= 2 || maxStage >= 3 || hasElena || hasWilliam || xp >= 500;
+  const asymUnlocked = maxBloom >= 4 || defeated.length >= 1 || maxStage >= 3 || lit >= 10;
+  const flamingEyesUnlocked = maxBloom >= 5 || pzDone >= 3 || maxStage >= 5;
+
+  return {
+    edgeBorders,
+    pedestals,
+    auras,
+    titles,
+    highestPedestal: pedestals[pedestals.length - 1],
+    highestBorder: edgeBorders[edgeBorders.length - 1],
+    shinyUnlocked,
+    asymUnlocked,
+    flamingEyesUnlocked
+  };
+}
+
+export function resolveCreaturePrestige(profile, creatureId, geoCount = 0, completedContinents = 0) {
+  const unlocked = computeUnlockedPrestige(profile, geoCount, completedContinents);
+  const prefs = (profile?.accolades?.prestige && typeof profile.accolades.prestige === "object")
+    ? profile.accolades.prestige
+    : {};
+  const slot = profile?.creatures?.[creatureId] || {};
+
+  const edgeBorderTier = (prefs.edgeBorderTier && unlocked.edgeBorders.includes(prefs.edgeBorderTier))
+    ? prefs.edgeBorderTier
+    : unlocked.highestBorder;
+  const pedestalTier = (prefs.pedestalTier && unlocked.pedestals.includes(prefs.pedestalTier))
+    ? prefs.pedestalTier
+    : unlocked.highestPedestal;
+  const prestigeAura = (prefs.prestigeAura && unlocked.auras.includes(prefs.prestigeAura))
+    ? prefs.prestigeAura
+    : "auto";
+  const titleId = (prefs.overheadTitleId && unlocked.titles.includes(prefs.overheadTitleId))
+    ? prefs.overheadTitleId
+    : (unlocked.titles.includes("william_victor") ? "william_victor"
+      : unlocked.titles.includes("elena_victor") ? "elena_victor"
+        : unlocked.titles.includes("bloom_summit") ? "bloom_summit"
+          : unlocked.titles.includes("geo_cartographer") ? "geo_cartographer"
+            : "vcs_scholar");
+  const titleObj = OVERHEAD_TITLES.find((t) => t.id === titleId) || OVERHEAD_TITLES[1];
+
+  const ascendedShiny = Boolean(prefs.ascendedShiny && unlocked.shinyUnlocked);
+  const asymMarkings = Boolean(prefs.asymMarkings !== undefined ? (prefs.asymMarkings && unlocked.asymUnlocked) : unlocked.asymUnlocked);
+  const flamingEyes = Boolean(unlocked.flamingEyesUnlocked || (slot.stage || 1) >= 5 || slot.equipped?.aura === "au-flaming-eyes");
+
+  /* Strict Layer Budget: max 3 orbiting relics/boss gems prioritized with William Shield & Elena Young first */
+  const defeated = Array.isArray(profile?.bossProgress?.defeated) ? profile.bossProgress.defeated : [];
+  const bossOrbitGems = [];
+  if (defeated.includes("elena-young")) {
+    bossOrbitGems.push({ id: "boss-halo-elena-young", bossId: "elena-young", name: "Elena Young's Starlight Gem", color: "#38BDF8", accent: "#C084FC" });
+  }
+  if (defeated.includes("william-shield")) {
+    bossOrbitGems.push({ id: "boss-halo-william-shield", bossId: "william-shield", name: "William Shield's Wildfire Gem", color: "#F97316", accent: "#EF4444" });
+  }
+  const extraHalos = (Array.isArray(profile?.halos) ? profile.halos : [])
+    .filter((h) => h && h.id !== "boss-halo-elena-young" && h.id !== "boss-halo-william-shield");
+  const orbitingGems = [...bossOrbitGems, ...extraHalos].slice(0, 3);
+
+  return {
+    unlocked,
+    edgeBorderTier,
+    pedestalTier,
+    prestigeAura,
+    overheadTitleId: titleId,
+    overheadTitle: titleObj,
+    ascendedShiny,
+    asymMarkings,
+    flamingEyes,
+    orbitingGems
+  };
+}
+

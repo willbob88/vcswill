@@ -1732,5 +1732,117 @@ html.vcs-calm-fx .ss-creature-stage.ss-hero-glass::before {
   }
 }
 
+/* ==========================================================================
+   BOSS THREAT & RELATIVE SCALE (TOWERING ANGULAR HIGH-STAKES BOSS FRAME)
+   ========================================================================== */
+.ss-boss-versus-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 0.85rem;
+  align-items: stretch;
+  margin-bottom: 1rem;
+}
+.ss-boss-tower-card {
+  position: relative;
+  border-width: 1.5px;
+  clip-path: polygon(0 10px, 10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px));
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(30, 18, 46, 0.86));
+}
+.ss-boss-tower-card.is-faculty {
+  box-shadow: inset 0 0 28px rgba(249, 115, 22, 0.14), 0 12px 30px rgba(2, 6, 23, 0.55);
+}
+.ss-boss-tower-card.is-elena {
+  box-shadow: inset 0 0 28px rgba(56, 189, 248, 0.18), 0 12px 30px rgba(2, 6, 23, 0.55);
+}
+.vcs-boss-svg.is-faculty-tower {
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.58));
+}
+@media (max-width: 780px) {
+  .ss-boss-versus-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   PHASE 4: OVERHEAD PRESTIGE TITLE, PET CARE MOOD & SHOWCASE FLEX CARD
+   ========================================================================== */
+.ss-prestige-title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.78rem;
+  margin-bottom: 0.28rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(110deg, rgba(15, 23, 42, 0.92) 20%, rgba(56, 189, 248, 0.24) 50%, rgba(15, 23, 42, 0.92) 80%);
+  background-size: 220% 100%;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.45);
+  animation: vcsTitleShimmer 5.5s linear infinite;
+}
+@keyframes vcsTitleShimmer {
+  0% { background-position: 180% 0; }
+  100% { background-position: -40% 0; }
+}
+html.vcs-calm-fx .ss-prestige-title-pill { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ss-prestige-title-pill { animation: none; }
+}
+.ss-care-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0.52rem;
+}
+.ss-mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(45, 212, 191, 0.38);
+  color: #e2e8f0;
+}
+.ss-mood-pill.is-proud {
+  border-color: #fde047;
+  color: #fde047;
+  background: rgba(250, 204, 21, 0.14);
+}
+.ss-prestige-group {
+  margin-bottom: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+.ss-showcase-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(4, 10, 22, 0.82);
+  backdrop-filter: blur(8px);
+}
+.ss-showcase-card {
+  width: min(640px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 1.25rem 1.35rem;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.18), rgba(10, 20, 38, 0.98) 52%);
+  border: 2px solid rgba(250, 204, 21, 0.65);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+  text-align: center;
+}
+
+
+
 
 

@@ -44,16 +44,18 @@ import {
   getWeakSpotQueue,
   getFogOfWarStats,
   getGeoContinentProgress,
+  getGeoSanctuaryPedestalTier,
   getGradeGeoStandards,
   getTargetDiminishingFactor
-} from "./geo/geoFsrs.js?v=28";
+} from "./geo/geoFsrs.js?v=29";
 import {
   getCreatureMeta,
   evaluateCreatureEvolution,
   getCreatureDisplayName,
   getSubfieldRelic,
+  resolveCreaturePrestige,
   GEO_BIOME_SKINS
-} from "./ss-creatures.js?v=28";
+} from "./ss-creatures.js?v=29";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -833,12 +835,18 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
     const branchObj = cSlot.branch ? meta.branches[cSlot.branch] : null;
     const fog = getFogOfWarStats(profile, dataset?.countries?.length || 198);
     const contProg = getGeoContinentProgress(profile, dataset);
+    const ped = getGeoSanctuaryPedestalTier(profile, dataset);
+    const prestige = resolveCreaturePrestige(profile, "geo", fog.count, contProg.completedContinents.length);
     const svg = engine
       ? engine.renderCreatureSvg("geo", {
           stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin || "default",
           eclipse: Boolean(cSlot.eclipseMode), magicCircle: meta.magicCircle,
           equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
-          halos: profile.halos, displayName: dispName, width: 164, height: 164, lod: "card"
+          halos: prestige.orbitingGems, edgeBorderTier: prestige.edgeBorderTier,
+          pedestalTier: prestige.pedestalTier, prestigeAura: prestige.prestigeAura,
+          ascendedShiny: prestige.ascendedShiny, asymMarkings: prestige.asymMarkings,
+          flamingEyes: prestige.flamingEyes,
+          displayName: dispName, width: 164, height: 164, lod: "card"
         })
       : "";
     const biomeObj = GEO_BIOME_SKINS.find((b) => b.id === (cSlot.biomeSkin || "default")) || GEO_BIOME_SKINS[0];
@@ -862,8 +870,16 @@ export function mountGeoArena(hostEl, { profile, preset, onGeoComplete, onOpenSa
           <strong id="geo-illuminated-counter">${fog.count}/${fog.total} (${fog.pct}%)</strong>
         </div>
         <div class="ss-bar-track" style="margin-bottom:0.3rem;"><div class="ss-bar-fill" style="width:${fog.pct}%;background:linear-gradient(90deg,#2dd4bf,#10b981);"></div></div>
-        <div style="font-size:0.7rem;color:var(--ss-muted);margin-bottom:0.55rem;">
+        <div style="font-size:0.7rem;color:var(--ss-muted);margin-bottom:0.45rem;">
           Grade ${esc(profile.grade || "8")} Lit: <strong>${fog.gradeCount}</strong> · Continents Complete: <strong>${contProg.completedContinents.length}/5</strong>
+        </div>
+
+        <div id="geo-pedestal-tracker" style="margin-bottom:0.55rem;padding:0.42rem 0.52rem;border-radius:10px;background:rgba(15,23,42,0.68);border:1px solid rgba(45,212,191,0.32);">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;gap:0.25rem;">
+            <span style="color:#fde047;font-weight:700;">${ped.current.icon} ${esc(ped.current.name)}</span>
+            <span style="color:var(--ss-muted);font-size:0.66rem;">${ped.next ? `Next: ${ped.next.min} lit` : "MAX ALTAR"}</span>
+          </div>
+          <div class="ss-bar-track" style="height:5px;margin:0.25rem 0 0;"><div class="ss-bar-fill" style="width:${ped.progressPct}%;background:linear-gradient(90deg,#fde047,#2dd4bf);"></div></div>
         </div>
 
         <div style="display:grid;gap:0.22rem;margin-bottom:0.65rem;padding:0.45rem;border-radius:10px;background:rgba(15,23,42,0.58);border:1px solid var(--ss-border);">

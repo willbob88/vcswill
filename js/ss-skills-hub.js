@@ -15,7 +15,7 @@
    ========================================================================== */
 import { loadProjectZeroShard, loadStandardsRegistryShard, loadGradeShard } from "./ss-content-engine.js?v=24";
 import { BLOOM_META } from "./ss-curriculum.js?v=28";
-import { getPathwayToMastery } from "./ss-rewards.js?v=28";
+import { getPathwayToMastery } from "./ss-rewards.js?v=29";
 
 function esc(s) {
   return String(s == null ? "" : s)

@@ -810,6 +810,15 @@ export function migrateScholarState(rawProfile) {
     if (cleanDefeated.has("elena-young") && !curRibbons.includes("boss-elena-young-crest")) curRibbons.push("boss-elena-young-crest");
     if (cleanDefeated.has("william-shield") && !curRibbons.includes("boss-william-shield-crest")) curRibbons.push("boss-william-shield-crest");
     next.accolades = { ...(next.accolades || {}), ribbons: curRibbons };
+
+    const curHalos = Array.isArray(next.halos) ? [...next.halos] : [];
+    if (cleanDefeated.has("elena-young") && !curHalos.some((h) => h && (h.id === "boss-halo-elena-young" || h.bossId === "elena-young"))) {
+      curHalos.push({ id: "boss-halo-elena-young", bossId: "elena-young", name: "Elena Young's Starlight Orbiting Gem", color: "#38bdf8", accent: "#c084fc", tier: "faculty" });
+    }
+    if (cleanDefeated.has("william-shield") && !curHalos.some((h) => h && (h.id === "boss-halo-william-shield" || h.bossId === "william-shield"))) {
+      curHalos.push({ id: "boss-halo-william-shield", bossId: "william-shield", name: "William Shield's Wildfire Orbiting Gem", color: "#f97316", accent: "#ef4444", tier: "faculty" });
+    }
+    next.halos = curHalos;
   }
 
   /* Normalize GeoZone persistent illumination mastery (canonical ISO-3 global + per-grade) */
@@ -958,7 +967,10 @@ export function sanitizeProfile(raw) {
       activeSpiritId: migrated.accolades?.activeSpiritId || "sky_feline",
       spiritEclipse: Boolean(migrated.accolades?.spiritEclipse),
       relicProgress: Number(migrated.accolades?.relicProgress) || 0,
-      founderRelic: migrated.accolades?.founderRelic || null
+      founderRelic: migrated.accolades?.founderRelic || null,
+      prestige: (migrated.accolades?.prestige && typeof migrated.accolades.prestige === "object")
+        ? { ...migrated.accolades.prestige }
+        : {}
     },
     dailyQuests: (migrated.dailyQuests && typeof migrated.dailyQuests === "object") ? migrated.dailyQuests : base.dailyQuests,
     bossProgress: (migrated.bossProgress && typeof migrated.bossProgress === "object") ? migrated.bossProgress : { defeated: [], highScores: {} },

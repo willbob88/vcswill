@@ -8,7 +8,7 @@
    - Optional Wager ("Double or Nothing" Flawless Run)
    - Anti-Farm: Diminishing returns (100% -> 25% -> 5%) + 5s speed-click guard
    ========================================================================== */
-import { dealClassRaidDamage } from "./vcs-firebase.js?v=28";
+import { dealClassRaidDamage } from "./vcs-firebase.js?v=29";
 
 function esc(s) {
   return String(s == null ? "" : s)

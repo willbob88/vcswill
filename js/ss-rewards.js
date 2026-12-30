@@ -13,7 +13,7 @@
      - Daily 3-Quest Tracker
    ========================================================================== */
 import { SS_DOMAINS, getBloomMultiplier } from "./ss-curriculum.js?v=28";
-import { evaluateCreatureEvolution, getCreatureDisplayName, evaluateUnlockedSpirits, getActiveSpirit, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js?v=28";
+import { evaluateCreatureEvolution, getCreatureDisplayName, evaluateUnlockedSpirits, getActiveSpirit, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js?v=29";
 
 export const AP_APEX_SKINS = [
   { id: "ap-apex-solar", name: "AP Apex Solar Crown Halo", icon: "☀️", color: "#facc15", unlockReq: "Complete 1 AP Stimulus-Based MCQ session with >= 70% accuracy" },
@@ -681,8 +681,34 @@ export function recordActivityCompletion(profile, {
   if (activityType === "routine") grantRibbon("pz-scholar");
   if (isBounty && qualified) grantRibbon("bounty-hunter");
   if (activityType === "boss") grantRibbon("boss-challenger");
-  if ((profile.bossProgress?.defeated || []).includes("elena-young")) grantRibbon("boss-elena-young-crest");
-  if ((profile.bossProgress?.defeated || []).includes("william-shield")) grantRibbon("boss-william-shield-crest");
+  if ((profile.bossProgress?.defeated || []).includes("elena-young")) {
+    grantRibbon("boss-elena-young-crest");
+    profile.halos = Array.isArray(profile.halos) ? profile.halos : [];
+    if (!profile.halos.some((h) => h && (h.id === "boss-halo-elena-young" || h.bossId === "elena-young"))) {
+      profile.halos.push({
+        id: "boss-halo-elena-young",
+        bossId: "elena-young",
+        name: "Elena Young's Starlight Orbiting Gem",
+        color: "#38bdf8",
+        accent: "#c084fc",
+        tier: "faculty"
+      });
+    }
+  }
+  if ((profile.bossProgress?.defeated || []).includes("william-shield")) {
+    grantRibbon("boss-william-shield-crest");
+    profile.halos = Array.isArray(profile.halos) ? profile.halos : [];
+    if (!profile.halos.some((h) => h && (h.id === "boss-halo-william-shield" || h.bossId === "william-shield"))) {
+      profile.halos.push({
+        id: "boss-halo-william-shield",
+        bossId: "william-shield",
+        name: "William Shield's Wildfire Orbiting Gem",
+        color: "#f97316",
+        accent: "#ef4444",
+        tier: "faculty"
+      });
+    }
+  }
   if (activityType === "ap_mcq" && qualified) grantRibbon("ap-stimulus-scholar");
   if (activityType === "ap_frq") grantRibbon("ap-rubric-master");
   if (activityType === "ap_deck") grantRibbon("ap-ced-strategist");
