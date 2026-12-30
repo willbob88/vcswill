@@ -12,8 +12,8 @@
      - Red-Team Patch #6: Positive "Needs Work" Bounty Quests (+50 Bonus Coins)
      - Daily 3-Quest Tracker
    ========================================================================== */
-import { SS_DOMAINS, getBloomMultiplier } from "./ss-curriculum.js?v=17";
-import { evaluateCreatureEvolution, getCreatureDisplayName, evaluateUnlockedSpirits, getActiveSpirit, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js?v=25";
+import { SS_DOMAINS, getBloomMultiplier } from "./ss-curriculum.js?v=28";
+import { evaluateCreatureEvolution, getCreatureDisplayName, evaluateUnlockedSpirits, getActiveSpirit, GEO_BIOME_SKINS, SUBFIELD_RELICS } from "./ss-creatures.js?v=28";
 
 export const AP_APEX_SKINS = [
   { id: "ap-apex-solar", name: "AP Apex Solar Crown Halo", icon: "☀️", color: "#facc15", unlockReq: "Complete 1 AP Stimulus-Based MCQ session with >= 70% accuracy" },
@@ -25,10 +25,14 @@ export const RIBBON_CATALOG = [
   { id: "founders-relic", name: "Founder's Relic", icon: "🏛️", desc: "Carried legacy VCS knowledge into the Social Studies Edition." },
   { id: "first-corroboration", name: "First Corroboration", icon: "🔎", desc: "Solved a Primary Source Detective case with evidence." },
   { id: "geo-cartographer", name: "5-Streak Cartographer", icon: "🧭", desc: "Completed a GEO Zone spatial challenge with >= 70% accuracy." },
+  { id: "geo-atlas-pioneer", name: "Atlas Illuminator", icon: "✨", desc: "Permanently illuminated 5+ countries on the GeoZone World Map." },
+  { id: "geo-continent-conqueror", name: "Continental Cartographer", icon: "🌍", desc: "Illuminated an entire continent or 25+ world nations in GeoZone." },
   { id: "question-forger", name: "Question Forger", icon: "⚒️", desc: "Transformed a closed fact into an open C3 compelling question." },
   { id: "pz-scholar", name: "Project Zero Scholar", icon: "💡", desc: "Completed a Harvard Project Zero Thinking Routine." },
   { id: "bounty-hunter", name: "Bounty Repair Specialist", icon: "🎯", desc: "Repaired a 'Needs Work' Bounty Quest." },
-  { id: "boss-challenger", name: "Disciplinary Challenger", icon: "⚔️", desc: "Defeated a Disciplinary Guardian Boss." },
+  { id: "boss-challenger", name: "Disciplinary Challenger", icon: "⚔️", desc: "Defeated a VCS Disciplinary Guardian Boss." },
+  { id: "boss-elena-young-crest", name: "Young's Starlight Archivist Crest", icon: "✨", desc: "Defeated VCS Social Studies Teacher Elena Young & her Celestial Starlight-Phoenix." },
+  { id: "boss-william-shield-crest", name: "Shield's Twin-Flame Strategist Crest", icon: "🔥", desc: "Defeated VCS Social Studies Teacher William Shield & his Sovereign Shadow-Dragon." },
   { id: "ap-stimulus-scholar", name: "AP Stimulus Analyst", icon: "📜", desc: "Mastered an AP Stimulus-Based MCQ primary source set." },
   { id: "ap-rubric-master", name: "AP Rubric Strategist", icon: "✍️", desc: "Completed a timed AP SAQ / DBQ / LEQ Workshop with College Board rubric self-scoring." },
   { id: "ap-ced-strategist", name: "AP CED FSRS Scholar", icon: "🧠", desc: "Completed spaced-repetition AP CED Key Concept flashcards." },
@@ -183,29 +187,29 @@ export function getDailyQuestList(profile) {
   return [
     {
       id: "dq-1",
-      title: "Recall & Retrieval Warmup",
-      desc: "Complete 1 Quick Check or Study Deck session",
+      title: "Standards Quiz & Flashcard Warmup",
+      desc: "Complete 1 Standards Quiz or FSRS Flashcard session",
       done: (c.quickChecks || 0) >= 1,
-      reward: "+25 Coins",
-      actionTab: "exp",
+      reward: "+30 Coins",
+      actionTab: "missions",
       actionMode: "quickcheck"
     },
     {
       id: "dq-2",
-      title: "GEO Zone Spatial Expedition",
-      desc: `Complete 1 GEO Zone challenge to train ${geoName}`,
+      title: "GeoZone World Map Expedition",
+      desc: `Complete 1 GeoZone challenge to illuminate nations & train ${geoName}`,
       done: (c.geoRounds || 0) >= 1,
-      reward: "+30 Coins",
+      reward: "+35 Coins",
       actionTab: "geo",
-      actionMode: "pinDrop"
+      actionMode: "worldmap"
     },
     {
       id: "dq-3",
-      title: "Deep Inquiry & Thinking Routine",
-      desc: "Finish 1 Primary Source Detective, Question Forge, or Project Zero card",
+      title: "Primary Source & Project Zero Inquiry",
+      desc: "Finish 1 Primary Source Case, Question Forge, or Project Zero routine",
       done: (c.primaryOrRoutine || 0) >= 1,
-      reward: "+35 Coins + Halo Gem",
-      actionTab: "exp",
+      reward: "+40 Coins + Halo Gem",
+      actionTab: "missions",
       actionMode: "primary"
     }
   ];
@@ -348,7 +352,8 @@ export function recordActivityCompletion(profile, {
   secondaryDomains = [],
   subfieldTags = [],
   questionIds = [],
-  challengeMode = false
+  challengeMode = false,
+  completedContinents = []
 }) {
   const dId = profile.creatures?.[domainId] ? domainId : "geo";
   const acc = totalCount > 0 ? Math.round((rightCount / totalCount) * 100) : 100;
@@ -597,11 +602,31 @@ export function recordActivityCompletion(profile, {
     const haloKey = `${activityType}-${activityKey}-${new Date().toISOString().slice(0, 10)}`;
     if (!profile.halos.some((h) => h.id === haloKey)) {
       const domainObj = SS_DOMAINS.find((x) => x.id === dId);
+      const isElenaBoss = activityType === "boss" && String(activityKey).includes("elena-young");
+      const isShieldBoss = activityType === "boss" && String(activityKey).includes("william-shield");
+      const haloLabel = isElenaBoss
+        ? "Elena Young's Starlight Inquiry Halo"
+        : isShieldBoss
+          ? "William Shield's Twin-Flame Arena Halo"
+          : activityType.startsWith("ap_")
+            ? "AP Apex Halo Gem"
+            : activityType === "boss"
+              ? "VCS Faculty Boss Gem"
+              : activityType === "primary"
+                ? "Primary Source Gem"
+                : "Inquiry Mastery Gem";
+      const haloColor = isElenaBoss
+        ? "#38bdf8"
+        : isShieldBoss
+          ? "#f97316"
+          : activityType.startsWith("ap_")
+            ? "#facc15"
+            : (domainObj ? domainObj.color : "#fde047");
       profile.halos.push({
         id: haloKey,
         domainId: dId,
-        label: activityType.startsWith("ap_") ? "AP Apex Halo Gem" : activityType === "boss" ? "Faculty Boss Gem" : activityType === "primary" ? "Primary Source Gem" : "Inquiry Mastery Gem",
-        color: activityType.startsWith("ap_") ? "#facc15" : (domainObj ? domainObj.color : "#fde047"),
+        label: haloLabel,
+        color: haloColor,
         ts: new Date().toISOString()
       });
       earnedHalo = true;
@@ -644,10 +669,20 @@ export function recordActivityCompletion(profile, {
   };
   if (activityType === "primary" && qualified) grantRibbon("first-corroboration");
   if (activityType === "geo" && qualified) grantRibbon("geo-cartographer");
+  const litTotal = Math.max(
+    (profile.studyProgress?.geoZoneMastery?.illuminatedCountries || []).length,
+    (profile.studyProgress?.geoMastered || []).length
+  );
+  if (litTotal >= 5) grantRibbon("geo-atlas-pioneer");
+  if (litTotal >= 25 || (Array.isArray(completedContinents) && completedContinents.length > 0)) {
+    grantRibbon("geo-continent-conqueror");
+  }
   if (activityType === "qforge") grantRibbon("question-forger");
   if (activityType === "routine") grantRibbon("pz-scholar");
   if (isBounty && qualified) grantRibbon("bounty-hunter");
   if (activityType === "boss") grantRibbon("boss-challenger");
+  if ((profile.bossProgress?.defeated || []).includes("elena-young")) grantRibbon("boss-elena-young-crest");
+  if ((profile.bossProgress?.defeated || []).includes("william-shield")) grantRibbon("boss-william-shield-crest");
   if (activityType === "ap_mcq" && qualified) grantRibbon("ap-stimulus-scholar");
   if (activityType === "ap_frq") grantRibbon("ap-rubric-master");
   if (activityType === "ap_deck") grantRibbon("ap-ced-strategist");
@@ -660,7 +695,7 @@ export function recordActivityCompletion(profile, {
   const grantTrophy = (tid) => {
     if (!profile.accolades.trophies.includes(tid)) profile.accolades.trophies.push(tid);
   };
-  if ((profile.creatures.geo.unlockedBiomes?.length || 1) >= 3 || profile.domainStats.geo.geoRoundsDone >= 5) grantTrophy("geo-grandmaster");
+  if ((profile.creatures.geo.unlockedBiomes?.length || 1) >= 3 || profile.domainStats.geo.geoRoundsDone >= 5 || litTotal >= 10) grantTrophy("geo-grandmaster");
   if (profile.creatures.civics.xp >= 280) grantTrophy("constitutional-architect");
   if (profile.creatures.world_early.xp >= 280) grantTrophy("silk-road-master");
   if ((profile.bossProgress?.defeated?.length || 0) >= 3) grantTrophy("faculty-conqueror");

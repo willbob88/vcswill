@@ -1,10 +1,10 @@
 {
   "schemaVersion": "2.0.0",
   "grade": "12",
-  "title": "Grade 12 — U.S. Government, Economics, Behavioral Sciences & VCS Costs of War",
-  "generatedAt": "2026-12-29",
+  "title": "Grade 12 — U.S. Government, Constitutional Law, Economics & Behavioral Sciences (C3 & VT-AOE)",
+  "generatedAt": "2026-12-30",
   "count": 95,
-  "vcsCount": 88,
+  "standardsAlignedCount": 95,
   "items": [
     {
       "id": "qc-geo-8",
@@ -32,10 +32,8 @@
           "NGS.13"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -49,9 +47,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What is a 'superimposed boundary' in political geography?",
       "choices": [
@@ -94,10 +91,8 @@
           "NSCG.III.D"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -111,9 +106,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How does a federal system of government differ from a unitary system?",
       "choices": [
@@ -161,10 +155,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -178,9 +170,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did Anti-Federalists insist on adding a Bill of Rights to the U.S. Constitution?",
       "choices": [
@@ -228,10 +219,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -245,9 +234,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why was the United Nations founded in 1945 after World War II?",
       "choices": [
@@ -294,10 +282,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -311,9 +297,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did the Haudenosaunee (Iroquois) Confederacy's Great Law of Peace influence political life in northeastern North America?",
       "choices": [
@@ -356,10 +341,8 @@
           "NSCG.IV.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -373,9 +356,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did Thomas Paine's 1776 pamphlet 'Common Sense' shift colonial public opinion toward independence?",
       "choices": [
@@ -422,10 +404,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -439,9 +419,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did 19th-century 'Manifest Destiny' expansion intensify both Indigenous dispossession and sectional conflict over slavery?",
       "choices": [
@@ -489,10 +468,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -506,9 +483,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did Black abolitionists such as Frederick Douglass, Harriet Tubman, and Sojourner Truth reshape the anti-slavery movement?",
       "choices": [
@@ -556,10 +532,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -573,9 +547,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What transformative constitutional change did the 14th Amendment (1868) establish during Reconstruction?",
       "choices": [
@@ -615,10 +588,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.COW"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -632,9 +603,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In Just War Theory, what is the difference between 'jus ad bellum' and 'jus in bello'?",
       "choices": [
@@ -678,10 +648,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -695,9 +663,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did governments establish agencies like the U.S. Committee on Public Information (CPI) during World War I?",
       "choices": [
@@ -717,56 +684,58 @@
       "grade_levels": [
         "12"
       ],
-      "domain": "Economics",
-      "subdomain": "Macroeconomics & Global Trade",
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional Foundations & Governance",
       "era": "Contemporary & Cross-Era Foundations",
-      "blooms_level": 2,
+      "blooms_level": 3,
       "standards_alignments": {
         "c3": [
-          "D2.Eco.1.9-12",
-          "D2.Eco.14.9-12"
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
         ],
         "ncss_themes": [
-          "NCSS.7"
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
         ],
         "ccss_rh": [
-          "RH.11-12.7"
+          "RH.11-12.1"
         ],
-        "ncee": [
-          "NCEE.19"
+        "nscg": [
+          "NSCG.III.D"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
-            "VT.HSS.9-12.ECO"
+            "VT-AOE.9-12.CIV",
+            "VT.HSS.9-12.CIV"
           ]
         }
       },
-      "pz_routine_id": "pz-step-inside",
+      "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "high",
-      "flesch_kincaid_grade": 11.6,
+      "flesch_kincaid_grade": 12,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "National Archives / Costs of War OER",
+      "source_name": "National Archives / C3 Civics & History",
       "source_url": "https://www.archives.gov/founding-docs",
-      "license": "Open Educational Resource",
+      "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
-      "prompt": "What does the concept of 'moral injury' describe in studies of veterans and the human costs of war?",
+      "prompt": "How does the U.S. Constitution divide war-making and foreign-policy authority between Congress and the President?",
       "choices": [
-        "Deep psychological and ethical distress from witnessing, failing to prevent, or participating in acts that transgress one's core moral beliefs.",
-        "Physical wounds sustained strictly during peacetime training exercises.",
-        "Economic inflation caused by printing wartime currency.",
-        "A legal fine imposed on countries that break maritime trade treaties."
+        "Congress holds the power to declare war and appropriate funding, while the President serves as Commander in Chief directing military operations.",
+        "The Supreme Court declares war while state governors command federal armed forces.",
+        "The President may unilaterally pass federal tax laws to fund foreign alliances without Congress.",
+        "Congress commands battlefield tactics while the President alone ratifies treaties without Senate consent."
       ],
       "answerIndex": 0,
-      "rationale": "Distinguished from—though often overlapping with—PTSD, moral injury highlights the lasting ethical and social toll of combat on veterans and communities.",
-      "explain": "Distinguished from—though often overlapping with—PTSD, moral injury highlights the lasting ethical and social toll of combat on veterans and communities."
+      "rationale": "Article I Section 8 and Article II Section 2 split war powers between the legislative and executive branches so neither branch holds unchecked authority over foreign intervention.",
+      "explain": "Article I Section 8 and Article II Section 2 split war powers between the legislative and executive branches so neither branch holds unchecked authority over foreign intervention."
     },
     {
       "id": "qc-ei-8",
@@ -795,10 +764,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -812,9 +779,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What is 'historiography' in advanced Social Studies?",
       "choices": [
@@ -862,10 +828,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -879,9 +843,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How does the doctrine of 'selective incorporation' differ from original 1791 interpretations of the Bill of Rights?",
       "choices": [
@@ -929,10 +892,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -946,9 +907,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do political scientists distinguish between 'procedural democracy' and 'substantive democracy' when evaluating institutions?",
       "choices": [
@@ -995,10 +955,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1012,9 +970,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do modern archaeologists combine material artifacts with oral traditions when reconstructing Great Zimbabwe and Mali?",
       "choices": [
@@ -1053,10 +1010,8 @@
           "NCEE.20"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -1070,9 +1025,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did the 16th-century Potosí silver boom link Andean labor systems directly to Ming Dynasty fiscal policy?",
       "choices": [
@@ -1115,10 +1069,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -1132,9 +1084,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does a sharp rise in GDP per capita sometimes fail to reflect improvements in household economic well-being?",
       "choices": [
@@ -1174,10 +1125,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1191,9 +1140,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When evaluating an online policy study cited in a heated debate, which verification step best exposes hidden funding bias?",
       "choices": [
@@ -1232,10 +1180,8 @@
           "NCEE.16"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -1249,9 +1195,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How does a 'negative externality' such as industrial river pollution cause a competitive market to misallocate resources?",
       "choices": [
@@ -1294,10 +1239,8 @@
           "NSCG.IV.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -1311,9 +1254,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did President Eisenhower's 1961 Farewell Address warn specifically about the 'military-industrial complex'?",
       "choices": [
@@ -1352,10 +1294,8 @@
           "NGS.13"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -1369,9 +1309,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "The Berlin Conference General Act (1885) & Partitioned Africa",
       "prompt": "What does sourcing the attendees of the 1885 Berlin Conference alongside Source B reveal about modern African political geography?",
@@ -1428,10 +1367,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -1445,9 +1382,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Federalist No. 51 vs. Brutus No. 1 (1787–1788)",
       "prompt": "Where do Madison (Source A) and Brutus (Source B) fundamentally disagree about the proposed 1787 Constitution?",
@@ -1508,10 +1444,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -1525,9 +1459,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Frederick Douglass: 'What to the Slave is the Fourth of July?' (1852)",
       "prompt": "How does contextualizing Source A with Source B sharpen our understanding of Douglass's 1852 rhetoric?",
@@ -1560,48 +1493,43 @@
       "grade_levels": [
         "12"
       ],
-      "domain": "History",
-      "subdomain": "U.S. History",
+      "domain": "Inquiry & Skills",
+      "subdomain": "Historical Thinking & C3 Inquiry",
       "era": "Post-Classical & Medieval Era (500–1500)",
       "blooms_level": 4,
       "standards_alignments": {
         "c3": [
-          "D2.His.1.9-12",
-          "D2.His.14.9-12",
-          "D3.3.9-12"
+          "D1.1.9-12",
+          "D3.1.9-12"
         ],
         "ncss_themes": [
           "NCSS.2"
         ],
         "ccss_rh": [
-          "RH.11-12.1",
-          "RH.11-12.9"
+          "RH.11-12.6"
         ],
         "nchs": [
-          "NCHS.WH.3",
-          "NCHS.HT.2"
+          "NCHS.HT.3",
+          "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.COW"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
       },
       "pz_routine_id": "pz-step-inside",
       "lexile_tier": "high",
-      "flesch_kincaid_grade": 10.8,
+      "flesch_kincaid_grade": 11.6,
       "plain_language_glossary": [],
       "format": "stimulus_mcq",
       "source_name": "Library of Congress / Public Domain",
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "WWI Recruiting Poster vs. Wilfred Owen's Trench Poetry (1917)",
       "prompt": "What contrast emerges when corroborating wartime recruiting media (Source A) against soldier testimony (Source B)?",
@@ -1624,8 +1552,8 @@
         "Both sources were published after World War II ended."
       ],
       "answerIndex": 0,
-      "rationale": "Comparing state propaganda with frontline veteran voices is central to studying the human costs of war without romanticizing violence.",
-      "explain": "Comparing state propaganda with frontline veteran voices is central to studying the human costs of war without romanticizing violence."
+      "rationale": "Corroborating state recruiting media against frontline soldier testimony is central to C3 historical sourcing and evaluating wartime propaganda.",
+      "explain": "Corroborating state recruiting media against frontline soldier testimony is central to C3 historical sourcing and evaluating wartime propaganda."
     },
     {
       "id": "psd-us-3",
@@ -1653,10 +1581,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -1670,9 +1596,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Eisenhower's 'Cross of Iron' Speech (1953): The Opportunity Cost of Militarism",
       "prompt": "Why does Eisenhower's background as a five-star Allied commander give special weight to his warnings in Sources A and B?",
@@ -1706,7 +1631,7 @@
         "12"
       ],
       "domain": "History",
-      "subdomain": "U.S. History",
+      "subdomain": "World History",
       "era": "Contemporary Era (1991–Present)",
       "blooms_level": 1,
       "standards_alignments": {
@@ -1725,28 +1650,25 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.COW"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "ap",
-      "flesch_kincaid_grade": 15.1,
+      "flesch_kincaid_grade": 18,
       "plain_language_glossary": [],
       "format": "flashcard",
       "source_name": "National Archives / LOC",
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
-      "title": "U.S. History & Costs of War Deck",
+      "title": "U.S. History & Constitutional Foundations Deck",
       "term": "Haudenosaunee Great Law of Peace",
       "definition": "Constitutional confederacy uniting sovereign Iroquois nations through council consensus and representative diplomacy.",
       "cards": [
@@ -1777,8 +1699,8 @@
         },
         {
           "id": "dus-6",
-          "term": "Moral Injury",
-          "def": "Lasting ethical and psychological harm caused by actions or events in war that violate a person's deeply held moral code."
+          "term": "War Powers Separation",
+          "def": "Constitutional division granting Congress authority to declare war and fund operations while the President directs the military as Commander in Chief."
         },
         {
           "id": "dus-7",
@@ -1795,61 +1717,62 @@
     {
       "id": "exp-g12-war-001",
       "legacy_id": "exp-g12-war-001",
-      "legacy_domain_id": "econ_inquiry",
+      "legacy_domain_id": "civics",
       "grade_levels": [
         "12"
       ],
-      "domain": "Inquiry & Skills",
-      "subdomain": "Costs of War & Moral Injury",
+      "domain": "Civics & Government",
+      "subdomain": "Constitutional War Powers & Federal Checks",
       "era": "Contemporary & Cross-Era Foundations",
       "blooms_level": 4,
       "standards_alignments": {
         "c3": [
-          "D1.1.9-12",
-          "D3.1.9-12"
+          "D2.Civ.4.9-12",
+          "D2.Civ.1.9-12"
         ],
         "ncss_themes": [
-          "NCSS.2"
+          "NCSS.6",
+          "NCSS.10"
+        ],
+        "ead": [
+          "EAD.T4",
+          "EAD.T3"
         ],
         "ccss_rh": [
-          "RH.11-12.6"
+          "RH.11-12.1"
         ],
-        "nchs": [
-          "NCHS.HT.3",
-          "NCHS.HT.4"
+        "nscg": [
+          "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
-            "VT.HSS.9-12.HIS"
+            "VT-AOE.9-12.CIV",
+            "VT.HSS.9-12.CIV"
           ]
         }
       },
-      "pz_routine_id": "pz-tug-of-war",
+      "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "high",
-      "flesch_kincaid_grade": 10.8,
+      "flesch_kincaid_grade": 10.2,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "VA National Center for PTSD / Moral Injury Research",
-      "source_url": "https://www.socialstudies.org/standards/c3",
+      "source_name": "National Archives / U.S. Constitution",
+      "source_url": "https://www.archives.gov/founding-docs",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
-      "prompt": "How does 'moral injury' differ conceptually from fear-based trauma in studies of warfare?",
+      "prompt": "Why did Congress pass the War Powers Resolution of 1973 over a presidential veto?",
       "choices": [
-        "It stems from witnessing or taking part in acts that violate core ethical beliefs.",
-        "It refers strictly to physical concussion injuries caused by artillery blasts.",
-        "It describes financial debts incurred by nations after prolonged conflicts.",
-        "It occurs only during peacetime diplomatic negotiations between allies."
+        "To reassert constitutional legislative checks by requiring presidents to notify Congress and seek authorization for prolonged deployments.",
+        "To transfer the power to declare war permanently from Congress to state governors.",
+        "To abolish the Commander in Chief clause of Article II of the U.S. Constitution.",
+        "To prevent federal courts from reviewing any First Amendment cases during peacetime."
       ],
       "answerIndex": 0,
-      "rationale": "Focus on conscience, betrayal, and ethical conflict rather than startle response.",
-      "explain": "Focus on conscience, betrayal, and ethical conflict rather than startle response."
+      "rationale": "Focus on checks and balances between Article I (Congress) and Article II (President).",
+      "explain": "Focus on checks and balances between Article I (Congress) and Article II (President)."
     },
     {
       "id": "exp-g12-war-002",
@@ -1859,7 +1782,7 @@
         "12"
       ],
       "domain": "History",
-      "subdomain": "Costs of War & Political Economy",
+      "subdomain": "U.S. History & Fiscal Accountability",
       "era": "Age of Revolutions & Industrialization (1750–1900)",
       "blooms_level": 4,
       "standards_alignments": {
@@ -1874,41 +1797,41 @@
           "RH.11-12.1"
         ],
         "nchs": [
-          "NCHS.WH.7",
+          "NCHS.US.7",
           "NCHS.HT.2"
         ],
+        "ead": [
+          "EAD.T5"
+        ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.COW"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
       },
       "pz_routine_id": "pz-claim-support-question",
-      "lexile_tier": "high",
-      "flesch_kincaid_grade": 12.2,
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 15.2,
       "plain_language_glossary": [],
       "format": "mcq",
       "source_name": "Library of Congress / Primary Sources",
       "source_url": "https://www.loc.gov/collections/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
-      "prompt": "What core structural argument did Marine General Smedley Butler advance in 'War Is a Racket' (1935)?",
+      "prompt": "Why did the 1934–1936 Nye Committee hearings in the U.S. Senate investigate private defense contractors and international loans from World War I?",
       "choices": [
-        "Small elites capture war profits while human and financial costs fall on the public.",
-        "Modern mechanized warfare had become cheap enough to eliminate national debt.",
-        "Only agrarian republics ever authorized overseas military interventions.",
-        "Industrial manufacturers universally opposed government defense contracts."
+        "Senators examined whether private financial incentives and arms profits influenced American foreign-policy neutrality.",
+        "Senators sought to privatize the U.S. Treasury and eliminate federal taxation.",
+        "Only agrarian republics ever regulated interstate defense manufacturing.",
+        "Industrial manufacturers universally opposed government auditing committees."
       ],
       "answerIndex": 0,
-      "rationale": "Compare who absorbs the cost versus who keeps the profit.",
-      "explain": "Compare who absorbs the cost versus who keeps the profit."
+      "rationale": "Consider how Congressional oversight investigates economic incentives behind foreign policy.",
+      "explain": "Consider how Congressional oversight investigates economic incentives behind foreign policy."
     },
     {
       "id": "exp-g12-war-003",
@@ -1917,57 +1840,53 @@
       "grade_levels": [
         "12"
       ],
-      "domain": "Inquiry & Skills",
-      "subdomain": "Costs of War & Historiography",
+      "domain": "Economics",
+      "subdomain": "Historical Evidence & Long-Term Reconstruction Analysis",
       "era": "Contemporary & Cross-Era Foundations",
       "blooms_level": 4,
       "standards_alignments": {
         "c3": [
-          "D1.1.9-12",
-          "D3.1.9-12"
+          "D2.Eco.1.9-12",
+          "D2.Eco.14.9-12"
         ],
         "ncss_themes": [
-          "NCSS.2"
+          "NCSS.7"
         ],
         "ccss_rh": [
-          "RH.11-12.6"
+          "RH.11-12.7"
         ],
-        "nchs": [
-          "NCHS.HT.3",
-          "NCHS.HT.4"
+        "ncee": [
+          "NCEE.20"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
-            "VT.HSS.9-12.HIS"
+            "VT-AOE.9-12.ECO",
+            "VT.HSS.9-12.ECO"
           ]
         }
       },
       "pz_routine_id": "pz-claim-support-question",
-      "lexile_tier": "high",
-      "flesch_kincaid_grade": 13,
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 15.8,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Brown University Costs of War Project",
-      "source_url": "https://watson.brown.edu/costsofwar/",
+      "source_name": "National Archives / C3 Inquiry Arc",
+      "source_url": "https://www.archives.gov/founding-docs",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
-      "prompt": "Why do researchers studying the 'costs of war' track indirect costs alongside battlefield casualties?",
+      "prompt": "Why do historians evaluating major historical conflicts track long-term fiscal debt, displaced populations, and infrastructure rebuilding alongside treaty dates?",
       "choices": [
-        "Displacement, damaged infrastructure, and long-term care persist decades after fighting ends.",
-        "Battlefield casualties are legally excluded from international historical archives.",
+        "Displacement, damaged infrastructure, and long-term fiscal obligations shape civic institutions decades after treaties are signed.",
+        "Treaty dates are legally excluded from international historical archives.",
         "Infrastructure repairs are funded automatically by opposing military treaties.",
-        "Economic effects disappear immediately the morning a ceasefire is signed."
+        "Economic and demographic effects disappear immediately the morning a treaty is signed."
       ],
       "answerIndex": 0,
-      "rationale": "Think about the long tail of war beyond the battlefield date.",
-      "explain": "Think about the long tail of war beyond the battlefield date."
+      "rationale": "Think about historical causation and continuity beyond a single treaty date.",
+      "explain": "Think about historical causation and continuity beyond a single treaty date."
     },
     {
       "id": "exp-g12-us-001",
@@ -2003,10 +1922,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2020,9 +1937,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When reading Early U.S. treaties and boundary maps, why must historians cross-check them with Indigenous records?",
       "choices": [
@@ -2070,10 +1986,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2087,9 +2001,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What was the central concern voiced by Anti-Federalists opposing ratification of the 1787 U.S. Constitution?",
       "choices": [
@@ -2131,10 +2044,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2148,9 +2059,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "According to Chicago Style footnote formatting rules, where should the superscript number be placed?",
       "choices": [
@@ -2190,10 +2100,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2207,9 +2115,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In media literacy, what does 'framing' refer to when a news outlet reports on a major event?",
       "choices": [
@@ -2249,10 +2156,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2266,9 +2171,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When applying 'Parts, Purposes, Complexities' to a historical system, what does 'Complexities' push you to ask?",
       "choices": [
@@ -2308,10 +2212,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2325,9 +2227,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does acknowledging and answering a strong counterclaim make a historical thesis MORE persuasive?",
       "choices": [
@@ -2370,29 +2271,26 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
       },
       "pz_routine_id": "pz-step-inside",
       "lexile_tier": "high",
-      "flesch_kincaid_grade": 12,
+      "flesch_kincaid_grade": 11.9,
       "plain_language_glossary": [],
       "format": "stimulus_mcq",
       "source_name": "NARA",
       "source_url": "https://www.archives.gov/milestone-documents/president-dwight-d-eisenhowers-farewell-address",
       "license": "USGov-Public-Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "President Dwight D. Eisenhower's Farewell Address (1961)",
-      "prompt": "Why does Eisenhower's 1961 Farewell Address carry unusual weight for historians studying the institutional costs of permanent defense spending?",
+      "prompt": "Why does Eisenhower's 1961 Farewell Address carry unusual weight for historians studying Cold War defense spending and democratic oversight?",
       "stimulus": {
         "title": "President Dwight D. Eisenhower's Farewell Address (1961)",
         "author": "National Archives and Records Administration — Milestone Documents (Public Domain)",
@@ -2440,10 +2338,8 @@
           "NSCG.III.D"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2457,9 +2353,8 @@
       "source_url": "https://guides.loc.gov/federalist-papers/text-51-60",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Federalist No. 51 (James Madison, 1788)",
       "prompt": "In Federalist No. 51, how does James Madison argue the U.S. Constitution prevents any single branch of government from becoming tyrannical?",
@@ -2513,29 +2408,26 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
       },
       "pz_routine_id": "pz-claim-support-question",
-      "lexile_tier": "high",
-      "flesch_kincaid_grade": 13,
+      "lexile_tier": "ap",
+      "flesch_kincaid_grade": 14.3,
       "plain_language_glossary": [],
       "format": "stimulus_mcq",
       "source_name": "NARA",
       "source_url": "https://www.archives.gov/milestone-documents/president-abraham-lincolns-second-inaugural-address",
       "license": "USGov-Public-Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "President Abraham Lincoln's Second Inaugural Address (1865)",
-      "prompt": "What makes Lincoln's 1865 Second Inaugural Address a landmark text for evaluating the human and moral costs of war?",
+      "prompt": "What makes Lincoln's 1865 Second Inaugural Address a landmark primary source for evaluating Civil War causation and Reconstruction?",
       "stimulus": {
         "title": "President Abraham Lincoln's Second Inaugural Address (1865)",
         "author": "National Archives and Records Administration — Milestone Documents (Public Domain)",
@@ -2549,8 +2441,8 @@
         "Lincoln argues that slavery had no connection to the outbreak of the American Civil War."
       ],
       "answerIndex": 0,
-      "rationale": "Lincoln explicitly names slavery as the war's root cause while reminding citizens that war's true costs endure long after battles end — in wounds, widows, orphans, and civic rebuilding.",
-      "explain": "Lincoln explicitly names slavery as the war's root cause while reminding citizens that war's true costs endure long after battles end — in wounds, widows, orphans, and civic rebuilding."
+      "rationale": "Lincoln explicitly names slavery as the Civil War's central cause while urging constitutional reconciliation and sustained civic responsibility for rebuilding the nation.",
+      "explain": "Lincoln explicitly names slavery as the Civil War's central cause while urging constitutional reconciliation and sustained civic responsibility for rebuilding the nation."
     },
     {
       "id": "e12-c1",
@@ -2582,10 +2474,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2599,9 +2489,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Pressed on violating press-freedom rules, an official snaps, 'The previous administration leaked memos too!' Which fallacy is this?",
       "choices": [
@@ -2647,10 +2536,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2664,9 +2551,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Headline A: 'Protesters Block Bridge Over Wage Bill.' Headline B: 'Chaos Traps Drivers as Activists Seize Bridge.' What analytical point holds?",
       "choices": [
@@ -2712,10 +2598,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2729,9 +2613,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "During seminar, a student spots a weak Slippery Slope in an editorial opposing surveillance drones and declares, 'That proves surveillance drones are totally safe!' What error did the student commit?",
       "choices": [
@@ -2774,10 +2657,8 @@
           "NSCG.III.D"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2791,9 +2672,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Identify the flaw in: 'Emergency detention without trial is constitutional whenever national security requires suspending constitutional limits.'",
       "choices": [
@@ -2839,10 +2719,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2856,9 +2734,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A wartime poster pairs a shadowed enemy silhouette with the slogan 'Silence Means Safety—Ask No Questions!' Which techniques combine here?",
       "choices": [
@@ -2912,10 +2789,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2929,9 +2804,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What central concern united Anti-Federalists opposing ratification of the 1787 U.S. Constitution prior to the Bill of Rights?",
       "choices": [
@@ -2977,10 +2851,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2994,9 +2866,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do media analysts flag official phrasing like 'regrettable civilian impacts occurred during operations'?",
       "choices": [
@@ -3042,10 +2913,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -3059,9 +2928,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In Systems Thinking, why do independent journalism, open courts, and competitive elections act as 'balancing feedback loops' in a republic?",
       "choices": [
@@ -3107,10 +2975,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -3124,9 +2990,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do macroeconomists flag comparing the U.S. federal treasury directly to a family kitchen credit card as a False Analogy?",
       "choices": [
@@ -3172,10 +3037,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3189,9 +3052,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When colonial officials paid cash bounties for dead cobras, residents began breeding cobras for profit—worsening the infestation. What principle does this illustrate?",
       "choices": [
@@ -3230,10 +3092,8 @@
           "NCEE.6"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -3247,9 +3107,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A podcast cites a famous tech-gadget influencer—with zero trade-economics training—to declare tariffs 'mathematically risk-free.' Which fallacy is committed?",
       "choices": [
@@ -3289,10 +3148,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3306,9 +3163,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A state keeps pouring millions into a failing software contract strictly 'so the $40 million already spent isn't wasted.' Which bias is active?",
       "choices": [
@@ -3351,10 +3207,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3368,9 +3222,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How do ad-funded social platforms' business incentives directly fuel political polarization?",
       "choices": [
@@ -3413,10 +3266,8 @@
           "NCEE.19"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -3430,9 +3281,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A company ad boasts 'Wages jumped 12% since 2020!' while hiding that local inflation rose 22% over the exact same period. What flaw is this?",
       "choices": [
@@ -3480,10 +3330,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3497,9 +3345,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does relying solely on elite presidential papers create 'survivorship bias' when writing Early U.S. History?",
       "choices": [
@@ -3549,10 +3396,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -3566,9 +3411,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did Alexander Hamilton's 1790 plan to assume state Revolutionary War debts spark fierce sectional debate?",
       "choices": [
@@ -3614,10 +3458,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3631,9 +3473,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "After citing Jill Lepore's *These Truths* in full in Note 1, what is the exact Chicago shortened repeat note for page 214?",
       "choices": [
@@ -3676,10 +3517,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3693,9 +3532,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What makes an upper-school Chicago Annotated Bibliography entry stand out from a basic summary list?",
       "choices": [
@@ -3737,10 +3575,8 @@
           "NCEE.20"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -3754,9 +3590,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which outline structure achieves genuine multi-source synthesis on 'Why U.S. Wars Outlast Official Timelines'?",
       "choices": [
@@ -3802,10 +3637,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3819,9 +3652,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When you reverse-outline a finished 6-page paper and notice Paragraphs 2 and 5 prove the exact same point, what should you do?",
       "choices": [
@@ -3865,10 +3697,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3882,9 +3712,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do historians compare soldiers' immediate frontline letters against public memoirs written 30 years later?",
       "choices": [
@@ -3929,10 +3758,8 @@
           "NGS.13"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3946,9 +3773,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did colonial partition lines drawn across Africa and the Middle East (1884–1920) create long-term postcolonial instability?",
       "choices": [
@@ -3994,10 +3820,8 @@
           "NGS.14"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4011,9 +3835,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did concreting riverbanks and draining upstream wetlands sometimes increase catastrophic flooding in downstream cities?",
       "choices": [
@@ -4059,10 +3882,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4076,9 +3897,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did the 1785 Land Ordinance's rectangular grid reshape the physical and legal geography of the U.S. Northwest Territory?",
       "choices": [
@@ -4102,8 +3922,8 @@
         "12"
       ],
       "domain": "Geography",
-      "subdomain": "Regional & Political Geography",
-      "era": "Contemporary & Cross-Era Foundations",
+      "subdomain": "Physical Geography & Human-Environment Interaction",
+      "era": "Age of Revolutions & Industrialization (1750–1900)",
       "blooms_level": 2,
       "standards_alignments": {
         "c3": [
@@ -4117,40 +3937,37 @@
           "RH.11-12.7"
         ],
         "ngs": [
-          "NGS.11"
+          "NGS.12"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "ap",
-      "flesch_kincaid_grade": 14.9,
+      "flesch_kincaid_grade": 14.5,
       "plain_language_glossary": [],
       "format": "mcq",
       "source_name": "VCS Social Studies Archive",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
-      "prompt": "Why do Costs of War scholars analyze defoliants, unexploded ordnance, and damaged water systems alongside battlefield maps?",
+      "prompt": "Why do human-environment geographers analyze soil contamination, disrupted watersheds, and damaged water systems alongside historical settlement maps?",
       "choices": [
-        "Ecological devastation and contaminated land continue injuring rural livelihoods and public health generations after ceasefires.",
-        "Modern wars confine all physical destruction strictly inside uninhabited desert training zones.",
-        "Farmland and groundwater aquifers always recover 100% naturally within six months of an armistice.",
-        "Geographic terrain holds zero relevance once military historians count official treaty dates."
+        "Ecological degradation and contaminated land continue affecting rural livelihoods, agriculture, and public health for generations.",
+        "Human land-use impacts are always confined strictly inside uninhabited desert regions.",
+        "Farmland and groundwater aquifers always recover 100% naturally within six months of industrial disturbance.",
+        "Geographic terrain holds zero relevance once historians record official political treaties."
       ],
       "answerIndex": 0,
-      "rationale": "Spatial and ecological scars extend war's human and economic costs decades beyond formal peace treaties.",
-      "explain": "Spatial and ecological scars extend war's human and economic costs decades beyond formal peace treaties.",
+      "rationale": "Spatial and ecological changes reshape human settlement, agriculture, and public health across generations (C3 D2.Geo.5.9-12 · NGS.14).",
+      "explain": "Spatial and ecological changes reshape human settlement, agriculture, and public health across generations (C3 D2.Geo.5.9-12 · NGS.14).",
       "subfield_tags": [
         "peace_conflict_studies"
       ],
@@ -4184,10 +4001,8 @@
           "NGS.12"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4201,9 +4016,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do urban geographers find that historically redlined 1930s U.S. neighborhoods still average noticeably hotter summer temperatures today?",
       "choices": [
@@ -4246,10 +4060,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4263,9 +4075,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do maritime choke points like the Strait of Hormuz, Suez Canal, and Strait of Malacca shape global security policy?",
       "choices": [
@@ -4310,10 +4121,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4327,9 +4136,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Evaluating a proposed mountain-ridge wind farm via Compass Points, what belongs in 'N' (Need to Know) before taking a Stance?",
       "choices": [
@@ -4375,10 +4183,8 @@
           "NGS.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4392,9 +4198,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How do large-scale wartime refugee flows reshape BOTH conflict zones and neighboring host countries spatially?",
       "choices": [
@@ -4422,7 +4227,7 @@
         "12"
       ],
       "domain": "Economics",
-      "subdomain": "Macroeconomics & Global Trade",
+      "subdomain": "Personal Finance",
       "era": "Contemporary & Cross-Era Foundations",
       "blooms_level": 2,
       "standards_alignments": {
@@ -4437,40 +4242,38 @@
           "RH.11-12.7"
         ],
         "ncee": [
-          "NCEE.20"
+          "NCEE.PFE.2",
+          "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
-      "lexile_tier": "ap",
-      "flesch_kincaid_grade": 13.9,
+      "lexile_tier": "high",
+      "flesch_kincaid_grade": 13.3,
       "plain_language_glossary": [],
       "format": "mcq",
       "source_name": "VCS Social Studies Archive",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
-      "prompt": "Why do Costs of War economists emphasize borrowing interest and multi-decade veteran healthcare alongside immediate Pentagon appropriations?",
+      "prompt": "Why do macroeconomists emphasize debt-service interest and multi-decade entitlement obligations alongside immediate federal appropriations?",
       "choices": [
-        "Debt-financed wars and lifelong medical obligations often double total fiscal costs long after combat ends.",
-        "Immediate military equipment purchases never appear in federal congressional budgets during wartime.",
-        "Postwar veteran care costs decline to zero within two years of signing a peace treaty.",
-        "Borrowing to finance wars eliminates opportunity costs for roads, schools, and clinics."
+        "Debt-financed spending and multi-decade obligations can double total long-term fiscal costs and crowd out future public investments.",
+        "Immediate federal appropriations never appear in annual Congressional budget legislation.",
+        "Multi-decade federal healthcare obligations drop to zero within two years of passing a budget.",
+        "Federal borrowing eliminates opportunity costs for infrastructure, education, and local public services."
       ],
       "answerIndex": 0,
-      "rationale": "Full-cost accounting captures deferred debt interest, veteran care, and foregone civilian investments.",
-      "explain": "Full-cost accounting captures deferred debt interest, veteran care, and foregone civilian investments.",
+      "rationale": "Full fiscal accounting captures deferred debt interest, long-term obligations, and opportunity costs across future budgets (C3 D2.Eco.12.9-12 · NCEE.20).",
+      "explain": "Full fiscal accounting captures deferred debt interest, long-term obligations, and opportunity costs across future budgets (C3 D2.Eco.12.9-12 · NCEE.20).",
       "subfield_tags": [
         "peace_conflict_studies"
       ]
@@ -4502,10 +4305,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4519,9 +4320,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did W. E. B. Du Bois's *Black Reconstruction* (1935) challenge the then-dominant Dunning School of Reconstruction history?",
       "choices": [
@@ -4565,10 +4365,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4582,9 +4380,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did rigid mobilization timetables and alliance treaties act as a 'reinforcing feedback loop' during July 1914?",
       "choices": [
@@ -4632,10 +4429,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4645,12 +4440,12 @@
       "flesch_kincaid_grade": 16.3,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which safeguard keeps a Psychological Lens interpretation academically rigorous in upper-school seminars?",
       "choices": [
@@ -4689,10 +4484,8 @@
           "NGS.9"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4702,12 +4495,12 @@
       "flesch_kincaid_grade": 16.5,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do postcolonial historians scrutinize the straight-line borders drawn at events like the 1884–85 Berlin Conference or 1916 Sykes-Picot Agreement?",
       "choices": [
@@ -4752,10 +4545,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4765,12 +4556,12 @@
       "flesch_kincaid_grade": 13.1,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What does it mean for a historian to read an elite colonial tax roll or runaway advertisement 'against the grain'?",
       "choices": [
@@ -4810,10 +4601,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -4823,12 +4612,12 @@
       "flesch_kincaid_grade": 13.4,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Two historians disagree on the main motive behind the 1787 U.S. Constitutional Convention: Beard stresses economic debt/property protection, while Bailyn stresses republican political ideology. What is a genuine Synthesis move?",
       "choices": [
@@ -4870,10 +4659,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4883,12 +4670,12 @@
       "flesch_kincaid_grade": 13.5,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What distinguishes a true 'historiographical question' from a standard factual history question?",
       "choices": [
@@ -4931,10 +4718,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -4944,12 +4729,12 @@
       "flesch_kincaid_grade": 17,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What is the clearest line separating legitimate democratic persuasion from manipulative propaganda?",
       "choices": [
@@ -4991,10 +4776,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5004,12 +4787,12 @@
       "flesch_kincaid_grade": 7.5,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How should a 6-line primary-source block quote be formatted in VCS Chicago Style III?",
       "choices": [
@@ -5052,10 +4835,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -5065,12 +4846,12 @@
       "flesch_kincaid_grade": 12.3,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What is the exact opposite of a Straw Man fallacy in advanced academic writing?",
       "choices": [
@@ -5110,10 +4891,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5123,12 +4902,12 @@
       "flesch_kincaid_grade": 13,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What does the 'Paragraph Shuffle Test' reveal about an essay's Line of Reasoning?",
       "choices": [
@@ -5168,10 +4947,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5181,12 +4958,12 @@
       "flesch_kincaid_grade": 12.1,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why should structural Reverse Outlining always happen BEFORE line-level proofreading for commas and typos?",
       "choices": [
@@ -5228,10 +5005,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5241,12 +5016,12 @@
       "flesch_kincaid_grade": 12.1,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why must an annotated bibliography evaluate a source's limitations or blind spots—even for an award-winning historian?",
       "choices": [
@@ -5289,10 +5064,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -5302,12 +5075,12 @@
       "flesch_kincaid_grade": 11.9,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What error does the 'Fallacy Fallacy' warn critical thinkers NOT to commit?",
       "choices": [
@@ -5350,10 +5123,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -5363,12 +5134,12 @@
       "flesch_kincaid_grade": 10.4,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In a Fishbowl seminar, what should outer-circle observers track to give high-value coaching feedback?",
       "choices": [
@@ -5411,10 +5182,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -5424,12 +5193,12 @@
       "flesch_kincaid_grade": 9.8,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why is conducting a 'Halfway Audit' at 50% completion dramatically more efficient than waiting until the final night?",
       "choices": [
@@ -5468,10 +5237,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -5481,12 +5248,12 @@
       "flesch_kincaid_grade": 10.3,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In the Compass Points (E–W–N–S) routine, why does 'N' (Need to Know) deliberately come BEFORE 'S' (Stance)?",
       "choices": [
@@ -5528,10 +5295,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5541,12 +5306,12 @@
       "flesch_kincaid_grade": 13.7,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do historians study 'survivorship bias' when evaluating historical archives?",
       "choices": [
@@ -5585,10 +5350,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -5598,12 +5361,12 @@
       "flesch_kincaid_grade": 12.8,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In 20th-century river engineering, why did building ever-higher concrete levees along one town's riverbank sometimes worsen flooding downstream?",
       "choices": [
@@ -5649,7 +5412,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.CIV",
+            "VT.HSS.9-12.CIV"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -5660,7 +5429,8 @@
       "source_url": "https://avalon.law.yale.edu/",
       "license": "Public Domain",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Federalist No. 51 — Ambition Counteracting Ambition",
       "prompt": "Which constitutional architecture does James Madison justify in Federalist No. 51?",
@@ -5704,7 +5474,13 @@
         ],
         "ncee": [
           "NCEE.19"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.ECO",
+            "VT.HSS.9-12.ECO"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -5715,7 +5491,8 @@
       "source_url": "https://www.stlouisfed.org/education",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When inflation rises sharply above the Federal Reserve's 2% target, which contractionary monetary policy action does the Federal Reserve typically take?",
       "choices": [
@@ -5753,7 +5530,13 @@
         "ncee": [
           "NCEE.PFE.2",
           "NCEE.1"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.ECO",
+            "VT.HSS.9-12.ECO"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "high",
@@ -5764,7 +5547,8 @@
       "source_url": "https://openstax.org/details/books/principles-economics-3e",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does starting to invest modest amounts for retirement at age 22 instead of age 37 produce dramatically greater wealth by age 65?",
       "choices": [
@@ -5805,7 +5589,13 @@
         "ncss_themes": [
           "NCSS.2",
           "NCSS.4"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.INQ",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -5816,7 +5606,8 @@
       "source_url": "https://openstax.org/details/books/psychology-2e",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In a psychology experiment testing whether spaced retrieval improves exam scores, why is random assignment of participants to experimental and control groups essential?",
       "choices": [
@@ -5856,7 +5647,13 @@
         "ncss_themes": [
           "NCSS.2",
           "NCSS.5"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.INQ",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -5867,7 +5664,8 @@
       "source_url": "https://openstax.org/details/books/introduction-sociology-3e",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What did sociologist C. Wright Mills mean by the 'sociological imagination'?",
       "choices": [
@@ -5905,7 +5703,13 @@
         "ncee": [
           "NCEE.PFE.2",
           "NCEE.1"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.ECO",
+            "VT.HSS.9-12.ECO"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "ap",
@@ -5916,7 +5720,8 @@
       "source_url": "https://openstax.org/details/books/principles-economics-3e",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Grade 12 Gov, Economics & Behavioral Sciences Core Deck",
       "term": "Comparative Advantage",
@@ -5973,7 +5778,13 @@
         ],
         "ncee": [
           "NCEE.6"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.ECO",
+            "VT.HSS.9-12.ECO"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -5984,7 +5795,8 @@
       "source_url": "https://openstax.org/details/books/principles-economics-3e",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "According to comparative advantage theory, why can two countries both gain from specializing and trading even if one nation has an absolute advantage in producing every good?",
       "choices": [

@@ -15,12 +15,12 @@ export const SS_DOMAINS = [
   {
     id: "geo",
     shortName: "Geography",
-    name: "Geography & Spatial Thinking",
+    name: "Geography & Spatial Systems",
     icon: "🧭",
     color: "#2dd4bf",
     accent: "#0f766e",
-    vcsAlignment: "Grade 6 (Geography Concepts) + Spatial Anchors for Grades 8, 9 & 12",
-    gradeBands: ["6", "8", "9", "12", "Universal"],
+    standardsAlignment: "NCSS C3 D2.Geo · National Geography Standards (NGS 1–18) · Vermont AOE Geography",
+    gradeBands: ["6", "7", "8", "9", "10", "11", "12", "Universal"],
     geoLinked: true,
     topics: [
       { id: "geo-maps", name: "Map Skills & Projections" },
@@ -36,12 +36,12 @@ export const SS_DOMAINS = [
   {
     id: "civics",
     shortName: "Civics",
-    name: "Civics, Government & Political Systems",
+    name: "Civics, Governance & Constitutional Law",
     icon: "⚖️",
     color: "#60a5fa",
     accent: "#1d4ed8",
-    vcsAlignment: "Grade 6 (Civics) + Grade 12 (Early U.S. Constitutional Foundations)",
-    gradeBands: ["6", "12", "Universal"],
+    standardsAlignment: "NCSS C3 D2.Civ · National Civics Standards (NSCG I–V) · Vermont AOE Civics",
+    gradeBands: ["6", "7", "8", "9", "10", "11", "12", "Universal"],
     geoLinked: false,
     topics: [
       { id: "civ-democracy", name: "Foundations of Democracy" },
@@ -57,12 +57,12 @@ export const SS_DOMAINS = [
   {
     id: "world_early",
     shortName: "World to 1500s",
-    name: "World History — Foundations to 1500s",
+    name: "World History — Ancient & Medieval Eras (to 1500)",
     icon: "🏺",
     color: "#f59e0b",
     accent: "#b45309",
-    vcsAlignment: "Grade 8 (World History to 1500s)",
-    gradeBands: ["8", "Universal"],
+    standardsAlignment: "NCSS C3 D2.His · National History Standards (NCHS WH 1–5) · Vermont AOE History",
+    gradeBands: ["6", "7", "8", "9", "Universal"],
     geoLinked: false,
     topics: [
       { id: "we-rivers", name: "Early Civilizations & River Valleys" },
@@ -77,13 +77,13 @@ export const SS_DOMAINS = [
   },
   {
     id: "world_modern",
-    shortName: "World 1500–1800s",
-    name: "World History — Global Networks 1500s–1800s",
+    shortName: "Modern World",
+    name: "Modern Global History & Geopolitics (1500–Present)",
     icon: "⛵",
     color: "#c084fc",
     accent: "#7e22ce",
-    vcsAlignment: "Grade 9 (World History 1500s–1800s)",
-    gradeBands: ["9", "Universal"],
+    standardsAlignment: "NCSS C3 D2.His · National History Standards (NCHS WH 6–9) · AP World/Euro CED",
+    gradeBands: ["9", "10", "11", "12", "Universal"],
     geoLinked: false,
     topics: [
       { id: "wm-web", name: "The Human Web & Global Convergence" },
@@ -92,39 +92,39 @@ export const SS_DOMAINS = [
       { id: "wm-slave-trade", name: "Transatlantic Slave Trade" },
       { id: "wm-enlightenment", name: "Scientific Revolution & Enlightenment" },
       { id: "wm-revolutions", name: "Atlantic Revolutions" },
-      { id: "wm-industrial", name: "Early Industrialization" }
+      { id: "wm-industrial", name: "Industrialization & Global Interdependence" }
     ]
   },
   {
     id: "us_conflict",
-    shortName: "U.S. & Costs of War",
-    name: "U.S. History, Conflict & The Costs of War",
-    icon: "🕯️",
+    shortName: "U.S. History",
+    name: "U.S. History & Constitutional Inquiry",
+    icon: "📜",
     color: "#fb7185",
     accent: "#be123c",
-    vcsAlignment: "Grade 12 (Early U.S. History & Costs of War Elective)",
-    gradeBands: ["12", "Universal"],
+    standardsAlignment: "NCSS C3 D2.His · National U.S. History Standards (NCHS US 1–10) · Vermont AOE History",
+    gradeBands: ["8", "11", "12", "Universal"],
     geoLinked: false,
     topics: [
       { id: "us-colonial", name: "Colonial America & Indigenous Nations" },
-      { id: "us-revolution", name: "American Revolution" },
-      { id: "us-republic", name: "Early Republic & Expansion" },
-      { id: "us-abolition", name: "Slavery & Abolition" },
-      { id: "us-civilwar", name: "Civil War & Reconstruction" },
-      { id: "us-justwar", name: "Just War Theory" },
-      { id: "us-propaganda", name: "Propaganda, Media & Militarism" },
-      { id: "us-peace", name: "Moral Injury, Veterans & Peacebuilding" }
+      { id: "us-revolution", name: "American Revolution & Founding Charters" },
+      { id: "us-republic", name: "Early Republic & Federalism" },
+      { id: "us-abolition", name: "Slavery, Abolition & Constitutional Debates" },
+      { id: "us-civilwar", name: "Civil War & Reconstruction Amendments" },
+      { id: "us-industrial", name: "Industrialization, Progressivism & Reform" },
+      { id: "us-media", name: "Media Literacy, Primary Sourcing & Public Opinion" },
+      { id: "us-diplomacy", name: "Constitutional Powers, Diplomacy & Civic Memory" }
     ]
   },
   {
     id: "econ_inquiry",
-    shortName: "Econ & Inquiry",
-    name: "Economics, Society & Historical Inquiry",
+    shortName: "Econ & C3 Inquiry",
+    name: "Economics, Trade & C3 Civic Inquiry",
     icon: "💎",
     color: "#38bdf8",
     accent: "#0369a1",
-    vcsAlignment: "Cross-Cutting Disciplinary Engine (Grades 6, 8, 9 & 12)",
-    gradeBands: ["6", "8", "9", "12", "Universal"],
+    standardsAlignment: "NCSS C3 D1/D2.Eco/D4 · National Economics Standards (NCEE 1–20) · Vermont AOE Economics",
+    gradeBands: ["6", "7", "8", "9", "10", "11", "12", "Universal"],
     geoLinked: false,
     topics: [
       { id: "ei-scarcity", name: "Scarcity & Opportunity Cost" },
@@ -623,7 +623,7 @@ export const QUICK_CHECKS = [
     explain: "Britain's coal near industrial towns, capital accumulation, maritime access, and steam-powered textile machinery launched the Industrial Revolution."
   },
 
-  /* --- DOMAIN 5: U.S. HISTORY, CONFLICT & THE COSTS OF WAR (8) --- */
+  /* --- DOMAIN 5: U.S. HISTORY & CONSTITUTIONAL INQUIRY (8) --- */
   {
     id: "qc-us-1", domain_id: "us_conflict", topic_id: "us-colonial", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
     historical_thinking: "Contextualization",
@@ -723,18 +723,18 @@ export const QUICK_CHECKS = [
     explain: "Modern total war relied heavily on state-sponsored media campaigns that mobilized home-front support—often at the expense of dissent and civil liberties."
   },
   {
-    id: "qc-us-8", domain_id: "us_conflict", topic_id: "us-peace", grade_band: "12", bloom_level: 2, c3_dimension: "D2",
+    id: "qc-us-8", domain_id: "us_conflict", topic_id: "us-peace", grade_band: "12", bloom_level: 3, c3_dimension: "D2",
     historical_thinking: "Contextualization",
-    source_provenance: { badge: "National Archives / Costs of War OER", license: "Open Educational Resource" },
-    prompt: "What does the concept of 'moral injury' describe in studies of veterans and the human costs of war?",
+    source_provenance: { badge: "National Archives / C3 Civics & History", license: "Public Domain" },
+    prompt: "How does the U.S. Constitution divide war-making and foreign-policy authority between Congress and the President?",
     choices: [
-      "Deep psychological and ethical distress from witnessing, failing to prevent, or participating in acts that transgress one's core moral beliefs.",
-      "Physical wounds sustained strictly during peacetime training exercises.",
-      "Economic inflation caused by printing wartime currency.",
-      "A legal fine imposed on countries that break maritime trade treaties."
+      "Congress holds the power to declare war and appropriate funding, while the President serves as Commander in Chief directing military operations.",
+      "The Supreme Court declares war while state governors command federal armed forces.",
+      "The President may unilaterally pass federal tax laws to fund foreign alliances without Congress.",
+      "Congress commands battlefield tactics while the President alone ratifies treaties without Senate consent."
     ],
     answerIndex: 0,
-    explain: "Distinguished from—though often overlapping with—PTSD, moral injury highlights the lasting ethical and social toll of combat on veterans and communities."
+    explain: "Article I Section 8 and Article II Section 2 split war powers between the legislative and executive branches so neither branch holds unchecked authority over foreign intervention."
   },
 
   /* --- DOMAIN 6: ECONOMICS, SOCIETY & HISTORICAL INQUIRY (8) --- */
@@ -1059,7 +1059,7 @@ export const STUDY_DECKS = [
   },
   {
     id: "deck-us-conflict", domain_id: "us_conflict", topic_id: "us-justwar", grade_band: "12", bloom_level: 1, c3_dimension: "D2",
-    title: "U.S. History & Costs of War Deck",
+    title: "U.S. History & Constitutional Foundations Deck",
     source_provenance: { badge: "National Archives / LOC", license: "Public Domain" },
     cards: [
       { id: "dus-1", term: "Haudenosaunee Great Law of Peace", def: "Constitutional confederacy uniting sovereign Iroquois nations through council consensus and representative diplomacy." },
@@ -1067,7 +1067,7 @@ export const STUDY_DECKS = [
       { id: "dus-3", term: "Jus ad Bellum", def: "Just War principles evaluating whether entering a war is morally justified (just cause, last resort, legitimate authority)." },
       { id: "dus-4", term: "Jus in Bello", def: "Ethical rules during combat requiring proportionality and strict distinction between combatants and civilians." },
       { id: "dus-5", term: "Wartime Propaganda", def: "Targeted media designed to mobilize patriotism, demonize opponents, and suppress dissent during armed conflict." },
-      { id: "dus-6", term: "Moral Injury", def: "Lasting ethical and psychological harm caused by actions or events in war that violate a person's deeply held moral code." },
+      { id: "dus-6", term: "War Powers Separation", def: "Constitutional division granting Congress authority to declare war and fund operations while the President directs the military as Commander in Chief." },
       { id: "dus-7", term: "Manifest Destiny", def: "19th-century expansionist ideology claiming U.S. destiny to span North America, fueling Indigenous removal and sectional conflict." },
       { id: "dus-8", term: "Restorative Peacebuilding", def: "Post-conflict diplomacy and truth commissions focused on accountability, reconciliation, and preventing future violence." }
     ]
@@ -1451,7 +1451,7 @@ export const PRIMARY_SOURCE_CASES = [
       "Both sources were published after World War II ended."
     ],
     answerIndex: 0,
-    explain: "Comparing state propaganda with frontline veteran voices is central to studying the human costs of war without romanticizing violence."
+    explain: "Corroborating state recruiting media against frontline soldier testimony is central to C3 historical sourcing and evaluating wartime propaganda."
   },
   {
     id: "psd-us-3", domain_id: "us_conflict", topic_id: "us-peace", grade_band: "12", bloom_level: 4, c3_dimension: "D3",
@@ -1667,13 +1667,13 @@ export const QUESTION_FORGE_PROMPTS = [
   },
   {
     id: "qf-us-1", domain_id: "us_conflict", topic_id: "us-propaganda", grade_band: "12", bloom_level: 6, c3_dimension: "D1",
-    source_provenance: { badge: "C3 Framework / Costs of War", license: "Open Educational Resource" },
+    source_provenance: { badge: "NCSS C3 Framework / Constitutional Inquiry", license: "Open Educational Resource" },
     closedQuestion: "When did the United States enter World War I?",
-    contextHint: "Consider wartime propaganda, civil liberties, veteran voices, and how societies remember or sanitize conflict.",
-    exampleCompelling: "How does wartime media shape a democracy's willingness to trade civil liberties for national security, and who pays the hidden costs?",
+    contextHint: "Consider wartime propaganda, First Amendment civil liberties, eyewitness testimony, and how democracies balance security and dissent.",
+    exampleCompelling: "How does wartime media shape a democracy's willingness to trade civil liberties for national security, and who bears the long-term impact?",
     rubric: [
-      "Explores ethical, political, or human dimensions of conflict",
-      "Requires comparing official state messaging with dissent or veteran testimony",
+      "Explores constitutional, political, or civic dimensions of national crises",
+      "Requires comparing official state messaging with dissent or eyewitness testimony",
       "Avoids simple yes/no answers",
       "Connects historical inquiry to enduring civic questions"
     ]
@@ -1800,12 +1800,12 @@ export const PROJECT_ZERO_ROUTINES = [
     bloom_level: 5,
     c3_dimension: "D3",
     source_provenance: { badge: "Harvard Project Zero", license: "Open Educational Framework" },
-    artifactTitle: "Memory, Memorials & The Costs of War",
-    artifactPrompt: "A community is designing a new war memorial and debates whether it should emphasize service and sacrifice, civilian loss, or diplomacy and peacebuilding.",
+    artifactTitle: "Public Memory, Civic Memorials & Historical Perspective",
+    artifactPrompt: "A town historical commission is designing a civic memorial and debates how to represent constitutional service, civilian impact, and diplomacy accurately.",
     steps: [
-      { key: "viewpoint1", label: "PERSPECTIVE A — A Returning Veteran", placeholder: "What truths about service, loss, or moral injury must not be erased?" },
-      { key: "viewpoint2", label: "PERSPECTIVE B — A Historian or Civilian Survivor", placeholder: "What wider human costs or historical causes should the memorial teach?" },
-      { key: "synthesis", label: "SYNTHESIS — How can public memory honor people without glorifying war?", placeholder: "Propose a design principle or inscription grounded in evidence..." }
+      { key: "viewpoint1", label: "PERSPECTIVE A — A Community Veteran or Civic Elder", placeholder: "What lived experiences of service and sacrifice should the memorial preserve?" },
+      { key: "viewpoint2", label: "PERSPECTIVE B — A Public Historian or Civilian Witness", placeholder: "What broader historical causes and civilian impacts should the memorial teach?" },
+      { key: "synthesis", label: "SYNTHESIS — How can public memory honor citizens truthfully through primary evidence?", placeholder: "Propose a design principle or inscription grounded in historical evidence..." }
     ]
   },
   {

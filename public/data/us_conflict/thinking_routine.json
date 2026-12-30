@@ -16,7 +16,7 @@
       ],
       "reading_level": {
         "flesch_kincaid_grade": 14,
-        "scaffolded_summary": "Memory, Memorials & The Costs of War A community is designing a new war memorial and debates whether it should emphasize service and..."
+        "scaffolded_summary": "Public Memory, Civic Memorials & Historical Perspective A community is designing a new war memorial and debates whether it should emphasize service and..."
       },
       "bloom_level": 5,
       "c3_dimension": "D3",
@@ -43,7 +43,7 @@
       },
       "payload": {
         "routineName": "Circle of Viewpoints",
-        "artifactTitle": "Memory, Memorials & The Costs of War",
+        "artifactTitle": "Public Memory, Civic Memorials & Historical Perspective",
         "artifactPrompt": "A community is designing a new war memorial and debates whether it should emphasize service and sacrifice, civilian loss, or diplomacy and peacebuilding.",
         "steps": [
           {

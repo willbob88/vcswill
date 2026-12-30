@@ -565,8 +565,8 @@ window.VCS_SKILLS_G8 = {
       ssDomain: "history",
       constellationId: "c8-essay-craft",
       tag: "Comparative Writing",
-      title: "Comparative Writing: VCS C-E-A-B-E-A-S Formula",
-      summary: "Connect two societies directly using Vermont Commons School's signature comparative paragraph structure.",
+      title: "Comparative Writing: C-E-A-B-E-A-S Formula",
+      summary: "Connect two societies directly using the C3 & Vermont AOE comparative evidence paragraph structure.",
       steps: [
         "C — Comparative Claim: Name BOTH subjects AND the shared analytical lens.",
         "E + A (Subject A): Concrete evidence + explanation showing how Subject A demonstrates the lens.",

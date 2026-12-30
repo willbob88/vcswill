@@ -217,7 +217,7 @@ window.VCS_FARM_PETS = (function () {
 
   var DAILY_QUESTS = [
     { id: "skills2",  title: "Verify 2 Skills on Skills Hub", target: 2, coins: 45, xp: 30, drops: 2, link: "index.html", cta: "Go to Skills Hub" },
-    { id: "exp3",     title: "Answer 3 EXP Zone Questions",   target: 3, coins: 35, xp: 25, drops: 2, link: "pets.html?tab=exp", cta: "Open EXP Zone" },
+    { id: "exp3",     title: "Answer 3 Training Missions Questions",   target: 3, coins: 35, xp: 25, drops: 2, link: "pets.html?tab=exp", cta: "Open Training Missions" },
     { id: "harvest1", title: "Harvest 1 Crop on My Farm",     target: 1, coins: 25, xp: 15, drops: 0, tab: "farm", cta: "Visit My Farm" },
     { id: "pet5",     title: "Pet Your Companion 5x",         target: 5, coins: 15, xp: 10, drops: 0, tab: "companion", cta: "Care for Pet" }
   ];
@@ -229,7 +229,7 @@ window.VCS_FARM_PETS = (function () {
     { skills: 30, reward: "Starlight Nova FX + Master Archivist Title",    category: "Elite Scholar" }
   ];
 
-  /* Quirky 1-line Discovery Notes (unlocked every 2 verified skills or 5 EXP Zone answers) */
+  /* Quirky 1-line Discovery Notes (unlocked every 2 verified skills or 5 Training Missions answers) */
   var DISCOVERY_NOTES = [
     "Did you know? Vermont's 1777 Constitution was the first state charter in North America to ban adult slavery!",
     "Geography note: Africa is actually large enough to fit the entire U.S., China, India, and Western Europe inside it.",

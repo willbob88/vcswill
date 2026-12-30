@@ -8,8 +8,8 @@
    - Multi-phase synthesis: Recall -> Primary Source -> GEO/Inquiry Strike
    - Nickname-only high-score leaderboard
    ========================================================================== */
-import { QUICK_CHECKS, PRIMARY_SOURCE_CASES, GEO_CHALLENGES } from "./ss-curriculum.js?v=17";
-import { getCreatureMeta, getCreatureDisplayName, getSubfieldRelic, getActiveSpirit } from "./ss-creatures.js?v=25";
+import { QUICK_CHECKS, PRIMARY_SOURCE_CASES, GEO_CHALLENGES } from "./ss-curriculum.js?v=28";
+import { getCreatureMeta, getCreatureDisplayName, getSubfieldRelic, getActiveSpirit } from "./ss-creatures.js?v=28";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -372,6 +372,17 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
       log: `${boss.name} (${boss.title}): "${boss.quips?.intro || "Show me your inquiry skills!"}"`
     };
     engine?.playSfx("hit");
+    /* Signature WebGPU/PixiJS Boss Entrance Aura for Social Studies Faculty Masters */
+    const bx = window.innerWidth * 0.68;
+    const by = 220;
+    if (typeof window.VCS_FX_STAGE?.triggerBossEntranceAura === "function") {
+      window.VCS_FX_STAGE.triggerBossEntranceAura(boss.id, bx, by);
+    } else {
+      window.VCS_FX_STAGE?.triggerShockwave(bx, by, boss.pal?.aura || "#fde047", 240);
+    }
+    if (boss.id === "elena-young" || boss.id === "william-shield") {
+      window.VCS_AUDIO?.playBossStrike?.();
+    }
     render();
   }
 
@@ -422,8 +433,9 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
       }
       return `
         <div class="ss-card ss-card--gold" style="text-align:center;max-width:680px;margin:0 auto;">
-          <span class="ss-kicker">${won ? "Disciplinary Guardian Cleared!" : "Retreat & Regroup"}</span>
+          <span class="ss-kicker">${won ? "VCS Faculty Guardian Cleared!" : "Retreat & Regroup"}</span>
           <h2 class="ss-title">${won ? `🏆 Victory over ${esc(b.name)}!` : `⚔️ ${esc(b.name)} Held the Line`}</h2>
+          ${won && b.victoryCrestName ? `<div style="margin:0.35rem 0 0.6rem;"><span class="ss-pill ss-pill--gold">🏅 Unlocked Crest: ${esc(b.victoryCrestName)}</span></div>` : ""}
           <div style="display:flex;justify-content:center;align-items:center;gap:1.25rem;margin:0.5rem 0;">
             ${creatureSvg}
             <span style="font-weight:800;color:var(--ss-muted);">VS</span>
@@ -482,15 +494,15 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
             </div>
           </div>
 
-          <div class="ss-card" style="padding:0.85rem;">
+          <div class="ss-card" style="padding:0.85rem;border-color:${b.isSocialStudiesFaculty ? (b.pal?.aura || "#facc15") : "rgba(148,163,184,0.16)"};">
             <div style="display:flex;align-items:center;gap:0.75rem;">
               ${bossSvg}
               <div style="flex:1;min-width:0;">
-                <span class="ss-kicker">VCS Disciplinary Guardian · Tier ${b.tier}</span>
+                <span class="ss-kicker">${b.isSocialStudiesFaculty ? "VCS Social Studies Faculty Master" : `VCS Disciplinary Guardian · Tier ${b.tier}`}</span>
                 <h3 style="margin:0.1rem 0 0.15rem;">${esc(b.name)}</h3>
                 <div style="font-size:0.78rem;color:var(--ss-muted);margin-bottom:0.4rem;">${esc(b.title)} · ${esc(b.beastName || "Guardian Beast")}</div>
                 <div style="font-size:0.78rem;margin-bottom:0.2rem;">Boss HP ${st.bossHp} / ${st.bossMaxHp}</div>
-                <div class="ss-bar-track"><div class="ss-bar-fill" style="width:${bPct}%;background:linear-gradient(90deg,#fb7185,#f97316);"></div></div>
+                <div class="ss-bar-track"><div class="ss-bar-fill" style="width:${bPct}%;background:linear-gradient(90deg,${b.pal?.primary || "#fb7185"},${b.pal?.secondary || "#f97316"});"></div></div>
               </div>
             </div>
             <p style="margin:0.55rem 0 0;font-size:0.8rem;color:#fde047;font-style:italic;">${esc(st.log)}</p>
@@ -543,16 +555,14 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     `;
   }
 
-  let activeTierFilter = null;
+  let activeTierFilter = "3";
 
   function renderRoster() {
     const defeated = profile.bossProgress?.defeated || [];
     const scale = getGradeScaling(profile.grade);
     const power = getGradeWeightedBossPower(profile);
-    const isVcsOverlay = (profile.schoolOverlay || "VCS") === "VCS";
     const lb = readLocalLeaderboard();
-    const highestUnlocked = bossData.TIERS.reduce((best, t) => (defeated.length >= (t.unlockAt || 0) ? t.tier : best), 1);
-    const selectedTier = activeTierFilter == null ? String(highestUnlocked) : String(activeTierFilter);
+    const selectedTier = activeTierFilter == null ? "3" : String(activeTierFilter);
     const visibleTiers = selectedTier === "all"
       ? bossData.TIERS
       : bossData.TIERS.filter((t) => String(t.tier) === selectedTier);
@@ -560,8 +570,8 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.75rem;">
         <div>
-          <span class="ss-kicker">${isVcsOverlay ? "Vermont Commons School · Disciplinary Guardians" : "Social Studies · Disciplinary Guardian Trials"}</span>
-          <h2 class="ss-title" style="margin:0;">${isVcsOverlay ? "VCS Faculty Boss Arena" : "Disciplinary Boss Arena"}</h2>
+          <span class="ss-kicker">Vermont Commons School · Social Studies Faculty &amp; Staff Guardians</span>
+          <h2 class="ss-title" style="margin:0;">VCS Boss Arena</h2>
         </div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
           <span class="ss-pill ss-pill--teal">${esc(scale.label)} · ${Math.round(power.dmgMult * 100)}% Power</span>
@@ -570,7 +580,8 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
       </div>
 
       <div class="ss-chip-row" style="margin-bottom:0.9rem;">
-        ${bossData.TIERS.map((t) => {
+        <button type="button" class="ss-chip ${selectedTier === "3" ? "is-active" : ""}" data-boss-tier="3">🔥 Social Studies Faculty (2)</button>
+        ${bossData.TIERS.filter((t) => t.tier !== 3).map((t) => {
           const unlocked = defeated.length >= (t.unlockAt || 0);
           const cnt = bossData.BOSSES.filter((b) => b.tier === t.tier).length;
           return `<button type="button" class="ss-chip ${selectedTier === String(t.tier) ? "is-active" : ""}" data-boss-tier="${t.tier}">
@@ -583,32 +594,35 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
       ${visibleTiers.map((tierObj) => {
         const tierBosses = bossData.BOSSES.filter((b) => b.tier === tierObj.tier);
         const unlocked = defeated.length >= (tierObj.unlockAt || 0);
+        const gridCls = tierObj.tier === 3 ? "ss-grid-2" : "ss-grid-3";
         return `
           <section style="margin-bottom:1.1rem;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;">
               <h3 style="margin:0;font-size:0.98rem;color:${tierObj.accent || "#fde047"};">${esc(tierObj.name)}</h3>
-              <span style="font-size:0.76rem;color:var(--ss-muted);">${unlocked ? "Unlocked" : `Defeat ${tierObj.unlockAt} Bosses to Unlock`}</span>
+              <span style="font-size:0.76rem;color:var(--ss-muted);">${unlocked ? "Unlocked for All VCS Scholars" : `Defeat ${tierObj.unlockAt} Bosses to Unlock`}</span>
             </div>
-            <div class="ss-grid-3">
+            <div class="${gridCls}">
               ${tierBosses.map((b) => {
                 const isBeat = defeated.includes(b.id);
                 const stars = "★".repeat(Math.min(5, b.tier + 1));
                 const scaledHp = Math.round((b.maxHp || 500) * scale.hpMult);
+                const isFacultySpotlight = Boolean(b.isSocialStudiesFaculty);
                 return `
-                  <div class="ss-card" style="opacity:${unlocked ? "1" : "0.55"};border-color:${isBeat ? "#4ade80" : "rgba(148,163,184,0.16)"};padding:0.85rem;">
+                  <div class="ss-card ${isFacultySpotlight ? "ss-card--gold" : ""}" style="opacity:${unlocked ? "1" : "0.55"};border-color:${isBeat ? "#4ade80" : isFacultySpotlight ? (b.pal?.aura || "#facc15") : "rgba(148,163,184,0.16)"};padding:0.9rem;">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">
                       <span style="color:#facc15;font-size:0.8rem;">${stars}</span>
                       <span class="ss-badge ${isBeat ? "ss-badge--c3" : ""}">${isBeat ? "✓ Defeated" : `HP ${scaledHp}`}</span>
                     </div>
-                    <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.6rem;">
-                      ${renderBossSpriteSvg(b, { width: 56, height: 56, compact: true })}
+                    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.55rem;">
+                      ${renderBossSpriteSvg(b, { width: isFacultySpotlight ? 84 : 56, height: isFacultySpotlight ? 84 : 56, compact: !isFacultySpotlight })}
                       <div style="min-width:0;flex:1;">
-                        <h4 style="margin:0.1rem 0;font-size:0.95rem;">${esc(b.name)}</h4>
-                        <div style="font-size:0.74rem;color:var(--ss-muted);">${esc(b.title)}</div>
+                        <h4 style="margin:0.1rem 0;font-size:${isFacultySpotlight ? "1.05rem" : "0.95rem"};">${esc(b.name)}</h4>
+                        <div style="font-size:0.76rem;color:var(--ss-muted);">${esc(b.title)}</div>
+                        ${isFacultySpotlight ? `<div style="font-size:0.72rem;color:#5eead4;margin-top:0.2rem;">🐉 ${esc(b.beastName)} · 🏅 ${esc(b.victoryCrestName)}</div>` : ""}
                       </div>
                     </div>
                     <button type="button" class="ss-btn ${isBeat ? "" : "ss-btn--gold"} ss-btn--sm" style="width:100%;" data-challenge-boss="${esc(b.id)}" ${unlocked ? "" : "disabled"}>
-                      ${isBeat ? "⚔️ Rematch" : "⚔️ Challenge Guardian"}
+                      ${isBeat ? "⚔️ Rematch" : `⚔️ Challenge ${isFacultySpotlight ? esc(b.name) : "Guardian"}`}
                     </button>
                   </div>
                 `;
@@ -620,7 +634,7 @@ export function mountBossArena({ hostEl, profile, onBossVictory }) {
 
       <details class="ss-mastery-strip" style="margin-top:0.8rem;">
         <summary>
-          <span>🏆 Boss Arena High-Score Leaderboard (${lb.length} ${lb.length === 1 ? "Entry" : "Entries"})</span>
+          <span>🏆 VCS Scholars Boss Arena Leaderboard (${lb.length} ${lb.length === 1 ? "Entry" : "Entries"})</span>
           <span class="ss-strip-chevron">View Board ▾</span>
         </summary>
         ${lb.length

@@ -58,7 +58,7 @@ async function main() {
   function addQ(q) {
     if (!q || !q.id || seenIds.has(q.id)) return;
     seenIds.add(q.id);
-    reg.normalizeItem(q, q.sourceType || "exp_zone");
+    reg.normalizeItem(q, q.sourceType || "standards_quiz");
     normalizedQuestions.push(q);
   }
 
@@ -90,7 +90,7 @@ async function main() {
     });
   });
 
-  /* 2. From 128 EXP Zone questions */
+  /* 2. From 128 Training Missions questions */
   expQs.forEach((q, idx) => {
     const g = String(q.grade || "6") === "11-12" ? "12" : String(q.grade || "6");
     const subDomain = q.ssDomain === "geography" ? "geography"
@@ -107,8 +107,8 @@ async function main() {
       choices: q.choices || [],
       answerIndex: Number(q.answer || 0),
       explain: q.explain || "",
-      bloom_level: Math.min(4, reg.inferBloomLevel(q, "exp_zone")),
-      sourceType: "exp_zone"
+      bloom_level: Math.min(4, reg.inferBloomLevel(q, "standards_quiz")),
+      sourceType: "standards_quiz"
     });
   });
 

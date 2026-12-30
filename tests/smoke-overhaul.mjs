@@ -162,25 +162,50 @@ await test("1. Manifest-driven lazy-loading & IndexedDB caching across Grades 6-
   assert.ok(diag.memoryShardCount >= 17, `Expected >= 17 cached shards in diagnostics, got ${diag.memoryShardCount}`);
 });
 
-/* SMOKE TEST 2: VCS Overlay toggle & legacy student ID resolution */
-await test("2. VCS Overlay toggle (VCS vs NATIONAL) & Legacy ID Resolution (zero data loss)", async () => {
+/* SMOKE TEST 2: Legacy ID resolution & idempotent migrateScholarState() */
+await test("2. Legacy ID Resolution & Idempotent migrateScholarState() (zero data loss)", async () => {
   await contentEngine.loadLegacyIdMap();
   const rQuiz = await contentEngine.resolveLegacyId("qc-geo-1");
   assert.equal(rQuiz?.type, "item", "Legacy quiz ID qc-geo-1 must resolve as item");
   const rCreature = await contentEngine.resolveLegacyId("sovereign-sphinx");
   assert.equal(rCreature?.type, "creature", "Legacy creature ID sovereign-sphinx must resolve");
-  assert.equal(rCreature?.universalId, "geo", "sovereign-sphinx must resolve to geo");
-  const rBoss = await contentEngine.resolveLegacyId("char-danis");
-  assert.equal(rBoss?.type, "boss", "Legacy VCS Faculty boss char-danis must resolve");
+  const rBossElena = await contentEngine.resolveLegacyId("elena-young");
+  const rBossWill = await contentEngine.resolveLegacyId("william-shield");
+  assert.equal(rBossElena?.type, "boss", "Social Studies Faculty Master elena-young must resolve");
+  assert.equal(rBossWill?.type, "boss", "Social Studies Faculty Master william-shield must resolve");
   const rPz = await contentEngine.resolveLegacyId("pz-see-think-wonder");
   assert.equal(rPz?.type, "routine", "Legacy Project Zero routine pz-see-think-wonder must resolve");
 
-  const vcsG8 = await contentEngine.drawUniversalGradeItems("8", { overlayMode: "VCS", count: 5 });
-  const natG8 = await contentEngine.drawUniversalGradeItems("8", { overlayMode: "NATIONAL", count: 5 });
-  assert.ok(vcsG8.length >= 3, "VCS overlay draw for Grade 8 must return items");
-  assert.ok(natG8.length >= 3, "NATIONAL overlay draw for Grade 8 must return items");
-  assert.ok(vcsG8.some((it) => (it.overlay_tags || []).includes("VCS")), "VCS overlay must surface VCS-tagged items");
-  assert.ok(natG8.every((it) => !(it.overlay_tags || []).includes("VCS")), "National overlay must prioritize non-VCS national items");
+  const g8Items = await contentEngine.drawUniversalGradeItems("8", { count: 5 });
+  assert.ok(g8Items.length >= 3, "Grade 8 universal draw must return standards-aligned items");
+
+  /* Verify migrateScholarState() is crash-free and idempotent on legacy pre-overhaul saves */
+  const mockLegacy = {
+    studentId: "8_legacykid",
+    displayName: "LegacyKid",
+    grade: "8",
+    cohort: "LEGACY_PUBLIC",
+    publicCohort: true,
+    schoolOverlay: "VCS",
+    xp: 480,
+    coins: 210,
+    halos: [{ id: "h1", label: "Test Halo" }],
+    creatures: { "sovereign-sphinx": { xp: 240, stage: 2 }, "focus-fox": { xp: 150, stage: 2 } },
+    bossProgress: { defeated: ["char-danis", "retired-boss-a", "retired-boss-b"], highScores: { "retired-boss-a": 920 } },
+    studyProgress: { geoMastered: ["usa", "FRA", "invalid"] }
+  };
+  const m1 = firebaseMod.migrateScholarState(mockLegacy);
+  const m2 = firebaseMod.migrateScholarState(m1);
+  assert.equal(m1.cohort, "VCS", "Migrated cohort must lock to VCS");
+  assert.equal(m1.publicCohort, undefined, "Obsolete publicCohort must be stripped");
+  assert.equal(m1.schoolOverlay, undefined, "Obsolete schoolOverlay must be stripped");
+  assert.equal(m1.xp, 480, "Scholar XP must be preserved");
+  assert.ok(m1.bossProgress.defeated.includes("elena-young"), "Retired boss victory must remap to elena-young");
+  assert.ok(m1.bossProgress.defeated.includes("william-shield"), "Second retired boss victory must remap to william-shield");
+  assert.ok(m1.creatures.civics.xp >= 240, "Legacy creature XP must carry over");
+  assert.deepEqual(m1.studyProgress.geoZoneMastery.illuminatedCountries, ["USA", "FRA"], "GeoZone ISO-3 illumination must migrate cleanly");
+  assert.deepEqual(m2.bossProgress, m1.bossProgress, "migrateScholarState must be idempotent");
+  assert.deepEqual(m2.creatures.civics.xp, m1.creatures.civics.xp, "Creature XP migration must be idempotent");
 });
 
 /* SMOKE TEST 3: AP Rubric checklist + localStorage essay auto-save + FSRS */
@@ -215,30 +240,25 @@ await test("4. PixiJS/WebGPU GlobalFXStage route-exit cleanup prevents resource 
   assert.equal(stage.lifecycle.getStats().totalDestroyed, 6, "totalDestroyed must equal 6");
 });
 
-/* SMOKE TEST 5: Nickname + 3-Emoji PIN login (VCS & Public/Guest) + Offline Queue + Anti-Farming Boss Weight */
-await test("5. Zero-PII Nickname + 3-Emoji PIN login (VCS & Public), Offline Queue & Grade-Weighted Bosses", async () => {
-  assert.equal(firebaseMod.isDeviceUnlocked("PUBLIC"), true, "PUBLIC cohort must bypass VCS passcode gate");
-
-  const publicLogin = await firebaseMod.loginOrCreateStudent({
+/* SMOKE TEST 5: Zero-PII VCS Scholar Nickname + 3-Emoji PIN + Offline Queue + Anti-Farming Boss Weight */
+await test("5. Zero-PII VCS Scholar Login, Offline Queue & Grade-Weighted Bosses", async () => {
+  const vcsLogin = await firebaseMod.loginOrCreateStudent({
     nickname: "AtlasRunner26",
     pinArray: ["🐢", "🧭", "🏔️"],
     grade: "10",
-    mode: "new",
-    cohort: "PUBLIC",
-    schoolOverlay: "NATIONAL"
+    mode: "new"
   });
-  assert.equal(publicLogin.ok, true, "Public cohort 3-Emoji PIN login must succeed");
-  assert.equal(publicLogin.profile.cohort, "PUBLIC");
-  assert.equal(publicLogin.profile.schoolOverlay, "NATIONAL");
-  assert.equal(publicLogin.profile.grade, "10");
+  assert.equal(vcsLogin.ok, true, "VCS scholar 3-Emoji PIN login must succeed");
+  assert.equal(vcsLogin.profile.cohort, "VCS");
+  assert.equal(vcsLogin.profile.grade, "10");
 
-  const guestProfile = firebaseMod.createGuestProfile("7", "PUBLIC", "NATIONAL");
-  assert.equal(guestProfile.isGuest, true);
-  assert.equal(guestProfile.grade, "7");
-  assert.equal(guestProfile.cohort, "PUBLIC");
+  const practiceProfile = firebaseMod.createGuestProfile("7");
+  assert.equal(practiceProfile.isGuest, true);
+  assert.equal(practiceProfile.grade, "7");
+  assert.equal(practiceProfile.cohort, "VCS");
 
   /* Verify Firestore <= 42 top-level key cap invariant */
-  const topKeys = Object.keys(publicLogin.profile).length;
+  const topKeys = Object.keys(vcsLogin.profile).length;
   assert.ok(topKeys <= 42, `Profile top-level keys (${topKeys}) must remain <= 42 for firestore.rules`);
 
   /* Verify anti-lower-grade farming grade weight factor */
@@ -248,7 +268,7 @@ await test("5. Zero-PII Nickname + 3-Emoji PIN login (VCS & Public), Offline Que
   assert.ok(rewards.computeGradeWeightFactor("6", "9") > 1.0, "Upward rigor stretch must earn bonus weight");
 
   /* Verify AP progression unlocks AP Apex skin & Pathway to Mastery updates */
-  const apProfile = firebaseMod.createGuestProfile("AP", "PUBLIC", "NATIONAL");
+  const apProfile = firebaseMod.createGuestProfile("AP");
   const r = rewards.recordActivityCompletion(apProfile, {
     domainId: "us_conflict",
     coreDomain: "History",
@@ -270,7 +290,7 @@ await test("5. Zero-PII Nickname + 3-Emoji PIN login (VCS & Public), Offline Que
   assert.ok(pw.overallPct > 0 && pw.bossReadinessPct > 0, "Pathway to Mastery and Boss Readiness must advance");
 
   /* Verify offline queue buffers progress cleanly */
-  firebaseMod.enqueueOfflineWrite(publicLogin.profile, "smoke_offline_drop");
+  firebaseMod.enqueueOfflineWrite(vcsLogin.profile, "smoke_offline_drop");
   const qStatus = firebaseMod.getOfflineQueueStatus();
   assert.ok(qStatus.pendingCount >= 1, "Offline queue must buffer pending student updates");
 });

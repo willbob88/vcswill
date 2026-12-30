@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VCS PET ARENA, COZY FARM, EXP ZONE FOCUS ARENA & SCHOLAR HUB STYLES
+   VCS PET ARENA, COZY FARM, TRAINING MISSIONS FOCUS ARENA & SCHOLAR HUB STYLES
    Calm warm parchment palette, >=4.5:1 WCAG AA contrast, >=44px tap targets,
    zero horizontal scroll at 1366x768, 1024x768, and 390x844.
    ========================================================================== */
@@ -107,7 +107,7 @@ button { cursor: pointer; }
 @keyframes artSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
 /* ==========================================================================
-   VIEW 1: EXP ZONE — 35% / 65% DISTRACTION-FREE FOCUS ARENA
+   VIEW 1: TRAINING MISSIONS — 35% / 65% DISTRACTION-FREE FOCUS ARENA
    ========================================================================== */
 .exp-sticky-backbar {
   position: sticky;
@@ -424,7 +424,7 @@ button { cursor: pointer; }
 .exp-summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
 
 /* ==========================================================================
-   VIEW 3: 7-TAB PERSISTENT PET ARENA, EXP ZONE, COZY FARM & TROPHY ROOM
+   VIEW 3: 7-TAB PERSISTENT PET ARENA, TRAINING MISSIONS, COZY FARM & TROPHY ROOM
    ========================================================================== */
 .pets-subtabs-wrap {
   padding-top: 0.4rem;

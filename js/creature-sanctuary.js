@@ -2,7 +2,7 @@
    VERMONT CREATURE SCHOOL — SOCIAL STUDIES EDITION (MAIN SPA CONTROLLER V2)
    6 Top-Level Destinations:
      1. Command Hub (Active Creature, Scholar Rank, Daily 3-Quests, Needs Work Bounty, GEO Portal)
-     2. EXP Zone (6 Domains, Grade Filter, 5 Activity Modes, Bloom's Pyramid, Combo Streak)
+     2. Standards Missions (6 Domains, Grade Filter, 5 Activity Modes, Bloom's Pyramid, Combo Streak)
      3. GEO Zone (Spatial Arena wired live to Terrapin-Atlas)
      4. Creature Sanctum (6 Lineages, 5-Stage Roadmaps, Branching, Biome Skins, Custom Names)
      5. Boss Arena (VCS Faculty Disciplinary Guardians + Leaderboard)
@@ -31,14 +31,15 @@ import {
   flushStudentProgress,
   getOfflineQueueStatus,
   flushOfflineWriteQueue,
+  sanitizeProfile,
   listAllStudentsForTeacher
-} from "./vcs-firebase.js?v=24";
+} from "./vcs-firebase.js?v=28";
 
-import { GlobalFXStage } from "./graphics/globalFXStage.js?v=19";
+import { GlobalFXStage } from "./graphics/globalFXStage.js?v=28";
 import { attachPointerPhysics } from "./graphics/pointerFX.js?v=17";
 import { synthAudio } from "./audio/synthEngine.js?v=17";
 import { loadGeoDataset, getGeoHealthStatus } from "./geo/geoLoader.js?v=17";
-import { getFogOfWarStats, getWeakSpotQueue } from "./geo/geoFsrs.js?v=17";
+import { getFogOfWarStats, getGeoContinentProgress, getWeakSpotQueue } from "./geo/geoFsrs.js?v=28";
 import { startLoadingOverlay, setLoadingProgress, finishLoadingOverlay, hideLoadingOverlay } from "./loading-overlay.js?v=4";
 
 import {
@@ -51,7 +52,7 @@ import {
   QUESTION_FORGE_PROMPTS,
   PROJECT_ZERO_ROUTINES,
   getDomainById
-} from "./ss-curriculum.js?v=17";
+} from "./ss-curriculum.js?v=28";
 
 import {
   SS_CREATURES,
@@ -66,7 +67,7 @@ import {
   getActiveSpirit,
   evaluateCreatureEvolution,
   getCreatureDisplayName
-} from "./ss-creatures.js?v=25";
+} from "./ss-creatures.js?v=28";
 
 import {
   AP_APEX_SKINS,
@@ -77,12 +78,12 @@ import {
   getDomainMedal,
   getPathwayToMastery,
   recordActivityCompletion
-} from "./ss-rewards.js?v=27";
+} from "./ss-rewards.js?v=28";
 
-import { mountGeoZoneArena } from "./ss-geo-arena.js?v=27";
-import { mountBossArena } from "./ss-boss-arena.js?v=27";
-import { mountApMasteryArena, AP_COURSE_CATALOG } from "./ss-ap-arena.js?v=27";
-import { mountSkillsHubPanel } from "./ss-skills-hub.js?v=27";
+import { mountGeoZoneArena } from "./ss-geo-arena.js?v=28";
+import { mountBossArena } from "./ss-boss-arena.js?v=28";
+import { mountApMasteryArena, AP_COURSE_CATALOG } from "./ss-ap-arena.js?v=28";
+import { mountSkillsHubPanel } from "./ss-skills-hub.js?v=28";
 import {
   loadContentManifest,
   loadGradeShard,
@@ -98,7 +99,7 @@ import {
 const SESSION_KEY = "vcs_ss_v3_session";
 const GUEST_SESSION_KEY = "vcs_ss_v3_guest_session";
 const SEEN_KEY = "vcs_ss_seen_v3";
-const VALID_TABS = ["hub", "exp", "ap", "geo", "sanctum", "bosses", "trophy-shop"];
+const VALID_TABS = ["hub", "missions", "geo", "ap", "sanctum", "bosses", "trophy-shop"];
 const loadedScripts = new Set();
 const loadedStyles = new Set();
 let activeRouteCleanup = null;
@@ -200,10 +201,9 @@ function loadStylesheet(href) {
 const state = {
   profile: null,
   tab: "hub",
-  /* Entry Gate */
+  hubPanel: "missions", /* missions | creatures | loadout | bragging */
+  /* VCS Scholar Entry Gate */
   authMode: getLastExplorer() ? "returning" : "new",
-  authCohort: getLastExplorer()?.cohort || "VCS",
-  authOverlay: (getLastExplorer()?.cohort || "VCS") === "VCS" ? "VCS" : "NATIONAL",
   authGrade: getLastExplorer()?.grade || "6",
   authNick: "",
   authPin: [],
@@ -211,12 +211,12 @@ const state = {
   /* AP Arena & Skills Hub */
   apCourseId: "ap-us-history",
   skillsAttachedSource: null,
-  /* EXP Zone */
-  expDomain: "civics",
-  expGrade: "6",
-  expMode: "quickcheck",
-  expBloomFilter: null,
-  expIsBounty: false,
+  /* Standards Training Missions (Quizzes, Flashcards, Primary Sources, Inquiry) */
+  missionDomain: "civics",
+  missionGrade: "6",
+  missionMode: "quickcheck",
+  missionBloomFilter: null,
+  missionIsBounty: false,
   /* Active Shuffled Rounds (Zero-Repeat) */
   qcPool: [],
   qcIdx: 0,
@@ -366,12 +366,11 @@ function mapUniversalMcq(it, fallbackDomain) {
 let roundLoadSeq = 0;
 
 function startQuickCheckRound() {
-  const domain = state.expDomain;
+  const domain = state.missionDomain;
   const studentGrade = state.profile?.grade === "AP" ? "12" : (state.profile?.grade || "6");
-  const challengeMode = state.expGrade === "All";
-  const activeGrade = challengeMode ? studentGrade : (state.expGrade === "AP" ? "12" : state.expGrade);
-  const overlayMode = state.profile?.schoolOverlay || "VCS";
-  const seq = ++roundLoadSeq;
+  const challengeMode = state.missionGrade === "All";
+  const activeGrade = challengeMode ? studentGrade : (state.missionGrade === "AP" ? "12" : state.missionGrade);
+    const seq = ++roundLoadSeq;
   state.qcIdx = 0;
   state.qcScore = 0;
   state.qcCombo = 0;
@@ -392,10 +391,9 @@ function startQuickCheckRound() {
   drawUniversalGradeItems(activeGrade, {
     legacyDomainId: challengeMode ? null : domain,
     formats: ["mcq", "stimulus_mcq"],
-    overlayMode,
     count: 5
   }).then(async (univ) => {
-    if (seq !== roundLoadSeq || state.expDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null || state.qcEliminated.length > 0) return;
+    if (seq !== roundLoadSeq || state.missionDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null || state.qcEliminated.length > 0) return;
     if (Date.now() - startedAt > 2500) return;
     let chosen = univ;
     /* If specific legacy domain in Grade 7/10/11 has fewer than 3 items, top up from the same grade's shard */
@@ -403,10 +401,9 @@ function startQuickCheckRound() {
       const broader = await drawUniversalGradeItems(activeGrade, {
         legacyDomainId: null,
         formats: ["mcq", "stimulus_mcq"],
-        overlayMode,
         count: 5
       });
-      if (seq !== roundLoadSeq || state.expDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null || state.qcEliminated.length > 0) return;
+      if (seq !== roundLoadSeq || state.missionDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null || state.qcEliminated.length > 0) return;
       const seenIds = new Set(chosen.map((x) => x.id));
       for (const b of broader) {
         if (!seenIds.has(b.id) && chosen.length < 5) {
@@ -417,11 +414,11 @@ function startQuickCheckRound() {
     }
     if (chosen.length >= 3) {
       state.qcPool = chosen.map((it) => shuffleChoices(mapUniversalMcq(it, domain)));
-      if (state.tab === "exp" && state.expMode === "quickcheck") render();
+      if (state.tab === "missions" && state.missionMode === "quickcheck") render();
       return;
     }
     drawQuizArchiveItems(domain, { count: 5, grade: activeGrade, challengeMode }).then((fresh) => {
-      if (seq !== roundLoadSeq || !fresh.length || state.expDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null || state.qcEliminated.length > 0) return;
+      if (seq !== roundLoadSeq || !fresh.length || state.missionDomain !== domain || state.qcIdx > 0 || state.qcAnswered !== null || state.qcEliminated.length > 0) return;
       state.qcPool = fresh.map((q) => shuffleChoices({
         id: q.id,
         domain_id: q.primary_domain,
@@ -435,17 +432,16 @@ function startQuickCheckRound() {
         answerIndex: q.answerIndex,
         explain: q.explain
       }));
-      if (state.tab === "exp" && state.expMode === "quickcheck") render();
+      if (state.tab === "missions" && state.missionMode === "quickcheck") render();
     });
   });
 }
 
 function startPrimarySourceCase() {
   clearPrimaryLockTimer();
-  const domain = state.expDomain;
-  const grade = state.expGrade === "All" ? (state.profile?.grade === "AP" ? "11" : (state.profile?.grade || "6")) : (state.expGrade === "AP" ? "11" : state.expGrade);
-  const overlayMode = state.profile?.schoolOverlay || "VCS";
-  const seq = ++roundLoadSeq;
+  const domain = state.missionDomain;
+  const grade = state.missionGrade === "All" ? (state.profile?.grade === "AP" ? "11" : (state.profile?.grade || "6")) : (state.missionGrade === "AP" ? "11" : state.missionGrade);
+    const seq = ++roundLoadSeq;
   const cases = PRIMARY_SOURCE_CASES.filter((c) => c.domain_id === domain);
   const picked = pickUnseenShuffled(cases.length ? cases : PRIMARY_SOURCE_CASES, 1)[0];
   state.psdActive = { ...picked, domain_id: domain };
@@ -453,13 +449,13 @@ function startPrimarySourceCase() {
   markItemServed(picked.id);
 
   const startedAt = Date.now();
-  drawUniversalGradeItems(grade, { legacyDomainId: domain, format: "stimulus_mcq", overlayMode, count: 1 }).then(async (univStim) => {
-    if (seq !== roundLoadSeq || state.expDomain !== domain || state.psdAnswered !== null) return;
+  drawUniversalGradeItems(grade, { legacyDomainId: domain, format: "stimulus_mcq", count: 1 }).then(async (univStim) => {
+    if (seq !== roundLoadSeq || state.missionDomain !== domain || state.psdAnswered !== null) return;
     if (Date.now() - startedAt > 2500) return;
     let pool = univStim.filter((x) => x.stimulus?.excerpt);
     if (!pool.length) {
-      const anyStim = await drawUniversalGradeItems(grade, { format: "stimulus_mcq", overlayMode, count: 1 });
-      if (seq !== roundLoadSeq || state.expDomain !== domain || state.psdAnswered !== null) return;
+      const anyStim = await drawUniversalGradeItems(grade, { format: "stimulus_mcq", count: 1 });
+      if (seq !== roundLoadSeq || state.missionDomain !== domain || state.psdAnswered !== null) return;
       pool = anyStim.filter((x) => x.stimulus?.excerpt);
     }
     if (pool.length) {
@@ -499,16 +495,16 @@ function startPrimarySourceCase() {
       });
       markSeenId(it.id);
       markItemServed(it.id);
-      if (state.tab === "exp" && state.expMode === "primary") render();
+      if (state.tab === "missions" && state.missionMode === "primary") render();
       return;
     }
     drawFreshItems(domain, "primary_source", { count: 1, grade }).then((fresh) => {
-      if (seq !== roundLoadSeq || !fresh.length || state.expDomain !== domain || state.psdAnswered !== null) return;
+      if (seq !== roundLoadSeq || !fresh.length || state.missionDomain !== domain || state.psdAnswered !== null) return;
       const mapped = shuffleChoices({ ...mapCanonicalPsd(fresh[0]), domain_id: domain });
       state.psdActive = mapped;
       markSeenId(mapped.id);
       markItemServed(mapped.id);
-      if (state.tab === "exp" && state.expMode === "primary") render();
+      if (state.tab === "missions" && state.missionMode === "primary") render();
     });
   });
   state.psdAnswered = null;
@@ -522,7 +518,7 @@ function startPrimarySourceCase() {
     const lockEl = document.getElementById("psd-lock-banner");
     if (lockEl && state.psdLockRemaining > 0) {
       lockEl.textContent = `⏳ Close-Reading Lock (${(state.psdLockRemaining / 1000).toFixed(1)}s) — Examine both primary sources before answering...`;
-    } else if (state.tab === "exp" && state.expMode === "primary") {
+    } else if (state.tab === "missions" && state.missionMode === "primary") {
       render();
     }
   }, 250);
@@ -537,7 +533,7 @@ if (typeof window !== "undefined") {
 }
 
 function computeFocusMood() {
-  if (state.tab === "ap" || (state.tab === "exp" && ["primary", "routine", "qforge"].includes(state.expMode))) {
+  if (state.tab === "ap" || (state.tab === "missions" && ["primary", "routine", "qforge"].includes(state.missionMode))) {
     return "FOCUS_READING";
   }
   if (
@@ -545,7 +541,7 @@ function computeFocusMood() {
     state.tab === "geo" ||
     state.tab === "sanctum" ||
     state.tab === "trophy-shop" ||
-    (state.tab === "exp" && ["quickcheck", "deck"].includes(state.expMode))
+    (state.tab === "missions" && ["quickcheck", "deck"].includes(state.missionMode))
   ) {
     return "EXPLORE";
   }
@@ -601,10 +597,10 @@ function navigateTab(nextTab, { pushHistory = true, skipTransition = false } = {
   fxStage.onRouteExit();
   window.VCS_CREATURE_CANVAS_REGISTRY?.destroyAllIn(document.getElementById("vcs-app-root"));
   state.tab = valid;
-  if (valid === "exp" && state.expMode === "quickcheck" && !state.qcPool.length) {
+  if (valid === "missions" && state.missionMode === "quickcheck" && !state.qcPool.length) {
     startQuickCheckRound();
   }
-  if (valid === "exp" && state.expMode === "primary") {
+  if (valid === "missions" && state.missionMode === "primary") {
     startPrimarySourceCase();
   }
   if (pushHistory && typeof window !== "undefined" && window.history && window.location.hash !== "#" + valid) {
@@ -660,6 +656,10 @@ function celebrateReward(res) {
   if (res.mysteryRelic) parts.push(res.mysteryRelic.title);
   if (res.diminishingNote) showToast(res.diminishingNote, true);
   else showToast(parts.join(" · "));
+  if (state.profile) {
+    saveSessionLocal(state.profile);
+    bufferStudentProgress(state.profile);
+  }
 }
 
 function saveSessionLocal(profile) {
@@ -703,15 +703,15 @@ function getCompanionLabel(domainId, creatureSlot) {
 }
 
 /* ==========================================================================
-   ENTRY GATE (VCS FLYING TURTLE + COHORT + GRADES 6-12/AP + 3-EMOJI PIN)
+   ENTRY GATE (VCS FLYING TURTLE + VCS ACCESS CODE + GRADES 6-12/AP + 3-EMOJI PIN)
    ========================================================================== */
 function renderEntryGate(root) {
   const engine = window.VCS_CREATURE_ENGINE;
   const turtleSvg = engine ? engine.renderFlyingTurtleSvg() : "";
-  const unlocked = isDeviceUnlocked(state.authCohort);
+  const unlocked = isDeviceUnlocked();
   const last = getLastExplorer();
 
-  if (!unlocked && state.authCohort === "VCS") {
+  if (!unlocked) {
     root.innerHTML = `
       <div class="ss-gate-wrap">
         <div class="ss-gate-card" style="text-align:center;">
@@ -720,10 +720,7 @@ function renderEntryGate(root) {
           <h1 class="ss-title">Enter Today's Classroom Code</h1>
           <input type="text" id="gate-code-input" class="ss-input" placeholder="VCS Access Code" style="margin:0.75rem 0;">
           ${state.authError ? `<p style="color:#fb7185;font-size:0.84rem;">${esc(state.authError)}</p>` : ""}
-          <div style="display:flex;flex-direction:column;gap:0.5rem;">
-            <button type="button" class="ss-btn ss-btn--gold" id="gate-code-submit" style="width:100%;">Unlock VCS Device</button>
-            <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="gate-switch-public">🌐 Or Continue with Public / Guest Cohort (No Code Needed) &rarr;</button>
-          </div>
+          <button type="button" class="ss-btn ss-btn--gold" id="gate-code-submit" style="width:100%;">Unlock VCS Device</button>
         </div>
       </div>
     `;
@@ -733,37 +730,26 @@ function renderEntryGate(root) {
       state.authError = res.ok ? "" : res.error;
       render();
     });
-    root.querySelector("#gate-switch-public")?.addEventListener("click", () => {
-      state.authCohort = "PUBLIC";
-      state.authOverlay = "NATIONAL";
-      state.authError = "";
-      render();
-    });
     return;
   }
 
   const isUpperSchool = ["9", "10", "11", "12", "AP"].includes(state.authGrade);
-  const newCtaLabel = isUpperSchool ? "Create Scholar Profile & Enter" : "Create Explorer Profile & Begin";
+  const newCtaLabel = isUpperSchool ? "Create VCS Scholar Profile & Enter" : "Create VCS Explorer Profile & Begin";
 
   root.innerHTML = `
     <div class="ss-gate-wrap">
       <div class="ss-gate-card">
         <div style="text-align:center;margin-bottom:0.85rem;">
           <div style="max-width:205px;margin:0 auto;">${turtleSvg}</div>
-          <span class="ss-kicker">vcswill.com · Grades 6–12 &amp; AP Social Studies Mastery RPG</span>
+          <span class="ss-kicker">Vermont Commons School · Grades 6–12 &amp; AP Social Studies RPG</span>
           <h1 class="ss-title" style="font-size:1.65rem;">Vermont Creature School</h1>
-          <p style="margin:0;color:var(--ss-muted);font-size:0.82rem;">Zero-PII Login · Nickname + 3-Emoji PIN (No Email Needed)</p>
+          <p style="margin:0;color:var(--ss-muted);font-size:0.82rem;">VCS Scholars Only · Zero-PII Nickname + 3-Emoji PIN</p>
         </div>
 
         <div style="margin-bottom:0.65rem;">
-          <div style="font-size:0.72rem;color:var(--ss-muted);text-align:center;margin-bottom:0.35rem;">Choose Cohort &amp; Curriculum View:</div>
-          <div class="ss-chip-row" style="justify-content:center;margin-bottom:0.4rem;">
-            <button type="button" class="ss-chip ${state.authCohort === "VCS" ? "is-active" : ""}" data-auth-cohort="VCS">🌲 Vermont Commons School</button>
-            <button type="button" class="ss-chip ${state.authCohort === "PUBLIC" ? "is-active" : ""}" data-auth-cohort="PUBLIC">🌐 Public / National Cohort</button>
-          </div>
           <div class="ss-chip-row" style="justify-content:center;margin-bottom:0;">
-            <button type="button" class="ss-chip ${state.authMode === "returning" ? "is-active" : ""}" data-auth-mode="returning">Returning Scholar</button>
-            <button type="button" class="ss-chip ${state.authMode === "new" ? "is-active" : ""}" data-auth-mode="new">New Scholar</button>
+            <button type="button" class="ss-chip ${state.authMode === "returning" ? "is-active" : ""}" data-auth-mode="returning">Returning VCS Scholar</button>
+            <button type="button" class="ss-chip ${state.authMode === "new" ? "is-active" : ""}" data-auth-mode="new">New VCS Scholar</button>
           </div>
         </div>
 
@@ -800,24 +786,16 @@ function renderEntryGate(root) {
 
         <div style="display:flex;flex-direction:column;gap:0.5rem;">
           <button type="button" class="ss-btn ss-btn--gold" id="auth-submit-btn" style="width:100%;">
-            ${state.authMode === "new" ? newCtaLabel : "Enter Mastery Platform"}
+            ${state.authMode === "new" ? newCtaLabel : "Enter VCS Creature Sanctuary"}
           </button>
           <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="auth-guest-btn">
-            Explore as Public / Guest (Instant Play, No Cloud Save) &rarr;
+            Quick VCS Classroom Practice (Local Device Only) &rarr;
           </button>
         </div>
       </div>
     </div>
   `;
 
-  root.querySelectorAll("[data-auth-cohort]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.authCohort = btn.dataset.authCohort;
-      state.authOverlay = state.authCohort === "VCS" ? "VCS" : "NATIONAL";
-      state.authError = "";
-      render();
-    });
-  });
   root.querySelectorAll("[data-auth-mode]").forEach((btn) => {
     btn.addEventListener("click", () => { state.authMode = btn.dataset.authMode; state.authError = ""; render(); });
   });
@@ -845,9 +823,7 @@ function renderEntryGate(root) {
       nickname: state.authNick,
       pinArray: state.authPin,
       grade: state.authGrade,
-      mode: state.authMode,
-      cohort: state.authCohort,
-      schoolOverlay: state.authOverlay
+      mode: state.authMode
     });
     if (!res.ok) {
       state.authError = res.error || "Could not sign in.";
@@ -856,7 +832,7 @@ function renderEntryGate(root) {
     }
     hideEntryGateCleanly(root);
     state.profile = res.profile;
-    state.expGrade = res.profile.grade === "AP" ? "12" : (res.profile.grade || "6");
+    state.missionGrade = res.profile.grade === "AP" ? "12" : (res.profile.grade || "6");
     state.sanctumCreatureId = res.profile.activeCreatureId || "geo";
     state.authError = "";
     applyTheme(res.profile.theme);
@@ -870,8 +846,8 @@ function renderEntryGate(root) {
 
   root.querySelector("#auth-guest-btn")?.addEventListener("click", () => {
     hideEntryGateCleanly(root);
-    state.profile = createGuestProfile(state.authGrade, "PUBLIC", state.authOverlay);
-    state.expGrade = state.profile.grade === "AP" ? "12" : (state.profile.grade || "6");
+    state.profile = createGuestProfile(state.authGrade);
+    state.missionGrade = state.profile.grade === "AP" ? "12" : (state.profile.grade || "6");
     state.sanctumCreatureId = state.profile.activeCreatureId || "geo";
     applyTheme(state.profile.theme);
     saveSessionLocal(state.profile);
@@ -886,18 +862,17 @@ function renderEntryGate(root) {
 function renderPathwayToMasteryBanner(p) {
   const pw = getPathwayToMastery(p);
   const gradeLabel = pw.grade === "AP" ? "AP Track" : `Grade ${pw.grade}`;
-  const overlayLabel = (p.schoolOverlay || "VCS") === "VCS" ? "VCS" : "National";
   return `
     <details class="ss-mastery-strip" id="ss-pathway-bar">
       <summary>
         <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;flex:1;min-width:220px;">
-          <span>📊 ${esc(gradeLabel)} Mastery: <strong style="color:#fde047;">${pw.overallPct}%</strong></span>
+          <span>📊 ${esc(gradeLabel)} Standards Mastery: <strong style="color:#fde047;">${pw.overallPct}%</strong></span>
           <div class="ss-bar-track" style="height:7px;max-width:150px;flex:1;min-width:75px;">
             <div class="ss-bar-fill" style="width:${pw.overallPct}%;background:linear-gradient(90deg,#2dd4bf,#38bdf8,#facc15);"></div>
           </div>
           <span style="font-size:0.75rem;color:var(--ss-muted);font-weight:600;">Bloom L${pw.highestBloomTier}/6 · Stage ${pw.maxCreatureStage}/5 · Boss ${pw.bossReadinessPct}%</span>
         </div>
-        <span class="ss-strip-chevron">Details (${esc(overlayLabel)}) ▾</span>
+        <span class="ss-strip-chevron">Domain Breakdown ▾</span>
       </summary>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0.45rem;">
         ${pw.domainBreakdown.map((d) => `
@@ -920,6 +895,7 @@ function renderCommandHub() {
   const cId = p.activeCreatureId || "geo";
   const cSlot = p.creatures[cId];
   const cMeta = getCreatureMeta(cId);
+  const dom = getDomainById(cId);
   const dStat = p.domainStats[cId];
   const evo = evaluateCreatureEvolution(cId, cSlot, dStat);
   const dispName = getCompanionLabel(cId, cSlot);
@@ -929,18 +905,43 @@ function renderCommandHub() {
   const activeSpirit = getActiveSpirit(p);
   const spiritEval = evaluateUnlockedSpirits(p, { persist: false });
   const spiritEclipse = Boolean(p.accolades?.spiritEclipse);
+  const fog = getFogOfWarStats(p, 198);
+  const contProg = getGeoContinentProgress(p, null);
+  const pathway = getPathwayToMastery(p);
+
   const svg = engine
     ? engine.renderCreatureSvg(cId, {
         stage: cSlot.stage, branch: branchObj, biomeSkin: cSlot.biomeSkin,
         eclipse: Boolean(cSlot.eclipseMode), magicCircle: cMeta.magicCircle,
         equipped: cSlot.equipped, equippedRelic: getSubfieldRelic(cSlot.equippedRelic),
-        halos: p.halos, displayName: dispName, width: 205, height: 205, lod: "hero"
+        halos: p.halos, displayName: dispName, width: 224, height: 224, lod: "hero"
       })
     : "";
+
+  const nextStageNum = Math.min(5, (cSlot.stage || 1) + 1);
+  const nextStageMeta = cMeta.stages.find((s) => s.stage === nextStageNum) || cMeta.stages[cMeta.stages.length - 1];
+  const nextStageLabel = nextStageNum === 4
+    ? (branchObj ? branchObj.name : cMeta.branches.A.name)
+    : nextStageNum === 5
+      ? (branchObj ? branchObj.mythicName : cMeta.branches.A.mythicName)
+      : nextStageMeta.name;
+  const nextStageSvg = engine && cSlot.stage < 5
+    ? engine.renderCreatureSvg(cId, {
+        stage: nextStageNum,
+        silhouette: true,
+        biomeSkin: cSlot.biomeSkin,
+        magicCircle: cMeta.magicCircle,
+        branch: nextStageNum >= 4 ? (branchObj || cMeta.branches.A) : null,
+        width: 56,
+        height: 56,
+        lod: "card"
+      })
+    : "";
+
   const spiritSvg = engine && activeSpirit
     ? engine.renderCreatureSvg(activeSpirit.id, {
         stage: 3, eclipse: spiritEclipse, magicCircle: activeSpirit.magicCircle,
-        displayName: activeSpirit.name, width: 72, height: 72, lod: "card"
+        displayName: activeSpirit.name, width: 64, height: 64, lod: "card"
       })
     : "";
   const spiritTierMeta = GATE_KEY_TIERS.find((t) => t.id === activeSpirit?.keyTier) || GATE_KEY_TIERS[0];
@@ -951,11 +952,294 @@ function renderCommandHub() {
   const topBounty = bounties[0] || null;
   const frameCls = getFrameClass(p.activeFrame);
   const xpRemaining = Math.max(0, evo.nextXpReq - (cSlot.xp || 0));
+  const gradeLabel = p.grade === "AP" ? "AP Track" : `Grade ${p.grade || "8"}`;
+
+  /* Smart 1-Click Next Recommended Mission copy */
+  const recMissionLabel = cId === "geo"
+    ? `Illuminate 1 World Map Country (${fog.count}/198 lit) for +100 Atlas EXP`
+    : `Complete 1 ${gradeLabel} ${dom.shortName} Mission for +120 Evolution EXP`;
+
+  const catalog = engine?.SHOP_CATALOG || [];
+  const ownedGear = catalog.filter((it) => it.category !== "perk" && (p.ownedCosmetics || []).includes(it.id));
+  const perkItems = catalog.filter((it) => it.category === "perk");
+  const defeatedBosses = p.bossProgress?.defeated || [];
+  const elenaDefeated = defeatedBosses.includes("elena-young");
+  const shieldDefeated = defeatedBosses.includes("william-shield");
+  const earnedRibbons = RIBBON_CATALOG.filter((r) => (p.accolades?.ribbons || []).includes(r.id));
+  const earnedTrophies = TROPHY_CATALOG.filter((t) => (p.accolades?.trophies || []).includes(t.id));
+
+  /* Centralized Right-Column RPG Panel Renderer */
+  let rightPanelHtml = "";
+
+  if (state.hubPanel === "creatures") {
+    rightPanelHtml = `
+      <section class="ss-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
+          <div>
+            <span class="ss-kicker" style="margin:0;">6 Social Studies Domain Companions</span>
+            <h3 style="margin:0.1rem 0 0;font-size:0.98rem;">Switch Active Creature &amp; Evolution Route</h3>
+          </div>
+          <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-nav-go="sanctum">Full Sanctum &rarr;</button>
+        </div>
+
+        <div class="ss-hub-roster-grid" style="margin-bottom:0.85rem;">
+          ${SS_CREATURES.map((cr) => {
+            const slot = p.creatures[cr.id];
+            const crDom = getDomainById(cr.id);
+            const crEvo = evaluateCreatureEvolution(cr.id, slot, p.domainStats[cr.id]);
+            const isAct = cr.id === cId;
+            return `
+              <button type="button" class="ss-hub-mission-card" data-switch-creature="${cr.id}" style="border-color:${isAct ? "#fde047" : "rgba(148,163,184,0.18)"};background:${isAct ? "rgba(250,204,21,0.1)" : "rgba(15,29,48,0.82)"};">
+                <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
+                  <strong style="font-size:0.82rem;color:${isAct ? "#fde047" : "var(--ss-text)"};">${crDom.icon} ${esc(getCompanionLabel(cr.id, slot))}</strong>
+                  <span style="font-size:0.68rem;color:#5eead4;font-weight:700;">St.${slot.stage}/5</span>
+                </div>
+                <span style="font-size:0.7rem;color:var(--ss-muted);">${esc(cr.domainLabel || crDom.shortName)} · ${slot.xp} EXP</span>
+                <div class="ss-bar-track" style="height:5px;width:100%;margin-top:0.2rem;"><div class="ss-bar-fill" style="width:${crEvo.progressPct}%"></div></div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div style="padding-top:0.65rem;border-top:1px solid rgba(148,163,184,0.16);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.45rem;">
+            <span class="ss-kicker" style="margin:0;">${esc(dispName)} · 5-Stage Evolution Tree</span>
+            <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-evolve-burst">✨ Evolution Resonance Burst</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0.3rem;margin-bottom:0.65rem;">
+            ${cMeta.stages.map((st) => {
+              const unlocked = cSlot.stage >= st.stage;
+              const isCur = cSlot.stage === st.stage;
+              return `
+                <div style="padding:0.4rem 0.3rem;border-radius:10px;text-align:center;background:rgba(15,23,42,0.72);border:1px solid ${isCur ? "#fde047" : unlocked ? "rgba(45,212,191,0.45)" : "rgba(148,163,184,0.16)"};opacity:${unlocked ? "1" : "0.6"};">
+                  <div style="font-size:0.65rem;font-weight:800;color:${isCur ? "#fde047" : unlocked ? "#5eead4" : "var(--ss-muted)"};">St.${st.stage}</div>
+                  <div style="font-size:0.68rem;font-weight:700;margin-top:0.15rem;line-height:1.2;">${esc(st.name)}</div>
+                  <div style="font-size:0.6rem;color:var(--ss-muted);margin-top:0.12rem;">${st.xpReq} XP</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="ss-grid-2" style="gap:0.45rem;">
+            ${["A", "B"].map((bk) => {
+              const br = cMeta.branches[bk];
+              const chosen = cSlot.branch === bk;
+              return `
+                <button type="button" class="ss-hub-mission-card" data-hub-branch="${bk}" ${cSlot.stage < 4 ? "disabled" : ""} style="border-color:${chosen ? br.color : "rgba(148,163,184,0.18)"};opacity:${cSlot.stage < 4 ? "0.62" : "1"};">
+                  <strong style="font-size:0.78rem;color:${br.color};">Branch ${bk}: ${esc(br.name)}</strong>
+                  <span style="font-size:0.69rem;color:var(--ss-muted);">${esc(br.focus)}</span>
+                  <span style="font-size:0.68rem;color:${chosen ? "#4ade80" : "#fde047"};font-weight:700;">${chosen ? "✓ Active Specialization" : cSlot.stage >= 4 ? "Click to Evolve →" : "Unlocks at Stage 4 (540 EXP)"}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      </section>
+    `;
+  } else if (state.hubPanel === "loadout") {
+    rightPanelHtml = `
+      <section class="ss-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
+          <div>
+            <span class="ss-kicker" style="margin:0;">Academic Perks &amp; Creature Wardrobe</span>
+            <h3 style="margin:0.1rem 0 0;font-size:0.98rem;">Live Loadout for ${esc(dispName)}</h3>
+          </div>
+          <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-open-shop">🛍️ Full 28-Item Shop &rarr;</button>
+        </div>
+
+        <div style="margin-bottom:0.75rem;">
+          <span class="ss-kicker" style="margin-bottom:0.35rem;display:block;">⚡ Active RPG &amp; Academic Perks (Use in Quizzes, GeoZone &amp; Bosses)</span>
+          <div class="ss-hub-mission-grid">
+            ${perkItems.map((pk) => {
+              const qty = pk.perkKey ? (p.perks?.[pk.perkKey] || 0) : 0;
+              const canAfford = (p.coins || 0) >= pk.cost;
+              return `
+                <div style="padding:0.55rem 0.65rem;border-radius:11px;background:rgba(15,23,42,0.75);border:1px solid ${qty > 0 ? "rgba(45,212,191,0.45)" : "rgba(148,163,184,0.16)"};display:flex;flex-direction:column;gap:0.2rem;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:0.8rem;">${pk.icon} ${esc(pk.name)}</strong>
+                    <span class="ss-badge ss-badge--c3" style="font-size:0.66rem;">Owned: ${qty}</span>
+                  </div>
+                  <div style="font-size:0.7rem;color:var(--ss-muted);line-height:1.3;">${esc(pk.desc)}</div>
+                  <button type="button" class="ss-btn ss-btn--sm ${canAfford ? "ss-btn--teal" : "ss-btn--ghost"}" style="margin-top:0.2rem;" data-hub-buy-perk="${pk.id}" ${canAfford ? "" : "disabled"}>
+                    ${canAfford ? `Stock +1 (🪙 ${pk.cost})` : `Need 🪙 ${pk.cost}`}
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div style="padding-top:0.65rem;border-top:1px solid rgba(148,163,184,0.16);margin-bottom:0.7rem;">
+          <span class="ss-kicker" style="margin-bottom:0.35rem;display:block;">👑 Wardrobe &amp; Visual Accessories (Click to Equip Live)</span>
+          ${ownedGear.length ? `
+            <div class="ss-chip-row" style="margin-bottom:0;">
+              ${ownedGear.map((it) => {
+                const isEq = it.slot === "frame" ? p.activeFrame === it.id : cSlot.equipped?.[it.slot] === it.id;
+                return `<button type="button" class="ss-chip ${isEq ? "is-active" : ""}" data-hub-equip="${it.id}">${it.icon} ${esc(it.name)} ${isEq ? "✓" : ""}</button>`;
+              }).join("")}
+            </div>
+          ` : `<p style="margin:0;font-size:0.78rem;color:var(--ss-muted);">Earn coins from Quizzes, GeoZone &amp; Bosses to unlock Crowns, Auras, and Profile Frames in the Shop!</p>`}
+        </div>
+
+        <div style="padding-top:0.65rem;border-top:1px solid rgba(148,163,184,0.16);">
+          <span class="ss-kicker" style="margin-bottom:0.35rem;display:block;">✨ Orbiting Subfield Relics (+5% Matching Domain EXP)</span>
+          <div class="ss-chip-row" style="margin-bottom:0;">
+            ${SUBFIELD_RELICS.slice(0, 6).map((r) => {
+              const unlocked = (p.accolades?.unlockedRelics || []).includes(r.id) || (Number(p.accolades?.subfieldMeters?.[r.id]) || 0) >= 100;
+              const eq = cSlot.equippedRelic === r.id;
+              return `
+                <button type="button" class="ss-chip ${eq ? "is-active" : ""}" data-hub-equip-relic="${r.id}" ${unlocked ? "" : "disabled"} title="${esc(r.subfieldName)}">
+                  ${unlocked ? r.icon : "🔒"} ${esc(r.relicName)} ${eq ? "✓" : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      </section>
+    `;
+  } else if (state.hubPanel === "bragging") {
+    rightPanelHtml = `
+      <section class="ss-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
+          <div>
+            <span class="ss-kicker" style="margin:0;">Vermont Commons School Scholar Showcase</span>
+            <h3 style="margin:0.1rem 0 0;font-size:0.98rem;">${rank.icon} ${esc(p.displayName)} · ${esc(rank.title)}</h3>
+          </div>
+          <span class="ss-pill ss-pill--gold">💎 ${(p.halos || []).length} Halo Gems</span>
+        </div>
+
+        <div style="margin-bottom:0.75rem;">
+          <span class="ss-kicker" style="margin-bottom:0.35rem;display:block;">⚔️ VCS Social Studies Faculty Boss Victory Crests</span>
+          <div class="ss-hub-crest-grid">
+            <div class="ss-hub-crest-card ${elenaDefeated ? "is-unlocked" : ""}">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:0.82rem;color:${elenaDefeated ? "#38bdf8" : "var(--ss-text)"};">✨ Elena Young Crest</strong>
+                <span class="ss-badge ${elenaDefeated ? "ss-badge--c3" : ""}" style="font-size:0.65rem;">${elenaDefeated ? "✓ Earned" : "Locked"}</span>
+              </div>
+              <div style="font-size:0.7rem;color:var(--ss-muted);margin:0.2rem 0 0.4rem;">Archivist of Global Inquiry · Starlight-Phoenix</div>
+              ${!elenaDefeated ? `<button type="button" class="ss-btn ss-btn--sm ss-btn--teal" data-nav-go="bosses">Challenge Boss &rarr;</button>` : `<span style="font-size:0.7rem;color:#4ade80;font-weight:700;">Starlight Inquiry Halo Unlocked</span>`}
+            </div>
+            <div class="ss-hub-crest-card ${shieldDefeated ? "is-unlocked" : ""}">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:0.82rem;color:${shieldDefeated ? "#fb923c" : "var(--ss-text)"};">🔥 William Shield Crest</strong>
+                <span class="ss-badge ${shieldDefeated ? "ss-badge--c3" : ""}" style="font-size:0.65rem;">${shieldDefeated ? "✓ Earned" : "Locked"}</span>
+              </div>
+              <div style="font-size:0.7rem;color:var(--ss-muted);margin:0.2rem 0 0.4rem;">Arena Master &amp; Strategist · Shadow-Dragon</div>
+              ${!shieldDefeated ? `<button type="button" class="ss-btn ss-btn--sm ss-btn--gold" data-nav-go="bosses">Challenge Boss &rarr;</button>` : `<span style="font-size:0.7rem;color:#4ade80;font-weight:700;">Twin-Flame Arena Halo Unlocked</span>`}
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:0.75rem;padding:0.55rem 0.65rem;border-radius:11px;background:rgba(15,23,42,0.72);border:1px solid var(--ss-border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;margin-bottom:0.35rem;">
+            <strong>🌍 GeoZone Continents Illuminated</strong>
+            <span style="color:#5eead4;font-weight:800;">${fog.count}/198 (${fog.pct}%) · ${contProg.completedContinents.length}/5 Continents</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0.3rem;font-size:0.66rem;">
+            ${contProg.continents.map((ct) => `
+              <div style="text-align:center;padding:0.28rem 0.2rem;border-radius:8px;background:rgba(15,29,48,0.8);border:1px solid ${ct.completed ? "#fde047" : "rgba(148,163,184,0.14)"};">
+                <div>${ct.icon} ${esc(ct.continent)}</div>
+                <strong style="color:${ct.completed ? "#fde047" : "#5eead4"};">${ct.count}/${ct.total}</strong>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div style="margin-bottom:0.7rem;">
+          <span class="ss-kicker" style="margin-bottom:0.3rem;display:block;">🔺 Bloom's Revised Taxonomy Pyramid (Peak: L${pathway.highestBloomTier})</span>
+          <div class="ss-hub-bloom-strip">
+            ${BLOOM_META.map((b) => {
+              const reached = pathway.highestBloomTier >= b.level;
+              return `
+                <div style="padding:0.35rem 0.25rem;border-radius:9px;text-align:center;background:rgba(15,23,42,0.76);border:1px solid ${reached ? b.color : "rgba(148,163,184,0.16)"};opacity:${reached ? "1" : "0.52"};">
+                  <div style="font-size:0.68rem;font-weight:800;color:${b.color};">L${b.level}</div>
+                  <div style="font-size:0.62rem;color:var(--ss-text);">${esc(b.name)}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;padding-top:0.55rem;border-top:1px solid rgba(148,163,184,0.16);font-size:0.76rem;">
+          <span>🎗️ Ribbons: <strong>${earnedRibbons.length}/${RIBBON_CATALOG.length}</strong> · 🏆 Trophies: <strong>${earnedTrophies.length}/${TROPHY_CATALOG.length}</strong></span>
+          <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="hub-open-trophies">Full Trophy Room &amp; Standards &rarr;</button>
+        </div>
+      </section>
+    `;
+  } else {
+    /* Default Panel: Training Missions & 1-Click Academic Launch */
+    rightPanelHtml = `
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <section class="ss-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+            <span class="ss-kicker" style="margin:0;">⚡ 1-Click Academic Training Missions (${esc(gradeLabel)})</span>
+            <span style="font-size:0.72rem;color:#5eead4;font-weight:700;">C3 &amp; VT-AOE Standards</span>
+          </div>
+          <div class="ss-hub-mission-grid">
+            <button type="button" class="ss-hub-mission-card" data-hub-launch-mission="missions:quickcheck">
+              <strong style="font-size:0.84rem;">📚 Standards Quiz</strong>
+              <span style="font-size:0.7rem;color:var(--ss-muted);">${esc(dom.shortName)} · +80–150 Evolution EXP</span>
+            </button>
+            <button type="button" class="ss-hub-mission-card" data-hub-launch-mission="geo:worldmap">
+              <strong style="font-size:0.84rem;">🌍 GeoZone World Map</strong>
+              <span style="font-size:0.7rem;color:var(--ss-muted);">${fog.count}/198 Illuminated · Permanent Glow</span>
+            </button>
+            <button type="button" class="ss-hub-mission-card" data-hub-launch-mission="missions:deck">
+              <strong style="font-size:0.84rem;">🃏 FSRS Flashcards</strong>
+              <span style="font-size:0.7rem;color:var(--ss-muted);">Spaced-Repetition Decks &amp; Relic XP</span>
+            </button>
+            <button type="button" class="ss-hub-mission-card" data-hub-launch-mission="missions:primary">
+              <strong style="font-size:0.84rem;">🔎 Primary Sources</strong>
+              <span style="font-size:0.7rem;color:var(--ss-muted);">Bloom L4–L5 · Rare Halo Gem Eligible</span>
+            </button>
+            <button type="button" class="ss-hub-mission-card" data-hub-launch-mission="skills:pz">
+              <strong style="font-size:0.84rem;">💡 Project Zero &amp; Skills</strong>
+              <span style="font-size:0.7rem;color:var(--ss-muted);">Harvard Thinking Routines + Standards</span>
+            </button>
+            <button type="button" class="ss-hub-mission-card" data-hub-launch-mission="bosses:faculty">
+              <strong style="font-size:0.84rem;">⚔️ VCS Faculty Bosses</strong>
+              <span style="font-size:0.7rem;color:var(--ss-muted);">Elena Young &amp; William Shield Crests</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="ss-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <span class="ss-kicker" style="margin:0;">Today's 3 Quests (${completedDaily}/3)</span>
+            <span style="font-size:0.73rem;color:#fde047;font-weight:700;">All 3: +60 Coins</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.42rem;">
+            ${dailyQuests.map((q) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;padding:0.5rem 0.68rem;border-radius:10px;background:rgba(15,23,42,0.68);border:1px solid ${q.done ? "rgba(74,222,128,0.45)" : "rgba(148,163,184,0.14)"};">
+                <div style="min-width:0;">
+                  <strong style="font-size:0.82rem;">${q.done ? "✅" : "○"} ${esc(q.title)}</strong>
+                  <div style="font-size:0.72rem;color:var(--ss-muted);">${esc(q.desc)} · <span style="color:#fde047;">${esc(q.reward)}</span></div>
+                </div>
+                ${!q.done ? `<button type="button" class="ss-btn ss-btn--sm" data-dq-launch="${q.actionTab}:${q.actionMode}">Start &rarr;</button>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        ${topBounty ? `
+          <section class="ss-card" style="padding:0.78rem 0.95rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+              <div style="flex:1;min-width:170px;">
+                <span class="ss-kicker" style="margin:0;">🎯 Needs-Work Bounty (+${topBounty.bonusCoins} Coins)</span>
+                <h3 style="margin:0.12rem 0 0.1rem;font-size:0.92rem;">${topBounty.icon} ${esc(topBounty.domainName)}</h3>
+                <p style="margin:0;font-size:0.75rem;color:var(--ss-muted);">${esc(topBounty.reason)}</p>
+              </div>
+              <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" data-bounty-launch="${topBounty.domainId}:${topBounty.targetMode}">Repair Quest &rarr;</button>
+            </div>
+          </section>
+        ` : ""}
+      </div>
+    `;
+  }
 
   return `
     ${p.accolades?.founderRelic?.awarded ? `
-      <div class="ss-card ss-card--gold" style="margin-bottom:0.85rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;padding:0.65rem 0.95rem;">
-        <span style="font-size:0.84rem;">🏛️ <strong>Founder's Relic:</strong> Legacy VCS progress preserved (+${p.accolades.founderRelic.bonusCoins} Coins)</span>
+      <div class="ss-card ss-card--gold" style="margin-bottom:0.8rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;padding:0.6rem 0.9rem;">
+        <span style="font-size:0.82rem;">🏛️ <strong>Founder's Relic:</strong> Legacy VCS progress preserved (+${p.accolades.founderRelic.bonusCoins} Coins)</span>
         ${(p.accolades.founderRelic.bonusChestPending || 0) > 0
           ? `<button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-claim-founder-chest">🎁 Claim +${p.accolades.founderRelic.bonusChestPending} Coins</button>`
           : `<span class="ss-badge ss-badge--prov">Preserved</span>`}
@@ -965,10 +1249,11 @@ function renderCommandHub() {
     ${renderPathwayToMasteryBanner(p)}
 
     <div class="ss-grid-hub">
+      <!-- LEFT CENTERPIECE: LIVE ACTIVE CREATURE SANCTUARY -->
       <section class="ss-card ss-card--gold ${frameCls}">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.5rem;">
-          <span class="ss-kicker" style="margin:0;">${rank.icon} ${esc(rank.title)}</span>
-          <div style="display:flex;align-items:center;gap:0.4rem;">
+          <span class="ss-kicker" style="margin:0;">${rank.icon} ${esc(rank.title)} · Active Sanctuary</span>
+          <div style="display:flex;align-items:center;gap:0.35rem;">
             ${cSlot.eclipseMode ? `<span class="ss-badge" style="border-color:#c084fc;color:#e9d5ff;">🌙 Eclipse</span>` : ""}
             ${activeApex ? `<span class="ss-badge ss-badge--prov" style="border-color:${activeApex.color};color:${activeApex.color};">${activeApex.icon} AP Apex</span>` : ""}
             <select id="hub-switch-creature" class="ss-select" style="width:auto;min-height:30px;padding:0.18rem 0.55rem;font-size:0.75rem;font-weight:700;" aria-label="Switch Active Companion">
@@ -981,115 +1266,93 @@ function renderCommandHub() {
 
         <div class="ss-creature-stage ss-hero-glass" data-parallax-stage title="${esc(cMeta.tooltipLore)}" style="padding:0.85rem 0.9rem;">
           <div class="vcs-parallax-hero vcs-vt-hero">${svg}</div>
-          <h2 class="ss-title" style="margin:0.2rem 0 0.1rem;text-align:center;font-size:1.3rem;">${esc(dispName)}</h2>
-          <div style="font-size:0.78rem;color:var(--ss-muted);margin-bottom:0.55rem;text-align:center;">
-            Stage ${cSlot.stage}/5 · ${esc(getDomainById(cId).shortName)} · <span style="color:#67e8f9;">${esc(cMeta.element)}</span>
+          <h2 class="ss-title" style="margin:0.15rem 0 0.08rem;text-align:center;font-size:1.35rem;">${esc(dispName)}</h2>
+          <div style="font-size:0.76rem;color:var(--ss-muted);margin-bottom:0.55rem;text-align:center;">
+            Stage ${cSlot.stage}/5 · ${esc(cMeta.domainLabel || dom.shortName)} · <span style="color:#67e8f9;">${esc(cMeta.standardsCode || cMeta.element)}</span>
           </div>
-          <div style="width:100%;max-width:340px;">
-            <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:0.22rem;color:var(--ss-muted);">
-              <span>Domain EXP: <strong style="color:var(--ss-text);">${cSlot.xp}</strong></span>
-              <span>${cSlot.stage >= 5 ? "Mythic Max Stage!" : `${xpRemaining} EXP to Stage ${cSlot.stage + 1}`}</span>
+
+          <div style="width:100%;max-width:390px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:0.2rem;color:var(--ss-muted);">
+              <span>Evolution Journey: <strong style="color:var(--ss-text);">${cSlot.xp} EXP</strong></span>
+              <span>${cSlot.stage >= 5 ? "🌟 Mythic Apex Stage!" : `${xpRemaining} EXP to Stage ${nextStageNum}`}</span>
             </div>
-            <div class="ss-bar-track" style="height:8px;"><div class="ss-bar-fill" style="width:${evo.progressPct}%"></div></div>
+            <div class="ss-bar-track" style="height:9px;"><div class="ss-bar-fill" style="width:${evo.progressPct}%"></div></div>
           </div>
-          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;justify-content:center;margin-top:0.75rem;">
-            <button type="button" class="ss-btn ss-btn--gold" id="hub-warmup-btn">⚡ Start 60-Second Study Quest</button>
-            <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-nav-go="sanctum">${evo.canChooseBranch ? "🌟 Choose Branch" : "🐉 Evolve"}</button>
-            <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-open-bestiary="true">🗝️ Bestiary (${spiritEval.unlockedIds.length}/12)</button>
+
+          ${cSlot.stage < 5 ? `
+            <div class="ss-hub-evo-next">
+              <div style="flex-shrink:0;">${nextStageSvg}</div>
+              <div style="flex:1;min-width:0;text-align:left;">
+                <div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#5eead4;">Next Evolution Preview · Stage ${nextStageNum}</div>
+                <strong style="font-size:0.85rem;display:block;">${esc(nextStageLabel)}</strong>
+                <div style="font-size:0.71rem;color:var(--ss-muted);">${esc(nextStageMeta.reqText)}</div>
+              </div>
+              <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-hub-panel="creatures">Tree &rarr;</button>
+            </div>
+          ` : ""}
+
+          <div style="width:100%;max-width:390px;margin-top:0.72rem;display:flex;flex-direction:column;gap:0.42rem;">
+            <button type="button" class="ss-btn ss-btn--gold" id="hub-warmup-btn" style="width:100%;">
+              ⚡ Next Recommended Mission &rarr;
+            </button>
+            <div style="font-size:0.72rem;color:var(--ss-muted);text-align:center;">${esc(recMissionLabel)}</div>
           </div>
         </div>
 
         ${activeSpirit ? `
-          <div style="margin-top:0.7rem;padding:0.5rem 0.7rem;border-radius:12px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <div style="margin-top:0.65rem;padding:0.48rem 0.68rem;border-radius:12px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
             ${spiritSvg}
-            <div style="flex:1;min-width:155px;">
-              <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:${spiritTierMeta.color};">🗝️ Summoned Gate-Key Familiar${spiritEclipse ? " · 🌙 Eclipse" : ""}</div>
-              <strong style="font-size:0.9rem;display:block;">${activeSpirit.icon} ${esc(activeSpirit.name)}</strong>
-              <div style="font-size:0.73rem;color:#fde047;">${esc(activeSpirit.bonus.label)}</div>
+            <div style="flex:1;min-width:145px;">
+              <div style="font-size:0.66rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:${spiritTierMeta.color};">🗝️ Summoned Gate-Key Familiar${spiritEclipse ? " · 🌙 Eclipse" : ""}</div>
+              <strong style="font-size:0.86rem;display:block;">${activeSpirit.icon} ${esc(activeSpirit.name)}</strong>
+              <div style="font-size:0.71rem;color:#fde047;">${esc(activeSpirit.bonus.label)}</div>
             </div>
-            <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-open-bestiary="true">Switch &rarr;</button>
+            <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" data-open-bestiary="true">Bestiary (${spiritEval.unlockedIds.length}/12)</button>
           </div>
         ` : ""}
       </section>
 
-      <div style="display:flex;flex-direction:column;gap:0.85rem;">
-        <section class="ss-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
-            <span class="ss-kicker" style="margin:0;">Today's 3 Quests (${completedDaily}/3)</span>
-            <span style="font-size:0.73rem;color:#fde047;font-weight:700;">All 3: +60 Coins</span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:0.45rem;">
-            ${dailyQuests.map((q) => `
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;padding:0.55rem 0.7rem;border-radius:10px;background:rgba(15,23,42,0.68);border:1px solid ${q.done ? "rgba(74,222,128,0.45)" : "rgba(148,163,184,0.14)"};">
-                <div style="min-width:0;">
-                  <strong style="font-size:0.84rem;">${q.done ? "✅" : "○"} ${esc(q.title)}</strong>
-                  <div style="font-size:0.74rem;color:var(--ss-muted);">${esc(q.desc)} · <span style="color:#fde047;">${esc(q.reward)}</span></div>
-                </div>
-                ${!q.done ? `<button type="button" class="ss-btn ss-btn--sm" data-dq-launch="${q.actionTab}:${q.actionMode}">Start &rarr;</button>` : ""}
-              </div>
-            `).join("")}
-          </div>
-        </section>
-
-        ${topBounty ? `
-          <section class="ss-card" style="padding:0.85rem 1rem;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-              <div style="flex:1;min-width:180px;">
-                <span class="ss-kicker" style="margin:0;">🎯 Recommended Focus (+${topBounty.bonusCoins} Coins)</span>
-                <h3 style="margin:0.15rem 0 0.15rem;font-size:0.96rem;">${topBounty.icon} ${esc(topBounty.domainName)}</h3>
-                <p style="margin:0;font-size:0.77rem;color:var(--ss-muted);">${esc(topBounty.reason)}</p>
-              </div>
-              <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" data-bounty-launch="${topBounty.domainId}:${topBounty.targetMode}">Repair Quest &rarr;</button>
-            </div>
-          </section>
-        ` : ""}
-
-        <div class="ss-quick-strip">
-          <button type="button" class="ss-quick-tile" data-nav-go="geo">
-            <strong style="font-size:0.86rem;">🌍 World Map</strong>
-            <span style="font-size:0.72rem;color:var(--ss-muted);">3D Globe &amp; Atlas</span>
-          </button>
-          <button type="button" class="ss-quick-tile" data-nav-go="ap">
-            <strong style="font-size:0.86rem;">🎓 AP Studio</strong>
-            <span style="font-size:0.72rem;color:var(--ss-muted);">10 AP Courses &amp; FRQs</span>
-          </button>
-          <button type="button" class="ss-quick-tile" data-nav-go="bosses">
-            <strong style="font-size:0.86rem;">⚔️ Boss Arena</strong>
-            <span style="font-size:0.72rem;color:var(--ss-muted);">21 Faculty Guardians</span>
-          </button>
+      <!-- RIGHT COLUMN: INSTANT-SWITCHING CENTRALIZED RPG PANELS -->
+      <div style="display:flex;flex-direction:column;">
+        <div class="ss-hub-tabs" role="tablist" aria-label="Command Hub RPG Panels">
+          <button type="button" role="tab" aria-selected="${state.hubPanel === "missions"}" class="ss-hub-tab-btn ${state.hubPanel === "missions" ? "is-active" : ""}" data-hub-panel="missions">🎯 Missions</button>
+          <button type="button" role="tab" aria-selected="${state.hubPanel === "creatures"}" class="ss-hub-tab-btn ${state.hubPanel === "creatures" ? "is-active" : ""}" data-hub-panel="creatures">🐉 Evolution</button>
+          <button type="button" role="tab" aria-selected="${state.hubPanel === "loadout"}" class="ss-hub-tab-btn ${state.hubPanel === "loadout" ? "is-active" : ""}" data-hub-panel="loadout">🎒 Perks &amp; Gear</button>
+          <button type="button" role="tab" aria-selected="${state.hubPanel === "bragging"}" class="ss-hub-tab-btn ${state.hubPanel === "bragging" ? "is-active" : ""}" data-hub-panel="bragging">🏆 Bragging</button>
         </div>
+        ${rightPanelHtml}
       </div>
     </div>
   `;
 }
 
 /* ==========================================================================
-   TAB 2: EXP ZONE (6 DOMAINS, 5 ACTIVITY MODES & INTERACTIVE BLOOM'S PYRAMID)
+   TAB 2: TRAINING MISSIONS (6 DOMAINS, 5 ACTIVITY MODES & INTERACTIVE BLOOM'S PYRAMID)
    ========================================================================== */
 function getCurrentExpBloomLevel() {
-  if (state.expDomain === "geo") {
-    return state.expBloomFilter || state.profile?.domainStats?.geo?.highestBloom || 3;
+  if (state.missionDomain === "geo") {
+    return state.missionBloomFilter || state.profile?.domainStats?.geo?.highestBloom || 3;
   }
-  if (state.expMode === "quickcheck") {
+  if (state.missionMode === "quickcheck") {
     const q = state.qcPool.length ? state.qcPool[state.qcIdx % state.qcPool.length] : null;
     return Number(q?.bloom_level) || 2;
   }
-  if (state.expMode === "deck") return 1;
-  if (state.expMode === "primary") {
+  if (state.missionMode === "deck") return 1;
+  if (state.missionMode === "primary") {
     return Number(state.psdActive?.bloom_level) || 4;
   }
-  if (state.expMode === "qforge") {
-    const domainPrompts = QUESTION_FORGE_PROMPTS.filter((q) => q.domain_id === state.expDomain);
+  if (state.missionMode === "qforge") {
+    const domainPrompts = QUESTION_FORGE_PROMPTS.filter((q) => q.domain_id === state.missionDomain);
     const list = domainPrompts.length ? domainPrompts : QUESTION_FORGE_PROMPTS;
     const item = list[state.qfIdx % Math.max(1, list.length)];
     return Number(item?.bloom_level) || 6;
   }
-  const routine = PROJECT_ZERO_ROUTINES.find((r) => r.domain_id === state.expDomain) || PROJECT_ZERO_ROUTINES[0];
+  const routine = PROJECT_ZERO_ROUTINES.find((r) => r.domain_id === state.missionDomain) || PROJECT_ZERO_ROUTINES[0];
   return Number(routine?.bloom_level) || 5;
 }
 
 function renderBloomsPyramidWidget() {
-  const dStat = state.profile.domainStats[state.expDomain] || {};
+  const dStat = state.profile.domainStats[state.missionDomain] || {};
   const highest = dStat.highestBloom || 1;
   const liveLevel = getCurrentExpBloomLevel();
   const rows = [...BLOOM_META].reverse();
@@ -1130,21 +1393,35 @@ function renderBloomsPyramidWidget() {
 }
 
 function renderExpActivityPanel() {
-  const dom = getDomainById(state.expDomain);
+  const dom = getDomainById(state.missionDomain);
 
   /* 1. QUICK CHECKS (Shuffled Choices + Zero-Repeat + Combo Meter) */
-  if (state.expMode === "quickcheck") {
+  if (state.missionMode === "quickcheck") {
     if (!state.qcPool.length) startQuickCheckRound();
     const list = state.qcPool;
     if (state.qcDone) {
+      const activeDomId = state.missionDomain || state.profile.activeCreatureId || "civics";
+      const cSlot = state.profile.creatures?.[activeDomId] || state.profile.creatures?.geo;
+      const cEvo = cSlot ? evaluateCreatureEvolution(activeDomId, cSlot, state.profile.domainStats?.[activeDomId]) : null;
+      const cLabel = cSlot ? getCompanionLabel(activeDomId, cSlot) : "Companion";
       return `
         <div class="ss-card ss-card--gold" style="text-align:center;">
-          <span class="ss-kicker">Quick Check Complete</span>
+          <span class="ss-kicker">Training Mission Complete</span>
           <h3 class="ss-title">${dom.icon} ${esc(dom.shortName)} Sprint Finished!</h3>
-          <p>Score: <strong>${state.qcScore} / ${list.length}</strong> (${Math.round((state.qcScore / list.length) * 100)}%)</p>
-          <div style="display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap;">
+          <p style="margin-bottom:0.65rem;">Score: <strong>${state.qcScore} / ${list.length}</strong> (${Math.round((state.qcScore / list.length) * 100)}%)</p>
+          ${cSlot && cEvo ? `
+            <div style="max-width:340px;margin:0 auto 0.85rem;padding:0.55rem 0.75rem;border-radius:10px;background:rgba(15,23,42,0.72);border:1px solid var(--ss-border);text-align:left;">
+              <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:0.25rem;">
+                <strong>🐉 ${esc(cLabel)} (St.${cSlot.stage}/5)</strong>
+                <span style="color:#fde047;font-weight:700;">${cSlot.xp} EXP (${cEvo.progressPct}%)</span>
+              </div>
+              <div class="ss-bar-track" style="height:8px;"><div class="ss-bar-fill" style="width:${cEvo.progressPct}%"></div></div>
+            </div>
+          ` : ""}
+          <div style="display:flex;justify-content:center;gap:0.55rem;flex-wrap:wrap;">
+            <button type="button" class="ss-btn ss-btn--gold" data-nav-go="hub">🐉 Return to Creature Sanctuary</button>
             <button type="button" class="ss-btn ss-btn--teal" id="qc-retry">New Unseen Sprint</button>
-            <button type="button" class="ss-btn ss-btn--gold" data-exp-mode="primary">Level Up: Primary Source Detective (1.5x EXP) &rarr;</button>
+            <button type="button" class="ss-btn ss-btn--ghost" data-mission-mode="primary">Primary Source Detective (1.5x EXP) &rarr;</button>
           </div>
         </div>
       `;
@@ -1158,7 +1435,7 @@ function renderExpActivityPanel() {
             <span class="ss-badge ss-badge--bloom">Bloom L${q.bloom_level}</span>
             <span class="ss-badge ss-badge--c3">C3 ${esc(q.c3_dimension)}</span>
             ${state.qcCombo >= 2 ? `<span class="ss-combo-pill">🔥 ${state.qcCombo}x COMBO!</span>` : ""}
-            ${state.expIsBounty ? `<span class="ss-badge" style="border-color:#facc15;color:#fde047;">🎯 Bounty +50 Coins</span>` : ""}
+            ${state.missionIsBounty ? `<span class="ss-badge" style="border-color:#facc15;color:#fde047;">🎯 Bounty +50 Coins</span>` : ""}
           </div>
           <span style="font-size:0.8rem;color:var(--ss-muted);">Q ${state.qcIdx + 1} / ${list.length} · Keys 1–4</span>
         </div>
@@ -1206,8 +1483,8 @@ function renderExpActivityPanel() {
   }
 
   /* 2. STUDY DECKS */
-  if (state.expMode === "deck") {
-    const deck = STUDY_DECKS.find((d) => d.domain_id === state.expDomain) || STUDY_DECKS[0];
+  if (state.missionMode === "deck") {
+    const deck = STUDY_DECKS.find((d) => d.domain_id === state.missionDomain) || STUDY_DECKS[0];
     const buckets = state.profile.studyProgress?.deckBuckets || {};
     const safeIdx = ((state.deckIdx % deck.cards.length) + deck.cards.length) % deck.cards.length;
     const card = deck.cards[safeIdx];
@@ -1245,8 +1522,8 @@ function renderExpActivityPanel() {
   }
 
   /* 3. PRIMARY SOURCE DETECTIVE (Shuffled + Unseen + 1.5s Read Lock) */
-  if (state.expMode === "primary") {
-    if (!state.psdActive || state.psdActive.domain_id !== state.expDomain) {
+  if (state.missionMode === "primary") {
+    if (!state.psdActive || state.psdActive.domain_id !== state.missionDomain) {
       startPrimarySourceCase();
     }
     const item = state.psdActive;
@@ -1317,8 +1594,8 @@ function renderExpActivityPanel() {
   }
 
   /* 4. QUESTION FORGE */
-  if (state.expMode === "qforge") {
-    const domainPrompts = QUESTION_FORGE_PROMPTS.filter((q) => q.domain_id === state.expDomain);
+  if (state.missionMode === "qforge") {
+    const domainPrompts = QUESTION_FORGE_PROMPTS.filter((q) => q.domain_id === state.missionDomain);
     const qfList = domainPrompts.length ? domainPrompts : QUESTION_FORGE_PROMPTS;
     const item = qfList[state.qfIdx % Math.max(1, qfList.length)];
     const checkedCount = state.qfChecks.filter(Boolean).length;
@@ -1366,7 +1643,7 @@ function renderExpActivityPanel() {
   }
 
   /* 5. HARVARD PROJECT ZERO THINKING ROUTINES */
-  const routine = PROJECT_ZERO_ROUTINES.find((r) => r.domain_id === state.expDomain) || PROJECT_ZERO_ROUTINES[0];
+  const routine = PROJECT_ZERO_ROUTINES.find((r) => r.domain_id === state.missionDomain) || PROJECT_ZERO_ROUTINES[0];
   const filledAll = routine.steps.every((st) => (state.pzInputs[st.key] || "").trim().length >= 8);
 
   return `
@@ -1430,20 +1707,20 @@ function renderGeoSmartPortalCard() {
   `;
 }
 
-function renderExpZone() {
-  const isGeoPortal = state.expDomain === "geo";
+function renderTrainingMissions() {
+  const isGeoPortal = state.missionDomain === "geo";
   const activityHtml = isGeoPortal ? renderGeoSmartPortalCard() : renderExpActivityPanel();
   const bloomHtml = renderBloomsPyramidWidget();
   const studentGrade = state.profile?.grade === "AP" ? "12" : (state.profile?.grade || "6");
-  const isMixAll = state.expGrade === "All";
+  const isMixAll = state.missionGrade === "All";
   return `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
       <div>
-        <span class="ss-kicker">Practice Studio · ${isMixAll ? "All Grades Mix (+25% EXP)" : `Grade ${esc(state.expGrade || studentGrade)}`}</span>
+        <span class="ss-kicker">Standards Missions · ${isMixAll ? "All Grades Mix (+25% EXP)" : `Grade ${esc(state.missionGrade || studentGrade)}`}</span>
         <h2 class="ss-title" style="margin:0;">Social Studies Practice</h2>
       </div>
       <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
-        <button type="button" class="ss-chip ${isMixAll ? "is-active" : ""}" data-exp-grade="${isMixAll ? studentGrade : "All"}" title="Mix questions from Grades 6-12 for +25% Bonus EXP">
+        <button type="button" class="ss-chip ${isMixAll ? "is-active" : ""}" data-mission-grade="${isMixAll ? studentGrade : "All"}" title="Mix questions from Grades 6-12 for +25% Bonus EXP">
           ${isMixAll ? `✓ Mixing All Grades (+25% EXP)` : `🔥 Challenge All Grades (+25% EXP)`}
         </button>
       </div>
@@ -1451,7 +1728,7 @@ function renderExpZone() {
 
     <div class="ss-chip-row" style="margin-bottom:0.55rem;">
       ${SS_DOMAINS.map((d) => `
-        <button type="button" class="ss-chip ${state.expDomain === d.id ? "is-active" : ""}" data-exp-domain="${d.id}">
+        <button type="button" class="ss-chip ${state.missionDomain === d.id ? "is-active" : ""}" data-mission-domain="${d.id}">
           ${d.icon} ${esc(d.shortName)}${d.id === "geo" ? " → Map" : ""}
         </button>
       `).join("")}
@@ -1464,11 +1741,11 @@ function renderExpZone() {
       </div>
     ` : `
       <div class="ss-chip-row" style="margin-bottom:0.75rem;">
-        <button type="button" class="ss-chip ${state.expMode === "quickcheck" ? "is-active" : ""}" data-exp-mode="quickcheck">⚡ Quick Check</button>
-        <button type="button" class="ss-chip ${state.expMode === "deck" ? "is-active" : ""}" data-exp-mode="deck">🗂️ Flashcards</button>
-        <button type="button" class="ss-chip ${state.expMode === "primary" ? "is-active" : ""}" data-exp-mode="primary">🔎 Primary Source</button>
-        <button type="button" class="ss-chip ${state.expMode === "qforge" ? "is-active" : ""}" data-exp-mode="qforge">⚒️ Question Forge</button>
-        <button type="button" class="ss-chip ${state.expMode === "routine" ? "is-active" : ""}" data-exp-mode="routine">💡 Project Zero</button>
+        <button type="button" class="ss-chip ${state.missionMode === "quickcheck" ? "is-active" : ""}" data-mission-mode="quickcheck">⚡ Quick Check</button>
+        <button type="button" class="ss-chip ${state.missionMode === "deck" ? "is-active" : ""}" data-mission-mode="deck">🗂️ Flashcards</button>
+        <button type="button" class="ss-chip ${state.missionMode === "primary" ? "is-active" : ""}" data-mission-mode="primary">🔎 Primary Source</button>
+        <button type="button" class="ss-chip ${state.missionMode === "qforge" ? "is-active" : ""}" data-mission-mode="qforge">⚒️ Question Forge</button>
+        <button type="button" class="ss-chip ${state.missionMode === "routine" ? "is-active" : ""}" data-mission-mode="routine">💡 Project Zero</button>
       </div>
 
       <div class="ss-geo-layout">
@@ -2204,7 +2481,7 @@ async function openClassicGeoOverlay() {
 
 async function ensureBossDataLoaded() {
   if (!window.VCS_BOSS_DATA) {
-    await loadClassicScript("data-bosses.js?v=1").catch(() => {});
+    await loadClassicScript("data-bosses.js?v=28").catch(() => {});
   }
 }
 
@@ -2231,7 +2508,6 @@ function render() {
   const calmOn = fxStage.governor.calmFx;
   const isObsidian = (p.theme || "vibrant-arcane") === "obsidian-vanguard";
   const streakCls = (p.streak || 0) >= 10 ? "ss-streak--mythic" : (p.streak || 0) >= 5 ? "ss-streak--blaze" : (p.streak || 0) >= 3 ? "ss-streak--hot" : "";
-  const isVcsOverlay = (p.schoolOverlay || "VCS") === "VCS";
   const syncStatus = getOfflineQueueStatus();
 
   fxStage.setMood(computeFocusMood());
@@ -2239,11 +2515,11 @@ function render() {
 
   let bodyHtml = "";
   if (state.tab === "hub") bodyHtml = renderCommandHub();
-  else if (state.tab === "exp") bodyHtml = renderExpZone();
+  else if (state.tab === "missions") bodyHtml = renderTrainingMissions();
   else if (state.tab === "ap") bodyHtml = `<div id="ss-ap-mount"></div>`;
   else if (state.tab === "geo") bodyHtml = `<div id="ss-geo-mount"></div>`;
   else if (state.tab === "sanctum") bodyHtml = renderCreatureSanctum();
-  else if (state.tab === "bosses") bodyHtml = `<div id="ss-boss-mount"><p style="color:var(--ss-muted);">Summoning Disciplinary Guardians...</p></div>`;
+  else if (state.tab === "bosses") bodyHtml = `<div id="ss-boss-mount"><p style="color:var(--ss-muted);">Summoning VCS Faculty Guardians...</p></div>`;
   else bodyHtml = renderTrophyAndShop();
 
   root.innerHTML = `
@@ -2252,7 +2528,7 @@ function render() {
         <span style="font-size:1.35rem;" aria-hidden="true">🐢</span>
         <div>
           <h1 class="ss-brand-title" aria-label="Vermont Creature School"><span class="ss-brand-full">Vermont Creature School</span><span class="ss-brand-short" aria-hidden="true">VCS</span></h1>
-          <span class="ss-brand-sub">${isVcsOverlay ? "VCS" : "National"} · ${esc(p.displayName)}</span>
+          <span class="ss-brand-sub">VCS Scholar · ${esc(p.displayName)}</span>
         </div>
       </div>
       <div class="ss-hud-bar" style="flex-wrap:nowrap;">
@@ -2271,14 +2547,10 @@ function render() {
         </div>
 
         <div class="ss-tools-wrap">
-          <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-tools-toggle" aria-expanded="${Boolean(state.toolsMenuOpen)}" aria-controls="ss-tools-popover" title="Settings, Audio, Overlay &amp; Teacher Tools">
+          <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-tools-toggle" aria-expanded="${Boolean(state.toolsMenuOpen)}" aria-controls="ss-tools-popover" title="Settings, Audio &amp; Teacher Tools">
             ⚙️ <span class="ss-hud-hide-sm">Menu</span>${syncStatus.pendingCount > 0 ? " 📡" : ""}
           </button>
           <div id="ss-tools-popover" class="ss-tools-popover" ${state.toolsMenuOpen ? "" : "hidden"}>
-            <div class="ss-tools-row">
-              <span>Curriculum View</span>
-              <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-overlay-toggle">${isVcsOverlay ? "🌲 VCS Overlay" : "🌐 National"}</button>
-            </div>
             <div class="ss-tools-row">
               <span>Visual Motion</span>
               <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="ss-calm-btn" aria-pressed="${calmOn}">${calmOn ? "🌿 Calm ON" : "✨ Full FX"}</button>
@@ -2312,12 +2584,12 @@ function render() {
 
     <nav class="ss-nav" aria-label="Primary Navigation">
       <button type="button" class="ss-nav-btn ${state.tab === "hub" ? "is-active" : ""}" data-nav-go="hub">🏠 Home</button>
-      <button type="button" class="ss-nav-btn ${state.tab === "exp" ? "is-active" : ""}" data-nav-go="exp">📚 Practice</button>
-      <button type="button" class="ss-nav-btn ${state.tab === "geo" ? "is-active" : ""}" data-nav-go="geo">🌍 World Map</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "missions" ? "is-active" : ""}" data-nav-go="missions">📚 Missions</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "geo" ? "is-active" : ""}" data-nav-go="geo">🌍 GeoZone</button>
       <button type="button" class="ss-nav-btn ${state.tab === "ap" ? "is-active" : ""}" data-nav-go="ap">🎓 AP Studio</button>
       <button type="button" class="ss-nav-btn ${state.tab === "sanctum" ? "is-active" : ""}" data-nav-go="sanctum">🐉 Creatures</button>
       <button type="button" class="ss-nav-btn ${state.tab === "bosses" ? "is-active" : ""}" data-nav-go="bosses">⚔️ Bosses</button>
-      <button type="button" class="ss-nav-btn ${state.tab === "trophy-shop" ? "is-active" : ""}" data-nav-go="trophy-shop">🏆 Rewards &amp; Shop</button>
+      <button type="button" class="ss-nav-btn ${state.tab === "trophy-shop" ? "is-active" : ""}" data-nav-go="trophy-shop">🏆 Trophies &amp; Shop</button>
     </nav>
 
     <main class="ss-main">${bodyHtml}</main>
@@ -2325,7 +2597,7 @@ function render() {
       <span>Vermont Creature School · Grades 6–12 &amp; AP Social Studies (<strong>vcswill.com</strong>)</span>
       <span style="display:flex;gap:1rem;flex-wrap:wrap;">
         <a href="classroom.html">Class Projector</a>
-        <span>Zero-PII (${esc(p.cohort || "VCS")}) · Public Domain &amp; Open Access OER</span>
+        <span>Vermont Commons School Scholars · State &amp; Federal Standards</span>
       </span>
     </footer>
     ${renderTeacherDrawer()}
@@ -2347,7 +2619,7 @@ function render() {
     btn.addEventListener("click", () => {
       state.toolsMenuOpen = false;
       synthAudio.playClick();
-      state.expIsBounty = false;
+      state.missionIsBounty = false;
       if (btn.dataset.navGo === "sanctum") {
         state.sanctumCreatureId = state.profile.activeCreatureId || "geo";
       }
@@ -2360,7 +2632,7 @@ function render() {
     const nextGrade = String(e.target.value);
     if (!VALID_GRADES.includes(nextGrade)) return;
     state.profile.grade = nextGrade;
-    state.expGrade = nextGrade === "AP" ? "12" : nextGrade;
+    state.missionGrade = nextGrade === "AP" ? "12" : nextGrade;
     state.profile.theme = ["9", "10", "11", "12", "AP"].includes(nextGrade) ? "obsidian-vanguard" : "vibrant-arcane";
     applyTheme(state.profile.theme);
     saveSessionLocal(state.profile);
@@ -2371,25 +2643,11 @@ function render() {
       return;
     }
     loadGradeShard(nextGrade).catch(() => {});
-    if (state.tab === "exp") {
-      if (state.expMode === "quickcheck") startQuickCheckRound();
-      if (state.expMode === "primary") startPrimarySourceCase();
+    if (state.tab === "missions") {
+      if (state.missionMode === "quickcheck") startQuickCheckRound();
+      if (state.missionMode === "primary") startPrimarySourceCase();
     }
     showToast(`Switched active track to Grade ${nextGrade}`);
-    render();
-  });
-
-  /* Persistent School Overlay Toggle (VCS <-> National Standard) */
-  root.querySelector("#ss-overlay-toggle")?.addEventListener("click", () => {
-    const nextOverlay = (state.profile.schoolOverlay || "VCS") === "VCS" ? "NATIONAL" : "VCS";
-    state.profile.schoolOverlay = nextOverlay;
-    saveSessionLocal(state.profile);
-    bufferStudentProgress(state.profile);
-    if (state.tab === "exp") {
-      if (state.expMode === "quickcheck") startQuickCheckRound();
-      if (state.expMode === "primary") startPrimarySourceCase();
-    }
-    showToast(nextOverlay === "VCS" ? "🌲 Vermont Commons School Overlay Active" : "🌐 National Standard View Active");
     render();
   });
 
@@ -2535,21 +2793,156 @@ function render() {
   root.querySelector("#hub-warmup-btn")?.addEventListener("click", () => {
     const activeDom = state.profile.activeCreatureId || "geo";
     if (activeDom === "geo") {
-      state.geoPreset = { pillar: "daily" };
+      /* Phase 3/4: GeoZone launches directly onto the Interactive World Map */
+      state.geoPreset = { pillar: "atlas", flavor: "find" };
       navigateTab("geo");
       return;
     }
-    state.expDomain = activeDom;
-    state.expMode = "quickcheck";
-    state.expIsBounty = false;
+    state.missionDomain = activeDom;
+    state.missionMode = "quickcheck";
+    state.missionIsBounty = false;
     startQuickCheckRound();
-    navigateTab("exp");
+    navigateTab("missions");
+  });
+
+  root.querySelectorAll("[data-hub-panel]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextPanel = btn.dataset.hubPanel;
+      if (["missions", "creatures", "loadout", "bragging"].includes(nextPanel)) {
+        state.hubPanel = nextPanel;
+        synthAudio.playClick();
+        render();
+      }
+    });
+  });
+
+  root.querySelectorAll("[data-hub-launch-mission]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [dest, sub] = (btn.dataset.hubLaunchMission || "").split(":");
+      const activeDom = state.profile.activeCreatureId || "civics";
+      synthAudio.playClick();
+      if (dest === "geo") {
+        state.geoPreset = { pillar: "atlas", flavor: "find" };
+        navigateTab("geo");
+      } else if (dest === "skills") {
+        state.trophyShopSub = "skills";
+        navigateTab("trophy-shop");
+      } else if (dest === "bosses") {
+        navigateTab("bosses");
+      } else if (dest === "missions") {
+        state.missionDomain = activeDom === "geo" ? "civics" : activeDom;
+        state.missionMode = sub || "quickcheck";
+        state.missionIsBounty = false;
+        if (state.missionMode === "quickcheck") startQuickCheckRound();
+        else if (state.missionMode === "primary") startPrimarySourceCase();
+        navigateTab("missions");
+      }
+    });
+  });
+
+  root.querySelector("#hub-open-shop")?.addEventListener("click", () => {
+    state.trophyShopSub = "shop";
+    synthAudio.playClick();
+    navigateTab("trophy-shop");
+  });
+  root.querySelector("#hub-open-trophies")?.addEventListener("click", () => {
+    state.trophyShopSub = "trophy";
+    synthAudio.playClick();
+    navigateTab("trophy-shop");
+  });
+
+  root.querySelector("#hub-evolve-burst")?.addEventListener("click", () => {
+    const stageRect = root.querySelector(".ss-creature-stage")?.getBoundingClientRect();
+    const cx = stageRect ? stageRect.left + stageRect.width * 0.5 : window.innerWidth * 0.35;
+    const cy = stageRect ? stageRect.top + stageRect.height * 0.42 : window.innerHeight * 0.42;
+    window.VCS_CREATURE_ENGINE?.playSfx("evolve");
+    fxStage.triggerEvolutionBurst(cx, cy);
+    window.VCS_CREATURE_CANVAS_REGISTRY?.triggerAllEvolve(root);
+    const cId = state.profile.activeCreatureId || "geo";
+    const cSlot = state.profile.creatures?.[cId];
+    const disp = cSlot ? getCompanionLabel(cId, cSlot) : "Companion";
+    showToast(`✨ ${disp} radiates Stage ${cSlot?.stage || 1} Evolution Resonance!`);
+  });
+
+  root.querySelectorAll("[data-hub-branch]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cId = state.profile.activeCreatureId || "geo";
+      const cSlot = state.profile.creatures?.[cId];
+      if (!cSlot || (cSlot.stage || 1) < 4) return;
+      cSlot.branch = btn.dataset.hubBranch === "B" ? "B" : "A";
+      const stageRect = root.querySelector(".ss-creature-stage")?.getBoundingClientRect();
+      const cx = stageRect ? stageRect.left + stageRect.width * 0.5 : window.innerWidth * 0.35;
+      const cy = stageRect ? stageRect.top + stageRect.height * 0.42 : window.innerHeight * 0.42;
+      window.VCS_CREATURE_ENGINE?.playSfx("evolve");
+      fxStage.triggerEvolutionBurst(cx, cy);
+      window.VCS_CREATURE_CANVAS_REGISTRY?.triggerAllEvolve(root);
+      saveSessionLocal(state.profile);
+      bufferStudentProgress(state.profile);
+      showToast(`🌟 Evolved into ${getCompanionLabel(cId, cSlot)}!`);
+      render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
+    });
+  });
+
+  root.querySelectorAll("[data-hub-buy-perk]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const catalog = window.VCS_CREATURE_ENGINE?.SHOP_CATALOG || [];
+      const item = catalog.find((x) => x.id === btn.dataset.hubBuyPerk);
+      if (!item || !item.perkKey || (state.profile.coins || 0) < item.cost) return;
+      state.profile.coins -= item.cost;
+      state.profile.perks = state.profile.perks || {};
+      state.profile.perks[item.perkKey] = (state.profile.perks[item.perkKey] || 0) + 1;
+      window.VCS_CREATURE_ENGINE?.playSfx("purchase");
+      saveSessionLocal(state.profile);
+      bufferStudentProgress(state.profile);
+      showToast(`⚡ Equipped +1 ${item.name}!`);
+      render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
+    });
+  });
+
+  root.querySelectorAll("[data-hub-equip]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const catalog = window.VCS_CREATURE_ENGINE?.SHOP_CATALOG || [];
+      const item = catalog.find((x) => x.id === btn.dataset.hubEquip);
+      if (!item) return;
+      const cId = state.profile.activeCreatureId || "geo";
+      const cSlot = state.profile.creatures?.[cId];
+      if (!cSlot) return;
+      if (item.slot === "frame") {
+        state.profile.activeFrame = state.profile.activeFrame === item.id ? null : item.id;
+      } else {
+        cSlot.equipped = cSlot.equipped || {};
+        cSlot.equipped[item.slot] = cSlot.equipped[item.slot] === item.id ? null : item.id;
+      }
+      window.VCS_CREATURE_ENGINE?.playSfx("click");
+      saveSessionLocal(state.profile);
+      bufferStudentProgress(state.profile);
+      render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
+    });
+  });
+
+  root.querySelectorAll("[data-hub-equip-relic]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cId = state.profile.activeCreatureId || "geo";
+      const cSlot = state.profile.creatures?.[cId];
+      if (!cSlot) return;
+      const rid = btn.dataset.hubEquipRelic;
+      cSlot.equippedRelic = cSlot.equippedRelic === rid ? null : rid;
+      window.VCS_CREATURE_ENGINE?.playSfx("click");
+      saveSessionLocal(state.profile);
+      bufferStudentProgress(state.profile);
+      render();
+      flushStudentProgress(state.profile, "shop_or_evolution").catch(() => {});
+    });
   });
 
   root.querySelector("#hub-switch-creature")?.addEventListener("change", (e) => {
     const nextId = e.target.value;
     if (state.profile.creatures?.[nextId]) {
       state.profile.activeCreatureId = nextId;
+      saveSessionLocal(state.profile);
       bufferStudentProgress(state.profile);
       render();
     }
@@ -2558,6 +2951,7 @@ function render() {
   root.querySelectorAll("[data-switch-creature]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.profile.activeCreatureId = btn.dataset.switchCreature;
+      saveSessionLocal(state.profile);
       bufferStudentProgress(state.profile);
       render();
     });
@@ -2566,9 +2960,11 @@ function render() {
   root.querySelectorAll("[data-dq-launch]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const [tab, mode] = btn.dataset.dqLaunch.split(":");
-      if (tab === "exp") {
-        state.expMode = mode;
+      if (tab === "missions") {
+        state.missionMode = mode;
         if (mode === "quickcheck") startQuickCheckRound();
+      } else if (tab === "geo") {
+        state.geoPreset = { pillar: "atlas", flavor: "find" };
       }
       navigateTab(tab);
     });
@@ -2581,43 +2977,43 @@ function render() {
         state.geoPreset = { pillar: "atlas", flavor: "find", repairWeakSpots: true };
         navigateTab("geo");
       } else {
-        state.expDomain = dId;
-        state.expMode = mode;
-        state.expIsBounty = true;
+        state.missionDomain = dId;
+        state.missionMode = mode;
+        state.missionIsBounty = true;
         if (mode === "quickcheck") startQuickCheckRound();
-        navigateTab("exp");
+        navigateTab("missions");
       }
     });
   });
 
-  /* EXP Zone events */
-  root.querySelectorAll("[data-exp-domain]").forEach((btn) => {
+  /* Standards Missions events */
+  root.querySelectorAll("[data-mission-domain]").forEach((btn) => {
     btn.addEventListener("click", () => {
       clearPrimaryLockTimer();
-      state.expDomain = btn.dataset.expDomain;
+      state.missionDomain = btn.dataset.missionDomain;
       state.deckIdx = 0; state.deckFlipped = false;
       state.qfIdx = 0; state.qfSubmitted = false; state.qfText = ""; state.qfChecks = [false, false, false, false];
       state.pzSubmitted = false; state.pzInputs = {};
       startQuickCheckRound();
-      if (state.expMode === "primary") startPrimarySourceCase();
+      if (state.missionMode === "primary") startPrimarySourceCase();
       render();
     });
   });
 
-  root.querySelectorAll("[data-exp-grade]").forEach((btn) => {
+  root.querySelectorAll("[data-mission-grade]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.expGrade = btn.dataset.expGrade;
+      state.missionGrade = btn.dataset.missionGrade;
       startQuickCheckRound();
       render();
     });
   });
 
-  root.querySelectorAll("[data-exp-mode]").forEach((btn) => {
+  root.querySelectorAll("[data-mission-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
       clearPrimaryLockTimer();
-      state.expMode = btn.dataset.expMode;
-      if (state.expMode === "quickcheck") startQuickCheckRound();
-      if (state.expMode === "primary") startPrimarySourceCase();
+      state.missionMode = btn.dataset.missionMode;
+      if (state.missionMode === "quickcheck") startQuickCheckRound();
+      if (state.missionMode === "primary") startPrimarySourceCase();
       render();
     });
   });
@@ -2625,12 +3021,12 @@ function render() {
   root.querySelectorAll("[data-bloom-tier], [data-bloom-verb]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const lv = Number(btn.dataset.bloomTier || btn.dataset.bloomVerb);
-      state.expBloomFilter = lv;
+      state.missionBloomFilter = lv;
       clearPrimaryLockTimer();
-      if (lv <= 2) { state.expMode = "quickcheck"; startQuickCheckRound(); }
-      else if (lv <= 4) { state.expMode = "primary"; startPrimarySourceCase(); }
-      else if (lv === 5) state.expMode = "routine";
-      else state.expMode = "qforge";
+      if (lv <= 2) { state.missionMode = "quickcheck"; startQuickCheckRound(); }
+      else if (lv <= 4) { state.missionMode = "primary"; startPrimarySourceCase(); }
+      else if (lv === 5) state.missionMode = "routine";
+      else state.missionMode = "qforge";
       render();
     });
   });
@@ -2672,7 +3068,7 @@ function render() {
       state.qcDone = true;
       const secDomains = list.flatMap((q) => q.secondary_domains || []);
       const rawSfTags = list.flatMap((q) => q.subfield_tags || []);
-      const sfTags = rawSfTags.length ? rawSfTags : getDefaultSubfieldTags(state.expDomain);
+      const sfTags = rawSfTags.length ? rawSfTags : getDefaultSubfieldTags(state.missionDomain);
       const qIds = list.map((q) => q.id).filter(Boolean);
       const maxBloom = Math.max(2, ...list.map((q) => Number(q.bloom_level) || 2));
       const mergedStandards = {};
@@ -2685,11 +3081,11 @@ function render() {
         }
       }
       const res = recordActivityCompletion(state.profile, {
-        domainId: state.expDomain,
+        domainId: state.missionDomain,
         coreDomain: list[0]?.core_domain || null,
-        activityGrade: state.expGrade === "All" ? state.profile.grade : state.expGrade,
+        activityGrade: state.missionGrade === "All" ? state.profile.grade : state.missionGrade,
         standardsAlignments: Object.keys(mergedStandards).length ? mergedStandards : null,
-        activityKey: `qc-${state.expDomain}-${state.expGrade}`,
+        activityKey: `qc-${state.missionDomain}-${state.missionGrade}`,
         activityType: "quickcheck",
         bloomLevel: maxBloom,
         c3Dimension: "D2",
@@ -2697,13 +3093,13 @@ function render() {
         totalCount: list.length,
         baseXp: 50,
         baseCoins: 30,
-        isBounty: state.expIsBounty,
+        isBounty: state.missionIsBounty,
         secondaryDomains: secDomains,
         subfieldTags: sfTags,
         questionIds: qIds,
-        challengeMode: state.expGrade === "All"
+        challengeMode: state.missionGrade === "All"
       });
-      state.expIsBounty = false;
+      state.missionIsBounty = false;
       celebrateReward(res);
       render();
       flushStudentProgress(state.profile, "activity_complete");
@@ -2728,21 +3124,21 @@ function render() {
     render();
   });
   root.querySelector("#deck-prev-btn")?.addEventListener("click", () => {
-    const deck = STUDY_DECKS.find((d) => d.domain_id === state.expDomain) || STUDY_DECKS[0];
+    const deck = STUDY_DECKS.find((d) => d.domain_id === state.missionDomain) || STUDY_DECKS[0];
     state.deckIdx = (((state.deckIdx - 1) % deck.cards.length) + deck.cards.length) % deck.cards.length;
     state.deckFlipped = false;
     synthAudio.playClick();
     render();
   });
   root.querySelector("#deck-next-btn")?.addEventListener("click", () => {
-    const deck = STUDY_DECKS.find((d) => d.domain_id === state.expDomain) || STUDY_DECKS[0];
+    const deck = STUDY_DECKS.find((d) => d.domain_id === state.missionDomain) || STUDY_DECKS[0];
     state.deckIdx = (state.deckIdx + 1) % deck.cards.length;
     state.deckFlipped = false;
     synthAudio.playClick();
     render();
   });
   root.querySelector("#deck-mark-learning")?.addEventListener("click", () => {
-    const deck = STUDY_DECKS.find((d) => d.domain_id === state.expDomain) || STUDY_DECKS[0];
+    const deck = STUDY_DECKS.find((d) => d.domain_id === state.missionDomain) || STUDY_DECKS[0];
     const safeIdx = ((state.deckIdx % deck.cards.length) + deck.cards.length) % deck.cards.length;
     const card = deck.cards[safeIdx];
     state.profile.studyProgress.deckBuckets[card.id] = "learning";
@@ -2752,16 +3148,16 @@ function render() {
     render();
   });
   root.querySelector("#deck-mark-mastered")?.addEventListener("click", async () => {
-    const deck = STUDY_DECKS.find((d) => d.domain_id === state.expDomain) || STUDY_DECKS[0];
+    const deck = STUDY_DECKS.find((d) => d.domain_id === state.missionDomain) || STUDY_DECKS[0];
     const safeIdx = ((state.deckIdx % deck.cards.length) + deck.cards.length) % deck.cards.length;
     const card = deck.cards[safeIdx];
     state.profile.studyProgress.deckBuckets[card.id] = "mastered";
     const res = recordActivityCompletion(state.profile, {
-      domainId: state.expDomain,
-      activityGrade: state.expGrade === "All" ? state.profile.grade : state.expGrade,
+      domainId: state.missionDomain,
+      activityGrade: state.missionGrade === "All" ? state.profile.grade : state.missionGrade,
       activityKey: `deck-${card.id}`, activityType: "deck",
       bloomLevel: 1, c3Dimension: "D2", rightCount: 1, totalCount: 1, baseXp: 15, baseCoins: 8,
-      subfieldTags: getDefaultSubfieldTags(state.expDomain)
+      subfieldTags: getDefaultSubfieldTags(state.missionDomain)
     });
     celebrateReward(res);
     state.deckIdx = (safeIdx + 1) % deck.cards.length;
@@ -2800,16 +3196,16 @@ function render() {
       state.psdAnswered = ci;
       const ok = ci === item.answerIndex;
       const res = recordActivityCompletion(state.profile, {
-        domainId: state.expDomain,
+        domainId: state.missionDomain,
         coreDomain: item.core_domain || null,
-        activityGrade: state.expGrade === "All" ? state.profile.grade : state.expGrade,
+        activityGrade: state.missionGrade === "All" ? state.profile.grade : state.missionGrade,
         standardsAlignments: item.standards_alignments || null,
         activityKey: item.id, activityType: "primary",
         bloomLevel: item.bloom_level || 4, c3Dimension: "D3", rightCount: ok ? 1 : 0, totalCount: 1,
-        baseXp: 65, baseCoins: 35, isBounty: state.expIsBounty,
-        subfieldTags: (item.subfield_tags && item.subfield_tags.length) ? item.subfield_tags : getDefaultSubfieldTags(state.expDomain)
+        baseXp: 65, baseCoins: 35, isBounty: state.missionIsBounty,
+        subfieldTags: (item.subfield_tags && item.subfield_tags.length) ? item.subfield_tags : getDefaultSubfieldTags(state.missionDomain)
       });
-      state.expIsBounty = false;
+      state.missionIsBounty = false;
       celebrateReward(res);
       render();
       flushStudentProgress(state.profile, "activity_complete");
@@ -2845,17 +3241,17 @@ function render() {
     if (state.qfSubmitted) return;
     state.qfSubmitted = true;
     state.profile.studyProgress.forgedQuestions = [
-      { domain: state.expDomain, text: state.qfText.trim(), ts: new Date().toISOString() },
+      { domain: state.missionDomain, text: state.qfText.trim(), ts: new Date().toISOString() },
       ...(state.profile.studyProgress.forgedQuestions || [])
     ].slice(0, 20);
     const res = recordActivityCompletion(state.profile, {
-      domainId: state.expDomain,
+      domainId: state.missionDomain,
       coreDomain: "Inquiry & Skills",
-      activityGrade: state.expGrade === "All" ? state.profile.grade : state.expGrade,
+      activityGrade: state.missionGrade === "All" ? state.profile.grade : state.missionGrade,
       standardsAlignments: { c3: ["D1.1.6-8", "D1.1.9-12"] },
-      activityKey: `qf-${state.expDomain}-${state.qfIdx}`, activityType: "qforge",
+      activityKey: `qf-${state.missionDomain}-${state.qfIdx}`, activityType: "qforge",
       bloomLevel: 6, c3Dimension: "D1", rightCount: 1, totalCount: 1, baseXp: 60, baseCoins: 40,
-      subfieldTags: getDefaultSubfieldTags(state.expDomain)
+      subfieldTags: getDefaultSubfieldTags(state.missionDomain)
     });
     celebrateReward(res);
     render();
@@ -2871,28 +3267,28 @@ function render() {
   root.querySelectorAll("[data-pz-key]").forEach((ta) => {
     ta.addEventListener("input", () => {
       state.pzInputs[ta.dataset.pzKey] = ta.value;
-      const routine = PROJECT_ZERO_ROUTINES.find((r) => r.domain_id === state.expDomain) || PROJECT_ZERO_ROUTINES[0];
+      const routine = PROJECT_ZERO_ROUTINES.find((r) => r.domain_id === state.missionDomain) || PROJECT_ZERO_ROUTINES[0];
       const btn = root.querySelector("#pz-submit-btn");
       if (btn) btn.disabled = !routine.steps.every((st) => (state.pzInputs[st.key] || "").trim().length >= 8);
     });
   });
   root.querySelector("#pz-submit-btn")?.addEventListener("click", () => {
     if (state.pzSubmitted) return;
-    const routine = PROJECT_ZERO_ROUTINES.find((r) => r.domain_id === state.expDomain) || PROJECT_ZERO_ROUTINES[0];
+    const routine = PROJECT_ZERO_ROUTINES.find((r) => r.domain_id === state.missionDomain) || PROJECT_ZERO_ROUTINES[0];
     state.pzSubmitted = true;
     state.profile.studyProgress.savedRoutines = [
-      { id: routine.id, name: routine.routineName, domain: state.expDomain, responses: { ...state.pzInputs }, ts: new Date().toISOString() },
+      { id: routine.id, name: routine.routineName, domain: state.missionDomain, responses: { ...state.pzInputs }, ts: new Date().toISOString() },
       ...(state.profile.studyProgress.savedRoutines || [])
     ].slice(0, 20);
     const res = recordActivityCompletion(state.profile, {
-      domainId: state.expDomain,
+      domainId: state.missionDomain,
       coreDomain: "Inquiry & Skills",
-      activityGrade: state.expGrade === "All" ? state.profile.grade : state.expGrade,
+      activityGrade: state.missionGrade === "All" ? state.profile.grade : state.missionGrade,
       standardsAlignments: { c3: ["D3.3.6-8", "D3.3.9-12"] },
       activityKey: routine.id, activityType: "routine",
       bloomLevel: routine.bloom_level || 5, c3Dimension: routine.c3_dimension || "D3",
       rightCount: 1, totalCount: 1, baseXp: 60, baseCoins: 40,
-      subfieldTags: getDefaultSubfieldTags(state.expDomain)
+      subfieldTags: getDefaultSubfieldTags(state.missionDomain)
     });
     celebrateReward(res);
     render();
@@ -2948,7 +3344,7 @@ function render() {
     btn.addEventListener("click", () => {
       const k = btn.dataset.geoPortalPreset;
       if (k === "daily") state.geoPreset = { pillar: "daily" };
-      else if (k === "expedition") state.geoPreset = { pillar: "expedition", expMode: "silhouette" };
+      else if (k === "expedition") state.geoPreset = { pillar: "expedition", expeditionMode: "silhouette" };
       else if (k === "needs_work") state.geoPreset = { pillar: "atlas", flavor: "find", repairWeakSpots: true };
       else if (k === "vermont") state.geoPreset = { pillar: "atlas", flavor: "vermont" };
       else if (k === "relic") state.geoPreset = { pillar: "relic" };
@@ -2968,7 +3364,7 @@ function render() {
     }
   });
 
-  /* GEO Zone Mount */
+  /* GEO Zone Mount (Defaults to Interactive World Map with Permanent ISO-3 Country Illumination) */
   if (state.tab === "geo") {
     const geoHost = root.querySelector("#ss-geo-mount");
     const presetToUse = state.geoPreset || null;
@@ -2981,8 +3377,8 @@ function render() {
         const res = recordActivityCompletion(state.profile, {
           domainId: "geo",
           coreDomain: "Geography",
-          activityGrade: state.profile.grade || "6",
-          standardsAlignments: { ngs: ["NGS.1", "NGS.3"], c3: ["D2.Geo.1.6-8", "D2.Geo.2.9-12"] },
+          activityGrade: state.profile.grade || "8",
+          standardsAlignments: payload.standardsAlignments || { ngs: ["NGS.1", "NGS.3"], c3: ["D2.Geo.1.6-8", "D2.Geo.2.9-12"], overlay_standards: { VT: ["VT-AOE.6-8.GEO"] } },
           activityKey: payload.activityKey,
           activityType: "geo",
           bloomLevel: payload.bloomLevel || 3,
@@ -2992,11 +3388,15 @@ function render() {
           baseXp: payload.baseXp || 45,
           baseCoins: payload.baseCoins || 25,
           biomeUnlock: payload.biomeUnlock,
+          completedContinents: payload.completedContinents || [],
           subfieldTags: getDefaultSubfieldTags("geo")
         });
+        /* Atomic immediate persistence across localStorage, offline vault, and Firebase */
+        saveSessionLocal(state.profile);
+        bufferStudentProgress(state.profile);
         celebrateReward(res);
         syncHudPills();
-        flushStudentProgress(state.profile, "activity_complete").catch(() => {});
+        flushStudentProgress(state.profile, "geo_illuminate").catch(() => {});
       },
       onLaunchClassicGeo: openClassicGeoOverlay,
       onOpenSanctum: (id) => { state.sanctumSub = "lineages"; state.sanctumCreatureId = id; navigateTab("sanctum"); }
@@ -3397,20 +3797,20 @@ async function boot() {
     }
     if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
 
-    if (state.tab === "exp") {
-      if (state.expMode === "quickcheck") {
+    if (state.tab === "missions") {
+      if (state.missionMode === "quickcheck") {
         if (["1", "2", "3", "4"].includes(e.key) && state.qcAnswered === null) {
           document.querySelector(`[data-qc-choice="${Number(e.key) - 1}"]:not(:disabled)`)?.click();
         } else if (e.key === "Enter" && state.qcAnswered !== null) {
           document.getElementById("qc-next-btn")?.click();
         }
-      } else if (state.expMode === "primary") {
+      } else if (state.missionMode === "primary") {
         if (["1", "2", "3", "4"].includes(e.key) && state.psdAnswered === null && state.psdLockRemaining <= 0) {
           document.querySelector(`[data-psd-choice="${Number(e.key) - 1}"]:not(:disabled)`)?.click();
         } else if (e.key === "Enter" && state.psdAnswered !== null) {
           document.getElementById("psd-next-btn")?.click();
         }
-      } else if (state.expMode === "deck") {
+      } else if (state.missionMode === "deck") {
         if (e.key === " ") {
           e.preventDefault();
           document.getElementById("deck-flip-card")?.click();
@@ -3460,18 +3860,20 @@ async function boot() {
     const rawSess = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(GUEST_SESSION_KEY);
     const saved = JSON.parse(rawSess || "null");
     if (saved?.isGuest && saved?.profile) {
-      state.profile = saved.profile;
-      state.expGrade = saved.profile.grade === "AP" ? "12" : (saved.profile.grade || "6");
-      state.sanctumCreatureId = saved.profile.activeCreatureId || "geo";
-      applyTheme(saved.profile.theme);
-      saveSessionLocal(saved.profile);
+      const cleanLocal = sanitizeProfile(saved.profile);
+      cleanLocal.isGuest = true;
+      state.profile = cleanLocal;
+      state.missionGrade = cleanLocal.grade === "AP" ? "12" : (cleanLocal.grade || "6");
+      state.sanctumCreatureId = cleanLocal.activeCreatureId || "geo";
+      applyTheme(cleanLocal.theme);
+      saveSessionLocal(cleanLocal);
       const hashTab = (window.location.hash || "").replace("#", "");
       state.tab = VALID_TABS.includes(hashTab) ? hashTab : "hub";
     } else if (saved?.studentId && saved?.pinHash) {
       const restored = await restoreStudentSession(saved.studentId, saved.pinHash, saved.cohort || "VCS", saved.grade || null);
       if (restored) {
         state.profile = restored;
-        state.expGrade = restored.grade === "AP" ? "12" : (restored.grade || "6");
+        state.missionGrade = restored.grade === "AP" ? "12" : (restored.grade || "6");
         state.sanctumCreatureId = restored.activeCreatureId || "geo";
         applyTheme(restored.theme);
         const hashTab = (window.location.hash || "").replace("#", "");

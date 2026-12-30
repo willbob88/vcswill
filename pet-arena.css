@@ -2,7 +2,7 @@
    VCS PET ARENA — OPERANT CONDITIONING VISUAL ENGAGEMENT SUITE (Prompt 26)
    Strictly modular CSS:
    - Every class and @keyframes is prefixed with `pa-` to prevent collisions
-     with Skills Hub cards, Cozy Farm, EXP Zone, or shared shell styles.
+     with Skills Hub cards, Cozy Farm, Training Missions, or shared shell styles.
    - Clean, documented z-index scale above #vcs-unified-header (z-index: 200):
        --pa-z-inline:  15   (inline Arena deck & pet mood overlays)
        --pa-z-badge:  250   (top-nav unread notification counter)

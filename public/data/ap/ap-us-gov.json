@@ -55,7 +55,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.CIV",
+            "VT.HSS.9-12.CIV"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -66,8 +72,9 @@
       "source_url": "https://avalon.law.yale.edu/subject_menus/fed.asp",
       "license": "Public Domain",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-us-gov",
       "unit": "Unit 1: Foundations of American Democracy",
@@ -135,7 +142,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.CIV",
+            "VT.HSS.9-12.CIV"
+          ]
+        }
       },
       "pz_routine_id": "pz-step-inside",
       "lexile_tier": "ap",
@@ -146,8 +159,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-us-gov",
       "unit": "Unit 1–2: Argument Essay (FRQ 4)",
@@ -217,7 +231,13 @@
         ],
         "ead": [
           "EAD.T4"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.CIV",
+            "VT.HSS.9-12.CIV"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "ap",
@@ -228,8 +248,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-us-gov",
       "unit": "Required SCOTUS Cases & Foundational Docs",

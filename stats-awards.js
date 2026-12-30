@@ -1556,7 +1556,7 @@ window.VCS_STATS_AWARDS = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     9. MOUNT ENTRY TRIGGERS (EXP ZONE CHAMBER + LIVE RED DOTS & BADGES)
+     9. MOUNT ENTRY TRIGGERS (TRAINING MISSIONS CHAMBER + LIVE RED DOTS & BADGES)
      ------------------------------------------------------------------------ */
   function updateAllRedDots() {
     var count = getUnclaimedAwardCount();
@@ -1597,7 +1597,7 @@ window.VCS_STATS_AWARDS = (function () {
       stripHost.appendChild(stripBtn);
     }
 
-    /* 1. Glowing "Stats & Trophies" button inside EXP Zone Command Center */
+    /* 1. Glowing "Stats & Trophies" button inside Training Missions Hub */
     var ezRankCard = document.querySelector("#ez-command-chamber .ez-rank-card");
     if (ezRankCard && !document.getElementById("sa-exp-trigger")) {
       var btn = document.createElement("button");
@@ -1611,7 +1611,7 @@ window.VCS_STATS_AWARDS = (function () {
       ezRankCard.appendChild(btn);
     }
 
-    /* 2. Compact trigger inside EXP Zone Focus Arena filter panel (pets.html?tab=exp) */
+    /* 2. Compact trigger inside Standards Training Arena filter panel (pets.html?tab=exp) */
     var expLeft = document.querySelector("#view-exp .exp-left-panel");
     if (expLeft && !document.getElementById("sa-exp-arena-trigger")) {
       var btn2 = document.createElement("button");

@@ -57,160 +57,172 @@ export const SS_CREATURES = [
     id: "geo",
     prefix: "geo",
     domainId: "geo",
-    starterName: "Pyxi-Shell",
-    archetype: "Elemental Sky-Turtle Dragon Lineage (GEO Zone Wired)",
-    magicClass: "Elemental Dragon & Sea-Beast",
+    domainLabel: "Geography & Spatial Systems",
+    standardsCode: "C3.D2.Geo · NGS.1–18 · VT-AOE.GEO",
+    starterName: "Compass-Shell",
+    archetype: "Geography & Spatial Systems Dragon Lineage (GeoZone Wired)",
+    magicClass: "Elemental Cartography Dragon",
     element: "Aether-Tide",
     magicCircle: "compass",
-    signatureMagic: "Aera Trade-Winds & Tectonic Compass Seal",
-    eclipseTitle: "Eclipse Abyssal Cartographer",
-    tooltipLore: "Honoring Vermont Creature School's flying-turtle emblem, this Elemental Dragon lineage evolves from compass-winged Pyxi-Shell into the colossal World-Tide Leviathan Dragon or Astral Monsoon Wyvern.",
+    signatureMagic: "Meridian Trade-Winds & Tectonic Compass Seal",
+    eclipseTitle: "Eclipse Abyssal Atlas Dragon",
+    tooltipLore: "Master of Geography & Spatial Systems, this winged cartography dragon evolves from Compass-Shell into Meridian-Wyrm, Atlas-Draco, and the colossal World-Tide Atlas Dragon or Astral Meridian Wyvern.",
     palette: { ink: "#0F2630", primary: "#1FA89A", shadow: "#115E6B", rim: "#A6FFEE", accent: "#F7C948", cream: "#EAFBF0" },
     geoPerks: [
-      { stage: 2, name: "Compass Pulse", desc: "Free target-zone pulse hint once per GEO Zone round." },
-      { stage: 3, name: "Trade Wind", desc: "+10% Archival Gold coin bonus on GEO Zone streaks." }
+      { stage: 2, name: "Compass Pulse", desc: "Free target-zone pulse hint once per GeoZone round." },
+      { stage: 3, name: "Trade Wind", desc: "+10% Archival Gold coin bonus on GeoZone streaks." }
     ],
     bossPerk: { name: "Cartographer's Strike", desc: "Deals 60 bonus spatial damage and reveals a geographic clue." },
     stages: [
-      { stage: 1, formId: "geo_s1", name: "Pyxi-Shell", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "geo_s2", name: "Tide-Wyrmling", reqText: "100 Geo XP + 1 GEO Zone Round" },
-      { stage: 3, formId: "geo_s3", name: "Aera-Draco", reqText: "280 Geo XP + 2 GEO Zone Rounds (Unlocks Eclipse Form)" },
-      { stage: 4, formId: "geo_s4a", name: "Branch Specialist", reqText: "540 Geo XP + Primary Source + Bloom 4" },
-      { stage: 5, formId: "geo_s5a", name: "Mythic Sovereign", reqText: "900 Geo XP + Stage 4 Branch + 3 GEO Rounds" }
+      { stage: 1, formId: "geo_s1", name: "Compass-Shell", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "geo_s2", name: "Meridian-Wyrm", reqText: "100 Geography XP + 1 GeoZone Round" },
+      { stage: 3, formId: "geo_s3", name: "Atlas-Draco", reqText: "280 Geography XP + 2 GeoZone Rounds (Unlocks Eclipse Form)" },
+      { stage: 4, formId: "geo_s4a", name: "Branch Specialist", reqText: "540 Geography XP + Primary Source + Bloom 4" },
+      { stage: 5, formId: "geo_s5a", name: "Mythic Sovereign", reqText: "900 Geography XP + Stage 4 Branch + 3 GeoZone Rounds" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "geo_s4a", s5FormId: "geo_s5a", name: "Tectonic Atlas-Wyrm", focus: "Physical Geography & Geopolitics", color: "#38BDF8", mythicName: "World-Tide Leviathan Dragon" },
-      B: { id: "B", s4FormId: "geo_s4b", s5FormId: "geo_s5b", name: "Tradewind Glider", focus: "Human Geography & Trade Networks", color: "#F7C948", mythicName: "Astral Monsoon Wyvern" }
+      A: { id: "A", s4FormId: "geo_s4a", s5FormId: "geo_s5a", name: "Tectonic Atlas-Wyrm", focus: "Physical Geography & Spatial Systems", color: "#38BDF8", mythicName: "World-Tide Atlas Dragon" },
+      B: { id: "B", s4FormId: "geo_s4b", s5FormId: "geo_s5b", name: "Meridian Trade-Glider", focus: "Human Geography & Global Networks", color: "#F7C948", mythicName: "Astral Meridian Wyvern" }
     }
   },
   {
     id: "civics",
     prefix: "civ",
     domainId: "civics",
-    starterName: "Aera-Pip",
-    archetype: "Celestial Scales & Immortal Phoenix Lineage",
-    magicClass: "Celestial Spirit & Immortal Phoenix",
+    domainLabel: "Civics & Governance",
+    standardsCode: "C3.D2.Civ · NSCG.I–V · VT-AOE.CIV",
+    starterName: "Charter-Pip",
+    archetype: "Civics & Governance Celestial Phoenix Lineage",
+    magicClass: "Constitutional Spirit & Solar Phoenix",
     element: "Solar-Justice",
     magicCircle: "zodiac",
-    signatureMagic: "Heavenly Scales Sigil & Solar Rebirth Flame",
-    eclipseTitle: "Eclipse Star-Tribune Phoenix",
-    tooltipLore: "A celestial-feathered scholar owl-griffin bearing the Golden Scales constellation, ascending into the Immortal Constitutional Phoenix or Sovereign Celestial Griffin.",
+    signatureMagic: "Quorum Scales Sigil & Charter Rebirth Flame",
+    eclipseTitle: "Eclipse Sovereign Quorum Phoenix",
+    tooltipLore: "Guardian of Civics & Governance bearing the Golden Scales constellation, ascending from Charter-Pip and Quorum-Talon into Sovereign-Gryph and the Sovereign Charter Phoenix or Celestial Quorum Griffin.",
     palette: { ink: "#1C1536", primary: "#4C3F91", shadow: "#2E2463", rim: "#DDD6FE", accent: "#FFCF4D", cream: "#F8F3E6" },
     bossPerk: { name: "Constitutional Veto", desc: "Blocks the Boss's next attack and restores +20 HP." },
     stages: [
-      { stage: 1, formId: "civ_s1", name: "Aera-Pip", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "civ_s2", name: "Libra-Talon", reqText: "100 Civics XP + 1 Quick Check" },
-      { stage: 3, formId: "civ_s3", name: "Seraph-Gryph", reqText: "280 Civics XP + 1 Project Zero Routine (Unlocks Eclipse Form)" },
+      { stage: 1, formId: "civ_s1", name: "Charter-Pip", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "civ_s2", name: "Quorum-Talon", reqText: "100 Civics XP + 1 Standards Quiz" },
+      { stage: 3, formId: "civ_s3", name: "Sovereign-Gryph", reqText: "280 Civics XP + 1 Project Zero Routine (Unlocks Eclipse Form)" },
       { stage: 4, formId: "civ_s4a", name: "Branch Specialist", reqText: "540 Civics XP + Primary Source + Bloom 4" },
       { stage: 5, formId: "civ_s5a", name: "Mythic Sovereign", reqText: "900 Civics XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "civ_s4a", s5FormId: "civ_s5a", name: "Solar Charter-Phoenix", focus: "Law & Constitutional Institutions", color: "#FFCF4D", mythicName: "Immortal Constitutional Phoenix" },
-      B: { id: "B", s4FormId: "civ_s4b", s5FormId: "civ_s5b", name: "Astral Scales-Warden", focus: "Civic Action & Democratic Voice", color: "#38BDF8", mythicName: "Sovereign Celestial Griffin" }
+      A: { id: "A", s4FormId: "civ_s4a", s5FormId: "civ_s5a", name: "Solar Charter-Phoenix", focus: "Constitutional Law & Institutions", color: "#FFCF4D", mythicName: "Sovereign Charter Phoenix" },
+      B: { id: "B", s4FormId: "civ_s4b", s5FormId: "civ_s5b", name: "Astral Quorum-Warden", focus: "Civic Participation & Democratic Rights", color: "#38BDF8", mythicName: "Celestial Quorum Griffin" }
     }
   },
   {
     id: "world_early",
     prefix: "we",
     domainId: "world_early",
-    starterName: "Ember-Kit",
-    archetype: "Nine-Tailed Spirit Fox & Storm-Kirin Lineage",
-    magicClass: "Nine-Tailed Yokai & Spirit Beast",
+    domainLabel: "World History & Ancient Civilizations",
+    standardsCode: "C3.D2.His · NCHS.WH.1–5 · VT-AOE.HIS",
+    starterName: "Chronicle-Kit",
+    archetype: "World History & Ancient Civilizations Spirit-Fox Lineage",
+    magicClass: "Nine-Tailed Chronicle Kitsune & Kirin",
     element: "Starlight-Flame",
     magicCircle: "kitsune",
-    signatureMagic: "Nine-Orb Foxfire & Astrolabe Mirage",
-    eclipseTitle: "Eclipse Moonlit Nine-Tail",
-    tooltipLore: "A radiant spirit-fox cub wreathed in astral embers, evolving into the Nine-Tailed Caliphate Kitsune or crackling Steppe Thunder-Kirin.",
+    signatureMagic: "Nine-Orb Chronicle Flame & Silk-Road Mirage",
+    eclipseTitle: "Eclipse Moonlit Chronicle-Fox",
+    tooltipLore: "Keeper of World History & Ancient Civilizations wreathed in astral embers, evolving from Chronicle-Kit and Silk-Vulpis into Epoch-Kitsune and the Astral Chronicle Kitsune or Celestial Epoch Kirin.",
     palette: { ink: "#22122B", primary: "#26468A", shadow: "#172554", rim: "#FDE68A", accent: "#F5B700", cream: "#FEF3C7" },
     bossPerk: { name: "Astrolabe Sight", desc: "Eliminates 2 wrong distractors on the current Boss question." },
     stages: [
-      { stage: 1, formId: "we_s1", name: "Ember-Kit", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "we_s2", name: "Mirage-Vulpis", reqText: "100 World (to 1500s) XP + 1 Quick Check" },
-      { stage: 3, formId: "we_s3", name: "Astrolabe-Kitsune", reqText: "280 World XP + 1 Study Deck Session (Unlocks Eclipse Form)" },
-      { stage: 4, formId: "we_s4a", name: "Branch Specialist", reqText: "540 World XP + Primary Source + Bloom 4" },
-      { stage: 5, formId: "we_s5a", name: "Mythic Sovereign", reqText: "900 World XP + Stage 4 Branch" }
+      { stage: 1, formId: "we_s1", name: "Chronicle-Kit", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "we_s2", name: "Silk-Vulpis", reqText: "100 World History XP + 1 Standards Quiz" },
+      { stage: 3, formId: "we_s3", name: "Epoch-Kitsune", reqText: "280 World History XP + 1 Flashcard Deck (Unlocks Eclipse Form)" },
+      { stage: 4, formId: "we_s4a", name: "Branch Specialist", reqText: "540 World History XP + Primary Source + Bloom 4" },
+      { stage: 5, formId: "we_s5a", name: "Mythic Sovereign", reqText: "900 World History XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "we_s4a", s5FormId: "we_s5a", name: "Starlight Nine-Tail", focus: "Golden Ages & Silk Road", color: "#F5B700", mythicName: "Astral Nine-Tailed Kitsune" },
-      B: { id: "B", s4FormId: "we_s4b", s5FormId: "we_s5b", name: "Dune-Steppe Kirin", focus: "Empires & Cross-Cultural Exchange", color: "#2DD4BF", mythicName: "Celestial Steppe Thunder-Kirin" }
+      A: { id: "A", s4FormId: "we_s4a", s5FormId: "we_s5a", name: "Starlight Chronicle-Fox", focus: "Classical Eras & Silk Road Exchange", color: "#F5B700", mythicName: "Astral Chronicle Kitsune" },
+      B: { id: "B", s4FormId: "we_s4b", s5FormId: "we_s5b", name: "Steppe Epoch-Kirin", focus: "Empires & Cross-Cultural Networks", color: "#2DD4BF", mythicName: "Celestial Epoch Kirin" }
     }
   },
   {
     id: "world_modern",
     prefix: "wm",
     domainId: "world_modern",
-    starterName: "Quill-Spark",
-    archetype: "Alchemical Machias & Aether-Wyvern Lineage",
-    magicClass: "Alchemical Machias & Sky-Wyvern",
+    domainLabel: "Modern Global History & Geopolitics",
+    standardsCode: "C3.D2.His · NCHS.WH.6–9 · VT-AOE.HIS",
+    starterName: "Codex-Spark",
+    archetype: "Modern Global History & Archive Wyvern Lineage",
+    magicClass: "Chrono-Codex Dragon & Sky-Wyvern",
     element: "Chrono-Alloy",
     magicCircle: "alchemy",
-    signatureMagic: "Alchemical Transmutation & Clockwork Surge",
-    eclipseTitle: "Eclipse Obsidian Chrono-Dragon",
-    tooltipLore: "Forged where Enlightenment ink meets living clockwork alchemy, ascending from Quill-Spark into the Chronos Aether-Dragon or Grand Alchemical Sky-Sovereign.",
+    signatureMagic: "Codex Transmutation & Enlightenment Surge",
+    eclipseTitle: "Eclipse Obsidian Codex-Dragon",
+    tooltipLore: "Forged where Enlightenment archives meet modern global networks, ascending from Codex-Spark and Conduit-Drake into Archive-Wyvern and the Chronos Codex Dragon or Grand Archival Sky-Sovereign.",
     palette: { ink: "#141933", primary: "#1E3A5F", shadow: "#0F1E36", rim: "#BAE6FD", accent: "#F97316", cream: "#E0F2FE" },
     bossPerk: { name: "Enlightenment Surge", desc: "Doubles damage on your next correct strike against the Boss." },
     stages: [
-      { stage: 1, formId: "wm_s1", name: "Quill-Spark", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "wm_s2", name: "Chrono-Drake", reqText: "100 World (1500–Present) XP + 1 Quick Check" },
-      { stage: 3, formId: "wm_s3", name: "Machias-Wyvern", reqText: "280 World XP + 1 Project Zero Routine (Unlocks Eclipse Form)" },
-      { stage: 4, formId: "wm_s4a", name: "Branch Specialist", reqText: "540 World XP + Primary Source + Bloom 4" },
-      { stage: 5, formId: "wm_s5a", name: "Mythic Sovereign", reqText: "900 World XP + Stage 4 Branch" }
+      { stage: 1, formId: "wm_s1", name: "Codex-Spark", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "wm_s2", name: "Conduit-Drake", reqText: "100 Global History XP + 1 Standards Quiz" },
+      { stage: 3, formId: "wm_s3", name: "Archive-Wyvern", reqText: "280 Global History XP + 1 Project Zero Routine (Unlocks Eclipse Form)" },
+      { stage: 4, formId: "wm_s4a", name: "Branch Specialist", reqText: "540 Global History XP + Primary Source + Bloom 4" },
+      { stage: 5, formId: "wm_s5a", name: "Mythic Sovereign", reqText: "900 Global History XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "wm_s4a", s5FormId: "wm_s5a", name: "Aether-Automaton", focus: "Ideas, Science & Revolutions", color: "#38BDF8", mythicName: "Chronos Aether-Dragon" },
-      B: { id: "B", s4FormId: "wm_s4b", s5FormId: "wm_s5b", name: "Meridian-Legion", focus: "Global Convergence & Geopolitics", color: "#F97316", mythicName: "Grand Alchemical Sky-Sovereign" }
+      A: { id: "A", s4FormId: "wm_s4a", s5FormId: "wm_s5a", name: "Aether Codex-Automaton", focus: "Scientific & Constitutional Revolutions", color: "#38BDF8", mythicName: "Chronos Codex Dragon" },
+      B: { id: "B", s4FormId: "wm_s4b", s5FormId: "wm_s5b", name: "Meridian Archive-Legion", focus: "Global Convergence & Geopolitics", color: "#F97316", mythicName: "Grand Archival Sky-Sovereign" }
     }
   },
   {
     id: "us_conflict",
     prefix: "us",
     domainId: "us_conflict",
-    starterName: "Sprout-Fawn",
-    archetype: "Five-Orb World-Tree Spirit & Lantern-Stag Lineage",
-    magicClass: "Ancient Grove Seed & Forest Spirit",
+    domainLabel: "U.S. History & Primary Inquiry",
+    standardsCode: "C3.D2.His · NCHS.US.1–10 · VT-AOE.HIS",
+    starterName: "Epoch-Fawn",
+    archetype: "U.S. History & Primary Inquiry Archive-Stag Lineage",
+    magicClass: "Primary Archive Spirit & Sentinel Stag",
     element: "Sylvan-Amber",
     magicCircle: "worldtree",
-    signatureMagic: "Five-Orb Canopy Shield & Lantern of Witness",
-    eclipseTitle: "Eclipse Twilight Grove Sentinel",
-    tooltipLore: "An ancient grove-spirit fawn carrying the watch-lantern of primary memory, awakening five floating resonance orbs as the Five-Orb World-Tree Sentinel or Radiant Peacemaker Guardian.",
+    signatureMagic: "Five-Orb Archive Shield & Lantern of Corroboration",
+    eclipseTitle: "Eclipse Twilight Archive Sentinel",
+    tooltipLore: "Guardian of U.S. History & Primary Inquiry carrying the archival lantern of evidence, awakening from Epoch-Fawn and Witness-Bough into Chronicle-Stag and the Five-Orb Archive Sentinel or Radiant Civic Guardian.",
     palette: { ink: "#1C1B2E", primary: "#475569", shadow: "#1E3F35", rim: "#FEF08A", accent: "#FBBF24", cream: "#FEF3C7" },
     bossPerk: { name: "Lantern of Witness", desc: "Heals +30 HP and fortifies your creature against Static fog." },
     stages: [
-      { stage: 1, formId: "us_s1", name: "Sprout-Fawn", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "us_s2", name: "Vigil-Bough", reqText: "100 U.S. History XP + 1 Quick Check" },
-      { stage: 3, formId: "us_s3", name: "Orb-Stag", reqText: "280 U.S. History XP + 1 Primary Source Case (Unlocks Eclipse Form)" },
+      { stage: 1, formId: "us_s1", name: "Epoch-Fawn", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "us_s2", name: "Witness-Bough", reqText: "100 U.S. History XP + 1 Standards Quiz" },
+      { stage: 3, formId: "us_s3", name: "Chronicle-Stag", reqText: "280 U.S. History XP + 1 Primary Source Case (Unlocks Eclipse Form)" },
       { stage: 4, formId: "us_s4a", name: "Branch Specialist", reqText: "540 U.S. History XP + Thinking Routine + Bloom 4" },
       { stage: 5, formId: "us_s5a", name: "Mythic Sovereign", reqText: "900 U.S. History XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "us_s4a", s5FormId: "us_s5a", name: "Memory-Elder", focus: "Primary Witness & Historical Truth", color: "#FBBF24", mythicName: "Five-Orb World-Tree Sentinel" },
-      B: { id: "B", s4FormId: "us_s4b", s5FormId: "us_s5b", name: "Olive-Seraph", focus: "Diplomacy, Rights & Reconciliation", color: "#4ADE80", mythicName: "Radiant Peacemaker Guardian" }
+      A: { id: "A", s4FormId: "us_s4a", s5FormId: "us_s5a", name: "Primary Archive-Elder", focus: "Primary Sourcing & Historical Causation", color: "#FBBF24", mythicName: "Five-Orb Archive Sentinel" },
+      B: { id: "B", s4FormId: "us_s4b", s5FormId: "us_s5b", name: "Constitutional Seraph", focus: "Rights, Amendments & Democratic Debate", color: "#4ADE80", mythicName: "Radiant Civic Guardian" }
     }
   },
   {
     id: "econ_inquiry",
     prefix: "eq",
     domainId: "econ_inquiry",
-    starterName: "Aera-Kit",
-    archetype: "Aera Winged Sky-Feline & Grimoire Sphinx Lineage",
-    magicClass: "Aera Winged Feline & Runic Grimoire",
+    domainLabel: "Economics, Trade & C3 Civic Inquiry",
+    standardsCode: "C3.D1/D2.Eco/D4 · NCEE.1–20 · VT-AOE.ECO",
+    starterName: "Barter-Kit",
+    archetype: "Economics, Trade & C3 Inquiry Grimoire-Sphinx Lineage",
+    magicClass: "Winged Ledger-Feline & C3 Grimoire Sphinx",
     element: "Prism-Arcane",
     magicCircle: "grimoire",
-    signatureMagic: "Aera Wing-Flight, Battle Shift & Grimoire Sight",
-    eclipseTitle: "Eclipse Astral Grimoire Sovereign",
-    tooltipLore: "Born as an angelic winged sky-feline mastering Aera flight and sharp analysis, transforming via Battle-Shift into the Regulus Market Sovereign or Obsidian Tome-Archivist.",
+    signatureMagic: "Market Equilibrium Shift & C3 Inquiry Lens",
+    eclipseTitle: "Eclipse Astral Bullion Sovereign",
+    tooltipLore: "Champion of Economics, Trade & C3 Civic Inquiry evolving from Barter-Kit and Ledger-Lynx into Bullion-Panther and the Regulus Bullion Sovereign or Obsidian Inquiry Archivist.",
     palette: { ink: "#1F1635", primary: "#4A2B7A", shadow: "#2E1065", rim: "#F5D0FE", accent: "#E879F9", cream: "#FEF9C3" },
     bossPerk: { name: "Lateral Lens", desc: "Eliminates 2 wrong distractors AND deals +35 critical analysis damage." },
     stages: [
-      { stage: 1, formId: "eq_s1", name: "Aera-Kit", reqText: "Starter Companion (Unlocked)" },
-      { stage: 2, formId: "eq_s2", name: "Ledger-Lynx", reqText: "100 Inquiry XP + 1 Quick Check" },
-      { stage: 3, formId: "eq_s3", name: "Prism-Wing Panther", reqText: "280 Inquiry XP + 1 Question Forge (Unlocks Eclipse Form)" },
-      { stage: 4, formId: "eq_s4a", name: "Branch Specialist", reqText: "540 Inquiry XP + Primary Source + Bloom 4" },
-      { stage: 5, formId: "eq_s5a", name: "Mythic Sovereign", reqText: "900 Inquiry XP + Stage 4 Branch" }
+      { stage: 1, formId: "eq_s1", name: "Barter-Kit", reqText: "Starter Companion (Unlocked)" },
+      { stage: 2, formId: "eq_s2", name: "Ledger-Lynx", reqText: "100 Economics & Inquiry XP + 1 Standards Quiz" },
+      { stage: 3, formId: "eq_s3", name: "Bullion-Panther", reqText: "280 Economics & Inquiry XP + 1 Question Forge (Unlocks Eclipse Form)" },
+      { stage: 4, formId: "eq_s4a", name: "Branch Specialist", reqText: "540 Economics & Inquiry XP + Primary Source + Bloom 4" },
+      { stage: 5, formId: "eq_s5a", name: "Mythic Sovereign", reqText: "900 Economics & Inquiry XP + Stage 4 Branch" }
     ],
     branches: {
-      A: { id: "A", s4FormId: "eq_s4a", s5FormId: "eq_s5a", name: "Gilded Werelion Alchemist", focus: "Economics, Markets & Systems", color: "#FACC15", mythicName: "Regulus Market Sovereign" },
-      B: { id: "B", s4FormId: "eq_s4b", s5FormId: "eq_s5b", name: "Grimoire Sphinx", focus: "Sourcing, Corroboration & Media Literacy", color: "#67E8F9", mythicName: "Obsidian Tome-Archivist" }
+      A: { id: "A", s4FormId: "eq_s4a", s5FormId: "eq_s5a", name: "Gilded Bullion-Alchemist", focus: "Economics, Markets & Fiscal Policy", color: "#FACC15", mythicName: "Regulus Bullion Sovereign" },
+      B: { id: "B", s4FormId: "eq_s4b", s5FormId: "eq_s5b", name: "C3 Grimoire-Sphinx", focus: "C3 Inquiry, Executive Functioning & Media Literacy", color: "#67E8F9", mythicName: "Obsidian Inquiry Archivist" }
     }
   }
 ];

@@ -158,7 +158,7 @@ export const CREATURE_SOCKETS: Record<FormId, FormSocketMap> = {
   wm_s4b:  buildStageSockets(4,  8,  0,  4),
   wm_s5b:  buildStageSockets(5,  8, -2,  4),
 
-  /* 5. U.S. HISTORY & COSTS OF WAR (us_conflict) */
+  /* 5. U.S. HISTORY & CONSTITUTIONAL INQUIRY (us_conflict) */
   us_s1:   buildStageSockets(1,  0,  4,  0),
   us_s2:   buildStageSockets(2,  2,  0,  0),
   us_s3:   buildStageSockets(3,  2, -4,  0),

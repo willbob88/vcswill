@@ -28,7 +28,7 @@
       xpMultiplier: 1.15,
       color: "#0284c7",
       verbs: ["classify", "compare", "contrast", "describe", "explain", "interpret", "paraphrase", "summarize", "translate"],
-      recommendedModes: ["Quick Check", "Study Deck Quiz", "EXP Zone"]
+      recommendedModes: ["Quick Check", "Study Deck Quiz", "Training Missions"]
     },
     {
       level: 3,
@@ -46,7 +46,7 @@
       xpMultiplier: 1.5,
       color: "#7c3aed",
       verbs: ["analyze", "attribute", "corroborate", "deconstruct", "detect", "differentiate", "distinguish", "examine", "investigate", "source"],
-      recommendedModes: ["GEO Zone", "EXP Zone Triage", "Project Zero", "Boss Battles"]
+      recommendedModes: ["GEO Zone", "Standards Triage", "Project Zero", "Boss Battles"]
     },
     {
       level: 5,
@@ -293,9 +293,9 @@
     if (item && item.provenance && item.provenance.license_type) {
       return item.provenance;
     }
-    var inst = (item && item.source && item.source.institution) || "VCS Open Curriculum";
-    var url = (item && item.source && item.source.url) || "https://vcswill.com";
-    var repo = "VCS_Original_OER";
+    var inst = (item && item.source && item.source.institution) || "NCSS C3 & Vermont AOE Social Studies Standards";
+    var url = (item && item.source && item.source.url) || "https://www.socialstudies.org/standards/c3";
+    var repo = "C3_VTAOE_OER";
     var lic = "CC-BY-4.0";
     var lower = inst.toLowerCase();
     if (lower.indexOf("library of congress") !== -1) {

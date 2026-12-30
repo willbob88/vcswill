@@ -367,6 +367,13 @@ export class GlobalFXStage {
     this.lifecycle.cleanupRoute();
     this.setBossPhase(1);
     this.setLowYieldMode(false);
+    this.shockwaves.length = 0;
+    this.beams.length = 0;
+    this.sonars.length = 0;
+    for (let i = 0; i < this.poolSize; i++) {
+      const p = this.particles[i];
+      if (p.active && p.kind !== "ambient") p.active = false;
+    }
   }
 
   _allocParticle() {
@@ -475,22 +482,33 @@ export class GlobalFXStage {
   triggerEvolutionBurst(cx, cy) {
     const x = cx ?? this.cssWidth * 0.5;
     const y = cy ?? this.cssHeight * 0.45;
-    this.triggerShockwave(x, y, "#fde047", 340);
-    this.triggerShockwave(x, y, "#c084fc", 250);
-    this.triggerSafeFlash();
+    if (!this.governor.calmFx) {
+      this.triggerShockwave(x, y, "#fde047", 360);
+      this.triggerShockwave(x, y, "#2dd4bf", 280);
+      this.triggerShockwave(x, y, "#c084fc", 210);
+      this.triggerSafeFlash();
+    } else {
+      this.sonars.push({ x, y, progress: 0, color: "#fde047" });
+    }
     const colors = ["#fde047", "#2dd4bf", "#38bdf8", "#c084fc", "#fb7185"];
-    const burst = this.governor.calmFx ? 12 : 70;
+    const burst = this.governor.calmFx ? 12 : 84;
     for (let i = 0; i < burst; i++) {
       const p = this._allocParticle();
       if (!p) break;
       const a = (Math.PI * 2 * i) / burst + Math.random() * 0.2;
-      const spd = 90 + Math.random() * 240;
-      p.active = true; p.kind = "spark"; p.hasTarget = false;
-      p.x = x; p.y = y;
-      p.vx = Math.cos(a) * spd; p.vy = Math.sin(a) * spd;
-      p.size = 3 + Math.random() * 3.8;
+      const isRisingHalo = i % 4 === 0;
+      const spd = isRisingHalo ? (45 + Math.random() * 90) : (95 + Math.random() * 245);
+      p.active = true;
+      p.kind = isRisingHalo ? "orb" : "spark";
+      p.hasTarget = false;
+      p.x = x + (isRisingHalo ? (Math.random() - 0.5) * 44 : 0);
+      p.y = y + (isRisingHalo ? (Math.random() - 0.5) * 24 : 0);
+      p.vx = Math.cos(a) * spd;
+      p.vy = isRisingHalo ? (-60 - Math.random() * 95) : (Math.sin(a) * spd);
+      p.size = isRisingHalo ? (3.6 + Math.random() * 2.4) : (2.8 + Math.random() * 3.6);
       p.color = colors[i % colors.length];
-      p.life = 0; p.maxLife = 0.9 + Math.random() * 0.5;
+      p.life = 0;
+      p.maxLife = isRisingHalo ? (1.1 + Math.random() * 0.5) : (0.85 + Math.random() * 0.45);
     }
   }
 
@@ -498,6 +516,85 @@ export class GlobalFXStage {
     if (this.governor.calmFx) return;
     const col = accuracyPct >= 80 ? "#4ade80" : accuracyPct >= 50 ? "#facc15" : "#38bdf8";
     this.sonars.push({ x, y, progress: 0, color: col });
+  }
+
+  triggerCountryIlluminateBurst(x, y, color = "#2dd4bf") {
+    const cx = typeof x === "number" ? x : this.cssWidth * 0.5;
+    const cy = typeof y === "number" ? y : this.cssHeight * 0.48;
+    const hex = typeof color === "number"
+      ? "#" + (color & 0xffffff).toString(16).padStart(6, "0")
+      : (color || "#2dd4bf");
+    this.sonars.push({ x: cx, y: cy, progress: 0, color: hex });
+    if (this.governor.calmFx) return;
+    this.triggerShockwave(cx, cy, hex, 165);
+    this.triggerShockwave(cx, cy, "#fde047", 112);
+    const palette = [hex, "#fde047", "#4ade80", "#ffffff"];
+    for (let i = 0; i < 22; i++) {
+      const p = this._allocParticle();
+      if (!p) break;
+      const a = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.25;
+      const spd = 48 + Math.random() * 120;
+      p.active = true;
+      p.kind = "spark";
+      p.hasTarget = false;
+      p.x = cx;
+      p.y = cy;
+      p.vx = Math.cos(a) * spd;
+      p.vy = Math.sin(a) * spd - 55;
+      p.size = 2.2 + Math.random() * 2.6;
+      p.color = palette[i % palette.length];
+      p.life = 0;
+      p.maxLife = 0.58 + Math.random() * 0.34;
+    }
+  }
+
+  triggerBossEntranceAura(bossId, cx, cy) {
+    const x = typeof cx === "number" ? cx : this.cssWidth * 0.68;
+    const y = typeof cy === "number" ? cy : 220;
+    const id = String(bossId || "").toLowerCase();
+    const isElena = id === "elena-young";
+    const isWilliam = id === "william-shield";
+    const primary = isElena ? "#38bdf8" : isWilliam ? "#f97316" : "#2dd4bf";
+    const secondary = isElena ? "#c084fc" : isWilliam ? "#ef4444" : "#fde047";
+    const sparks = isElena
+      ? ["#38bdf8", "#c084fc", "#fde047", "#e0f2fe"]
+      : isWilliam
+        ? ["#f97316", "#ef4444", "#fde047", "#fed7aa"]
+        : ["#2dd4bf", "#fde047", "#38bdf8"];
+
+    if (this.governor.calmFx) {
+      this.sonars.push({ x, y, progress: 0, color: primary });
+      return;
+    }
+
+    this.triggerShockwave(x, y, primary, isElena || isWilliam ? 320 : 230);
+    this.triggerShockwave(x, y, secondary, isElena || isWilliam ? 225 : 155);
+    if (isElena || isWilliam) {
+      this.triggerEnergyBeam(
+        { x: Math.min(this.cssWidth - 40, x + 210), y: Math.max(60, y - 100) },
+        { x: Math.max(60, x - 160), y: y + 40 },
+        secondary
+      );
+    }
+
+    const count = isElena || isWilliam ? 36 : 18;
+    for (let i = 0; i < count; i++) {
+      const p = this._allocParticle();
+      if (!p) break;
+      const a = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+      const spd = 75 + Math.random() * 195;
+      p.active = true;
+      p.kind = "spark";
+      p.hasTarget = false;
+      p.x = x;
+      p.y = y;
+      p.vx = Math.cos(a) * spd;
+      p.vy = Math.sin(a) * spd - (isWilliam ? 45 : 25);
+      p.size = 2.6 + Math.random() * 3.4;
+      p.color = sparks[i % sparks.length];
+      p.life = 0;
+      p.maxLife = 0.72 + Math.random() * 0.44;
+    }
   }
 
   _startLoop() {

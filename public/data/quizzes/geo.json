@@ -1169,15 +1169,15 @@
         "license": "Open Educational Resource",
         "canonical_url": "https://vcswill.com/"
       },
-      "prompt": "Why do Costs of War scholars analyze defoliants, unexploded ordnance, and damaged water systems alongside battlefield maps?",
+      "prompt": "Why do human-environment geographers analyze soil contamination, disrupted watersheds, and damaged water systems alongside historical settlement maps?",
       "choices": [
-        "Ecological devastation and contaminated land continue injuring rural livelihoods and public health generations after ceasefires.",
-        "Modern wars confine all physical destruction strictly inside uninhabited desert training zones.",
-        "Farmland and groundwater aquifers always recover 100% naturally within six months of an armistice.",
-        "Geographic terrain holds zero relevance once military historians count official treaty dates."
+        "Ecological degradation and contaminated land continue affecting rural livelihoods, agriculture, and public health for generations.",
+        "Human land-use impacts are always confined strictly inside uninhabited desert regions.",
+        "Farmland and groundwater aquifers always recover 100% naturally within six months of industrial disturbance.",
+        "Geographic terrain holds zero relevance once historians record official political treaties."
       ],
       "answerIndex": 0,
-      "explain": "Spatial and ecological scars extend war's human and economic costs decades beyond formal peace treaties.",
+      "explain": "Spatial and ecological changes reshape human settlement, agriculture, and public health across generations (C3 D2.Geo.5.9-12 · NGS.14).",
       "needs_teacher_review": false,
       "quality_flags": []
     },

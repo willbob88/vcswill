@@ -418,23 +418,19 @@
     }
   },
   "overlay_standards": {
-    "VCS": {
-      "name": "Vermont Commons School (VCS) Social Studies Scope & Sequence",
-      "region": "South Burlington, VT",
-      "codes": {
-        "VCS.G6.GEO": { "grade": "6", "mapsTo": ["D2.Geo.1.6-8", "NGS.1", "NGS.14"], "description": "VCS Grade 6 Geography Concepts, Spatial Bias & Lake Champlain Watershed." },
-        "VCS.G6.CIV": { "grade": "6", "mapsTo": ["D2.Civ.3.6-8", "NSCG.III.A", "EAD.T1"], "description": "VCS Grade 6 Civics Foundations, Vermont Town Meeting & Stakeholder Inquiry." },
-        "VCS.G8.WH1": { "grade": "8", "mapsTo": ["D2.His.1.6-8", "NCHS.WH.4", "NCHS.WH.5"], "description": "VCS Grade 8 World History to 1500s: River Valleys, Silk Road & Global Exchange." },
-        "VCS.G9.WH2": { "grade": "9", "mapsTo": ["D2.His.2.9-12", "NCHS.WH.6", "NCHS.WH.7"], "description": "VCS Grade 9 World History 1500s-1800s: The Human Web & Revolutions." },
-        "VCS.G12.US": { "grade": "12", "mapsTo": ["D2.His.14.9-12", "NCHS.US.3", "NCHS.US.5"], "description": "VCS Grade 12 Early U.S. History & Constitutional Foundations." },
-        "VCS.G12.COW": { "grade": "12", "mapsTo": ["D2.His.4.9-12", "D3.1.9-12", "NCHS.HT.5"], "description": "VCS Grade 12 Costs of War Elective: Just War Theory, Propaganda, Moral Injury & Peacebuilding." },
-        "VCS.PZ.INQ": { "grade": "6-12", "mapsTo": ["D1.1.6-8", "D3.1.9-12", "NCHS.HT.3"], "description": "VCS Cross-Grade Harvard Project Zero Visible Thinking & Chicago Citation Mastery." }
-      }
-    },
     "VT": {
-      "name": "Vermont Agency of Education History & Social Sciences (C3 Aligned)",
+      "name": "Vermont Agency of Education Social Studies Standards (C3 Aligned)",
       "region": "Vermont",
       "codes": {
+        "VT-AOE.6-8.GEO": { "grade": "6-8", "mapsTo": ["D2.Geo.1.6-8", "NGS.1", "NGS.14"], "description": "Vermont AOE Grades 6–8 Geography: Spatial Representation, Watersheds & Human-Environment Systems." },
+        "VT-AOE.6-8.CIV": { "grade": "6-8", "mapsTo": ["D2.Civ.2.6-8", "D2.Civ.3.6-8", "NSCG.III.A"], "description": "Vermont AOE Grades 6–8 Civics: Constitutional Governance, Local Democracy & Civic Roles." },
+        "VT-AOE.6-8.HIS": { "grade": "6-8", "mapsTo": ["D2.His.1.6-8", "NCHS.WH.4", "NCHS.US.3"], "description": "Vermont AOE Grades 6–8 History: Global Exchange, Early U.S. Foundations & Primary Source Inquiry." },
+        "VT-AOE.6-8.ECO": { "grade": "6-8", "mapsTo": ["D2.Eco.1.6-8", "NCEE.1", "NCEE.5"], "description": "Vermont AOE Grades 6–8 Economics: Scarcity, Trade Networks & Resource Allocation." },
+        "VT-AOE.9-12.GEO": { "grade": "9-12", "mapsTo": ["D2.Geo.2.9-12", "NGS.9", "NGS.13"], "description": "Vermont AOE Grades 9–12 Geography: Geospatial Analysis, Migration & Global Interdependence." },
+        "VT-AOE.9-12.HIS": { "grade": "9-12", "mapsTo": ["D2.His.14.9-12", "D2.His.16.9-12", "NCHS.WH.7", "NCHS.US.5"], "description": "Vermont AOE Grades 9–12 History: Modern World & U.S. Historical Causation and Argumentation." },
+        "VT-AOE.9-12.CIV": { "grade": "9-12", "mapsTo": ["D2.Civ.4.9-12", "D2.Civ.10.9-12", "NSCG.III.A"], "description": "Vermont AOE Grades 9–12 Civics: Constitutional Law, Federalism, Rights & Democratic Institutions." },
+        "VT-AOE.9-12.ECO": { "grade": "9-12", "mapsTo": ["D2.Eco.1.9-12", "D2.Eco.12.9-12", "NCEE.1", "NCEE.20"], "description": "Vermont AOE Grades 9–12 Economics: Microeconomics, Macroeconomic Policy & Financial Literacy." },
+        "VT-AOE.INQ": { "grade": "6-12", "mapsTo": ["D1.1.6-8", "D3.1.9-12", "D4.1.9-12", "NCHS.HT.3"], "description": "Vermont AOE Grades 6–12 Inquiry Arc: Compelling Questions, Evidence Evaluation & Civic Communication." },
         "VT.HSS.6-8.GEO": { "grade": "6-8", "mapsTo": ["D2.Geo.2.6-8", "NGS.4", "NGS.14"], "description": "Vermont Middle Grades Geography & Human-Environment Systems." },
         "VT.HSS.6-8.CIV": { "grade": "6-8", "mapsTo": ["D2.Civ.2.6-8", "NSCG.V.C"], "description": "Vermont Middle Grades Civics, Town Meeting Democracy & Rights." },
         "VT.HSS.6-8.HIS": { "grade": "6-8", "mapsTo": ["D2.His.1.6-8", "NCHS.WH.4", "NCHS.US.3"], "description": "Vermont Middle Grades Historical Inquiry & Primary Evidence." },

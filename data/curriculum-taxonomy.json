@@ -198,7 +198,7 @@
       "color": "#0284c7",
       "description": "Explain concepts, summarize primary sources, classify, and compare/contrast.",
       "verbs": ["classify", "compare", "contrast", "describe", "explain", "interpret", "paraphrase", "summarize", "translate"],
-      "recommendedModes": ["Quick Check", "Study Deck Quiz", "EXP Zone"]
+      "recommendedModes": ["Quick Check", "Study Deck Quiz", "Training Missions"]
     },
     {
       "level": 3,
@@ -218,7 +218,7 @@
       "color": "#7c3aed",
       "description": "Draw connections, detect bias or perspective, evaluate cause-and-effect, and dissect primary vs. secondary evidence.",
       "verbs": ["analyze", "attribute", "corroborate", "deconstruct", "detect", "differentiate", "distinguish", "examine", "investigate", "source"],
-      "recommendedModes": ["GEO Zone", "EXP Zone Triage", "Project Zero", "Boss Battles"]
+      "recommendedModes": ["GEO Zone", "Standards Triage", "Project Zero", "Boss Battles"]
     },
     {
       "level": 5,

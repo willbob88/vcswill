@@ -1401,7 +1401,7 @@ window.VCS_BEASTS = (function () {
       syncGenerationCheck(window.VCS_STATE.getState(), true);
     }
 
-    /* Trigger 0.8s Eye-Flame Surge on pet clicks, feeds, Quick Checks & EXP Zone passes */
+    /* Trigger 0.8s Eye-Flame Surge on pet clicks, feeds, Quick Checks & Training Missions passes */
     document.addEventListener("click", function (ev) {
       var t = ev.target && ev.target.closest
         ? ev.target.closest("#hero-pet-tap, #care-pet-btn, #care-feed-btn, #care-wash-btn")

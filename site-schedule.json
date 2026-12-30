@@ -22,13 +22,13 @@
       "enabled": true,
       "multiplier": 2.0,
       "title": "Double EXP Weekend!",
-      "subtitle": "All EXP Zone answers award 2x XP all Saturday & Sunday."
+      "subtitle": "All Training Missions answers award 2x XP all Saturday & Sunday."
     },
     "scheduledEvents": [
       {
         "id": "winter-break-sprint",
         "title": "Winter Scholar Surge (2x XP)",
-        "subtitle": "Celebrate the end of the term with 2x EXP Zone rewards!",
+        "subtitle": "Celebrate the end of the term with 2x Training Missions rewards!",
         "multiplier": 2.0,
         "startDate": "2026-12-20",
         "endDate": "2027-01-04",
@@ -37,7 +37,7 @@
       {
         "id": "spring-showcase-week",
         "title": "Spring Humanities Showcase (1.5x XP)",
-        "subtitle": "Bonus XP across EXP Zone & Quick Checks all week.",
+        "subtitle": "Bonus XP across Training Missions & Quick Checks all week.",
         "multiplier": 1.5,
         "startDate": "2027-04-12",
         "endDate": "2027-04-18",
@@ -82,9 +82,9 @@
       "id": "goal-exp-focus",
       "hub": "exp",
       "badgeId": "rib-15m-scholar",
-      "title": "EXP Zone Deep Focus Week",
-      "desc": "Log 15 active minutes of thoughtful study in EXP Zone to unlock the 15-Minute Scholar Ribbon!",
-      "ctaLabel": "Enter EXP Zone →"
+      "title": "Standards Mastery Focus Week",
+      "desc": "Log 15 active minutes of thoughtful study in Training Missions to unlock the 15-Minute Scholar Ribbon!",
+      "ctaLabel": "Enter Training Missions →"
     }
   ],
   "scheduledDrops": {

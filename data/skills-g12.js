@@ -1,6 +1,6 @@
 /* ==========================================================================
-   VCS SKILLS DATA — GRADES 11/12 (18 Skills · 6 Constellations · 54 Quick Checks)
-   Costs of War, Early U.S. History, Media & Policy.
+   SOCIAL STUDIES SKILLS DATA — GRADES 11/12 (18 Skills · 6 Constellations · 54 Quick Checks)
+   U.S. Constitutional Foundations, Federal Fiscal Policy, Media & Historical Inquiry (C3 & VT-AOE).
    Heavy Critical Thinking & Logical Fallacy training (>=55%) across ALL 4 domains.
    ========================================================================== */
 window.VCS_SKILLS_G12 = {
@@ -245,17 +245,17 @@ window.VCS_SKILLS_G12 = {
           type: "spot-the-fix",
           ssDomain: "economics",
           criticalThinking: true,
-          q: "Replace this 'grocery-list summary' of three sources on the Economic Costs of War with authentic multi-source synthesis.",
-          flawed: "Source A talks about defense budgets. Source B talks about veteran healthcare. Source C talks about inflation after wars.",
+          q: "Replace this 'grocery-list summary' of three sources on Federal Fiscal Policy & Long-Term Public Budgets with authentic multi-source synthesis.",
+          flawed: "Source A talks about federal appropriations. Source B talks about long-term healthcare obligations. Source C talks about inflation after deficit spending.",
           choices: [
-            "Pairing Source A's defense budgets with Sources B and C proves veteran care and inflation double war's true fiscal cost.",
+            "Pairing Source A's appropriations data with Sources B and C proves long-term healthcare obligations and inflation compound the true fiscal cost of deficit spending.",
             "Source A, Source B, and Source C are all credible scholarly articles published by university presses during the past decade.",
-            "First, Source A gives budget tables; second, Source B discusses veterans' hospitals; third, Source C tracks postwar consumer prices.",
-            "Because Source A focuses strictly on immediate defense appropriations, Sources B and C completely invalidate Source A's economic figures."
+            "First, Source A gives budget tables; second, Source B discusses healthcare obligations; third, Source C tracks postwar consumer prices.",
+            "Because Source A focuses strictly on immediate congressional appropriations, Sources B and C completely invalidate Source A's economic figures."
           ],
           answer: 0,
           hint: "Weave all three sources around one integrated insight—never summarize them in isolated boxes.",
-          explain: "True synthesis shows how combining immediate budgets, long-term care, and inflation reframes the total cost of war."
+          explain: "True synthesis shows how combining immediate appropriations, long-term obligations, and inflation reframes the total fiscal impact of federal policy."
         },
         {
           type: "mcq",

@@ -15,10 +15,10 @@ import { recordFsrsReview, getFogOfWarStats, getWeakSpotQueue, getTargetDiminish
 const ROOT = process.cwd();
 const issues: string[] = [];
 
-// 1. Single-Location Route Integrity: EXP Zone must render GEO Smart Portal Card
+// 1. Single-Location Route Integrity: Standards Missions must route geo domain to GeoZone Smart Portal Card
 const sanctuarySrc = fs.readFileSync(path.join(ROOT, "js", "creature-sanctuary.js"), "utf8");
-if (!sanctuarySrc.includes("renderGeoSmartPortalCard()") || !sanctuarySrc.includes('const isGeoPortal = state.expDomain === "geo"')) {
-  issues.push("Single-Location Violation: EXP Zone does not route geo domain to GEO Zone Smart Portal Card");
+if (!sanctuarySrc.includes("renderGeoSmartPortalCard()") || !sanctuarySrc.includes('const isGeoPortal = state.missionDomain === "geo"')) {
+  issues.push("Single-Location Violation: Standards Missions does not route geo domain to GeoZone Smart Portal Card");
 }
 if (!sanctuarySrc.includes("data-geo-portal-preset")) {
   issues.push("Missing GEO Smart Portal preset deep-link buttons");

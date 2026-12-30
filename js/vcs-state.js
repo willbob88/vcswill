@@ -1,6 +1,6 @@
 /* ==========================================================================
    VCS SHARED STATE ARCHITECTURE, MIGRATION, LOCAL DATES & SALTED CHECKSUM
-   Single source of truth across index.html, pets.html, EXP Zone & Scholar Mode.
+   Single source of truth across index.html, pets.html, Training Missions & Scholar Mode.
    - Atomic updateState(mutatorFn) always reads fresh localStorage before writing
    - schemaVersion: 3 with automatic backwards-compatible v1/v2 migration
    - Cross-tab synchronization via window 'storage' events
@@ -370,7 +370,7 @@ window.VCS_STATE = (function () {
         days: 0,
         lastActiveDate: "",
         todaySkills: 0,
-        todayExpAnswers: 0,
+        todayQuizAnswers: 0,
         todayDate: today,
         lastFreezeAwardedAt: 0
       },
@@ -383,7 +383,7 @@ window.VCS_STATE = (function () {
         progress: { skills2: 0, exp3: 0, pet5: 0, harvest1: 0 },
         claimed: { skills2: false, exp3: false, pet5: false, harvest1: false }
       },
-      expZone: {
+      missionStats: {
         date: today,
         streak: 0,
         bestStreak: 0,
@@ -537,8 +537,8 @@ window.VCS_STATE = (function () {
       };
     }
 
-    if (raw.expZone && typeof raw.expZone === "object") {
-      out.expZone = Object.assign({}, out.expZone, raw.expZone);
+    if (raw.missionStats && typeof raw.missionStats === "object") {
+      out.missionStats = Object.assign({}, out.missionStats, raw.missionStats);
     }
 
     /* Pets & Petpedia migration */
@@ -740,12 +740,12 @@ window.VCS_STATE = (function () {
     var yesterday = getLocalDateKey(-1);
 
     if (!s.streak) {
-      s.streak = { days: 0, lastActiveDate: "", todaySkills: 0, todayExpAnswers: 0, todayDate: today, lastFreezeAwardedAt: 0 };
+      s.streak = { days: 0, lastActiveDate: "", todaySkills: 0, todayQuizAnswers: 0, todayDate: today, lastFreezeAwardedAt: 0 };
     }
     if (s.streak.todayDate !== today) {
       s.streak.todayDate = today;
       s.streak.todaySkills = 0;
-      s.streak.todayExpAnswers = 0;
+      s.streak.todayQuizAnswers = 0;
     }
     /* Check if streak broke (>1 day gap) and auto-apply Freeze Shield if earned */
     if (s.streak.lastActiveDate && s.streak.lastActiveDate !== today && s.streak.lastActiveDate !== yesterday) {
@@ -767,17 +767,17 @@ window.VCS_STATE = (function () {
       };
     }
 
-    if (!s.expZone) {
-      s.expZone = createDefaultState().expZone;
+    if (!s.missionStats) {
+      s.missionStats = createDefaultState().missionStats;
     }
-    if (s.expZone.date !== today) {
-      s.expZone.date = today;
-      s.expZone.streak = 0;
-      s.expZone.sprintCount = 0;
-      s.expZone.sprintCorrect = 0;
-      s.expZone.sprintXp = 0;
-      s.expZone.sprintCoins = 0;
-      s.expZone.sprintDrops = 0;
+    if (s.missionStats.date !== today) {
+      s.missionStats.date = today;
+      s.missionStats.streak = 0;
+      s.missionStats.sprintCount = 0;
+      s.missionStats.sprintCorrect = 0;
+      s.missionStats.sprintXp = 0;
+      s.missionStats.sprintCoins = 0;
+      s.missionStats.sprintDrops = 0;
     }
 
     /* Prune old paid gauntlet dates (>3 days old) */
@@ -1101,16 +1101,16 @@ window.VCS_STATE = (function () {
   }
 
   /**
-   * Records qualifying daily learning activity (1 verified skill OR 3 EXP Zone answers)
+   * Records qualifying daily learning activity (1 verified skill OR 3 Training Missions answers)
    * Updates consecutive local-calendar streak and awards 1 Freeze Shield every 5 days (max 2).
    */
   function recordDailyLearningActivity(s, kind) {
     var today = getLocalDateKey(0);
     ensureDailyFreshness(s);
     if (kind === "skill") s.streak.todaySkills = (s.streak.todaySkills || 0) + 1;
-    if (kind === "exp") s.streak.todayExpAnswers = (s.streak.todayExpAnswers || 0) + 1;
+    if (kind === "quiz") s.streak.todayQuizAnswers = (s.streak.todayQuizAnswers || 0) + 1;
 
-    var qualified = (s.streak.todaySkills >= 1) || (s.streak.todayExpAnswers >= 3);
+    var qualified = (s.streak.todaySkills >= 1) || (s.streak.todayQuizAnswers >= 3);
     var streakGrew = false;
     var earnedFreezeShield = false;
     if (qualified && s.streak.lastActiveDate !== today) {

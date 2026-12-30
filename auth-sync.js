@@ -358,7 +358,6 @@ function buildProgressPayload() {
     coreProfile: core,
     petArena: readJson("vcs_pet_arena_v2", {}),
     petBeasts: readJson("vcs_pet_beasts_v1", {}),
-    expZone: readJson("vcs_exp_zone_v2", {}),
     skillsHubV2: readJson("vcs_skills_hub_v2", {}),
     geoZone: readJson("vcs_geo_zone_v1", {}),
     stats: saStore.stats || {},
@@ -414,19 +413,11 @@ function smartMergeProgress(guestP, cloudP) {
     updatedAt: Date.now()
   };
 
-  /* Merge EXP Zone Battle Pass claims & Vault Spins */
-  const cEz = (cloudP && cloudP.expZone) || {};
-  const gEz = (guestP && guestP.expZone) || {};
+  /* Merge Standards Mastery Pass claims & Vault Spins */
   const mergedClaims = Array.from(new Set([
     ...(Array.isArray(cEz.claimedPassLevels) ? cEz.claimedPassLevels : []),
     ...(Array.isArray(gEz.claimedPassLevels) ? gEz.claimedPassLevels : [])
   ]));
-  const mergedEz = {
-    ...cEz,
-    claimedPassLevels: mergedClaims,
-    vaultSpins: Math.max(Number(cEz.vaultSpins) || 0, Number(gEz.vaultSpins) || 0),
-    comboTier: Math.max(Number(cEz.comboTier) || 0, Number(gEz.comboTier) || 0)
-  };
 
   /* Merge Pet Arena Star Shards & Flash Cosmetics */
   const cPa = (cloudP && cloudP.petArena) || {};
@@ -557,7 +548,6 @@ function smartMergeProgress(guestP, cloudP) {
     coreProfile: mergedCore,
     petArena: mergedPa,
     petBeasts: { ...((cloudP && cloudP.petBeasts) || {}), ...((guestP && guestP.petBeasts) || {}) },
-    expZone: mergedEz,
     skillsHubV2: mergedSh,
     geoZone: mergedGz,
     stats: mergedStats,
@@ -606,10 +596,7 @@ function hydrateLocalState(normId, displayName, progress) {
     } else {
       try { localStorage.removeItem("vcs_pet_beasts_v1"); } catch (e) { /* ignore */ }
     }
-    if (p.expZone && Object.keys(p.expZone).length) {
-      writeJson("vcs_exp_zone_v2", p.expZone);
-    } else {
-      try { localStorage.removeItem("vcs_exp_zone_v2"); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem("vcs_legacy_ez_v2"); } catch (e) { /* ignore */ } catch (e) { /* ignore */ }
     }
     if (p.skillsHubV2 && Object.keys(p.skillsHubV2).length) {
       writeJson("vcs_skills_hub_v2", p.skillsHubV2);
@@ -654,7 +641,6 @@ function logOutToCleanGuest() {
       "vcswill_profile_v3_guest",
       "vcs_pet_arena_v2",
       "vcs_pet_beasts_v1",
-      "vcs_exp_zone_v2",
       "vcs_skills_hub_v2",
       "vcs_geo_zone_v1",
       "vcs_stats_awards_v1",
@@ -697,9 +683,7 @@ function broadcastHydration(stateObj, source) {
   if (window.VCS_PET_ARENA && typeof window.VCS_PET_ARENA.refresh === "function") {
     window.VCS_PET_ARENA.refresh();
   }
-  if (window.VCS_EXP_ZONE && typeof window.VCS_EXP_ZONE.refresh === "function") {
-    window.VCS_EXP_ZONE.refresh();
-  }
+  
   if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.refresh === "function") {
     window.VCS_GEO_ZONE.refresh();
   }

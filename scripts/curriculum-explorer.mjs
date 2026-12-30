@@ -257,7 +257,7 @@ const EXPLORER_BANK = [
     inquiryPrompt: "Trace one food from your lunch today back to its pre-1500 region of origin: how did global networks move it?"
   },
 
-  /* GRADE 12 — Costs of War Elective & Early U.S. History (Bloom L5 Evaluate & L6 Create) */
+  /* GRADE 12 — Constitutional Law, U.S. History & Civic Liberties (Bloom L5 Evaluate & L6 Create) */
   {
     id: "draft-g12-war-01",
     grade: "12",
@@ -277,7 +277,7 @@ const EXPLORER_BANK = [
     oerQuery: "Espionage Act 1917 Sedition Act First Amendment",
     preferredRepo: "NARA",
     fallbackUrl: "https://www.archives.gov/milestone-documents",
-    topic: "Costs of War & Homefront Civil Liberties",
+    topic: "Constitutional Law & Homefront Civil Liberties",
     domain: "Historiography",
     constellation: "Curious Inquirer",
     sourceType: "core_skill",

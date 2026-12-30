@@ -59,7 +59,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -70,8 +76,9 @@
       "source_url": "https://www.oerproject.com/World-History",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-world-history",
       "unit": "Unit 2: Networks of Exchange",
@@ -133,7 +140,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-circle-of-viewpoints",
       "lexile_tier": "ap",
@@ -144,8 +157,9 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-2",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-world-history",
       "unit": "Unit 5: Revolutions",
@@ -200,7 +214,13 @@
         ],
         "ncss_themes": [
           "NCSS.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -211,8 +231,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-world-history",
       "unit": "Unit 4: Transoceanic Interconnections",
@@ -332,7 +353,13 @@
         ],
         "ead": [
           "EAD.T5"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "ap",
@@ -343,8 +370,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-world-history",
       "unit": "Units 1–9 CED Key Concepts",

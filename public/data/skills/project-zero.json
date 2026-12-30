@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "source_name": "Harvard Project Zero Thinking Routines Toolbox",
   "source_url": "https://pz.harvard.edu/thinking-routines",
   "license": "Open Educational Framework",
@@ -96,10 +96,8 @@
           "APWH.5.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -118,9 +116,9 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "title": "See–Think–Wonder",
       "prompt": "Observe concrete details in a primary source, map, or artifact before inferring meaning and generating inquiry questions.",
@@ -192,10 +190,8 @@
           "APWH.5.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -209,9 +205,9 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "title": "Claim–Support–Question",
       "prompt": "Construct a defensible historical or civic claim, anchor it with primary-source support, and interrogate what evidence is still missing.",
@@ -283,10 +279,8 @@
           "APWH.5.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -300,9 +294,9 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "title": "Circle of Viewpoints",
       "prompt": "Examine a historical event, policy, or geographic dispute from multiple stakeholder perspectives to uncover competing interests and blind spots.",
@@ -374,10 +368,8 @@
           "APWH.5.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -396,9 +388,9 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "title": "Step Inside",
       "prompt": "Practice historical empathy grounded in evidence by stepping into the perspective of an eyewitness or figure within a primary source.",
@@ -470,10 +462,8 @@
           "APWH.5.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -487,9 +477,9 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "title": "Connect–Extend–Challenge",
       "prompt": "Link new primary evidence to prior historical knowledge, identify how it stretches your thinking, and pinpoint remaining puzzles.",
@@ -561,10 +551,8 @@
           "APWH.5.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -578,9 +566,9 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "title": "Tug of War",
       "prompt": "Map competing evidentiary 'tugs' on both sides of a complex historical, constitutional, or economic dilemma before rendering a reasoned judgment.",
@@ -646,10 +634,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -663,9 +649,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Circle of Viewpoints",
       "prompt": "What is the primary goal of the Circle of Viewpoints routine?",
@@ -736,10 +721,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -758,9 +741,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Claim, Support, Question",
       "prompt": "Why does Claim, Support, Question end with a Question step?",
@@ -830,10 +812,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -847,9 +827,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Compass Points",
       "prompt": "In Compass Points, what does the 'N' (North) prompt ask students to identify?",
@@ -925,10 +904,8 @@
           "APA.COG.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -942,9 +919,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Connect, Extend, Challenge",
       "prompt": "When is Connect, Extend, Challenge most effective in Social Studies?",
@@ -1014,10 +990,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1031,9 +1005,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "I Used to Think... Now I Think...",
       "prompt": "What makes a strong 'Now I Think...' reflection?",
@@ -1104,10 +1077,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1121,9 +1092,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "See, Think, Wonder",
       "prompt": "Which statement belongs strictly in the 'See' step of See, Think, Wonder?",
@@ -1193,10 +1163,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1210,9 +1178,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Think, Pair, Share",
       "prompt": "Why is silent 'Think' time essential before pairing up?",
@@ -1282,10 +1249,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1299,9 +1264,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Think, Puzzle, Explore",
       "prompt": "How does 'Explore' differ from 'Puzzle' in Think, Puzzle, Explore?",
@@ -1371,10 +1335,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1388,9 +1350,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "What Makes You Say That?",
       "prompt": "What habit of mind does 'What Makes You Say That?' build?",
@@ -1460,10 +1421,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1477,9 +1436,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "3-2-1 Bridge",
       "prompt": "What is the purpose of the 'Bridge' step in 3-2-1 Bridge?",
@@ -1549,10 +1507,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1566,9 +1522,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Chalk Talk",
       "prompt": "Why is Chalk Talk conducted in silence?",
@@ -1638,10 +1593,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1655,9 +1608,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Creative Question Starts",
       "prompt": "Which question stem best sparks inquiry in Creative Question Starts?",
@@ -1727,10 +1679,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1744,9 +1694,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Imagine If...",
       "prompt": "What does the 'Imagine If...' routine encourage students to practice?",
@@ -1815,10 +1764,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1832,9 +1779,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Lenses",
       "prompt": "Why do historians deliberately switch analytical 'Lenses'?",
@@ -1901,10 +1847,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -1918,9 +1862,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Name, Describe, Act",
       "prompt": "What does the 'Act' step add beyond simply listing objects?",
@@ -1988,10 +1931,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2005,9 +1946,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Outside In",
       "prompt": "In the Outside In routine, what does the 'In' step represent?",
@@ -2077,10 +2017,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2094,9 +2032,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Parts, Purposes, Complexities",
       "prompt": "What makes the 'Complexities' step crucial in Parts, Purposes, Complexities?",
@@ -2167,10 +2104,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2184,9 +2119,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Peel the Fruit",
       "prompt": "In Peel the Fruit, what belongs at the 'Core'?",
@@ -2261,10 +2195,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2278,9 +2210,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Step In, Step Out, Step Back",
       "prompt": "Why does Step In, Step Out, Step Back include the 'Step Back' phase?",
@@ -2349,10 +2280,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2371,9 +2300,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "The Explanation Game",
       "prompt": "Why does The Explanation Game ask for alternative explanations?",
@@ -2443,10 +2371,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2460,9 +2386,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Walk the Week",
       "prompt": "What does the Walk the Week routine help students accomplish?",
@@ -2531,10 +2456,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2548,9 +2471,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Beauty and Truth",
       "prompt": "What tension does the Beauty and Truth routine help students investigate?",
@@ -2620,10 +2542,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2642,9 +2562,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Facts or Fiction",
       "prompt": "What is the best step after spotting a suspicious claim in Facts or Fiction?",
@@ -2713,10 +2632,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2730,9 +2647,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Hotspots",
       "prompt": "In the Hotspots routine, what makes a sentence a 'hotspot'?",
@@ -2801,10 +2717,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2823,9 +2737,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Layers",
       "prompt": "How does the Layers routine deepen close reading of primary sources?",
@@ -2894,10 +2807,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2911,9 +2822,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Options Diamond",
       "prompt": "How does the Options Diamond counter the False Dilemma fallacy?",
@@ -2983,10 +2893,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3000,9 +2908,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Options Explosion",
       "prompt": "What is the main goal of Options Explosion?",
@@ -3071,10 +2978,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3088,9 +2993,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Projecting Across Distance",
       "prompt": "What geographic skill does Projecting Across Distance strengthen?",
@@ -3159,10 +3063,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3176,9 +3078,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Projecting Across Time",
       "prompt": "Which core historical thinking concept aligns directly with Projecting Across Time?",
@@ -3248,10 +3149,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3265,9 +3164,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Red Light, Yellow Light",
       "prompt": "In Red Light, Yellow Light, what warrants a 'Red Light' flag?",
@@ -3337,10 +3235,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3359,9 +3255,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Reporter's Notebook",
       "prompt": "Why does Reporter's Notebook separate Facts from Thoughts & Feelings?",
@@ -3431,10 +3326,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3448,9 +3341,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "See, Think, Me, We",
       "prompt": "What shift happens when moving from 'Me' to 'We'?",
@@ -3520,10 +3412,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3537,9 +3427,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Step Inside",
       "prompt": "What keeps 'Step Inside' historically accurate rather than pure fiction?",
@@ -3608,10 +3497,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3625,9 +3512,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Take a Stand",
       "prompt": "In Take a Stand, why is revisiting your position after discussion encouraged?",
@@ -3698,10 +3584,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3715,9 +3599,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "The 3 Whys",
       "prompt": "How do the 3 Whys expand student thinking?",
@@ -3787,10 +3670,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3804,9 +3685,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "The Story Routine (Main, Side, Hidden)",
       "prompt": "What does the 'Hidden Story' layer push historians to look for?",
@@ -3874,10 +3754,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3891,9 +3769,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Think, Feel, Care",
       "prompt": "How does Think, Feel, Care help explain historical conflict?",
@@ -3962,10 +3839,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3979,9 +3854,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Tug for Truth",
       "prompt": "How is Tug for Truth different from a pure opinion poll?",
@@ -4052,10 +3926,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4069,9 +3941,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Tug of War",
       "prompt": "Why must students place strong tugs on BOTH sides in Tug of War?",
@@ -4141,10 +4012,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4158,9 +4027,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Unveiling Stories",
       "prompt": "What makes Unveiling Stories especially powerful for Global Studies?",
@@ -4230,10 +4098,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4247,9 +4113,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Values, Identities, Actions",
       "prompt": "Which three dimensions does Values, Identities, Actions ask students to examine?",
@@ -4319,10 +4184,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4336,9 +4199,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "What Can Be",
       "prompt": "How does What Can Be balance idealism with critical thinking?",
@@ -4408,10 +4270,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4430,9 +4290,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Who Am I?",
       "prompt": "What insight does the Who Am I? routine reveal about historical actors?",
@@ -4502,10 +4361,8 @@
           "APA.COG.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4519,9 +4376,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "+1 Routine",
       "prompt": "Why do students write their initial list from memory first in the +1 Routine?",
@@ -4591,10 +4447,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4608,9 +4462,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Color, Symbol, Image",
       "prompt": "What makes a Color, Symbol, Image response analytically strong?",
@@ -4680,10 +4533,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4697,9 +4548,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Generate-Sort-Connect-Elaborate",
       "prompt": "What turns a brainstorm list into true synthesis in Generate-Sort-Connect-Elaborate?",
@@ -4769,10 +4619,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4786,9 +4634,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Headlines",
       "prompt": "Which headline best fulfills the Headlines thinking routine?",
@@ -4857,10 +4704,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4874,9 +4719,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Micro Lab Protocol",
       "prompt": "Why does the Micro Lab Protocol include brief silence between speakers?",
@@ -4946,10 +4790,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4963,9 +4805,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Take Note",
       "prompt": "Why does Take Note ask students to pause and write AFTER listening or reading?",
@@ -5034,10 +4875,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5051,9 +4890,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "The 4 Cs",
       "prompt": "What does the 'Challenge' step in The 4 Cs invite students to do?",
@@ -5129,10 +4967,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5146,9 +4982,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Word-Phrase-Sentence",
       "prompt": "Why does sharing Word-Phrase-Sentence choices in a group work so well?",
@@ -5216,10 +5051,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5233,9 +5066,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Creative Hunt",
       "prompt": "What does Creative Hunt train students to notice about human inventions and institutions?",
@@ -5305,10 +5137,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5322,9 +5152,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Parts, People, Interactions",
       "prompt": "How does adding 'People' and 'Interactions' improve basic systems mapping?",
@@ -5393,10 +5222,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5410,9 +5237,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Slow Complexity Capture",
       "prompt": "Why does Slow Complexity Capture emphasize slowing down before explaining?",
@@ -5481,10 +5307,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5498,9 +5322,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Ways Things Can Be Complex",
       "prompt": "What is the benefit of naming the specific 'Ways Things Can Be Complex'?",
@@ -5568,10 +5391,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5585,9 +5406,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Feelings and Options",
       "prompt": "How does Feelings and Options support healthy civic and digital citizenship?",
@@ -5657,10 +5477,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5674,9 +5492,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "My Perspective, Other Perspectives",
       "prompt": "What key step distinguishes My Perspective, Other Perspectives from simple debate?",
@@ -5744,10 +5561,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5761,9 +5576,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Pass the Parcel",
       "prompt": "What metaphor drives the Pass the Parcel thinking routine?",
@@ -5830,10 +5644,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -5847,9 +5659,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Same and Different",
       "prompt": "Why does Same and Different insist on examining BOTH similarities and differences?",
@@ -5919,10 +5730,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5936,9 +5745,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Same, Different, Connect, Engage",
       "prompt": "What does the 'Engage' step cultivate in students?",
@@ -6008,10 +5816,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6030,9 +5836,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Seek to See",
       "prompt": "How does Seek to See combat the 'Danger of a Single Story'?",
@@ -6102,10 +5907,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6119,9 +5922,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Stop, Look, Listen",
       "prompt": "What does the 'Listen' step remind students to check in historical and media sources?",
@@ -6191,10 +5993,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6217,9 +6017,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Stories",
       "prompt": "Why do historians ask 'Who is the storyteller?' in the Stories routine?",
@@ -6288,10 +6087,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6305,9 +6102,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "True for Who?",
       "prompt": "How does asking 'True for Who?' improve historical thesis writing?",
@@ -6376,10 +6172,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6393,9 +6187,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Sticking Points",
       "prompt": "Why is distinguishing a 'Fact' sticking point from a 'Value' sticking point useful?",
@@ -6468,10 +6261,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6490,9 +6281,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Here Now / There Then",
       "prompt": "What trap does Here Now / There Then help history students avoid?",
@@ -6562,10 +6352,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6579,9 +6367,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Creative Comparisons",
       "prompt": "Why should a strong Creative Comparison include where the analogy breaks down?",
@@ -6651,10 +6438,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6668,9 +6453,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Creative Questions",
       "prompt": "What transforms a closed factual question into a compelling Creative Question?",
@@ -6740,10 +6524,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6757,9 +6539,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Does It Fit?",
       "prompt": "In Does It Fit?, what happens if an idea passes one checkpoint but fails another?",
@@ -6829,10 +6610,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6846,9 +6625,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "How Else and Why?",
       "prompt": "What rhetorical and civic skill does How Else and Why? build?",
@@ -6916,10 +6694,8 @@
           "APA.COG.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -6933,9 +6709,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Portable Surprise",
       "prompt": "Why does explaining what surprised you strengthen learning?",
@@ -7003,10 +6778,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7020,9 +6793,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Beginning, Middle, End",
       "prompt": "What historical skill does Beginning, Middle, End practice with visual sources?",
@@ -7092,10 +6864,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7109,9 +6879,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Colors, Shapes, Lines",
       "prompt": "Why do historians analyze Colors, Shapes, and Lines in propaganda and cartoons?",
@@ -7181,10 +6950,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7198,9 +6965,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Elaboration Game",
       "prompt": "How does the Elaboration Game deepen visual primary-source analysis?",
@@ -7270,10 +7036,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7287,9 +7051,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Listening: Ten Times Two",
       "prompt": "Why does Listening: Ten Times Two require a second full pass?",
@@ -7359,10 +7122,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7376,9 +7137,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Looking: Ten Times Two",
       "prompt": "What usually happens during the SECOND set of 10 observations in Looking: Ten Times Two?",
@@ -7448,10 +7208,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7465,9 +7223,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "See, Feel, Think, Wonder",
       "prompt": "Why does See, Feel, Think, Wonder add an explicit 'Feel' step?",
@@ -7535,10 +7292,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7557,9 +7312,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "See, Think, Make, Discuss",
       "prompt": "What does the 'Make' step add to visual and historical inquiry?",
@@ -7629,10 +7383,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7651,9 +7403,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "See Wonder Connect x2",
       "prompt": "What is the advantage of running See Wonder Connect 'x2' with paired visuals?",
@@ -7727,10 +7478,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7744,9 +7493,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Thinking with Images",
       "prompt": "How does Thinking with Images deepen understanding of abstract Social Studies concepts?",
@@ -7816,10 +7564,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7833,9 +7579,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Zoom In",
       "prompt": "What critical thinking lesson does the Zoom In routine teach vividly?",
@@ -7905,10 +7650,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -7922,9 +7665,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Circles of Action",
       "prompt": "Why does Circles of Action organize civic action into three concentric rings?",
@@ -7999,10 +7741,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -8016,9 +7756,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Framework",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Reflect, Connect, Project",
       "prompt": "What does the 'Project' step add at the end of Reflect, Connect, Project?",
@@ -8054,7 +7793,7 @@
         "global"
       ],
       "sentence_frame": "Reflect: [key realization]. Connect: This ties to [broader pattern/course theme]. Project: Moving forward, I will apply this by [concrete next step].",
-      "example": "Closing a unit on Costs of War: Reflect = human toll behind casualty graphs; Connect = media framing patterns; Project = interview a local veteran/peacebuilder for oral history.",
+      "example": "Closing a unit on Constitutional Democracy & Civic Action: Reflect = how primary testimony shapes policy; Connect = recurring media framing patterns; Project = interview a local town-meeting leader or civic archivist for oral history.",
       "is_flagship": false
     }
   ]

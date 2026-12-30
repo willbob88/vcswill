@@ -294,14 +294,6 @@ export async function drawUniversalGradeItems(grade, {
     return true;
   });
 
-  if (overlayMode === "VCS") {
-    const vcsOnly = pool.filter((it) => (it.overlay_tags || []).includes("VCS"));
-    if (vcsOnly.length >= Math.min(3, count)) pool = vcsOnly;
-  } else if (overlayMode === "NATIONAL") {
-    const nationalOnly = pool.filter((it) => !(it.overlay_tags || []).includes("VCS"));
-    if (nationalOnly.length >= Math.min(3, count)) pool = nationalOnly;
-  }
-
   if (bloomsLevel) {
     const blMatch = pool.filter((it) => Number(it.blooms_level) === Number(bloomsLevel));
     if (blMatch.length) pool = blMatch;
@@ -317,7 +309,6 @@ export async function drawUniversalGradeItems(grade, {
     .map((it) => {
       const hist = log[it.id];
       let score = hist ? Math.max(0, 60 - (hist.count || 0) * 15) : 100;
-      if (overlayMode === "VCS" && (it.overlay_tags || []).includes("VCS")) score += 18;
       score += Math.random() * 10;
       return { it, score };
     })

@@ -4,7 +4,7 @@
      1. Calendar-Based Daily Rotation (midnight reset): Featured Project Zero
         routine, GEO Zone challenge, and Quick Check warm-up.
      2. No-Repeat Shuffling (`vcs_seen_bank_v1`): Prioritizes unseen Study Deck
-        cards and EXP Zone / Quick Check items on each student's device.
+        cards and Training Missions / Quick Check items on each student's device.
      3. Scheduled Content Drops (`releaseDate: "YYYY-MM-DD"`): Automatically
         unlocks pre-loaded curriculum items on the exact calendar date.
      4. Auto-Rotating "Boss of the Week", Double EXP Weekends / Bonus Event
@@ -37,7 +37,7 @@ window.VCS_ROTATION = (function () {
         enabled: true,
         multiplier: 2.0,
         title: "Double EXP Weekend!",
-        subtitle: "All EXP Zone answers award 2x XP all Saturday & Sunday."
+        subtitle: "All Training Missions answers award 2x XP all Saturday & Sunday."
       },
       scheduledEvents: []
     },
@@ -76,11 +76,11 @@ window.VCS_ROTATION = (function () {
       },
       {
         id: "goal-exp-focus",
-        hub: "exp",
+        hub: "missions",
         badgeId: "rib-15m-scholar",
-        title: "EXP Zone Deep Focus Week",
-        desc: "Log 15 active minutes of thoughtful study in EXP Zone to unlock the 15-Minute Scholar Ribbon!",
-        ctaLabel: "Enter EXP Zone →"
+        title: "Standards Mastery Focus Week",
+        desc: "Log 15 active minutes of thoughtful study in Training Missions to unlock the 15-Minute Scholar Ribbon!",
+        ctaLabel: "Enter Training Missions →"
       }
     ],
     scheduledDrops: {
@@ -260,7 +260,7 @@ window.VCS_ROTATION = (function () {
           active: true,
           id: ev.id || "scheduled-event",
           title: ev.title || "Bonus EXP Event!",
-          subtitle: ev.subtitle || "Extra XP active across EXP Zone today.",
+          subtitle: ev.subtitle || "Extra XP active across Training Missions today.",
           multiplier: Math.max(1, Number(ev.multiplier) || 2),
           badge: ev.badge || (String(ev.multiplier || 2) + "x EVENT"),
           kind: "scheduled"
@@ -280,7 +280,7 @@ window.VCS_ROTATION = (function () {
         active: true,
         id: "weekend-double-exp",
         title: wknd.title || "Double EXP Weekend!",
-        subtitle: wknd.subtitle || "All EXP Zone answers award 2x XP all Saturday & Sunday.",
+        subtitle: wknd.subtitle || "All Training Missions answers award 2x XP all Saturday & Sunday.",
         multiplier: Math.max(1, Number(wknd.multiplier) || 2),
         badge: "2x WEEKEND",
         kind: "weekend"

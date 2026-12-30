@@ -142,7 +142,6 @@ export function normalizeSourceUrl(rawUrl, sourceName = "") {
   if (low.includes("stanford") || low.includes("sheg") || low.includes("digital inquiry")) return "https://inquirygroup.org/";
   if (low.includes("c3") || low.includes("ncss")) return "https://www.socialstudies.org/standards/c3";
   if (low.includes("ap central") || low.includes("college board")) return "https://apcentral.collegeboard.org/courses";
-  if (low.includes("choices") || low.includes("brown") || low.includes("costs of war")) return "https://watson.brown.edu/costsofwar/";
   if (low.includes("world bank")) return "https://data.worldbank.org/";
   if (low.includes("fred") || low.includes("federal reserve")) return "https://fred.stlouisfed.org/";
   if (low.includes("center for civic")) return "https://www.civiced.org/standards";
@@ -223,7 +222,7 @@ export function inferSubdomain(coreDomain, textBlob, raw = {}) {
   /* History */
   if (/\b(diaspora|kush|aksum|harlem|maroons|abolition|civil rights|black power|african american|reconstruction)\b/.test(t)) return "African American & Diaspora Studies";
   if (/\b(renaissance|reformation|versailles|louis xiv|french revolution|napoleon|unification|european|enlightenment|treaty of westphalia)\b/.test(t)) return "European History";
-  if (/\b(united states|u\.s\.|american|colonial|civil war|gilded age|progressive|new deal|cold war|vietnam|costs of war|constitution)\b/.test(t)) return "U.S. History";
+  if (/\b(united states|u\.s\.|american|colonial|civil war|gilded age|progressive|new deal|cold war|vietnam|constitution)\b/.test(t)) return "U.S. History";
   return "World History";
 }
 
@@ -474,38 +473,27 @@ export function buildStandardsAlignments({ domain, subdomain, era, gradeLevels, 
     addCode("ap_ced", fallbackAp);
   }
 
-  /* VCS & VT Overlay Crosswalk tags */
-  if (Array.isArray(overlayTags) && (overlayTags.includes("VCS") || overlayTags.includes("VT"))) {
-    out.overlay_standards = out.overlay_standards || {};
-    const vcsCodes = new Set(out.overlay_standards.VCS || []);
-    const vtCodes = new Set(out.overlay_standards.VT || []);
-    if (domain === "Geography") {
-      vcsCodes.add("VCS.G6.GEO");
-      vtCodes.add("VT.HSS.6-8.GEO");
-    } else if (domain === "Civics & Government") {
-      vcsCodes.add("VCS.G6.CIV");
-      vtCodes.add(isHigh ? "VT.HSS.9-12.CIV" : "VT.HSS.6-8.CIV");
-    } else if (domain === "Economics") {
-      vcsCodes.add("VCS.PZ.INQ");
-      vtCodes.add("VT.HSS.9-12.ECO");
-    } else if (domain === "Inquiry & Skills") {
-      vcsCodes.add("VCS.PZ.INQ");
-      vtCodes.add(isHigh ? "VT.HSS.9-12.HIS" : "VT.HSS.6-8.HIS");
-    } else {
-      if (/\b(just war|propaganda|moral injury|costs of war|peacebuilding|veteran)\b/.test(t)) {
-        vcsCodes.add("VCS.G12.COW");
-      } else if (gradeLevels.includes("12")) {
-        vcsCodes.add("VCS.G12.US");
-      } else if (gradeLevels.includes("9")) {
-        vcsCodes.add("VCS.G9.WH2");
-      } else {
-        vcsCodes.add("VCS.G8.WH1");
-      }
-      vtCodes.add(isHigh ? "VT.HSS.9-12.HIS" : "VT.HSS.6-8.HIS");
-    }
-    out.overlay_standards.VCS = Array.from(vcsCodes);
-    out.overlay_standards.VT = Array.from(vtCodes);
+  /* Vermont Agency of Education (VT-AOE / VT.HSS) State Standards Crosswalk */
+  out.overlay_standards = out.overlay_standards || {};
+  delete out.overlay_standards.VCS;
+  const vtCodes = new Set(out.overlay_standards.VT || []);
+  if (domain === "Geography") {
+    vtCodes.add(isHigh ? "VT-AOE.9-12.GEO" : "VT-AOE.6-8.GEO");
+    vtCodes.add("VT.HSS.6-8.GEO");
+  } else if (domain === "Civics & Government") {
+    vtCodes.add(isHigh ? "VT-AOE.9-12.CIV" : "VT-AOE.6-8.CIV");
+    vtCodes.add(isHigh ? "VT.HSS.9-12.CIV" : "VT.HSS.6-8.CIV");
+  } else if (domain === "Economics") {
+    vtCodes.add(isHigh ? "VT-AOE.9-12.ECO" : "VT-AOE.6-8.ECO");
+    vtCodes.add("VT.HSS.9-12.ECO");
+  } else if (domain === "Inquiry & Skills") {
+    vtCodes.add("VT-AOE.INQ");
+    vtCodes.add(isHigh ? "VT.HSS.9-12.HIS" : "VT.HSS.6-8.HIS");
+  } else {
+    vtCodes.add(isHigh ? "VT-AOE.9-12.HIS" : "VT-AOE.6-8.HIS");
+    vtCodes.add(isHigh ? "VT.HSS.9-12.HIS" : "VT.HSS.6-8.HIS");
   }
+  out.overlay_standards.VT = Array.from(vtCodes);
 
   return out;
 }
@@ -564,9 +552,16 @@ export function classifyItem(raw) {
   const source_url = normalizeSourceUrl(raw.source_url || raw.provenance?.canonical_url || raw.provenance?.source_url, source_name);
   const license = normalizeLicense(raw.license || raw.provenance?.license || raw.provenance?.license_type || raw.source_provenance?.license, source_name);
 
-  const overlay_tags = Array.isArray(raw.overlay_tags) && raw.overlay_tags.length
-    ? Array.from(new Set(raw.overlay_tags))
-    : [gradeLevels.includes("AP") ? "AP" : "NATIONAL"];
+  const rawTags = Array.isArray(raw.overlay_tags) ? raw.overlay_tags : [];
+  const cleanTags = rawTags
+    .map((tag) => (tag === "VCS" || tag === "NATIONAL" || tag === "VT" ? "VT-AOE" : tag))
+    .filter(Boolean);
+  const overlay_tags = Array.from(new Set([
+    "VT-AOE",
+    "C3",
+    ...(gradeLevels.includes("AP") ? ["AP"] : []),
+    ...cleanTags
+  ]));
 
   const standards_alignments = buildStandardsAlignments({
     domain,

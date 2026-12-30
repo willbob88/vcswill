@@ -179,7 +179,7 @@ function buildFlagshipPzRoutines() {
       source_name: "Harvard Project Zero Thinking Routines Toolbox",
       source_url: "https://pz.harvard.edu/thinking-routines",
       license: "Open Educational Framework",
-      overlay_tags: ["VCS", "VT", "NATIONAL"],
+      overlay_tags: ["VT-AOE", "C3"],
       standards_alignments: {
         c3: [sp.c3_dimension === "D1" ? "D1.1.6-8" : sp.c3_dimension === "D3" ? "D3.3.9-12" : "D4.1.9-12"],
         ccss_rh: ["RH.6-8.1", "RH.11-12.6"],
@@ -207,13 +207,19 @@ function migrateAllVcsContent() {
   const legacyIdMap = {
     schemaVersion: "2.0.0",
     generatedAt: new Date().toISOString().slice(0, 10),
-    description: "Runtime backward-compatibility ID resolver mapping legacy VCS quiz, skill, routine, deck, creature, and boss IDs into the universal Grades 6-12 + AP sharded schema.",
+    description: "Runtime backward-compatibility ID resolver mapping legacy quiz, skill, routine, deck, creature, and boss IDs into the State & Federal Standards Grades 6-12 + AP sharded schema.",
     creatures: {
       "sovereign-sphinx": "geo",
       "focus-fox": "econ_inquiry",
       "spark-serpent": "world_modern",
       "matrix-manticore": "econ_inquiry",
       "lexicon-lynx": "civics",
+      "pyxi-shell": "geo",
+      "aera-pip": "civics",
+      "ember-kit": "world_early",
+      "quill-spark": "world_modern",
+      "sprout-fawn": "us_conflict",
+      "aera-kit": "econ_inquiry",
       "geo": "geo",
       "civics": "civics",
       "world_early": "world_early",
@@ -228,7 +234,7 @@ function migrateAllVcsContent() {
     decks: {}
   };
 
-  /* Collect all migrated VCS items, keyed by immutable ID */
+  /* Collect all migrated items, keyed by immutable ID */
   const migratedById = new Map();
   const seenPromptPerGrade = new Map();
 
@@ -236,7 +242,7 @@ function migrateAllVcsContent() {
     if (!rawItem || !rawItem.id) return null;
     const item = classifyItem({
       ...rawItem,
-      overlay_tags: Array.from(new Set([...(rawItem.overlay_tags || []), "VCS", "VT"]))
+      overlay_tags: Array.from(new Set([...(rawItem.overlay_tags || []), "VT-AOE", "C3"]))
     });
     if (migratedById.has(item.id)) {
       const existing = migratedById.get(item.id);
@@ -311,7 +317,7 @@ function migrateAllVcsContent() {
       explain: q.explain,
       source_name: q.source_provenance?.badge || "NCSS C3 Framework",
       license: q.source_provenance?.license || "Open Educational Resource",
-      overlay_tags: ["VCS", "VT", "NATIONAL"]
+      overlay_tags: ["VT-AOE", "C3"]
     }, [`ss_${q.domain_id}_${q.id}`]);
   }
 
@@ -343,7 +349,7 @@ function migrateAllVcsContent() {
       explain: p.explain,
       source_name: p.source_provenance?.badge || "Library of Congress / National Archives",
       license: p.source_provenance?.license || "Public Domain",
-      overlay_tags: ["VCS", "VT", "NATIONAL"]
+      overlay_tags: ["VT-AOE", "C3"]
     }, [`ss_${p.domain_id}_${p.id}`]);
   }
 
@@ -363,7 +369,7 @@ function migrateAllVcsContent() {
       cards: dk.cards,
       source_name: dk.source_provenance?.badge || "NCSS C3 Framework",
       license: dk.source_provenance?.license || "Open Educational Resource",
-      overlay_tags: ["VCS", "VT", "NATIONAL"]
+      overlay_tags: ["VT-AOE", "C3"]
     }, [`ss_${dk.domain_id}_${dk.id}`]);
     if (item) legacyIdMap.decks[dk.id] = item.id;
   }
@@ -385,38 +391,11 @@ function migrateAllVcsContent() {
       explain: eq.hint || `Key concept: ${eq.topic}.`,
       source_name: eq.source?.institution || "NCSS C3 Framework",
       license: "Open Educational Resource",
-      overlay_tags: ["VCS", "VT", "NATIONAL"]
+      overlay_tags: ["VT-AOE", "C3"]
     });
   }
 
-  /* 5. Migrate data/exp-bank.js VCS_EXP_BANK (128 items) */
-  const expBank = loadWindowGlobal("data/exp-bank.js", "VCS_EXP_BANK");
-  const expQs = Array.isArray(expBank?.QUESTIONS) ? expBank.QUESTIONS : (Array.isArray(expBank) ? expBank : []);
-  for (const q of expQs) {
-    const gMap = q.grade === "11-12" ? ["11", "12"] : [String(q.grade || "6")];
-    const domMap = q.ssDomain === "civics" ? "Civics & Government"
-      : q.ssDomain === "geography" ? "Geography"
-      : q.ssDomain === "economics" ? "Economics"
-      : q.criticalThinking ? "Inquiry & Skills"
-      : "History";
-    registerVcsItem({
-      id: q.id,
-      legacy_id: q.id,
-      grade_levels: gMap,
-      domain: domMap,
-      subdomain: q.area || domMap,
-      blooms_level: q.criticalThinking ? 4 : 2,
-      format: "mcq",
-      prompt: q.q,
-      choices: q.choices,
-      answerIndex: Number(q.answer) || 0,
-      explain: q.explain,
-      source_name: "Vermont Commons School Social Studies Curriculum (C3 Aligned)",
-      source_url: "https://www.socialstudies.org/standards/c3",
-      license: "Open Educational Resource",
-      overlay_tags: ["VCS", "VT"]
-    });
-  }
+  /* 5. Retired legacy quiz bank removed — migrated standards items live in universal grade shards */
 
   /* 6. Migrate data/oer-primary-sources.json (12 verified OER primary sources) */
   const oerPath = path.join(ROOT, "data/oer-primary-sources.json");
@@ -443,7 +422,7 @@ function migrateAllVcsContent() {
         source_name: it.provenance?.source_repository || "Library of Congress",
         source_url: it.provenance?.source_url,
         license: it.provenance?.license_type || "Public Domain",
-        overlay_tags: ["VCS", "VT", "NATIONAL"]
+        overlay_tags: ["VT-AOE", "C3"]
       });
     }
   }
@@ -471,13 +450,13 @@ function migrateAllVcsContent() {
           source_name: q.provenance?.source_name || "NCSS C3 Framework",
           source_url: q.provenance?.canonical_url,
           license: q.provenance?.license || "Open Educational Resource",
-          overlay_tags: ["VCS", "VT", "NATIONAL"]
+          overlay_tags: ["VT-AOE", "C3"]
         });
       }
     }
   }
 
-  /* 8. Migrate data-ss-decks.js (8 VCS decks) */
+  /* 8. Migrate data-ss-decks.js (8 Social Studies decks) */
   const ssDecksMod = loadWindowGlobal("data-ss-decks.js", "VCS_SS_DECKS");
   const ssDecks = Array.isArray(ssDecksMod?.DECKS) ? ssDecksMod.DECKS : (Array.isArray(ssDecksMod) ? ssDecksMod : []);
   for (const dk of ssDecks) {
@@ -493,10 +472,10 @@ function migrateAllVcsContent() {
       term: first.term,
       definition: first.def,
       cards: (dk.cards || []).map((c, idx) => ({ id: `${dk.id}-c${idx + 1}`, term: c.term, def: c.def })),
-      source_name: "Vermont Commons School Study Decks (C3 Aligned)",
+      source_name: "NCSS C3 & Vermont AOE Social Studies Study Decks (OER)",
       source_url: "https://www.socialstudies.org/standards/c3",
       license: "Open Educational Resource",
-      overlay_tags: ["VCS", "VT"]
+      overlay_tags: ["VT-AOE", "C3"]
     });
     if (item) legacyIdMap.decks[dk.id] = item.id;
   }
@@ -522,7 +501,7 @@ function migrateAllVcsContent() {
           : sk.ssDomain === "economics" ? "Economics"
           : sk.ssDomain === "history" ? "History"
           : "Inquiry & Skills",
-        overlay_tags: ["VCS", "VT"]
+        overlay_tags: ["VT-AOE", "C3"]
       };
       (sk.quizzes || []).forEach((qz, idx) => {
         if (qz.type === "mcq" && Array.isArray(qz.choices) && qz.choices.length >= 3) {
@@ -543,10 +522,10 @@ function migrateAllVcsContent() {
             choices: qz.choices,
             answerIndex: Number(qz.answer) || 0,
             explain: qz.explain || sk.summary,
-            source_name: "Vermont Commons School Skills Curriculum (C3 Aligned)",
+            source_name: "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
             source_url: "https://www.socialstudies.org/standards/c3",
             license: "Open Educational Resource",
-            overlay_tags: ["VCS", "VT"]
+            overlay_tags: ["VT-AOE", "C3"]
           });
         }
       });
@@ -565,13 +544,13 @@ function migrateAllVcsContent() {
           creatureId: legacyIdMap.creatures[n.creatureId] || "geo",
           blooms_level: n.bloomsTier || 1,
           title: n.title,
-          overlay_tags: ["VCS"]
+          overlay_tags: ["VT-AOE", "C3"]
         };
       }
     }
   }
 
-  /* 11. Preserve all 21 VCS Faculty Bosses */
+  /* 11. Preserve all 20 VCS Faculty Bosses */
   const bossMod = loadWindowGlobal("data-bosses.js", "VCS_BOSS_DATA");
   for (const b of bossMod?.BOSSES || []) {
     legacyIdMap.bosses[b.id] = {
@@ -579,7 +558,7 @@ function migrateAllVcsContent() {
       name: b.name,
       title: b.title,
       tier: b.tier,
-      overlay_tags: ["VCS"]
+      overlay_tags: ["VT-AOE", "C3"]
     };
   }
 
@@ -615,7 +594,7 @@ function migrateAllVcsContent() {
       source_name: "Harvard Project Zero Thinking Routines Toolbox",
       source_url: "https://pz.harvard.edu/thinking-routines",
       license: "Open Educational Framework",
-      overlay_tags: ["VCS", "VT", "NATIONAL"]
+      overlay_tags: ["VT-AOE", "C3"]
     });
     normalizedRoutine.categories = r.categories || ["core"];
     normalizedRoutine.sentence_frame = r.frame || "";
@@ -626,7 +605,7 @@ function migrateAllVcsContent() {
       universalId: r.id,
       title: r.title,
       shard: "public/data/skills/project-zero.json",
-      overlay_tags: ["VCS", "NATIONAL"]
+      overlay_tags: ["VT-AOE", "C3"]
     };
   }
 
@@ -642,7 +621,7 @@ function migrateAllVcsContent() {
       universalId: mappedFlagship,
       title: pr.routineName,
       shard: "public/data/skills/project-zero.json",
-      overlay_tags: ["VCS"]
+      overlay_tags: ["VT-AOE", "C3"]
     };
   }
 
@@ -654,7 +633,7 @@ function migrateAllVcsContent() {
       domain: "Inquiry & Skills",
       legacy_domain_id: qf.domain_id,
       grade_levels: qf.grade_band === "Universal" ? ["6", "7", "8", "9", "10", "11", "12"] : [String(qf.grade_band)],
-      overlay_tags: ["VCS", "NATIONAL"]
+      overlay_tags: ["VT-AOE", "C3"]
     };
   }
 
@@ -670,7 +649,7 @@ function migrateAllVcsContent() {
   };
   fs.writeFileSync(path.join(SKILLS_DIR, "project-zero.json"), JSON.stringify(pzOutput, null, 2) + "\n", "utf8");
 
-  /* 13. Bucket migrated VCS items into grade-6..grade-12.json, preserving any non-VCS national starter items */
+  /* 13. Bucket migrated State & Federal items into grade-6..grade-12.json, preserving & re-classifying starter items */
   const gradeBuckets = { "6": [], "7": [], "8": [], "9": [], "10": [], "11": [], "12": [] };
   for (const item of migratedById.values()) {
     const g = primaryGradeForItem(item.grade_levels);
@@ -678,34 +657,37 @@ function migrateAllVcsContent() {
   }
 
   const gradeTitles = {
-    "6": "Grade 6 — World Geography, Ancient Civilizations & Intro Civics",
-    "7": "Grade 7 — Medieval & Early Modern World (500–1500), Regional Geography & Intro Economics",
-    "8": "Grade 8 — U.S. History I (Colonization–Reconstruction) & U.S. Civics Foundations",
-    "9": "Grade 9 — World History I (1200–1750) & Human Geography",
-    "10": "Grade 10 — Modern World History (1750–Present) & Global Geopolitics",
-    "11": "Grade 11 — U.S. History II (1877–Present) & Constitutional Debates",
-    "12": "Grade 12 — U.S. Government, Economics, Behavioral Sciences & VCS Costs of War"
+    "6": "Grade 6 — World Geography, Ancient Civilizations & Intro Civics (C3 & VT-AOE)",
+    "7": "Grade 7 — Medieval & Early Modern World (500–1500), Regional Geography & Intro Economics (C3 & VT-AOE)",
+    "8": "Grade 8 — U.S. History I (Colonization–Reconstruction) & U.S. Civics Foundations (C3 & VT-AOE)",
+    "9": "Grade 9 — World History I (1200–1750) & Human Geography (C3 & VT-AOE)",
+    "10": "Grade 10 — Modern World History (1750–Present) & Global Geopolitics (C3 & VT-AOE)",
+    "11": "Grade 11 — U.S. History II (1877–Present) & Constitutional Debates (C3 & VT-AOE)",
+    "12": "Grade 12 — U.S. Government, Constitutional Law, Economics & Behavioral Sciences (C3 & VT-AOE)"
   };
 
   for (const grade of ["6", "7", "8", "9", "10", "11", "12"]) {
     const outPath = path.join(GRADES_DIR, `grade-${grade}.json`);
-    let preservedNational = [];
+    let preservedStarters = [];
     if (fs.existsSync(outPath)) {
       try {
         const existingDoc = JSON.parse(fs.readFileSync(outPath, "utf8"));
-        preservedNational = (existingDoc.items || []).filter(
-          (it) => !migratedById.has(it.id) && !(it.overlay_tags || []).includes("VCS")
-        );
+        preservedStarters = (existingDoc.items || [])
+          .filter((it) => !migratedById.has(it.id) && !(it.overlay_tags || []).includes("VCS"))
+          .map((it) => classifyItem({
+            ...it,
+            overlay_tags: ["VT-AOE", "C3"]
+          }));
       } catch {
-        preservedNational = [];
+        preservedStarters = [];
       }
     }
 
-    /* Deduplicate stems across merged VCS + National items within each grade shard */
+    /* Deduplicate stems across merged items within each grade shard */
     const combined = [];
     const seenIds = new Set();
     const seenStems = new Set();
-    for (const it of [...gradeBuckets[grade], ...preservedNational]) {
+    for (const it of [...gradeBuckets[grade], ...preservedStarters]) {
       if (seenIds.has(it.id)) continue;
       const stemKey = it.prompt ? `${it.format}::${normalizePromptKey(it.prompt)}` : null;
       if (stemKey && seenStems.has(stemKey)) continue;
@@ -720,7 +702,7 @@ function migrateAllVcsContent() {
       title: gradeTitles[grade],
       generatedAt: new Date().toISOString().slice(0, 10),
       count: combined.length,
-      vcsCount: combined.filter((x) => (x.overlay_tags || []).includes("VCS")).length,
+      standardsAlignedCount: combined.filter((x) => (x.overlay_tags || []).includes("VT-AOE")).length,
       items: combined
     };
     fs.writeFileSync(outPath, JSON.stringify(doc, null, 2) + "\n", "utf8");

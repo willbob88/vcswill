@@ -21,7 +21,7 @@ service cloud.firestore {
     }
 
     function isValidCohort(cohort) {
-      return cohort in ['VCS', 'PUBLIC'];
+      return cohort == 'VCS';
     }
 
     function isValidGrade(grade) {

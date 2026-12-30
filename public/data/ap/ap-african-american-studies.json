@@ -51,7 +51,13 @@
         ],
         "ead": [
           "EAD.T5"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -62,8 +68,9 @@
       "source_url": "https://www.loc.gov/exhibits/mali/",
       "license": "USGov-Public-Domain",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-african-american-studies",
       "unit": "Unit 1: Origins of the African Diaspora",
@@ -125,7 +132,13 @@
         ],
         "ead": [
           "EAD.T5"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -136,8 +149,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-african-american-studies",
       "unit": "Unit 3: The Practice of Freedom",
@@ -261,7 +275,13 @@
         ],
         "ead": [
           "EAD.T5"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "ap",
@@ -272,8 +292,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-african-american-studies",
       "unit": "Units 1–4 CED Key Concepts",

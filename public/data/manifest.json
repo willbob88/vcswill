@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0.0",
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-30",
   "total_published": 431,
   "total_archived": 0,
   "grades": [
@@ -55,8 +55,8 @@
       "grade": "6",
       "path": "public/data/grades/grade-6.json",
       "count": 96,
-      "gzip_bytes": 39462,
-      "sha256": "b4c592afb4f833e2"
+      "gzip_bytes": 39307,
+      "sha256": "5e1526be1e3ecbf8"
     },
     {
       "key": "grade-7",
@@ -64,8 +64,8 @@
       "grade": "7",
       "path": "public/data/grades/grade-7.json",
       "count": 12,
-      "gzip_bytes": 6481,
-      "sha256": "788c4cfa655af925"
+      "gzip_bytes": 6596,
+      "sha256": "0d11674690b1a01b"
     },
     {
       "key": "grade-8",
@@ -73,8 +73,8 @@
       "grade": "8",
       "path": "public/data/grades/grade-8.json",
       "count": 87,
-      "gzip_bytes": 34974,
-      "sha256": "54ea4ecd3e0d3ae4"
+      "gzip_bytes": 34844,
+      "sha256": "24396397d50e3100"
     },
     {
       "key": "grade-9",
@@ -82,8 +82,8 @@
       "grade": "9",
       "path": "public/data/grades/grade-9.json",
       "count": 86,
-      "gzip_bytes": 33730,
-      "sha256": "8903fcb3df43072a"
+      "gzip_bytes": 33571,
+      "sha256": "463f5853b549f328"
     },
     {
       "key": "grade-10",
@@ -91,8 +91,8 @@
       "grade": "10",
       "path": "public/data/grades/grade-10.json",
       "count": 11,
-      "gzip_bytes": 5898,
-      "sha256": "529a0a78c80e55c3"
+      "gzip_bytes": 6013,
+      "sha256": "89bbe26980cd4e6f"
     },
     {
       "key": "grade-11",
@@ -100,8 +100,8 @@
       "grade": "11",
       "path": "public/data/grades/grade-11.json",
       "count": 12,
-      "gzip_bytes": 7587,
-      "sha256": "933303d798e75d1d"
+      "gzip_bytes": 7647,
+      "sha256": "6e6d63fe0d629194"
     },
     {
       "key": "grade-12",
@@ -109,8 +109,8 @@
       "grade": "12",
       "path": "public/data/grades/grade-12.json",
       "count": 95,
-      "gzip_bytes": 37121,
-      "sha256": "6bf96034587ae7f2"
+      "gzip_bytes": 36999,
+      "sha256": "bbc633c7672102c1"
     },
     {
       "key": "ap-human-geography",
@@ -118,8 +118,8 @@
       "course_id": "ap-human-geography",
       "path": "public/data/ap/ap-human-geography.json",
       "count": 4,
-      "gzip_bytes": 3622,
-      "sha256": "a7ff8eba907954fa"
+      "gzip_bytes": 3658,
+      "sha256": "2b7e65d0f04d0698"
     },
     {
       "key": "ap-world-history",
@@ -127,8 +127,8 @@
       "course_id": "ap-world-history",
       "path": "public/data/ap/ap-world-history.json",
       "count": 4,
-      "gzip_bytes": 4623,
-      "sha256": "36db5e61fb283995"
+      "gzip_bytes": 4675,
+      "sha256": "7d5140aa35b2555d"
     },
     {
       "key": "ap-european-history",
@@ -136,8 +136,8 @@
       "course_id": "ap-european-history",
       "path": "public/data/ap/ap-european-history.json",
       "count": 3,
-      "gzip_bytes": 2868,
-      "sha256": "25386b30e6cf8674"
+      "gzip_bytes": 2909,
+      "sha256": "f67900b23655f32b"
     },
     {
       "key": "ap-us-history",
@@ -145,8 +145,8 @@
       "course_id": "ap-us-history",
       "path": "public/data/ap/ap-us-history.json",
       "count": 3,
-      "gzip_bytes": 3934,
-      "sha256": "31a9cd1c36a9015c"
+      "gzip_bytes": 3985,
+      "sha256": "94214c13dd00846f"
     },
     {
       "key": "ap-us-gov",
@@ -154,8 +154,8 @@
       "course_id": "ap-us-gov",
       "path": "public/data/ap/ap-us-gov.json",
       "count": 3,
-      "gzip_bytes": 3046,
-      "sha256": "0cb28698ccc7dc29"
+      "gzip_bytes": 3087,
+      "sha256": "9091efc11e698d13"
     },
     {
       "key": "ap-comp-gov",
@@ -163,8 +163,8 @@
       "course_id": "ap-comp-gov",
       "path": "public/data/ap/ap-comp-gov.json",
       "count": 3,
-      "gzip_bytes": 2746,
-      "sha256": "a66f5beb13a5308c"
+      "gzip_bytes": 2792,
+      "sha256": "cc6b20dae8a01595"
     },
     {
       "key": "ap-macroeconomics",
@@ -172,8 +172,8 @@
       "course_id": "ap-macroeconomics",
       "path": "public/data/ap/ap-macroeconomics.json",
       "count": 3,
-      "gzip_bytes": 2674,
-      "sha256": "9ccfad81f153f072"
+      "gzip_bytes": 2721,
+      "sha256": "dc2b1d4c5a7e699c"
     },
     {
       "key": "ap-microeconomics",
@@ -181,8 +181,8 @@
       "course_id": "ap-microeconomics",
       "path": "public/data/ap/ap-microeconomics.json",
       "count": 3,
-      "gzip_bytes": 2689,
-      "sha256": "ae2c6b922e2b3bbb"
+      "gzip_bytes": 2733,
+      "sha256": "447edf53e7c30a92"
     },
     {
       "key": "ap-psychology",
@@ -190,8 +190,8 @@
       "course_id": "ap-psychology",
       "path": "public/data/ap/ap-psychology.json",
       "count": 3,
-      "gzip_bytes": 2785,
-      "sha256": "5ca80450eccc45a8"
+      "gzip_bytes": 2835,
+      "sha256": "f8d02de6dfc84793"
     },
     {
       "key": "ap-african-american-studies",
@@ -199,32 +199,32 @@
       "course_id": "ap-african-american-studies",
       "path": "public/data/ap/ap-african-american-studies.json",
       "count": 3,
-      "gzip_bytes": 3964,
-      "sha256": "64460f4bffa8cba2"
+      "gzip_bytes": 4020,
+      "sha256": "b592981df4dc2e6f"
     },
     {
       "key": "project-zero",
       "kind": "skills",
       "path": "public/data/skills/project-zero.json",
       "count": 83,
-      "gzip_bytes": 46186,
-      "sha256": "b8e3f92c63e93e03"
+      "gzip_bytes": 46132,
+      "sha256": "4f2c590a00bef3ce"
     },
     {
       "key": "standards-registry",
       "kind": "standards",
       "path": "public/data/standards/standards-registry.json",
       "count": 12,
-      "gzip_bytes": 14895,
-      "sha256": "791d18fcb7e24165"
+      "gzip_bytes": 14857,
+      "sha256": "57b3704c81460c4f"
     },
     {
       "key": "legacyIdMap",
       "kind": "legacy_map",
       "path": "public/data/legacyIdMap.json",
       "count": 436,
-      "gzip_bytes": 12136,
-      "sha256": "967ed509ac297569"
+      "gzip_bytes": 12034,
+      "sha256": "882dd13af48ce9f6"
     }
   ],
   "shards": [
@@ -423,8 +423,8 @@
       "path": "public/data/us_conflict/quick_check.json",
       "published_count": 8,
       "archived_count": 0,
-      "gzip_bytes": 3896,
-      "sha256": "32d5ad6b693c24da"
+      "gzip_bytes": 3906,
+      "sha256": "3f33c63beb9dc827"
     },
     {
       "domain_id": "us_conflict",
@@ -432,8 +432,8 @@
       "path": "public/data/us_conflict/study_deck.json",
       "published_count": 1,
       "archived_count": 0,
-      "gzip_bytes": 1375,
-      "sha256": "8ef0aaea0d5114c7"
+      "gzip_bytes": 1376,
+      "sha256": "d96cbbae98280c16"
     },
     {
       "domain_id": "us_conflict",
@@ -441,8 +441,8 @@
       "path": "public/data/us_conflict/primary_source.json",
       "published_count": 4,
       "archived_count": 0,
-      "gzip_bytes": 3874,
-      "sha256": "81771181da86867b"
+      "gzip_bytes": 3861,
+      "sha256": "b5b5d7da7b0fcce1"
     },
     {
       "domain_id": "us_conflict",
@@ -450,8 +450,8 @@
       "path": "public/data/us_conflict/question_forge.json",
       "published_count": 3,
       "archived_count": 0,
-      "gzip_bytes": 1885,
-      "sha256": "16b7a553ce30f1d2"
+      "gzip_bytes": 1890,
+      "sha256": "0840a501902929ef"
     },
     {
       "domain_id": "us_conflict",
@@ -459,8 +459,8 @@
       "path": "public/data/us_conflict/thinking_routine.json",
       "published_count": 1,
       "archived_count": 0,
-      "gzip_bytes": 1103,
-      "sha256": "c70536909f878426"
+      "gzip_bytes": 1110,
+      "sha256": "97354b25922ff25d"
     },
     {
       "domain_id": "econ_inquiry",

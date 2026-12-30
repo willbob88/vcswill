@@ -3,7 +3,7 @@
    Imports the immutable ES module `curriculum-expansion.js` (v2.0, 36 items)
    and polymorphically merges it—strictly deduplicated by `id`—into:
      1. Social Studies Study Decks (window.VCS_SS_DECKS: 8 -> 12 decks)
-     2. EXP Zone Question Bank     (window.VCS_EXP_BANK.questions: 128 -> 164)
+     2. Standards Question Bank    (Standards Missions & Training Bank)
      3. GEO Zone Spatial/Trade Qs  (window.VCS_GEO_DATA.PHYSICAL_GEO_QS)
      4. Boss Battles Question Pool (via window.VCS_CURRICULUM_EXPANSION.asBossPhase)
    Never mutates or deletes any base 72 Core Skills, 83 PZ Routines, or 8 Decks.
@@ -55,10 +55,10 @@ const GRADE_DECK_CONFIG = [
     grade: "12",
     siteGrade: "11-12",
     id: "deck-exp-g12",
-    title: "Costs of War, Early U.S. & Historiography (Expansion)",
+    title: "Constitutional Law, U.S. History & Fiscal Policy (Expansion)",
     gradeLabel: "Grades 11/12",
-    domain: "U.S. History, Policy & Media Systems",
-    desc: "Moral injury, Smedley Butler, indirect war costs, Indigenous sovereignty, Anti-Federalists, Chicago footnotes, and framing."
+    domain: "U.S. History, Constitutional Civics & Economics",
+    desc: "War Powers separation, Congressional fiscal oversight, Indigenous sovereignty, Anti-Federalists, Chicago footnotes, and framing."
   }
 ];
 
@@ -145,7 +145,7 @@ function buildExpansionExpQuestions() {
     region: item.region,
     tags: item.tags,
     isExpansion: true
-  }, item.sourceType || "exp_zone"));
+  }, item.sourceType || "standards_quiz"));
 }
 
 function buildExpansionGeoQuestions() {

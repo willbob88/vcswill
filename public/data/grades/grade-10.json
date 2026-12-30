@@ -1,10 +1,10 @@
 {
   "schemaVersion": "2.0.0",
   "grade": "10",
-  "title": "Grade 10 — Modern World History (1750–Present) & Global Geopolitics",
-  "generatedAt": "2026-12-29",
+  "title": "Grade 10 — Modern World History (1750–Present) & Global Geopolitics (C3 & VT-AOE)",
+  "generatedAt": "2026-12-30",
   "count": 11,
-  "vcsCount": 0,
+  "standardsAlignedCount": 11,
   "items": [
     {
       "id": "nat-g10-wh-001",
@@ -40,7 +40,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-circle-of-viewpoints",
       "lexile_tier": "high",
@@ -51,7 +57,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-2",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Haitian Revolution & Universal Human Rights (1791–1804)",
       "prompt": "How did the Haitian Revolution challenge the boundaries of the Enlightenment and the French Revolution?",
@@ -99,7 +106,13 @@
         ],
         "ead": [
           "EAD.T5"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "high",
@@ -110,7 +123,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-2",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did Great Britain industrialize earlier than most other societies in the late 18th century?",
       "choices": [
@@ -150,7 +164,13 @@
         "nchs": [
           "NCHS.WH.4",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "high",
@@ -161,7 +181,8 @@
       "source_url": "https://www.oerproject.com/World-History",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did Japan's Meiji Restoration (1868) differ from Qing China's response to 19th-century Western imperialism?",
       "choices": [
@@ -206,7 +227,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-tug-of-war",
       "lexile_tier": "high",
@@ -217,7 +244,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-2",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which combination of structural forces turned the 1914 assassination of Archduke Franz Ferdinand into a global total war (World War I)?",
       "choices": [
@@ -262,7 +290,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-circle-of-viewpoints",
       "lexile_tier": "high",
@@ -273,7 +307,8 @@
       "source_url": "https://www.oerproject.com/World-History",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did post-1945 decolonization movements in India (1947) and Ghana (1957) compare with Algeria (1962) and Vietnam (1954/1975)?",
       "choices": [
@@ -310,7 +345,13 @@
         ],
         "ngs": [
           "NGS.11"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.GEO",
+            "VT.HSS.6-8.GEO"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "high",
@@ -321,7 +362,8 @@
       "source_url": "https://www.usgs.gov/educational-resources",
       "license": "USGov-Public-Domain",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do maritime chokepoints such as the Strait of Malacca, Suez Canal, and Strait of Hormuz carry outsized geopolitical importance today?",
       "choices": [
@@ -367,7 +409,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.CIV",
+            "VT.HSS.9-12.CIV"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "high",
@@ -378,7 +426,8 @@
       "source_url": "https://avalon.law.yale.edu/",
       "license": "Public Domain",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What core shift in international law did the 1948 Universal Declaration of Human Rights (UDHR) represent following World War II and the Holocaust?",
       "choices": [
@@ -416,7 +465,13 @@
         "nchs": [
           "NCHS.WH.7",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "high",
@@ -427,7 +482,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-2",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Grade 10 Modern World History & Geopolitics Deck",
       "term": "Berlin Conference (1884–1885)",
@@ -485,7 +541,13 @@
         "nchs": [
           "NCHS.WH.7",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "high",
@@ -496,7 +558,8 @@
       "source_url": "https://www.oerproject.com/World-History",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did fossil-fuel steam power fundamentally change the geography of industrial production compared to earlier water-powered mills?",
       "choices": [
@@ -533,7 +596,13 @@
         ],
         "ncee": [
           "NCEE.6"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.ECO",
+            "VT.HSS.9-12.ECO"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "high",
@@ -544,7 +613,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-2",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did 19th-century steamships, railways, and the Suez Canal transform global economic specialization?",
       "choices": [
@@ -586,7 +656,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.INQ",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-circle-of-viewpoints",
       "lexile_tier": "high",
@@ -597,7 +673,8 @@
       "source_url": "https://avalon.law.yale.edu/",
       "license": "Public Domain",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Evaluating Wartime Primary Sources & Point of View",
       "prompt": "When sourcing Wilson's Fourteen Points for an inquiry on post-World War I decolonization, what critical limitation must a historian corroborate with external evidence?",

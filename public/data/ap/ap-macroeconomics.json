@@ -47,7 +47,13 @@
         ],
         "ncss_themes": [
           "NCSS.7"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.ECO",
+            "VT.HSS.9-12.ECO"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -58,8 +64,9 @@
       "source_url": "https://openstax.org/details/books/principles-economics-3e",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-macroeconomics",
       "unit": "Unit 3: National Income & Price Determination",
@@ -112,7 +119,13 @@
         ],
         "ncss_themes": [
           "NCSS.7"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.ECO",
+            "VT.HSS.9-12.ECO"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -123,8 +136,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-macroeconomics",
       "unit": "Unit 4–5: Monetary Policy & Crowding Out",
@@ -187,7 +201,13 @@
         ],
         "ncss_themes": [
           "NCSS.7"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.ECO",
+            "VT.HSS.9-12.ECO"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "ap",
@@ -198,8 +218,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-macroeconomics",
       "unit": "Units 1–6 CED Key Concepts",

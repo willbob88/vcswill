@@ -47,7 +47,13 @@
         ],
         "ncss_themes": [
           "NCSS.3"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.GEO",
+            "VT.HSS.6-8.GEO"
+          ]
+        }
       },
       "pz_routine_id": "pz-circle-of-viewpoints",
       "lexile_tier": "ap",
@@ -58,8 +64,9 @@
       "source_url": "https://data.worldbank.org/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-human-geography",
       "unit": "Unit 2: Population & Migration",
@@ -145,7 +152,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.GEO",
+            "VT.HSS.6-8.GEO"
+          ]
+        }
       },
       "pz_routine_id": "pz-circle-of-viewpoints",
       "lexile_tier": "ap",
@@ -156,8 +169,9 @@
       "source_url": "https://avalon.law.yale.edu/",
       "license": "Public Domain",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-human-geography",
       "unit": "Unit 4: Political Patterns",
@@ -208,7 +222,13 @@
         ],
         "ncss_themes": [
           "NCSS.3"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.GEO",
+            "VT.HSS.6-8.GEO"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -219,8 +239,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-human-geography",
       "unit": "Unit 6: Cities & Urban Land-Use",
@@ -282,7 +303,13 @@
         ],
         "ncss_themes": [
           "NCSS.3"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.GEO",
+            "VT.HSS.6-8.GEO"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "ap",
@@ -293,8 +320,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-human-geography",
       "unit": "Unit 1–7 CED Core Concepts",

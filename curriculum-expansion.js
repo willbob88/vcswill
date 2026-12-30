@@ -9,7 +9,7 @@
  * - Library of Congress (Primary Source Analysis Tool)
  * - National Archives (DocsTeach)
  * - OER Project / World History Project (CCOT, Trade Networks, Global Web)
- * - Brown University Choices Program (Costs of War / Primary Sources)
+ * - Vermont Agency of Education Social Studies Standards (VT-AOE / C3 Aligned)
  * - Chicago Manual of Style (17th/18th ed. Notes & Bibliography)
  * - USGS / National Geographic (TODALS, Map Projections, Spatial Literacy)
  *
@@ -17,7 +17,7 @@
  * - Additive only. Never mutates or deletes base 72 Core Skills, 83 PZ routines, or 8 Decks.
  * - Balanced distractor lengths (Red-Teamed against test-wise guessing).
  * - Normalized schema enables polymorphic rendering across Quick Checks,
- *   EXP Zone Triage, Flashcards, Boss Battles, and GEO Zone.
+ *   Standards Training Missions, Flashcards, Boss Battles, and GEO Zone.
  */
 
 export const CURRICULUM_EXPANSION_META = {
@@ -718,37 +718,37 @@ export const EXPANSION_QUESTIONS = [
   },
 
   // =========================================================================
-  // GRADES 11/12 — Costs of War Elective, Early U.S. History & Historiography
+  // GRADES 11/12 — Constitutional Law, U.S. History, Fiscal Policy & Historiography
   // =========================================================================
   {
     id: "exp-g12-war-001",
     grade: "12",
-    topic: "Costs of War & Moral Injury",
-    domain: "Historiography",
+    topic: "Constitutional War Powers & Federal Checks",
+    domain: "Civics",
     constellation: "Curious Inquirer",
     sourceType: "study_deck",
-    region: "Global",
+    region: "North America",
     difficulty: 3,
     bossDamageType: "Crit",
     source: {
-      institution: "VA National Center for PTSD / Moral Injury Research",
-      framework: "Ethics of War",
-      title: "Moral Injury vs. Fear-Based Trauma"
+      institution: "National Archives / U.S. Constitution",
+      framework: "C3 D2.Civ.4.9-12 · NSCG.III.A",
+      title: "War Powers Resolution (1973) & Article I/II Separation"
     },
-    prompt: "How does 'moral injury' differ conceptually from fear-based trauma in studies of warfare?",
-    answer: "It stems from witnessing or taking part in acts that violate core ethical beliefs.",
+    prompt: "Why did Congress pass the War Powers Resolution of 1973 over a presidential veto?",
+    answer: "To reassert constitutional legislative checks by requiring presidents to notify Congress and seek authorization for prolonged deployments.",
     distractors: [
-      "It refers strictly to physical concussion injuries caused by artillery blasts.",
-      "It describes financial debts incurred by nations after prolonged conflicts.",
-      "It occurs only during peacetime diplomatic negotiations between allies."
+      "To transfer the power to declare war permanently from Congress to state governors.",
+      "To abolish the Commander in Chief clause of Article II of the U.S. Constitution.",
+      "To prevent federal courts from reviewing any First Amendment cases during peacetime."
     ],
-    hint: "Focus on conscience, betrayal, and ethical conflict rather than startle response.",
-    tags: ["costs-of-war", "moral-injury", "ethics"]
+    hint: "Focus on checks and balances between Article I (Congress) and Article II (President).",
+    tags: ["constitutional-law", "war-powers", "separation-of-powers"]
   },
   {
     id: "exp-g12-war-002",
     grade: "12",
-    topic: "Costs of War & Political Economy",
+    topic: "U.S. History & Fiscal Accountability",
     domain: "History",
     constellation: "Evidence Builder",
     sourceType: "core_skill",
@@ -757,23 +757,23 @@ export const EXPANSION_QUESTIONS = [
     bossDamageType: "Shield Break",
     source: {
       institution: "Library of Congress / Primary Sources",
-      framework: "Economic History of War",
-      title: "Smedley Butler — War Is a Racket (1935)"
+      framework: "C3 D2.Eco.12.9-12 · NCHS.US.8",
+      title: "Interwar Neutrality & Federal Contracting Oversight (1930s)"
     },
-    prompt: "What core structural argument did Marine General Smedley Butler advance in 'War Is a Racket' (1935)?",
-    answer: "Small elites capture war profits while human and financial costs fall on the public.",
+    prompt: "Why did the 1934–1936 Nye Committee hearings in the U.S. Senate investigate private defense contractors and international loans from World War I?",
+    answer: "Senators examined whether private financial incentives and arms profits influenced American foreign-policy neutrality.",
     distractors: [
-      "Modern mechanized warfare had become cheap enough to eliminate national debt.",
-      "Only agrarian republics ever authorized overseas military interventions.",
-      "Industrial manufacturers universally opposed government defense contracts."
+      "Senators sought to privatize the U.S. Treasury and eliminate federal taxation.",
+      "Only agrarian republics ever regulated interstate defense manufacturing.",
+      "Industrial manufacturers universally opposed government auditing committees."
     ],
-    hint: "Compare who absorbs the cost versus who keeps the profit.",
-    tags: ["costs-of-war", "smedley-butler", "economics", "primary-sources"]
+    hint: "Consider how Congressional oversight investigates economic incentives behind foreign policy.",
+    tags: ["us-history", "congressional-oversight", "economics", "primary-sources"]
   },
   {
     id: "exp-g12-war-003",
     grade: "12",
-    topic: "Costs of War & Historiography",
+    topic: "Historical Evidence & Long-Term Reconstruction Analysis",
     domain: "Historiography",
     constellation: "Text Decoder",
     sourceType: "study_deck",
@@ -781,19 +781,19 @@ export const EXPANSION_QUESTIONS = [
     difficulty: 3,
     bossDamageType: "Counter",
     source: {
-      institution: "Brown University Costs of War Project",
-      framework: "Full-Spectrum Cost Analysis",
-      title: "Direct vs. Indirect Costs of Conflict"
+      institution: "National Archives / C3 Inquiry Arc",
+      framework: "C3 D2.His.14.9-12 · NCHS.HT.3",
+      title: "Multi-Decade Continuity & Change in Post-Conflict Societies"
     },
-    prompt: "Why do researchers studying the 'costs of war' track indirect costs alongside battlefield casualties?",
-    answer: "Displacement, damaged infrastructure, and long-term care persist decades after fighting ends.",
+    prompt: "Why do historians evaluating major historical conflicts track long-term fiscal debt, displaced populations, and infrastructure rebuilding alongside treaty dates?",
+    answer: "Displacement, damaged infrastructure, and long-term fiscal obligations shape civic institutions decades after treaties are signed.",
     distractors: [
-      "Battlefield casualties are legally excluded from international historical archives.",
+      "Treaty dates are legally excluded from international historical archives.",
       "Infrastructure repairs are funded automatically by opposing military treaties.",
-      "Economic effects disappear immediately the morning a ceasefire is signed."
+      "Economic and demographic effects disappear immediately the morning a treaty is signed."
     ],
-    hint: "Think about the long tail of war beyond the battlefield date.",
-    tags: ["costs-of-war", "historiography", "indirect-costs"]
+    hint: "Think about historical causation and continuity beyond a single treaty date.",
+    tags: ["historiography", "causation", "reconstruction"]
   },
   {
     id: "exp-g12-us-001",

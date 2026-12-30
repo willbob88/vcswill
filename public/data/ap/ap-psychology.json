@@ -47,7 +47,13 @@
         "ncss_themes": [
           "NCSS.2",
           "NCSS.4"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.INQ",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -58,8 +64,9 @@
       "source_url": "https://openstax.org/details/books/psychology-2e",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-psychology",
       "unit": "Unit 3: Development & Learning",
@@ -113,7 +120,13 @@
         "ncss_themes": [
           "NCSS.2",
           "NCSS.4"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.INQ",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -124,8 +137,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-psychology",
       "unit": "Unit 2 & 4: Article Analysis / Evidence-Based Question (EBQ)",
@@ -190,7 +204,13 @@
         "ncss_themes": [
           "NCSS.2",
           "NCSS.4"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.INQ",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -201,8 +221,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-psychology",
       "unit": "Units 1–5 CED Key Concepts",

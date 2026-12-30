@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VCS PET ARENA, COZY FARM ENGINE, EXP ZONE FOCUS ARENA & SCHOLAR HUB
+   VCS PET ARENA, COZY FARM ENGINE, TRAINING MISSIONS FOCUS ARENA & SCHOLAR HUB
    Centralized through window.VCS_STATE — zero data overwrite, full cross-tab
    sync, progressive disclosure, egg hatching, roaming meadow, and Boss battles.
    ========================================================================== */
@@ -36,7 +36,7 @@
   var heroicWager = false;
   var activeBossRun = null;
 
-  /* EXP Zone Runtime State */
+  /* Training Missions Runtime State */
   var expState = {
     current: null,
     order: [],
@@ -135,9 +135,7 @@
     }
     renderCurrentView(st);
 
-    if (window.VCS_EXP_ZONE && typeof window.VCS_EXP_ZONE.refresh === "function") {
-      window.VCS_EXP_ZONE.refresh();
-    }
+    
     if (window.VCS_PET_ARENA && typeof window.VCS_PET_ARENA.refresh === "function") {
       setTimeout(function () { window.VCS_PET_ARENA.refresh(); }, 30);
     }
@@ -149,7 +147,7 @@
   };
 
   /* ========================================================================
-     1. ROUTER: EXP ZONE vs SCHOLAR MODE vs 6-TAB PET ARENA, FARM & TROPHIES
+     1. ROUTER: TRAINING MISSIONS vs SCHOLAR MODE vs 6-TAB PET ARENA, FARM & TROPHIES
      ======================================================================== */
   function renderCurrentView(explicitState) {
     var st = explicitState || STATE.getState();
@@ -157,7 +155,7 @@
     var schSec = document.getElementById("view-scholar");
     var petSec = document.getElementById("view-pets");
 
-    /* Keep persistent sub-tab bar visible & synced across EXP Zone, Scholar Mode & Pet Arena */
+    /* Keep persistent sub-tab bar visible & synced across Training Missions, Scholar Mode & Pet Arena */
     renderArenaTabs(st);
 
     if (isExpRoute) {
@@ -186,7 +184,7 @@
   }
 
   /* ========================================================================
-     2. VIEW A: EXP ZONE — THOUGHTFUL STREAKS, 35/65 FOCUS ARENA & 5-SPRINT
+     2. VIEW A: TRAINING MISSIONS — THOUGHTFUL STREAKS, 35/65 FOCUS ARENA & 5-SPRINT
      ======================================================================== */
   var EXP_GRADES = [
     { id: "all", label: "All Grades" },
@@ -212,7 +210,7 @@
   }
 
   function renderExpView(st) {
-    var ez = st.expZone || {};
+    var ez = st.missionStats || {};
     var gHost = document.getElementById("exp-grade-filters");
     var dHost = document.getElementById("exp-domain-filters");
 
@@ -229,7 +227,7 @@
         var btn = ev.target && ev.target.closest ? ev.target.closest("[data-exp-g]") : null;
         if (!btn) return;
         var val = btn.getAttribute("data-exp-g");
-        STATE.updateState(function (s) { s.expZone.gradeFilter = val; });
+        STATE.updateState(function (s) { s.missionStats.gradeFilter = val; });
         loadNextExpQuestion();
       });
     }
@@ -239,7 +237,7 @@
         var btn = ev.target && ev.target.closest ? ev.target.closest("[data-exp-d]") : null;
         if (!btn) return;
         var val = btn.getAttribute("data-exp-d");
-        STATE.updateState(function (s) { s.expZone.domainFilter = val; });
+        STATE.updateState(function (s) { s.missionStats.domainFilter = val; });
         loadNextExpQuestion();
       });
     }
@@ -249,7 +247,7 @@
   }
 
   function syncExpOrbAndStats(st) {
-    var ez = st.expZone || {};
+    var ez = st.missionStats || {};
     var streak = ez.streak || 0;
     var info = getThoughtfulMultiplier(streak);
     var prog = STATE.getExplorerProgress(st);
@@ -289,7 +287,7 @@
   }
 
   function pickExpQuestion(st) {
-    var ez = st.expZone || {};
+    var ez = st.missionStats || {};
     var pool = (EXP_BANK && EXP_BANK.questions) || [];
     var gf = ez.gradeFilter || "all";
     var df = ez.domainFilter || "all";
@@ -305,9 +303,9 @@
     if (!filtered.length) filtered = pool;
     var picked = null;
     if (window.VCS_ROTATION && typeof window.VCS_ROTATION.pickUnseen === "function") {
-      var ordered = window.VCS_ROTATION.pickUnseen("exp-zone:" + gf + ":" + df, filtered, function (q) { return q.id; });
+      var ordered = window.VCS_ROTATION.pickUnseen("standards-mission:" + gf + ":" + df, filtered, function (q) { return q.id; });
       picked = ordered[0] || filtered[0];
-      if (picked && picked.id) window.VCS_ROTATION.markSeen("exp-zone:" + gf + ":" + df, picked.id);
+      if (picked && picked.id) window.VCS_ROTATION.markSeen("standards-mission:" + gf + ":" + df, picked.id);
     } else {
       var fresh = filtered.filter(function (q) { return expState.recentIds.indexOf(q.id) === -1; });
       if (!fresh.length) {
@@ -332,7 +330,7 @@
     var q = pickExpQuestion(st);
     var reg = window.VCS_CURRICULUM_REGISTRY;
     if (reg && typeof reg.normalizeItem === "function") {
-      reg.normalizeItem(q, "exp_zone");
+      reg.normalizeItem(q, "standards_quiz");
     }
     expState.current = q;
     expState.order = shuffleIndices(q.choices.length);
@@ -409,7 +407,7 @@
     /* Optional Blitz Timer */
     var blitzBar = document.getElementById("exp-blitz-bar");
     var blitzFill = document.getElementById("exp-blitz-fill");
-    if (st.expZone && st.expZone.blitzTimer) {
+    if (st.missionStats && st.missionStats.blitzTimer) {
       blitzBar.hidden = false;
       expState.blitzRem = 12;
       blitzFill.style.width = "100%";
@@ -461,7 +459,7 @@
     var sprintSnap = null;
 
     var updated = STATE.updateState(function (s) {
-      var ez = s.expZone;
+      var ez = s.missionStats;
       ez.sprintCount = (ez.sprintCount || 0) + 1;
 
       if (isRight) {
@@ -545,7 +543,7 @@
       whyText.innerHTML = '<strong>✓ Correct! +' + xpGain + ' XP · +' + coinGain + ' Coins · +1 Drop</strong> — ' + SHELL.formatRichText(q.explain);
       nextBtn.textContent = completedSprint ? "View 5-Question Summary →" : "Next Question →";
       if (JUICE) {
-        JUICE.playChime(Math.min(6, updated.expZone.streak || 1));
+        JUICE.playChime(Math.min(6, updated.missionStats.streak || 1));
         JUICE.spawnBurst(btnEl || drawer, 14, "gold");
         JUICE.floatBadge(btnEl || drawer, "+" + xpGain + " XP · +" + coinGain + "c · +1 Drop", "emerald");
       }
@@ -559,7 +557,7 @@
             xp: xpGain,
             coins: coinGain,
             drops: dropGain,
-            totalCorrect: (updated.expZone && updated.expZone.totalCorrect) || 0,
+            totalCorrect: (updated.missionStats && updated.missionStats.totalCorrect) || 0,
             leveledUp: newLv > prevLevel,
             newLevel: newLv,
             anchorEl: btnEl || drawer
@@ -785,7 +783,7 @@
       { id: "quests",    label: "Quests",    icon: SHELL.ICONS.quests },
       { id: "bosses",    label: "Bosses",    icon: SHELL.ICONS.boss },
       { id: "shop",      label: "Shop",      icon: SHELL.ICONS.shop },
-      { id: "exp",       label: "EXP Zone",  icon: SHELL.ICONS.exp },
+      { id: "exp",       label: "Training Missions",  icon: SHELL.ICONS.exp },
       { id: "stats",     label: "Trophies",  icon: SHELL.ICONS.trophy, badge: trSum.unlocked + "/" + trSum.total, pulse: trSum.unclaimed > 0 }
     ];
     nav.innerHTML = tabs.map(function (t) {
@@ -865,7 +863,7 @@
     var notes = st.discoveryNotes || [];
     var activeNote = notes.length
       ? notes[discoveryIdx % notes.length]
-      : "Pass 2 Quick Checks on Skills Hub or 5 EXP Zone answers to unlock quirky Vermont & History Discovery Notes!";
+      : "Pass 2 Quick Checks on Skills Hub or 5 Training Missions answers to unlock quirky Vermont & History Discovery Notes!";
 
     var favCrop = FP.getCrop(sp.favoriteCrop);
     var pantryCount = Object.keys((st.farm && st.farm.pantry) || {}).reduce(function (a, k) { return a + (st.farm.pantry[k] || 0); }, 0);
@@ -937,7 +935,7 @@
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:0.32rem;justify-content:flex-end;">' +
               '<span class="pill-badge" style="background:' + rarityObj.bg + ';color:' + rarityObj.color + ';" title="Companion rarity hatched from Mystery Eggs">' + rarityObj.label + '</span>' +
-              '<span class="pill-badge pill-badge--accent" title="Explorer & Companion Level earned from verified skills and EXP Zone">Lv. ' + prog.level + '</span>' +
+              '<span class="pill-badge pill-badge--accent" title="Explorer & Companion Level earned from verified skills and Training Missions">Lv. ' + prog.level + '</span>' +
             '</div>' +
           '</div>' +
 
@@ -998,7 +996,7 @@
         '<div class="card-panel">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">' +
             '<h3 style="margin:0;font-size:1.04rem;">Egg Incubator</h3>' +
-            '<span class="pill-badge pill-badge--sky" title="Earned from verified skills and EXP Zone">' + (st.waterDrops || 0) + ' Water Drops</span>' +
+            '<span class="pill-badge pill-badge--sky" title="Earned from verified skills and Training Missions">' + (st.waterDrops || 0) + ' Water Drops</span>' +
           '</div>' +
           incHtml +
         '</div>' +
@@ -1010,7 +1008,7 @@
           '<p style="margin:0 0 0.65rem;font-size:0.83rem;color:var(--muted);">Quick Checks give <strong>+35 XP, +40 Coins, +2 Water Drops &amp; +2 Egg Warmth</strong> every time!</p>' +
           '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;">' +
             '<a class="action-btn action-btn--primary" href="index.html">Go to Skills Hub &rarr;</a>' +
-            '<a class="action-btn action-btn--gold" href="pets.html?tab=exp">Open EXP Zone</a>' +
+            '<a class="action-btn action-btn--gold" href="pets.html?tab=exp">Open Training Missions</a>' +
             (unlockedBosses ? '<button type="button" class="action-btn" id="comp-go-boss">Face Bosses</button>' : '') +
           '</div>' +
         '</div>' +
@@ -1499,7 +1497,7 @@
       '<div class="farm-header-bar">' +
         '<div>' +
           '<h2 style="margin:0;font-size:1.35rem;">VCS Cozy Farm &amp; Meadow</h2>' +
-          '<div style="font-size:0.83rem;color:var(--muted);">Earn Water Drops from Quick Checks (+2) &amp; EXP Zone (+1) to grow and harvest!</div>' +
+          '<div style="font-size:0.83rem;color:var(--muted);">Earn Water Drops from Quick Checks (+2) &amp; Training Missions (+1) to grow and harvest!</div>' +
         '</div>' +
         '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">' +
           '<span class="pill-badge pill-badge--sky" title="Sun & Water Drops earned from quizzes">' + SHELL.ICONS.drop + ' <strong>' + (st.waterDrops || 0) + ' Drops</strong></span>' +
@@ -2228,7 +2226,7 @@
         if (JUICE) JUICE.playChime("levelup");
       } else {
         if (st.nuzlockeMode) {
-          STATE.updateState(function (s) { s.expZone.streak = 0; });
+          STATE.updateState(function (s) { s.missionStats.streak = 0; });
         }
         if (JUICE) JUICE.playChime("wrong");
       }
@@ -2552,7 +2550,7 @@
   var blitzBtn = document.getElementById("exp-blitz-toggle");
   if (blitzBtn) {
     blitzBtn.addEventListener("click", function () {
-      STATE.updateState(function (s) { s.expZone.blitzTimer = !s.expZone.blitzTimer; });
+      STATE.updateState(function (s) { s.missionStats.blitzTimer = !s.missionStats.blitzTimer; });
       loadNextExpQuestion();
     });
   }
@@ -2560,7 +2558,7 @@
   var keepGoingBtn = document.getElementById("exp-keep-going-btn");
   if (keepGoingBtn) keepGoingBtn.addEventListener("click", loadNextExpQuestion);
 
-  /* Keyboard 1-4 + Escape back to Skills Hub in EXP Zone */
+  /* Keyboard 1-4 + Escape back to Skills Hub in Training Missions */
   document.addEventListener("keydown", function (ev) {
     if (!isExpRoute) return;
     if (ev.key === "Escape") {
@@ -2580,7 +2578,7 @@
     }
   });
 
-  /* Intercept same-page pets.html links so clicking EXP Zone / Pet Arena / Farm / etc. switches cleanly without reload */
+  /* Intercept same-page pets.html links so clicking Training Missions / Pet Arena / Farm / etc. switches cleanly without reload */
   document.addEventListener("click", function (ev) {
     if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
     var anchor = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
@@ -2601,7 +2599,7 @@
     } catch (_) {}
   });
 
-  /* Browser Back/Forward URL routing across EXP Zone and Pet Arena tabs */
+  /* Browser Back/Forward URL routing across Training Missions and Pet Arena tabs */
   window.addEventListener("popstate", function () {
     var route = parseRouteFromUrl();
     navigateToRoute(route.isExp ? "exp" : route.arenaTab, { history: "none" });

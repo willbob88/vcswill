@@ -303,10 +303,10 @@
       "bloom_level": 5,
       "bloom_tier": "Evaluate",
       "standard_sets": [{ "framework": "C3", "code": "D2.Civ.10.9-12" }, { "framework": "AP", "code": "APUSH-Period8" }, { "framework": "DIG_SHEG", "overlay": true }],
-      "topic": "Costs of War & Democratic Oversight",
+      "topic": "Constitutional Checks & Democratic Oversight",
       "title": "President Dwight D. Eisenhower's Farewell Address (1961)",
       "excerpt": "In the councils of government, we must guard against the acquisition of unwarranted influence, whether sought or unsought, by the military-industrial complex.",
-      "prompt": "Why does Eisenhower's 1961 Farewell Address carry unusual weight for historians studying the institutional costs of permanent defense spending?",
+      "prompt": "Why does Eisenhower's 1961 Farewell Address carry unusual weight for historians studying Cold War defense spending and democratic oversight?",
       "choices": [
         "As a five-star general and Cold War president, he warned from firsthand experience that unchecked defense lobbies could distort democracy.",
         "He was a lifelong pacifist who demanded the immediate disbanding of every branch of the U.S. military.",
@@ -367,10 +367,10 @@
       "bloom_level": 5,
       "bloom_tier": "Evaluate",
       "standard_sets": [{ "framework": "C3", "code": "D2.His.5.9-12" }, { "framework": "CCSS", "code": "RH.11-12.6" }],
-      "topic": "Costs of War & Moral Reckoning",
+      "topic": "Reconstruction & Constitutional Reconciliation",
       "title": "President Abraham Lincoln's Second Inaugural Address (1865)",
       "excerpt": "With malice toward none; with charity for all... let us strive on to finish the work we are in; to bind up the nation's wounds; to care for him who shall have borne the battle...",
-      "prompt": "What makes Lincoln's 1865 Second Inaugural Address a landmark text for evaluating the human and moral costs of war?",
+      "prompt": "What makes Lincoln's 1865 Second Inaugural Address a landmark primary source for evaluating Civil War causation and Reconstruction?",
       "choices": [
         "Rather than boasting of military triumph, Lincoln emphasizes shared national responsibility, long-term care for veterans and families, and reconciliation.",
         "Lincoln celebrates war as an inexpensive way to settle constitutional disagreements quickly.",
@@ -378,7 +378,7 @@
         "Lincoln argues that slavery had no connection to the outbreak of the American Civil War."
       ],
       "answerIndex": 0,
-      "explain": "Lincoln explicitly names slavery as the war's root cause while reminding citizens that war's true costs endure long after battles end — in wounds, widows, orphans, and civic rebuilding.",
+      "explain": "Lincoln explicitly names slavery as the Civil War's central cause while urging constitutional reconciliation and sustained civic responsibility for rebuilding the nation.",
       "provenance": {
         "source_url": "https://www.archives.gov/milestone-documents/president-abraham-lincolns-second-inaugural-address",
         "source_repository": "NARA",

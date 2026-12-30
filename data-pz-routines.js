@@ -1287,7 +1287,7 @@ window.VCS_PZ_ROUTINES = (function () {
         "Project: Envision a concrete next step—what will you investigate, create, or do differently next?"
       ],
       "Reflect: [key realization]. Connect: This ties to [broader pattern/course theme]. Project: Moving forward, I will apply this by [concrete next step].",
-      "Closing a unit on Costs of War: Reflect = human toll behind casualty graphs; Connect = media framing patterns; Project = interview a local veteran/peacebuilder for oral history.",
+      "Closing a unit on Constitutional Democracy & Civic Action: Reflect = how primary testimony shapes policy; Connect = recurring media framing patterns; Project = interview a local town-meeting leader or civic archivist for oral history.",
       "What does the 'Project' step add at the end of Reflect, Connect, Project?",
       [
         "It turns passive reflection into a forward-looking plan for future inquiry or civic action",

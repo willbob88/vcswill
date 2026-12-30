@@ -1,10 +1,10 @@
 {
   "schemaVersion": "2.0.0",
   "grade": "7",
-  "title": "Grade 7 — Medieval & Early Modern World (500–1500), Regional Geography & Intro Economics",
-  "generatedAt": "2026-12-29",
+  "title": "Grade 7 — Medieval & Early Modern World (500–1500), Regional Geography & Intro Economics (C3 & VT-AOE)",
+  "generatedAt": "2026-12-30",
   "count": 12,
-  "vcsCount": 0,
+  "standardsAlignedCount": 12,
   "items": [
     {
       "id": "nat-g7-his-001",
@@ -31,7 +31,13 @@
         "nchs": [
           "NCHS.WH.3",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -51,7 +57,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-1",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What role did the House of Wisdom (Bayt al-Hikma) in Abbasid Baghdad play during the Islamic Golden Age?",
       "choices": [
@@ -89,7 +96,13 @@
         "nchs": [
           "NCHS.WH.3",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -100,7 +113,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-1",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which technological innovations during China's Tang and Song dynasties most transformed global navigation and literacy?",
       "choices": [
@@ -138,7 +152,13 @@
         "nchs": [
           "NCHS.WH.3",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-see-think-wonder",
       "lexile_tier": "middle",
@@ -149,7 +169,8 @@
       "source_url": "https://www.oerproject.com/World-History",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Ibn Battuta in Mali (1352–1353)",
       "prompt": "How does Ibn Battuta's eyewitness observation help historians understand the Mali Empire's success in Trans-Saharan trade?",
@@ -194,7 +215,13 @@
         "nchs": [
           "NCHS.WH.3",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "middle",
@@ -210,7 +237,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-1",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How were medieval European feudalism and Japanese shogunate feudalism similar?",
       "choices": [
@@ -248,7 +276,13 @@
         "nchs": [
           "NCHS.WH.3",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-circle-of-viewpoints",
       "lexile_tier": "middle",
@@ -259,7 +293,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-1",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did the Inca Empire govern millions of people across the steep Andes Mountains without a phonetic alphabet or wheeled carts?",
       "choices": [
@@ -296,7 +331,13 @@
         ],
         "ngs": [
           "NGS.11"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.GEO",
+            "VT.HSS.6-8.GEO"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -312,7 +353,8 @@
       "source_url": "https://www.oerproject.com/World-History",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did predictable seasonal monsoon winds make the Indian Ocean basin the most vibrant maritime trade network before 1500?",
       "choices": [
@@ -349,7 +391,13 @@
         ],
         "ncee": [
           "NCEE.1"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.ECO",
+            "VT.HSS.9-12.ECO"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -365,7 +413,8 @@
       "source_url": "https://openstax.org/details/books/principles-economics-3e",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A student has $20 and chooses to buy a soccer ball instead of a paperback novel. What is the student's opportunity cost?",
       "choices": [
@@ -402,7 +451,13 @@
         ],
         "ncee": [
           "NCEE.20"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.ECO",
+            "VT.HSS.9-12.ECO"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -418,7 +473,8 @@
       "source_url": "https://openstax.org/details/books/principles-economics-3e",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did medieval West African merchants trade gold for Saharan rock salt at nearly equal weight in some inland markets?",
       "choices": [
@@ -463,7 +519,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.CIV",
+            "VT.HSS.6-8.CIV"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -474,7 +536,8 @@
       "source_url": "https://avalon.law.yale.edu/",
       "license": "Public Domain",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which foundational civic principle introduced in England's Magna Carta (1215) still shapes constitutional governments today?",
       "choices": [
@@ -512,7 +575,13 @@
         "nchs": [
           "NCHS.WH.3",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -528,7 +597,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-1",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Grade 7 Medieval World, Regional Geography & Intro Economics Deck",
       "term": "Pax Mongolica",
@@ -591,7 +661,13 @@
         "nchs": [
           "NCHS.WH.3",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -611,7 +687,8 @@
       "source_url": "https://www.si.edu/openaccess",
       "license": "CC0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Smithsonian Open Access — Tang Dynasty Glazed Bactrian Camel Figurine",
       "prompt": "What historical conclusion can be corroborated from Tang Dynasty glazed camel sculptures carrying Central Asian musicians?",
@@ -656,7 +733,13 @@
         "nchs": [
           "NCHS.HT.3",
           "NCHS.HT.4"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.INQ",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "middle",
@@ -676,7 +759,8 @@
       "source_url": "https://www.oerproject.com/World-History",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When comparing Ibn Battuta's 14th-century travelogue of Mali with archaeological ruins from Timbuktu and Gao, why do historians corroborate both types of evidence?",
       "choices": [

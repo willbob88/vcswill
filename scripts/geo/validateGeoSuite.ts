@@ -224,7 +224,7 @@ export function validateDirectory(targetDir: string, { skipRouteCheck = false } 
     if (fs.existsSync(sanctuaryPath)) {
       const src = fs.readFileSync(sanctuaryPath, "utf8");
       if (!src.includes("GEO Zone Smart Portal")) {
-        fail(13, "Single-Location Route Integrity", "EXP Zone must route geo domain to GEO Zone Smart Portal");
+        fail(13, "Single-Location Route Integrity", "Training Missions must route geo domain to GEO Zone Smart Portal");
       }
     }
   }

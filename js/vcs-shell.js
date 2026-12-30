@@ -31,7 +31,7 @@ window.VCS_SHELL = (function () {
   };
 
   var lastDisplayedCoins = null;
-  var activePage = "skills"; // "skills" | "exp" | "pets" | "stats"
+  var activePage = "skills"; // "skills" | "missions" | "pets" | "stats"
   var backupBannerDismissed = false;
 
   function escapeHtml(str) {
@@ -57,7 +57,7 @@ window.VCS_SHELL = (function () {
     var params = new URLSearchParams(window.location.search || "");
     if (path.indexOf("pets.html") !== -1) {
       var t = (params.get("tab") || "").toLowerCase();
-      if (t === "exp") return "exp";
+      if (t === "missions") return "missions";
       if (t === "stats") return "stats";
       return "pets";
     }
@@ -192,8 +192,8 @@ window.VCS_SHELL = (function () {
             '<a class="vcs-dest-tab' + (activePage === "pets" ? " is-active" : "") + '" href="pets.html" data-dest="pets" id="vcs-nav-third-tab">' +
               thirdIcon + '<span id="vcs-nav-third-label">' + thirdLabel + '</span>' +
             '</a>' +
-            '<a class="vcs-dest-tab' + (activePage === "exp" ? " is-active" : "") + '" href="pets.html?tab=exp" data-dest="exp">' +
-              ICONS.exp + '<span>EXP Zone</span>' +
+            '<a class="vcs-dest-tab' + (activePage === "missions" ? " is-active" : "") + '" href="index.html#missions" data-dest="missions">' +
+              ICONS.exp + '<span>Training Missions</span>' +
             '</a>' +
             '<a class="vcs-dest-tab vcs-dest-tab--trophies' + (activePage === "stats" ? " is-active" : "") + '" href="pets.html?tab=stats" data-dest="stats" id="vcs-nav-trophies-tab" title="Open Trophy Room &amp; Stats">' +
               ICONS.trophy + '<span>Trophies</span>' +
@@ -207,7 +207,7 @@ window.VCS_SHELL = (function () {
               '<span class="vcs-xp-val" id="vcs-header-xp-val">' + prog.xp + ' XP</span>' +
               '<span class="vcs-xp-mini-track" aria-hidden="true"><span class="vcs-xp-mini-fill" id="vcs-header-xp-fill" style="width:' + prog.pct + '%"></span></span>' +
             '</button>' +
-            '<span class="vcs-coin-pill" id="vcs-header-coins" title="Star Coins earned from Quick Checks, EXP Zone, Farm harvests, and Bosses">' +
+            '<span class="vcs-coin-pill" id="vcs-header-coins" title="Star Coins earned from Quick Checks, Training Missions, Farm harvests, and Bosses">' +
               ICONS.coin + ' <strong id="vcs-header-coins-val">' + st.coins + '</strong>' +
             '</span>' +
             '<button type="button" class="vcs-icon-btn' + (soundOn ? " is-active" : "") + '" id="vcs-header-sound-btn" aria-pressed="' + soundOn + '" aria-label="' + (soundOn ? "Mute Sound Effects" : "Enable Sound Effects") + '" title="Sound Effects: ' + (soundOn ? "On" : "Off") + '">' +
@@ -238,7 +238,7 @@ window.VCS_SHELL = (function () {
   function updateHeaderActivePage(nextPage) {
     if (!nextPage) return;
     activePage = nextPage;
-    document.querySelectorAll('.vcs-dest-tab[data-dest="skills"], .vcs-dest-tab[data-dest="exp"], .vcs-dest-tab[data-dest="pets"], .vcs-dest-tab[data-dest="stats"]').forEach(function (tab) {
+    document.querySelectorAll('.vcs-dest-tab[data-dest="skills"], .vcs-dest-tab[data-dest="missions"], .vcs-dest-tab[data-dest="pets"], .vcs-dest-tab[data-dest="stats"]').forEach(function (tab) {
       tab.classList.toggle("is-active", tab.getAttribute("data-dest") === activePage);
     });
   }
@@ -648,12 +648,12 @@ window.VCS_SHELL = (function () {
           return;
         }
         if (isPetsDocument() && window.VCS_PETS_ROUTER && typeof window.VCS_PETS_ROUTER.navigate === "function") {
-          if (dest === "pets" || dest === "exp") {
+          if (dest === "pets" || dest === "missions") {
             ev.preventDefault();
             if (window.VCS_GEO_ZONE && typeof window.VCS_GEO_ZONE.close === "function") window.VCS_GEO_ZONE.close({ fromHistory: true });
             if (window.VCS_BOSS_ARENA && typeof window.VCS_BOSS_ARENA.close === "function") window.VCS_BOSS_ARENA.close({ fromHistory: true });
             if (window.VCS_STATS_AWARDS && typeof window.VCS_STATS_AWARDS.close === "function") window.VCS_STATS_AWARDS.close({ fromHistory: true });
-            window.VCS_PETS_ROUTER.navigate(dest === "exp" ? "exp" : "companion", { history: "push" });
+            window.VCS_PETS_ROUTER.navigate(dest === "missions" ? "missions" : "companion", { history: "push" });
           }
         }
       });
@@ -988,7 +988,7 @@ window.VCS_SHELL = (function () {
 
   function maybeShowFirstRunSpotlight(st) {
     if (!st || st.onboardingDone) return;
-    /* Only auto-show on Skills Hub so direct links to EXP Zone/Pets aren't blocked */
+    /* Only auto-show on Skills Hub so direct links to Training Missions/Pets aren't blocked */
     if (activePage !== "skills") return;
     showSpotlight(0);
   }

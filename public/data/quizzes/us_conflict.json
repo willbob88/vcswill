@@ -249,19 +249,19 @@
       "bloom_level": 2,
       "c3_dimension": "D2",
       "provenance": {
-        "source_name": "National Archives / Costs of War OER",
-        "license": "Open Educational Resource",
-        "canonical_url": "https://vcswill.com/"
+        "source_name": "National Archives / C3 Civics & History",
+        "license": "Public Domain",
+        "canonical_url": "https://www.archives.gov/founding-docs"
       },
-      "prompt": "What does the concept of 'moral injury' describe in studies of veterans and the human costs of war?",
+      "prompt": "How does the U.S. Constitution divide war-making and foreign-policy authority between Congress and the President?",
       "choices": [
-        "Deep psychological and ethical distress from witnessing, failing to prevent, or participating in acts that transgress one's core moral beliefs.",
-        "Physical wounds sustained strictly during peacetime training exercises.",
-        "Economic inflation caused by printing wartime currency.",
-        "A legal fine imposed on countries that break maritime trade treaties."
+        "Congress holds the power to declare war and appropriate funding, while the President serves as Commander in Chief directing military operations.",
+        "The Supreme Court declares war while state governors command federal armed forces.",
+        "The President may unilaterally pass federal tax laws to fund foreign alliances without Congress.",
+        "Congress commands battlefield tactics while the President alone ratifies treaties without Senate consent."
       ],
       "answerIndex": 0,
-      "explain": "Distinguished from—though often overlapping with—PTSD, moral injury highlights the lasting ethical and social toll of combat on veterans and communities.",
+      "explain": "Article I Section 8 and Article II Section 2 split war powers between the legislative and executive branches so neither branch holds unchecked authority over foreign intervention.",
       "needs_teacher_review": false,
       "quality_flags": [
         "length_variance_gt_40pct"
@@ -316,15 +316,15 @@
         "license": "Open Educational Resource",
         "canonical_url": "https://vcswill.com/"
       },
-      "prompt": "How does 'moral injury' differ conceptually from fear-based trauma in studies of warfare?",
+      "prompt": "Why did Congress pass the War Powers Resolution of 1973 over a presidential veto?",
       "choices": [
-        "It stems from witnessing or taking part in acts that violate core ethical beliefs.",
-        "It refers strictly to physical concussion injuries caused by artillery blasts.",
-        "It describes financial debts incurred by nations after prolonged conflicts.",
-        "It occurs only during peacetime diplomatic negotiations between allies."
+        "To reassert constitutional legislative checks by requiring presidents to notify Congress and seek authorization for prolonged deployments.",
+        "To transfer the power to declare war permanently from Congress to state governors.",
+        "To abolish the Commander in Chief clause of Article II of the U.S. Constitution.",
+        "To prevent federal courts from reviewing any First Amendment cases during peacetime."
       ],
       "answerIndex": 0,
-      "explain": "Focus on conscience, betrayal, and ethical conflict rather than startle response.",
+      "explain": "Focus on checks and balances between Article I (Congress) and Article II (President). (National Archives / U.S. Constitution)",
       "needs_teacher_review": false,
       "quality_flags": []
     },
@@ -347,15 +347,15 @@
         "license": "Open Educational Resource",
         "canonical_url": "https://vcswill.com/"
       },
-      "prompt": "What core structural argument did Marine General Smedley Butler advance in 'War Is a Racket' (1935)?",
+      "prompt": "Why did the 1934–1936 Nye Committee hearings in the U.S. Senate investigate private defense contractors and international loans from World War I?",
       "choices": [
-        "Small elites capture war profits while human and financial costs fall on the public.",
-        "Modern mechanized warfare had become cheap enough to eliminate national debt.",
-        "Only agrarian republics ever authorized overseas military interventions.",
-        "Industrial manufacturers universally opposed government defense contracts."
+        "Senators examined whether private financial incentives and arms profits influenced American foreign-policy neutrality.",
+        "Senators sought to privatize the U.S. Treasury and eliminate federal taxation.",
+        "Only agrarian republics ever regulated interstate defense manufacturing.",
+        "Industrial manufacturers universally opposed government auditing committees."
       ],
       "answerIndex": 0,
-      "explain": "Compare who absorbs the cost versus who keeps the profit.",
+      "explain": "Consider how Congressional oversight investigates economic incentives behind foreign policy. (Library of Congress / Primary Sources)",
       "needs_teacher_review": false,
       "quality_flags": []
     },
@@ -377,15 +377,15 @@
         "license": "Open Educational Resource",
         "canonical_url": "https://vcswill.com/"
       },
-      "prompt": "Why do researchers studying the 'costs of war' track indirect costs alongside battlefield casualties?",
+      "prompt": "Why do historians evaluating major historical conflicts track long-term fiscal debt, displaced populations, and infrastructure rebuilding alongside treaty dates?",
       "choices": [
-        "Displacement, damaged infrastructure, and long-term care persist decades after fighting ends.",
-        "Battlefield casualties are legally excluded from international historical archives.",
+        "Displacement, damaged infrastructure, and long-term fiscal obligations shape civic institutions decades after treaties are signed.",
+        "Treaty dates are legally excluded from international historical archives.",
         "Infrastructure repairs are funded automatically by opposing military treaties.",
-        "Economic effects disappear immediately the morning a ceasefire is signed."
+        "Economic and demographic effects disappear immediately the morning a treaty is signed."
       ],
       "answerIndex": 0,
-      "explain": "Think about the long tail of war beyond the battlefield date.",
+      "explain": "Think about historical causation and continuity beyond a single treaty date. (National Archives / C3 Inquiry Arc)",
       "needs_teacher_review": false,
       "quality_flags": []
     },
@@ -466,15 +466,15 @@
         "license": "Open Educational Resource",
         "canonical_url": "https://vcswill.com/"
       },
-      "prompt": "Why do Costs of War economists emphasize borrowing interest and multi-decade veteran healthcare alongside immediate Pentagon appropriations?",
+      "prompt": "Why do macroeconomists emphasize debt-service interest and multi-decade entitlement obligations alongside immediate federal appropriations?",
       "choices": [
-        "Debt-financed wars and lifelong medical obligations often double total fiscal costs long after combat ends.",
-        "Immediate military equipment purchases never appear in federal congressional budgets during wartime.",
-        "Postwar veteran care costs decline to zero within two years of signing a peace treaty.",
-        "Borrowing to finance wars eliminates opportunity costs for roads, schools, and clinics."
+        "Debt-financed spending and multi-decade obligations can double total long-term fiscal costs and crowd out future public investments.",
+        "Immediate federal appropriations never appear in annual Congressional budget legislation.",
+        "Multi-decade federal healthcare obligations drop to zero within two years of passing a budget.",
+        "Federal borrowing eliminates opportunity costs for infrastructure, education, and local public services."
       ],
       "answerIndex": 0,
-      "explain": "Full-cost accounting captures deferred debt interest, veteran care, and foregone civilian investments.",
+      "explain": "Full fiscal accounting captures deferred debt interest, long-term obligations, and opportunity costs across future budgets (C3 D2.Eco.12.9-12 · NCEE.20).",
       "needs_teacher_review": false,
       "quality_flags": []
     },

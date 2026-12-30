@@ -1,13 +1,19 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-29",
-  "description": "Runtime backward-compatibility ID resolver mapping legacy VCS quiz, skill, routine, deck, creature, and boss IDs into the universal Grades 6-12 + AP sharded schema.",
+  "generatedAt": "2026-12-30",
+  "description": "Runtime backward-compatibility ID resolver mapping legacy quiz, skill, routine, deck, creature, and boss IDs into the State & Federal Standards Grades 6-12 + AP sharded schema.",
   "creatures": {
     "sovereign-sphinx": "geo",
     "focus-fox": "econ_inquiry",
     "spark-serpent": "world_modern",
     "matrix-manticore": "econ_inquiry",
     "lexicon-lynx": "civics",
+    "pyxi-shell": "geo",
+    "aera-pip": "civics",
+    "ember-kit": "world_early",
+    "quill-spark": "world_modern",
+    "sprout-fawn": "us_conflict",
+    "aera-kit": "econ_inquiry",
     "geo": "geo",
     "civics": "civics",
     "world_early": "world_early",
@@ -25,9 +31,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_qc-geo-1": {
@@ -39,9 +44,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-geo-2": {
@@ -53,9 +57,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_qc-geo-2": {
@@ -67,9 +70,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-geo-3": {
@@ -81,9 +83,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_qc-geo-3": {
@@ -95,9 +96,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-geo-4": {
@@ -109,9 +109,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_qc-geo-4": {
@@ -123,9 +122,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-geo-5": {
@@ -137,9 +135,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_qc-geo-5": {
@@ -151,9 +148,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-geo-6": {
@@ -165,9 +161,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_qc-geo-6": {
@@ -179,9 +174,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-geo-7": {
@@ -193,9 +187,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_qc-geo-7": {
@@ -207,9 +200,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-geo-8": {
@@ -221,9 +213,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_qc-geo-8": {
@@ -235,9 +226,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-1": {
@@ -249,9 +239,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-1": {
@@ -263,9 +252,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-2": {
@@ -277,9 +265,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-2": {
@@ -291,9 +278,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-3": {
@@ -305,9 +291,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-3": {
@@ -319,9 +304,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-4": {
@@ -333,9 +317,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-4": {
@@ -347,9 +330,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-5": {
@@ -361,9 +343,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-5": {
@@ -375,9 +356,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-6": {
@@ -389,9 +369,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-6": {
@@ -403,9 +382,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-7": {
@@ -417,9 +395,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-7": {
@@ -431,9 +408,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-8": {
@@ -445,9 +421,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-8": {
@@ -459,9 +434,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-we-1": {
@@ -473,9 +447,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_qc-we-1": {
@@ -487,9 +460,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-we-2": {
@@ -501,9 +473,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_qc-we-2": {
@@ -515,9 +486,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-we-3": {
@@ -529,9 +499,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_qc-we-3": {
@@ -543,9 +512,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-we-4": {
@@ -557,9 +525,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_qc-we-4": {
@@ -571,9 +538,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-we-5": {
@@ -585,9 +551,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_qc-we-5": {
@@ -599,9 +564,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-we-6": {
@@ -613,9 +577,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_qc-we-6": {
@@ -627,9 +590,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-we-7": {
@@ -641,9 +603,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_qc-we-7": {
@@ -655,9 +616,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-we-8": {
@@ -669,9 +629,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_qc-we-8": {
@@ -683,9 +642,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-wm-1": {
@@ -697,9 +655,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_qc-wm-1": {
@@ -711,9 +668,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-wm-2": {
@@ -725,9 +681,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_qc-wm-2": {
@@ -739,9 +694,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-wm-3": {
@@ -753,9 +707,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_qc-wm-3": {
@@ -767,9 +720,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-wm-4": {
@@ -781,9 +733,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_qc-wm-4": {
@@ -795,9 +746,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-wm-5": {
@@ -809,9 +759,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_qc-wm-5": {
@@ -823,9 +772,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-wm-6": {
@@ -837,9 +785,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_qc-wm-6": {
@@ -851,9 +798,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-wm-7": {
@@ -865,9 +811,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_qc-wm-7": {
@@ -879,9 +824,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-wm-8": {
@@ -893,9 +837,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_qc-wm-8": {
@@ -907,9 +850,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-us-1": {
@@ -921,9 +863,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_qc-us-1": {
@@ -935,9 +876,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-us-2": {
@@ -949,9 +889,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_qc-us-2": {
@@ -963,9 +902,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-us-3": {
@@ -977,9 +915,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_qc-us-3": {
@@ -991,9 +928,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-us-4": {
@@ -1005,9 +941,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_qc-us-4": {
@@ -1019,9 +954,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-us-5": {
@@ -1033,9 +967,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_qc-us-5": {
@@ -1047,9 +980,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-us-6": {
@@ -1061,9 +993,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_qc-us-6": {
@@ -1075,9 +1006,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-us-7": {
@@ -1089,9 +1019,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_qc-us-7": {
@@ -1103,37 +1032,34 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-us-8": {
       "universalId": "qc-us-8",
       "shard": "public/data/grades/grade-12.json",
-      "domain": "Economics",
+      "domain": "Civics & Government",
       "legacy_domain_id": "us_conflict",
       "grade_levels": [
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_qc-us-8": {
       "universalId": "qc-us-8",
       "shard": "public/data/grades/grade-12.json",
-      "domain": "Economics",
+      "domain": "Civics & Government",
       "legacy_domain_id": "us_conflict",
       "grade_levels": [
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-1": {
@@ -1151,9 +1077,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-1": {
@@ -1171,9 +1096,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-2": {
@@ -1185,9 +1109,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-2": {
@@ -1199,9 +1122,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-3": {
@@ -1213,9 +1135,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-3": {
@@ -1227,9 +1148,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-4": {
@@ -1241,9 +1161,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-4": {
@@ -1255,9 +1174,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-5": {
@@ -1275,9 +1193,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-5": {
@@ -1295,9 +1212,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-6": {
@@ -1315,9 +1231,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-6": {
@@ -1335,9 +1250,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-7": {
@@ -1355,9 +1269,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-7": {
@@ -1375,9 +1288,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-8": {
@@ -1389,9 +1301,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-8": {
@@ -1403,9 +1314,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-g8-1": {
@@ -1417,9 +1327,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-g8-1": {
@@ -1431,9 +1340,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-g9-1": {
@@ -1445,9 +1353,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-g9-1": {
@@ -1459,9 +1366,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-g12-1": {
@@ -1473,9 +1379,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-g12-1": {
@@ -1487,9 +1392,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-civ-g12-2": {
@@ -1501,9 +1405,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_qc-civ-g12-2": {
@@ -1515,9 +1418,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-we-g12-1": {
@@ -1529,9 +1431,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_qc-we-g12-1": {
@@ -1543,9 +1444,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-wm-g12-1": {
@@ -1557,9 +1457,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_qc-wm-g12-1": {
@@ -1571,9 +1470,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-g12-1": {
@@ -1585,9 +1483,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-g12-1": {
@@ -1599,9 +1496,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-g12-2": {
@@ -1613,9 +1509,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-g12-2": {
@@ -1627,9 +1522,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-ei-g12-3": {
@@ -1641,9 +1535,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_qc-ei-g12-3": {
@@ -1655,9 +1548,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qc-us-g12-1": {
@@ -1669,9 +1561,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_qc-us-g12-1": {
@@ -1683,9 +1574,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-geo-1": {
@@ -1697,9 +1587,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_psd-geo-1": {
@@ -1711,9 +1600,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-geo-2": {
@@ -1725,9 +1613,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_psd-geo-2": {
@@ -1739,9 +1626,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-geo-3": {
@@ -1753,9 +1639,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_psd-geo-3": {
@@ -1767,9 +1652,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-civ-1": {
@@ -1781,9 +1665,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_psd-civ-1": {
@@ -1795,9 +1678,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-civ-2": {
@@ -1809,9 +1691,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_psd-civ-2": {
@@ -1823,9 +1704,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-civ-3": {
@@ -1837,9 +1717,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_psd-civ-3": {
@@ -1851,9 +1730,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-we-1": {
@@ -1865,9 +1743,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_psd-we-1": {
@@ -1879,9 +1756,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-we-2": {
@@ -1893,9 +1769,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_psd-we-2": {
@@ -1907,9 +1782,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-we-3": {
@@ -1921,9 +1795,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_psd-we-3": {
@@ -1935,9 +1808,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-wm-1": {
@@ -1949,9 +1821,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_psd-wm-1": {
@@ -1963,9 +1834,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-wm-2": {
@@ -1977,9 +1847,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_psd-wm-2": {
@@ -1991,9 +1860,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-wm-3": {
@@ -2005,9 +1873,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_psd-wm-3": {
@@ -2019,9 +1886,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-us-1": {
@@ -2033,9 +1899,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_psd-us-1": {
@@ -2047,37 +1912,34 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-us-2": {
       "universalId": "psd-us-2",
       "shard": "public/data/grades/grade-12.json",
-      "domain": "History",
+      "domain": "Inquiry & Skills",
       "legacy_domain_id": "us_conflict",
       "grade_levels": [
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_psd-us-2": {
       "universalId": "psd-us-2",
       "shard": "public/data/grades/grade-12.json",
-      "domain": "History",
+      "domain": "Inquiry & Skills",
       "legacy_domain_id": "us_conflict",
       "grade_levels": [
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-us-3": {
@@ -2089,9 +1951,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_psd-us-3": {
@@ -2103,9 +1964,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-ei-1": {
@@ -2123,9 +1983,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_psd-ei-1": {
@@ -2143,9 +2002,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-ei-2": {
@@ -2157,9 +2015,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_psd-ei-2": {
@@ -2171,9 +2028,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "psd-ei-3": {
@@ -2185,9 +2041,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_psd-ei-3": {
@@ -2199,9 +2054,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-geo": {
@@ -2213,9 +2067,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_geo_deck-geo": {
@@ -2227,9 +2080,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-civics": {
@@ -2241,9 +2093,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_civics_deck-civics": {
@@ -2255,9 +2106,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-world-early": {
@@ -2269,9 +2119,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_early_deck-world-early": {
@@ -2283,9 +2132,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-world-modern": {
@@ -2297,9 +2145,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_world_modern_deck-world-modern": {
@@ -2311,9 +2158,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-us-conflict": {
@@ -2325,9 +2171,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_us_conflict_deck-us-conflict": {
@@ -2339,9 +2184,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-econ-inquiry": {
@@ -2359,9 +2203,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ss_econ_inquiry_deck-econ-inquiry": {
@@ -2379,9 +2222,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g6-geo-001": {
@@ -2393,9 +2235,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g6-geo-002": {
@@ -2407,9 +2248,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g6-geo-003": {
@@ -2421,9 +2261,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g6-civ-001": {
@@ -2435,9 +2274,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g6-civ-002": {
@@ -2449,9 +2287,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g6-civ-003": {
@@ -2463,9 +2300,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g6-wri-001": {
@@ -2477,9 +2313,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g6-thk-001": {
@@ -2491,9 +2326,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g6-thk-002": {
@@ -2505,9 +2339,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g8-his-001": {
@@ -2519,9 +2352,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g8-his-002": {
@@ -2533,9 +2365,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g8-his-003": {
@@ -2547,9 +2378,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g8-his-004": {
@@ -2561,9 +2391,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g8-his-005": {
@@ -2575,9 +2404,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g8-his-006": {
@@ -2589,9 +2417,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g8-his-007": {
@@ -2603,9 +2430,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g8-his-008": {
@@ -2617,9 +2443,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g8-his-009": {
@@ -2631,9 +2456,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g9-his-001": {
@@ -2645,9 +2469,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g9-his-002": {
@@ -2659,9 +2482,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g9-med-001": {
@@ -2673,9 +2495,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g9-med-002": {
@@ -2687,9 +2508,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g9-his-003": {
@@ -2701,9 +2521,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g9-his-004": {
@@ -2715,9 +2534,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g9-his-005": {
@@ -2729,9 +2547,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g9-thk-001": {
@@ -2743,9 +2560,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g9-civ-001": {
@@ -2757,23 +2573,21 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g12-war-001": {
       "universalId": "exp-g12-war-001",
       "shard": "public/data/grades/grade-12.json",
-      "domain": "Inquiry & Skills",
-      "legacy_domain_id": "econ_inquiry",
+      "domain": "Civics & Government",
+      "legacy_domain_id": "civics",
       "grade_levels": [
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g12-war-002": {
@@ -2785,23 +2599,21 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g12-war-003": {
       "universalId": "exp-g12-war-003",
       "shard": "public/data/grades/grade-12.json",
-      "domain": "Inquiry & Skills",
+      "domain": "Economics",
       "legacy_domain_id": "econ_inquiry",
       "grade_levels": [
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g12-us-001": {
@@ -2813,9 +2625,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g12-us-002": {
@@ -2827,9 +2638,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g12-chi-001": {
@@ -2841,9 +2651,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g12-med-001": {
@@ -2855,9 +2664,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g12-thk-001": {
@@ -2869,9 +2677,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "exp-g12-wri-001": {
@@ -2883,9 +2690,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g6-usgs-watershed": {
@@ -2897,9 +2703,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g6-nara-preamble": {
@@ -2911,9 +2716,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g6-loc-townmeeting": {
@@ -2925,9 +2729,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g8-ws-ibnbattuta": {
@@ -2939,9 +2742,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g8-loc-magnacarta": {
@@ -2953,9 +2755,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g8-si-songmoney": {
@@ -2967,9 +2768,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g9-ws-equiano": {
@@ -2981,9 +2781,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g9-avalon-rights": {
@@ -2995,9 +2794,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g9-si-monsoon": {
@@ -3009,9 +2807,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g12-nara-eisenhower": {
@@ -3023,9 +2820,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g12-loc-fed51": {
@@ -3037,9 +2833,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "oer-g12-nara-lincoln": {
@@ -3051,9 +2846,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-c1": {
@@ -3065,9 +2859,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-c2": {
@@ -3079,9 +2872,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-c3": {
@@ -3093,9 +2885,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-c4": {
@@ -3107,9 +2898,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-c5": {
@@ -3121,9 +2911,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-c6": {
@@ -3135,9 +2924,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-c7": {
@@ -3149,9 +2937,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-c8": {
@@ -3163,9 +2950,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-c1": {
@@ -3177,9 +2963,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-c2": {
@@ -3191,9 +2976,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-c3": {
@@ -3205,9 +2989,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-c4": {
@@ -3219,9 +3002,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-c5": {
@@ -3233,9 +3015,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-c6": {
@@ -3247,9 +3028,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-c7": {
@@ -3261,9 +3041,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-c8": {
@@ -3275,9 +3054,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-c1": {
@@ -3289,9 +3067,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-c2": {
@@ -3303,9 +3080,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-c3": {
@@ -3317,9 +3093,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-c4": {
@@ -3331,9 +3106,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-c5": {
@@ -3345,9 +3119,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-c6": {
@@ -3359,9 +3132,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-c7": {
@@ -3373,9 +3145,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-c8": {
@@ -3387,9 +3158,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-c1": {
@@ -3401,9 +3171,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-c2": {
@@ -3415,9 +3184,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-c3": {
@@ -3429,9 +3197,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-c4": {
@@ -3443,9 +3210,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-c5": {
@@ -3457,9 +3223,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-c6": {
@@ -3471,9 +3236,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-c7": {
@@ -3485,9 +3249,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-c8": {
@@ -3499,9 +3262,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-e1": {
@@ -3513,9 +3275,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-e2": {
@@ -3527,9 +3288,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-e3": {
@@ -3541,9 +3301,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-e4": {
@@ -3555,9 +3314,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-e5": {
@@ -3569,9 +3327,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-e6": {
@@ -3583,9 +3340,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-e7": {
@@ -3597,9 +3353,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-h1": {
@@ -3611,9 +3366,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-e2": {
@@ -3625,9 +3379,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-e3": {
@@ -3639,9 +3392,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-e6": {
@@ -3653,9 +3405,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-e8": {
@@ -3667,9 +3418,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-e2": {
@@ -3681,9 +3431,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-h7": {
@@ -3695,9 +3444,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-e1": {
@@ -3709,9 +3457,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-e2": {
@@ -3723,9 +3470,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-e4": {
@@ -3737,9 +3483,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-e5": {
@@ -3751,9 +3496,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-e6": {
@@ -3765,9 +3509,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-e8": {
@@ -3779,9 +3522,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-h2": {
@@ -3793,9 +3535,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sf-pubhist-3": {
@@ -3810,9 +3551,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-h3": {
@@ -3824,9 +3564,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-h4": {
@@ -3838,9 +3577,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-h5": {
@@ -3852,9 +3590,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-h5": {
@@ -3866,9 +3603,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-e7": {
@@ -3880,9 +3616,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-h3": {
@@ -3894,9 +3629,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-h4": {
@@ -3908,9 +3642,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-h5": {
@@ -3922,9 +3655,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-h7": {
@@ -3936,9 +3668,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-h8": {
@@ -3950,9 +3681,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-g1": {
@@ -3964,9 +3694,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-g2": {
@@ -3978,9 +3707,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-g3": {
@@ -3992,9 +3720,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-g4": {
@@ -4006,9 +3733,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-g5": {
@@ -4020,9 +3746,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-g6": {
@@ -4034,9 +3759,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-g7": {
@@ -4048,9 +3772,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-g8": {
@@ -4062,9 +3785,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-g1": {
@@ -4076,9 +3798,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-g2": {
@@ -4090,9 +3811,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-g3": {
@@ -4104,9 +3824,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-g4": {
@@ -4118,9 +3837,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-g5": {
@@ -4132,9 +3850,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-g6": {
@@ -4146,9 +3863,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-g7": {
@@ -4160,9 +3876,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-g8": {
@@ -4174,9 +3889,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-g1": {
@@ -4188,9 +3902,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-g2": {
@@ -4202,9 +3915,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-g3": {
@@ -4216,9 +3928,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-g4": {
@@ -4230,9 +3941,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-g5": {
@@ -4244,9 +3954,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-g6": {
@@ -4258,9 +3967,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-g7": {
@@ -4272,9 +3980,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-g8": {
@@ -4286,9 +3993,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-g1": {
@@ -4300,9 +4006,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-g2": {
@@ -4314,9 +4019,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-g3": {
@@ -4328,9 +4032,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-g4": {
@@ -4342,9 +4045,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-g5": {
@@ -4356,9 +4058,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-g6": {
@@ -4370,9 +4071,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-g7": {
@@ -4384,9 +4084,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-g8": {
@@ -4398,9 +4097,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-h7": {
@@ -4412,9 +4110,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-e5": {
@@ -4426,9 +4123,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-e3": {
@@ -4440,9 +4136,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-h1": {
@@ -4454,9 +4149,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e12-h6": {
@@ -4468,9 +4162,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sf-pubhist-1": {
@@ -4483,9 +4176,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sf-pubhist-2": {
@@ -4499,9 +4191,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-e8": {
@@ -4513,9 +4204,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-e1": {
@@ -4527,9 +4217,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-e5": {
@@ -4541,9 +4230,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-h2": {
@@ -4555,9 +4243,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-h3": {
@@ -4569,9 +4256,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-h4": {
@@ -4583,9 +4269,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-h5": {
@@ -4597,9 +4282,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-h6": {
@@ -4611,9 +4295,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-h7": {
@@ -4625,9 +4308,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-h8": {
@@ -4639,9 +4321,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sf-arch-1": {
@@ -4653,9 +4334,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sf-arch-2": {
@@ -4668,9 +4348,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sf-arch-3": {
@@ -4683,9 +4362,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sf-relig-1": {
@@ -4697,9 +4375,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sf-relig-2": {
@@ -4712,9 +4389,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-h2": {
@@ -4726,9 +4402,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-h6": {
@@ -4740,9 +4415,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e6-h8": {
@@ -4754,9 +4428,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-h1": {
@@ -4768,9 +4441,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-e4": {
@@ -4782,9 +4454,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e8-e7": {
@@ -4796,9 +4467,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-e1": {
@@ -4810,9 +4480,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-e3": {
@@ -4824,9 +4493,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-e4": {
@@ -4838,9 +4506,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-e6": {
@@ -4852,9 +4519,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-e7": {
@@ -4866,9 +4532,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-e8": {
@@ -4880,9 +4545,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-h1": {
@@ -4894,9 +4558,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-h2": {
@@ -4908,9 +4571,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-h3": {
@@ -4922,9 +4584,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-h4": {
@@ -4936,9 +4597,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-h6": {
@@ -4950,9 +4610,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "e9-h8": {
@@ -4964,9 +4623,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-g6-civics": {
@@ -4978,8 +4636,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-g6-media": {
@@ -4991,8 +4649,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-g8-world": {
@@ -5004,8 +4662,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-g8-logic": {
@@ -5017,8 +4675,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-g9-global": {
@@ -5030,8 +4688,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-g9-rhetoric": {
@@ -5043,8 +4701,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-g12-theory": {
@@ -5057,8 +4715,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "deck-all-c3": {
@@ -5076,8 +4734,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-main-idea-q1": {
@@ -5089,8 +4747,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-theme-details-q2": {
@@ -5102,8 +4760,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-annotation-q3": {
@@ -5115,8 +4773,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-optic-q1": {
@@ -5128,8 +4786,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-maps-bias-q1": {
@@ -5141,8 +4799,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-charts-timelines-q2": {
@@ -5154,8 +4812,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-w-race-q3": {
@@ -5167,8 +4825,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-w-summary-q3": {
@@ -5180,8 +4838,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-w-chicago-basics-q3": {
@@ -5193,8 +4851,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-w-fact-opinion-claim-q3": {
@@ -5206,8 +4864,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-chunking-q2": {
@@ -5219,8 +4877,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-drive-org-q1": {
@@ -5232,8 +4890,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-stw-q2": {
@@ -5245,8 +4903,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-costas-q3": {
@@ -5258,8 +4916,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-oral-history-q3": {
@@ -5271,8 +4929,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-stakeholders-q3": {
@@ -5284,8 +4942,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-thesis-q1": {
@@ -5297,8 +4955,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-soapstone-q3": {
@@ -5310,8 +4968,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-historical-lens-q1": {
@@ -5323,8 +4981,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-corroborate-q2": {
@@ -5336,8 +4994,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-artifacts-q2": {
@@ -5349,8 +5007,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-compare-sources-q2": {
@@ -5362,8 +5020,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-evidence-q3": {
@@ -5375,8 +5033,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-5para-inf-pers-q3": {
@@ -5388,8 +5046,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-ceabeas-q3": {
@@ -5401,8 +5059,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-chicago-cite-q3": {
@@ -5414,8 +5072,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-empires-lens-q3": {
@@ -5427,8 +5085,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-paraphrase-q2": {
@@ -5440,8 +5098,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-fallacies-1-q3": {
@@ -5453,8 +5111,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-socratic-q2": {
@@ -5466,8 +5124,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-cornell-q3": {
@@ -5479,8 +5137,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-csq-cov-q2": {
@@ -5492,8 +5150,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-friction-flow-q3": {
@@ -5505,8 +5163,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-cause-turning-q3": {
@@ -5518,8 +5176,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-economic-lens-q1": {
@@ -5531,8 +5189,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-gender-lens-q2": {
@@ -5544,8 +5202,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-race-lens-q1": {
@@ -5557,8 +5215,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-rhetoric-q3": {
@@ -5570,8 +5228,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-eurocentrism-q3": {
@@ -5583,8 +5241,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-sift-ai-q3": {
@@ -5596,8 +5254,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-summary-vs-analysis-q3": {
@@ -5609,8 +5267,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-commentary-q3": {
@@ -5622,8 +5280,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-5para-comp-arg-q2": {
@@ -5635,8 +5293,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-thesis-craft-q3": {
@@ -5648,8 +5306,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-bridge-synthesis-q2": {
@@ -5661,8 +5319,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-counterargs-q3": {
@@ -5674,8 +5332,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-fallacies-2-q3": {
@@ -5687,8 +5345,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-debate-crossex-q3": {
@@ -5700,8 +5358,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-backward-pomodoro-q2": {
@@ -5713,8 +5371,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-cec-tug-q1": {
@@ -5726,8 +5384,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-ccot-q3": {
@@ -5739,8 +5397,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-psych-lens-q2": {
@@ -5752,8 +5410,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-postcolonial-lens-q2": {
@@ -5765,8 +5423,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-silences-q2": {
@@ -5778,8 +5436,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-synthesis-q2": {
@@ -5791,8 +5449,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-historiography-q2": {
@@ -5804,8 +5462,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-propaganda-q3": {
@@ -5817,8 +5475,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-chicago-mastery-q3": {
@@ -5830,8 +5488,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-counterclaim-q2": {
@@ -5843,8 +5501,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-transitions-q2": {
@@ -5856,8 +5514,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-reverse-outline-q2": {
@@ -5869,8 +5527,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-annotated-bib-q3": {
@@ -5882,8 +5540,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-fallacies-3-q3": {
@@ -5895,8 +5553,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-fishbowl-devil-q2": {
@@ -5908,8 +5566,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-metacognition-q3": {
@@ -5921,8 +5579,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-compass-4cs-q1": {
@@ -5934,8 +5592,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-archival-counter-q2": {
@@ -5947,8 +5605,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-systems-thinking-q3": {
@@ -5960,8 +5618,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-geo-1": {
@@ -5973,8 +5631,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-geo-2": {
@@ -5986,8 +5644,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-civ-1": {
@@ -5999,8 +5657,8 @@
         "6"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-civ-2": {
@@ -6012,8 +5670,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-we-1": {
@@ -6025,8 +5683,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-we-2": {
@@ -6038,8 +5696,8 @@
         "8"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-wm-1": {
@@ -6051,8 +5709,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-wm-2": {
@@ -6064,8 +5722,8 @@
         "9"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-us-1": {
@@ -6077,8 +5735,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-us-2": {
@@ -6090,8 +5748,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-ei-1": {
@@ -6109,8 +5767,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "qf-ei-2": {
@@ -6128,8 +5786,8 @@
         "12"
       ],
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     }
   },
@@ -6140,8 +5798,8 @@
       "title": "Finding the Main Idea (Topic + Point Test)",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-theme-details": {
@@ -6150,8 +5808,8 @@
       "title": "Main Idea vs. Supporting Details vs. Theme",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-annotation": {
@@ -6160,8 +5818,8 @@
       "title": "Active Annotation & Margin Marks",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-optic": {
@@ -6170,8 +5828,8 @@
       "title": "Reading Cartoons & Visual Sources (OPTIC)",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-maps-bias": {
@@ -6180,8 +5838,8 @@
       "title": "Reading Maps & Spatial Bias",
       "domain": "Geography",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-r-charts-timelines": {
@@ -6190,8 +5848,8 @@
       "title": "Decoding Charts, Timelines & Infographics",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-w-race": {
@@ -6200,8 +5858,8 @@
       "title": "RACE Short-Response Formula",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-w-cer": {
@@ -6210,8 +5868,8 @@
       "title": "CER Paragraphs (Claim–Evidence–Reasoning)",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-w-summary": {
@@ -6220,8 +5878,8 @@
       "title": "How to Summarize Text Accurately & Concisely",
       "domain": "Geography",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-w-chicago-basics": {
@@ -6230,8 +5888,8 @@
       "title": "VCS Chicago Format I: Google Docs Footnotes",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-w-fact-opinion-claim": {
@@ -6240,8 +5898,8 @@
       "title": "Fact vs. Opinion vs. Civics Claim",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-w-topic-concluding": {
@@ -6250,8 +5908,8 @@
       "title": "Strong Topic & Concluding Sentences",
       "domain": "Geography",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-chunking": {
@@ -6260,8 +5918,8 @@
       "title": "Task Chunking & The 5-Minute Launch",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-drive-org": {
@@ -6270,8 +5928,8 @@
       "title": "Google Drive, Binder & File-Naming Organization",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-stw": {
@@ -6280,8 +5938,8 @@
       "title": "See – Think – Wonder (Observation to Inquiry)",
       "domain": "Geography",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-costas": {
@@ -6290,8 +5948,8 @@
       "title": "Costa's 3 Levels of Discussion Questions",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-oral-history": {
@@ -6300,8 +5958,8 @@
       "title": "Interviewing & Oral History Basics",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g6-t-stakeholders": {
@@ -6310,8 +5968,8 @@
       "title": "Stakeholder Perspective-Taking in Local Decisions",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-thesis": {
@@ -6320,8 +5978,8 @@
       "title": "Locating & Testing an Author's Thesis",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-soapstone": {
@@ -6330,8 +5988,8 @@
       "title": "Sourcing Primary Documents (SOAPSTone)",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-historical-lens": {
@@ -6340,8 +5998,8 @@
       "title": "Critical Lens: Historical & Contextual Lens",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-corroborate": {
@@ -6350,8 +6008,8 @@
       "title": "Corroboration & Lateral Reading",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-artifacts": {
@@ -6360,8 +6018,8 @@
       "title": "Reading Artifacts & Material Culture",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-r-compare-sources": {
@@ -6370,8 +6028,8 @@
       "title": "Comparing Two Primary Sources Side-by-Side",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-evidence": {
@@ -6380,8 +6038,8 @@
       "title": "Weaving Strong Evidence (No Quote Bombs)",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-5para-inf-pers": {
@@ -6390,18 +6048,18 @@
       "title": "5-Paragraph Informative & Persuasive Essays",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-ceabeas": {
       "universalId": "g8-w-ceabeas",
       "grade": "8",
-      "title": "Comparative Writing: VCS C-E-A-B-E-A-S Formula",
+      "title": "Comparative Writing: C-E-A-B-E-A-S Formula",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-chicago-cite": {
@@ -6410,8 +6068,8 @@
       "title": "VCS Chicago Format II: Books & Online Articles",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-empires-lens": {
@@ -6420,8 +6078,8 @@
       "title": "Applying the EMPIRES Lens",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-w-paraphrase": {
@@ -6430,8 +6088,8 @@
       "title": "Paraphrasing Without Plagiarizing (Read–Cover–Write–Check)",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-fallacies-1": {
@@ -6440,8 +6098,8 @@
       "title": "Logical Fallacies I: Ad Hominem, Bandwagon, Emotion & Straw Man",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-socratic": {
@@ -6450,8 +6108,8 @@
       "title": "Socratic Seminar & Harkness Question Stems",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-cornell": {
@@ -6460,8 +6118,8 @@
       "title": "Cornell Notes & Active Recall Study System",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-csq-cov": {
@@ -6470,8 +6128,8 @@
       "title": "Claim–Support–Question & Circle of Viewpoints",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-friction-flow": {
@@ -6480,8 +6138,8 @@
       "title": "Comparing Systems: Friction & Flow",
       "domain": "Geography",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g8-t-cause-turning": {
@@ -6490,8 +6148,8 @@
       "title": "Cause, Consequence & Turning Points",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-economic-lens": {
@@ -6500,8 +6158,8 @@
       "title": "Critical Lens: Economic & Class (Marxist) Lens",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-gender-lens": {
@@ -6510,8 +6168,8 @@
       "title": "Critical Lens: Gender & Feminist Lens",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-race-lens": {
@@ -6520,8 +6178,8 @@
       "title": "Critical Lens: Race, Identity & Power Lens",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-rhetoric": {
@@ -6530,8 +6188,8 @@
       "title": "Rhetorical Analysis (Exigence, Ethos, Pathos, Logos)",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-eurocentrism": {
@@ -6540,8 +6198,8 @@
       "title": "Spotting Eurocentrism & Counter-Narratives",
       "domain": "Geography",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-r-sift-ai": {
@@ -6550,8 +6208,8 @@
       "title": "Evaluating Digital Sources & AI Claims (SIFT Method)",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-summary-vs-analysis": {
@@ -6560,8 +6218,8 @@
       "title": "Summary vs. Analysis: Breaking Out of Plot Retelling",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-commentary": {
@@ -6570,8 +6228,8 @@
       "title": "Writing Strong Analysis (3-Step Commentary Ladder)",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-5para-comp-arg": {
@@ -6580,8 +6238,8 @@
       "title": "5-Paragraph Comparative & Argumentative Essays",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-thesis-craft": {
@@ -6590,8 +6248,8 @@
       "title": "Crafting Nuanced Thesis Statements ('Although X, Y')",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-bridge-synthesis": {
@@ -6600,8 +6258,8 @@
       "title": "Writing a Bridge & Synthesis Paragraph",
       "domain": "Geography",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-w-counterargs": {
@@ -6610,8 +6268,8 @@
       "title": "Integrating Counterarguments Smoothly (Zero Straw-Manning)",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-fallacies-2": {
@@ -6620,8 +6278,8 @@
       "title": "Logical Fallacies II: False Dilemma, Slippery Slope, Hasty Gen., Red Herring & Post Hoc",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-debate-crossex": {
@@ -6630,8 +6288,8 @@
       "title": "Debate Cross-Examination & Probing Questions",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-backward-pomodoro": {
@@ -6640,8 +6298,8 @@
       "title": "Backward Planning & Focus Blocks (Pomodoro)",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-cec-tug": {
@@ -6650,8 +6308,8 @@
       "title": "Connect–Extend–Challenge & Tug-of-War",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-chicago-quoted": {
@@ -6660,8 +6318,8 @@
       "title": "Chicago Footnotes + Quoted Evidence",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g9-t-ccot": {
@@ -6670,8 +6328,8 @@
       "title": "Change & Continuity Over Time (CCOT)",
       "domain": "Geography",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-psych-lens": {
@@ -6680,8 +6338,8 @@
       "title": "Critical Lens: Psychological Lens",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-postcolonial-lens": {
@@ -6690,8 +6348,8 @@
       "title": "Critical Lens: Postcolonial & Global Lens",
       "domain": "Geography",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-silences": {
@@ -6700,8 +6358,8 @@
       "title": "Reading Against the Grain: Subtext & Archival Silences",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-synthesis": {
@@ -6710,8 +6368,8 @@
       "title": "Synthesizing Competing Theses Across Texts",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-historiography": {
@@ -6720,8 +6378,8 @@
       "title": "Historiography: Comparing Historians' Arguments",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-r-propaganda": {
@@ -6730,8 +6388,8 @@
       "title": "Deconstructing Propaganda, Framing & Visual Rhetoric",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-chicago-mastery": {
@@ -6740,8 +6398,8 @@
       "title": "VCS Chicago Format III: Shortened Notes, Bibliography & Layout",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-counterclaim": {
@@ -6750,8 +6408,8 @@
       "title": "Steel-Manning Counterclaims, Concessions & Rebuttals",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-transitions": {
@@ -6760,8 +6418,8 @@
       "title": "Idea-Based Transitions & Line of Reasoning",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-reverse-outline": {
@@ -6770,8 +6428,8 @@
       "title": "Reverse Outlining & Precision Revision",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-media-framing": {
@@ -6780,8 +6438,8 @@
       "title": "Analyzing Media Framing & Persuasion Loops",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-w-annotated-bib": {
@@ -6790,8 +6448,8 @@
       "title": "Chicago-Style Annotated Bibliographies",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-fallacies-3": {
@@ -6800,8 +6458,8 @@
       "title": "Logical Fallacies III: Circular Reasoning, False Analogy, Tu Quoque & False Authority",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-fishbowl-devil": {
@@ -6810,8 +6468,8 @@
       "title": "Fishbowl, Devil's Advocate & Synthesis Prompts",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-metacognition": {
@@ -6820,8 +6478,8 @@
       "title": "Metacognitive Self-Monitoring & Rubric Auditing",
       "domain": "Civics & Government",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-compass-4cs": {
@@ -6830,8 +6488,8 @@
       "title": "Compass Points (E–W–N–S) & The 4 C's Routine",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-archival-counter": {
@@ -6840,8 +6498,8 @@
       "title": "Archival Silences & Counter-Research",
       "domain": "History",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "g1112-t-systems-thinking": {
@@ -6850,8 +6508,8 @@
       "title": "Systems Thinking & Unintended Consequences",
       "domain": "Economics",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__geography__t1": {
@@ -6861,7 +6519,8 @@
       "blooms_level": 1,
       "title": "Tier 1 · Remember (Spark): Geography & GEO Zone",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__geography__t2": {
@@ -6871,7 +6530,8 @@
       "blooms_level": 2,
       "title": "Tier 2 · Understand (Awaken): Geography & GEO Zone",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__geography__t3": {
@@ -6881,7 +6541,8 @@
       "blooms_level": 3,
       "title": "Tier 3 · Apply (Forge): Geography & GEO Zone",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__geography__t4": {
@@ -6891,7 +6552,8 @@
       "blooms_level": 4,
       "title": "Tier 4 · Analyze (Ascend): Geography & GEO Zone",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__geography__t5": {
@@ -6901,7 +6563,8 @@
       "blooms_level": 5,
       "title": "Tier 5 · Evaluate (Sovereign): Geography & GEO Zone",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__geography__t6": {
@@ -6911,7 +6574,8 @@
       "blooms_level": 6,
       "title": "Tier 6 · Create (Mythic): Geography & GEO Zone",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__world-history__t1": {
@@ -6921,7 +6585,8 @@
       "blooms_level": 1,
       "title": "Tier 1 · Remember (Spark): World History & Networks",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__world-history__t2": {
@@ -6931,7 +6596,8 @@
       "blooms_level": 2,
       "title": "Tier 2 · Understand (Awaken): World History & Networks",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__world-history__t3": {
@@ -6941,7 +6607,8 @@
       "blooms_level": 3,
       "title": "Tier 3 · Apply (Forge): World History & Networks",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__world-history__t4": {
@@ -6951,7 +6618,8 @@
       "blooms_level": 4,
       "title": "Tier 4 · Analyze (Ascend): World History & Networks",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__world-history__t5": {
@@ -6961,7 +6629,8 @@
       "blooms_level": 5,
       "title": "Tier 5 · Evaluate (Sovereign): World History & Networks",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__world-history__t6": {
@@ -6971,7 +6640,8 @@
       "blooms_level": 6,
       "title": "Tier 6 · Create (Mythic): World History & Networks",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__civics__t1": {
@@ -6981,7 +6651,8 @@
       "blooms_level": 1,
       "title": "Tier 1 · Remember (Spark): Civics & Government",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__civics__t2": {
@@ -6991,7 +6662,8 @@
       "blooms_level": 2,
       "title": "Tier 2 · Understand (Awaken): Civics & Government",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__civics__t3": {
@@ -7001,7 +6673,8 @@
       "blooms_level": 3,
       "title": "Tier 3 · Apply (Forge): Civics & Government",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__civics__t4": {
@@ -7011,7 +6684,8 @@
       "blooms_level": 4,
       "title": "Tier 4 · Analyze (Ascend): Civics & Government",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__civics__t5": {
@@ -7021,7 +6695,8 @@
       "blooms_level": 5,
       "title": "Tier 5 · Evaluate (Sovereign): Civics & Government",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__civics__t6": {
@@ -7031,7 +6706,8 @@
       "blooms_level": 6,
       "title": "Tier 6 · Create (Mythic): Civics & Government",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__primary-sources__t1": {
@@ -7041,7 +6717,8 @@
       "blooms_level": 1,
       "title": "Tier 1 · Remember (Spark): Primary Source Analysis",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__primary-sources__t2": {
@@ -7051,7 +6728,8 @@
       "blooms_level": 2,
       "title": "Tier 2 · Understand (Awaken): Primary Source Analysis",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__primary-sources__t3": {
@@ -7061,7 +6739,8 @@
       "blooms_level": 3,
       "title": "Tier 3 · Apply (Forge): Primary Source Analysis",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__primary-sources__t4": {
@@ -7071,7 +6750,8 @@
       "blooms_level": 4,
       "title": "Tier 4 · Analyze (Ascend): Primary Source Analysis",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__primary-sources__t5": {
@@ -7081,7 +6761,8 @@
       "blooms_level": 5,
       "title": "Tier 5 · Evaluate (Sovereign): Primary Source Analysis",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sovereign-sphinx__primary-sources__t6": {
@@ -7091,7 +6772,8 @@
       "blooms_level": 6,
       "title": "Tier 6 · Create (Mythic): Primary Source Analysis",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__project-zero__t1": {
@@ -7101,7 +6783,8 @@
       "blooms_level": 1,
       "title": "Tier 1 · Remember (Spark): Harvard Project Zero Routines",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__project-zero__t2": {
@@ -7111,7 +6794,8 @@
       "blooms_level": 2,
       "title": "Tier 2 · Understand (Awaken): Harvard Project Zero Routines",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__project-zero__t3": {
@@ -7121,7 +6805,8 @@
       "blooms_level": 3,
       "title": "Tier 3 · Apply (Forge): Harvard Project Zero Routines",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__project-zero__t4": {
@@ -7131,7 +6816,8 @@
       "blooms_level": 4,
       "title": "Tier 4 · Analyze (Ascend): Harvard Project Zero Routines",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__project-zero__t5": {
@@ -7141,7 +6827,8 @@
       "blooms_level": 5,
       "title": "Tier 5 · Evaluate (Sovereign): Harvard Project Zero Routines",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__project-zero__t6": {
@@ -7151,7 +6838,8 @@
       "blooms_level": 6,
       "title": "Tier 6 · Create (Mythic): Harvard Project Zero Routines",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__question-gen__t1": {
@@ -7161,7 +6849,8 @@
       "blooms_level": 1,
       "title": "Tier 1 · Remember (Spark): Question Generation & Inquiry",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__question-gen__t2": {
@@ -7171,7 +6860,8 @@
       "blooms_level": 2,
       "title": "Tier 2 · Understand (Awaken): Question Generation & Inquiry",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__question-gen__t3": {
@@ -7181,7 +6871,8 @@
       "blooms_level": 3,
       "title": "Tier 3 · Apply (Forge): Question Generation & Inquiry",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__question-gen__t4": {
@@ -7191,7 +6882,8 @@
       "blooms_level": 4,
       "title": "Tier 4 · Analyze (Ascend): Question Generation & Inquiry",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__question-gen__t5": {
@@ -7201,7 +6893,8 @@
       "blooms_level": 5,
       "title": "Tier 5 · Evaluate (Sovereign): Question Generation & Inquiry",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__question-gen__t6": {
@@ -7211,7 +6904,8 @@
       "blooms_level": 6,
       "title": "Tier 6 · Create (Mythic): Question Generation & Inquiry",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__planning__t1": {
@@ -7221,7 +6915,8 @@
       "blooms_level": 1,
       "title": "Tier 1 · Remember (Spark): Planning, Reflection & Strategy",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__planning__t2": {
@@ -7231,7 +6926,8 @@
       "blooms_level": 2,
       "title": "Tier 2 · Understand (Awaken): Planning, Reflection & Strategy",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__planning__t3": {
@@ -7241,7 +6937,8 @@
       "blooms_level": 3,
       "title": "Tier 3 · Apply (Forge): Planning, Reflection & Strategy",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__planning__t4": {
@@ -7251,7 +6948,8 @@
       "blooms_level": 4,
       "title": "Tier 4 · Analyze (Ascend): Planning, Reflection & Strategy",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__planning__t5": {
@@ -7261,7 +6959,8 @@
       "blooms_level": 5,
       "title": "Tier 5 · Evaluate (Sovereign): Planning, Reflection & Strategy",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "focus-fox__planning__t6": {
@@ -7271,7 +6970,8 @@
       "blooms_level": 6,
       "title": "Tier 6 · Create (Mythic): Planning, Reflection & Strategy",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     }
   },
@@ -7282,7 +6982,8 @@
       "title": "Guardian of the Front Desk",
       "tier": 1,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "chance-cardamone-knewstub": {
@@ -7291,7 +6992,8 @@
       "title": "Warden of the Campus & Grounds",
       "tier": 1,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "katherine-bailey": {
@@ -7300,7 +7002,8 @@
       "title": "Keeper of the Scrolls & Schedules",
       "tier": 1,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "linda-bursell": {
@@ -7309,7 +7012,8 @@
       "title": "Vault-Keeper of the Commons",
       "tier": 1,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "sharon-panitch": {
@@ -7318,7 +7022,8 @@
       "title": "Herald of the Commons",
       "tier": 1,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "kat-nelson": {
@@ -7327,7 +7032,8 @@
       "title": "Oracle of Admissions & Pathways",
       "tier": 1,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "mary-thompson": {
@@ -7336,7 +7042,8 @@
       "title": "Archmage of the Canvas",
       "tier": 2,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "jonah-boucher": {
@@ -7345,7 +7052,8 @@
       "title": "Grand Architect of Numbers",
       "tier": 2,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "tonya-waldron": {
@@ -7354,7 +7062,8 @@
       "title": "Sovereign of Equations",
       "tier": 2,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "peter-goff": {
@@ -7363,7 +7072,8 @@
       "title": "Alchemist of the Natural World",
       "tier": 2,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "kristofer-mohlman": {
@@ -7372,7 +7082,8 @@
       "title": "Master of Matter & Logic",
       "tier": 2,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "jennifer-cohen": {
@@ -7381,7 +7092,8 @@
       "title": "Weaver of Rhetoric & Verse",
       "tier": 2,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ryan-houck": {
@@ -7390,7 +7102,8 @@
       "title": "Chronicler of Stories",
       "tier": 2,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "ines-de-haro": {
@@ -7399,7 +7112,8 @@
       "title": "Envoy of World Voices",
       "tier": 2,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "molly-johnsen": {
@@ -7408,25 +7122,18 @@
       "title": "Guide of the Commons",
       "tier": 2,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
-    "mark-cline-lucey": {
-      "id": "mark-cline-lucey",
-      "name": "Mark Cline Lucey",
-      "title": "Sage of the Civic Archive",
+    "elena-young": {
+      "id": "elena-young",
+      "name": "Elena Young",
+      "title": "Archivist of Global Inquiry",
       "tier": 3,
       "overlay_tags": [
-        "VCS"
-      ]
-    },
-    "kathryn-mcdermott": {
-      "id": "kathryn-mcdermott",
-      "name": "Kathryn McDermott",
-      "title": "Seer of World Histories",
-      "tier": 3,
-      "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "william-shield": {
@@ -7435,7 +7142,8 @@
       "title": "The Arena Master & Strategist",
       "tier": 3,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "tim-harger": {
@@ -7444,7 +7152,8 @@
       "title": "Dean of the Gauntlet",
       "tier": 4,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "jasmine-easter": {
@@ -7453,7 +7162,8 @@
       "title": "High Commander of the Commons",
       "tier": 4,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "dr-dexter-mahaffey": {
@@ -7462,7 +7172,8 @@
       "title": "FINAL BOSS: Grand Sovereign of Vermont Commons",
       "tier": 4,
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     }
   },
@@ -7472,8 +7183,8 @@
       "title": "Circle of Viewpoints",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-claim-support-question": {
@@ -7481,8 +7192,8 @@
       "title": "Claim, Support, Question",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-compass-points": {
@@ -7490,8 +7201,8 @@
       "title": "Compass Points",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-connect-extend-challenge": {
@@ -7499,8 +7210,8 @@
       "title": "Connect, Extend, Challenge",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-i-used-to-think": {
@@ -7508,8 +7219,8 @@
       "title": "I Used to Think... Now I Think...",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-see-think-wonder": {
@@ -7517,8 +7228,8 @@
       "title": "See, Think, Wonder",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-think-pair-share": {
@@ -7526,8 +7237,8 @@
       "title": "Think, Pair, Share",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-think-puzzle-explore": {
@@ -7535,8 +7246,8 @@
       "title": "Think, Puzzle, Explore",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-what-makes-you-say-that": {
@@ -7544,8 +7255,8 @@
       "title": "What Makes You Say That?",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-3-2-1-bridge": {
@@ -7553,8 +7264,8 @@
       "title": "3-2-1 Bridge",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-chalk-talk": {
@@ -7562,8 +7273,8 @@
       "title": "Chalk Talk",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-creative-question-starts": {
@@ -7571,8 +7282,8 @@
       "title": "Creative Question Starts",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-imagine-if": {
@@ -7580,8 +7291,8 @@
       "title": "Imagine If...",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-lenses": {
@@ -7589,8 +7300,8 @@
       "title": "Lenses",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-name-describe-act": {
@@ -7598,8 +7309,8 @@
       "title": "Name, Describe, Act",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-outside-in": {
@@ -7607,8 +7318,8 @@
       "title": "Outside In",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-parts-purposes-complexities": {
@@ -7616,8 +7327,8 @@
       "title": "Parts, Purposes, Complexities",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-peel-the-fruit": {
@@ -7625,8 +7336,8 @@
       "title": "Peel the Fruit",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-step-in-out-back": {
@@ -7634,8 +7345,8 @@
       "title": "Step In, Step Out, Step Back",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-explanation-game": {
@@ -7643,8 +7354,8 @@
       "title": "The Explanation Game",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-walk-the-week": {
@@ -7652,8 +7363,8 @@
       "title": "Walk the Week",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-beauty-and-truth": {
@@ -7661,8 +7372,8 @@
       "title": "Beauty and Truth",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-facts-or-fiction": {
@@ -7670,8 +7381,8 @@
       "title": "Facts or Fiction",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-hotspots": {
@@ -7679,8 +7390,8 @@
       "title": "Hotspots",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-layers": {
@@ -7688,8 +7399,8 @@
       "title": "Layers",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-options-diamond": {
@@ -7697,8 +7408,8 @@
       "title": "Options Diamond",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-options-explosion": {
@@ -7706,8 +7417,8 @@
       "title": "Options Explosion",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-projecting-across-distance": {
@@ -7715,8 +7426,8 @@
       "title": "Projecting Across Distance",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-projecting-across-time": {
@@ -7724,8 +7435,8 @@
       "title": "Projecting Across Time",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-red-light-yellow-light": {
@@ -7733,8 +7444,8 @@
       "title": "Red Light, Yellow Light",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-reporters-notebook": {
@@ -7742,8 +7453,8 @@
       "title": "Reporter's Notebook",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-see-think-me-we": {
@@ -7751,8 +7462,8 @@
       "title": "See, Think, Me, We",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-step-inside": {
@@ -7760,8 +7471,8 @@
       "title": "Step Inside",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-take-a-stand": {
@@ -7769,8 +7480,8 @@
       "title": "Take a Stand",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-the-3-whys": {
@@ -7778,8 +7489,8 @@
       "title": "The 3 Whys",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-the-story-routine": {
@@ -7787,8 +7498,8 @@
       "title": "The Story Routine (Main, Side, Hidden)",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-think-feel-care": {
@@ -7796,8 +7507,8 @@
       "title": "Think, Feel, Care",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-tug-for-truth": {
@@ -7805,8 +7516,8 @@
       "title": "Tug for Truth",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-tug-of-war": {
@@ -7814,8 +7525,8 @@
       "title": "Tug of War",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-unveiling-stories": {
@@ -7823,8 +7534,8 @@
       "title": "Unveiling Stories",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-values-identities-actions": {
@@ -7832,8 +7543,8 @@
       "title": "Values, Identities, Actions",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-what-can-be": {
@@ -7841,8 +7552,8 @@
       "title": "What Can Be",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-who-am-i": {
@@ -7850,8 +7561,8 @@
       "title": "Who Am I?",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-plus-one": {
@@ -7859,8 +7570,8 @@
       "title": "+1 Routine",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-color-symbol-image": {
@@ -7868,8 +7579,8 @@
       "title": "Color, Symbol, Image",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-gsce": {
@@ -7877,8 +7588,8 @@
       "title": "Generate-Sort-Connect-Elaborate",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-headlines": {
@@ -7886,8 +7597,8 @@
       "title": "Headlines",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-micro-lab": {
@@ -7895,8 +7606,8 @@
       "title": "Micro Lab Protocol",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-take-note": {
@@ -7904,8 +7615,8 @@
       "title": "Take Note",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-the-4-cs": {
@@ -7913,8 +7624,8 @@
       "title": "The 4 Cs",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-word-phrase-sentence": {
@@ -7922,8 +7633,8 @@
       "title": "Word-Phrase-Sentence",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-creative-hunt": {
@@ -7931,8 +7642,8 @@
       "title": "Creative Hunt",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-parts-people-interactions": {
@@ -7940,8 +7651,8 @@
       "title": "Parts, People, Interactions",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-slow-complexity-capture": {
@@ -7949,8 +7660,8 @@
       "title": "Slow Complexity Capture",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-ways-things-complex": {
@@ -7958,8 +7669,8 @@
       "title": "Ways Things Can Be Complex",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-feelings-and-options": {
@@ -7967,8 +7678,8 @@
       "title": "Feelings and Options",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-my-perspective-other": {
@@ -7976,8 +7687,8 @@
       "title": "My Perspective, Other Perspectives",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-pass-the-parcel": {
@@ -7985,8 +7696,8 @@
       "title": "Pass the Parcel",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-same-and-different": {
@@ -7994,8 +7705,8 @@
       "title": "Same and Different",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-same-diff-connect-engage": {
@@ -8003,8 +7714,8 @@
       "title": "Same, Different, Connect, Engage",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-seek-to-see": {
@@ -8012,8 +7723,8 @@
       "title": "Seek to See",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-stop-look-listen": {
@@ -8021,8 +7732,8 @@
       "title": "Stop, Look, Listen",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-stories": {
@@ -8030,8 +7741,8 @@
       "title": "Stories",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-true-for-who": {
@@ -8039,8 +7750,8 @@
       "title": "True for Who?",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-sticking-points": {
@@ -8048,8 +7759,8 @@
       "title": "Sticking Points",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-here-now-there-then": {
@@ -8057,8 +7768,8 @@
       "title": "Here Now / There Then",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-creative-comparisons": {
@@ -8066,8 +7777,8 @@
       "title": "Creative Comparisons",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-creative-questions": {
@@ -8075,8 +7786,8 @@
       "title": "Creative Questions",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-does-it-fit": {
@@ -8084,8 +7795,8 @@
       "title": "Does It Fit?",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-how-else-and-why": {
@@ -8093,8 +7804,8 @@
       "title": "How Else and Why?",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-portable-surprise": {
@@ -8102,8 +7813,8 @@
       "title": "Portable Surprise",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-beginning-middle-end": {
@@ -8111,8 +7822,8 @@
       "title": "Beginning, Middle, End",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-colors-shapes-lines": {
@@ -8120,8 +7831,8 @@
       "title": "Colors, Shapes, Lines",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-elaboration-game": {
@@ -8129,8 +7840,8 @@
       "title": "Elaboration Game",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-listening-ten-times-two": {
@@ -8138,8 +7849,8 @@
       "title": "Listening: Ten Times Two",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-looking-ten-times-two": {
@@ -8147,8 +7858,8 @@
       "title": "Looking: Ten Times Two",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-see-feel-think-wonder": {
@@ -8156,8 +7867,8 @@
       "title": "See, Feel, Think, Wonder",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-see-think-make-discuss": {
@@ -8165,8 +7876,8 @@
       "title": "See, Think, Make, Discuss",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-see-wonder-connect-x2": {
@@ -8174,8 +7885,8 @@
       "title": "See Wonder Connect x2",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-thinking-with-images": {
@@ -8183,8 +7894,8 @@
       "title": "Thinking with Images",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-zoom-in": {
@@ -8192,8 +7903,8 @@
       "title": "Zoom In",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-circles-of-action": {
@@ -8201,8 +7912,8 @@
       "title": "Circles of Action",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-reflect-connect-project": {
@@ -8210,8 +7921,8 @@
       "title": "Reflect, Connect, Project",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-stw-geo": {
@@ -8219,7 +7930,8 @@
       "title": "See–Think–Wonder",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-csq-civics": {
@@ -8227,7 +7939,8 @@
       "title": "Claim–Support–Question",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-step-world-early": {
@@ -8235,7 +7948,8 @@
       "title": "Step Inside",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-cov-world-modern": {
@@ -8243,7 +7957,8 @@
       "title": "Circle of Viewpoints",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-cov-us-conflict": {
@@ -8251,7 +7966,8 @@
       "title": "Circle of Viewpoints",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     },
     "pz-cec-econ": {
@@ -8259,7 +7975,8 @@
       "title": "Connect–Extend–Challenge",
       "shard": "public/data/skills/project-zero.json",
       "overlay_tags": [
-        "VCS"
+        "VT-AOE",
+        "C3"
       ]
     }
   },

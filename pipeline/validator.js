@@ -110,16 +110,19 @@ export function run15Checks(dataDir = path.join(ROOT, "public/data"), { writeMan
         const codes = registry.frameworks?.[fw]?.codes;
         if (!codes || Object.keys(codes).length === 0) errs.push(`standards-registry.json missing codes for framework '${fw}'`);
       }
-      for (const ov of ["VCS", "VT", "NY", "CA", "TX_TEKS", "IB_MYP/DP"]) {
+      for (const ov of ["VT", "NY", "CA", "TX_TEKS", "IB_MYP/DP"]) {
         const codes = registry.overlay_standards?.[ov]?.codes;
         if (!codes || Object.keys(codes).length === 0) errs.push(`standards-registry.json missing overlay_standards '${ov}'`);
+      }
+      if (registry.overlay_standards?.VCS) {
+        errs.push("standards-registry.json must not contain bespoke VCS curriculum overlay (use VT / State & Federal standards)");
       }
     }
     const totalCodes = registry
       ? Object.values(registry.frameworks || {}).reduce((acc, f) => acc + Object.keys(f.codes || {}).length, 0) +
         Object.values(registry.overlay_standards || {}).reduce((acc, o) => acc + Object.keys(o.codes || {}).length, 0)
       : 0;
-    return `${REQUIRED_FRAMEWORKS.length} national/AP frameworks + 6 state/school overlays (${totalCodes} official codes)`;
+    return `${REQUIRED_FRAMEWORKS.length} federal/AP frameworks + 5 state/international crosswalks (${totalCodes} official codes)`;
   });
 
   /* CHECK 2: Required Shards Existence */
@@ -365,13 +368,27 @@ export function run15Checks(dataDir = path.join(ROOT, "public/data"), { writeMan
     return `${(pzDoc?.flagship_routines || []).length} flagship interactive + ${(pzDoc?.catalog || []).length} total PZ routines verified`;
   });
 
-  /* CHECK 13: Legacy VCS Zero-Data-Loss & legacyIdMap Integrity */
-  check(13, "Legacy VCS Zero-Data-Loss & legacyIdMap.json Integrity", (errs) => {
-    const vcsCount = allCurriculumItems.filter(({ item }) => (item.overlay_tags || []).includes("VCS")).length;
-    if (vcsCount < 250) errs.push(`Expected >= 250 migrated VCS-tagged items, found only ${vcsCount}`);
+  /* CHECK 13: State & Federal Standards Purity, Zero Costs-of-War & legacyIdMap Integrity */
+  check(13, "State & Federal Standards Purity & legacyIdMap.json Integrity", (errs) => {
+    const stdCount = allCurriculumItems.filter(({ item }) => (item.overlay_tags || []).includes("VT-AOE") || (item.overlay_tags || []).includes("C3")).length;
+    if (stdCount < 250) errs.push(`Expected >= 250 State & Federal Standards items (VT-AOE/C3), found only ${stdCount}`);
+    for (const { item, shard } of allCurriculumItems) {
+      const rawText = JSON.stringify(item);
+      if (/costs of war|costs_of_war|VCS\.G\d+|Vermont Commons School (Skills Curriculum|Study Decks)/i.test(rawText)) {
+        errs.push(`${shard} [${item.id}]: contains retired 'Costs of War' or bespoke VCS curriculum label`);
+      }
+    }
+    const pzRaw = JSON.stringify(pzDoc || {});
+    if (/costs of war|costs_of_war/i.test(pzRaw)) {
+      errs.push("skills/project-zero.json: contains retired 'Costs of War' reference");
+    }
     const mapItems = legacyMap?.items || {};
     if (Object.keys(mapItems).length < 300) errs.push(`legacyIdMap.json has too few mapped items (${Object.keys(mapItems).length})`);
-    if (Object.keys(legacyMap?.bosses || {}).length < 21) errs.push(`legacyIdMap.json missing VCS Faculty Bosses (expected 21)`);
+    const bossKeys = Object.keys(legacyMap?.bosses || {});
+    if (bossKeys.length < 20) errs.push(`legacyIdMap.json missing VCS Faculty Bosses (expected 20, found ${bossKeys.length})`);
+    if (!legacyMap?.bosses?.["elena-young"] || !legacyMap?.bosses?.["william-shield"]) {
+      errs.push("legacyIdMap.json must include Social Studies Faculty Masters elena-young and william-shield");
+    }
     if (Object.keys(legacyMap?.routines || {}).length < 83) errs.push(`legacyIdMap.json missing Project Zero routines (expected >= 83)`);
     let resolvedCount = 0;
     for (const [legId, entry] of Object.entries(mapItems)) {
@@ -381,7 +398,7 @@ export function run15Checks(dataDir = path.join(ROOT, "public/data"), { writeMan
         errs.push(`legacyIdMap.json dangling universalId '${entry.universalId}' for legacy ID '${legId}'`);
       }
     }
-    return `${vcsCount} VCS items preserved; ${resolvedCount} legacy IDs + 21 bosses + ${Object.keys(legacyMap?.routines || {}).length} routines resolved`;
+    return `${stdCount} VT-AOE/C3 items verified (0 Costs-of-War); ${resolvedCount} legacy IDs + ${bossKeys.length} bosses (incl. Elena Young & William Shield) + ${Object.keys(legacyMap?.routines || {}).length} routines resolved`;
   });
 
   /* CHECK 14: Chromebook Performance & Gzip Budgets */

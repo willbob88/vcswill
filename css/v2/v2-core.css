@@ -2,7 +2,7 @@
    VCS V2 AUTOMATION & ENGAGEMENT CORE STYLES (Phase 2)
    Compact, 60fps, Chromebook 1280x650 & mobile-friendly styles for:
      - Daily Rotation Spotlight Strip (#v2-daily-strip)
-     - EXP Zone Bonus Event Banner (#v2-exp-bonus-banner)
+     - Standards Bonus Event Banner (#v2-exp-bonus-banner)
      - Boss of the Week Highlight Badge (.v2-botw-badge)
      - Stats & Trophy Room Weekly Featured Goal Card (.v2-weekly-goal)
    ========================================================================== */
@@ -106,7 +106,7 @@
   white-space: nowrap;
 }
 
-/* EXP Zone Calendar-Triggered Bonus Event Banner */
+/* Training Missions Calendar-Triggered Bonus Event Banner */
 .v2-exp-bonus-banner {
   display: flex;
   align-items: center;

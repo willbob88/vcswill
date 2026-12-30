@@ -1,18 +1,18 @@
 /* ==========================================================================
-   VCS BOSS TOWER — VERMONT COMMONS SCHOOL FACULTY & STAFF ROSTER (21 BOSSES)
-   Organized into 4 Progressive Tiers. Clean modular array so additional
-   faculty/staff bosses can be added or edited in seconds.
+   VCS BOSS TOWER — VERMONT COMMONS SCHOOL FACULTY & STAFF ROSTER (20 BOSSES)
+   Organized into 4 Progressive Tiers, headlined by Vermont Commons School
+   Social Studies Faculty Masters William Shield & Elena Young.
    Each boss includes elemental palette, custom mythical beast silhouette,
-   orbiting charm motif, dialogue quips, HP/ATK tuning, and loot rewards.
+   orbiting charm motif, dialogue quips, HP/ATK tuning, and victory crests.
    ========================================================================== */
 window.VCS_BOSS_DATA = (function () {
   "use strict";
 
   var TIERS = [
-    { tier: 1, name: "Tier 1 — The Campus Gatekeepers", subtitle: "Foundations & Operations", unlockAt: 0,  accent: "#facc15" },
-    { tier: 2, name: "Tier 2 — The Guild Masters",      subtitle: "Arts, Math, Science & Humanities", unlockAt: 3, accent: "#38bdf8" },
-    { tier: 3, name: "Tier 3 — The Lorekeepers",        subtitle: "Social Studies Elite", unlockAt: 8,  accent: "#f97316" },
-    { tier: 4, name: "Tier 4 — The High Council",       subtitle: "Final Bosses of Vermont Commons", unlockAt: 13, accent: "#ec4899" }
+    { tier: 1, name: "Tier 1 — The Campus Gatekeepers",          subtitle: "Foundations & Operations", unlockAt: 0,  accent: "#facc15" },
+    { tier: 2, name: "Tier 2 — The Guild Masters",               subtitle: "Arts, Math, Science & Humanities", unlockAt: 3, accent: "#38bdf8" },
+    { tier: 3, name: "Tier 3 — Social Studies Faculty Masters",  subtitle: "William Shield & Elena Young", unlockAt: 0,  accent: "#f97316" },
+    { tier: 4, name: "Tier 4 — The High Council",                subtitle: "Final Bosses of Vermont Commons", unlockAt: 10, accent: "#ec4899" }
   ];
 
   var BOSSES = [
@@ -295,46 +295,34 @@ window.VCS_BOSS_DATA = (function () {
     },
 
     /* ======================================================================
-       TIER 3 — THE LOREKEEPERS (Social Studies Elite)
+       TIER 3 — SOCIAL STUDIES FACULTY MASTERS (VCS Social Studies Teachers)
        ====================================================================== */
     {
-      id: "mark-cline-lucey", num: 16, tier: 3,
-      name: "Mark Cline Lucey",
-      title: "Sage of the Civic Archive",
-      element: "Obsidian & Gold",
-      beastName: "Armored Rune-Bear",
-      silhouette: "bear",
-      charm: "rune-stone",
-      maxHp: 1100, atk: 28, coins: 135, xp: 120,
-      domains: ["skills", "decks", "pz", "geo"],
-      pal: { primary: "#eab308", secondary: "#475569", dark: "#0f172a", aura: "#facc15", eye: "#fde047", beam: "#facc15" },
+      id: "elena-young", num: 16, tier: 3,
+      isSocialStudiesFaculty: true,
+      name: "Elena Young",
+      title: "Archivist of Global Inquiry",
+      element: "Starlight & Sapphire",
+      beastName: "Celestial Starlight-Phoenix",
+      silhouette: "phoenix",
+      charm: "astrolabe-crest",
+      twinFlameEyes: true,
+      victoryCrestId: "boss-elena-young-crest",
+      victoryCrestName: "Young's Starlight Archivist Crest",
+      victoryHaloName: "Elena Young's Starlight Inquiry Halo",
+      maxHp: 1220, atk: 30, coins: 165, xp: 150,
+      domains: ["skills", "pz", "decks", "geo"],
+      pal: { primary: "#38bdf8", secondary: "#c084fc", dark: "#0f172a", aura: "#818cf8", eye: "#fef08a", beam: "#38bdf8" },
       quips: {
-        intro: "Cite your primary sources and defend the common good—the Civic Archive is open!",
-        playerCrit: "Constitutional precision! You cracked my Armored Rune-Bear's shield!",
-        bossAttack: "Where's the corroboration?! Rune-Bear, slam with Obsidian Gavel!",
-        defeat: "Your evidence stands the test of civic scrutiny—press onward to the Seer!"
+        intro: "Bring your primary sources, historical perspective, and geographic lens—the Global Inquiry Trial begins!",
+        playerCrit: "BRILLIANT! That corroborated argument lit up my Celestial Starlight-Phoenix's wings!",
+        bossAttack: "Check the historical context! Starlight-Phoenix, unleash Prism Archive Flare!",
+        defeat: "MASTERFUL INQUIRY! You earned the Starlight Archivist Crest—true Vermont Commons scholarship!"
       }
     },
     {
-      id: "kathryn-mcdermott", num: 17, tier: 3,
-      name: "Kathryn McDermott",
-      title: "Seer of World Histories",
-      element: "Ancient Bronze",
-      beastName: "Astral Time-Sphinx",
-      silhouette: "sphinx",
-      charm: "hourglass",
-      maxHp: 1160, atk: 29, coins: 145, xp: 130,
-      domains: ["geo", "decks", "skills", "pz"],
-      pal: { primary: "#b45309", secondary: "#fcd34d", dark: "#291404", aura: "#d97706", eye: "#38bdf8", beam: "#fbbf24" },
-      quips: {
-        intro: "Empires rise and trade routes shift—answer the riddle of historical causation!",
-        playerCrit: "Historic turning point! My Astral Time-Sphinx bows to your insight!",
-        bossAttack: "Beware anachronism! Time-Sphinx, unleash Bronze Era Storm!",
-        defeat: "You read the arc of history like a true scholar. Now face the Arena Master!"
-      }
-    },
-    {
-      id: "william-shield", num: 18, tier: 3,
+      id: "william-shield", num: 17, tier: 3,
+      isSocialStudiesFaculty: true,
       name: "William Shield",
       title: "The Arena Master & Strategist",
       element: "Wildfire & Steel",
@@ -342,14 +330,17 @@ window.VCS_BOSS_DATA = (function () {
       silhouette: "dragon",
       charm: "flame-sigil",
       twinFlameEyes: true,
-      maxHp: 1250, atk: 30, coins: 165, xp: 145,
+      victoryCrestId: "boss-william-shield-crest",
+      victoryCrestName: "Shield's Twin-Flame Strategist Crest",
+      victoryHaloName: "William Shield's Twin-Flame Arena Halo",
+      maxHp: 1250, atk: 30, coins: 165, xp: 150,
       domains: ["skills", "pz", "decks", "geo"],
       pal: { primary: "#ef4444", secondary: "#f97316", dark: "#18181b", aura: "#dc2626", eye: "#fef08a", beam: "#ff5500" },
       quips: {
         intro: "I built this Arena—every footnote, fallacy trap, and map pin! Show me everything you've learned!",
         playerCrit: "BOOM!! That critical counter hit my Sovereign Shadow-Dragon right between the flames!",
         bossAttack: "Fallacy detected! Sovereign Shadow-Dragon, unleash Twin-Flame Steel Inferno!",
-        defeat: "LEGENDARY! You out-strategized the Arena Master—now ascend to the High Council!"
+        defeat: "LEGENDARY! You out-strategized the Arena Master and claimed the Twin-Flame Strategist Crest!"
       }
     },
 
@@ -357,7 +348,7 @@ window.VCS_BOSS_DATA = (function () {
        TIER 4 — THE HIGH COUNCIL (Final Bosses)
        ====================================================================== */
     {
-      id: "tim-harger", num: 19, tier: 4,
+      id: "tim-harger", num: 18, tier: 4,
       name: "Tim Harger",
       title: "Dean of the Gauntlet",
       element: "Storm & Lightning",
@@ -375,7 +366,7 @@ window.VCS_BOSS_DATA = (function () {
       }
     },
     {
-      id: "jasmine-easter", num: 20, tier: 4,
+      id: "jasmine-easter", num: 19, tier: 4,
       name: "Jasmine Easter",
       title: "High Commander of the Commons",
       element: "Supernova Violet",
@@ -393,7 +384,7 @@ window.VCS_BOSS_DATA = (function () {
       }
     },
     {
-      id: "dr-dexter-mahaffey", num: 21, tier: 4,
+      id: "dr-dexter-mahaffey", num: 20, tier: 4,
       name: "Dr. Dexter Mahaffey",
       title: "FINAL BOSS: Grand Sovereign of Vermont Commons",
       element: "Prismatic Cosmic Fire",

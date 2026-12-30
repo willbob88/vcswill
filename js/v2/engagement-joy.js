@@ -2,7 +2,7 @@
    VCS PHASE 3: ENGAGEMENT & JOY SUITE
    - Co-op Class Raids (weekly shared class boss HP bar, local + Firestore hook)
    - "Stump the Class" Question Bounties (student submit + teacher approval)
-   - Strategic Economy Perks (Streak Freeze & 50/50 Hint in EXP Zone / Quick Checks)
+   - Strategic Economy Perks (Streak Freeze & 50/50 Hint in Training Missions / Quick Checks)
    - Seasonal & Weather-Synced Vibes (winter snow, Oct leaves, break confetti)
    - Hidden Historical Easter Eggs (4 secret clickables -> facts + pet charms)
    - Context-Aware Pet Reactions (Lumi flair & one-liners based on recent wins)
@@ -149,7 +149,7 @@ window.VCS_ENGAGEMENT = (function () {
           '<div class="v2-raid-fill" style="width:' + hpPct + '%;"></div>' +
         '</div>' +
         '<div class="v2-raid-meta">' +
-          '<span>Every accurate Quick Check, EXP Zone, GEO, or Deck answer chips away at the shared boss!</span>' +
+          '<span>Every accurate Quick Check, Training Missions, GEO, or Deck answer chips away at the shared boss!</span>' +
           '<span><strong>' + r.hits + '</strong> class strikes · <strong>' + contribCount + '</strong> hero' + (contribCount === 1 ? '' : 'es') + '</span>' +
         '</div>' +
       '</div>'
@@ -357,7 +357,7 @@ window.VCS_ENGAGEMENT = (function () {
     return { ok: true, perks: p };
   }
 
-  function use5050HintInExpZone() {
+  function use5050HintInMission() {
     var p = getPerks();
     if (p.hints5050 <= 0) return false;
     var btns = Array.from(document.querySelectorAll("#exp-choices-list .exp-choice-card:not(:disabled)"));
@@ -406,7 +406,7 @@ window.VCS_ENGAGEMENT = (function () {
       '</div>';
 
     var useBtn = document.getElementById("v2-use-5050");
-    if (useBtn) useBtn.addEventListener("click", use5050HintInExpZone);
+    if (useBtn) useBtn.addEventListener("click", use5050HintInMission);
     var buyHint = document.getElementById("v2-buy-hint");
     if (buyHint) buyHint.addEventListener("click", function () { buyPerk("hint"); });
     var buyFreeze = document.getElementById("v2-buy-freeze");
@@ -696,7 +696,7 @@ window.VCS_ENGAGEMENT = (function () {
     openBountySubmissionModal: openBountySubmissionModal,
     getPerks: getPerks,
     buyPerk: buyPerk,
-    use5050HintInExpZone: use5050HintInExpZone,
+    use5050HintInMission: use5050HintInMission,
     getUnlockedEggs: getUnlockedEggs,
     triggerEasterEgg: triggerEasterEgg,
     recordPetContext: recordPetContext,

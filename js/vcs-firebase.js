@@ -33,7 +33,8 @@ const OFFLINE_QUEUE_KEY = "vcs_offline_write_queue_v1";
 const OFFLINE_IDB_NAME = "vcswill_offline_sync_v1";
 
 export const VALID_GRADES = ["6", "7", "8", "9", "10", "11", "12", "AP"];
-export const VALID_COHORTS = ["VCS", "PUBLIC"];
+export const VALID_COHORTS = ["VCS"];
+export const SCHOLAR_SCHEMA_VERSION = "vcs-v5";
 
 export const EMOJI_ITEMS = [
   { em: "🐢", label: "Turtle" },
@@ -110,13 +111,12 @@ export function normalizeGrade(raw) {
   return VALID_GRADES.includes(s) ? s : "6";
 }
 
-export function normalizeCohort(raw) {
-  const s = String(raw || "VCS").trim().toUpperCase();
-  return VALID_COHORTS.includes(s) ? s : "PUBLIC";
+export function normalizeCohort() {
+  return "VCS";
 }
 
-export function getPartitionedStudentDocPath(cohort, grade, studentId) {
-  return ["cohorts", normalizeCohort(cohort), "grades", normalizeGrade(grade), "students", String(studentId)];
+export function getPartitionedStudentDocPath(_cohort, grade, studentId) {
+  return ["cohorts", "VCS", "grades", normalizeGrade(grade), "students", String(studentId)];
 }
 
 export function buildCompositeId(grade, normNickname) {
@@ -277,9 +277,8 @@ export async function updateAccessGateConfig(patch) {
   }
 }
 
-/* VCS-Only Device Gatekeeper (PUBLIC cohort bypasses school passcode gate) */
-export function isDeviceUnlocked(cohort = "VCS") {
-  if (normalizeCohort(cohort) === "PUBLIC") return true;
+/* VCS-Only Device Gatekeeper */
+export function isDeviceUnlocked() {
   if (!accessGateCache.codeHash) return true;
   const saved = readLocal(DEVICE_VERIFIED_KEY, null);
   if (!saved || typeof saved !== "object") return false;
@@ -322,13 +321,12 @@ export function getLastExplorer() {
   return readLocal(LAST_EXPLORER_KEY, null);
 }
 
-export function createGuestProfile(grade, cohort = "PUBLIC", schoolOverlay = null) {
+/* Local Chromebook VCS Practice Profile (after VCS device unlock; no cloud write) */
+export function createGuestProfile(grade) {
   const g = normalizeGrade(grade);
-  const co = normalizeCohort(cohort);
-  const overlay = schoolOverlay || (co === "VCS" ? "VCS" : "NATIONAL");
-  const nick = "Guest" + Math.floor(1000 + Math.random() * 8999);
+  const nick = "Scholar" + Math.floor(1000 + Math.random() * 8999);
   const cid = buildCompositeId(g, nick.toLowerCase());
-  const p = createDefaultProfile(cid, nick, "guest".repeat(12).slice(0, 64), "guest-local", g, co, overlay);
+  const p = createDefaultProfile(cid, nick, "vcspr".repeat(12).slice(0, 64), "vcs-local", g);
   p.isGuest = true;
   return p;
 }
@@ -452,7 +450,7 @@ export async function completeStudentPinReset({ grade, nickname, newPinArray, co
   return { ok: true, profile: updated };
 }
 
-export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "returning", cohort = "VCS", schoolOverlay = null }) {
+export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "returning" }) {
   const lock = getPinLockoutState();
   if (lock.locked) {
     return { ok: false, locked: true, secs: lock.secs, error: `Too many tries—take a breath and try again in ${lock.secs}s.` };
@@ -462,15 +460,14 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "
   if (!check.ok) return check;
 
   const g = normalizeGrade(grade);
-  const co = normalizeCohort(cohort);
-  const overlay = schoolOverlay || (co === "VCS" ? "VCS" : "NATIONAL");
+  const co = "VCS";
   const compId = buildCompositeId(g, check.normId);
 
-  /* Optional Roster-Only Mode check applies ONLY to VCS cohort registrations */
-  if (co === "VCS" && mode === "new" && accessGateCache.rosterOnlyMode && Array.isArray(accessGateCache.allowedRoster) && accessGateCache.allowedRoster.length > 0) {
+  /* Optional Roster-Only Mode check for VCS scholar registrations */
+  if (mode === "new" && accessGateCache.rosterOnlyMode && Array.isArray(accessGateCache.allowedRoster) && accessGateCache.allowedRoster.length > 0) {
     const allowed = accessGateCache.allowedRoster.map((n) => String(n).trim().toLowerCase());
     if (!allowed.includes(compId) && !allowed.includes(check.normId)) {
-      return { ok: false, error: `Roster-Only Mode is active. Ask your teacher to add "${compId}" to the approved class roster.` };
+      return { ok: false, error: `Roster-Only Mode is active. Ask your teacher to add "${compId}" to the approved VCS roster.` };
     }
   }
 
@@ -488,15 +485,13 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "
         error: `That name is already claimed in ${g === "AP" ? "AP Track" : `Grade ${g}`}—try adding your last initial (like ${check.displayName}M)!`
       };
     }
-    const profile = createDefaultProfile(compId, check.displayName, pinHash, uid, g, co, overlay);
+    const profile = createDefaultProfile(compId, check.displayName, pinHash, uid, g);
     if (ok) {
       try {
         const partRef = fb.fsMod.doc(fb.db, ...getPartitionedStudentDocPath(co, g, compId));
         await fb.fsMod.setDoc(partRef, profile);
-        if (co === "VCS") {
-          const legRef = fb.fsMod.doc(fb.db, "students", compId);
-          await fb.fsMod.setDoc(legRef, profile).catch(() => {});
-        }
+        const legRef = fb.fsMod.doc(fb.db, "students", compId);
+        await fb.fsMod.setDoc(legRef, profile).catch(() => {});
       } catch { /* fallback local */ }
     }
     const vault = readLocal(LOCAL_VAULT_KEY, {});
@@ -511,7 +506,7 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "
 
   /* Returning Student Flow */
   if (!found.exists) {
-    return { ok: false, error: `We couldn't find "${check.displayName}" in ${g === "AP" ? "AP Track" : `Grade ${g}`} (${co}). Check your Grade, Cohort & spelling, or switch to New Scholar!` };
+    return { ok: false, error: `We couldn't find "${check.displayName}" in ${g === "AP" ? "AP Track" : `Grade ${g}`}. Check your Grade & spelling, or switch to New Scholar!` };
   }
 
   const data = found.data;
@@ -539,22 +534,20 @@ export async function loginOrCreateStudent({ nickname, pinArray, grade, mode = "
   }
 
   clearPinFailures();
-  const clean = sanitizeProfile({ ...data, studentId: found.docId, cohort: data.cohort || co, schoolOverlay: data.schoolOverlay || overlay, ownerUid: uid });
+  const clean = sanitizeProfile({ ...data, studentId: found.docId, cohort: "VCS", ownerUid: uid });
   if (ok) {
     try {
-      const partRef = fb.fsMod.doc(fb.db, ...getPartitionedStudentDocPath(clean.cohort, clean.grade, found.docId));
+      const partRef = fb.fsMod.doc(fb.db, ...getPartitionedStudentDocPath("VCS", clean.grade, found.docId));
       await fb.fsMod.setDoc(partRef, { ownerUid: uid, lastActiveDate: clean.lastActiveDate, streak: clean.streak }, { merge: true }).catch(() => {});
-      if (clean.cohort === "VCS") {
-        const ref = fb.fsMod.doc(fb.db, "students", found.docId);
-        await fb.fsMod.setDoc(ref, { ownerUid: uid, lastActiveDate: clean.lastActiveDate, streak: clean.streak }, { merge: true }).catch(() => {});
-      }
+      const ref = fb.fsMod.doc(fb.db, "students", found.docId);
+      await fb.fsMod.setDoc(ref, { ownerUid: uid, lastActiveDate: clean.lastActiveDate, streak: clean.streak }, { merge: true }).catch(() => {});
     } catch { /* ignore */ }
   }
   const vault = readLocal(LOCAL_VAULT_KEY, {});
   vault[found.docId] = clean;
-  vault[`${clean.cohort}:${found.docId}`] = clean;
+  vault[`VCS:${found.docId}`] = clean;
   writeLocal(LOCAL_VAULT_KEY, vault);
-  writeLocal(LAST_EXPLORER_KEY, { studentId: found.docId, displayName: clean.displayName, grade: clean.grade, cohort: clean.cohort });
+  writeLocal(LAST_EXPLORER_KEY, { studentId: found.docId, displayName: clean.displayName, grade: clean.grade, cohort: "VCS" });
   lastSyncSnapshot = { xp: clean.xp || 0, coins: clean.coins || 0, ts: Date.now() };
   return { ok: true, isNew: false, mode: found.source, profile: clean };
 }
@@ -593,78 +586,124 @@ function createDefaultDomainStats() {
 }
 
 /**
- * Non-destructive legacy profile migration (Red-Team Patch #4).
- * Runs automatically on login/restore/import.
- * Archives any legacy non-Social Studies keys (math, science, petFarm, old creatures)
- * under `legacyArchive`, awards a one-time Founder's Relic badge + 250 Coins bonus,
- * and initializes all 6 Social Studies creature slots without crashing.
+ * Deterministic legacy creature ID map: preserves 100% of XP, evolution stages,
+ * branches, biome skins, accessories, and relics across every schema generation.
  */
-export function migrateLegacyProfile(userDoc) {
-  if (!userDoc || typeof userDoc !== "object") return userDoc;
+export const LEGACY_CREATURE_ID_MAP = {
+  /* Pre-v3 legacy creature IDs */
+  "sovereign-sphinx": "civics",
+  "focus-fox": "econ_inquiry",
+  "spark-serpent": "world_modern",
+  "matrix-manticore": "world_early",
+  "lexicon-lynx": "us_conflict",
+  /* Prior v4 creature names -> canonical Social Studies domain lineage keys */
+  "pyxi-shell": "geo",
+  "tide-wyrmling": "geo",
+  "aera-draco": "geo",
+  "aera-pip": "civics",
+  "libra-talon": "civics",
+  "seraph-gryph": "civics",
+  "ember-kit": "world_early",
+  "mirage-vulpis": "world_early",
+  "astrolabe-kitsune": "world_early",
+  "quill-spark": "world_modern",
+  "chrono-drake": "world_modern",
+  "machias-wyvern": "world_modern",
+  "sprout-fawn": "us_conflict",
+  "vigil-bough": "us_conflict",
+  "orb-stag": "us_conflict",
+  "aera-kit": "econ_inquiry",
+  "prism-wing-panther": "econ_inquiry",
+  /* Social Studies domain aliases -> canonical creature lineage keys */
+  "geography": "geo",
+  "compass": "geo",
+  "compass-shell": "geo",
+  "meridian": "geo",
+  "atlas": "geo",
+  "charter": "civics",
+  "charter-pip": "civics",
+  "quorum": "civics",
+  "sovereign": "civics",
+  "chronicle": "world_early",
+  "chronicle-kit": "world_early",
+  "codex": "world_modern",
+  "codex-spark": "world_modern",
+  "epoch": "us_conflict",
+  "epoch-fawn": "us_conflict",
+  "history": "us_conflict",
+  "us_history": "us_conflict",
+  "barter": "econ_inquiry",
+  "barter-kit": "econ_inquiry",
+  "ledger": "econ_inquiry",
+  "bullion": "econ_inquiry",
+  "economics": "econ_inquiry",
+  "inquiry": "econ_inquiry",
+  /* Canonical keys map cleanly to themselves for idempotency */
+  "geo": "geo",
+  "civics": "civics",
+  "world_early": "world_early",
+  "world_modern": "world_modern",
+  "us_conflict": "us_conflict",
+  "econ_inquiry": "econ_inquiry"
+};
 
-  const LEGACY_KEYS = [
-    "math", "science", "ela", "petFarm", "pets", "farm",
-    "farmState", "petArena", "loreUnlocked", "dormantEggs"
-  ];
-  const OLD_CREATURE_KEYS = [
-    "sovereign-sphinx", "focus-fox", "spark-serpent", "matrix-manticore", "lexicon-lynx"
-  ];
+/* Active Vermont Commons School Faculty Boss IDs (used to safely remap retired boss IDs) */
+export const ACTIVE_VCS_BOSS_IDS = new Set([
+  "char-danis", "chance-cardamone-knewstub", "katherine-bailey", "linda-bursell",
+  "sharon-panitch", "kat-nelson", "mary-thompson", "jonah-boucher",
+  "tonya-waldron", "peter-goff", "kristofer-mohlman", "jennifer-cohen",
+  "ryan-houck", "ines-de-haro", "molly-johnsen",
+  "elena-young", "william-shield",
+  "tim-harger", "jasmine-easter", "dr-dexter-mahaffey"
+]);
 
-  const hasLegacyRootKey = LEGACY_KEYS.some((k) => userDoc[k] !== undefined);
-  const rawCreatures = (userDoc.creatures && typeof userDoc.creatures === "object") ? userDoc.creatures : {};
-  const hasLegacyCreature = OLD_CREATURE_KEYS.some((k) => rawCreatures[k] !== undefined);
-  const needsMigration = userDoc.schemaVersion !== "ss-v3" && (
-    hasLegacyRootKey || hasLegacyCreature || (Number(userDoc.xp) > 0 && !rawCreatures.geo)
-  );
+const OBSOLETE_PROFILE_KEYS = [
+  "math", "science", "ela", "petFarm", "pets", "farm",
+  "farmState", "petArena", "loreUnlocked", "dormantEggs",
+  "publicCohort", "nationalCohort", "schoolOverlay",
+  "expMode", "expDomain", "expGrade"
+];
 
-  const next = { ...userDoc };
+/**
+ * Versioned, idempotent scholar save migration (`vcs-v5`).
+ * Runs automatically on Firebase hydration, localStorage restore, and Save Crystal import:
+ *   1. Strips obsolete cohort/overlay and retired feature fields safely.
+ *   2. Remaps any retired boss IDs onto active VCS Social Studies Faculty Masters without losing victories/scores.
+ *   3. Remaps legacy creature IDs via LEGACY_CREATURE_ID_MAP preserving 100% of XP, stages, gear & rewards.
+ *   4. Normalizes geoZoneMastery (canonical ISO-3 global + per-grade sets) from legacy geoMastered arrays.
+ */
+export function migrateScholarState(rawProfile) {
+  if (!rawProfile || typeof rawProfile !== "object") return rawProfile;
 
-  if (needsMigration) {
+  const next = { ...rawProfile };
+  const rawCreatures = (next.creatures && typeof next.creatures === "object") ? next.creatures : {};
+  const legacyPreV3Keys = ["sovereign-sphinx", "focus-fox", "spark-serpent", "matrix-manticore", "lexicon-lynx"];
+  const hasPreV3Root = ["math", "science", "ela", "petFarm", "pets", "farm", "farmState", "petArena"].some((k) => next[k] !== undefined);
+  const hasPreV3Creature = legacyPreV3Keys.some((k) => rawCreatures[k] !== undefined);
+
+  /* Archive pre-v3 legacy keys once without losing coins/XP */
+  if (hasPreV3Root || hasPreV3Creature) {
     const archive = {
       ...(next.legacyArchive || {}),
-      migratedAt: new Date().toISOString(),
-      legacyXp: Number(userDoc.xp) || 0,
-      legacyCoins: Number(userDoc.coins) || 0,
-      archivedKeys: {},
-      archivedCreatures: {}
+      migratedAt: next.legacyArchive?.migratedAt || new Date().toISOString(),
+      legacyXp: Number(next.xp) || 0,
+      legacyCoins: Number(next.coins) || 0,
+      archivedKeys: { ...(next.legacyArchive?.archivedKeys || {}) },
+      archivedCreatures: { ...(next.legacyArchive?.archivedCreatures || {}) }
     };
-
-    LEGACY_KEYS.forEach((k) => {
+    ["math", "science", "ela", "petFarm", "pets", "farm", "farmState", "petArena", "loreUnlocked", "dormantEggs"].forEach((k) => {
       if (next[k] !== undefined) {
         archive.archivedKeys[k] = next[k];
         delete next[k];
       }
     });
-
-    let carriedSsXp = 0;
-    let carriedInquiryXp = 0;
-    OLD_CREATURE_KEYS.forEach((ck) => {
+    legacyPreV3Keys.forEach((ck) => {
       if (rawCreatures[ck] !== undefined) {
         archive.archivedCreatures[ck] = rawCreatures[ck];
-        if (ck === "sovereign-sphinx") carriedSsXp += Number(rawCreatures[ck]?.xp) || 0;
-        if (ck === "focus-fox") carriedInquiryXp += Number(rawCreatures[ck]?.xp) || 0;
       }
     });
-
     next.legacyArchive = archive;
 
-    /* Carry proportional legacy Social Studies XP into the 6 new domain creatures so returning students lose nothing */
-    const newCreatures = {};
-    SS_DOMAIN_IDS.forEach((id) => {
-      newCreatures[id] = createDefaultCreatureSlot(id);
-    });
-    if (carriedSsXp > 0) {
-      const share = Math.round(carriedSsXp / 5);
-      ["geo", "civics", "world_early", "world_modern", "us_conflict"].forEach((id) => {
-        newCreatures[id].xp = share;
-      });
-    }
-    if (carriedInquiryXp > 0) {
-      newCreatures.econ_inquiry.xp = carriedInquiryXp;
-    }
-    next.creatures = newCreatures;
-
-    /* One-time Founder's Relic bonus (+250 Coins total: +150 immediate + 100 claimable chest to respect Firestore <=150 coin/write delta rule) */
     const alreadyAwarded = Boolean(next.accolades?.founderRelic?.awarded);
     if (!alreadyAwarded) {
       next.coins = (Number(next.coins) || 0) + 150;
@@ -684,20 +723,158 @@ export function migrateLegacyProfile(userDoc) {
       };
       next._justMigratedFounder = true;
     }
-    next.schemaVersion = "ss-v3";
   }
 
-  /* Strip any leftover legacy top-level keys so Firestore doc stays clean & <= 42 keys */
-  LEGACY_KEYS.forEach((k) => {
+  /* Strip obsolete top-level fields (including retired mode/cohort keys) */
+  for (const k of OBSOLETE_PROFILE_KEYS) {
     if (next[k] !== undefined) delete next[k];
-  });
+  }
+  for (const k of Object.keys(next)) {
+    if (/^exp[_-]?zone$/i.test(k)) delete next[k];
+  }
 
+  /* Lock cohort strictly to Vermont Commons School */
+  next.cohort = "VCS";
+
+  /* Remap legacy creature IDs deterministically via LEGACY_CREATURE_ID_MAP */
+  const mappedCreatures = {};
+  SS_DOMAIN_IDS.forEach((id) => {
+    mappedCreatures[id] = createDefaultCreatureSlot(id);
+  });
+  for (const [rawKey, slot] of Object.entries(rawCreatures)) {
+    if (!slot || typeof slot !== "object") continue;
+    const targetId = LEGACY_CREATURE_ID_MAP[rawKey] || LEGACY_CREATURE_ID_MAP[String(rawKey).toLowerCase()];
+    if (!targetId || !mappedCreatures[targetId]) continue;
+    const dst = mappedCreatures[targetId];
+    const incomingXp = Math.max(0, Math.round(Number(slot.xp) || 0));
+    const incomingStage = Math.max(1, Math.min(5, Math.round(Number(slot.stage) || 1)));
+    const isDirectKey = rawKey === targetId;
+    dst.xp = isDirectKey ? Math.max(dst.xp, incomingXp) : (dst.xp + incomingXp);
+    dst.stage = Math.max(dst.stage, incomingStage);
+    if (slot.branch && !dst.branch) dst.branch = slot.branch;
+    if (slot.customName && !dst.customName) dst.customName = slot.customName;
+    if (slot.eclipseMode) dst.eclipseMode = true;
+    if (slot.equippedRelic && !dst.equippedRelic) dst.equippedRelic = slot.equippedRelic;
+    if (targetId === "geo") {
+      if (slot.biomeSkin) dst.biomeSkin = slot.biomeSkin;
+      if (Array.isArray(slot.unlockedBiomes)) {
+        dst.unlockedBiomes = Array.from(new Set([...(dst.unlockedBiomes || ["default"]), ...slot.unlockedBiomes]));
+      }
+    }
+    if (slot.equipped && typeof slot.equipped === "object" && !Array.isArray(slot.equipped)) {
+      dst.equipped = {
+        headgear: dst.equipped.headgear || slot.equipped.headgear || slot.equipped.head || null,
+        aura: dst.equipped.aura || slot.equipped.aura || null,
+        frame: dst.equipped.frame || slot.equipped.frame || null,
+        charm: dst.equipped.charm || slot.equipped.charm || null
+      };
+    }
+  }
+  next.creatures = mappedCreatures;
+  if (next.activeCreatureId && !SS_DOMAIN_IDS.includes(next.activeCreatureId)) {
+    next.activeCreatureId = LEGACY_CREATURE_ID_MAP[next.activeCreatureId] || "geo";
+  }
+
+  /* Remap any retired/unknown boss IDs safely onto active VCS Social Studies Faculty Masters */
+  const rawBoss = (next.bossProgress && typeof next.bossProgress === "object") ? next.bossProgress : {};
+  const rawDefeated = Array.isArray(rawBoss.defeated) ? rawBoss.defeated : [];
+  const rawScores = (rawBoss.highScores && typeof rawBoss.highScores === "object") ? rawBoss.highScores : {};
+  const cleanDefeated = new Set();
+  const cleanScores = {};
+  let retiredCount = 0;
+
+  for (const bid of rawDefeated) {
+    const idStr = String(bid || "").trim();
+    if (!idStr) continue;
+    if (ACTIVE_VCS_BOSS_IDS.has(idStr)) {
+      cleanDefeated.add(idStr);
+    } else {
+      retiredCount += 1;
+      cleanDefeated.add(retiredCount === 1 ? "elena-young" : "william-shield");
+    }
+  }
+  for (const [bid, scoreVal] of Object.entries(rawScores)) {
+    const score = Math.max(0, Math.round(Number(scoreVal) || 0));
+    if (ACTIVE_VCS_BOSS_IDS.has(bid)) {
+      cleanScores[bid] = Math.max(cleanScores[bid] || 0, score);
+    } else if (score > 0) {
+      cleanScores["elena-young"] = Math.max(cleanScores["elena-young"] || 0, score);
+    }
+  }
+  next.bossProgress = {
+    defeated: Array.from(cleanDefeated),
+    highScores: cleanScores
+  };
+  if (cleanDefeated.has("elena-young") || cleanDefeated.has("william-shield")) {
+    const curRibbons = Array.isArray(next.accolades?.ribbons) ? [...next.accolades.ribbons] : [];
+    if (cleanDefeated.has("elena-young") && !curRibbons.includes("boss-elena-young-crest")) curRibbons.push("boss-elena-young-crest");
+    if (cleanDefeated.has("william-shield") && !curRibbons.includes("boss-william-shield-crest")) curRibbons.push("boss-william-shield-crest");
+    next.accolades = { ...(next.accolades || {}), ribbons: curRibbons };
+  }
+
+  /* Normalize GeoZone persistent illumination mastery (canonical ISO-3 global + per-grade) */
+  const LEGACY_GEO_TO_ISO3 = {
+    US: "USA", "UNITED STATES": "USA", "UNITED STATES OF AMERICA": "USA",
+    GB: "GBR", UK: "GBR", "UNITED KINGDOM": "GBR",
+    FR: "FRA", FRANCE: "FRA",
+    JP: "JPN", JAPAN: "JPN",
+    DE: "DEU", GERMANY: "DEU",
+    CN: "CHN", CHINA: "CHN",
+    IN: "IND", INDIA: "IND",
+    BR: "BRA", BRAZIL: "BRA",
+    CA: "CAN", CANADA: "CAN",
+    MX: "MEX", MEXICO: "MEX",
+    AU: "AUS", AUSTRALIA: "AUS",
+    IT: "ITA", ITALY: "ITA",
+    ES: "ESP", SPAIN: "ESP",
+    RU: "RUS", RUSSIA: "RUS",
+    KR: "KOR", "SOUTH KOREA": "KOR",
+    ZA: "ZAF", "SOUTH AFRICA": "ZAF",
+    EG: "EGY", EGYPT: "EGY",
+    NG: "NGA", NIGERIA: "NGA",
+    KE: "KEN", KENYA: "KEN",
+    AR: "ARG", ARGENTINA: "ARG",
+    PS: "PSE", PALESTINE: "PSE"
+  };
+  const toIso3 = (rawCode) => {
+    const up = String(rawCode || "").trim().toUpperCase();
+    if (!up) return null;
+    if (/^[A-Z]{3}$/.test(up)) return up;
+    return LEGACY_GEO_TO_ISO3[up] || null;
+  };
+  const sp = (next.studyProgress && typeof next.studyProgress === "object") ? { ...next.studyProgress } : {};
+  const prevMastered = Array.isArray(sp.geoMastered) ? sp.geoMastered : [];
+  const prevGzm = (sp.geoZoneMastery && typeof sp.geoZoneMastery === "object") ? sp.geoZoneMastery : {};
+  const prevIllum = Array.isArray(prevGzm.illuminatedCountries) ? prevGzm.illuminatedCountries : [];
+  const canonicalIllum = Array.from(new Set(
+    [...prevMastered, ...prevIllum].map(toIso3).filter(Boolean)
+  ));
+  const cleanByGrade = {};
+  if (prevGzm.byGrade && typeof prevGzm.byGrade === "object") {
+    for (const [gr, arr] of Object.entries(prevGzm.byGrade)) {
+      const ng = normalizeGrade(gr);
+      if (Array.isArray(arr)) {
+        cleanByGrade[ng] = Array.from(new Set(arr.map(toIso3).filter(Boolean)));
+      }
+    }
+  }
+  sp.geoMastered = canonicalIllum;
+  sp.geoZoneMastery = {
+    illuminatedCountries: canonicalIllum,
+    byGrade: cleanByGrade
+  };
+  next.studyProgress = sp;
+  next.schemaVersion = SCHOLAR_SCHEMA_VERSION;
   return next;
 }
 
-function sanitizeProfile(raw) {
+export function migrateLegacyProfile(userDoc) {
+  return migrateScholarState(userDoc);
+}
+
+export function sanitizeProfile(raw) {
   if (!raw || typeof raw !== "object") return raw;
-  const migrated = migrateLegacyProfile(raw);
+  const migrated = migrateScholarState(raw);
   const g = normalizeGrade(migrated.grade || "6");
   const base = createDefaultProfile(
     migrated.studentId || "6_explorer",
@@ -739,17 +916,11 @@ function sanitizeProfile(raw) {
     };
   });
 
-  const cohort = normalizeCohort(migrated.cohort || "VCS");
-  const schoolOverlay = migrated.schoolOverlay === "VCS" || migrated.schoolOverlay === "NATIONAL"
-    ? migrated.schoolOverlay
-    : (cohort === "VCS" ? "VCS" : "NATIONAL");
-
   const merged = {
     ...base,
     ...migrated,
-    schemaVersion: "ss-v4",
-    cohort,
-    schoolOverlay,
+    schemaVersion: SCHOLAR_SCHEMA_VERSION,
+    cohort: "VCS",
     grade: g,
     activeCreatureId: SS_DOMAIN_IDS.includes(migrated.activeCreatureId) ? migrated.activeCreatureId : "geo",
     pinResetRequired: Boolean(migrated.pinResetRequired),
@@ -783,12 +954,15 @@ function sanitizeProfile(raw) {
       trophies: Array.isArray(migrated.accolades?.trophies) ? migrated.accolades.trophies : [],
       subfieldMeters: (migrated.accolades?.subfieldMeters && typeof migrated.accolades.subfieldMeters === "object") ? migrated.accolades.subfieldMeters : {},
       unlockedRelics: Array.isArray(migrated.accolades?.unlockedRelics) ? migrated.accolades.unlockedRelics : [],
+      unlockedSpirits: Array.isArray(migrated.accolades?.unlockedSpirits) ? migrated.accolades.unlockedSpirits : ["sky_feline"],
+      activeSpiritId: migrated.accolades?.activeSpiritId || "sky_feline",
+      spiritEclipse: Boolean(migrated.accolades?.spiritEclipse),
       relicProgress: Number(migrated.accolades?.relicProgress) || 0,
       founderRelic: migrated.accolades?.founderRelic || null
     },
     dailyQuests: (migrated.dailyQuests && typeof migrated.dailyQuests === "object") ? migrated.dailyQuests : base.dailyQuests,
     bossProgress: (migrated.bossProgress && typeof migrated.bossProgress === "object") ? migrated.bossProgress : { defeated: [], highScores: {} },
-    studyProgress: (migrated.studyProgress && typeof migrated.studyProgress === "object") ? migrated.studyProgress : { deckBuckets: {}, recentRuns: {}, savedRoutines: [], forgedQuestions: [] },
+    studyProgress: (migrated.studyProgress && typeof migrated.studyProgress === "object") ? migrated.studyProgress : base.studyProgress,
     masteredNodes: migrated.masteredNodes && typeof migrated.masteredNodes === "object" ? migrated.masteredNodes : {},
     teacherSealedNodes: Array.isArray(migrated.teacherSealedNodes) ? migrated.teacherSealedNodes : [],
     perks: { ...base.perks, ...(migrated.perks || {}) },
@@ -818,9 +992,9 @@ function sanitizeProfile(raw) {
 }
 
 /* Restore active student session cleanly on page refresh */
-export async function restoreStudentSession(studentId, pinHash, cohort = "VCS", grade = null) {
+export async function restoreStudentSession(studentId, pinHash, _cohort = "VCS", grade = null) {
   if (!studentId || !pinHash) return null;
-  const co = normalizeCohort(cohort);
+  const co = "VCS";
   const inferredGrade = normalizeGrade(grade || String(studentId).split("_")[0] || "6");
   const vault = readLocal(LOCAL_VAULT_KEY, {});
   const localMatch = (vault[`${co}:${studentId}`]?.pinHash === pinHash ? vault[`${co}:${studentId}`] : null)
@@ -835,7 +1009,7 @@ export async function restoreStudentSession(studentId, pinHash, cohort = "VCS", 
         const data = sanitizeProfile(snap.data());
         lastSyncSnapshot = { xp: data.xp || 0, coins: data.coins || 0, ts: Date.now() };
         vault[studentId] = data;
-        vault[`${data.cohort}:${studentId}`] = data;
+        vault[`VCS:${studentId}`] = data;
         writeLocal(LOCAL_VAULT_KEY, vault);
         return data;
       }
@@ -859,10 +1033,8 @@ function createDefaultCoreDomainStats() {
   };
 }
 
-function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade, cohort = "VCS", schoolOverlay = null) {
+function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade) {
   const g = normalizeGrade(grade);
-  const co = normalizeCohort(cohort);
-  const overlay = schoolOverlay || (co === "VCS" ? "VCS" : "NATIONAL");
   const defaultTheme = (g === "9" || g === "10" || g === "11" || g === "12" || g === "AP") ? "obsidian-vanguard" : "vibrant-arcane";
   const today = new Date().toISOString().slice(0, 10);
   const creatures = {};
@@ -870,11 +1042,10 @@ function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade, coh
     creatures[id] = createDefaultCreatureSlot(id);
   });
 
-  /* Keep top-level keys <= 39 (strictly within firestore.rules <= 42 limit) */
+  /* Keep top-level keys <= 38 (strictly within firestore.rules <= 42 limit) */
   return {
-    schemaVersion: "ss-v4",
-    cohort: co,
-    schoolOverlay: overlay,
+    schemaVersion: SCHOLAR_SCHEMA_VERSION,
+    cohort: "VCS",
     studentId: compId,
     displayName,
     pinHash,
@@ -911,6 +1082,9 @@ function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade, coh
       trophies: [],
       subfieldMeters: {},
       unlockedRelics: [],
+      unlockedSpirits: ["sky_feline"],
+      activeSpiritId: "sky_feline",
+      spiritEclipse: false,
       relicProgress: 0,
       founderRelic: null
     },
@@ -920,7 +1094,14 @@ function createDefaultProfile(compId, displayName, pinHash, ownerUid, grade, coh
       counts: { quickChecks: 0, geoRounds: 0, primaryOrRoutine: 0 }
     },
     bossProgress: { defeated: [], highScores: {} },
-    studyProgress: { deckBuckets: {}, recentRuns: {}, savedRoutines: [], forgedQuestions: [] },
+    studyProgress: {
+      deckBuckets: {},
+      recentRuns: {},
+      savedRoutines: [],
+      forgedQuestions: [],
+      geoMastered: [],
+      geoZoneMastery: { illuminatedCountries: [], byGrade: {} }
+    },
     masteredNodes: {},
     teacherSealedNodes: [],
     curriculumArchitect: false,

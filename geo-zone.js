@@ -1,8 +1,8 @@
 /* ==========================================================================
    VCS GEO ZONE — STANDALONE GEOGRAPHY MASTERY ARENA & CARTOGRAPHY ENGINE
    - Non-destructive integration: adds glowing "GEO Zone" button to top nav
-     next to EXP Zone & Pet Arena; hooks directly into VCS_STATE (+XP/+Coins),
-     VCS_PET_ARENA flying coins, VCS_EXP_ZONE, and auth-sync (vcs:state-changed).
+     in the VCS Sanctuary; hooks directly into VCS_STATE (+XP/+Coins),
+     VCS_PET_ARENA flying coins, and auth-sync (vcs:state-changed).
    - Versioned localStorage state (`vcs_geo_zone_v1`) wrapped in try/catch.
    - 8 Geography Expeditions + Study Atlas (Explore Mode) + Fog-of-War to
      Illuminated World Map with Territory Ignition & 1.5s Amber Error Teaching.
@@ -1495,7 +1495,7 @@ window.VCS_GEO_ZONE = (function () {
       }));
     } catch (e) { /* ignore */ }
 
-    /* Hook into Pet Arena / EXP Zone / Auth Sync cleanly once per completed expedition */
+    /* Hook into Pet Arena / Training Missions / Auth Sync cleanly once per completed expedition */
     awardGlobalRewards(dailyBonus ? 20 : 0, dailyBonus, {
       emitPassEvent: true,
       skillId: "geo-" + round.modeId,

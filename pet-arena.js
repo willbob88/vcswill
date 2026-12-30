@@ -1,7 +1,7 @@
 /* ==========================================================================
    VCS PET ARENA — OPERANT CONDITIONING VISUAL ENGAGEMENT ENGINE (Prompt 26)
    Dedicated modular module (`window.VCS_PET_ARENA`) integrating non-destructively
-   with index.html (Skills Hub) and pets.html (Pet Arena, My Farm & EXP Zone).
+   with index.html (Skills Hub) and pets.html (Pet Arena, My Farm & Training Missions).
 
    Guardrails enforced:
    - Single versioned localStorage key (`vcs_pet_arena_v2`) in try/catch with
@@ -1634,32 +1634,24 @@ window.VCS_PET_ARENA = (function () {
       syncNavAffordances();
 
       if (d.leveledUp && d.newLevel > (pa.lastCelebratedLevel || 1)) {
-        if (window.VCS_EXP_ZONE) {
-          /* EXP Zone owns the primary Level-Up cinematic (#ez-cine-backdrop); grant Star Shards quietly */
-          updateArenaState(function (s) {
-            s.lastCelebratedLevel = Math.max(s.lastCelebratedLevel || 1, d.newLevel);
-            s.shards = (s.shards || 0) + 2;
+        var prog = window.VCS_STATE ? window.VCS_STATE.getExplorerProgress(window.VCS_STATE.getState()) : { title: "Trail Scout" };
+        if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueModal === "function") {
+          window.VCS_NOTIFY.enqueueModal({
+            id: "pa-levelup",
+            priority: 95,
+            delayMs: 280,
+            show: function () { showLevelUpFanfare(d.newLevel, prog.title); }
           });
         } else {
-          var prog = window.VCS_STATE ? window.VCS_STATE.getExplorerProgress(window.VCS_STATE.getState()) : { title: "Trail Scout" };
-          if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueModal === "function") {
-            window.VCS_NOTIFY.enqueueModal({
-              id: "pa-levelup",
-              priority: 95,
-              delayMs: 280,
-              show: function () { showLevelUpFanfare(d.newLevel, prog.title); }
-            });
-          } else {
-            setManagedTimeout("lvUpModal", function () {
-              showLevelUpFanfare(d.newLevel, prog.title);
-            }, 550);
-          }
+          setManagedTimeout("lvUpModal", function () {
+            showLevelUpFanfare(d.newLevel, prog.title);
+          }, 550);
         }
       }
     });
 
-    /* EXP Zone Correct Answer (pets.html?tab=exp) */
-    window.addEventListener("vcs:exp-pass", function (ev) {
+    /* Standards Mission Correct Answer */
+    window.addEventListener("vcs:mission-pass", function (ev) {
       var d = (ev && ev.detail) || {};
       launchFlyingCoins(d.anchorEl, 6);
       var pa = recordCareTouch(true);
@@ -1669,25 +1661,18 @@ window.VCS_PET_ARENA = (function () {
       syncNavAffordances();
 
       if (d.leveledUp && d.newLevel > (pa.lastCelebratedLevel || 1)) {
-        if (window.VCS_EXP_ZONE) {
-          updateArenaState(function (s) {
-            s.lastCelebratedLevel = Math.max(s.lastCelebratedLevel || 1, d.newLevel);
-            s.shards = (s.shards || 0) + 2;
+        var prog = window.VCS_STATE ? window.VCS_STATE.getExplorerProgress(window.VCS_STATE.getState()) : { title: "Trail Scout" };
+        if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueModal === "function") {
+          window.VCS_NOTIFY.enqueueModal({
+            id: "pa-levelup",
+            priority: 95,
+            delayMs: 280,
+            show: function () { showLevelUpFanfare(d.newLevel, prog.title); }
           });
         } else {
-          var prog = window.VCS_STATE ? window.VCS_STATE.getExplorerProgress(window.VCS_STATE.getState()) : { title: "Trail Scout" };
-          if (window.VCS_NOTIFY && typeof window.VCS_NOTIFY.enqueueModal === "function") {
-            window.VCS_NOTIFY.enqueueModal({
-              id: "pa-levelup",
-              priority: 95,
-              delayMs: 280,
-              show: function () { showLevelUpFanfare(d.newLevel, prog.title); }
-            });
-          } else {
-            setManagedTimeout("lvUpModal", function () {
-              showLevelUpFanfare(d.newLevel, prog.title);
-            }, 450);
-          }
+          setManagedTimeout("lvUpModal", function () {
+            showLevelUpFanfare(d.newLevel, prog.title);
+          }, 450);
         }
       }
     });

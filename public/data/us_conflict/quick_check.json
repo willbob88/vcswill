@@ -359,7 +359,7 @@
       ],
       "reading_level": {
         "flesch_kincaid_grade": 12.9,
-        "scaffolded_summary": "What does the concept of 'moral injury' describe in studies of veterans and the human costs of war? Distinguished from—though often..."
+        "scaffolded_summary": "How does the U.S. Constitution divide war-making and foreign-policy authority between Congress and the President? Distinguished from—though often..."
       },
       "bloom_level": 2,
       "c3_dimension": "D2",
@@ -373,9 +373,9 @@
         "repository_location": "Library of Congress / National Archives"
       },
       "provenance": {
-        "source_name": "National Archives / Costs of War OER",
+        "source_name": "National Archives / C3 Civics & History",
         "license": "Open Educational Resource",
-        "attribution": "National Archives / Costs of War OER (Open Educational Resource)",
+        "attribution": "National Archives / C3 Civics & History (Open Educational Resource)",
         "canonical_url": "https://vcswill.com/",
         "last_verified": "2026-12-28"
       },
@@ -385,7 +385,7 @@
         "freshness_score": 100
       },
       "payload": {
-        "prompt": "What does the concept of 'moral injury' describe in studies of veterans and the human costs of war?",
+        "prompt": "How does the U.S. Constitution divide war-making and foreign-policy authority between Congress and the President?",
         "choices": [
           "Deep psychological and ethical distress from witnessing, failing to prevent, or participating in acts that transgress one's core moral beliefs.",
           "Physical wounds sustained strictly during peacetime training exercises.",

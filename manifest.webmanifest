@@ -1,7 +1,7 @@
 {
   "name": "VCS Skills Hub & Social Studies Arena",
   "short_name": "VCS Skills",
-  "description": "Vermont Commons School Social Studies Skills Hub, Study Decks, GEO Zone, EXP Zone & Pet Arena.",
+  "description": "Vermont Commons School Social Studies Skills Hub, Study Decks, GEO Zone, Training Missions & Pet Arena.",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",

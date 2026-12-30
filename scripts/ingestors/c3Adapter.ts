@@ -59,7 +59,7 @@ const C3_IDM_SEEDS: C3IdmSeed[] = [
       "Moves beyond vocabulary recall to ethical evaluation",
       "Applies Just War principles to real historical or modern evidence",
       "Allows multiple evidence-backed moral arguments",
-      "Connects directly to Costs of War inquiry"
+      "Connects directly to C3 Historical & Constitutional Inquiry"
     ],
     origin_coords: [38.8977, -77.0365],
     origin_label: "U.S. Constitutional War Powers Forum"

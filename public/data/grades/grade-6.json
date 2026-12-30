@@ -1,10 +1,10 @@
 {
   "schemaVersion": "2.0.0",
   "grade": "6",
-  "title": "Grade 6 — World Geography, Ancient Civilizations & Intro Civics",
-  "generatedAt": "2026-12-29",
+  "title": "Grade 6 — World Geography, Ancient Civilizations & Intro Civics (C3 & VT-AOE)",
+  "generatedAt": "2026-12-30",
   "count": 96,
-  "vcsCount": 90,
+  "standardsAlignedCount": 96,
   "items": [
     {
       "id": "qc-geo-1",
@@ -32,10 +32,8 @@
           "NGS.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -58,9 +56,8 @@
       "source_url": "https://www.usgs.gov/educational-resources",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does every flat world map (such as Mercator or Robinson) contain some distortion?",
       "choices": [
@@ -99,10 +96,8 @@
           "NGS.14"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -121,9 +116,8 @@
       "source_url": "https://www.usgs.gov/educational-resources",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which major watershed drains western Vermont—including South Burlington and the Winooski River—northward toward the St. Lawrence River?",
       "choices": [
@@ -162,10 +156,8 @@
           "NGS.14"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -179,9 +171,8 @@
       "source_url": "https://www.usgs.gov/educational-resources",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How does a mountain range create a 'rain shadow' desert on its leeward (downwind) side?",
       "choices": [
@@ -220,10 +211,8 @@
           "NGS.14"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -237,9 +226,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Terrace farming in the Andes Mountains and rice paddies in Southeast Asia are classic examples of which geographic theme?",
       "choices": [
@@ -283,10 +271,8 @@
           "NSCG.IV.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -305,9 +291,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What principle is expressed by the opening three words of the U.S. Constitution, 'We the People'?",
       "choices": [
@@ -351,10 +336,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -368,9 +351,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which action is an example of the Legislative Branch checking the power of the Executive Branch?",
       "choices": [
@@ -413,10 +395,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -435,9 +415,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How does a traditional Vermont Town Meeting Day illustrate direct democracy?",
       "choices": [
@@ -485,10 +464,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -502,9 +479,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why is 'due process of law' a cornerstone of constitutional justice?",
       "choices": [
@@ -548,10 +524,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -570,9 +544,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did the Roman Republic's structure differ from Athenian direct democracy?",
       "choices": [
@@ -617,10 +590,8 @@
           "NCEE.7"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -639,9 +610,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In economics, what is the 'opportunity cost' of a decision?",
       "choices": [
@@ -680,10 +650,8 @@
           "NCEE.7"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.6-8.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -702,9 +670,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In a competitive market, what typically happens when consumer demand for a scarce good surges while supply stays fixed?",
       "choices": [
@@ -750,10 +717,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -772,9 +737,8 @@
       "source_url": "https://inquirygroup.org/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "According to the Historical Thinking skill of 'Sourcing,' what should a historian check FIRST before reading a document's claims?",
       "choices": [
@@ -822,10 +786,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -848,9 +810,8 @@
       "source_url": "https://inquirygroup.org/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What does it mean to 'corroborate' historical evidence?",
       "choices": [
@@ -896,10 +857,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -918,9 +877,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How do professional fact-checkers practice 'lateral reading' when they land on an unfamiliar website?",
       "choices": [
@@ -959,10 +917,8 @@
           "NGS.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -989,9 +945,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Mercator's 1569 World Chart vs. Equal-Area Mapping",
       "prompt": "Corroborating Source A and Source B, why is it misleading to use a Mercator wall map to compare the territorial size of countries?",
@@ -1043,10 +998,8 @@
           "NGS.14"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -1065,9 +1018,8 @@
       "source_url": "https://www.usgs.gov/educational-resources",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Lake Champlain Watershed: Upstream Farms & Downstream Algal Blooms",
       "prompt": "Using both sources, why can a lakeside town not solve Lake Champlain water quality strictly by regulating its own shoreline?",
@@ -1128,10 +1080,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -1145,9 +1095,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Tinker v. Des Moines (1969): Student Free Speech in Public Schools",
       "prompt": "According to both excerpts from Tinker v. Des Moines, how does the Supreme Court balance student speech rights in school?",
@@ -1208,10 +1157,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -1225,9 +1172,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "The Vermont Constitution of 1777: A Frontier Experiment",
       "prompt": "Why is it essential to read Source A alongside Source B when evaluating Vermont's 1777 Constitution?",
@@ -1286,10 +1232,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1308,9 +1252,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Evaluating an Online Policy Report ('CleanEnergyFactCheck.org')",
       "prompt": "Which investigative step best demonstrates Civic Online Reasoning before citing this website in a Social Studies paper?",
@@ -1363,10 +1306,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.6-8.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -1389,9 +1330,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Town Budget Trade-Offs: Scarcity & Opportunity Cost in Action",
       "prompt": "Using economic reasoning, what is the 'opportunity cost' if voters choose to fund the library solar retrofit?",
@@ -1443,10 +1383,8 @@
           "NGS.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -1465,9 +1403,8 @@
       "source_url": "https://www.usgs.gov/educational-resources",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Geography & Spatial Thinking Core Deck",
       "term": "Equal-Area Projection",
@@ -1545,10 +1482,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -1567,9 +1502,8 @@
       "source_url": "https://www.archives.gov/founding-docs",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Civics & Constitutional Systems Deck",
       "term": "Popular Sovereignty",
@@ -1649,10 +1583,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -1671,9 +1603,8 @@
       "source_url": "https://inquirygroup.org/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Economics & Historical Inquiry Deck",
       "term": "Scarcity",
@@ -1747,10 +1678,8 @@
           "NGS.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -1769,9 +1698,8 @@
       "source_url": "https://www.usgs.gov/educational-resources",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does Greenland look roughly the same size as Africa on a standard Mercator map?",
       "choices": [
@@ -1810,10 +1738,8 @@
           "NGS.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -1827,9 +1753,8 @@
       "source_url": "https://www.usgs.gov/educational-resources",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which TODALS element translates one inch on a map into real-world miles or kilometers?",
       "choices": [
@@ -1868,10 +1793,8 @@
           "NGS.14"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -1885,9 +1808,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Building raised floodwalls along a riverfront town is an example of which geographic concept?",
       "choices": [
@@ -1931,10 +1853,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -1953,9 +1873,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In a government classified as 'rule by a few' (oligarchy), who holds primary decision-making power?",
       "choices": [
@@ -1998,10 +1917,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2015,9 +1932,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which statement qualifies as an evidence-backed Civics Claim rather than a personal opinion or bare fact?",
       "choices": [
@@ -2059,10 +1975,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -2076,9 +1990,8 @@
       "source_url": "https://inquirygroup.org/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why is 'Ancient Egyptian Nile Flooding' NOT yet a complete Main Idea sentence?",
       "choices": [
@@ -2118,10 +2031,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -2135,9 +2046,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In the RACE short-response formula, which component should take up the MOST space in your paragraph?",
       "choices": [
@@ -2180,10 +2090,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2197,9 +2105,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In Harvard Project Zero's 'See, Think, Wonder' routine, what belongs strictly in the 'See' step?",
       "choices": [
@@ -2242,10 +2149,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2259,9 +2164,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which to-do item is correctly chunked using the '5-Minute Launch' method?",
       "choices": [
@@ -2300,10 +2204,8 @@
           "NCEE.7"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.6-8.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -2326,9 +2228,8 @@
       "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/watersheds-and-drainage-basins",
       "license": "USGov-Public-Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "USGS Water Science School: Watersheds & Drainage Basins",
       "prompt": "According to the USGS definition of a watershed, why must towns upstream and downstream cooperate on water protection?",
@@ -2383,10 +2284,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2405,9 +2304,8 @@
       "source_url": "https://www.archives.gov/founding-docs/constitution-transcript",
       "license": "USGov-Public-Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Preamble of the U.S. Constitution (1787)",
       "prompt": "Why did the framers open the 1787 Constitution with the phrase 'We the People' rather than listing individual monarchs or state governors?",
@@ -2453,10 +2351,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -2475,9 +2371,8 @@
       "source_url": "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "New England Town Meetings (Library of Congress)",
       "prompt": "How does a traditional Vermont Town Meeting differ from how laws are passed in the U.S. Congress?",
@@ -2527,10 +2422,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2549,9 +2442,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why is Vermont's traditional Town Meeting Day described as an example of direct democracy?",
       "choices": [
@@ -2602,10 +2494,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2624,9 +2514,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What is the main reason the U.S. Constitution divides power among Legislative, Executive, and Judicial branches?",
       "choices": [
@@ -2672,10 +2561,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2689,9 +2576,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which statement is an evidence-ready Civics Claim rather than a verifiable Fact or Personal Opinion?",
       "choices": [
@@ -2738,10 +2624,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2755,9 +2639,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Before voting to close a downtown street for a summer pedestrian mall, which stakeholder group is easiest to overlook?",
       "choices": [
@@ -2808,10 +2691,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2825,9 +2706,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which pairing correctly matches a constitutional right with a related civic responsibility?",
       "choices": [
@@ -2877,10 +2757,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2894,9 +2772,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which question about a town library curfew is a Costa's Level 3 discussion question?",
       "choices": [
@@ -2943,10 +2820,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -2960,9 +2835,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A political cartoon draws a tiny ballot box dwarfed by giant sacks labeled 'Lobbyist Cash.' What is the creator's likely conclusion?",
       "choices": [
@@ -3005,10 +2879,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -3022,9 +2894,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do towns fund services like fire departments, bridges, and public libraries through shared local taxes?",
       "choices": [
@@ -3064,10 +2935,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.6-8.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -3086,9 +2955,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A town has $50,000 left in its budget and chooses to repave a bike path instead of upgrading park lights. What is the opportunity cost?",
       "choices": [
@@ -3127,10 +2995,8 @@
           "NCEE.7"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.6-8.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -3153,9 +3019,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "After an unusually warm winter cuts Vermont's maple sap harvest in half while customer demand stays steady, what usually happens to syrup prices?",
       "choices": [
@@ -3198,10 +3063,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -3215,9 +3078,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A bakery flyer shows a bar chart where sales rose from 100 to 105 pies, yet Bar 2 looks five times taller because the y-axis starts at 99. What is misleading?",
       "choices": [
@@ -3260,10 +3122,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -3277,9 +3137,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did ancient river towns specialize into weavers, potters, and scribes once grain harvests grew large surpluses?",
       "choices": [
@@ -3327,10 +3186,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -3344,9 +3201,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Claim: Farmers' markets boost local towns. Evidence: 75% of market dollars stay inside the county. Which Reasoning best connects them?",
       "choices": [
@@ -3385,10 +3241,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3402,9 +3256,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Vermont pays a 5-cent refundable deposit on returned cans and bottles. How does this economic incentive work?",
       "choices": [
@@ -3446,10 +3299,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3463,9 +3314,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A town adds a 1% local sales tax to fund summer youth camps. Which analysis fairly weighs economic trade-offs?",
       "choices": [
@@ -3507,10 +3357,8 @@
           "NGS.14"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3529,9 +3377,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which source is a PRIMARY source for studying Vermont's 1927 flood?",
       "choices": [
@@ -3584,10 +3431,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G12.US"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3601,9 +3446,8 @@
       "source_url": "https://www.si.edu/openaccess",
       "license": "CC0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do museum curators include provenance labels explaining how an artifact arrived in a collection?",
       "choices": [
@@ -3649,10 +3493,8 @@
           "NGS.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3666,9 +3508,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which interview question avoids leading the narrator during a Vermont History Day oral history?",
       "choices": [
@@ -3714,10 +3555,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -3731,9 +3570,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Where does the superscript number belong in a Chicago-style sentence citing a historical fact?",
       "choices": [
@@ -3775,10 +3613,8 @@
           "NGS.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3792,9 +3628,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Inspecting an old bronze fishhook from Lake Champlain, which statement belongs strictly in 'SEE' (Observation)?",
       "choices": [
@@ -3839,10 +3674,8 @@
           "NGS.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3865,9 +3698,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does Africa appear far smaller relative to Greenland on a Mercator map than it truly is on a 3D globe?",
       "choices": [
@@ -3909,10 +3741,8 @@
           "NGS.12"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3926,9 +3756,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did early Vermont mill towns like Winooski and Bellows Falls grow directly beside river waterfalls?",
       "choices": [
@@ -3970,10 +3799,8 @@
           "NGS.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3987,9 +3814,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "On a trail map with a scale of 1 inch = 2 miles, how far is a hike measuring 3.5 inches along the trail?",
       "choices": [
@@ -4028,10 +3854,8 @@
           "NGS.14"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4045,9 +3869,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How do restored riverside floodplains protect downstream Vermont towns during heavy summer rainstorms?",
       "choices": [
@@ -4089,10 +3912,8 @@
           "NGS.12"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4106,9 +3927,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does Quito, Ecuador stay cool year-round despite sitting right on the tropical Equator?",
       "choices": [
@@ -4154,10 +3974,8 @@
           "NGS.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4171,9 +3989,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "If a city transit map highlights suburban commuter rail lines in thick gold while shrinking local bus routes into faint gray lines, what bias might viewers absorb?",
       "choices": [
@@ -4215,10 +4032,8 @@
           "NGS.9"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4232,9 +4047,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which pair correctly distinguishes a 'push factor' from a 'pull factor' in human migration?",
       "choices": [
@@ -4277,10 +4091,8 @@
           "NGS.14"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4294,9 +4106,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do geographers classify the Champlain Valley as a distinct region from Vermont's high Green Mountain spine?",
       "choices": [
@@ -4343,10 +4154,8 @@
           "NGS.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4360,9 +4169,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A biography of Abenaki basketmaker Jeanne Brink explains how ash-splint weaving preserves language, ecology, and community memory. What is the Main Idea?",
       "choices": [
@@ -4415,10 +4223,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -4437,9 +4243,8 @@
       "source_url": "https://www.loc.gov/programs/veterans-history-project/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does the Library of Congress Veterans History Project collect firsthand audio interviews alongside official military orders?",
       "choices": [
@@ -4485,10 +4290,8 @@
           "NCEE.6"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.6-8.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -4507,9 +4310,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did West African kingdoms like Ghana and Mali trade abundant gold for Saharan rock salt?",
       "choices": [
@@ -4555,10 +4357,8 @@
           "NCEE.20"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.6-8.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -4572,9 +4372,8 @@
       "source_url": "https://www.si.edu/openaccess",
       "license": "CC0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do archaeologists record the exact soil layer (stratigraphy) where a pottery shard or coin is found?",
       "choices": [
@@ -4621,10 +4420,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -4643,9 +4440,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How do carved Indus Valley soapstone seals discovered in Mesopotamian ruins serve as archaeological evidence?",
       "choices": [
@@ -4692,10 +4488,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -4709,9 +4503,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How many years separate the founding of Rome's Republic (509 BCE) from the building of the Great Pyramid (2560 BCE)?",
       "choices": [
@@ -4754,10 +4547,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -4771,9 +4562,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did early farming communities arise independently along the Nile, Tigris-Euphrates, Indus, and Yellow rivers?",
       "choices": [
@@ -4819,10 +4609,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -4836,9 +4624,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In a RACE response about why ancient Mesopotamians invented cuneiform writing, which element is missing if a student writes only a topic sentence and a quote?",
       "choices": [
@@ -4887,10 +4674,8 @@
           "NSCG.IV.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -4905,12 +4690,12 @@
         }
       ],
       "format": "flashcard",
-      "source_name": "Vermont Commons School Study Decks (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Study Decks (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Foundations & Civics",
       "term": "Primary Source",
@@ -5015,10 +4800,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -5033,12 +4816,12 @@
         }
       ],
       "format": "flashcard",
-      "source_name": "Vermont Commons School Study Decks (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Study Decks (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Research & Media Literacy",
       "term": "Lateral Reading",
@@ -5144,10 +4927,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5157,12 +4938,12 @@
       "flesch_kincaid_grade": 9,
       "plain_language_glossary": [],
       "format": "flashcard",
-      "source_name": "Vermont Commons School Study Decks (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Study Decks (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "title": "C3 Inquiry & Questioning",
       "term": "Compelling Question",
@@ -5262,10 +5043,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -5275,12 +5054,12 @@
       "flesch_kincaid_grade": 8.6,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A chapter explains how Nile floods deposited fertile silt, letting farmers feed builders and scribes. Which sentence states the true Main Idea?",
       "choices": [
@@ -5323,10 +5102,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -5336,12 +5113,12 @@
       "flesch_kincaid_grade": 10.4,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which statement is a true literary THEME rather than a topic, plot summary, or specific detail?",
       "choices": [
@@ -5380,10 +5157,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.6-8.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -5393,12 +5168,12 @@
       "flesch_kincaid_grade": 7.7,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does Active Annotation pair a short margin gist with every key underlined line?",
       "choices": [
@@ -5441,10 +5216,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -5454,12 +5227,12 @@
       "flesch_kincaid_grade": 11.5,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In the OPTIC visual analysis method, what does 'I' (Interrelationships) specifically ask you to inspect?",
       "choices": [
@@ -5498,10 +5271,8 @@
           "NGS.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -5520,12 +5291,12 @@
         }
       ],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does Greenland look nearly as big as Africa on a standard Mercator classroom map, even though Africa is 14 times larger?",
       "choices": [
@@ -5564,10 +5335,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.6-8.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -5577,12 +5346,12 @@
       "flesch_kincaid_grade": 7.3,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "On a world history timeline, how many years separate an event in 300 BCE from an event in 100 BCE?",
       "choices": [
@@ -5622,10 +5391,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -5635,12 +5402,12 @@
       "flesch_kincaid_grade": 9.4,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why should the 'E' (Explain) portion of a RACE response usually be longer than the 'C' (Cite) portion?",
       "choices": [
@@ -5679,10 +5446,8 @@
           "NGS.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -5692,12 +5457,12 @@
       "flesch_kincaid_grade": 10.2,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When summarizing a 4-page article on Vermont's bottle-redemption law, which strategy works best?",
       "choices": [
@@ -5739,10 +5504,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -5752,12 +5515,12 @@
       "flesch_kincaid_grade": 10.6,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why should you always use Google Docs 'Insert → Footnote' instead of typing superscript numbers manually?",
       "choices": [
@@ -5800,10 +5563,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -5813,12 +5574,12 @@
       "flesch_kincaid_grade": 10.5,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What makes a Civics Claim different from both an undisputed Fact and a Personal Opinion?",
       "choices": [
@@ -5861,10 +5622,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -5874,12 +5633,12 @@
       "flesch_kincaid_grade": 9.9,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does the 5-Minute Launch work so effectively against procrastination?",
       "choices": [
@@ -5919,10 +5678,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -5932,12 +5689,12 @@
       "flesch_kincaid_grade": 13.2,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which Google Doc filename follows the VCS organization habit so both you and your teacher can locate it instantly?",
       "choices": [
@@ -5976,10 +5733,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.6-8.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -5989,12 +5744,12 @@
       "flesch_kincaid_grade": 6.4,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "While looking at an ancient bronze coin, which statement belongs strictly in the 'SEE' step?",
       "choices": [
@@ -6037,10 +5792,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.6-8.CIV",
             "VT.HSS.6-8.CIV"
           ]
         }
@@ -6050,12 +5803,12 @@
       "flesch_kincaid_grade": 10.4,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do teachers ask you to bring Level 2 and Level 3 questions to a class discussion instead of only Level 1 questions?",
       "choices": [
@@ -6095,10 +5848,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G8.WH1"
-          ],
           "VT": [
+            "VT-AOE.6-8.HIS",
             "VT.HSS.6-8.HIS"
           ]
         }
@@ -6113,12 +5864,12 @@
         }
       ],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How should a historian treat an oral history interview recorded 40 years after an event?",
       "choices": [
@@ -6157,10 +5908,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.6-8.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -6170,12 +5919,12 @@
       "flesch_kincaid_grade": 12.5,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why should a civic stakeholder map deliberately include 'quiet' or less-visible groups (like renters, elders, or future residents)?",
       "choices": [
@@ -6213,7 +5962,13 @@
         "nchs": [
           "NCHS.WH.1",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -6233,7 +5988,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-1",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did the earliest large-scale cities in Mesopotamia, Egypt, the Indus Valley, and Shang China all develop near major river valleys?",
       "choices": [
@@ -6277,7 +6033,13 @@
         "lfj": [
           "LFJ.JU.13",
           "LFJ.JU.15"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "middle",
@@ -6297,7 +6059,8 @@
       "source_url": "https://avalon.law.yale.edu/",
       "license": "Public Domain",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Code of Hammurabi — Social Hierarchy in Ancient Babylon",
       "prompt": "What does this excerpt from the Code of Hammurabi reveal about ancient Babylonian society?",
@@ -6341,7 +6104,13 @@
         ],
         "ngs": [
           "NGS.14"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.GEO",
+            "VT.HSS.6-8.GEO"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -6352,7 +6121,8 @@
       "source_url": "https://www.usgs.gov/educational-resources",
       "license": "USGov-Public-Domain",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How do latitude lines help geographers predict a region's general climate zone?",
       "choices": [
@@ -6394,7 +6164,13 @@
         ],
         "nscg": [
           "NSCG.V.B"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.CIV",
+            "VT.HSS.6-8.CIV"
+          ]
+        }
       },
       "pz_routine_id": "pz-step-inside",
       "lexile_tier": "middle",
@@ -6410,7 +6186,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-1",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did Athenian direct democracy differ from the representative republic of ancient Rome?",
       "choices": [
@@ -6448,7 +6225,13 @@
         "nchs": [
           "NCHS.WH.2",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -6459,7 +6242,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-1",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Grade 6 Core Ancient Civilizations & Geography Key Concepts",
       "term": "Cuneiform",
@@ -6518,7 +6302,13 @@
         "nchs": [
           "NCHS.WH.2",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.6-8.HIS",
+            "VT.HSS.6-8.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "middle",
@@ -6529,7 +6319,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-1",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did Emperor Ashoka's rock and pillar edicts help unify the Mauryan Empire across diverse regions of South Asia?",
       "choices": [

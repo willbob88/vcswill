@@ -1,10 +1,10 @@
 {
   "schemaVersion": "2.0.0",
   "grade": "9",
-  "title": "Grade 9 — World History I (1200–1750) & Human Geography",
-  "generatedAt": "2026-12-29",
+  "title": "Grade 9 — World History I (1200–1750) & Human Geography (C3 & VT-AOE)",
+  "generatedAt": "2026-12-30",
   "count": 86,
-  "vcsCount": 82,
+  "standardsAlignedCount": 86,
   "items": [
     {
       "id": "qc-geo-6",
@@ -32,10 +32,8 @@
           "NGS.9"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -49,9 +47,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In migration geography, which of the following is an example of a 'push factor'?",
       "choices": [
@@ -90,10 +87,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -107,9 +102,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why have many of the world's largest megacities historically developed along river deltas and natural harbors?",
       "choices": [
@@ -148,10 +142,8 @@
           "NGS.9"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -165,9 +157,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do historians describe the 1500s as the birth of a truly 'global Human Web'?",
       "choices": [
@@ -214,10 +205,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -231,9 +220,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which statement best captures the demographic and ecological impact of the Columbian Exchange after 1492?",
       "choices": [
@@ -280,10 +268,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -297,9 +283,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which three land-based Islamic empires are traditionally grouped as the 'Gunpowder Empires' of the early modern era?",
       "choices": [
@@ -343,10 +328,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -360,9 +343,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did the Transatlantic Slave Trade differ from many earlier forms of unfree labor in world history?",
       "choices": [
@@ -409,10 +391,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -426,9 +406,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What core political argument did Enlightenment thinker John Locke advance in his 'Two Treatises of Government' (1689)?",
       "choices": [
@@ -471,10 +450,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -488,9 +465,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why was the Haitian Revolution (1791–1804) a watershed moment in the Atlantic Revolutions?",
       "choices": [
@@ -533,10 +509,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -550,9 +524,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did Tokugawa Japan restrict foreign trade primarily to Dutch and Chinese ships at Nagasaki's Dejima port?",
       "choices": [
@@ -595,10 +568,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -612,9 +583,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which combination of geographic and economic advantages helped Britain industrialize first in the late 1700s?",
       "choices": [
@@ -657,10 +627,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -674,9 +642,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did early modern mercantilism differ from Adam Smith's vision of market capitalism?",
       "choices": [
@@ -716,10 +683,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -733,9 +698,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What does cultural anthropology warn against when studying societies different from our own?",
       "choices": [
@@ -778,10 +742,8 @@
           "NSCG.III.D"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -795,9 +757,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In Federalist No. 10, why did James Madison argue that a large republic controls 'factions' better than a small direct democracy?",
       "choices": [
@@ -845,10 +806,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -862,9 +821,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Rights of Man (1789) vs. Olympe de Gouges (1791)",
       "prompt": "What does comparing Source A and Source B reveal about the limits of Enlightenment revolutions?",
@@ -916,10 +874,8 @@
           "NCEE.20"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -933,9 +889,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Spanish Silver & Forced Labor at Potosí (c. 1600)",
       "prompt": "Connecting Source A and Source B, what global dynamic linked Andean miners to East Asian commerce?",
@@ -990,10 +945,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1007,9 +960,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Industrial Factories: Mill Owner vs. Child Worker Testimony (1832)",
       "prompt": "Why must a historian carefully evaluate the bias and purpose of both Source A and Source B?",
@@ -1062,10 +1014,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1079,9 +1029,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Detecting a Misleading Chart on Social Media",
       "prompt": "How does checking the original dataset (Source B) expose the manipulation in Source A?",
@@ -1134,10 +1083,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1151,9 +1098,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Global Networks 1500s–1800s Deck",
       "term": "Columbian Exchange",
@@ -1235,10 +1181,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1252,9 +1196,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which statement captures a major Continuity and Change Over Time (CCOT) pattern in the 1500s–1700s Atlantic World?",
       "choices": [
@@ -1297,10 +1240,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1314,9 +1255,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did Mughal South Asia draw intense competition from European joint-stock companies in the 1600s?",
       "choices": [
@@ -1356,10 +1296,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1373,9 +1311,8 @@
       "source_url": "https://inquirygroup.org/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In the SIFT fact-checking protocol, what is the exact purpose of the first step ('Stop')?",
       "choices": [
@@ -1415,10 +1352,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1432,9 +1367,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How does 'lateral reading' differ from reading an unfamiliar website vertically top-to-bottom?",
       "choices": [
@@ -1474,10 +1408,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1491,9 +1423,8 @@
       "source_url": "https://www.loc.gov/collections/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When analyzing a historical engraving or cartoon with OPTIC, what does 'I' (Interrelationships) examine?",
       "choices": [
@@ -1533,10 +1464,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1550,9 +1479,8 @@
       "source_url": "https://www.oerproject.com/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did silver mined in Potosí (Andes) link the Americas, Europe, and Ming China in the late 1500s?",
       "choices": [
@@ -1599,10 +1527,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1613,12 +1539,11 @@
       "plain_language_glossary": [],
       "format": "mcq",
       "source_name": "Brown University Choices Program",
-      "source_url": "https://watson.brown.edu/costsofwar/",
+      "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What made the Haitian Revolution (1791–1804) uniquely transformative among the Atlantic Revolutions?",
       "choices": [
@@ -1658,10 +1583,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1675,9 +1598,8 @@
       "source_url": "https://pz.harvard.edu/thinking-routines",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What is the main goal of Harvard Project Zero's 'Circle of Viewpoints' routine during historical inquiry?",
       "choices": [
@@ -1720,10 +1642,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -1737,9 +1657,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which statement demonstrates a 'straw man' fallacy during a classroom debate?",
       "choices": [
@@ -1783,10 +1702,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1800,9 +1717,8 @@
       "source_url": "https://en.wikisource.org/wiki/The_Interesting_Narrative_of_the_Life_of_Olaudah_Equiano",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "The Interesting Narrative of the Life of Olaudah Equiano (1789)",
       "prompt": "When sourcing Olaudah Equiano's 1789 Narrative, why is identifying his intended audience essential for historical analysis?",
@@ -1857,10 +1773,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -1874,9 +1788,8 @@
       "source_url": "https://avalon.law.yale.edu/18th_century/rightsof.asp",
       "license": "Public Domain",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Declaration of the Rights of Man and of the Citizen (1789)",
       "prompt": "How did revolutionary thinkers like Olympe de Gouges and Haitian revolutionaries evaluate the 1789 Declaration of the Rights of Man?",
@@ -1923,10 +1836,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -1940,9 +1851,8 @@
       "source_url": "https://www.si.edu/openaccess",
       "license": "CC0",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Seasonal Monsoon Winds & Maritime Trade",
       "prompt": "How did predictable monsoon wind reversals shape coastal port cities like Kilwa, Calicut, and Malacca?",
@@ -1992,10 +1902,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2009,9 +1917,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "An AI assistant writes a crisp quote attributed to Locke's *Second Treatise*, page 88. Before citing it, what must SIFT's 'T' (Trace) step do?",
       "choices": [
@@ -2054,10 +1961,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2071,9 +1976,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A 17th-century royalist pamphleteer argues: 'Either subjects obey an absolute monarch unquestioningly, or society collapses into bloody anarchy.' Which fallacy is this?",
       "choices": [
@@ -2121,10 +2025,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2138,9 +2040,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What tension did Olympe de Gouges (1791) and Mary Wollstonecraft (1792) expose inside Enlightenment natural-rights declarations?",
       "choices": [
@@ -2189,10 +2090,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2206,9 +2105,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Asked why a proposed law cuts transit funding for rural towns, a speaker replies, 'Why aren't we celebrating our state's maple syrup exports?' Which fallacy is this?",
       "choices": [
@@ -2258,10 +2156,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2275,9 +2171,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did both the Ottoman millet system and Mughal Emperor Akbar's *sulh-i-kul* policy address governing multi-religious empires?",
       "choices": [
@@ -2324,10 +2219,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2341,9 +2234,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In a debate speech, when does citing a moving personal story strengthen Logos + Pathos ethically rather than committing Appeal to Emotion?",
       "choices": [
@@ -2386,10 +2278,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2403,9 +2293,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "'If the town requires compost bins at restaurants, within two years officials will outlaw backyard barbecues!' Why is this a Slippery Slope?",
       "choices": [
@@ -2456,10 +2345,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2473,9 +2360,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why was the 1791–1804 Haitian Revolution a radical turning point in Atlantic civic history?",
       "choices": [
@@ -2527,10 +2413,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2544,9 +2428,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did joint-stock companies like the Dutch VOC transform risk in 17th-century long-distance trade?",
       "choices": [
@@ -2586,10 +2469,8 @@
           "NCHS.HT.4"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.INQ",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -2603,9 +2484,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does Backward Planning build a 1-day Buffer Day before a major Global Studies research paper deadline?",
       "choices": [
@@ -2653,10 +2533,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -2670,9 +2548,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In an essay arguing Enlightenment ideas spread unevenly, how should you open your counterargument paragraph?",
       "choices": [
@@ -2714,10 +2591,8 @@
           "NGS.9"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -2731,9 +2606,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did American crops like potatoes, maize, and cassava reshape Afro-Eurasian geography and demographics after 1500?",
       "choices": [
@@ -2784,10 +2658,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -2801,9 +2673,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do global geographers avoid describing the pre-1492 Americas as 'untouched wilderness' or 'discovered empty lands'?",
       "choices": [
@@ -2848,10 +2719,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -2865,9 +2734,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did Atlantic ocean currents and trade winds shape the triangular maritime routes of 1500–1800?",
       "choices": [
@@ -2913,10 +2781,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -2930,9 +2796,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did Manila (founded as a Spanish port in 1571) become the geographic linchpin of the first truly global trade circuit?",
       "choices": [
@@ -2979,10 +2844,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -2996,9 +2859,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What environmental Change vs. Continuity occurred in colonial Caribbean islands between 1500 and 1750?",
       "choices": [
@@ -3040,10 +2902,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3057,9 +2917,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did 17th-century Little Ice Age cooling interact with political crises across Eurasia (Ming China, Ottoman Empire, Europe)?",
       "choices": [
@@ -3105,10 +2964,8 @@
           "NGS.9"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3122,9 +2979,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why is equating Tokugawa Japan's island maritime policy with landlocked Mughal India's frontier policy a weak comparative analogy?",
       "choices": [
@@ -3166,10 +3022,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -3183,9 +3037,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did both the Qing and Russian empires expand economically across northern Eurasia between 1600 and 1800?",
       "choices": [
@@ -3232,10 +3085,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3249,9 +3100,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did the 1600–1800 Atlantic sugar plantation system link Europe, West Africa, and the Americas economically?",
       "choices": [
@@ -3303,10 +3153,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -3320,9 +3168,8 @@
       "source_url": "https://www.archives.gov/",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How does public history (such as museums, oral archives, and memorials) differ from a purely academic monograph?",
       "choices": [
@@ -3368,10 +3215,8 @@
           "NCEE.7"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -3385,9 +3230,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did massive quantities of silver mined at Potosi (Bolivia) and Zacatecas (Mexico) end up flowing across the Pacific to Ming China?",
       "choices": [
@@ -3437,10 +3281,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3454,9 +3296,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Mercantilist theorists argued global wealth was a fixed pie—so one nation's gain always meant a rival's loss. What economic premise did Adam Smith challenge in 1776?",
       "choices": [
@@ -3501,10 +3342,8 @@
           "NCEE.6"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -3518,9 +3357,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "An author writes: 'While tariffs boosted one steel mill, they raised costs for twenty factories.' Quoting only '...tariffs boosted one steel mill...' commits which error?",
       "choices": [
@@ -3565,10 +3403,8 @@
           "NCEE.19"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -3582,9 +3418,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Between 1550 and 1600, both Spanish silver imports and European wool prices rose sharply. Why must historians check economic mechanism—not just correlation?",
       "choices": [
@@ -3633,10 +3468,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3650,9 +3483,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "A debate team quotes two thriving colonial Boston shipyards to claim 'every 1760 New England household enjoyed booming prosperity.' What flaw is present?",
       "choices": [
@@ -3695,10 +3527,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3712,9 +3542,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did European trading companies eagerly seek Indian calicoes and Chinese porcelain between 1500 and 1750?",
       "choices": [
@@ -3762,10 +3591,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3779,9 +3606,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which thesis on the Printing Press & Reformation (1517–1600) best demonstrates 'Although X, Y because Z' nuance?",
       "choices": [
@@ -3823,10 +3649,8 @@
           "NCEE.20"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -3840,9 +3664,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "After citing a 1581 Ming silver tax edict, which sentence hits Rung 3 (Significance) of the 3-Step Commentary Ladder?",
       "choices": [
@@ -3891,10 +3714,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3908,9 +3729,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why do historians today criticize calling Tokugawa Japan (1639–1853) 'completely closed to the outside world'?",
       "choices": [
@@ -3959,10 +3779,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -3976,9 +3794,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which sentence follows exact American Chicago Style punctuation with a woven quote and footnote?",
       "choices": [
@@ -4021,10 +3838,8 @@
           "EAD.T5"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4038,9 +3853,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did earlier Islamic, Indian, and Chinese scholarship feed directly into Europe's 16th–17th century Scientific Revolution?",
       "choices": [
@@ -4091,10 +3905,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4108,9 +3920,8 @@
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT",
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which sentence best bridges Ottoman devshirme bureaucracy and Qing banner administration into genuine comparative synthesis?",
       "choices": [
@@ -4150,10 +3961,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4163,12 +3972,12 @@
       "flesch_kincaid_grade": 15.5,
       "plain_language_glossary": [],
       "format": "flashcard",
-      "source_name": "Vermont Commons School Study Decks (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Study Decks (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Global Studies I (1450s–1800s / EMPIRES)",
       "term": "Columbian Exchange",
@@ -4277,10 +4086,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4290,12 +4097,12 @@
       "flesch_kincaid_grade": 18,
       "plain_language_glossary": [],
       "format": "flashcard",
-      "source_name": "Vermont Commons School Study Decks (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Study Decks (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "title": "Debate, Rhetoric & Critical Lenses",
       "term": "Ethos",
@@ -4394,10 +4201,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -4407,12 +4212,12 @@
       "flesch_kincaid_grade": 11.4,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When applying an Economic & Class Lens to 17th-century Dutch East India Company charters, which question uncovers the deepest structural insight?",
       "choices": [
@@ -4455,10 +4260,8 @@
           "NSCG.III.D"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -4468,12 +4271,12 @@
       "flesch_kincaid_grade": 13.3,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Which observation correctly applies a Gender Lens to 16th-century Ottoman or West African royal courts?",
       "choices": [
@@ -4521,10 +4324,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -4534,12 +4335,12 @@
       "flesch_kincaid_grade": 13.6,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did 17th-century colonial slave codes (like the Barbados Slave Code of 1661) demonstrate the institutional focus of a Race & Power Lens?",
       "choices": [
@@ -4582,10 +4383,8 @@
           "NSCG.V.B"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -4595,12 +4394,12 @@
       "flesch_kincaid_grade": 12.6,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When does an emotional appeal cross the line from legitimate Pathos into the 'Appeal to Emotion' logical fallacy?",
       "choices": [
@@ -4639,10 +4438,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -4652,12 +4449,12 @@
       "flesch_kincaid_grade": 13.5,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why did global historians challenge the old myth that Europe's post-1500 rise happened solely through 'unique European genius'?",
       "choices": [
@@ -4700,10 +4497,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -4713,12 +4508,12 @@
       "flesch_kincaid_grade": 10.8,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does 'Stop' come FIRST in the SIFT verification method?",
       "choices": [
@@ -4760,10 +4555,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4773,12 +4566,12 @@
       "flesch_kincaid_grade": 11.3,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In a high-school History or ELA body paragraph, what is the ideal balance between brief context/summary and your own analysis?",
       "choices": [
@@ -4817,10 +4610,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -4830,12 +4621,12 @@
       "flesch_kincaid_grade": 11.2,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why should a body paragraph NEVER end immediately after a direct quotation?",
       "choices": [
@@ -4879,10 +4670,8 @@
           "LFJ.JU.15"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -4892,12 +4681,12 @@
       "flesch_kincaid_grade": 12.5,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In a 5-paragraph Argumentative Essay, what happens if Body Paragraph 3 ignores the strongest counterargument and only attacks a weak fringe claim?",
       "choices": [
@@ -4940,10 +4729,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -4953,12 +4740,12 @@
       "flesch_kincaid_grade": 12.2,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How does opening a thesis with an 'Although [counter-factor]' clause protect you against cherry-picking and oversimplification?",
       "choices": [
@@ -4997,10 +4784,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -5010,12 +4795,12 @@
       "flesch_kincaid_grade": 9.9,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How can you test whether your final Synthesis sentence genuinely synthesizes Cases A and B rather than merely summarizing Case B?",
       "choices": [
@@ -5058,10 +4843,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -5071,12 +4854,12 @@
       "flesch_kincaid_grade": 10.4,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "Why does making a narrow, honest concession inside a counterargument paragraph actually STRENGTHEN your own argument?",
       "choices": [
@@ -5115,10 +4898,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -5128,12 +4909,12 @@
       "flesch_kincaid_grade": 12.7,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "When is a warning about future consequences a VALID causal forecast rather than a 'Slippery Slope' fallacy?",
       "choices": [
@@ -5176,10 +4957,8 @@
           "NSCG.III.A"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.CIV"
-          ],
           "VT": [
+            "VT-AOE.9-12.CIV",
             "VT.HSS.9-12.CIV"
           ]
         }
@@ -5189,12 +4968,12 @@
       "flesch_kincaid_grade": 9.9,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What is the biggest tactical mistake students make right after asking a strong cross-examination question?",
       "choices": [
@@ -5234,10 +5013,8 @@
           "NCHS.HT.2"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G9.WH2"
-          ],
           "VT": [
+            "VT-AOE.9-12.HIS",
             "VT.HSS.9-12.HIS"
           ]
         }
@@ -5247,12 +5024,12 @@
       "flesch_kincaid_grade": 8.8,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "During a 25-minute Pomodoro Focus Block, an unrelated chore reminder pops into your head. What should you do?",
       "choices": [
@@ -5291,10 +5068,8 @@
           "NCEE.1"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.PZ.INQ"
-          ],
           "VT": [
+            "VT-AOE.9-12.ECO",
             "VT.HSS.9-12.ECO"
           ]
         }
@@ -5304,12 +5079,12 @@
       "flesch_kincaid_grade": 10.9,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In the Tug-of-War routine, why do you map the STRONGEST evidence tugs on BOTH ends of the rope instead of only your preferred side?",
       "choices": [
@@ -5348,10 +5123,8 @@
           "NGS.11"
         ],
         "overlay_standards": {
-          "VCS": [
-            "VCS.G6.GEO"
-          ],
           "VT": [
+            "VT-AOE.9-12.GEO",
             "VT.HSS.6-8.GEO"
           ]
         }
@@ -5361,12 +5134,12 @@
       "flesch_kincaid_grade": 11.3,
       "plain_language_glossary": [],
       "format": "mcq",
-      "source_name": "Vermont Commons School Skills Curriculum (C3 Aligned)",
+      "source_name": "NCSS C3 & Vermont AOE Social Studies Skills (OER)",
       "source_url": "https://www.socialstudies.org/standards/c3",
       "license": "Open Educational Resource",
       "overlay_tags": [
-        "VCS",
-        "VT"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "What makes an advanced Grade 9 CCOT paragraph stronger than simply listing 'two things changed and one thing stayed the same'?",
       "choices": [
@@ -5407,7 +5180,13 @@
         ],
         "ead": [
           "EAD.T5"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "high",
@@ -5418,7 +5197,8 @@
       "source_url": "https://openstax.org/details/books/world-history-volume-2",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did the global flow of silver mined at Potosí (Bolivia) and Zacatecas (Mexico) reshape Afro-Eurasian economies between 1550 and 1750?",
       "choices": [
@@ -5456,7 +5236,13 @@
         "nchs": [
           "NCHS.WH.5",
           "NCHS.HT.2"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.HIS",
+            "VT.HSS.9-12.HIS"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "high",
@@ -5467,7 +5253,8 @@
       "source_url": "https://www.oerproject.com/World-History",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "How did the Ottoman devshirme system and the Mughal zamindar system differ as strategies for consolidating imperial power (1450–1750)?",
       "choices": [
@@ -5504,7 +5291,13 @@
         ],
         "ngs": [
           "NGS.9"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.GEO",
+            "VT.HSS.6-8.GEO"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "high",
@@ -5515,7 +5308,8 @@
       "source_url": "https://www.usgs.gov/educational-resources",
       "license": "USGov-Public-Domain",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "In the Demographic Transition Model (DTM), why does a country experience rapid natural population growth during Stage 2?",
       "choices": [
@@ -5552,7 +5346,13 @@
         ],
         "ngs": [
           "NGS.9"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.GEO",
+            "VT.HSS.6-8.GEO"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "high",
@@ -5563,7 +5363,8 @@
       "source_url": "https://www.oerproject.com/World-History",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "NATIONAL"
+        "VT-AOE",
+        "C3"
       ],
       "prompt": "The introduction of New World crops like potatoes, maize, and cassava to Europe, Asia, and Africa during the Columbian Exchange is an example of which spatial process?",
       "choices": [

@@ -1510,7 +1510,7 @@
         "license": "USGov-Public-Domain",
         "canonical_url": "https://www.archives.gov/milestone-documents/president-abraham-lincolns-second-inaugural-address"
       },
-      "prompt": "What makes Lincoln's 1865 Second Inaugural Address a landmark text for evaluating the human and moral costs of war?",
+      "prompt": "What makes Lincoln's 1865 Second Inaugural Address a landmark primary source for evaluating Civil War causation and Reconstruction?",
       "choices": [
         "Rather than boasting of military triumph, Lincoln emphasizes shared national responsibility, long-term care for veterans and families, and reconciliation.",
         "Lincoln celebrates war as an inexpensive way to settle constitutional disagreements quickly.",
@@ -1518,7 +1518,7 @@
         "Lincoln argues that slavery had no connection to the outbreak of the American Civil War."
       ],
       "answerIndex": 0,
-      "explain": "Lincoln explicitly names slavery as the war's root cause while reminding citizens that war's true costs endure long after battles end — in wounds, widows, orphans, and civic rebuilding.",
+      "explain": "Lincoln explicitly names slavery as the Civil War's central cause while urging constitutional reconciliation and sustained civic responsibility for rebuilding the nation.",
       "needs_teacher_review": false,
       "quality_flags": [
         "length_variance_gt_40pct"

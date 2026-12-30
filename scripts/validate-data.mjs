@@ -163,8 +163,8 @@ if (!fs.existsSync(oerPath)) {
 const jsFiles = [
   "script.js", "skills-data.js", "skills-hub-v2.js", "data-ss-decks.js",
   "data-pz-routines.js", "data-geo.js", "geo-zone.js", "data-bosses.js",
-  "boss-arena.js", "exp-zone.js", "pet-arena.js", "stats-awards.js",
-  "fx-engine.js", "data/exp-bank.js", "data/farm-pets.js",
+  "boss-arena.js", "pet-arena.js", "stats-awards.js",
+  "fx-engine.js", "data/farm-pets.js",
   "data/skills-g6.js", "data/skills-g8.js", "data/skills-g9.js", "data/skills-g12.js",
   "js/vcs-state.js", "js/vcs-shell.js", "js/juice.js", "js/curriculum-registry.js",
   "js/creature-renderer.js", "js/loading-overlay.js", "js/blooms-pyramid.js", "js/vcs-firebase.js", "js/creature-combat.js",

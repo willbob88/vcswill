@@ -717,7 +717,7 @@ window.VCS_BOSS_ARENA = (function () {
         seenKeys[k] = true;
         pool.push({
           key: k,
-          source: (eq.source && eq.source.framework) ? ("Expansion · " + eq.source.framework) : ("EXP Zone · " + (eq.ssDomain || "Social Studies")),
+          source: (eq.source && eq.source.framework) ? ("Expansion · " + eq.source.framework) : ("Training Missions · " + (eq.ssDomain || "Social Studies")),
           zone: eq.skillDomain || "thinking",
           q: eq.q,
           choices: eq.choices.slice(0, 4),

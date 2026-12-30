@@ -1,6 +1,6 @@
 /* ==========================================================================
    VCS "PICK UP WHERE YOU LEFT OFF" RESUME BANNER (js/v2/resume-banner.js)
-   Tracks the student's last active Skill Card, Study Deck, EXP Zone, GEO
+   Tracks the student's last active Skill Card, Study Deck, Training Missions, GEO
    expedition, or Boss Battle and offers a 1-click return banner on index.html.
    ========================================================================== */
 window.VCS_RESUME = (function () {
@@ -34,7 +34,7 @@ window.VCS_RESUME = (function () {
     if (path.indexOf("pets.html") !== -1) {
       var tab = params.get("tab") || "companion";
       var labels = {
-        exp: "EXP Zone Practice Arena",
+        exp: "Training Missions Arena",
         farm: "My Vermont Cozy Farm",
         quests: "Pet Arena Daily Quests",
         bosses: "Pet Arena Bosses",

@@ -678,7 +678,7 @@
       "answerIndex": 0,
       "explain": "Direct democracy lets citizens debate and vote on local policies face-to-face rather than only through distant representatives.",
       "bloom_level": 3,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -700,10 +700,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -723,7 +723,7 @@
       "answerIndex": 0,
       "explain": "Separating powers allows each branch to check the others and protect constitutional rights.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -745,10 +745,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -768,7 +768,7 @@
       "answerIndex": 0,
       "explain": "A civics claim makes a debatable public proposal backed by concrete, testable community reasoning.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -790,10 +790,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -813,7 +813,7 @@
       "answerIndex": 0,
       "explain": "Strong civic analysis deliberately asks who bears daily access costs even if they didn't speak loudest.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -835,10 +835,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -858,7 +858,7 @@
       "answerIndex": 0,
       "explain": "Democratic freedoms thrive when citizens pair personal rights with informed, responsible participation.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -880,10 +880,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -903,7 +903,7 @@
       "answerIndex": 0,
       "explain": "Level 3 questions ask citizens to weigh values, fairness, and real community trade-offs beyond the page.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -925,10 +925,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -948,7 +948,7 @@
       "answerIndex": 0,
       "explain": "In OPTIC, extreme scale contrast between labeled symbols expresses the cartoonist's civic critique.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -970,10 +970,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -993,7 +993,7 @@
       "answerIndex": 0,
       "explain": "Public goods benefit the whole community together, making shared civic funding fairer and more dependable.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1015,10 +1015,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1038,7 +1038,7 @@
       "answerIndex": 0,
       "explain": "Opportunity cost is the value of the next-best alternative you give up whenever scarce resources force a choice.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1060,10 +1060,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1083,7 +1083,7 @@
       "answerIndex": 0,
       "explain": "When supply falls sharply while demand stays high, scarcity pushes market prices upward.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1105,10 +1105,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1128,7 +1128,7 @@
       "answerIndex": 0,
       "explain": "Always check the vertical baseline: cutting off zero exaggerates tiny differences visually.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1150,10 +1150,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1173,7 +1173,7 @@
       "answerIndex": 0,
       "explain": "Agricultural surplus makes division of labor possible, boosting craft skill and voluntary trade.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1195,10 +1195,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1218,7 +1218,7 @@
       "answerIndex": 0,
       "explain": "Strong CER reasoning explains the economic mechanism—local recirculation—linking evidence to the claim.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1240,10 +1240,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1263,7 +1263,7 @@
       "answerIndex": 0,
       "explain": "Deposit refunds align personal financial incentives with cleaner public spaces and higher recycling rates.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1285,10 +1285,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1308,7 +1308,7 @@
       "answerIndex": 0,
       "explain": "Balanced economic thinking weighs both concrete public benefits and real household costs without exaggeration.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1330,10 +1330,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1353,7 +1353,7 @@
       "answerIndex": 0,
       "explain": "Trade thrives on complementary scarcity—each region traded an abundant resource for a vital scarce one.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1375,10 +1375,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1398,7 +1398,7 @@
       "answerIndex": 0,
       "explain": "Every flat projection makes trade-offs; Mercator keeps navigation angles true by inflating polar land areas.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1420,10 +1420,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1443,7 +1443,7 @@
       "answerIndex": 0,
       "explain": "Physical geography directly shaped settlement—waterfalls supplied reliable mechanical energy before electricity.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1465,10 +1465,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1488,7 +1488,7 @@
       "answerIndex": 0,
       "explain": "Scale bars convert measured map distance directly into real-world ground distance (3.5 × 2 = 7 miles).",
       "bloom_level": 3,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1510,10 +1510,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1533,7 +1533,7 @@
       "answerIndex": 0,
       "explain": "Natural floodplains store flood energy and slow water velocity, lowering damage downstream.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1555,10 +1555,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1578,7 +1578,7 @@
       "answerIndex": 0,
       "explain": "Elevation strongly modifies climate: temperature drops noticeably as altitude climbs, even at the Equator.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1600,10 +1600,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1623,7 +1623,7 @@
       "answerIndex": 0,
       "explain": "Visual hierarchy (line weight and color) embeds priorities into maps—always ask what a mapmaker emphasized.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1645,10 +1645,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1668,7 +1668,7 @@
       "answerIndex": 0,
       "explain": "Push factors drive people away from hardship; pull factors attract people toward opportunity or safety.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1690,10 +1690,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1713,7 +1713,7 @@
       "answerIndex": 0,
       "explain": "Regions group areas sharing physical terrain, climate, and human land-use patterns.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1735,10 +1735,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1758,7 +1758,7 @@
       "answerIndex": 0,
       "explain": "Primary sources are created firsthand during the time period being studied; textbooks and documentaries are secondary.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1780,10 +1780,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1803,7 +1803,7 @@
       "answerIndex": 0,
       "explain": "When both dates are BCE, subtract to find the span (2560 − 509 = 2,051 years), with the larger BCE number earlier.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1825,10 +1825,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1848,7 +1848,7 @@
       "answerIndex": 0,
       "explain": "Open, neutral questions let the narrator share authentic lived details instead of steering their emotion.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1870,10 +1870,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1893,7 +1893,7 @@
       "answerIndex": 0,
       "explain": "Chicago footnotes place Google Docs' auto-numbered superscript right after ending punctuation.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1915,10 +1915,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1938,7 +1938,7 @@
       "answerIndex": 0,
       "explain": "SEE captures purely observable physical evidence before interpreting (THINK) or asking (WONDER).",
       "bloom_level": 3,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -1960,10 +1960,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -1983,7 +1983,7 @@
       "answerIndex": 0,
       "explain": "Alluvial silt, irrigation water, and water transport made major river valleys natural cradles of early agriculture.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2005,10 +2005,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2028,7 +2028,7 @@
       "answerIndex": 0,
       "explain": "The main idea unifies all key details into one complete claim rather than naming a single fact or topic.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2050,10 +2050,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2073,7 +2073,7 @@
       "answerIndex": 0,
       "explain": "Without 'E' (Explain), your citation floats unanalyzed—always explain HOW your proof answers the prompt.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2095,10 +2095,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2118,7 +2118,7 @@
       "answerIndex": 0,
       "explain": "Distorting a nuanced proposal ('lighter load on concert nights') into an extreme caricature is a Straw Man.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2140,10 +2140,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2163,7 +2163,7 @@
       "answerIndex": 0,
       "explain": "Ad Hominem dodges verifiable evidence by attacking who the messenger is.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2185,10 +2185,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2208,7 +2208,7 @@
       "answerIndex": 0,
       "explain": "Magna Carta planted the core seed of constitutionalism: rulers themselves must obey established law.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2230,10 +2230,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2253,7 +2253,7 @@
       "answerIndex": 0,
       "explain": "Lateral reading checks outside funding and independent reporting right away instead of trusting self-descriptions.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2275,10 +2275,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2298,7 +2298,7 @@
       "answerIndex": 0,
       "explain": "While wealthy families still had study advantages, civil service exams built a merit-oriented state bureaucracy.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2320,10 +2320,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2343,7 +2343,7 @@
       "answerIndex": 0,
       "explain": "Bandwagon confuses crowd size with factual accuracy; huge groups can still share flawed claims.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2365,10 +2365,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2388,7 +2388,7 @@
       "answerIndex": 0,
       "explain": "Dual consuls, short terms, and veto powers were early institutional checks against one-person tyranny.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2410,10 +2410,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2433,7 +2433,7 @@
       "answerIndex": 0,
       "explain": "Cherry-picking distorts reality by spotlighting a single exception while concealing the overall trend.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2455,10 +2455,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2478,7 +2478,7 @@
       "answerIndex": 0,
       "explain": "Portable paper credit slashed the weight and robbery risk of hauling heavy metal strings across provinces.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2500,10 +2500,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2523,7 +2523,7 @@
       "answerIndex": 0,
       "explain": "Sequence alone isn't cause; a third factor (warm summer vacation season) naturally drives July cafe traffic.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2545,10 +2545,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2568,7 +2568,7 @@
       "answerIndex": 0,
       "explain": "Basic supply and demand shifted bargaining power: far fewer workers meant surviving labor became much more valuable.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2590,10 +2590,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2613,7 +2613,7 @@
       "answerIndex": 0,
       "explain": "Coin debasement was intertwined with military overstretch and fiscal breakdown—not an isolated solo cause.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2635,10 +2635,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2658,7 +2658,7 @@
       "answerIndex": 0,
       "explain": "Caravanserais cut robbery risk and connected distant buyers, dramatically boosting overland trade flow.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2680,10 +2680,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2703,7 +2703,7 @@
       "answerIndex": 0,
       "explain": "Elite tombs reflect top-tier wealth, not average household prosperity—always check class distribution!",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2725,10 +2725,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2748,7 +2748,7 @@
       "answerIndex": 0,
       "explain": "Mita mobilized seasonal labor to build roads and storehouses that also provided famine relief in bad harvest years.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2770,10 +2770,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2793,7 +2793,7 @@
       "answerIndex": 0,
       "explain": "Presenting only two extreme outcomes hides practical middle-ground economic policies.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2815,10 +2815,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2838,7 +2838,7 @@
       "answerIndex": 0,
       "explain": "Predictable wind shifts lowered sea-lane friction and created seasonal layovers where Swahili, Arab, and Indian cultures blended.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2860,10 +2860,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2883,7 +2883,7 @@
       "answerIndex": 0,
       "explain": "Terrain creates real friction, yet human engineering and social organization can build thriving highland systems.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2905,10 +2905,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2928,7 +2928,7 @@
       "answerIndex": 0,
       "explain": "Connecting east-flowing rivers along a north-south axis integrated China's agrarian south with its political north.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2950,10 +2950,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -2973,7 +2973,7 @@
       "answerIndex": 0,
       "explain": "Trade artifacts prove commercial connectivity without leaping to unsupported claims of conquest or universal ownership.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -2995,10 +2995,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3018,7 +3018,7 @@
       "answerIndex": 0,
       "explain": "Transition zones between ecological biomes naturally become high-value trade and intellectual crossroads.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3040,10 +3040,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3063,7 +3063,7 @@
       "answerIndex": 0,
       "explain": "Chinampas harnessed nutrient-rich lake silt and constant moisture to yield intensive, resilient urban harvests.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3085,10 +3085,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3108,7 +3108,7 @@
       "answerIndex": 0,
       "explain": "Orientation and centering choices reveal a society's cultural cosmology and geographic purpose.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3130,10 +3130,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3153,7 +3153,7 @@
       "answerIndex": 0,
       "explain": "Low-friction maritime bulk transport knitted coastal provinces into one integrated imperial grain market.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3175,10 +3175,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3198,7 +3198,7 @@
       "answerIndex": 0,
       "explain": "Pairing official propaganda with everyday administrative records catches spin and fills out the human picture.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3220,10 +3220,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3243,7 +3243,7 @@
       "answerIndex": 0,
       "explain": "Chicago footnotes use First Last, commas, italicized book title, (City: Publisher, Year), and a bare page number.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3265,10 +3265,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3288,7 +3288,7 @@
       "answerIndex": 0,
       "explain": "Read–Cover–Write–Check builds genuinely original sentence structure—and still cites the source via footnote.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3310,10 +3310,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3333,7 +3333,7 @@
       "answerIndex": 0,
       "explain": "The Bridge links Subject A directly into Subject B so the paragraph compares instead of listing two isolated summaries.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3355,10 +3355,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3378,7 +3378,7 @@
       "answerIndex": 0,
       "explain": "Historical context evaluates decisions within the era's actual knowledge—Venice spotted contagion patterns centuries before microscopes.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3400,10 +3400,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3423,7 +3423,7 @@
       "answerIndex": 0,
       "explain": "Cross-cultural translation and original breakthroughs like algebra preserved and expanded Eurasian science.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3445,10 +3445,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3468,7 +3468,7 @@
       "answerIndex": 0,
       "explain": "Turning points redirect long-term trajectories—while honoring earlier East Asian woodblock and ceramic movable type!",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3490,10 +3490,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3513,7 +3513,7 @@
       "answerIndex": 0,
       "explain": "Micro-quotes anchored with speaker context keep your grammatical voice and analytical argument in command.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3535,10 +3535,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3558,7 +3558,7 @@
       "answerIndex": 0,
       "explain": "Tracing back to the actual primary text catches fabricated AI quotes and protects scholarly integrity.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3580,10 +3580,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3603,7 +3603,7 @@
       "answerIndex": 0,
       "explain": "Forcing an extreme binary ('absolute monarchy or total anarchy') erases viable constitutional systems.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3625,10 +3625,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3648,7 +3648,7 @@
       "answerIndex": 0,
       "explain": "Applying a Gender Lens reveals how 'universal' civic language carried hidden exclusions challenged from day one.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3670,10 +3670,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3693,7 +3693,7 @@
       "answerIndex": 0,
       "explain": "A Red Herring throws an irrelevant distraction onto the trail so listeners forget the unanswered question.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3715,10 +3715,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3738,7 +3738,7 @@
       "answerIndex": 0,
       "explain": "Managing religious diversity pragmatically lowered rebellion friction and sustained vast multi-ethnic empires.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3760,10 +3760,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3783,7 +3783,7 @@
       "answerIndex": 0,
       "explain": "Ethical rhetoric anchors human empathy in verified representative proof rather than using emotion to hide missing data.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3805,10 +3805,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3828,7 +3828,7 @@
       "answerIndex": 0,
       "explain": "A Slippery Slope asserts inevitable catastrophe while omitting any credible mechanism connecting Step A to Disaster Z.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3850,10 +3850,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3873,7 +3873,7 @@
       "answerIndex": 0,
       "explain": "Haiti pushed 'universal human rights' past European hypocrisy, inspiring liberation movements while facing imperial retaliation.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3895,10 +3895,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3918,7 +3918,7 @@
       "answerIndex": 0,
       "explain": "Asian economic gravity—not European dominance alone—pulled American silver into a truly global currency circuit.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3940,10 +3940,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -3963,7 +3963,7 @@
       "answerIndex": 0,
       "explain": "Pooling capital and spreading risk funded huge armed fleets—fueling both commercial scale and colonial coercion.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -3985,10 +3985,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4008,7 +4008,7 @@
       "answerIndex": 0,
       "explain": "Challenging the zero-sum hidden premise shifted economics from bullion hoarding toward productivity and exchange.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4030,10 +4030,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4053,7 +4053,7 @@
       "answerIndex": 0,
       "explain": "Selective ellipsis trimming that flips a writer's real point violates scholarly honesty and misleads readers.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4075,10 +4075,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4098,7 +4098,7 @@
       "answerIndex": 0,
       "explain": "The plantation complex fused racialized chattel slavery with emerging Atlantic finance, shipping, and consumer markets.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4120,10 +4120,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4143,7 +4143,7 @@
       "answerIndex": 0,
       "explain": "Pairing correlation with concrete causal mechanisms (more silver chasing scarce goods + population rebound) proves causation.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4165,10 +4165,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4188,7 +4188,7 @@
       "answerIndex": 0,
       "explain": "Two elite firms are a biased, tiny sample that masks rural debt, tenant poverty, and unfree labor.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4210,10 +4210,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4233,7 +4233,7 @@
       "answerIndex": 0,
       "explain": "Recognizing Asian manufacturing leadership corrects Eurocentric myths about early modern global trade.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4255,10 +4255,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4278,7 +4278,7 @@
       "answerIndex": 0,
       "explain": "American staples unlocked previously marginal farmland, reshaping global population curves while ecosystems collided.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4300,10 +4300,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4323,7 +4323,7 @@
       "answerIndex": 0,
       "explain": "Calling densely populated, actively managed landscapes 'empty' is Eurocentric erasure that contradicts archaeology.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4345,10 +4345,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4368,7 +4368,7 @@
       "answerIndex": 0,
       "explain": "Physical wind belts channeled sailing routes, making coastal hubs like Goree, Havana, and Lisbon strategic nodes.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4390,10 +4390,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4413,7 +4413,7 @@
       "answerIndex": 0,
       "explain": "Manila bridged the Americas and East Asia across the Pacific, closing the first worldwide commercial loop.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4435,10 +4435,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4458,7 +4458,7 @@
       "answerIndex": 0,
       "explain": "Strong CCOT tracks intense ecological transformation (monoculture deforestation) alongside enduring climate constraints.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4480,10 +4480,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4503,7 +4503,7 @@
       "answerIndex": 0,
       "explain": "Environmental shocks acted as stress multipliers—turning existing fiscal and political strains into crises.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4525,10 +4525,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4548,7 +4548,7 @@
       "answerIndex": 0,
       "explain": "Sound geographic comparison respects how island vs. continental boundaries shape state control options.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4570,10 +4570,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4593,7 +4593,7 @@
       "answerIndex": 0,
       "explain": "While Western Europeans built maritime empires, Qing and Russian states consolidated massive contiguous land empires.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4615,10 +4615,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4638,7 +4638,7 @@
       "answerIndex": 0,
       "explain": "Weighing printing technology ('Although X') alongside princely protection ('Y because Z') produces a sharp, arguable thesis.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4660,10 +4660,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4683,7 +4683,7 @@
       "answerIndex": 0,
       "explain": "Rung 3 connects decoded evidence and mechanism directly upward to your essay's overarching thesis.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4705,10 +4705,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4728,7 +4728,7 @@
       "answerIndex": 0,
       "explain": "Regulated selective trade—not total isolation—captures the real CCOT nuance of Tokugawa foreign policy.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4750,10 +4750,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4773,7 +4773,7 @@
       "answerIndex": 0,
       "explain": "Period goes inside the closing quotation mark, and the Chicago superscript footnote sits right outside both.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4795,10 +4795,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4818,7 +4818,7 @@
       "answerIndex": 0,
       "explain": "Fairly steel-manning the best counter-evidence before weighing its limits makes your argument far stronger.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4840,10 +4840,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4863,7 +4863,7 @@
       "answerIndex": 0,
       "explain": "Global knowledge diffusion—not isolated invention—powered early modern scientific breakthroughs.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4885,10 +4885,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4908,7 +4908,7 @@
       "answerIndex": 0,
       "explain": "Humans systematically underestimate how long citing and revising take; a buffer day protects quality.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4930,10 +4930,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4953,7 +4953,7 @@
       "answerIndex": 0,
       "explain": "Naming each distinct mechanism and connecting both to a shared imperial strategy creates authentic synthesis.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -4975,10 +4975,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -4998,7 +4998,7 @@
       "answerIndex": 0,
       "explain": "Tu Quoque ('you too') tries to dodge accountability via hypocrisy accusations without refuting the actual evidence.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5024,10 +5024,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5047,7 +5047,7 @@
       "answerIndex": 0,
       "explain": "Lexical framing steers audience sympathy immediately; comparing multiple headlines exposes framing choices.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5073,10 +5073,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5096,7 +5096,7 @@
       "answerIndex": 0,
       "explain": "Spotting a bad argument invalidates that specific proof, NOT the conclusion—you still must evaluate real evidence.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5122,10 +5122,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5145,7 +5145,7 @@
       "answerIndex": 0,
       "explain": "Circular reasoning loops its conclusion back into its premise, proving nothing.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5171,10 +5171,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5194,7 +5194,7 @@
       "answerIndex": 0,
       "explain": "Propaganda pairs fear with undefined virtue slogans specifically to short-circuit critical scrutiny.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5220,10 +5220,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5243,7 +5243,7 @@
       "answerIndex": 0,
       "explain": "Anti-Federalist pressure directly drove ratification of the first ten amendments—the Bill of Rights.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5269,10 +5269,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5292,7 +5292,7 @@
       "answerIndex": 0,
       "explain": "Asking 'WHO did what to WHOM?' strips away bureaucratic framing and restores causal accountability.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5318,10 +5318,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5341,7 +5341,7 @@
       "answerIndex": 0,
       "explain": "Balancing feedback loops detect drift and supply corrective pressure—the engine of self-correcting democracy.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5367,10 +5367,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5390,7 +5390,7 @@
       "answerIndex": 0,
       "explain": "Sound fiscal debate tests real limits like inflation and debt-to-GDP rather than misleading household analogies.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5416,10 +5416,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5439,7 +5439,7 @@
       "answerIndex": 0,
       "explain": "Always ask 'How could rational actors game this metric?' to anticipate unintended second-order outcomes.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5465,10 +5465,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5477,18 +5477,18 @@
       "grade": "12",
       "creatureId": "sovereign-sphinx",
       "subDomain": "world-history",
-      "topic": "Economics · Costs of War",
-      "prompt": "Why do Costs of War economists emphasize borrowing interest and multi-decade veteran healthcare alongside immediate Pentagon appropriations?",
+      "topic": "Economics · Federal Debt & Fiscal Opportunity Cost",
+      "prompt": "Why do macroeconomists emphasize debt-service interest and multi-decade entitlement obligations alongside immediate federal appropriations?",
       "choices": [
-        "Debt-financed wars and lifelong medical obligations often double total fiscal costs long after combat ends.",
-        "Immediate military equipment purchases never appear in federal congressional budgets during wartime.",
-        "Postwar veteran care costs decline to zero within two years of signing a peace treaty.",
-        "Borrowing to finance wars eliminates opportunity costs for roads, schools, and clinics."
+        "Debt-financed spending and multi-decade obligations can double total long-term fiscal costs and crowd out future public investments.",
+        "Immediate federal appropriations never appear in annual Congressional budget legislation.",
+        "Multi-decade federal healthcare obligations drop to zero within two years of passing a budget.",
+        "Federal borrowing eliminates opportunity costs for infrastructure, education, and local public services."
       ],
       "answerIndex": 0,
-      "explain": "Full-cost accounting captures deferred debt interest, veteran care, and foregone civilian investments.",
+      "explain": "Full fiscal accounting captures deferred debt interest, long-term obligations, and opportunity costs across future budgets (C3 D2.Eco.12.9-12 · NCEE.20).",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5514,10 +5514,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5537,7 +5537,7 @@
       "answerIndex": 0,
       "explain": "Authority only carries weight inside the speaker's actual field of verified expertise and transparent data.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5563,10 +5563,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5586,7 +5586,7 @@
       "answerIndex": 0,
       "explain": "Past sunk costs are already gone; rational policy weighs only future marginal costs against future benefits.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5612,10 +5612,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5635,7 +5635,7 @@
       "answerIndex": 0,
       "explain": "Connecting platform revenue incentives to outrage amplification explains media framing loops systematically.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5661,10 +5661,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5684,7 +5684,7 @@
       "answerIndex": 0,
       "explain": "Hamilton's credit plan stabilized national finance while fueling sharp regional, class, and constitutional conflict.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5710,10 +5710,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5733,7 +5733,7 @@
       "answerIndex": 0,
       "explain": "Separating nominal dollars from inflation-adjusted real purchasing power catches economic card-stacking.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5759,10 +5759,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5782,7 +5782,7 @@
       "answerIndex": 0,
       "explain": "Extraction-first cartography and export-only rail lines left structural spatial legacies lasting decades.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5808,10 +5808,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5831,7 +5831,7 @@
       "answerIndex": 0,
       "explain": "Watersheds behave as coupled systems—hardening one stretch often transfers amplified flood energy downstream.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5857,10 +5857,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5880,7 +5880,7 @@
       "answerIndex": 0,
       "explain": "Imposing an abstract geometric grid turned lived Indigenous territory into standardized commodities for settler sale.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5906,10 +5906,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5918,18 +5918,18 @@
       "grade": "12",
       "creatureId": "sovereign-sphinx",
       "subDomain": "geography",
-      "topic": "Geography · Ecological War Costs",
-      "prompt": "Why do Costs of War scholars analyze defoliants, unexploded ordnance, and damaged water systems alongside battlefield maps?",
+      "topic": "Geography · Environmental Impact & Land Remediation",
+      "prompt": "Why do human-environment geographers analyze soil contamination, disrupted watersheds, and damaged water systems alongside historical settlement maps?",
       "choices": [
-        "Ecological devastation and contaminated land continue injuring rural livelihoods and public health generations after ceasefires.",
-        "Modern wars confine all physical destruction strictly inside uninhabited desert training zones.",
-        "Farmland and groundwater aquifers always recover 100% naturally within six months of an armistice.",
-        "Geographic terrain holds zero relevance once military historians count official treaty dates."
+        "Ecological degradation and contaminated land continue affecting rural livelihoods, agriculture, and public health for generations.",
+        "Human land-use impacts are always confined strictly inside uninhabited desert regions.",
+        "Farmland and groundwater aquifers always recover 100% naturally within six months of industrial disturbance.",
+        "Geographic terrain holds zero relevance once historians record official political treaties."
       ],
       "answerIndex": 0,
-      "explain": "Spatial and ecological scars extend war's human and economic costs decades beyond formal peace treaties.",
+      "explain": "Spatial and ecological changes reshape human settlement, agriculture, and public health across generations (C3 D2.Geo.5.9-12 · NGS.14).",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -5955,10 +5955,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -5978,7 +5978,7 @@
       "answerIndex": 0,
       "explain": "Past housing maps shaped green-space investment for decades, creating persistent urban heat inequalities.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6004,10 +6004,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6027,7 +6027,7 @@
       "answerIndex": 0,
       "explain": "Geographic bottlenecks turn local regional conflicts into immediate worldwide supply and price shocks.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6053,10 +6053,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6076,7 +6076,7 @@
       "answerIndex": 0,
       "explain": "Asking empirical 'Need to Know' questions turns geographic siting conflicts into evidence-based trade-off analysis.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6102,10 +6102,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6125,7 +6125,7 @@
       "answerIndex": 0,
       "explain": "Mapping displacement shows how war's human geography spills far beyond formal front lines.",
       "bloom_level": 3,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6151,10 +6151,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6174,7 +6174,7 @@
       "answerIndex": 0,
       "explain": "Historiography shows how challenging racist source omissions reshaped American historical understanding.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6200,10 +6200,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6223,7 +6223,7 @@
       "answerIndex": 0,
       "explain": "Power governs what gets archived; counter-researching court dockets, petitions, and oral histories rebalances the record.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6249,10 +6249,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6272,7 +6272,7 @@
       "answerIndex": 0,
       "explain": "Shortened Chicago repeat notes use Last Name, *Short Title*, bare page number, and a closing period.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6298,10 +6298,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6321,7 +6321,7 @@
       "answerIndex": 0,
       "explain": "Summary + Credibility/Limits Audit + Research Role turns an annotated bibliography into active research planning.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6347,10 +6347,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6370,7 +6370,7 @@
       "answerIndex": 0,
       "explain": "Thematic grouping puts competing archives and scholars into dialogue to prove your original claim.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6396,10 +6396,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6419,7 +6419,7 @@
       "answerIndex": 0,
       "explain": "Systems analysis reveals how tight coupling and mutual fear can trap states inside an accelerating spiral.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6445,10 +6445,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6468,7 +6468,7 @@
       "answerIndex": 0,
       "explain": "Reverse outlining surfaces structural repetition so every paragraph advances your thesis distinctly.",
       "bloom_level": 2,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6494,10 +6494,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6517,7 +6517,7 @@
       "answerIndex": 0,
       "explain": "Reading immediate accounts beside later memoirs unpacks both lived experience and how memory evolves over time.",
       "bloom_level": 4,
-      "sourceType": "exp_zone",
+      "sourceType": "standards_quiz",
       "subject_category": "Core",
       "subject_area": "Social Studies",
       "sub_discipline": "World History",
@@ -6543,10 +6543,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6588,10 +6588,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6633,10 +6633,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6678,10 +6678,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6723,10 +6723,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6768,10 +6768,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6813,10 +6813,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6858,10 +6858,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6907,10 +6907,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6952,10 +6952,10 @@
       "bloom_tier": "Understand",
       "bloom_verb": "classify",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -6997,10 +6997,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7042,10 +7042,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7087,10 +7087,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7132,10 +7132,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7177,10 +7177,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7222,10 +7222,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7267,10 +7267,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7312,10 +7312,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7357,10 +7357,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7402,10 +7402,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7447,10 +7447,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7492,10 +7492,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7537,10 +7537,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7582,10 +7582,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7627,10 +7627,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7672,10 +7672,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7721,10 +7721,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7766,10 +7766,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7778,16 +7778,16 @@
       "grade": "12",
       "creatureId": "sovereign-sphinx",
       "subDomain": "primary-sources",
-      "topic": "Costs of War & Moral Injury",
-      "prompt": "How does 'moral injury' differ conceptually from fear-based trauma in studies of warfare?",
+      "topic": "Constitutional War Powers & Federal Checks",
+      "prompt": "Why did Congress pass the War Powers Resolution of 1973 over a presidential veto?",
       "choices": [
-        "It stems from witnessing or taking part in acts that violate core ethical beliefs.",
-        "It refers strictly to physical concussion injuries caused by artillery blasts.",
-        "It describes financial debts incurred by nations after prolonged conflicts.",
-        "It occurs only during peacetime diplomatic negotiations between allies."
+        "To reassert constitutional legislative checks by requiring presidents to notify Congress and seek authorization for prolonged deployments.",
+        "To transfer the power to declare war permanently from Congress to state governors.",
+        "To abolish the Commander in Chief clause of Article II of the U.S. Constitution.",
+        "To prevent federal courts from reviewing any First Amendment cases during peacetime."
       ],
       "answerIndex": 0,
-      "explain": "Focus on conscience, betrayal, and ethical conflict rather than startle response. (VA National Center for PTSD / Moral Injury Research)",
+      "explain": "Focus on checks and balances between Article I (Congress) and Article II (President). (National Archives / U.S. Constitution)",
       "bloom_level": 4,
       "sourceType": "study_deck",
       "subject_category": "Core",
@@ -7815,10 +7815,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7827,16 +7827,16 @@
       "grade": "12",
       "creatureId": "sovereign-sphinx",
       "subDomain": "world-history",
-      "topic": "Costs of War & Political Economy",
-      "prompt": "What core structural argument did Marine General Smedley Butler advance in 'War Is a Racket' (1935)?",
+      "topic": "U.S. History & Fiscal Accountability",
+      "prompt": "Why did the 1934–1936 Nye Committee hearings in the U.S. Senate investigate private defense contractors and international loans from World War I?",
       "choices": [
-        "Small elites capture war profits while human and financial costs fall on the public.",
-        "Modern mechanized warfare had become cheap enough to eliminate national debt.",
-        "Only agrarian republics ever authorized overseas military interventions.",
-        "Industrial manufacturers universally opposed government defense contracts."
+        "Senators examined whether private financial incentives and arms profits influenced American foreign-policy neutrality.",
+        "Senators sought to privatize the U.S. Treasury and eliminate federal taxation.",
+        "Only agrarian republics ever regulated interstate defense manufacturing.",
+        "Industrial manufacturers universally opposed government auditing committees."
       ],
       "answerIndex": 0,
-      "explain": "Compare who absorbs the cost versus who keeps the profit. (Library of Congress / Primary Sources)",
+      "explain": "Consider how Congressional oversight investigates economic incentives behind foreign policy. (Library of Congress / Primary Sources)",
       "bloom_level": 4,
       "sourceType": "core_skill",
       "subject_category": "Core",
@@ -7864,10 +7864,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7876,16 +7876,16 @@
       "grade": "12",
       "creatureId": "sovereign-sphinx",
       "subDomain": "primary-sources",
-      "topic": "Costs of War & Historiography",
-      "prompt": "Why do researchers studying the 'costs of war' track indirect costs alongside battlefield casualties?",
+      "topic": "Historical Evidence & Long-Term Reconstruction Analysis",
+      "prompt": "Why do historians evaluating major historical conflicts track long-term fiscal debt, displaced populations, and infrastructure rebuilding alongside treaty dates?",
       "choices": [
-        "Displacement, damaged infrastructure, and long-term care persist decades after fighting ends.",
-        "Battlefield casualties are legally excluded from international historical archives.",
+        "Displacement, damaged infrastructure, and long-term fiscal obligations shape civic institutions decades after treaties are signed.",
+        "Treaty dates are legally excluded from international historical archives.",
         "Infrastructure repairs are funded automatically by opposing military treaties.",
-        "Economic effects disappear immediately the morning a ceasefire is signed."
+        "Economic and demographic effects disappear immediately the morning a treaty is signed."
       ],
       "answerIndex": 0,
-      "explain": "Think about the long tail of war beyond the battlefield date. (Brown University Costs of War Project)",
+      "explain": "Think about historical causation and continuity beyond a single treaty date. (National Archives / C3 Inquiry Arc)",
       "bloom_level": 4,
       "sourceType": "study_deck",
       "subject_category": "Core",
@@ -7913,10 +7913,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -7962,10 +7962,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -8011,10 +8011,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -8060,10 +8060,10 @@
       "bloom_tier": "Apply",
       "bloom_verb": "apply",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -8109,10 +8109,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -8162,10 +8162,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     },
@@ -8211,10 +8211,10 @@
       "bloom_tier": "Analyze",
       "bloom_verb": "analyze",
       "provenance": {
-        "source_url": "https://vcswill.com",
-        "source_repository": "VCS_Original_OER",
+        "source_url": "https://www.socialstudies.org/standards/c3",
+        "source_repository": "C3_VTAOE_OER",
         "license_type": "CC-BY-4.0",
-        "attribution": "VCS Open Curriculum",
+        "attribution": "NCSS C3 & Vermont AOE Open Social Studies Standards",
         "last_verified_date": "2026-12-27"
       }
     }

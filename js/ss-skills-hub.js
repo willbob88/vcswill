@@ -14,8 +14,8 @@
        * VCS / State Overlays (VCS, VT, NY, CA, TX_TEKS, IB_MYP/DP)
    ========================================================================== */
 import { loadProjectZeroShard, loadStandardsRegistryShard, loadGradeShard } from "./ss-content-engine.js?v=24";
-import { BLOOM_META } from "./ss-curriculum.js?v=17";
-import { getPathwayToMastery } from "./ss-rewards.js?v=27";
+import { BLOOM_META } from "./ss-curriculum.js?v=28";
+import { getPathwayToMastery } from "./ss-rewards.js?v=28";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -27,7 +27,7 @@ const FRAMEWORK_FILTER_GROUPS = [
   { id: "discipline", label: "National Discipline Standards", frameworks: ["nchs", "ngs", "nscg", "ncee", "apa_psych", "asa_soc"] },
   { id: "overarching", label: "Overarching & Equity", frameworks: ["ncss_themes", "ccss_rh", "ead", "lfj"] },
   { id: "ap_ced", label: "AP CED", frameworks: ["ap_ced"] },
-  { id: "overlay", label: "VCS / State View", frameworks: ["overlay_standards"] }
+  { id: "overlay", label: "Vermont & State Standards (VT-AOE)", frameworks: ["overlay_standards"] }
 ];
 
 export function mountSkillsHubPanel({
@@ -49,8 +49,8 @@ export function mountSkillsHubPanel({
     pzSubmitted: false,
     catalogQuery: "",
     showFullCatalog: false,
-    standardsGroup: (profile.schoolOverlay || "VCS") === "VCS" ? "overlay" : "c3",
-    activeOverlayKey: "VCS"
+    standardsGroup: "c3",
+    activeOverlayKey: "VT"
   };
 
   let destroyed = false;
@@ -103,7 +103,7 @@ export function mountSkillsHubPanel({
             <span class="ss-kicker">Harvard Project Zero · Interactive Thinking Routines Studio</span>
             <h3 style="margin:0.1rem 0 0;">Attach a Visible Thinking Routine to Any Primary Source (+XP &amp; Halo Gem)</h3>
           </div>
-          <span class="ss-badge ss-badge--prov">📚 ${catalog.length} VCS Routines Preserved</span>
+          <span class="ss-badge ss-badge--prov">📚 ${catalog.length} Harvard PZ Routines</span>
         </div>
 
         <div class="ss-chip-row" style="margin-bottom:0.75rem;">
@@ -153,7 +153,7 @@ export function mountSkillsHubPanel({
             ? `<button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="hub-pz-submit" ${filledAll ? "" : "disabled"}>💡 Complete ${esc(routine.title)} (+${routine.xp_reward || 65} XP &amp; Halo Gem)</button>`
             : `<span style="color:#4ade80;font-weight:700;font-size:0.84rem;">✅ Saved to Portfolio! <button type="button" class="ss-btn ss-btn--teal ss-btn--sm" id="hub-pz-reset" style="margin-left:0.5rem;">Start Another Reflection</button></span>`}
           <button type="button" class="ss-btn ss-btn--ghost ss-btn--sm" id="hub-pz-toggle-catalog">
-            ${localState.showFullCatalog ? "Hide Full 83-Routine Toolbox" : `Browse All ${catalog.length} VCS Project Zero Routines ▾`}
+            ${localState.showFullCatalog ? "Hide Full 83-Routine Toolbox" : `Browse All ${catalog.length} Harvard Project Zero Routines ▾`}
           </button>
         </div>
 
@@ -207,7 +207,7 @@ export function mountSkillsHubPanel({
 
     let rows = [];
     if (localState.standardsGroup === "overlay") {
-      const ovObj = reg.overlay_standards?.[localState.activeOverlayKey] || reg.overlay_standards?.VCS;
+      const ovObj = reg.overlay_standards?.[localState.activeOverlayKey] || reg.overlay_standards?.VT;
       rows = Object.entries(ovObj?.codes || {}).map(([code, meta]) => {
         const directHits = earned[code] || 0;
         const mappedHits = (meta.mapsTo || []).reduce((acc, m) => acc + (earned[m] || 0), 0);
@@ -241,8 +241,8 @@ export function mountSkillsHubPanel({
       <section class="ss-card" style="margin-bottom:1.1rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
           <div>
-            <span class="ss-kicker">Multi-Framework U.S. Social Studies Standards Progress Filter</span>
-            <h3 style="margin:0.1rem 0 0;">Filter Trophy Mastery by National, AP, or State/School Framework</h3>
+            <span class="ss-kicker">State &amp; Federal U.S. Social Studies Standards Progress Filter</span>
+            <h3 style="margin:0.1rem 0 0;">Filter Trophy Mastery by Federal, AP, or Vermont State Standards</h3>
           </div>
           <span class="ss-pill ss-pill--teal">Evidenced Codes: ${masteredCount} / ${rows.length}</span>
         </div>
@@ -259,7 +259,7 @@ export function mountSkillsHubPanel({
           <div class="ss-chip-row" style="margin-bottom:0.65rem;">
             ${Object.keys(reg.overlay_standards || {}).map((ovKey) => `
               <button type="button" class="ss-chip ${localState.activeOverlayKey === ovKey ? "is-active" : ""}" data-std-overlay="${esc(ovKey)}">
-                ${ovKey === "VCS" ? "🌲 VCS" : ovKey === "VT" ? "🍁 VT" : esc(ovKey)}
+                ${ovKey === "VT" ? "🍁 Vermont AOE" : esc(ovKey)}
               </button>
             `).join("")}
           </div>

@@ -49,7 +49,13 @@
         ],
         "ead": [
           "EAD.T4"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.CIV",
+            "VT.HSS.9-12.CIV"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -60,8 +66,9 @@
       "source_url": "https://openstax.org/details/books/introduction-political-science",
       "license": "CC BY 4.0",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-comp-gov",
       "unit": "Unit 2: Political Institutions",
@@ -117,7 +124,13 @@
         ],
         "ead": [
           "EAD.T4"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.CIV",
+            "VT.HSS.9-12.CIV"
+          ]
+        }
       },
       "pz_routine_id": "pz-claim-support-question",
       "lexile_tier": "ap",
@@ -128,8 +141,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-comp-gov",
       "unit": "Unit 5: Political & Economic Changes",
@@ -193,7 +207,13 @@
         ],
         "ead": [
           "EAD.T4"
-        ]
+        ],
+        "overlay_standards": {
+          "VT": [
+            "VT-AOE.9-12.CIV",
+            "VT.HSS.9-12.CIV"
+          ]
+        }
       },
       "pz_routine_id": "pz-connect-extend-challenge",
       "lexile_tier": "ap",
@@ -204,8 +224,9 @@
       "source_url": "https://apcentral.collegeboard.org/courses",
       "license": "Public AP Central Released Material",
       "overlay_tags": [
-        "AP",
-        "NATIONAL"
+        "VT-AOE",
+        "C3",
+        "AP"
       ],
       "course_id": "ap-comp-gov",
       "unit": "AP6 Course Countries Core Concepts",

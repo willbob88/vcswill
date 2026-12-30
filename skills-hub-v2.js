@@ -5,7 +5,7 @@
    - Lazy renders Project Zero (83 routines across 10 official categories) and
      Social Studies Study Decks (8 built-in + custom Quizlet-imported decks).
    - Hooks every Quick Check & Study Deck mastery run directly into VCS_STATE
-     (+25 XP / +15 Coins), Pet Arena, EXP Zone, and Firebase Cloud Sync.
+     (+25 XP / +15 Coins), Pet Arena, Training Missions, and Firebase Cloud Sync.
    ========================================================================== */
 window.VCS_SKILLS_HUB_V2 = (function () {
   "use strict";
@@ -116,7 +116,7 @@ window.VCS_SKILLS_HUB_V2 = (function () {
     document.body.removeChild(ta);
   }
 
-  /* Award XP (+25 XP) & Coins (+15 Coins) cleanly through VCS_STATE + Pet Arena & EXP Zone hooks */
+  /* Award XP (+25 XP) & Coins (+15 Coins) cleanly through VCS_STATE + Pet Arena & Training Missions hooks */
   function awardLearningReward(xpAdd, coinsAdd, sourceId, anchorEl, bannerLabel) {
     var STATE = window.VCS_STATE;
     var JUICE = window.VCS_JUICE;
