@@ -2484,7 +2484,7 @@ function renderTeacherDrawer() {
         ${!state.teacherUnlocked ? `
           <div class="ss-card ss-card--gold" style="margin-bottom:0.9rem;padding:0.75rem;">
             <p style="margin:0 0 0.5rem;font-size:0.8rem;color:var(--ss-muted);">For student privacy on shared Chromebooks, class-wide roster analytics require Teacher Sign-In.</p>
-            <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="teacher-open-full" style="width:100%;">🔐 Teacher Sign-In &amp; Full Admin Panel &rarr;</button>
+            <button type="button" class="ss-btn ss-btn--gold ss-btn--sm" id="teacher-open-full" data-teacher-open-full style="width:100%;">🔐 Teacher Sign-In &amp; Full Admin Panel &rarr;</button>
           </div>
         ` : ""}
 
@@ -2573,7 +2573,7 @@ function renderTeacherDrawer() {
           })()}
         </div>
 
-        <button type="button" class="ss-btn ss-btn--gold" style="width:100%;" id="teacher-open-full">Open Full Firebase Teacher Admin &rarr;</button>
+        <button type="button" class="ss-btn ss-btn--gold" style="width:100%;" id="teacher-open-full-bottom" data-teacher-open-full>Open Full Firebase Teacher Admin &rarr;</button>
       </div>
     </div>
   `;
@@ -2880,10 +2880,10 @@ function render() {
     showToast(`Context Loss Recovery #${count} succeeded silently!`);
     render();
   });
-  root.querySelectorAll("#teacher-open-full").forEach((btn) => {
+  root.querySelectorAll("[data-teacher-open-full]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       try {
-        const mod = await import("./v2-teacher-admin.js?v=30");
+        const mod = await import("./v2-teacher-admin.js?v=31");
         if (mod && typeof mod.openTeacherAdminModal === "function") {
           state.teacherOpen = false;
           render();

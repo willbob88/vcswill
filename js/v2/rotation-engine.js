@@ -386,7 +386,7 @@ window.VCS_ROTATION = (function () {
       '<div class="v2-daily-head">' +
         '<span class="v2-daily-kicker">Today · ' + esc(spot.dateKey) + '</span>' +
         (spot.bonusEvent
-          ? '<a class="v2-event-chip" href="pets.html?tab=exp" title="' + esc(spot.bonusEvent.subtitle) + '">' + esc(spot.bonusEvent.badge) + ': ' + esc(spot.bonusEvent.title) + '</a>'
+          ? '<a class="v2-event-chip" href="index.html#missions" title="' + esc(spot.bonusEvent.subtitle) + '">' + esc(spot.bonusEvent.badge) + ': ' + esc(spot.bonusEvent.title) + '</a>'
           : '') +
       '</div>' +
       '<div class="v2-daily-pills">' + pills.join("") + '</div>';
